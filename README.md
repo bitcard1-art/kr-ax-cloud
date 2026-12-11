@@ -7,27 +7,43 @@
 
 | 경로 | 내용 |
 |---|---|
-| `index.html` | 홈 (한국어가 원문, `assets/ax-en.js`의 사전으로 KO/EN 토글) |
-| `assets/ax.css` | 스타일 (다크 네이비 · 골드 · 화이트) |
-| `assets/ax.js` | 언어 토글, 스크롤 리빌, 도입 문의 폼 전송 |
+| `index.html` | 홈 (한국어가 원문, `assets/ax-en.js`의 사전으로 KO/EN 즉시 전환) |
+| `assets/ax.css` | 스타일 (다크 네이비 · 골드 · 화이트, b2b.aidodo.kr과 같은 계열) |
+| `assets/ax.js` | 언어 전환, 스크롤 리빌, 도입 문의 폼 전송 |
 | `assets/ax-en.js` | 영어 문구 사전 (`window.AX_EN`) |
+| `assets/lee-youngdo-panc.jpg` | 대표(창업자·의장) 사진 — 판크 명함 카드 |
 | `assets/og-ax.jpg` | OG/Twitter 카드 (1200×630) |
 | `robots.txt` · `sitemap.xml` · `llms.txt` | 검색·AI 크롤러용 |
 | `CNAME` | `cloud.aidodo.kr` (GitHub Pages 커스텀 도메인) |
-| `make_og.py` | OG 이미지 생성 스크립트 (배포 대상 아님) |
+| `screenshots/` | 검증 스크린샷 (배포 대상 아님) |
+| `make_og.py` | OG 이미지 생성 스크립트 |
+
+## 페이지 구성 (앵커)
+
+1. `#top` 히어로 — 핵심 메시지, 3계층 요약 카드, 4개 팩트 스트립
+2. `#why` 왜 필요한가 — 3개 문제 + 순서 전환
+3. `#arch` 구조 — 3계층(도메인 지식·중앙 통제·24시간 실행) + 4단계 실행 흐름
+4. `#use` 업무별 적용 — 영업·조달 B2B 소싱 / 재무·경리 정산 / 아웃바운드 콜센터 / 고객 CS
+5. `#proof` 1호 자사 실증 — `b2b.aidodo.kr` 3계층 표 + 가동 증빙
+6. `#cases` 실증 범위 — 가동 중 3건 + EDC 콜센터 파일럿 설계 모델(구분 표기)
+7. `#packages` 도입 패키지 4종 — Starter / Pro / Enterprise / 파일럿 PoC (* 제안 금액 각주)
+8. `#guide` 도입 가이드 — 접수 → 범위 확인(1주) → 파일럿(1~4주) → 결과 리포트 → 테넌트 오픈 + FAQ 6문항
+9. `#trust` 기반 — 회사·창업자·특허 2건·공통 인프라 + 판크 명함 카드(사진)
+10. `#inquiry` 도입 문의 폼 + 바로 연결(판크·이메일·krsys.net·b2b.aidodo.kr)
 
 ## 문의 폼
 
-`index.html`의 폼은 `assets/ax.js`에서 다음 엔드포인트로 JSON을 전송합니다.
+`assets/ax.js`가 다음 엔드포인트로 JSON을 전송합니다.
 
 - `POST https://b2b-aidodo-api.onrender.com/api/rfq`
-- `vertical: "KR AX Cloud SaaS"` (고정값) · `source: location.href` · `role: "SMB"` · `lang: ko|en`
+- `vertical: "KR AX Cloud SaaS"` (고정) · `role: "SMB"` · `source: location.href` · `lang: ko|en`
 - 필수: `company`, `email` / 허니팟: `company_url` (채워지면 서버가 조용히 버림)
-- 응답 201이면 접수번호(`id`)를 화면에 표시하고, 4xx/네트워크 오류는 `bitcard1@gmail.com` 안내로 대체
+- 201 + `id` → 접수번호 표시. 429/400/네트워크 오류는 안내 문구 + `bitcard1@gmail.com` 대체 경로
 
-**CORS**: 이 API는 `ALLOWED_ORIGINS`에 들어 있는 오리진만 허용합니다.
-`https://cloud.aidodo.kr`가 Render 환경변수에 등록되어 있어야 브라우저 폼 전송이 동작합니다.
-`assets/ax.js`의 `window.KRAX_ENDPOINT`를 페이지에서 먼저 선언하면 다른 엔드포인트로 바꿀 수 있습니다.
+**CORS**: API는 `ALLOWED_ORIGINS`에 있는 오리진만 허용합니다.
+`https://cloud.aidodo.kr`가 Render 환경변수에 등록되어 있어야 브라우저 폼 전송이 동작합니다
+(2026-12-11 등록 완료: `https://b2b.aidodo.kr,https://aidodo.kr,https://cloud.aidodo.kr`).
+다른 도메인으로 옮길 때는 이 목록에 오리진을 추가해야 합니다.
 
 ## 배포
 
@@ -35,8 +51,9 @@
 git add -A && git commit -m "..." && git push origin main
 ```
 
-GitHub Pages 설정: `main` 브랜치 `/` 루트 → 커스텀 도메인 `cloud.aidodo.kr` → Enforce HTTPS.
-DNS(uhost)에는 `cloud` → `bitcard1-art.github.io` CNAME 레코드가 필요합니다.
+- GitHub Pages: `main` 브랜치 `/` 루트, 커스텀 도메인 `cloud.aidodo.kr`, Enforce HTTPS 켜짐.
+- DNS(uhost): `cloud` → `bitcard1-art.github.io` CNAME 레코드.
+- `https://bitcard1-art.github.io/kr-ax-cloud/`는 커스텀 도메인으로 301 리다이렉트됩니다.
 
 ## 실증 표기 원칙
 
