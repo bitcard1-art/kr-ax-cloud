@@ -1,6 +1,22 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 통합 마이페이지 `/account/` (SSO · Supabase Auth) 구축·배포 (2026-12-11 22:47–23:10 ICT)
+
+- **경로**: https://cloud.aidodo.kr/account/ — 정적 한 장(`account/index.html`, 빌드 없음, CDN 의존 0). 기존 `/`·`/portal/`·`/admin/`은 손대지 않았습니다.
+- **계정**: Supabase Auth(vera-market). 프런트가 `POST /auth/v1/signup·token?grant_type=password·recover·resend` 를 직접 호출하고, 화면에 필요한 공개 값(supabaseUrl·publishable 키)은 `GET /v1/account/config` 에서 받아옵니다(실패 시 같은 공개 값이 코드 기본값으로 남아 있음). service_role 키는 브라우저로 가지 않습니다.
+- **화면**
+  1. **로그인 / 회원가입 / 비밀번호 재설정** 탭. 오류는 Supabase 코드를 한국어·영어 문구로 매핑(자격 증명 오류·미확인 이메일·이미 가입·짧은 비밀번호·잘못된 주소·메일 발송 한도 429). 가입 후 확인 메일 안내 + "확인 메일 다시 받기".
+  2. **재설정 링크**: Supabase 메일의 `#access_token=…&type=recovery` 를 읽어 새 비밀번호 폼으로 전환(PKCE `?code=` 도 교환). 확인 메일 링크(`type=signup`)는 세션을 받아 바로 대시보드로.
+  3. **내 페이지**: 프로필 카드 + 수정 폼(이름·회사·국가·연락처·선호 언어), **내 접수 내역**(플랫폼 배지 AIDODO / /pro/ / B2B / KR AX Cloud / AI BPO / Pay · 업종 · 접수일 · 상태 배지), 요약 칩(전체·플랫폼별), **고객사 포털 `/portal/`** + 5개 사이트 바로가기.
+- **세션**: `localStorage`(`aidodo.sso.session`)에 access/refresh token, 만료 30초 전 자동 갱신, 401 이면 갱신 후 1회 재시도 → 실패 시 로그인 화면. 로그아웃은 Supabase `/auth/v1/logout` + 로컬 삭제.
+- **KO/EN**: 상단 토글로 전체 문구 전환(`data-i18n`, 선택은 `localStorage`). 서버에서 내려주는 값(업종·회사명 등)은 원문 유지.
+- **모바일**: 384px(500% 줌) 실측 — 문서 가로 넘침 0, 카드 1열·바로가기 2열·문의 행 wrap·헤더 이메일 숨김.
+- **배포**: `bitcard1-art/kr-ax-cloud` `f04098c` → `23988b8` → `5581687` → `195beb5`. `/account/` **200**.
+- **브라우저 E2E**: 가입 → 대시보드(프로필 자동 생성) → 테스트 문의 4건 노출·타인 1건 미노출 → 프로필 수정 저장·재조회 → 새로고침 세션 유지 → 로그아웃 → 재설정 링크로 새 비밀번호 → 옛 비밀번호 거부·새 비밀번호 로그인. 테스트 사용자·문의는 전부 삭제(DB 0건). 스크린샷 `work/account-screenshots/`.
+- **Supabase 설정 변경 2건**: Site URL `https://cloud.aidodo.kr/account/`, Redirect URLs `https://cloud.aidodo.kr/account/**`·`https://cloud.aidodo.kr/**`. **Confirm email 은 켜짐 유지**(미확인 계정은 로그인 불가 → 이메일만 알면 남의 접수 내역을 보는 일이 없다).
+
 ## 4개 사업 통합 관리자 `/admin/` 구축·배포 (2026-12-11 21:51–22:15 ICT)
+ `/admin/` 구축·배포 (2026-12-11 21:51–22:15 ICT)
 
 - **경로**: https://cloud.aidodo.kr/admin/ — 정적 한 장(`admin/index.html`, 빌드 없음). 기존 `/`·`/portal/`은 손대지 않았습니다(둘 다 200 유지).
 - **인증**: `PLATFORM_ADMIN_KEY` 입력 → `GET /v1/platform/overview` 로 실제 인증을 확인한 뒤 진입. 키는 `sessionStorage`(`krx.admin.key`)에만 두고 로그아웃·탭 종료 시 삭제, 401이면 즉시 로그인 화면으로 돌아갑니다. 입력란은 `type=password`.
