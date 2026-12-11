@@ -1,5 +1,16 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 해외 영업 원스톱 협업 연결 — b2b.aidodo.kr (2026-12-11 19:10–19:40 ICT)
+
+- 사용자 지시: "해외 영업은 b2b.aidodo 가 협업하여 원스톱으로 연결". 사내 AX 구축 상품(cloud.aidodo.kr)과 1호 실증 B2B 소싱 데스크(b2b.aidodo.kr)를 양방향으로 연결.
+- **`#use`**: 4개 업무 카드 아래에 다크 네이비 **원스톱 밴드**(`.os-band`, 신규 CSS) 추가 — "사내 AX에 더해, 해외 영업은 b2b.aidodo.kr B2B 소싱 데스크가 협업해 원스톱으로 연결합니다" + 5개 범위(바이어 발굴·판별 / 영문 대응 / 수출입 서류 / 포워딩 / 인증) + CTA(`https://b2b.aidodo.kr`) + 7대 업종 안내.
+- **`#proof`**: 가동 증빙 아래에 `prOs` callout — "해외 영업은 원스톱으로 연결됩니다 … 같은 3계층, 같은 승인선, 같은 TRACE 기록 위에서".
+- **`#packages`**: 각주 아래에 `pkOs` callout — "해외 영업 원스톱 연결은 네 패키지 모두에 함께 붙습니다".
+- **푸터**: 링크 목록에 `b2b.aidodo.kr ↗` 추가.
+- **KO/EN**: 신규 `data-i18n` 11키(`osKicker`·`osH`·`osLead`·`os1`–`os5`·`osCta`·`osNote`·`prOs`·`pkOs`)를 HTML(한국어) + `assets/ax-en.js`(영문)에 동시 반영. 전 키 대응 확인(HTML 275키 / EN 누락 0).
+- **`llms.txt`**: 핵심 사실에 "해외 영업 원스톱" 한 줄, 본문에 `## 해외 영업 원스톱 협업 (b2b.aidodo.kr)` 섹션(범위·업종·원칙) 추가.
+- 자산 토큰: `ax.css?v=20261211g`, `ax-en.js?v=20261211e` (브라우저 캐시 회피).
+
 ## 결과
 
 - **라이브**: https://cloud.aidodo.kr/ — HTTP 200, HTTPS 유효 인증서, Enforce HTTPS 켜짐(`http://` → 301 → `https://`)

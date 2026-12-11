@@ -114,6 +114,16 @@ window.AX_EN = {
   us4gu: "Refunds and compensation run only after the approval line; conversations and handling are recorded",
   us4pf: "<b>In use</b> PANCK card intake, 24/7 — operated in-house",
   usCallout: "<b>How to choose the work.</b> 1) Does it repeat several times a day 2) Can its judgment rules be written down 3) Does a person only need to check the result once. When all three hold, a one-workstream pilot can start right away.",
+  osKicker: "Going overseas · one-stop",
+  osH: "On top of the in-house AX build, overseas sales run one-stop with the <b>b2b.aidodo.kr</b> B2B sourcing desk",
+  osLead: "So that a customer never has to stand up an export sales team, the <b>b2b.aidodo.kr</b> B2B sourcing desk works the same three layers through buyer discovery, English replies, export documents, forwarding and certification.",
+  os1: "<b>Buyer discovery and qualification</b><span>Intake 24/7, first reply within 30 minutes of Korean business hours</span>",
+  os2: "<b>English desk</b><span>Replies on price, lead time and document requests, with follow-up monitoring</span>",
+  os3: "<b>Export documents</b><span>Commercial invoice, packing list, HS code, certificate of origin, CoA and SDS checked</span>",
+  os4: "<b>Forwarding</b><span>One RFQ on the same basis to 3–5 partner forwarders, returned as a single comparison table</span>",
+  os5: "<b>Certification</b><span>MoCRA · FDA · CPNP · CE · REACH · FCC · UL route identified per destination, laboratories introduced</span>",
+  osCta: "Open the b2b.aidodo.kr B2B sourcing desk ↗",
+  osNote: "Seven verticals — cosmetics · semiconductor parts · raw materials · healthcare · logistics · manufacturing · export compliance",
 
   /* guide + FAQ */
   gdKicker: "Adoption guide",
@@ -171,6 +181,7 @@ window.AX_EN = {
   pr3c: "Handles overseas buyers and partners in parallel",
   pr3d: "Intake and buyer qualification → price and lead-time search → first reply within 30 minutes of Korean business hours → reply monitoring and follow-up, all in parallel. The hub, the industry desks and the guide take inquiries 24/7 on the same SaaS infrastructure.",
   prCallout: "<b>Evidence of operation (11 Dec 2026).</b> b2b.aidodo.kr hub plus seven industry desks, an industry PANCK card per vertical, automatic RFQ intake with a first reply inside 30 minutes of business hours, and the guide, sitemap and search registration all in place. Intake, qualification and the first reply run without a hand on them. <a href=\"https://b2b.aidodo.kr\" target=\"_blank\" rel=\"noopener\" style=\"color:#F0E2CC;text-underline-offset:2px\">b2b.aidodo.kr ↗</a>",
+  prOs: "<b>Overseas sales connect one-stop.</b> This first-proof desk attaches to the customer's own overseas sales as it is. On top of the in-house AX build, buyer discovery, English replies, export documents, forwarding and certification are handled in collaboration with the <a href=\"https://b2b.aidodo.kr\" target=\"_blank\" rel=\"noopener\" style=\"color:#F0E2CC;text-underline-offset:2px\">b2b.aidodo.kr</a> B2B sourcing desk — on the same three layers, the same approval line and the same TRACE record.",
 
   /* cases */
   csKicker: "Proof scope",
@@ -227,6 +238,7 @@ window.AX_EN = {
   pk4c: "One workstream knowledge base + 1–2 parallel agents + results report",
   pk4d: "From KRW 5.0M for four weeks*<small>Converts to a contract on success · setup fee credited</small>",
   pkCallout: "Amounts marked * are <b>proposed figures</b> before the scope is fixed. The final price is set once the customer's scope is confirmed. All amounts exclude VAT; the setup fee is charged once at contract. Special security requirements (physical separation, dedicated hardware) remain open to separate discussion.",
+  pkOs: "<b>One-stop overseas sales is part of all four packages.</b> On top of the in-house AX build, buyer discovery, English replies, export documents, forwarding and certification are handled in collaboration with the <a href=\"https://b2b.aidodo.kr\" target=\"_blank\" rel=\"noopener\">b2b.aidodo.kr</a> B2B sourcing desk. Without an export sales team of its own, a customer uses the same intake desk and the same approval line.",
 
   /* trust */
   trKicker: "Foundation",
