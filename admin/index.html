@@ -1343,7 +1343,7 @@
   }
 
   function openTrace(id) {
-    const t = state.trace.find((x) => x.id === id);
+    const t = state.trace.find((x) => String(x.id) === String(id));
     if (!t) return;
     openModal({
       title: "TRACE 상세",
