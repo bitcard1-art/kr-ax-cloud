@@ -16,6 +16,7 @@ window.AX_EN = {
   navGuide: "Adoption guide",
   navTrust: "Foundation",
   navCta: "Talk to us",
+  navPortal: "Customer portal",
 
   /* hero */
   heroEyebrow: "KRSYS Inc. · Cloud AX SaaS for Korean and global SMEs",

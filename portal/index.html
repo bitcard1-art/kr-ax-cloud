@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KR AX Cloud · 고객 포털</title>
+<meta name="description" content="KR AX Cloud · AIDODO AI BPO 고객사 포털 — 승인 대기함, PPR 승인선, TRACE 감사 로그.">
+<style>
+  :root{
+    --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
+    --line:#e2e8f2; --line-2:#eef2f8; --surface:#f6f8fc; --white:#fff;
+    --accent:#2f6fed; --accent-soft:#eaf1ff;
+    --ok:#0f8a5f; --ok-soft:#e7f6ef;
+    --warn:#b4530a; --warn-soft:#fdf1e3;
+    --danger:#c0392b; --danger-soft:#fdeceb;
+    --grey:#6b7a94; --grey-soft:#eef1f6;
+    --radius:14px; --shadow:0 1px 2px rgba(16,30,56,.05),0 8px 24px rgba(16,30,56,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    color:var(--ink); background:var(--surface); -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  .hidden{display:none !important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ── 로그인 ─────────────────────────────────────────── */
+  #login{min-height:100vh;display:grid;place-items:center;padding:32px 20px;
+    background:radial-gradient(1200px 600px at 50% -10%,#1d3563 0%,#0f1e3d 45%,#0b1730 100%);}
+  .login-wrap{width:100%;max-width:460px}
+  .brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:26px;justify-content:center}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#5a8bff,#2f6fed);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.5px}
+  .brand-name{font-weight:700;letter-spacing:-.02em}
+  .brand-name small{display:block;font-weight:500;font-size:12px;opacity:.72;letter-spacing:0}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .login-card{padding:28px 26px 22px}
+  .login-card h1{font-size:20px;margin:0 0 6px;letter-spacing:-.02em}
+  .login-card p.lead{margin:0 0 20px;color:var(--muted);font-size:13.5px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;font-weight:650;margin-bottom:6px;color:#33415c}
+  .input,select.input,textarea.input{
+    width:100%;padding:11px 12px;border:1px solid #cfd8e6;border-radius:10px;background:#fff;
+    font-size:14px;transition:border-color .15s,box-shadow .15s}
+  .input:focus,select.input:focus,textarea.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+  .input.mono{font-family:var(--mono);letter-spacing:.02em}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid transparent;
+    padding:10px 16px;font-weight:650;font-size:14px;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover:not(:disabled){background:#255fd6}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn-dark:hover:not(:disabled){background:#16294f}
+  .btn-ghost{background:#fff;border-color:#cfd8e6;color:#2c3a55}
+  .btn-ghost:hover:not(:disabled){background:#f4f7fc}
+  .btn-ok{background:var(--ok);color:#fff}.btn-ok:hover:not(:disabled){background:#0c7350}
+  .btn-danger{background:var(--danger);color:#fff}.btn-danger:hover:not(:disabled){background:#a53126}
+  .btn-sm{padding:7px 11px;font-size:12.5px;border-radius:8px}
+  .btn-block{width:100%}
+  .login-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);color:var(--muted);font-size:12px}
+  .login-note b{color:#33415c}
+  .api-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:8px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c8d1de;display:inline-block;flex:none}
+  .dot.ok{background:#22a06b}.dot.warn{background:#e0a12b}.dot.err{background:#d8483a}
+  details.advanced{margin-top:12px}
+  details.advanced summary{cursor:pointer;font-size:12px;color:var(--muted)}
+  .alert{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:none}
+  .alert.show{display:block}
+  .alert.err{background:var(--danger-soft);color:#8f2a20;border:1px solid #f3cfcb}
+  .alert.info{background:var(--accent-soft);color:#1e4ba8;border:1px solid #cfdffb}
+  .alert.ok{background:var(--ok-soft);color:#0a6a48;border:1px solid #c8e9d9}
+
+  /* ── 앱 셸 ──────────────────────────────────────────── */
+  #app{min-height:100vh;display:flex;flex-direction:column}
+  header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+  .top-inner{max-width:1280px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:16px}
+  .top .brand-mark{width:28px;height:28px;border-radius:8px;font-size:13px}
+  .top .brand{margin:0;gap:9px}
+  .top .brand-name{font-size:14.5px}
+  .top .brand-name small{font-size:11px;opacity:.62}
+  .tenant-box{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .tenant-name{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#dbe4f5;white-space:nowrap}
+  .lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;border:0;color:#c3cee4;font-size:12px;font-weight:700;padding:5px 9px}
+  .lang button.on{background:#fff;color:var(--navy)}
+  .icon-btn{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dbe4f5;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600}
+  .icon-btn:hover{background:rgba(255,255,255,.08)}
+
+  .shell{flex:1;width:100%;max-width:1280px;margin:0 auto;padding:22px 20px 56px;display:grid;grid-template-columns:214px minmax(0,1fr);gap:22px;align-items:start}
+  nav.side{position:sticky;top:82px;display:flex;flex-direction:column;gap:4px}
+  .nav-btn{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;border-radius:10px;
+    padding:9px 11px;font-size:13.5px;font-weight:600;color:#3b4a66;text-align:left}
+  .nav-btn:hover{background:#eef2f9}
+  .nav-btn.on{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:var(--shadow)}
+  .nav-btn .count{margin-left:auto;font-size:11px;font-weight:800;background:var(--warn-soft);color:var(--warn);
+    border-radius:999px;padding:1px 7px}
+  .nav-btn .count.zero{background:var(--grey-soft);color:var(--grey)}
+  .side-foot{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+  .side-foot code{font-family:var(--mono);font-size:10.5px;background:#eef2f9;padding:1px 4px;border-radius:4px;word-break:break-all}
+
+  main.content{min-width:0}
+  .page-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .page-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .page-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .page-head .spacer{flex:1}
+  .page-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .stat{padding:15px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:650;display:flex;align-items:center;gap:6px}
+  .stat .v{font-size:26px;font-weight:750;letter-spacing:-.03em;margin-top:4px}
+  .stat .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .stat.hot{border-color:#f2ddc6;background:linear-gradient(180deg,#fffaf3,#fff)}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .panel-head h3{margin:0;font-size:15px;letter-spacing:-.01em}
+  .panel-head .spacer{flex:1}
+  .panel-body{padding:16px}
+  .panel-body.tight{padding:0}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .tiny{font-size:11.5px}
+  .empty{padding:44px 20px;text-align:center;color:var(--muted)}
+  .empty b{display:block;color:#33415c;margin-bottom:4px;font-size:14px}
+
+  /* 필터 칩 */
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{border:1px solid #d9e1ee;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:650;color:#41506b}
+  .chip:hover{background:#f4f7fc}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip .n{opacity:.7;margin-left:4px}
+
+  /* 작업 목록 */
+  .work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px;border-top:1px solid var(--line-2);cursor:pointer;background:#fff}
+  .work-row:first-child{border-top:0}
+  .work-row:hover{background:#f8faff}
+  .work-row.sel{background:#f1f6ff;box-shadow:inset 3px 0 0 var(--accent)}
+  .wr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wr-title{font-weight:650;font-size:14px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .wr-sub{margin-top:5px;font-size:12.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+  .wr-basis{margin-top:7px;font-size:12px;color:#5a4a33;background:#fdf8f0;border:1px solid #f2e7d5;border-radius:8px;padding:6px 9px;display:flex;gap:7px;align-items:flex-start}
+  .wr-basis span{flex:1}
+  .wr-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;justify-content:center}
+  .amount{font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .badge{font-size:11px;font-weight:750;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .b-awaiting{background:var(--warn-soft);color:var(--warn)}
+  .b-approved{background:var(--accent-soft);color:#1e4ba8}
+  .b-executed{background:var(--ok-soft);color:var(--ok)}
+  .b-rejected{background:var(--danger-soft);color:var(--danger)}
+  .b-ai_drafted{background:var(--grey-soft);color:#4c5b75}
+  .b-queued{background:var(--grey-soft);color:#4c5b75}
+  .b-failed{background:var(--danger-soft);color:var(--danger)}
+  .m-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#eef2f9;color:#3b4a66}
+  .shadow-flag{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:#f1e9ff;color:#5b3fb0}
+
+  /* 상세 */
+  .detail{position:sticky;top:82px}
+  .kv{display:grid;grid-template-columns:104px minmax(0,1fr);gap:7px 12px;font-size:13px}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0;word-break:break-word}
+  pre.code{font-family:var(--mono);font-size:11.8px;line-height:1.55;background:#0f1e3d;color:#e7edf9;border-radius:10px;
+    padding:12px;overflow:auto;max-height:260px;margin:0;white-space:pre-wrap;word-break:break-word}
+  .section-label{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7a88a0;margin:16px 0 7px}
+  .draft{background:#f7faff;border:1px solid #dce7fb;border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+  .actions-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .actions-row .btn{flex:1;min-width:120px}
+  .note-box{margin-top:12px}
+  .check{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#33415c;margin-top:10px}
+  .check input{width:16px;height:16px;accent-color:var(--accent)}
+
+  /* PPR */
+  .ppr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ppr-card{padding:16px;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .ppr-card.dirty{border-color:#c9d9fb;box-shadow:0 0 0 3px rgba(47,111,237,.08)}
+  .ppr-head{display:flex;align-items:center;gap:8px}
+  .ppr-head h4{margin:0;font-size:14.5px;letter-spacing:-.01em}
+  .ppr-head .key{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .limit-row{display:flex;align-items:center;gap:8px}
+  .limit-row .input{max-width:190px;text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+  .cur{font-size:12px;font-weight:700;color:var(--muted)}
+  .switch{display:flex;align-items:center;gap:10px;font-size:12.8px}
+  .sw{position:relative;width:38px;height:22px;border-radius:999px;background:#cfd8e6;border:0;flex:none;transition:background .15s}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .sw.on{background:var(--accent)}
+  .sw.on::after{transform:translateX(16px)}
+  .forbid{display:flex;gap:6px;flex-wrap:wrap}
+  .fb{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;background:#fdf0ee;color:#8f2a20;
+    border:1px solid #f4d3ce;border-radius:7px;padding:3px 7px}
+  .fb button{border:0;background:transparent;color:#8f2a20;font-size:13px;line-height:1;padding:0}
+  .add-forbid{display:flex;gap:6px;margin-top:7px}
+  .add-forbid .input{padding:7px 9px;font-size:12px}
+  .human-list{font-size:11.8px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px}
+  .human-list b{color:#4c5b75;font-weight:700;margin-right:2px}
+
+  /* TRACE */
+  table.trace{width:100%;border-collapse:collapse;font-size:12.8px}
+  table.trace th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7a88a0;
+    padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfcfe;font-weight:800;white-space:nowrap}
+  table.trace td{padding:10px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  table.trace tr:hover td{background:#f8faff}
+  .t-time{font-variant-numeric:tabular-nums;color:#4c5b75;white-space:nowrap}
+  .who{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:11.5px;padding:2px 7px;border-radius:6px}
+  .who.ai{background:#eef2ff;color:#3346a8}
+  .who.human{background:var(--ok-soft);color:#0a6a48}
+  .who.system{background:var(--grey-soft);color:#4c5b75}
+  .act{font-family:var(--mono);font-size:11.5px;color:#2c3a55;white-space:nowrap}
+  .expand{border:0;background:transparent;color:var(--accent);font-size:11.5px;font-weight:700;padding:0}
+  .detail-row td{background:#fbfcfe}
+  .detail-row pre{margin:0;max-height:220px}
+
+  /* 모달 */
+  .overlay{position:fixed;inset:0;background:rgba(11,23,48,.5);display:grid;place-items:center;padding:20px;z-index:80}
+  .modal{background:#fff;border-radius:14px;max-width:520px;width:100%;box-shadow:0 24px 60px rgba(9,20,40,.35);overflow:hidden}
+  .modal-head{padding:16px 18px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:10px}
+  .modal-head h3{margin:0;font-size:16px}
+  .modal-body{padding:18px}
+  .modal-foot{padding:14px 18px;border-top:1px solid var(--line-2);display:flex;gap:8px;justify-content:flex-end;background:#fbfcfe}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
+    padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(9,20,40,.3);
+    opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:calc(100% - 40px)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:#8f2a20}
+
+  .footer{border-top:1px solid var(--line);background:#fff;padding:18px 20px;color:var(--muted);font-size:12px}
+  .footer-inner{max-width:1280px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .footer-inner .spacer{flex:1}
+  .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,#eef2f8,#f7f9fc,#eef2f8);background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr;gap:16px}
+    nav.side{position:static;flex-direction:row;overflow:auto;gap:6px;padding-bottom:2px}
+    .nav-btn{white-space:nowrap}
+    .side-foot{display:none}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ppr-grid{grid-template-columns:1fr}
+    .detail{position:static}
+    #inboxGrid{grid-template-columns:1fr !important}
+  }
+  @media (max-width:640px){
+    .top-inner{height:auto;padding:10px 14px;flex-wrap:wrap;gap:10px}
+    .tenant-box{margin-left:0;width:100%;justify-content:space-between}
+    .shell{padding:16px 14px 40px}
+    .page-head h2{font-size:19px}
+    .stats{gap:9px}
+    .stat .v{font-size:22px}
+    .work-row{grid-template-columns:1fr}
+    .wr-right{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+    .kv{grid-template-columns:88px minmax(0,1fr)}
+    table.trace{font-size:12px}
+    table.trace th:nth-child(4),table.trace td:nth-child(4){display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- 로그인 -->
+<div id="login">
+  <div class="login-wrap">
+    <div class="brand">
+      <div class="brand-mark">AX</div>
+      <div class="brand-name">KR AX Cloud <small data-i18n="brandSub">고객사 포털 · AIDODO AI BPO</small></div>
+    </div>
+    <div class="card login-card">
+      <h1 data-i18n="loginTitle">고객 포털 로그인</h1>
+      <p class="lead" data-i18n="loginLead">운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.</p>
+      <div id="loginAlert" class="alert err" role="alert"></div>
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="tokenInput" data-i18n="tokenLabel">포털 토큰</label>
+          <input id="tokenInput" class="input mono" type="password" spellcheck="false" autocapitalize="off" autocomplete="off"
+                 placeholder="pp_…" aria-describedby="tokenHelp">
+          <div id="tokenHelp" class="tiny muted" style="margin-top:6px" data-i18n="tokenHelp">발급받은 토큰 전체를 붙여넣으세요. (pp_ 로 시작)</div>
+        </div>
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit" data-i18n="loginBtn">접속</button>
+      </form>
+      <details class="advanced">
+        <summary data-i18n="advSummary">고급 · API 주소</summary>
+        <div class="field" style="margin-top:10px">
+          <label for="apiInput" data-i18n="apiLabel">API 주소</label>
+          <input id="apiInput" class="input mono" type="url" spellcheck="false">
+        </div>
+      </details>
+      <div class="api-status"><span id="apiDot" class="dot"></span><span id="apiText">API 연결 확인 중…</span></div>
+      <div class="login-note">
+        <b data-i18n="loginNoteTitle">운영자 발급 토큰으로 접속</b> —
+        <span data-i18n="loginNoteBody">데모용 가짜 데이터는 제공하지 않습니다. 체험·검증은 운영자가 임시 고객사를 만들어 발급한 토큰으로 진행합니다.</span>
+        <div style="margin-top:8px" data-i18n="loginNoteHelp">토큰을 잃어버렸거나 재발급이 필요하면 KRSYS 담당자에게 요청하세요. 재발급 시 이전 토큰은 즉시 무효가 됩니다.</div>
+      </div>
+    </div>
+    <p class="tiny" style="color:#9fb0cd;text-align:center;margin:16px 0 0">
+      <span data-i18n="loginFoot">KR AX Cloud · AIDODO AI BPO — 승인선(PPR)과 판정 이력(TRACE)이 함께 남는 AI 운영 콘솔</span>
+    </p>
+  </div>
+</div>
+
+<!-- 앱 -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-mark">AX</div>
+        <div class="brand-name">KR AX Cloud <small data-i18n="portalWord">고객 포털</small></div>
+      </div>
+      <div class="tenant-box">
+        <span class="pill" id="planPill">—</span>
+        <span class="tenant-name" id="tenantName">—</span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ko" class="on">KO</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button class="icon-btn" id="logoutBtn" type="button" data-i18n="logout">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="side" aria-label="Main">
+      <button class="nav-btn on" data-view="dash" type="button">
+        <span data-i18n="navDash">대시보드</span><span class="count zero" id="navCountDash">0</span>
+      </button>
+      <button class="nav-btn" data-view="inbox" type="button">
+        <span data-i18n="navInbox">승인 대기함</span><span class="count" id="navCountInbox">0</span>
+      </button>
+      <button class="nav-btn" data-view="ppr" type="button"><span data-i18n="navPpr">PPR 승인선</span></button>
+      <button class="nav-btn" data-view="trace" type="button"><span data-i18n="navTrace">TRACE 감사 로그</span></button>
+      <div class="side-foot">
+        <div><span data-i18n="sideFootTenant">고객사</span>: <b id="sideSlug">—</b></div>
+        <div id="sideIssued">—</div>
+        <div style="margin-top:6px"><span data-i18n="sideFootApi">API</span> <code id="sideApi">—</code></div>
+        <div style="margin-top:8px"><a href="https://cloud.aidodo.kr/" data-i18n="sideFootHome">KR AX Cloud 홈 ↗</a></div>
+      </div>
+    </nav>
+
+    <main class="content">
+      <div id="alertBox" class="alert" role="status"></div>
+
+      <!-- 대시보드 -->
+      <section id="view-dash">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="dashTitle">대시보드</h2>
+            <p data-i18n="dashLead">AI가 올려 둔 안건과 오늘의 처리 현황입니다. 승인선 이내 건은 AI가 초안까지 만들고, 넘는 건은 담당자 판단을 기다립니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="dashRefresh" type="button" data-i18n="refresh">새로고침</button>
+            <button class="btn btn-dark btn-sm" data-view="inbox" type="button" data-i18n="goInbox">승인 대기함 열기</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat hot">
+            <div class="k" data-i18n="statAwaiting">승인 대기</div>
+            <div class="v" id="stAwaiting">—</div>
+            <div class="s" data-i18n="statAwaitingSub">담당자 판단이 필요한 건</div>
+          </div>
+          <div class="stat">
+            <div class="k" data-i18n="statToday">오늘 처리</div>
+            <div class="v" id="stToday">—</div>
+            <div class="s" data-i18n="statTodaySub">승인·반려·실행 완료</div>
+          </div>
+          <div class="stat">
+            <div class="k" data-i18n="statShadow">Shadow Run</div>
+            <div class="v" id="stShadow">—</div>
+            <div class="s" data-i18n="statShadowSub">초안만 만들고 실행 보류</div>
+          </div>
+          <div class="stat">
+            <div class="k" data-i18n="statTotal">전체 작업</div>
+            <div class="v" id="stTotal">—</div>
+            <div class="s" id="stTraceSub">—</div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="dashQueue">승인 대기 최근 건</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="dashUpdated">—</span>
+          </div>
+          <div class="panel-body tight" id="dashQueueList"></div>
+        </div>
+      </section>
+
+      <!-- 승인 대기함 -->
+      <section id="view-inbox" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="inboxTitle">승인 대기함</h2>
+            <p data-i18n="inboxLead">AI 초안과 PPR 보류 사유를 확인하고 원클릭으로 승인하거나, 사유를 적어 반려합니다. 모든 판단은 TRACE 에 남습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="inboxRefresh" type="button" data-i18n="refresh">새로고침</button>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-body" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <div class="chips" id="statusChips"></div>
+            <div class="spacer" style="flex:1"></div>
+            <select class="input" id="moduleFilter" style="max-width:180px;padding:7px 10px;font-size:12.5px">
+              <option value="" data-i18n="allModules">전체 업무</option>
+            </select>
+            <input class="input" id="searchInput" style="max-width:220px;padding:7px 10px;font-size:12.5px" placeholder="검색" data-i18n-ph="searchPh">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px" id="inboxGrid">
+          <div class="panel">
+            <div class="panel-head"><h3 id="listTitle">—</h3><div class="spacer"></div><span class="tiny muted" id="listCount"></span></div>
+            <div class="panel-body tight" id="workList"></div>
+          </div>
+          <div class="panel detail" id="detailPanel">
+            <div class="empty" id="detailEmpty">
+              <b data-i18n="detailEmptyTitle">작업을 선택하세요</b>
+              <span data-i18n="detailEmptyBody">왼쪽 목록에서 건을 누르면 요청·AI 초안·판정 사유가 열립니다.</span>
+            </div>
+            <div id="detailBody" class="hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PPR -->
+      <section id="view-ppr" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="pprTitle">PPR 승인선</h2>
+            <p data-i18n="pprLead">업무별로 AI가 스스로 실행해도 되는 한도와, 사람이 반드시 봐야 하는 조건을 정합니다. 저장하면 즉시 다음 판정부터 적용되고 TRACE 에 남습니다.</p>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-body tiny muted" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span data-i18n="pprOrder">판정 순서</span>:
+            <b>금지 행동 → Shadow Run → 항상 사람 → 승인 필수 행동 → 승인 키워드 → 통화 불일치 → 별도 금액 기준 → 자동 승인 한도</b>
+          </div>
+        </div>
+        <div class="ppr-grid" id="pprGrid"></div>
+        <div class="actions-row" style="justify-content:flex-end">
+          <button class="btn btn-ghost" id="pprReset" type="button" data-i18n="reset">되돌리기</button>
+          <button class="btn btn-primary" id="pprSave" type="button" data-i18n="saveAll">변경 사항 저장</button>
+        </div>
+      </section>
+
+      <!-- TRACE -->
+      <section id="view-trace" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2 data-i18n="traceTitle">TRACE 감사 로그</h2>
+            <p data-i18n="traceLead">누가(사람·AI·시스템) 언제 어떤 근거로 판정·승인했는지 시간순 전수 기록입니다. 수정·삭제 경로는 없습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="traceRefresh" type="button" data-i18n="refresh">새로고침</button>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <select class="input" id="traceAction" style="max-width:230px;padding:7px 10px;font-size:12.5px">
+              <option value="" data-i18n="allActions">전체 액션</option>
+            </select>
+            <select class="input" id="traceActor" style="max-width:170px;padding:7px 10px;font-size:12.5px">
+              <option value="" data-i18n="allActors">전체 주체</option>
+              <option value="human" data-i18n="actorHuman">사람</option>
+              <option value="ai" data-i18n="actorAi">AI</option>
+              <option value="system" data-i18n="actorSystem">시스템</option>
+            </select>
+            <input class="input mono" id="traceWork" style="max-width:280px;padding:7px 10px;font-size:12px" placeholder="work_item_id" data-i18n-ph="traceWorkPh">
+            <button class="btn btn-dark btn-sm" id="traceApply" type="button" data-i18n="apply">적용</button>
+            <div class="spacer" style="flex:1"></div>
+            <span class="tiny muted" id="traceCount"></span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-body tight" style="overflow:auto">
+            <table class="trace">
+              <thead>
+                <tr>
+                  <th data-i18n="thTime">시각</th>
+                  <th data-i18n="thWho">주체</th>
+                  <th data-i18n="thAction">액션</th>
+                  <th data-i18n="thBasis">판정 근거</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="traceBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>KR AX Cloud · AIDODO AI BPO</span>
+      <span class="muted" data-i18n="footMuted">승인 대기 → 담당자 판단 → TRACE 기록. AI가 실행하지 않은 일은 실행되지 않은 채로 남습니다.</span>
+      <div class="spacer"></div>
+      <span id="footApi" class="tiny muted"></span>
+    </div>
+  </footer>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ── 설정 ─────────────────────────────────────────
+  const DEFAULT_API = "https://b2b-aidodo-api.onrender.com";
+  const LS = { token: "krx.portal.token", api: "krx.portal.api", lang: "krx.portal.lang" };
+  const state = {
+    token: "",
+    api: DEFAULT_API,
+    lang: "ko",
+    view: "dash",
+    me: null,
+    work: [],
+    counts: {},
+    filters: { status: "awaiting_approval", module: "", q: "" },
+    selectedId: null,
+    detail: null,
+    ppr: [],
+    pprDraft: new Map(),
+    trace: [],
+    traceFilters: { action: "", actor_type: "", work_item_id: "" },
+    busy: false,
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ── 문구 (KO/EN) ─────────────────────────────────
+  const I18N = {
+    ko: {
+      brandSub: "고객사 포털 · AIDODO AI BPO",
+      loginTitle: "고객 포털 로그인",
+      loginLead: "운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.",
+      tokenLabel: "포털 토큰",
+      tokenHelp: "발급받은 토큰 전체를 붙여넣으세요. (pp_ 로 시작)",
+      loginBtn: "접속",
+      advSummary: "고급 · API 주소",
+      apiLabel: "API 주소",
+      loginNoteTitle: "운영자 발급 토큰으로 접속",
+      loginNoteBody: "데모용 가짜 데이터는 제공하지 않습니다. 체험·검증은 운영자가 임시 고객사를 만들어 발급한 토큰으로 진행합니다.",
+      loginNoteHelp: "토큰을 잃어버렸거나 재발급이 필요하면 KRSYS 담당자에게 요청하세요. 재발급 시 이전 토큰은 즉시 무효가 됩니다.",
+      loginFoot: "KR AX Cloud · AIDODO AI BPO — 승인선(PPR)과 판정 이력(TRACE)이 함께 남는 AI 운영 콘솔",
+      portalWord: "고객 포털",
+      logout: "로그아웃",
+      navDash: "대시보드", navInbox: "승인 대기함", navPpr: "PPR 승인선", navTrace: "TRACE 감사 로그",
+      sideFootTenant: "고객사", sideFootApi: "API", sideFootHome: "KR AX Cloud 홈 ↗",
+      dashTitle: "대시보드",
+      dashLead: "AI가 올려 둔 안건과 오늘의 처리 현황입니다. 승인선 이내 건은 AI가 초안까지 만들고, 넘는 건은 담당자 판단을 기다립니다.",
+      refresh: "새로고침", goInbox: "승인 대기함 열기",
+      statAwaiting: "승인 대기", statAwaitingSub: "담당자 판단이 필요한 건",
+      statToday: "오늘 처리", statTodaySub: "승인·반려·실행 완료",
+      statShadow: "Shadow Run", statShadowSub: "초안만 만들고 실행 보류",
+      statTotal: "전체 작업",
+      dashQueue: "승인 대기 최근 건",
+      inboxTitle: "승인 대기함",
+      inboxLead: "AI 초안과 PPR 보류 사유를 확인하고 원클릭으로 승인하거나, 사유를 적어 반려합니다. 모든 판단은 TRACE 에 남습니다.",
+      allModules: "전체 업무", searchPh: "요청 내용·접수번호 검색",
+      detailEmptyTitle: "작업을 선택하세요",
+      detailEmptyBody: "왼쪽 목록에서 건을 누르면 요청·AI 초안·판정 사유가 열립니다.",
+      pprTitle: "PPR 승인선",
+      pprLead: "업무별로 AI가 스스로 실행해도 되는 한도와, 사람이 반드시 봐야 하는 조건을 정합니다. 저장하면 즉시 다음 판정부터 적용되고 TRACE 에 남습니다.",
+      pprOrder: "판정 순서",
+      reset: "되돌리기", saveAll: "변경 사항 저장",
+      traceTitle: "TRACE 감사 로그",
+      traceLead: "누가(사람·AI·시스템) 언제 어떤 근거로 판정·승인했는지 시간순 전수 기록입니다. 수정·삭제 경로는 없습니다.",
+      allActions: "전체 액션", allActors: "전체 주체", actorHuman: "사람", actorAi: "AI", actorSystem: "시스템",
+      traceWorkPh: "작업 ID 로 좁히기", apply: "적용",
+      thTime: "시각", thWho: "주체", thAction: "액션", thBasis: "판정 근거",
+      footMuted: "승인 대기 → 담당자 판단 → TRACE 기록. AI가 실행하지 않은 일은 실행되지 않은 채로 남습니다.",
+      statusAll: "전체", statusAwaiting: "승인 대기", statusApproved: "승인됨", statusExecuted: "실행됨", statusRejected: "반려됨", statusAiDrafted: "AI 초안", statusQueued: "접수", statusFailed: "실패",
+      m_cs: "CS·1차 응대", m_outbound_call: "콜센터 정형 OB", m_b2b_trade: "무역·수출입", m_finance: "재무·정산", m_research: "리서치",
+      approve: "승인", reject: "반려", approveExecute: "승인하고 즉시 실행", approveNote: "승인 메모 (선택)", rejectReason: "반려 사유 (필수)",
+      request: "요청 내용", aiDraft: "AI 초안", pprBasis: "PPR 판정", traceHistory: "이 작업의 TRACE", meta: "상세",
+      noList: "조건에 맞는 작업이 없습니다", noListSub: "필터를 바꾸거나 새로고침해 보세요.",
+      noQueue: "지금 승인 대기 중인 건이 없습니다", noQueueSub: "AI가 승인선을 넘는 안건을 올리면 여기에 표시됩니다.",
+      limit: "자동 승인 한도", shadowRun: "Shadow Run (초안만 · 실행 보류)", forbidden: "금지 행동", humanNeed: "사람 승인 필수",
+      addForbid: "금지 행동 추가", module: "업무", channel: "채널", externalRef: "접수번호", createdAt: "접수", updatedAt: "갱신",
+      amount: "금액", action: "행동", status: "상태", saved: "저장했습니다", savedPpr: "PPR 승인선을 저장했습니다",
+      approvedMsg: "승인했습니다", rejectedMsg: "반려했습니다", confirmReject: "반려 처리", cancel: "취소",
+      needReason: "반려 사유를 입력하세요.", needToken: "포털 토큰을 입력하세요.",
+      unauthorized: "토큰이 유효하지 않거나 회수되었습니다. 다시 로그인하세요.",
+      apiOffline: "API 에 연결하지 못했습니다. 잠시 후 다시 시도하세요.",
+      apiChecking: "API 연결 확인 중…", apiOk: "API 정상", apiBad: "API 응답 이상",
+      noChanges: "변경된 내용이 없습니다.", loading: "불러오는 중…",
+      pprEmpty: "PPR 정책을 불러오지 못했습니다.",
+      traceEmpty: "기록이 없습니다.", allTrace: "전체 기록",
+      amountNone: "금액 없음", shadowTag: "SHADOW",
+      confirmApproveExecute: "승인하면 AI가 바로 실행합니다. 계속할까요?",
+      actor: "주체", basisCol: "판정 근거",
+      untitledWork: "(제목 없음)",
+      detailLoadFail: "작업 상세를 불러오지 못했습니다.",
+      loginExpired: "로그인이 만료되었습니다. 다시 로그인하세요.",
+      todayStats: "오늘 처리", traceTotalSuffix: "건 기록",
+      sessionHint: "이 탭에서만 유지됩니다 (탭을 닫으면 로그아웃).",
+      refreshed: "최신 상태로 새로고침했습니다.",
+    },
+    en: {
+      brandSub: "Customer Portal · AIDODO AI BPO",
+      loginTitle: "Customer portal sign-in",
+      loginLead: "Sign in with the tenant portal token issued by the operator. One token per company; this screen shows only your company's data.",
+      tokenLabel: "Portal token",
+      tokenHelp: "Paste the full token you received (starts with pp_).",
+      loginBtn: "Sign in",
+      advSummary: "Advanced · API endpoint",
+      apiLabel: "API endpoint",
+      loginNoteTitle: "Operator-issued token only",
+      loginNoteBody: "No demo data with fake records. Trials and verification use a token issued for a temporary tenant created by the operator.",
+      loginNoteHelp: "Lost the token or need a reissue? Ask your KRSYS contact. Reissuing invalidates the previous token immediately.",
+      loginFoot: "KR AX Cloud · AIDODO AI BPO — an AI operations console with approval lines (PPR) and a full decision trail (TRACE)",
+      portalWord: "Customer portal",
+      logout: "Sign out",
+      navDash: "Dashboard", navInbox: "Approvals", navPpr: "PPR approval lines", navTrace: "TRACE audit log",
+      sideFootTenant: "Tenant", sideFootApi: "API", sideFootHome: "KR AX Cloud home ↗",
+      dashTitle: "Dashboard",
+      dashLead: "Items the AI has queued for you, plus today's throughput. Within the approval line the AI drafts; beyond it, a person decides.",
+      refresh: "Refresh", goInbox: "Open approvals",
+      statAwaiting: "Awaiting approval", statAwaitingSub: "Needs a human decision",
+      statToday: "Processed today", statTodaySub: "Approved · rejected · executed",
+      statShadow: "Shadow Run", statShadowSub: "Drafts only, no execution",
+      statTotal: "All work items",
+      dashQueue: "Latest awaiting items",
+      inboxTitle: "Approvals",
+      inboxLead: "Review the AI draft and the PPR hold reason, then approve in one click or reject with a reason. Every decision is recorded in TRACE.",
+      allModules: "All modules", searchPh: "Search ref or content",
+      detailEmptyTitle: "Select an item",
+      detailEmptyBody: "Pick an item on the left to see the request, the AI draft and the hold reason.",
+      pprTitle: "PPR approval lines",
+      pprLead: "Set how far the AI may act on its own for each module and which conditions always need a person. Saving applies to the next decision and is recorded in TRACE.",
+      pprOrder: "Evaluation order",
+      reset: "Discard changes", saveAll: "Save changes",
+      traceTitle: "TRACE audit log",
+      traceLead: "An append-only, time-ordered record of who (human, AI, system) decided or approved what, and on which basis.",
+      allActions: "All actions", allActors: "All actors", actorHuman: "Human", actorAi: "AI", actorSystem: "System",
+      traceWorkPh: "Filter by work item ID", apply: "Apply",
+      thTime: "Time", thWho: "Actor", thAction: "Action", thBasis: "Basis",
+      footMuted: "Awaiting approval → human decision → TRACE. What the AI did not execute stays unexecuted.",
+      statusAll: "All", statusAwaiting: "Awaiting", statusApproved: "Approved", statusExecuted: "Executed", statusRejected: "Rejected", statusAiDrafted: "AI draft", statusQueued: "Queued", statusFailed: "Failed",
+      m_cs: "Customer service", m_outbound_call: "Structured outbound calls", m_b2b_trade: "Trade & export", m_finance: "Finance & settlement", m_research: "Research",
+      approve: "Approve", reject: "Reject", approveExecute: "Approve and execute now", approveNote: "Approval note (optional)", rejectReason: "Rejection reason (required)",
+      request: "Request", aiDraft: "AI draft", pprBasis: "PPR decision", traceHistory: "TRACE for this item", meta: "Details",
+      noList: "No items match", noListSub: "Change the filters or refresh.",
+      noQueue: "Nothing is awaiting approval", noQueueSub: "Items that exceed the approval line will appear here.",
+      limit: "Auto-approve limit", shadowRun: "Shadow Run (draft only, no execution)", forbidden: "Forbidden actions", humanNeed: "Human approval required",
+      addForbid: "Add forbidden action", module: "Module", channel: "Channel", externalRef: "Reference", createdAt: "Created", updatedAt: "Updated",
+      amount: "Amount", action: "Action", status: "Status", saved: "Saved", savedPpr: "Approval lines saved",
+      approvedMsg: "Approved", rejectedMsg: "Rejected", confirmReject: "Reject item", cancel: "Cancel",
+      needReason: "Enter a rejection reason.", needToken: "Enter your portal token.",
+      unauthorized: "Your token is invalid or revoked. Please sign in again.",
+      apiOffline: "Could not reach the API. Try again in a moment.",
+      apiChecking: "Checking API…", apiOk: "API healthy", apiBad: "API degraded",
+      noChanges: "Nothing changed.", loading: "Loading…",
+      pprEmpty: "Could not load PPR policies.",
+      traceEmpty: "No records.", allTrace: "All records",
+      amountNone: "No amount", shadowTag: "SHADOW",
+      confirmApproveExecute: "Approving will let the AI execute right away. Continue?",
+      actor: "Actor", basisCol: "Basis",
+      untitledWork: "(untitled)",
+      detailLoadFail: "Could not load the item.",
+      loginExpired: "Session expired. Please sign in again.",
+      todayStats: "Processed today", traceTotalSuffix: "records",
+      sessionHint: "Kept for this tab only (closing the tab signs you out).",
+      refreshed: "Refreshed.",
+    },
+  };
+  const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.ko[key] || key;
+
+  // ── 포맷 ─────────────────────────────────────────
+  const region = () => (state.me?.tenant?.region === "GLOBAL" ? "UTC" : "Asia/Seoul");
+  function fmtTime(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString(state.lang === "ko" ? "ko-KR" : "en-US", {
+        timeZone: region(), month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false,
+      });
+    } catch { return iso; }
+  }
+  function fmtAmount(n, cur) {
+    if (n === null || n === undefined || n === "") return t("amountNone");
+    const num = Number(n);
+    if (!Number.isFinite(num)) return String(n);
+    try {
+      return new Intl.NumberFormat(state.lang === "ko" ? "ko-KR" : "en-US", { style: "currency", currency: cur || "KRW", maximumFractionDigits: 0 }).format(num);
+    } catch { return `${num.toLocaleString()} ${cur || ""}`.trim(); }
+  }
+  const statusLabel = (s) => ({
+    awaiting_approval: t("statusAwaiting"), approved: t("statusApproved"), executed: t("statusExecuted"),
+    rejected: t("statusRejected"), ai_drafted: t("statusAiDrafted"), queued: t("statusQueued"), failed: t("statusFailed"),
+  }[s] || s);
+  const moduleLabel = (m) => t(`m_${m}`) || m;
+
+  // ── API ──────────────────────────────────────────
+  class ApiError extends Error {
+    constructor(status, body) { super(body?.error || `http_${status}`); this.status = status; this.body = body; }
+  }
+  async function api(path, { method = "GET", body } = {}) {
+    const res = await fetch(`${state.api}${path}`, {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        "X-Portal-Token": state.token,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      cache: "no-store",
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+    if (!res.ok) {
+      if (res.status === 401) handleUnauthorized();
+      throw new ApiError(res.status, data);
+    }
+    return data;
+  }
+  function handleUnauthorized() {
+    state.token = "";
+    sessionStorage.removeItem(LS.token);
+    showLogin(t("unauthorized"));
+  }
+
+  // ── 토스트 / 알림 ─────────────────────────────────
+  let toastTimer = null;
+  function toast(msg, isErr = false) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.className = `toast show${isErr ? " err" : ""}`;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = "toast"; }, 3200);
+  }
+  function pageAlert(msg, kind = "err") {
+    const el = $("#alertBox");
+    if (!msg) { el.className = "alert"; el.textContent = ""; return; }
+    el.className = `alert show ${kind}`;
+    el.textContent = msg;
+    if (kind !== "err") setTimeout(() => { if (el.textContent === msg) el.className = "alert"; }, 4000);
+  }
+
+  // ── 로그인 ───────────────────────────────────────
+  function showLogin(msg) {
+    $("#app").classList.add("hidden");
+    $("#login").classList.remove("hidden");
+    $("#loginAlert").className = msg ? "alert err show" : "alert err";
+    $("#loginAlert").textContent = msg || "";
+    $("#tokenInput").value = "";
+    $("#tokenInput").focus();
+  }
+  function showApp() {
+    $("#login").classList.add("hidden");
+    $("#app").classList.remove("hidden");
+    const tenant = state.me?.tenant;
+    if (tenant) {
+      $("#tenantName").textContent = tenant.name || tenant.slug;
+      $("#sideSlug").textContent = tenant.slug;
+      $("#planPill").textContent = `${tenant.plan} · ${tenant.currency}`;
+      $("#sideApi").textContent = state.api.replace(/^https?:\/\//, "");
+      $("#footApi").textContent = `${state.api.replace(/^https?:\/\//, "")} · ${tenant.portal?.hint || ""}`;
+      const issued = tenant.portal?.issued_at ? `${t("createdAt")} ${fmtTime(tenant.portal.issued_at)}` : "";
+      $("#sideIssued").textContent = issued;
+    }
+  }
+
+  async function checkApi() {
+    const dot = $("#apiDot"), text = $("#apiText");
+    dot.className = "dot"; text.textContent = t("apiChecking");
+    try {
+      const res = await fetch(`${state.api}/v1/platform/health`, { cache: "no-store" });
+      const body = await res.json().catch(() => null);
+      if (res.ok && body?.ok) { dot.className = "dot ok"; text.textContent = t("apiOk"); }
+      else { dot.className = "dot warn"; text.textContent = t("apiBad"); }
+    } catch {
+      dot.className = "dot err"; text.textContent = t("apiOffline");
+    }
+  }
+
+  async function doLogin(token) {
+    state.token = token;
+    $("#loginBtn").disabled = true;
+    $("#loginBtn").textContent = t("loading");
+    try {
+      const me = await api("/v1/portal/me");
+      state.me = me;
+      sessionStorage.setItem(LS.token, token);
+      showApp();
+      setView("dash");
+      renderAll();
+      await Promise.all([loadWork(), loadPpr()]);
+    } catch (err) {
+      state.token = "";
+      sessionStorage.removeItem(LS.token);
+      const msg = err.status === 401 ? t("unauthorized") : err.status === 403 ? (err.body?.error || t("unauthorized")) : t("apiOffline");
+      showLogin(msg);
+    } finally {
+      $("#loginBtn").disabled = false;
+      $("#loginBtn").textContent = t("loginBtn");
+    }
+  }
+
+  // ── 보기 전환 ────────────────────────────────────
+  function setView(view) {
+    state.view = view;
+    $$(".nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
+    ["dash", "inbox", "ppr", "trace"].forEach((v) => {
+      $(`#view-${v}`).classList.toggle("hidden", v !== view);
+    });
+    pageAlert("");
+    if (view === "trace") loadTrace();
+    if (view === "ppr" && !state.ppr.length) loadPpr();
+  }
+
+  // ── 데이터 로드 ───────────────────────────────────
+  async function loadMe() {
+    state.me = await api("/v1/portal/me");
+    renderStats();
+    renderNav();
+  }
+  async function loadWork() {
+    const qs = new URLSearchParams({ limit: "200" });
+    if (state.filters.module) qs.set("module", state.filters.module);
+    if (state.filters.q) qs.set("q", state.filters.q);
+    const data = await api(`/v1/portal/me/work?${qs}`);
+    state.work = data.work || [];
+    state.counts = data.counts || {};
+    state.me.stats.work_total = state.counts.all ?? state.work.length;
+    if (state.counts.awaiting_approval !== undefined) state.me.stats.awaiting_approval = state.counts.awaiting_approval;
+    renderStats();
+    renderNav();
+    renderInbox();
+    renderDashQueue();
+  }
+  async function loadPpr() {
+    const data = await api("/v1/portal/me/ppr");
+    state.ppr = data.ppr || [];
+    state.pprDraft = new Map(state.ppr.map((p) => [p.module, { ...p }]));
+    renderPpr();
+  }
+  async function loadTrace() {
+    const qs = new URLSearchParams({ limit: "200" });
+    if (state.traceFilters.action) qs.set("action", state.traceFilters.action);
+    if (state.traceFilters.actor_type) qs.set("actor_type", state.traceFilters.actor_type);
+    if (state.traceFilters.work_item_id) qs.set("work_item_id", state.traceFilters.work_item_id);
+    try {
+      const data = await api(`/v1/portal/me/trace?${qs}`);
+      state.trace = data.trace || [];
+      renderTrace();
+    } catch (err) { pageAlert(err.message); }
+  }
+
+  // ── 렌더: 공통 ────────────────────────────────────
+  function renderAll() {
+    renderStats(); renderNav(); renderDashQueue(); renderInbox(); renderTraceFilters(); renderPpr();
+  }
+  function renderStats() {
+    const s = state.me?.stats || {};
+    $("#stAwaiting").textContent = s.awaiting_approval ?? "—";
+    $("#stToday").textContent = s.processed_today ?? "—";
+    $("#stShadow").textContent = s.shadow_run ?? "—";
+    $("#stTotal").textContent = s.work_total ?? "—";
+    $("#stTraceSub").textContent = `${s.trace_total ?? 0} ${t("traceTotalSuffix")} · PPR ${s.ppr_modules ?? 0}`;
+    $("#dashUpdated").textContent = new Date().toLocaleTimeString(state.lang === "ko" ? "ko-KR" : "en-US", { hour: "2-digit", minute: "2-digit" });
+  }
+  function renderNav() {
+    const n = state.me?.stats?.awaiting_approval ?? 0;
+    const a = $("#navCountInbox"), d = $("#navCountDash");
+    a.textContent = n; a.classList.toggle("zero", !n);
+    d.textContent = n; d.classList.toggle("zero", !n);
+  }
+
+  // ── 렌더: 작업 행 ─────────────────────────────────
+  function workTitle(w) {
+    const p = w.payload || {};
+    return p.subject || p.title || p.text || p.message || p.question || w.external_ref || t("untitledWork");
+  }
+  function workRow(w, opts = {}) {
+    const p = w.payload || {};
+    const cur = state.me?.tenant?.currency || "KRW";
+    const amount = p.amount !== undefined && p.amount !== null ? fmtAmount(p.amount, p.currency || cur) : "";
+    const basis = w.decision?.basis || "";
+    const showBasis = w.status === "awaiting_approval" && basis;
+    return `
+      <div class="work-row${opts.selected ? " sel" : ""}" data-work="${esc(w.id)}" tabindex="0" role="button">
+        <div>
+          <div class="wr-top">
+            <span class="m-badge">${esc(moduleLabel(w.module))}</span>
+            <span class="wr-title">${esc(workTitle(w))}</span>
+            ${w.shadow_run ? `<span class="shadow-flag">${esc(t("shadowTag"))}</span>` : ""}
+          </div>
+          <div class="wr-sub">
+            ${w.external_ref ? `<span>${esc(w.external_ref)}</span>` : ""}
+            <span>${esc(t("createdAt"))} ${esc(fmtTime(w.created_at))}</span>
+            ${p.action ? `<span>${esc(t("action"))}: <code>${esc(p.action)}</code></span>` : ""}
+          </div>
+          ${showBasis ? `<div class="wr-basis"><span>${esc(basis)}</span></div>` : ""}
+        </div>
+        <div class="wr-right">
+          <span class="badge b-${esc(w.status)}">${esc(statusLabel(w.status))}</span>
+          ${amount ? `<span class="amount small">${esc(amount)}</span>` : ""}
+        </div>
+      </div>`;
+  }
+  function bindWorkRows(root, goInbox = false) {
+    $$("[data-work]", root).forEach((el) => {
+      const open = () => {
+        if (goInbox) {
+          state.filters.status = "";
+          setView("inbox");
+          renderInbox();
+        }
+        openDetail(el.dataset.work);
+      };
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+  }
+
+  // ── 렌더: 대시보드 ────────────────────────────────
+  function renderDashQueue() {
+    const list = state.work.filter((w) => w.status === "awaiting_approval").slice(0, 5);
+    const box = $("#dashQueueList");
+    if (!list.length) {
+      box.innerHTML = `<div class="empty"><b>${esc(t("noQueue"))}</b><span>${esc(t("noQueueSub"))}</span></div>`;
+      return;
+    }
+    box.innerHTML = list.map((w) => workRow(w, { selected: w.id === state.selectedId })).join("");
+    bindWorkRows(box, true);
+  }
+
+  // ── 렌더: 승인 대기함 ─────────────────────────────
+  const STATUS_ORDER = ["awaiting_approval", "approved", "executed", "rejected", "ai_drafted", "queued"];
+  function renderInbox() {
+    // 상태 칩
+    const chips = [];
+    const total = state.counts.all ?? 0;
+    chips.push({ key: "", label: t("statusAll"), n: total });
+    STATUS_ORDER.forEach((s) => {
+      if (state.counts[s]) chips.push({ key: s, label: statusLabel(s), n: state.counts[s] });
+    });
+    $("#statusChips").innerHTML = chips.map((c) =>
+      `<button class="chip${state.filters.status === c.key ? " on" : ""}" data-status="${esc(c.key)}" type="button">${esc(c.label)}<span class="n">${c.n}</span></button>`,
+    ).join("");
+    $$("#statusChips .chip").forEach((el) => el.addEventListener("click", () => {
+      state.filters.status = el.dataset.status;
+      renderInbox();
+    }));
+
+    // 모듈 필터
+    const modSel = $("#moduleFilter");
+    if (!modSel.dataset.ready) {
+      modSel.innerHTML = `<option value="">${esc(t("allModules"))}</option>` +
+        (state.me?.modules || []).map((m) => `<option value="${esc(m.key)}">${esc(moduleLabel(m.key))}</option>`).join("");
+      modSel.dataset.ready = "1";
+      modSel.addEventListener("change", () => { state.filters.module = modSel.value; loadWork(); });
+    }
+
+    // 목록
+    let items = state.work;
+    if (state.filters.status) items = items.filter((w) => w.status === state.filters.status);
+    items = items.slice(0, 200);
+    $("#listTitle").textContent = state.filters.status ? statusLabel(state.filters.status) : t("statusAll");
+    $("#listCount").textContent = `${items.length}`;
+    const box = $("#workList");
+    if (!items.length) {
+      box.innerHTML = `<div class="empty"><b>${esc(t("noList"))}</b><span>${esc(t("noListSub"))}</span></div>`;
+      return;
+    }
+    box.innerHTML = items.map((w) => workRow(w, { selected: w.id === state.selectedId })).join("");
+    bindWorkRows(box);
+  }
+
+  // ── 상세 ─────────────────────────────────────────
+  async function openDetail(id) {
+    state.selectedId = id;
+    $$("#workList .work-row").forEach((el) => el.classList.toggle("sel", el.dataset.work === id));
+    $$("#dashQueueList .work-row").forEach((el) => el.classList.toggle("sel", el.dataset.work === id));
+    $("#detailEmpty").classList.add("hidden");
+    $("#detailBody").classList.remove("hidden");
+    $("#detailBody").innerHTML = `<div class="panel-body"><div class="skeleton" style="width:60%"></div><div class="skeleton" style="width:90%;margin-top:10px"></div><div class="skeleton" style="width:75%;margin-top:10px"></div></div>`;
+    try {
+      const data = await api(`/v1/portal/me/work/${encodeURIComponent(id)}`);
+      state.detail = data;
+      renderDetail(data);
+    } catch (err) {
+      $("#detailBody").innerHTML = `<div class="panel-body"><div class="alert show err">${esc(t("detailLoadFail"))}</div></div>`;
+    }
+  }
+
+  function renderDetail({ work: w, trace }) {
+    const p = w.payload || {};
+    const cur = state.me?.tenant?.currency || "KRW";
+    const holdLog = (trace || []).find((l) => l.action === "work.awaiting_approval" || l.action === "ppr.rejected");
+    const basis = holdLog?.decision_basis || w.decision?.basis || "";
+    const amount = p.amount !== undefined && p.amount !== null ? fmtAmount(p.amount, p.currency || cur) : null;
+    const canAct = w.status === "awaiting_approval";
+    const draftText = w.ai_draft ? JSON.stringify(w.ai_draft, null, 2) : "";
+
+    $("#detailBody").innerHTML = `
+      <div class="panel-head">
+        <h3 style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(workTitle(w))}</h3>
+        <div class="spacer"></div>
+        <span class="badge b-${esc(w.status)}">${esc(statusLabel(w.status))}</span>
+      </div>
+      <div class="panel-body">
+        <dl class="kv">
+          <dt>${esc(t("module"))}</dt><dd>${esc(moduleLabel(w.module))} <span class="tiny muted">(${esc(w.module)})</span></dd>
+          <dt>${esc(t("status"))}</dt><dd>${esc(statusLabel(w.status))}${w.shadow_run ? ` · <span class="shadow-flag">${esc(t("shadowTag"))}</span>` : ""}</dd>
+          ${w.external_ref ? `<dt>${esc(t("externalRef"))}</dt><dd><code>${esc(w.external_ref)}</code></dd>` : ""}
+          <dt>${esc(t("channel"))}</dt><dd>${esc(w.channel || "api")}</dd>
+          ${amount ? `<dt>${esc(t("amount"))}</dt><dd class="amount">${esc(amount)}</dd>` : ""}
+          ${p.action ? `<dt>${esc(t("action"))}</dt><dd><code>${esc(p.action)}</code></dd>` : ""}
+          <dt>${esc(t("createdAt"))}</dt><dd>${esc(fmtTime(w.created_at))}</dd>
+          <dt>${esc(t("updatedAt"))}</dt><dd>${esc(fmtTime(w.updated_at))}</dd>
+        </dl>
+
+        <div class="section-label">${esc(t("pprBasis"))}</div>
+        ${basis ? `<div class="wr-basis" style="margin:0"><span>${esc(basis)}</span></div>` : `<div class="muted small">—</div>`}
+
+        <div class="section-label">${esc(t("request"))}</div>
+        <pre class="code">${esc(JSON.stringify(p, null, 2))}</pre>
+
+        ${draftText ? `<div class="section-label">${esc(t("aiDraft"))}</div><div class="draft">${esc(draftText)}</div>` : ""}
+
+        ${canAct ? `
+          <div class="note-box">
+            <label class="tiny muted" for="approveNote">${esc(t("approveNote"))}</label>
+            <input class="input" id="approveNote" style="margin-top:5px" maxlength="500">
+          </div>
+          <label class="check"><input type="checkbox" id="executeNow"> ${esc(t("approveExecute"))}</label>
+          <div class="actions-row">
+            <button class="btn btn-ok" id="btnApprove" type="button">${esc(t("approve"))}</button>
+            <button class="btn btn-danger" id="btnReject" type="button">${esc(t("reject"))}</button>
+          </div>
+        ` : ""}
+
+        <div class="section-label">${esc(t("traceHistory"))}</div>
+        <div class="tiny">
+          ${(trace || []).length ? (trace || []).map((l) => `
+            <div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line-2)">
+              <span class="t-time">${esc(fmtTime(l.created_at))}</span>
+              <span class="who ${esc(l.actor_type)}">${esc(l.actor_type === "ai" ? t("actorAi") : l.actor_type === "system" ? t("actorSystem") : t("actorHuman"))}</span>
+              <span class="act">${esc(l.action)}</span>
+            </div>
+            <div class="muted" style="padding:0 0 8px 0">${esc(l.decision_basis || "")}</div>`).join("")
+            : `<span class="muted">${esc(t("traceEmpty"))}</span>`}
+        </div>
+      </div>`;
+
+    if (canAct) {
+      $("#btnApprove").addEventListener("click", () => approveWork(w));
+      $("#btnReject").addEventListener("click", () => openRejectModal(w));
+    }
+  }
+
+  async function approveWork(w) {
+    const note = $("#approveNote")?.value?.trim() || "";
+    const execute = Boolean($("#executeNow")?.checked);
+    if (execute && !confirm(t("confirmApproveExecute"))) return;
+    $("#btnApprove").disabled = true;
+    try {
+      await api(`/v1/portal/me/work/${encodeURIComponent(w.id)}/approve`, { method: "POST", body: { note, execute } });
+      toast(t("approvedMsg"));
+      await Promise.all([loadWork(), loadMe(), loadTrace().catch(() => {})]);
+      await openDetail(w.id);
+    } catch (err) {
+      pageAlert(err.status === 409 ? (err.body?.detail || err.message) : err.message);
+    } finally {
+      const b = $("#btnApprove"); if (b) b.disabled = false;
+    }
+  }
+
+  function openRejectModal(w) {
+    const root = $("#modalRoot");
+    root.innerHTML = `
+      <div class="overlay" role="dialog" aria-modal="true" aria-labelledby="rejectTitle">
+        <div class="modal">
+          <div class="modal-head"><h3 id="rejectTitle">${esc(t("confirmReject"))}</h3><div style="flex:1"></div><span class="m-badge">${esc(moduleLabel(w.module))}</span></div>
+          <div class="modal-body">
+            <div class="tiny muted" style="margin-bottom:10px">${esc(workTitle(w))}</div>
+            <label class="tiny muted" for="rejectReason">${esc(t("rejectReason"))}</label>
+            <textarea class="input" id="rejectReason" rows="4" style="margin-top:6px" maxlength="1000"></textarea>
+            <div class="alert err" id="rejectErr" style="margin:10px 0 0"></div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" id="rejectCancel" type="button">${esc(t("cancel"))}</button>
+            <button class="btn btn-danger" id="rejectGo" type="button">${esc(t("reject"))}</button>
+          </div>
+        </div>
+      </div>`;
+    const close = () => { root.innerHTML = ""; };
+    $("#rejectCancel").addEventListener("click", close);
+    $("#rejectReason").focus();
+    $("#rejectGo").addEventListener("click", async () => {
+      const reason = $("#rejectReason").value.trim();
+      if (!reason) { $("#rejectErr").className = "alert err show"; $("#rejectErr").textContent = t("needReason"); return; }
+      $("#rejectGo").disabled = true;
+      try {
+        await api(`/v1/portal/me/work/${encodeURIComponent(w.id)}/reject`, { method: "POST", body: { reason } });
+        close();
+        toast(t("rejectedMsg"));
+        await Promise.all([loadWork(), loadMe()]);
+        await openDetail(w.id);
+        loadTrace().catch(() => {});
+      } catch (err) {
+        $("#rejectErr").className = "alert err show";
+        $("#rejectErr").textContent = err.body?.detail || err.message;
+        $("#rejectGo").disabled = false;
+      }
+    });
+  }
+
+  // ── PPR ──────────────────────────────────────────
+  function renderPpr() {
+    const grid = $("#pprGrid");
+    const cur = state.me?.tenant?.currency || "KRW";
+    if (!state.ppr.length) {
+      grid.innerHTML = `<div class="panel"><div class="empty"><b>${esc(t("pprEmpty"))}</b></div></div>`;
+      return;
+    }
+    grid.innerHTML = state.ppr.map((p) => {
+      const d = state.pprDraft.get(p.module) || { ...p };
+      const human = d.require_human_approval || {};
+      const actions = Array.isArray(human.actions) ? human.actions : [];
+      const keywords = Array.isArray(human.keywords) ? human.keywords : [];
+      const forbidden = Array.isArray(d.forbidden_actions) ? d.forbidden_actions : [];
+      return `
+        <div class="ppr-card" data-module="${esc(p.module)}">
+          <div class="ppr-head">
+            <h4>${esc(moduleLabel(p.module))}</h4>
+            <span class="key">${esc(p.module)}</span>
+            <div style="flex:1"></div>
+            ${human.always ? `<span class="badge b-awaiting">${esc(t("humanNeed"))}</span>` : ""}
+          </div>
+          <div>
+            <div class="tiny muted" style="margin-bottom:5px">${esc(t("limit"))}</div>
+            <div class="limit-row">
+              <input class="input" type="number" min="0" step="1000" inputmode="numeric" data-limit value="${esc(d.auto_approve_limit ?? 0)}">
+              <span class="cur">${esc(cur)}</span>
+            </div>
+          </div>
+          <div class="switch">
+            <button class="sw${d.shadow_run ? " on" : ""}" type="button" data-shadow aria-pressed="${d.shadow_run ? "true" : "false"}"></button>
+            <span>${esc(t("shadowRun"))}</span>
+          </div>
+          <div>
+            <div class="tiny muted" style="margin-bottom:6px">${esc(t("forbidden"))}</div>
+            <div class="forbid" data-forbid>${forbidden.map((f) => `
+              <span class="fb">${esc(f)}<button type="button" data-del="${esc(f)}" aria-label="remove">×</button></span>`).join("")}
+            </div>
+            <div class="add-forbid">
+              <input class="input" data-newforbid placeholder="${esc(t("addForbid"))}" maxlength="60">
+              <button class="btn btn-ghost btn-sm" type="button" data-add>+</button>
+            </div>
+          </div>
+          <div class="human-list">
+            <span><b>${esc(t("humanNeed"))}</b>${actions.map((a) => `<code>${esc(a)}</code>`).join(" ")} ${keywords.map((k) => `<code>${esc(k)}</code>`).join(" ")}${!actions.length && !keywords.length ? "—" : ""}</span>
+          </div>
+        </div>`;
+    }).join("");
+
+    $$("#pprGrid .ppr-card").forEach((card) => {
+      const module = card.dataset.module;
+      const limitEl = $("[data-limit]", card);
+      const sw = $("[data-shadow]", card);
+      limitEl.addEventListener("input", () => {
+        const d = state.pprDraft.get(module);
+        d.auto_approve_limit = Number(limitEl.value || 0);
+        card.classList.add("dirty");
+      });
+      sw.addEventListener("click", () => {
+        const d = state.pprDraft.get(module);
+        d.shadow_run = !d.shadow_run;
+        sw.classList.toggle("on", d.shadow_run);
+        sw.setAttribute("aria-pressed", String(d.shadow_run));
+        card.classList.add("dirty");
+      });
+      const addInput = $("[data-newforbid]", card);
+      const addForbid = () => {
+        const v = addInput.value.trim();
+        if (!v) return;
+        const d = state.pprDraft.get(module);
+        d.forbidden_actions = Array.from(new Set([...(d.forbidden_actions || []), v]));
+        addInput.value = "";
+        card.classList.add("dirty");
+        renderPprCardForbidden(card, module);
+      };
+      $("[data-add]", card).addEventListener("click", addForbid);
+      addInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addForbid(); } });
+      card.addEventListener("click", (e) => {
+        const del = e.target.closest("[data-del]");
+        if (!del) return;
+        const d = state.pprDraft.get(module);
+        d.forbidden_actions = (d.forbidden_actions || []).filter((f) => f !== del.dataset.del);
+        card.classList.add("dirty");
+        renderPprCardForbidden(card, module);
+      });
+    });
+  }
+  function renderPprCardForbidden(card, module) {
+    const d = state.pprDraft.get(module);
+    const box = $("[data-forbid]", card);
+    box.innerHTML = (d.forbidden_actions || []).map((f) => `
+      <span class="fb">${esc(f)}<button type="button" data-del="${esc(f)}" aria-label="remove">×</button></span>`).join("");
+  }
+
+  async function savePpr() {
+    const changed = [];
+    for (const [module, d] of state.pprDraft.entries()) {
+      const orig = state.ppr.find((p) => p.module === module);
+      if (!orig) continue;
+      const patch = {};
+      if (Number(d.auto_approve_limit) !== Number(orig.auto_approve_limit)) patch.auto_approve_limit = Number(d.auto_approve_limit);
+      if (Boolean(d.shadow_run) !== Boolean(orig.shadow_run)) patch.shadow_run = Boolean(d.shadow_run);
+      const a = JSON.stringify(d.forbidden_actions || []);
+      const b = JSON.stringify(orig.forbidden_actions || []);
+      if (a !== b) patch.forbidden_actions = d.forbidden_actions;
+      if (Object.keys(patch).length) changed.push({ module, ...patch });
+    }
+    if (!changed.length) { toast(t("noChanges")); return; }
+    $("#pprSave").disabled = true;
+    try {
+      await api("/v1/portal/me/ppr", { method: "PUT", body: { policies: changed } });
+      toast(t("savedPpr"));
+      await Promise.all([loadPpr(), loadMe()]);
+      loadTrace().catch(() => {});
+    } catch (err) {
+      const fields = err.body?.fields ? JSON.stringify(err.body.fields) : "";
+      pageAlert(`${err.body?.detail || err.message} ${fields}`);
+    } finally {
+      $("#pprSave").disabled = false;
+    }
+  }
+
+  // ── TRACE ────────────────────────────────────────
+  const KNOWN_ACTIONS = [
+    "tenant.created", "portal.token_issued", "portal.token_revoked", "ppr.updated", "ppr.rejected",
+    "work.ai_drafted", "work.awaiting_approval", "work.approved", "work.rejected", "work.executed",
+  ];
+  function renderTraceFilters() {
+    const sel = $("#traceAction");
+    if (sel.dataset.ready) return;
+    const actions = Array.from(new Set([...KNOWN_ACTIONS, ...state.trace.map((l) => l.action)]));
+    sel.innerHTML = `<option value="">${esc(t("allActions"))}</option>` + actions.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+    sel.dataset.ready = "1";
+  }
+  function renderTrace() {
+    renderTraceFilters();
+    const body = $("#traceBody");
+    $("#traceCount").textContent = `${state.trace.length}`;
+    if (!state.trace.length) {
+      body.innerHTML = `<tr><td colspan="5"><div class="empty"><b>${esc(t("traceEmpty"))}</b></div></td></tr>`;
+      return;
+    }
+    body.innerHTML = state.trace.map((l, i) => `
+      <tr>
+        <td class="t-time">${esc(fmtTime(l.created_at))}</td>
+        <td><span class="who ${esc(l.actor_type)}">${esc(l.actor_type === "ai" ? t("actorAi") : l.actor_type === "system" ? t("actorSystem") : t("actorHuman"))}</span>
+          <div class="tiny muted" style="margin-top:3px">${esc(l.actor_id || "—")}</div></td>
+        <td><span class="act">${esc(l.action)}</span>
+          ${l.work_item_id ? `<div class="tiny muted" style="margin-top:3px" title="${esc(l.work_item_id)}">${esc(String(l.work_item_id).slice(0, 8))}…</div>` : ""}</td>
+        <td>${esc(l.decision_basis || "—")}
+          ${l.before_state || l.after_state ? `<div><button class="expand" type="button" data-expand="${i}">JSON</button></div>` : ""}</td>
+        <td></td>
+      </tr>
+      <tr class="detail-row hidden" data-detail="${i}">
+        <td colspan="5"><pre class="code">${esc(JSON.stringify({ before: l.before_state, after: l.after_state }, null, 2))}</pre></td>
+      </tr>`).join("");
+    $$("#traceBody [data-expand]").forEach((btn) => btn.addEventListener("click", () => {
+      const row = $(`#traceBody [data-detail="${btn.dataset.expand}"]`);
+      row.classList.toggle("hidden");
+    }));
+  }
+
+  // ── 언어 ─────────────────────────────────────────
+  function applyLang(lang) {
+    state.lang = lang;
+    localStorage.setItem(LS.lang, lang);
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+    $$("[data-i18n-ph]").forEach((el) => {
+      const val = t(el.dataset.i18nPh);
+      if (val) el.setAttribute("placeholder", val);
+    });
+    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    if (state.me) {
+      renderAll();
+      if (state.selectedId && state.detail) renderDetail(state.detail);
+    }
+  }
+
+  // ── 이벤트 ───────────────────────────────────────
+  $("#loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const token = $("#tokenInput").value.trim();
+    if (!token) {
+      $("#loginAlert").className = "alert err show";
+      $("#loginAlert").textContent = t("needToken");
+      return;
+    }
+    const apiUrl = $("#apiInput").value.trim().replace(/\/+$/, "");
+    if (apiUrl) {
+      state.api = apiUrl;
+      localStorage.setItem(LS.api, apiUrl);
+      checkApi();
+    }
+    doLogin(token);
+  });
+
+  $("#apiInput").addEventListener("change", () => {
+    const v = $("#apiInput").value.trim().replace(/\/+$/, "");
+    if (!v) return;
+    state.api = v;
+    localStorage.setItem(LS.api, v);
+    checkApi();
+  });
+
+  $("#logoutBtn").addEventListener("click", () => {
+    state.token = "";
+    state.me = null;
+    state.work = [];
+    state.detail = null;
+    state.selectedId = null;
+    sessionStorage.removeItem(LS.token);
+    showLogin("");
+  });
+
+  $$("[data-view]").forEach((el) => el.addEventListener("click", (e) => {
+    const view = el.dataset.view;
+    if (!view) return;
+    e.preventDefault();
+    if (view === "inbox" && state.filters.status === "" ) state.filters.status = "awaiting_approval";
+    setView(view);
+    if (view === "inbox") renderInbox();
+  }));
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  $("#dashRefresh").addEventListener("click", async () => {
+    try { await loadMe(); await loadWork(); toast(t("refreshed")); } catch (err) { pageAlert(err.message); }
+  });
+  $("#inboxRefresh").addEventListener("click", () => loadWork().catch((err) => pageAlert(err.message)));
+  $("#traceRefresh").addEventListener("click", () => loadTrace());
+  $("#traceApply").addEventListener("click", () => {
+    state.traceFilters.action = $("#traceAction").value;
+    state.traceFilters.actor_type = $("#traceActor").value;
+    state.traceFilters.work_item_id = $("#traceWork").value.trim();
+    loadTrace();
+  });
+  $("#searchInput").addEventListener("input", debounce(() => {
+    state.filters.q = $("#searchInput").value.trim();
+    loadWork().catch((err) => pageAlert(err.message));
+  }, 350));
+  $("#pprSave").addEventListener("click", savePpr);
+  $("#pprReset").addEventListener("click", () => { loadPpr().then(() => toast(t("noChanges"))).catch((err) => pageAlert(err.message)); });
+
+  function debounce(fn, ms) {
+    let h = null;
+    return (...args) => { clearTimeout(h); h = setTimeout(() => fn(...args), ms); };
+  }
+
+  // ── 시작 ─────────────────────────────────────────
+  (function boot() {
+    state.lang = localStorage.getItem(LS.lang) || "ko";
+    const savedApi = localStorage.getItem(LS.api);
+    if (savedApi) state.api = savedApi;
+    $("#apiInput").value = state.api;
+    applyLang(state.lang);
+    checkApi();
+
+    const saved = sessionStorage.getItem(LS.token);
+    if (saved) doLogin(saved);
+    else $("#tokenInput").focus();
+  })();
+})();
+</script>
+</body>
+</html>
