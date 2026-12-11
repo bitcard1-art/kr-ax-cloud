@@ -3,8 +3,8 @@
    [data-i18n] key. Loaded before ax.js. */
 window.AX_EN = {
   /* meta */
-  metaTitle: "KR AX Cloud — Cloud AX SaaS for Korean SMEs | KRSYS Inc.",
-  metaDesc: "A cloud AX SaaS for Korean SMEs: repetitive inbound work, transactions and call-centre handling run on their own, inside the company's own rules — without cutting staff. AI executes, a person approves. KRSYS Inc., founder & chairman Youngdo Lee.",
+  metaTitle: "KR AX Cloud — Cloud AX SaaS for Korean and Global SMEs | KRSYS Inc.",
+  metaDesc: "A cloud AX SaaS for Korean and global SMEs: repetitive inbound work, transactions and call-centre handling run on their own, inside the company's own rules — without cutting staff. AI executes, a person approves. KRSYS Inc., founder & chairman Youngdo Lee.",
 
   /* header */
   navWhy: "Why",
@@ -18,9 +18,9 @@ window.AX_EN = {
   navCta: "Talk to us",
 
   /* hero */
-  heroEyebrow: "KRSYS Inc. · Cloud AX SaaS for Korean SMEs",
+  heroEyebrow: "KRSYS Inc. · Cloud AX SaaS for Korean and global SMEs",
   heroH: "Without cutting staff,<br>repetitive work, transactions<br>and the call centre<br><em>run on their own</em>",
-  heroLead: "KR AX Cloud runs on the <strong>same infrastructure</strong> as KRSYS's enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center), delivered to each customer in a dedicated tenant with its own permissions. <strong>AI executes. A person approves.</strong>",
+  heroLead: "KR AX Cloud runs on the <strong>same infrastructure</strong> as KRSYS's enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center), delivered to each customer in a dedicated tenant with its own permissions. <strong>AI executes. A person approves.</strong> Companies outside Korea can adopt the same product through English/Korean intake open 24 hours and remote onboarding.",
   btnInquiry: "Start an inquiry",
   btnPanc: "Ask through the PANC card ↗",
   btnPilot: "See the 4-week pilot",
@@ -150,7 +150,7 @@ window.AX_EN = {
   q4: "Is this a service for cutting staff?",
   a4: "No. Repetitive work is handed over so that people concentrate on judgment, approval and exceptions. Instead of cutting staff, it leaves people only the work that needs a person's judgment.",
   q5: "What do cost and timing look like?",
-  a5: "The pilot PoC is from KRW 5.0M for four weeks (proposed); Starter is setup from KRW 3.0M plus KRW 1.5M a month, and Pro from KRW 5.0M plus KRW 3.0M a month (VAT excluded). The final figure is set once the workstream scope is confirmed; the published amounts are proposals.",
+  a5: "The pilot PoC is from KRW 5.0M for four weeks (proposed); Starter is setup from KRW 3.0M plus KRW 1.5M a month, and Pro from KRW 5.0M plus KRW 3.0M a month (VAT excluded). Approximate USD: Starter from USD 2,200 setup · USD 1,100+/mo, Pro from USD 3,600 setup · USD 2,200+/mo, pilot from USD 3,600+. Overseas customers are onboarded remotely and invoiced in USD. The final figure is set once the workstream scope is confirmed; the published amounts are proposals.",
   q6: "What happens to our data when the contract ends?",
   a6: "The knowledge base and source material a customer registers are the customer's asset. On termination we agree an export and deletion procedure, and handling records are kept for the agreed period.",
 
@@ -216,7 +216,7 @@ window.AX_EN = {
   /* packages */
   pkKicker: "Packages",
   pkH: "Four ways to start",
-  pkLead: "We recommend starting with a four-week pilot, then widening into a monthly subscription once the result is verified. Where a dedicated tenant or an intranet connection is required, it moves to Enterprise.",
+  pkLead: "We recommend starting with a four-week pilot, then widening into a monthly subscription once the result is verified. Where a dedicated tenant or an intranet connection is required, it moves to Enterprise. Korean and global SMEs can adopt the same packages; overseas customers are onboarded remotely and invoiced in USD.",
   pkTh1: "Tier",
   pkTh2: "For",
   pkTh3: "Composition",
@@ -224,11 +224,11 @@ window.AX_EN = {
   pk1a: "KR AX Cloud<br>Starter · monthly",
   pk1b: "Small firms and one-person sales teams that want a low entry cost",
   pk1c: "Standard PANCK engine + 1–2 PPRs + 2 parallel agents, base monthly volume",
-  pk1d: "Setup from KRW 3.0M*<small>+ KRW 1.5M per month (VAT excluded)</small>",
+  pk1d: "Setup from KRW 3.0M*<small>+ KRW 1.5M per month (VAT excluded)<br>approx. USD 2,200+ setup · USD 1,100+/mo</small>",
   pk2a: "KR AX Cloud<br>Pro · monthly",
   pk2b: "SMEs running sales and procurement together",
   pk2c: "Multiple PPRs + 3–5 parallel agents, priority response, higher monthly volume",
-  pk2d: "Setup from KRW 5.0M*<small>+ KRW 3.0M per month (VAT excluded)</small>",
+  pk2d: "Setup from KRW 5.0M*<small>+ KRW 3.0M per month (VAT excluded)<br>approx. USD 3,600+ setup · USD 2,200+/mo</small>",
   pk3a: "KR AX Cloud<br>Enterprise · dedicated tenant",
   pk3b: "Mid-sized and small firms needing a dedicated tenant or intranet connection",
   pk3c: "Dedicated tenant on the same cloud SaaS infrastructure, intranet and SSO connection, knowledge-base migration, operator training",
@@ -236,8 +236,9 @@ window.AX_EN = {
   pk4a: "Pilot PoC<br>four weeks",
   pk4b: "Two or three first-proof companies",
   pk4c: "One workstream knowledge base + 1–2 parallel agents + results report",
-  pk4d: "From KRW 5.0M for four weeks*<small>Converts to a contract on success · setup fee credited</small>",
-  pkCallout: "Amounts marked * are <b>proposed figures</b> before the scope is fixed. The final price is set once the customer's scope is confirmed. All amounts exclude VAT; the setup fee is charged once at contract. Special security requirements (physical separation, dedicated hardware) remain open to separate discussion.",
+  pk4d: "From KRW 5.0M for four weeks*<small>Converts to a contract on success · setup fee credited<br>approx. USD 3,600+ for four weeks</small>",
+  pkGlobal: "<b>Global SMEs can adopt the same product.</b> Intake in English and Korean is open 24 hours regardless of country, and tenants are opened through remote video onboarding. Overseas customers are invoiced in <b>USD</b>; Korean customers are settled by tax invoice with VAT excluded. USD figures are approximate conversions of the KRW basis.",
+  pkCallout: "Amounts marked * are <b>proposed figures</b> before the scope is fixed. The final price is set once the customer's scope is confirmed. All amounts exclude VAT; the setup fee is charged once at contract. Overseas customers are invoiced in USD, and USD figures are approximate conversions. Special security requirements (physical separation, dedicated hardware) remain open to separate discussion.",
   pkOs: "<b>One-stop overseas sales is part of all four packages.</b> On top of the in-house AX build, buyer discovery, English replies, export documents, forwarding and certification are handled in collaboration with the <a href=\"https://b2b.aidodo.kr\" target=\"_blank\" rel=\"noopener\">b2b.aidodo.kr</a> B2B sourcing desk. Without an export sales team of its own, a customer uses the same intake desk and the same approval line.",
 
   /* trust */
@@ -257,7 +258,7 @@ window.AX_EN = {
   pcK: "PANCK · inquiry desk, 24/7",
   pcName: "Youngdo Lee",
   pcRole: "Founder & Chairman, KRSYS Inc.",
-  pcT: "KRSYS company AI card",
+  pcT: "KRSYS · Chairman AI Card",
   pcD: "The AI attached to the card takes inquiries around the clock and answers first within the approval line. Only what a person must confirm reaches a person.",
   pcA: "Ask directly at panc.krsys.net ↗",
   trCallout: "<b>How we label proof.</b> Running in-house systems and design-stage models are labelled separately. Customer results and figures that are not verified are not published.",
@@ -296,7 +297,7 @@ window.AX_EN = {
   ctH: "Reach us directly",
   ctSub: "Card desk 24/7 · email · company site",
   ct1k: "PANCK card",
-  ct1v: "KRSYS company AI card ↗",
+  ct1v: "KRSYS · Chairman AI Card ↗",
   ct1s: "AI takes it 24/7 · a person confirms",
   ct2k: "Email",
   ct2s: "Pilot and quote inquiries",
@@ -307,7 +308,7 @@ window.AX_EN = {
   ctCallout: "<b>From a four-week pilot.</b> Pick one workstream, run it for four weeks with a knowledge base and 1–2 parallel agents, then decide on a contract from the results report. The setup fee is credited on conversion.",
 
   /* footer */
-  footNote: "KR AX Cloud is a product for Korean SMEs delivered on the same infrastructure as the KRSYS Inc. enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center). AI executes; a person approves. Prices are proposals before scope is fixed, and proof labelling separates running in-house systems from design-stage models.",
+  footNote: "KR AX Cloud is a product for Korean and global SMEs delivered on the same infrastructure as the KRSYS Inc. enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center). AI executes; a person approves. Prices are proposals before scope is fixed, and proof labelling separates running in-house systems from design-stage models.",
   footLegal: "Information is used only to answer inquiries",
 
   /* related sites · AIDODO ecosystem */
