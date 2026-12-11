@@ -316,7 +316,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Five sites run by the same team and the same engine.",
+  ecoLead: "Six sites run by the same team and the same engine.",
   /* lineup · enterprise path */
   luKicker: "Product line · How it scales",
   luH: "Prove it in a pilot,<br>then scale into KRSYS enterprise",
@@ -326,16 +326,16 @@ window.AX_EN = {
   lu1p: "Work and approval platform. Work consultations and sign-off in one place, with a record of who approved what. Supplied to public institutions and private companies.",
   lu1w: "Work · approval",
   lu2h: "PANC",
-  lu2p: "AI persona business card. The AI on the card answers and screens 24 hours a day, with disposition separated from execution authority (PPR) so answers outside the authority are blocked.",
-  lu2w: "24/7 intake · first response",
+  lu2p: "The <b>person and owner ↔ agency and company</b> touchpoint. An AI persona business card for B2B selling, the trusted identity of an expert or salesperson, and AI pre-negotiation between partners and agencies — with disposition separated from execution authority (PPR) so answers outside the authority are blocked.",
+  lu2w: "B2B sales · partner negotiation · identity",
   lu3h: "KAMF",
-  lu3p: "The KRSYS official chatbot. Organisation, solutions, maintenance and contract questions answered 24 hours, with anything a person must confirm routed to the right owner.",
-  lu3w: "Official guidance · routing",
+  lu3p: "The <b>guest ↔ store</b> touchpoint. The AI manager for a neighbourhood store: bookings, directions, menu and parking, proof-of-visit verification (Verified by KAMF), plus the owner's SNS and tax assistant.",
+  lu3w: "Guest ↔ store · bookings · verification",
   lu4h: "TRACE",
   lu4p: "Approval and execution record. What the AI asked, decided and was allowed to do, and what a person confirmed, kept as an audit log.",
   lu4w: "Audit · record",
   lu5h: "AI DODO",
-  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the five sites B2B, Cloud, BPO and Pay, all run on this engine.",
+  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the six sites B2B, Cloud, BPO, Pay and KAMF, all run on this engine.",
   lu5w: "Execution engine",
   luF1t: "4-week pilot · proof",
   luF1d: "One workflow's knowledge base plus 1–2 agents in parallel; a report on items handled, response time and the share a person had to touch",
@@ -343,6 +343,7 @@ window.AX_EN = {
   luF2d: "More PPR lines and agents and a wider scope, still on the same tenant",
   luF3t: "In-house · enterprise",
   luF3d: "On-premise network and SSO integration, and a build of the full products (KR OFFICE · PANC · KAMF · TRACE · AI DODO), quoted by scope",
+  rsCallout: "<b>Role split — KAMF is not PANC.</b> Guest ↔ store is KAMF; person and owner ↔ agency and company is PANC. For the same booking, a guest who asks their own AI assistant reaches KAMF, while a group partnership negotiated with an agency runs through the owner's PANC. The two are never mixed, and an AI never stands where a person must confirm.",
   luCallout: "<b>You can start from the diagnosis.</b> If you are not sure where to start, the four-page brief at aidodo.kr turns one workflow into a work-split table — and that table becomes the scope of this tenant. <a href=\"https://aidodo.kr/#run\" target=\"_blank\" rel=\"noopener\">From diagnosis to execution →</a>",
 
   ecoBadge: "Current site",
@@ -356,6 +357,8 @@ window.AX_EN = {
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
   ecoPayName: "AIDODO Pay · Non-Custodial Global Settlement",
   ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
+  ecoKamfName: "KAMF · Store AI Manager",
+  ecoKamfRole: "Guest ↔ store — bookings, guidance, proof of visit; the owner's SNS and tax assistant",
 
 
   /* form runtime messages */

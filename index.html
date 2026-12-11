@@ -586,14 +586,14 @@
       <div class="card">
         <span class="num">02</span>
         <h3 data-i18n="lu2h">PANC</h3>
-        <p data-i18n="lu2p">AI 페르소나 명함. 명함에 붙은 AI가 24시간 접수·1차 응대하고, 성향과 실행 권한을 분리(PPR)해 권한 밖 응답을 막습니다.</p>
-        <div class="who"><span data-i18n="luWho">역할</span><b data-i18n="lu2w">24시간 접수 · 1차 응대</b></div>
+        <p data-i18n="lu2p"><b>사람·사장님 ↔ 에이전시·기업</b> 접점입니다. AI 페르소나 명함으로 B2B 영업, 전문가·영업 담당자의 신뢰 신원 보증, 제휴·에이전시 간 AI 사전 협상을 맡고, 성향과 실행 권한을 분리(PPR)해 권한 밖 응답을 막습니다.</p>
+        <div class="who"><span data-i18n="luWho">역할</span><b data-i18n="lu2w">B2B 영업 · 제휴 협상 · 신원 보증</b></div>
       </div>
       <div class="card">
         <span class="num">03</span>
         <h3 data-i18n="lu3h">KAMF</h3>
-        <p data-i18n="lu3p">케이알시스 공식 챗봇. 조직·솔루션·유지보수·계약 문의를 24시간 안내하고, 사람이 확정해야 할 건을 담당자에게 넘깁니다.</p>
-        <div class="who"><span data-i18n="luWho">역할</span><b data-i18n="lu3w">공식 안내 · 담당자 연결</b></div>
+        <p data-i18n="lu3p"><b>손님 ↔ 매장</b> 접점입니다. 동네 매장·소상공인의 AI 매니저로 예약·안내·메뉴·주차를 받고, 실방문·무조작 검증(Verified by KAMF)과 매장 안쪽의 SNS 홍보물·세무 비서까지 맡습니다.</p>
+        <div class="who"><span data-i18n="luWho">역할</span><b data-i18n="lu3w">손님 ↔ 매장 · 예약 · 검증</b></div>
       </div>
       <div class="card">
         <span class="num">04</span>
@@ -604,10 +604,12 @@
       <div class="card">
         <span class="num">05</span>
         <h3 data-i18n="lu5h">AI DODO</h3>
-        <p data-i18n="lu5p">AX 에이전트 플랫폼. aidodo.kr의 진단·납품과 B2B·Cloud·BPO·Pay 다섯 개 사이트가 이 엔진 위에서 돌아갑니다.</p>
+        <p data-i18n="lu5p">AX 에이전트 플랫폼. aidodo.kr의 진단·납품과 B2B·Cloud·BPO·Pay·KAMF 여섯 개 사이트가 이 엔진 위에서 돌아갑니다.</p>
         <div class="who"><span data-i18n="luWho">역할</span><b data-i18n="lu5w">실행 엔진</b></div>
       </div>
     </div>
+
+    <div class="callout reveal" style="margin-top:18px" data-i18n="rsCallout"><b>역할 분리 — KAMF ≠ PANC.</b> 손님 ↔ 매장은 KAMF, 사람·사장님 ↔ 에이전시·기업은 PANC입니다. 같은 예약도 손님이 자기 AI 비서에게 맡기면 KAMF가 받고, 단체 제휴 조건 협상은 사장님 명의의 PANC가 나섭니다. 두 제품을 섞어 쓰지 않으며, 사람이 확정하는 자리에 AI가 대신 서지 않습니다.</div>
 
     <ul class="flow reveal" style="margin-top:24px;grid-template-columns:repeat(3,1fr)">
       <li><span class="st">STEP 01</span><span class="tt" data-i18n="luF1t">파일럿 4주 · 검증</span><span class="dd" data-i18n="luF1d">업무 1개 지식베이스 + 에이전트 1~2 병렬, 처리 건수·응답 시간·사람 개입 비율 리포트</span></li>
@@ -725,7 +727,7 @@
 <nav class="eco" aria-labelledby="ecoSitesTitle">
   <div class="eco-head">
     <p class="eco-kicker" id="ecoSitesTitle"><span data-i18n="ecoHead">관련 사이트 · AIDODO 생태계</span></p>
-    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 다섯 개의 사이트입니다.</span></p>
+    <p class="eco-lead"><span data-i18n="ecoLead">같은 사람과 같은 엔진이 운영하는 여섯 개의 사이트입니다.</span></p>
   </div>
   <ul class="eco-grid">
     <li><a class="eco-card" href="https://aidodo.kr/"><span class="eco-name"><span data-i18n="ecoLinoName">AIDODO · 작가 리노</span></span><span class="eco-role"><span data-i18n="ecoLinoRole">무인 AX 경영진단 — 업무 하나를 네 쪽 진단서로, 24시간 내 이메일</span></span><span class="eco-dom">aidodo.kr</span></a></li>
@@ -733,6 +735,7 @@
     <li><a class="eco-card is-current" href="https://cloud.aidodo.kr/" aria-current="page"><span class="eco-name"><span data-i18n="ecoCloudName">KR AX Cloud</span><span class="eco-tag"><span data-i18n="ecoBadge">현재 사이트</span></span></span><span class="eco-role"><span data-i18n="ecoCloudRole">같은 엔진을 우리 회사에 — 기업용 AI SaaS 업무 인프라</span></span><span class="eco-dom">cloud.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://bpo.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoBpoName">AIDODO AI 아웃소싱</span></span><span class="eco-role"><span data-i18n="ecoBpoRole">콜센터·CS·수출입 서류·정산을 통째로 — AI BPO 위탁</span></span><span class="eco-dom">bpo.aidodo.kr</span></a></li>
     <li><a class="eco-card" href="https://pay.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoPayName">AIDODO Pay · 비수탁 글로벌 결제·정산</span></span><span class="eco-role"><span data-i18n="ecoPayRole">비수탁 결제 오케스트레이션 — 한국·홍콩 두 정산 엔티티</span></span><span class="eco-dom">pay.aidodo.kr</span></a></li>
+    <li><a class="eco-card" href="https://kamf.aidodo.kr/"><span class="eco-name"><span data-i18n="ecoKamfName">KAMF · 매장 AI 매니저</span></span><span class="eco-role"><span data-i18n="ecoKamfRole">손님 ↔ 매장 — 예약·안내·실방문 검증 · 사장님 SNS/세무 비서</span></span><span class="eco-dom">kamf.aidodo.kr</span></a></li>
   </ul>
 </nav>
 
