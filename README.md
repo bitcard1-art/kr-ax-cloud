@@ -16,7 +16,7 @@
 | `robots.txt` · `sitemap.xml` · `llms.txt` | 검색·AI 크롤러용 |
 | `CNAME` | `cloud.aidodo.kr` (GitHub Pages 커스텀 도메인) |
 | `screenshots/` | 검증 스크린샷 (배포 대상 아님) |
-| `make_og.py` | OG 이미지 생성 스크립트 |
+| `make_og.py` | OG 이미지 생성 스크립트 (나눔고딕 Bold/Regular 필요 — 케이알시스 내부 `b2b-aidodo/fonts/`에서 읽음) |
 
 ## 페이지 구성 (앵커)
 
