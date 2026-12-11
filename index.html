@@ -54,7 +54,23 @@
   }
 }
 </script>
-<link rel="stylesheet" href="assets/ax.css?v=20261211a">
+<link rel="stylesheet" href="assets/ax.css?v=20261211b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "데이터는 어디에 저장되고, 다른 고객사와 섞이지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "케이알시스 기업용 AI 클라우드 SaaS와 동일 인프라 위에서 고객사별 전용 워크스페이스·테넌트·권한을 분리해 제공합니다. 고객사 지식베이스는 통제 엔진 밖으로 반출되지 않으며, 전용 테넌트·사내망 연동이 필요하면 Enterprise 범위에서 협의합니다." } },
+    { "@type": "Question", "name": "AI가 회사 기준을 벗어난 답을 하면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "승인선(Multi-PPR) 밖의 실행은 차단됩니다. 가격·납기·계약 조건은 승인 범위 안에서만 생성되고, 누가 무엇을 확정했는지는 TRACE 감사 로그에 남습니다." } },
+    { "@type": "Question", "name": "직원을 줄이는 서비스인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 반복 업무를 넘기고 사람은 판단·승인·예외 처리에 집중하는 구조입니다." } },
+    { "@type": "Question", "name": "비용과 기간은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "파일럿 PoC는 4주 500만 원대(제안), Starter는 초기 세팅비 300만 원대 + 월 150만 원, Pro는 500만 원대 + 월 300만 원대입니다(VAT 별도). 최종 금액은 업무 범위 확인 후 결정됩니다." } }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -70,10 +86,10 @@
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#why" data-i18n="navWhy">왜 필요한가</a>
       <a href="#arch" data-i18n="navArch">구조</a>
+      <a href="#use" data-i18n="navUse">업무별 적용</a>
       <a href="#proof" data-i18n="navProof">1호 실증</a>
-      <a href="#cases" data-i18n="navCases">실증 범위</a>
       <a href="#packages" data-i18n="navPack">도입 패키지</a>
-      <a href="#trust" data-i18n="navTrust">기반</a>
+      <a href="#guide" data-i18n="navGuide">도입 가이드</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Language">
       <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true">KO</button>
@@ -200,6 +216,80 @@
       <li><span class="st">STEP 03</span><span class="tt" data-i18n="fl3t">병렬 에이전트 실행</span><span class="dd" data-i18n="fl3d">접수·판별·1차 응대</span></li>
       <li><span class="st">STEP 04</span><span class="tt" data-i18n="fl4t">승인 및 계약</span><span class="dd" data-i18n="fl4d">대표·담당자 승인 · TRACE 기록</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ======================= USE BY DEPARTMENT ======================= -->
+<section class="sec" id="use">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="usKicker">업무별 적용</span>
+      <h2 class="sec-h" data-i18n="usH">부서마다 다른 반복 업무,<br>같은 3계층 위에서 돌립니다</h2>
+      <p class="sec-lead" data-i18n="usLead">업무마다 AI가 하는 일과 사람이 확정하는 일이 다릅니다. KR AX Cloud는 업무별로 그 경계를 나누어 올립니다. 경계 밖의 실행은 승인선에서 막히고, 확정 이력은 TRACE에 남습니다.</p>
+    </div>
+    <div class="use-grid reveal">
+      <article class="use">
+        <div class="use-h">
+          <span class="use-no">01</span>
+          <div>
+            <h3 data-i18n="us1h">영업 · 조달 — B2B 소싱</h3>
+            <p class="use-sub" data-i18n="us1sub">해외 문의·견적·발주·납기 확인</p>
+          </div>
+        </div>
+        <dl class="use-rows">
+          <div><dt data-i18n="usAi">AI가 하는 일</dt><dd data-i18n="us1ai">문의 접수·바이어 판별, 단가·납기 1차 회신, 견적 초안, 회신 감시와 후속 응대</dd></div>
+          <div><dt data-i18n="usHuman">사람이 확정</dt><dd data-i18n="us1hu">가격·독점·외상 조건, 계약 서명</dd></div>
+          <div><dt data-i18n="usGuard">가드레일</dt><dd data-i18n="us1gu">가짜 단가·임의 MOQ·없는 실적 금지, 승인 범위 밖 견적 발송 차단</dd></div>
+        </dl>
+        <p class="use-proof" data-i18n="us1pf"><b>실증</b> b2b.aidodo.kr — 1호 자사 실증 · 가동 중</p>
+      </article>
+      <article class="use">
+        <div class="use-h">
+          <span class="use-no">02</span>
+          <div>
+            <h3 data-i18n="us2h">재무 · 경리 — 정산</h3>
+            <p class="use-sub" data-i18n="us2sub">증빙·정산·입출금 확인·마감</p>
+          </div>
+        </div>
+        <dl class="use-rows">
+          <div><dt data-i18n="usAi">AI가 하는 일</dt><dd data-i18n="us2ai">증빙 수집·정산 대조, 입출금 확인, 월 마감 초안 작성</dd></div>
+          <div><dt data-i18n="usHuman">사람이 확정</dt><dd data-i18n="us2hu">금액 확정, 이체·지급 승인</dd></div>
+          <div><dt data-i18n="usGuard">가드레일</dt><dd data-i18n="us2gu">금액이 걸린 실행은 사람 승인 없이 불가, 모든 처리 이력 기록</dd></div>
+        </dl>
+        <p class="use-proof" data-i18n="us2pf"><b>실증</b> 케이알시스 재무·경리 AX — 자사 실증 · 운영 중</p>
+      </article>
+      <article class="use">
+        <div class="use-h">
+          <span class="use-no">03</span>
+          <div>
+            <h3 data-i18n="us3h">아웃바운드 콜센터</h3>
+            <p class="use-sub" data-i18n="us3sub">정형 안내·확인 항목 수집</p>
+          </div>
+        </div>
+        <dl class="use-rows">
+          <div><dt data-i18n="usAi">AI가 하는 일</dt><dd data-i18n="us3ai">정형 스크립트 안내, 확인 항목 수집, 통화 결과 분류와 후속 안내</dd></div>
+          <div><dt data-i18n="usHuman">사람이 확정</dt><dd data-i18n="us3hu">예외 응대, 민감 케이스 처리</dd></div>
+          <div><dt data-i18n="usGuard">가드레일</dt><dd data-i18n="us3gu">정형 업무로 범위 한정, 법정 고지·필수 안내 누락 차단</dd></div>
+        </dl>
+        <p class="use-proof plan" data-i18n="us3pf"><b>실증</b> EDC 콜센터 정형 OB AX — 파일럿 설계 모델 (가동 실적 아님)</p>
+      </article>
+      <article class="use">
+        <div class="use-h">
+          <span class="use-no">04</span>
+          <div>
+            <h3 data-i18n="us4h">고객 CS — 24시간 1차 응대</h3>
+            <p class="use-sub" data-i18n="us4sub">문의·주문·배송 조회, 에스컬레이션</p>
+          </div>
+        </div>
+        <dl class="use-rows">
+          <div><dt data-i18n="usAi">AI가 하는 일</dt><dd data-i18n="us4ai">24시간 1차 응대, FAQ·주문·배송 조회, 사람에게 넘길 케이스 분류</dd></div>
+          <div><dt data-i18n="usHuman">사람이 확정</dt><dd data-i18n="us4hu">환불·보상·예외 승인</dd></div>
+          <div><dt data-i18n="usGuard">가드레일</dt><dd data-i18n="us4gu">보상·환불은 승인선 통과 후 실행, 대화·처리 기록 보존</dd></div>
+        </dl>
+        <p class="use-proof" data-i18n="us4pf"><b>실증</b> PANCK 명함 24시간 접수 — 자사 운영 중</p>
+      </article>
+    </div>
+    <div class="callout reveal" style="margin-top:20px" data-i18n="usCallout"><b>업무를 고를 때의 기준.</b> 1) 하루에 여러 번 반복되는가 2) 판단 기준이 문서로 정리될 수 있는가 3) 결과를 사람이 한 번 확인하면 되는가. 세 가지가 맞으면 파일럿 1개 업무로 바로 시작할 수 있습니다.</div>
   </div>
 </section>
 
@@ -352,6 +442,56 @@
   </div>
 </section>
 
+<!-- ======================= GUIDE + FAQ ======================= -->
+<section class="sec" id="guide">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="gdKicker">도입 가이드</span>
+      <h2 class="sec-h" data-i18n="gdH">접수에서 테넌트 오픈까지,<br>다섯 단계</h2>
+      <p class="sec-lead" data-i18n="gdLead">처음부터 전사에 깔지 않습니다. 업무 하나를 골라 1~4주 파일럿으로 돌려 보고, 결과를 보고 넓힙니다. 파일럿 기간에는 세팅비를 받지 않고, 본 계약으로 전환할 때 세팅비에서 차감합니다.</p>
+    </div>
+    <ul class="flow five reveal">
+      <li><span class="st">STEP 01</span><span class="tt" data-i18n="gd1t">문의 접수</span><span class="dd" data-i18n="gd1d">회사명·업무·규모를 남기면 확인 후 회신 (폼·명함·이메일)</span></li>
+      <li><span class="st">STEP 02</span><span class="tt" data-i18n="gd2t">범위 확인 · 1주</span><span class="dd" data-i18n="gd2d">맡길 업무 1개 선정, 기준 자료·승인선·가드레일 정리</span></li>
+      <li><span class="st">STEP 03</span><span class="tt" data-i18n="gd3t">파일럿 운영 · 1~4주</span><span class="dd" data-i18n="gd3d">지식베이스 1개 + 에이전트 1~2 병렬로 실제 문의에 적용</span></li>
+      <li><span class="st">STEP 04</span><span class="tt" data-i18n="gd4t">결과 리포트 · 전환 판단</span><span class="dd" data-i18n="gd4d">처리 건수·회신 시간·사람이 개입한 비율을 보고 본 계약 결정</span></li>
+      <li><span class="st">STEP 05</span><span class="tt" data-i18n="gd5t">테넌트 오픈 · 운영</span><span class="dd" data-i18n="gd5d">전용 워크스페이스·권한 설정, 지식베이스 이관, 운영자 교육</span></li>
+    </ul>
+    <div class="faq-wrap reveal">
+      <div class="faq-head">
+        <h3 data-i18n="faqH">자주 묻는 질문</h3>
+        <p data-i18n="faqSub">보안·데이터 격리·연동·비용에 대해 실제로 가장 많이 받는 질문입니다.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary data-i18n="q1">데이터는 어디에 저장되고, 다른 고객사와 섮이지 않나요?</summary>
+          <div class="faq-a" data-i18n="a1">케이알시스 기업용 AI 클라우드 SaaS와 동일 인프라 위에서 고객사별 전용 워크스페이스·테넌트·권한을 분리해 제공합니다. 고객사 지식베이스는 통제 엔진 밖으로 반출되지 않으며, 전용 테넌트·사내망 연동이 필요하면 Enterprise 범위에서 협의합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q2">AI가 회사 기준을 벗어난 답을 하면 어떻게 되나요?</summary>
+          <div class="faq-a" data-i18n="a2">승인선(Multi-PPR) 밖의 실행은 차단됩니다. 가격·납기·계약 조건은 승인 범위 안에서만 생성되고, 누가 무엇을 확정했는지는 TRACE 감사 로그에 남습니다. 가짜 단가·임의 MOQ·없는 실적을 쓰지 않는 원칙을 지식베이스에 내장합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q3">기존 ERP·그룹웨어·홈페이지와 연동되나요?</summary>
+          <div class="faq-a" data-i18n="a3">문의 채널(홈페이지 폼·이메일·PANCK 명함)부터 연결합니다. 사내 ERP·그룹웨어·SSO 연동은 Enterprise 범위에서 고객사 환경을 보고 범위를 정합니다. 연동이 어려운 시스템은 파일럿 단계에서 먼저 확인합니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q4">직원을 줄이는 서비스인가요?</summary>
+          <div class="faq-a" data-i18n="a4">아닙니다. 반복 업무를 넘기고 사람은 판단·승인·예외 처리에 집중하는 구조입니다. 직원을 줄이는 대신, 사람이 판단해야 할 일만 남깁니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q5">비용과 기간은 어떻게 되나요?</summary>
+          <div class="faq-a" data-i18n="a5">파일럿 PoC는 4주 500만 원대(제안), Starter는 초기 세팅비 300만 원대 + 월 150만 원, Pro는 500만 원대 + 월 300만 원대입니다(VAT 별도). 최종 금액은 업무 범위 확인 후 결정되며, 표시 금액은 확정 전 제안치입니다.</div>
+        </details>
+        <details class="faq">
+          <summary data-i18n="q6">계약이 끝나면 데이터는 어떻게 되나요?</summary>
+          <div class="faq-a" data-i18n="a6">고객사가 등록한 지식베이스와 기준 자료는 고객사 자산입니다. 계약 종료 시 반출·파기 절차를 협의해 정하고, 처리 이력은 합의한 기간만큼 보관합니다.</div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= TRUST ======================= -->
 <section class="sec dark" id="trust">
   <div class="container">
@@ -387,10 +527,14 @@
       </div>
       <div>
         <a class="panc-card" href="https://panc.krsys.net/c/cmw1drh8x00km2cj2luwusrj4" target="_blank" rel="noopener">
-          <span class="pc-k" data-i18n="pcK">PANCK · 24시간 문의 창구</span>
-          <span class="pc-t" data-i18n="pcT">케이알시스 · 회사용 AI 명함</span>
-          <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 접수하고, 승인선 안에서 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
-          <span class="pc-a" data-i18n="pcA">panc.krsys.net 에서 바로 문의 ↗</span>
+          <span class="panc-photo"><img src="assets/lee-youngdo-panc.jpg" alt="이영도 — 케이알시스 창업자·의장" width="288" height="384" loading="lazy"></span>
+          <span class="panc-body">
+            <span class="pc-k" data-i18n="pcK">PANCK · 24시간 문의 창구</span>
+            <span class="pc-name" data-i18n="pcName">이영도</span>
+            <span class="pc-role" data-i18n="pcRole">KRSYS Inc. 창업자 · 의장</span>
+            <span class="pc-d" data-i18n="pcD">명함에 붙은 AI가 24시간 접수하고, 승인선 안에서 1차 응대합니다. 사람이 확인해야 할 건만 사람에게 넘어옵니다.</span>
+            <span class="pc-a" data-i18n="pcA">panc.krsys.net 에서 바로 문의 ↗</span>
+          </span>
         </a>
         <div class="callout" style="margin-top:16px" data-i18n="trCallout"><b>실증 표기 원칙.</b> 가동 중인 자사 시스템과 설계 단계 모델을 구분해 표기합니다. 확인되지 않은 고객사 실적·수치는 게재하지 않습니다.</div>
       </div>
@@ -512,8 +656,10 @@
       <div class="foot-links">
         <a href="#why" data-i18n="navWhy">왜 필요한가</a>
         <a href="#arch" data-i18n="navArch">구조</a>
+        <a href="#use" data-i18n="navUse">업무별 적용</a>
         <a href="#proof" data-i18n="navProof">1호 실증</a>
         <a href="#packages" data-i18n="navPack">도입 패키지</a>
+        <a href="#guide" data-i18n="navGuide">도입 가이드</a>
         <a href="#inquiry" data-i18n="navCta">도입 문의</a>
         <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
       </div>
