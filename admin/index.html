@@ -1189,11 +1189,11 @@
     });
   }
 
-  async function approveWork(id, execute) {
+  async function approveWork(id, execute, note) {
     try {
       await api("/v1/platform/work/" + encodeURIComponent(id) + "/approve", {
         method: "POST",
-        body: { execute, actor_id: "platform-admin" },
+        body: { execute, note: note || undefined, actor_id: "platform-admin" },
       });
       toast(execute ? "승인하고 실행 처리했습니다." : "승인했습니다.", "ok");
       closeModal();
@@ -1240,7 +1240,7 @@
         $("#wGo").addEventListener("click", () => {
           const note = $("#wNote").value.trim();
           if (!isApprove && !note) { toast("반려에는 사유가 필요합니다.", "err"); return; }
-          if (isApprove) approveWork(id, $("#wExec").checked);
+          if (isApprove) approveWork(id, $("#wExec").checked, note);
           else rejectWork(id, note);
         });
       },
