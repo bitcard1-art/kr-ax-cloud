@@ -9,7 +9,10 @@
 - **푸터**: 링크 목록에 `b2b.aidodo.kr ↗` 추가.
 - **KO/EN**: 신규 `data-i18n` 11키(`osKicker`·`osH`·`osLead`·`os1`–`os5`·`osCta`·`osNote`·`prOs`·`pkOs`)를 HTML(한국어) + `assets/ax-en.js`(영문)에 동시 반영. 전 키 대응 확인(HTML 275키 / EN 누락 0).
 - **`llms.txt`**: 핵심 사실에 "해외 영업 원스톱" 한 줄, 본문에 `## 해외 영업 원스톱 협업 (b2b.aidodo.kr)` 섹션(범위·업종·원칙) 추가.
-- 자산 토큰: `ax.css?v=20261211g`, `ax-en.js?v=20261211e` (브라우저 캐시 회피).
+- 자산 토큰: `ax.css?v=20261211h`, `ax-en.js?v=20261211e` (브라우저 캐시 회피).
+- 딥링크: 원스톱 밴드에 `id="overseas"` → `https://cloud.aidodo.kr/#overseas`로 바로 열립니다.
+- 모바일: ≤820px 구간에서 밴드가 1열로 떨어지고 CTA 라벨은 줄바꿈 허용(`white-space:normal`). 390px 확인은 CSS 규칙 검토 + b2b 쪽 동일 패턴 실측.
+- 배포: `bitcard1-art/kr-ax-cloud` `e2d3a77` → `ae110de`. 라이브 200, KO/EN 밴드·`#proof`·`#packages` 안내·푸터 `b2b.aidodo.kr ↗`·`llms.txt` 반영 확인.
 
 ## 결과
 
