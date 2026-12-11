@@ -348,7 +348,7 @@ window.AX_EN = {
 
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Lino",
-  ecoLinoRole: "Practical AX consulting — from the brief to execution on five platforms",
+  ecoLinoRole: "Practical AX consulting — from the brief to execution on six platforms",
   ecoB2bName: "AIDODO B2B · Global Trade",
   ecoB2bRole: "Cross-border B2B sourcing desk across seven verticals",
   ecoCloudName: "KR AX Cloud",
