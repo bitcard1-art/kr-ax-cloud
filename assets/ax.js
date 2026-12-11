@@ -15,6 +15,14 @@
     ATTR_KO[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder") || "";
   });
 
+  var altNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-alt]"));
+  var ALT_KO = {};
+  altNodes.forEach(function (el) { ALT_KO[el.getAttribute("data-i18n-alt")] = el.getAttribute("alt") || ""; });
+
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-aria]"));
+  var ARIA_KO = {};
+  ariaNodes.forEach(function (el) { ARIA_KO[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label") || ""; });
+
   var koTitle = document.title;
   var descEl = document.querySelector('meta[name="description"]');
   var koDesc = descEl ? descEl.getAttribute("content") : "";
@@ -37,6 +45,16 @@
       var k = el.getAttribute("data-i18n-ph");
       var v = current === "en" && typeof EN[k] === "string" ? EN[k] : ATTR_KO[k];
       if (typeof v === "string") el.setAttribute("placeholder", v);
+    });
+    altNodes.forEach(function (el) {
+      var k = el.getAttribute("data-i18n-alt");
+      var v = current === "en" && typeof EN[k] === "string" ? EN[k] : ALT_KO[k];
+      if (typeof v === "string") el.setAttribute("alt", v);
+    });
+    ariaNodes.forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      var v = current === "en" && typeof EN[k] === "string" ? EN[k] : ARIA_KO[k];
+      if (typeof v === "string") el.setAttribute("aria-label", v);
     });
     document.documentElement.setAttribute("lang", current);
     document.title = current === "en" && EN.metaTitle ? EN.metaTitle : koTitle;

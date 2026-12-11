@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KR AX Cloud — viewport harness (screenshots only)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  html,body{margin:0;padding:0;background:#0b1220;}
+  iframe{display:block;border:0;width:1440px;height:900px;background:#fff;}
+</style>
+</head>
+<body>
+<iframe id="f" src="https://cloud.aidodo.kr/" title="KR AX Cloud preview"></iframe>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var f = document.getElementById("f");
+    var w = parseInt(p.get("w") || "1440", 10);
+    var h = parseInt(p.get("h") || "900", 10);
+    var u = p.get("u") || "https://cloud.aidodo.kr/";
+    var lang = p.get("lang");
+    if (lang) u = u + (u.indexOf("?") > -1 ? "&" : "?") + "lang=" + encodeURIComponent(lang);
+    f.style.width = w + "px";
+    f.style.height = h + "px";
+    f.src = u;
+  })();
+</script>
+</body>
+</html>

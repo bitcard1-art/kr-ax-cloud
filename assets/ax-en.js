@@ -144,6 +144,12 @@ window.AX_EN = {
   q6: "What happens to our data when the contract ends?",
   a6: "The knowledge base and source material a customer registers are the customer's asset. On termination we agree an export and deletion procedure, and handling records are kept for the agreed period.",
 
+  a1n: "Layer 1",
+  a2n: "Layer 2",
+  a3n: "Layer 3",
+  hcAria: "Three-layer summary",
+  pcAlt: "Youngdo Lee, Founder & Chairman, KRSYS Inc.",
+
   /* proof */
   prKicker: "First in-house proof",
   prH: "KRSYS put it into its own business first — b2b.aidodo.kr",
