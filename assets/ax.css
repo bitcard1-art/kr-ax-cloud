@@ -433,6 +433,7 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
   .grid.g3>*:last-child{grid-column:auto;}
   .use-grid{grid-template-columns:1fr;}
   .os-band{grid-template-columns:1fr;gap:20px;padding:20px;}
+  .os-band .btn{white-space:normal;text-align:center;line-height:1.45;max-width:100%;}
   .use-rows>div{grid-template-columns:84px 1fr;gap:10px;}
   .flow,.flow.five{grid-template-columns:1fr;}
   .flow li{border-right:0;border-bottom:1px solid var(--line-2);}
