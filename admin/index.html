@@ -1306,6 +1306,10 @@
     try {
       const d = await api("/v1/platform/tenants", { method: "POST", body });
       toast("고객사를 만들었습니다 — PPR 정책 " + ((d.ppr && d.ppr.length) || 0) + "개 시드", "ok");
+      if (d.tenant && !state.tenants.some((t) => t.slug === d.tenant.slug)) {
+        state.tenants = [{ ...d.tenant, counts: { awaiting_approval: 0, executed: 0, rejected: 0 }, portal: { active: false } }].concat(state.tenants);
+        renderTenantList();
+      }
       $("#newTenantForm").reset();
       $("#newTenantPanel").classList.add("hidden");
       await loadOverview();
@@ -1344,6 +1348,10 @@
             closeModal();
             $("#tenantDetailPanel").classList.add("hidden");
             state.tenantSel = null;
+            // 삭제 직후 overview 응답이 늦게 반영되는 경우가 있어 목록에서 먼저 제거한다.
+            state.tenants = state.tenants.filter((t) => t.slug !== slug);
+            renderTenantList();
+            renderTraceTenantOptions();
             await loadOverview();
             await loadInquiries();
             await loadTrace();
