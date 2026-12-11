@@ -249,12 +249,38 @@
   .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,#eef2f8,#f7f9fc,#eef2f8);background-size:200% 100%;animation:sk 1.2s infinite}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
+  /* 영업 5단계 관제 */
+  .stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stat.click{cursor:pointer;transition:box-shadow .15s,border-color .15s}
+  .stat.click:hover{border-color:#c9d9fb}
+  .stat.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,111,237,.18)}
+  .stat .s.warn{color:var(--warn);font-weight:700}
+  .owner{font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 7px;border-radius:6px;background:var(--grey-soft);color:#3b4a66;white-space:nowrap}
+  .owner.human{background:var(--warn-soft);color:var(--warn)}
+  .owner.mail_ai{background:var(--accent-soft);color:#1e4ba8}
+  .owner.matching_ai{background:var(--violet-soft);color:var(--violet)}
+  .owner.call_ai{background:var(--ok-soft);color:var(--ok)}
+  .b-active2{background:var(--accent-soft);color:#1e4ba8}
+  .b-blocked{background:var(--danger-soft);color:var(--danger)}
+  .b-won2{background:var(--ok-soft);color:var(--ok)}
+  .b-rejected2{background:var(--grey-soft);color:#4c5b75}
+  .tl{display:flex;flex-direction:column}
+  .tl-item{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line-2)}
+  .tl-item:first-child{border-top:0}
+  .tl-when{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tl-who{font-size:11px;font-weight:800;letter-spacing:.02em;color:#33415c;margin-bottom:3px}
+  .tl-sum{font-size:12.8px;line-height:1.5;word-break:break-word}
+  .tl-out{font-size:11px;color:var(--muted);margin-top:3px}
+  .sales-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
+
   @media (max-width:1100px){
     .shell{grid-template-columns:1fr;gap:16px}
     nav.side{position:static;flex-direction:row;overflow:auto;gap:6px;padding-bottom:2px}
     .nav-btn{white-space:nowrap}
     .side-foot{display:none}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .sales-split{grid-template-columns:1fr}
     .grid-2,.grid-3{grid-template-columns:1fr}
     .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
@@ -355,6 +381,7 @@
       </button>
       <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
+      <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
@@ -553,7 +580,57 @@
         </div>
       </section>
 
-      <!-- 4. TRACE -->
+      <!-- 4. 영업 5단계 · AI 관제 -->
+      <section id="view-sales" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>영업 5단계 · AI 관제</h2>
+            <p>거래처 1곳 = 업무번호(<span class="mono">KRSYS-2026-NNN</span>) 1개. 빅토리아·메일 AI·콜 AI·판크·매칭 AI가 같은 타임라인을 읽고 씁니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="salesRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats five" id="salesStages"></div>
+        <div class="tiny muted" id="salesSummary" style="margin:-6px 0 16px">—</div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>이슈 · 막힌 건</h3><div class="spacer"></div><span class="tiny muted" id="salesIssueNote">—</span></div>
+            <div class="panel-body tight" id="salesIssues"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>다음 대처 방향</h3><div class="spacer"></div><span class="tiny muted" id="salesNextNote">—</span></div>
+            <div class="panel-body tight" id="salesNext"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="chips" id="salesStageChips"></div>
+            <div class="spacer"></div>
+            <select class="input select-sm" id="salesPlatform" aria-label="플랫폼 필터"><option value="">전체 플랫폼</option></select>
+            <select class="input select-sm" id="salesStatus" aria-label="상태 필터"><option value="">전체 상태</option></select>
+            <input class="input select-sm" id="salesQ" placeholder="회사명·업무번호 검색" style="max-width:190px" aria-label="검색">
+          </div>
+          <div class="panel-body tight" id="salesList"></div>
+        </div>
+
+        <div class="panel hidden" id="salesDetailPanel">
+          <div class="panel-head">
+            <h3 id="salesTitle">거래처</h3>
+            <span class="badge" id="salesStatusBadge">—</span>
+            <div class="spacer"></div>
+            <span class="tiny muted mono" id="salesCode">—</span>
+            <button class="link-btn" id="salesDetailClose" type="button">닫기 ✕</button>
+          </div>
+          <div class="panel-body" id="salesDetail"></div>
+        </div>
+      </section>
+
+      <!-- 5. TRACE -->
       <section id="view-trace" class="hidden">
         <div class="page-head">
           <div>
@@ -658,6 +735,7 @@
     tenantTab: "work",
     tenantWork: [],
     tenantPpr: [],
+    sales: { overview: null, accounts: [], filters: { stage: "", platform: "", status: "", q: "" }, sel: null, detail: null, timeline: [], total: 0 },
     trace: [],
     traceTenant: "",
     traceLimit: 30,
@@ -684,6 +762,50 @@
   };
   const TENANT_STATUS_LABEL = { active: "운영", paused: "일시중지", churned: "해지" };
   const MODULE_LABEL = { cs: "CS·1차 응대", outbound_call: "콜센터 정형 OB", b2b_trade: "무역·수출입", finance: "재무·정산", research: "리서치" };
+
+  // 영업 5단계 · 공용 타임라인
+  const SALES_STAGE = [
+    { key: "1_planning", label: "① 기획" },
+    { key: "2_contact", label: "② 컨택" },
+    { key: "3_quote", label: "③ 견적" },
+    { key: "4_deal_pay", label: "④ 수주·결제" },
+    { key: "5_support", label: "⑤ 지원" },
+  ];
+  const SALES_STAGE_LABEL = Object.fromEntries(SALES_STAGE.map((s) => [s.key, s.label]));
+  const SALES_STATUS = [
+    { key: "active", label: "진행" },
+    { key: "blocked", label: "막힘" },
+    { key: "won", label: "수주" },
+    { key: "rejected", label: "거절" },
+  ];
+  const SALES_STATUS_LABEL = Object.fromEntries(SALES_STATUS.map((s) => [s.key, s.label]));
+  const SALES_STATUS_BADGE = { active: "active2", blocked: "blocked", won: "won2", rejected: "rejected2" };
+  const SALES_PLATFORM = [
+    { key: "b2b", label: "B2B 소싱" },
+    { key: "cloud", label: "KR AX Cloud" },
+    { key: "bpo", label: "AI BPO" },
+    { key: "pay", label: "AIDODO Pay" },
+    { key: "aidodo", label: "AX 진단·특강" },
+  ];
+  const SALES_PLATFORM_LABEL = Object.fromEntries(SALES_PLATFORM.map((p) => [p.key, p.label]));
+  const SALES_ACTOR = [
+    { key: "victoria", label: "빅토리아" },
+    { key: "mail_ai", label: "메일 AI" },
+    { key: "call_ai", label: "콜 AI" },
+    { key: "panc_card", label: "판크" },
+    { key: "matching_ai", label: "매칭 AI" },
+    { key: "human", label: "사람" },
+  ];
+  const SALES_ACTOR_LABEL = Object.fromEntries(SALES_ACTOR.map((a) => [a.key, a.label]));
+  const SALES_CHANNEL = [
+    { key: "note", label: "메모" },
+    { key: "email", label: "메일" },
+    { key: "call", label: "통화" },
+    { key: "panc", label: "판크" },
+    { key: "portal", label: "포털" },
+    { key: "quote", label: "견적" },
+  ];
+  const SALES_CHANNEL_LABEL = Object.fromEntries(SALES_CHANNEL.map((c) => [c.key, c.label]));
 
   // ── 포맷 ────────────────────────────────────────
   const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -1378,7 +1500,241 @@
     });
   }
 
-  // ── 4. TRACE ────────────────────────────────────
+  // ── 4. 영업 5단계 · AI 관제 ──────────────────
+  function salesBadge(status) {
+    return badge(SALES_STATUS_BADGE[status] || status, SALES_STATUS_LABEL[status] || status);
+  }
+
+  function renderSales() {
+    const o = state.sales.overview;
+    const f = state.sales.filters;
+    const total = state.sales.total || (o && o.total) || 0;
+
+    // 5단계 카드
+    const stages = (o && o.stages) || SALES_STAGE.map((s) => ({ stage: s.key, label: s.label, count: 0 }));
+    $("#salesStages").innerHTML = stages.map((s) => {
+      const pct = total ? Math.round((Number(s.count) / total) * 100) : 0;
+      return '<div class="stat click' + (f.stage === s.stage ? " sel" : "") + '" data-sstage="' + esc(s.stage) + '">' +
+        '<div class="k">' + esc(s.label) + "</div>" +
+        '<div class="v">' + num(s.count) + "</div>" +
+        '<div class="s">전체 ' + num(total) + "곳 중 " + pct + "%</div></div>";
+    }).join("");
+
+    const st = (o && o.statuses) || {};
+    $("#salesSummary").textContent = o
+      ? "DB " + num(total) + "곳 · 진행 " + num(st.active) + " · 막힘 " + num(st.blocked) + " · 수주 " + num(st.won) + " · 거절 " + num(st.rejected) + " · 기준 " + fmtTime(o.time)
+      : "영업 파이프라인을 불러오는 중입니다.";
+
+    const navS = $("#navSales");
+    const issueCount = ((o && o.issues) || []).length;
+    navS.textContent = String(issueCount);
+    navS.className = "count" + (issueCount ? "" : " zero");
+
+    // 이슈 · 막힌 건
+    const issues = (o && o.issues) || [];
+    $("#salesIssueNote").textContent = issues.length ? issues.length + "곳" : "없음";
+    $("#salesIssues").innerHTML = issues.length
+      ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>업무번호</th><th>거래처</th><th>단계</th><th>상태</th><th>다음 대처 방향</th></tr></thead><tbody>' +
+        issues.map((a) => '<tr data-sale="' + esc(a.id) + '" style="cursor:pointer">' +
+          '<td class="mono tiny">' + esc(a.case_code) + "</td>" +
+          '<td><div class="co">' + esc(a.company_name) + '</div><div class="sub">' + esc(a.notes ? a.notes.slice(0, 60) : (SALES_PLATFORM_LABEL[a.target_platform] || a.target_platform || "—")) + "</div></td>" +
+          '<td class="tiny">' + esc(a.stage_label || SALES_STAGE_LABEL[a.stage] || a.stage) + "</td>" +
+          "<td>" + salesBadge(a.status) + "</td>" +
+          '<td class="tiny">' + esc(a.next_action || "—") + "</td></tr>").join("") +
+        "</tbody></table></div>"
+      : '<div class="empty"><b>막힌 거래처가 없습니다</b>거절·중단이 생기면 여기에 모입니다.</div>';
+
+    // 다음 대처 방향
+    const next = (o && o.next_actions) || [];
+    $("#salesNextNote").textContent = next.length ? "상위 " + next.length + "건" : "없음";
+    $("#salesNext").innerHTML = next.length
+      ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>업무번호</th><th>거래처</th><th>단계</th><th>다음 대처 방향</th><th>담당</th></tr></thead><tbody>' +
+        next.map((a) => '<tr data-sale="' + esc(a.id) + '" style="cursor:pointer">' +
+          '<td class="mono tiny">' + esc(a.case_code) + "</td>" +
+          '<td><div class="co">' + esc(a.company_name) + '</div><div class="sub">' + esc(SALES_PLATFORM_LABEL[a.target_platform] || a.target_platform || "—") + "</div></td>" +
+          '<td class="tiny">' + esc(a.stage_label || SALES_STAGE_LABEL[a.stage] || a.stage) + "</td>" +
+          '<td class="tiny">' + esc(a.next_action || "—") + "</td>" +
+          '<td><span class="owner ' + esc(a.owner_ai) + '">' + esc(SALES_ACTOR_LABEL[a.owner_ai] || a.owner_ai) + "</span></td></tr>").join("") +
+        "</tbody></table></div>"
+      : '<div class="empty"><b>정한 다음 행동이 없습니다</b>거래처 상세에서 다음 대처 방향을 적어 두세요.</div>';
+
+    // 필터 칩 · select
+    const chips = [{ key: "", label: "전체 단계" }].concat(SALES_STAGE);
+    $("#salesStageChips").innerHTML = chips.map((c) =>
+      '<button class="chip' + (f.stage === c.key ? " on" : "") + '" data-chip="' + esc(c.key) + '" type="button">' + esc(c.label) + "</button>",
+    ).join("");
+    const pSel = $("#salesPlatform");
+    pSel.innerHTML = '<option value="">전체 플랫폼</option>' +
+      SALES_PLATFORM.map((p) => '<option value="' + esc(p.key) + '">' + esc(p.label) + "</option>").join("");
+    pSel.value = f.platform;
+    const sSel = $("#salesStatus");
+    sSel.innerHTML = '<option value="">전체 상태</option>' +
+      SALES_STATUS.map((s) => '<option value="' + esc(s.key) + '">' + esc(s.label) + "</option>").join("");
+    sSel.value = f.status;
+
+    // 거래처 목록
+    const rows = state.sales.accounts || [];
+    $("#salesList").innerHTML = '<div style="padding:9px 16px;border-bottom:1px solid var(--line-2)"><span class="tiny muted">' +
+      "표시 " + num(rows.length) + "곳 · 전체 " + num(total) + "곳</span></div>" +
+      (rows.length
+        ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>업무번호</th><th>거래처 · 업종</th><th class="hide-sm">플랫폼</th><th>단계</th><th>상태</th><th>다음 대처 방향</th><th class="hide-sm">갱신</th><th class="hide-sm">담당</th></tr></thead><tbody>' +
+          rows.map((a) => '<tr data-sale="' + esc(a.id) + '" style="cursor:pointer"' + (state.sales.sel === a.id ? ' class="sel"' : "") + ">" +
+            '<td class="mono tiny">' + esc(a.case_code) + "</td>" +
+            '<td><div class="co">' + esc(a.company_name) + '</div><div class="sub">' + esc(a.industry || "—") + (a.region ? " · " + esc(a.region) : "") + "</div></td>" +
+            '<td class="hide-sm tiny">' + esc(SALES_PLATFORM_LABEL[a.target_platform] || a.target_platform || "—") + "</td>" +
+            '<td class="tiny">' + esc(SALES_STAGE_LABEL[a.stage] || a.stage) + "</td>" +
+            "<td>" + salesBadge(a.status) + "</td>" +
+            '<td class="tiny">' + esc(a.next_action || "—") + "</td>" +
+            '<td class="hide-sm t-time tiny">' + esc(fmtTime(a.updated_at)) + "</td>" +
+            '<td class="hide-sm"><span class="owner ' + esc(a.owner_ai) + '">' + esc(SALES_ACTOR_LABEL[a.owner_ai] || a.owner_ai) + "</span></td></tr>").join("") +
+          "</tbody></table></div>"
+        : '<div class="empty"><b>조건에 맞는 거래처가 없습니다</b>필터를 바꾸거나 검색어를 지워 보세요.</div>');
+  }
+
+  async function loadSales() {
+    const f = state.sales.filters;
+    const qs = new URLSearchParams();
+    if (f.stage) qs.set("stage", f.stage);
+    if (f.platform) qs.set("platform", f.platform);
+    if (f.status) qs.set("status", f.status);
+    if (f.q) qs.set("q", f.q);
+    const [ov, list] = await Promise.all([
+      api("/v1/platform/sales/overview"),
+      api("/v1/platform/sales/accounts?" + qs.toString()),
+    ]);
+    state.sales.overview = ov;
+    state.sales.accounts = list.accounts || [];
+    state.sales.total = Number(ov.total) || 0;
+    renderSales();
+  }
+
+  async function openSales(id) {
+    const wasHidden = $("#salesDetailPanel").classList.contains("hidden");
+    state.sales.sel = id;
+    $("#salesDetailPanel").classList.remove("hidden");
+    $$("#salesList tr[data-sale]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.sale === id));
+    $("#salesDetail").innerHTML = '<div align="center" style="padding:26px"><div class="skeleton" style="width:60%;margin:0 auto"></div></div>';
+    try {
+      const d = await api("/v1/platform/sales/accounts/" + encodeURIComponent(id) + "/timeline?limit=200");
+      state.sales.detail = d.account;
+      state.sales.timeline = d.activities || [];
+      renderSalesDetail();
+    } catch (err) {
+      handleErr(err);
+      $("#salesDetail").innerHTML = '<div class="empty"><b>불러오지 못했습니다</b>' + esc(err.message) + "</div>";
+    }
+    if (wasHidden) $("#salesDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function renderSalesDetail() {
+    const a = state.sales.detail;
+    if (!a) return;
+    const acts = state.sales.timeline || [];
+    $("#salesTitle").textContent = a.company_name;
+    $("#salesCode").textContent = a.case_code;
+    const b = $("#salesStatusBadge");
+    b.textContent = SALES_STATUS_LABEL[a.status] || a.status;
+    b.className = "badge b-" + (SALES_STATUS_BADGE[a.status] || "active");
+
+    const opts = (list, sel, labels) => list.map((x) =>
+      '<option value="' + esc(x.key) + '"' + (x.key === sel ? " selected" : "") + ">" + esc(labels[x.key] || x.key) + "</option>",
+    ).join("");
+
+    const timeline = acts.length
+      ? '<div class="tl">' + acts.map((t) => '<div class="tl-item">' +
+          '<div><div class="tl-when">' + esc(fmtTime(t.created_at)) + '</div><div class="tiny muted">' + esc(SALES_CHANNEL_LABEL[t.channel] || t.channel) + "</div></div>" +
+          '<div><div class="tl-who">' + esc(SALES_ACTOR_LABEL[t.actor_ai] || t.actor_ai) + "</div>" +
+          '<div class="tl-sum">' + esc(t.summary) + "</div>" +
+          (t.outcome ? '<div class="tl-out">결과 ' + esc(t.outcome) + "</div>" : "") + "</div></div>").join("") + "</div>"
+      : '<div class="empty"><b>아직 기록이 없습니다</b>이 거래처의 첫 행동을 남기면 모든 AI가 같은 맥락을 봅니다.</div>';
+
+    const left = `<dl class="kv">
+        <dt>업무번호</dt><dd class="mono">${esc(a.case_code)}</dd>
+        <dt>플랫폼</dt><dd>${esc(SALES_PLATFORM_LABEL[a.target_platform] || a.target_platform || "—")}</dd>
+        <dt>업종</dt><dd>${esc(a.industry || "—")}</dd>
+        <dt>이메일</dt><dd>${a.email ? '<a href="mailto:' + esc(a.email) + '">' + esc(a.email) + "</a>" : '<span class="muted">—</span>'}</dd>
+        <dt>전화</dt><dd>${esc(a.phone || "—")}</dd>
+        <dt>지역</dt><dd>${esc(a.region || "—")}</dd>
+        <dt>담당</dt><dd><span class="owner ${esc(a.owner_ai)}">${esc(SALES_ACTOR_LABEL[a.owner_ai] || a.owner_ai)}</span></dd>
+      </dl>
+      <div class="section-label">단계 · 다음 대처 방향</div>
+      <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="field" style="margin-bottom:0"><label for="saleStage">단계</label><select class="input" id="saleStage">${opts(SALES_STAGE, a.stage, SALES_STAGE_LABEL)}</select></div>
+        <div class="field" style="margin-bottom:0"><label for="saleStatus">상태</label><select class="input" id="saleStatus">${opts(SALES_STATUS, a.status, SALES_STATUS_LABEL)}</select></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="saleNext">다음 대처 방향</label><input class="input" id="saleNext" maxlength="300" value="${esc(a.next_action || "")}" placeholder="예: 12/15 팔로업 메일 — 단가표 재요청"></div>
+      <div class="field"><label for="saleMemo">이번 변경 메모 (선택)</label><input class="input" id="saleMemo" maxlength="500" placeholder="타임라인에 함께 남습니다"></div>
+      <button class="btn btn-primary btn-sm" id="saleSave" type="button">저장</button>
+      <div class="hint">단계·상태가 실제로 바뀌면 공용 타임라인에 자동으로 기록됩니다.</div>`;
+
+    const right = `<div class="section-label" style="margin-top:0">AI 공용 타임라인 ${num(acts.length)}건</div>` + timeline +
+      `<div class="section-label">타임라인에 기록</div>
+      <div class="form-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="field" style="margin-bottom:0"><label for="saleActor">주체</label><select class="input" id="saleActor">${opts(SALES_ACTOR, "human", SALES_ACTOR_LABEL)}</select></div>
+        <div class="field" style="margin-bottom:0"><label for="saleChannel">경로</label><select class="input" id="saleChannel">${opts(SALES_CHANNEL, "note", SALES_CHANNEL_LABEL)}</select></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="saleSummary">요약 *</label><textarea class="input" id="saleSummary" rows="2" maxlength="2000" placeholder="예: 대표실 통화 — 다음 주 화요일 14시 데모 확정"></textarea></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input class="input" id="saleOutcome" maxlength="60" placeholder="결과 (선택) 예: demo_scheduled" style="max-width:260px;padding:8px 10px;font-size:12.5px">
+        <button class="btn btn-dark btn-sm" id="saleAdd" type="button">기록 추가</button>
+      </div>`;
+
+    $("#salesDetail").innerHTML = '<div class="sales-split"><div>' + left + "</div><div>" + right + "</div></div>";
+  }
+
+  async function saveSalesAccount() {
+    const id = state.sales.sel;
+    if (!id) return;
+    const btn = $("#saleSave");
+    btn.disabled = true;
+    try {
+      const body = {
+        stage: $("#saleStage").value,
+        status: $("#saleStatus").value,
+        next_action: $("#saleNext").value.trim() || null,
+        actor_ai: "human",
+      };
+      const memo = $("#saleMemo").value.trim();
+      if (memo) body.memo = memo;
+      await api("/v1/platform/sales/accounts/" + encodeURIComponent(id), { method: "PATCH", body });
+      toast("저장했습니다. 단계·상태가 바뀌면 타임라인에 자동 기록됩니다.", "ok");
+      await loadSales();
+      await openSales(id);
+    } catch (err) {
+      handleErr(err);
+    } finally {
+      if ($("#saleSave")) $("#saleSave").disabled = false;
+    }
+  }
+
+  async function addSalesActivity() {
+    const id = state.sales.sel;
+    if (!id) return;
+    const summary = $("#saleSummary").value.trim();
+    if (!summary) { toast("무슨 일이 있었는지 한 줄 적어 주세요.", "err"); return; }
+    const btn = $("#saleAdd");
+    btn.disabled = true;
+    try {
+      await api("/v1/platform/sales/accounts/" + encodeURIComponent(id) + "/timeline", {
+        method: "POST",
+        body: {
+          actor_ai: $("#saleActor").value,
+          channel: $("#saleChannel").value,
+          summary,
+          outcome: $("#saleOutcome").value.trim() || null,
+        },
+      });
+      toast("공용 타임라인에 기록했습니다.", "ok");
+      await loadSales();
+      await openSales(id);
+    } catch (err) {
+      handleErr(err);
+    } finally {
+      if ($("#saleAdd")) $("#saleAdd").disabled = false;
+    }
+  }
+
+  // ── 5. TRACE ────────────────────────────────────
   function renderTraceRows(items) {
     if (!items.length) {
       return '<div class="empty"><b>기록이 없습니다</b>고객사 작업이 일어나면 판정 근거가 여기에 쌓입니다.</div>';
@@ -1462,13 +1818,14 @@
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "trace", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "trace", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") loadTrace().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
+    if (v === "sales") loadSales().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -1490,6 +1847,7 @@
       try {
         await loadOverview(); await loadInquiries(); await loadTrace();
         if (state.tenantSel) await openTenant(state.tenantSel);
+        if (state.view === "sales") await loadSales();
         toast("새로고침했습니다.", "ok");
       } catch (err) { handleErr(err); }
     });
@@ -1576,6 +1934,53 @@
           }),
         });
       }
+    });
+
+    // 영업 5단계
+    $("#salesRefresh").addEventListener("click", async () => {
+      try { await loadSales(); toast("영업 파이프라인을 새로고침했습니다.", "ok"); } catch (err) { handleErr(err); }
+    });
+    $("#salesStages").addEventListener("click", async (e) => {
+      const card = e.target.closest("[data-sstage]");
+      if (!card) return;
+      const key = card.dataset.sstage;
+      state.sales.filters.stage = state.sales.filters.stage === key ? "" : key;
+      try { await loadSales(); } catch (err) { handleErr(err); }
+    });
+    $("#salesStageChips").addEventListener("click", async (e) => {
+      const chip = e.target.closest("[data-chip]");
+      if (!chip) return;
+      state.sales.filters.stage = chip.dataset.chip;
+      try { await loadSales(); } catch (err) { handleErr(err); }
+    });
+    $("#salesPlatform").addEventListener("change", async () => {
+      state.sales.filters.platform = $("#salesPlatform").value;
+      try { await loadSales(); } catch (err) { handleErr(err); }
+    });
+    $("#salesStatus").addEventListener("change", async () => {
+      state.sales.filters.status = $("#salesStatus").value;
+      try { await loadSales(); } catch (err) { handleErr(err); }
+    });
+    const salesSearch = async () => {
+      state.sales.filters.q = $("#salesQ").value.trim();
+      try { await loadSales(); } catch (err) { handleErr(err); }
+    };
+    $("#salesQ").addEventListener("keydown", (e) => { if (e.key === "Enter") salesSearch(); });
+    $("#salesQ").addEventListener("search", salesSearch);
+    ["#salesList", "#salesIssues", "#salesNext"].forEach((sel) => {
+      $(sel).addEventListener("click", (e) => {
+        const tr = e.target.closest("[data-sale]");
+        if (tr) openSales(tr.dataset.sale);
+      });
+    });
+    $("#salesDetailClose").addEventListener("click", () => {
+      $("#salesDetailPanel").classList.add("hidden");
+      state.sales.sel = null;
+      $$("#salesList tr[data-sale]").forEach((tr) => tr.classList.remove("sel"));
+    });
+    $("#salesDetail").addEventListener("click", (e) => {
+      if (e.target.id === "saleSave") { saveSalesAccount(); return; }
+      if (e.target.id === "saleAdd") { addSalesActivity(); }
     });
 
     // TRACE
