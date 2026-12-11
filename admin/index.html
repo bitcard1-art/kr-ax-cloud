@@ -1033,6 +1033,13 @@
   }
 
   // ── 3. 고객사 ───────────────────────────────────
+  function syncTenantNav() {
+    const el = $("#navTenants");
+    if (!el) return;
+    el.textContent = String(state.tenants.length);
+    el.className = "count" + (state.tenants.length ? "" : " zero");
+  }
+
   function renderTenantList() {
     const items = state.tenants;
     $("#tenantNote").textContent = items.length + "곳";
@@ -1314,6 +1321,7 @@
       if (d.tenant && !state.tenants.some((t) => t.slug === d.tenant.slug)) {
         state.tenants = [{ ...d.tenant, counts: { awaiting_approval: 0, executed: 0, rejected: 0 }, portal: { active: false } }].concat(state.tenants);
         renderTenantList();
+        syncTenantNav();
       }
       $("#newTenantForm").reset();
       $("#newTenantPanel").classList.add("hidden");
@@ -1357,6 +1365,7 @@
             state.tenants = state.tenants.filter((t) => t.slug !== slug);
             renderTenantList();
             renderTraceTenantOptions();
+            syncTenantNav();
             await loadOverview();
             await loadInquiries();
             await loadTrace();
