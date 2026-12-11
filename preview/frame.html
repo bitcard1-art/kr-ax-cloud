@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>KR AX Cloud — viewport harness (screenshots only)</title>
+<title>viewport harness</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
   html,body{margin:0;padding:0;background:#0b1220;}
@@ -10,7 +10,9 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="https://cloud.aidodo.kr/" title="KR AX Cloud preview"></iframe>
+<!-- Screenshot harness only. The iframe is inert and hidden from assistive tech so the
+     preview never looks like part of this page. -->
+<iframe id="f" inert aria-hidden="true" tabindex="-1" src="about:blank"></iframe>
 <script>
   (function () {
     var p = new URLSearchParams(location.search);
@@ -19,10 +21,22 @@
     var h = parseInt(p.get("h") || "900", 10);
     var u = p.get("u") || "https://cloud.aidodo.kr/";
     var lang = p.get("lang");
-    if (lang) u = u + (u.indexOf("?") > -1 ? "&" : "?") + "lang=" + encodeURIComponent(lang);
+    var sec = p.get("s");
+
+    if (lang) u += (u.indexOf("?") > -1 ? "&" : "?") + "lang=" + encodeURIComponent(lang);
+    if (sec) u += "#" + encodeURIComponent(sec);
+    else if (p.get("y")) u += "#y" + p.get("y");
+
     f.style.width = w + "px";
     f.style.height = h + "px";
     f.src = u;
+
+    f.addEventListener("load", function () {
+      var y = p.get("y");
+      if (y) {
+        try { f.contentWindow.scrollTo(0, parseInt(y, 10)); } catch (e) {}
+      }
+    });
   })();
 </script>
 </body>

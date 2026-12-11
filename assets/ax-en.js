@@ -19,7 +19,7 @@ window.AX_EN = {
 
   /* hero */
   heroEyebrow: "KRSYS Inc. · Cloud AX SaaS for Korean SMEs",
-  heroH: "Without cutting staff,<br>repetitive work, transactions<br>and the call centre <em>run on their own</em>",
+  heroH: "Without cutting staff,<br>repetitive work, transactions<br>and the call centre<br><em>run on their own</em>",
   heroLead: "KR AX Cloud runs on the <strong>same infrastructure</strong> as KRSYS's enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center), delivered to each customer in a dedicated tenant with its own permissions. <strong>AI executes. A person approves.</strong>",
   btnInquiry: "Start an inquiry",
   btnPanc: "Ask through the PANC card ↗",
