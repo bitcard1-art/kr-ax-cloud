@@ -16,6 +16,7 @@ window.AX_EN = {
   navGuide: "Adoption guide",
   navTrust: "Foundation",
   navCta: "Talk to us",
+  navAccount: "Account",
   navPortal: "Customer portal",
 
   /* hero */
