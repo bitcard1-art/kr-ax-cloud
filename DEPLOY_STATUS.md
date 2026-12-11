@@ -1,5 +1,17 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 고객사 포털 `/portal/` 추가 (2026-12-11 21:20–21:45 ICT)
+
+- **경로**: https://cloud.aidodo.kr/portal/ — 정적 한 장(`portal/index.html`), 빌드 없음, 별도 DNS 불필요.
+- **로그인**: 운영자가 발급한 테넌트 포털 토큰(`pp_…`). 데모용 가짜 데이터 없음 — 로그인 화면에 "운영자 발급 토큰으로 접속" 안내. 고급 항목에서 API 주소 변경 가능(기본 `https://b2b-aidodo-api.onrender.com`).
+- **화면 4개**: ① 대시보드(승인 대기·오늘 처리·Shadow Run·전체 + 승인 대기 최근 건) ② 승인 대기함(상태 칩·업무 필터·검색, 요청/AI 초안/PPR 보류 사유, 원클릭 승인·사유 입력 반려·승인 후 즉시 실행) ③ PPR 승인선(업무 5종, 자동 승인 한도·Shadow Run 토글·금지 행동 편집·사람 승인 필수 표시) ④ TRACE 감사 로그(액션·주체·작업 ID 필터, before/after JSON).
+- **KO/EN**: 상단 토글로 전환(문구 전체 번역, 데이터 본문은 원문 유지). 모바일 ≤640px 1열, 390px 가로 넘침 0.
+- **팅커**: 토큰은 `sessionStorage`(탭을 닫으면 로그아웃). 401이면 즉시 로그인 화면으로.
+- **푸터 링크**: 사이트 푸터에 `고객 포털 ↗`(`navPortal`, 영문 "Customer portal") 추가, `ax-en.js?v=20261211h`.
+- **배포**: `bitcard1-art/kr-ax-cloud` `fc3fda7` → `25fdc55` → `380cdf7` → `1a959a6` → `7bcd4d1` → `906832f` → `8f3d666` → `ac64e43` → `c7a6d6c` → `7f49dd1`. 라이브 200 확인.
+- **검증**: https://b2b-aidodo-api.onrender.com 의 `/v1/portal` 과 실제 브라우저 E2E — 임시 고객사 `pilot-portal-e2e-142717`으로 로그인 → 승인 → 반려(사유 없음 차단 확인) → PPR 한도 150,000·Shadow Run 켬 저장 → TRACE 10건 확인 → 고객사 삭제(테이블 count 0).
+- **스크린샷**: `work/portal-screenshots/` (01 로그인 · 02 대시보드 · 03 승인 상세 · 04 반려 모달 · 05 PPR · 06 TRACE · 07 영문 · 08–09 모바일 390px).
+
 ## b2b.aidodo.kr 글로벌 크로스보더 데스크 확장에 맞춘 문구 정합 (2026-12-11 21:10–21:40 ICT)
 
 - b2b.aidodo.kr이 "전 세계 중소기업 대상 글로벌 크로스보더 B2B AI 소싱 데스크(한국 1차 가동)"로 확장된 데 맞춰 `#overseas` 원스톱 밴드와 `llms.txt`를 고쳤다.
