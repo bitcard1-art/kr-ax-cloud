@@ -440,7 +440,7 @@
         <div class="panel" style="margin-bottom:14px">
           <div class="panel-body tiny muted" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
             <span data-i18n="pprOrder">판정 순서</span>:
-            <b>금지 행동 → Shadow Run → 항상 사람 → 승인 필수 행동 → 승인 키워드 → 통화 불일치 → 별도 금액 기준 → 자동 승인 한도</b>
+            <b data-i18n="pprOrderSeq">금지 행동 → Shadow Run → 항상 사람 → 승인 필수 행동 → 승인 키워드 → 통화 불일치 → 별도 금액 기준 → 자동 승인 한도</b>
           </div>
         </div>
         <div class="ppr-grid" id="pprGrid"></div>
@@ -576,6 +576,7 @@
       pprTitle: "PPR 승인선",
       pprLead: "업무별로 AI가 스스로 실행해도 되는 한도와, 사람이 반드시 봐야 하는 조건을 정합니다. 저장하면 즉시 다음 판정부터 적용되고 TRACE 에 남습니다.",
       pprOrder: "판정 순서",
+      pprOrderSeq: "금지 행동 → Shadow Run → 항상 사람 → 승인 필수 행동 → 승인 키워드 → 통화 불일치 → 별도 금액 기준 → 자동 승인 한도",
       reset: "되돌리기", saveAll: "변경 사항 저장",
       traceTitle: "TRACE 감사 로그",
       traceLead: "누가(사람·AI·시스템) 언제 어떤 근거로 판정·승인했는지 시간순 전수 기록입니다. 수정·삭제 경로는 없습니다.",
@@ -643,6 +644,7 @@
       pprTitle: "PPR approval lines",
       pprLead: "Set how far the AI may act on its own for each module and which conditions always need a person. Saving applies to the next decision and is recorded in TRACE.",
       pprOrder: "Evaluation order",
+      pprOrderSeq: "Forbidden action → Shadow Run → Always human → Human-required action → Approval keyword → Currency mismatch → Separate amount threshold → Auto-approve limit",
       reset: "Discard changes", saveAll: "Save changes",
       traceTitle: "TRACE audit log",
       traceLead: "An append-only, time-ordered record of who (human, AI, system) decided or approved what, and on which basis.",
