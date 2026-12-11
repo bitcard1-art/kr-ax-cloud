@@ -310,6 +310,20 @@ window.AX_EN = {
   footNote: "KR AX Cloud is a product for Korean SMEs delivered on the same infrastructure as the KRSYS Inc. enterprise AI cloud SaaS (KR OFFICE · KAMF · PANCK · Electronic Document Center). AI executes; a person approves. Prices are proposals before scope is fixed, and proof labelling separates running in-house systems from design-stage models.",
   footLegal: "Information is used only to answer inquiries",
 
+  /* related sites · AIDODO ecosystem */
+  ecoHead: "Related Sites · AIDODO Ecosystem",
+  ecoLead: "Four sites run by the same team and the same engine.",
+  ecoBadge: "Current site",
+  ecoLinoName: "AIDODO · Lino",
+  ecoLinoRole: "Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
+  ecoB2bName: "AIDODO B2B · Global Trade",
+  ecoB2bRole: "Cross-border B2B sourcing desk across seven verticals",
+  ecoCloudName: "KR AX Cloud",
+  ecoCloudRole: "The same engine inside your company — enterprise AI SaaS work infrastructure",
+  ecoBpoName: "AIDODO AI Outsourcing",
+  ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
+
+
   /* form runtime messages */
   errRequired: "Please enter your company name and email.",
   errEmail: "Please check the email address.",
