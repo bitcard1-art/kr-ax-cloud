@@ -532,6 +532,7 @@
     view: "dash",
     me: null,
     work: [],
+    workLoaded: false,
     counts: {},
     filters: { status: "awaiting_approval", module: "", q: "" },
     selectedId: null,
@@ -843,6 +844,7 @@
     if (state.filters.q) qs.set("q", state.filters.q);
     const data = await api(`/v1/portal/me/work?${qs}`);
     state.work = data.work || [];
+    state.workLoaded = true;
     state.counts = data.counts || {};
     state.me.stats.work_total = state.counts.all ?? state.work.length;
     if (state.counts.awaiting_approval !== undefined) state.me.stats.awaiting_approval = state.counts.awaiting_approval;
@@ -921,6 +923,13 @@
         </div>
       </div>`;
   }
+  function skeletonRows(n) {
+    return Array.from({ length: n }).map(() =>
+      `<div style="padding:10px 0;border-bottom:1px solid var(--line-2)">
+        <div class="skeleton" style="width:45%"></div>
+        <div class="skeleton" style="width:70%;margin-top:8px"></div>
+      </div>`).join("");
+  }
   function bindWorkRows(root, goInbox = false) {
     $$("[data-work]", root).forEach((el) => {
       const open = () => {
@@ -940,6 +949,10 @@
   function renderDashQueue() {
     const list = state.work.filter((w) => w.status === "awaiting_approval").slice(0, 5);
     const box = $("#dashQueueList");
+    if (!state.workLoaded) {
+      box.innerHTML = `<div class="panel-body">${skeletonRows(3)}</div>`;
+      return;
+    }
     if (!list.length) {
       box.innerHTML = `<div class="empty"><b>${esc(t("noQueue"))}</b><span>${esc(t("noQueueSub"))}</span></div>`;
       return;
@@ -982,6 +995,10 @@
     $("#listTitle").textContent = state.filters.status ? statusLabel(state.filters.status) : t("statusAll");
     $("#listCount").textContent = `${items.length}`;
     const box = $("#workList");
+    if (!state.workLoaded) {
+      box.innerHTML = `<div class="panel-body">${skeletonRows(4)}</div>`;
+      return;
+    }
     if (!items.length) {
       box.innerHTML = `<div class="empty"><b>${esc(t("noList"))}</b><span>${esc(t("noListSub"))}</span></div>`;
       return;
@@ -1355,6 +1372,7 @@
     state.token = "";
     state.me = null;
     state.work = [];
+    state.workLoaded = false;
     state.detail = null;
     state.selectedId = null;
     sessionStorage.removeItem(LS.token);
