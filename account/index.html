@@ -283,7 +283,7 @@
         </div>
         <div class="field">
           <label for="signupPassword" data-i18n="password">비밀번호</label>
-          <input class="input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상">
+          <input class="input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상" data-ph="pwHint8">
           <div class="hint" data-i18n="signupPwHint">8자 이상. 영문·숫자를 섞으면 더 안전합니다.</div>
         </div>
         <button class="btn btn-primary" id="signupSubmit" type="submit" data-i18n="createAccount">회원가입</button>
@@ -306,7 +306,7 @@
         <p class="lead small" style="margin:4px 0 14px" data-i18n="newPwLead">재설정 링크가 확인되었습니다. 새 비밀번호를 입력해 주세요.</p>
         <div class="field">
           <label for="newPassword" data-i18n="newPassword">새 비밀번호</label>
-          <input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상">
+          <input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상" data-ph="pwHint8">
         </div>
         <button class="btn btn-primary" id="newPasswordSubmit" type="submit" data-i18n="savePassword">비밀번호 저장</button>
       </form>
@@ -405,10 +405,10 @@
             <div class="links">
               <a class="link-card portal" href="https://cloud.aidodo.kr/portal/">
                 <span class="ico">PP</span>
-                <span>고객사 포털<small data-i18n="portalSub">승인·TRACE</small></span>
+                <span><span data-i18n="portalTitle">고객사 포털</span><small data-i18n="portalSub">승인·TRACE</small></span>
               </a>
               <a class="link-card" href="https://aidodo.kr/"><span class="ico">A</span><span>AIDODO<small>aidodo.kr</small></span></a>
-              <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span>AIDODO /pro/<small>AX 패키지</small></span></a>
+              <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span>AIDODO /pro/<small data-i18n="proSub">AX 패키지</small></span></a>
               <a class="link-card" href="https://b2b.aidodo.kr/"><span class="ico">B</span><span>B2B<small>b2b.aidodo.kr</small></span></a>
               <a class="link-card" href="https://cloud.aidodo.kr/"><span class="ico">C</span><span>KR AX Cloud<small>cloud.aidodo.kr</small></span></a>
               <a class="link-card" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
@@ -502,6 +502,9 @@
       refresh: "새로고침",
       quickLinks: "바로가기",
       portalSub: "승인·TRACE",
+      portalTitle: "고객사 포털",
+      proSub: "AX 패키지",
+      pwHint8: "8자 이상",
       emptyTitle: "아직 접수 내역이 없습니다",
       emptyBody: "aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr 에서 문의하면 이곳에 모입니다.",
       emptyEmailHint: "가입한 이메일({email})로 접수된 내역만 표시됩니다.",
@@ -577,6 +580,9 @@
       refresh: "Refresh",
       quickLinks: "Quick links",
       portalSub: "Approvals · TRACE",
+      portalTitle: "Customer portal",
+      proSub: "AX package",
+      pwHint8: "8+ characters",
       emptyTitle: "No inquiries yet",
       emptyBody: "Anything you file on aidodo.kr, b2b.aidodo.kr, cloud.aidodo.kr, bpo.aidodo.kr or pay.aidodo.kr shows up here.",
       emptyEmailHint: "Only inquiries filed with your account email ({email}) are shown.",
@@ -624,6 +630,7 @@
     $$("[data-i18n]").forEach((el) => {
       el.innerHTML = t(el.dataset.i18n);
     });
+    $$("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === state.lang));
     if (state.me) renderDash();
   }
