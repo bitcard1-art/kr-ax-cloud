@@ -234,7 +234,7 @@ table.tbl .price small{display:block;font-weight:500;color:var(--muted);font-siz
 
 /* flow */
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;}
-.flow li{padding:20px 20px 22px;border-right:1px solid var(--line-2);position:relative;}
+.flow li{padding:20px 20px 22px;border-right:1px solid var(--line-2);position:relative;display:flex;flex-direction:column;}
 .flow li:last-child{border-right:0;}
 .flow .st{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold);}
 .flow .tt{margin-top:8px;font-size:14.5px;font-weight:680;color:var(--navy);line-height:1.45;}
