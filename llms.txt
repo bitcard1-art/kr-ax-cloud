@@ -37,6 +37,21 @@
 - 금액은 도입 범위 확정 전 제안치이며, 최종 금액은 범위 확정 후 결정됩니다. 표시한 USD는 원화 기준 환산 근사치입니다.
 - 정산: 한국 고객사는 세금계산서·VAT 별도, 해외 고객사는 USD 인보이스.
 
+## MCP 서버 — AI 비서가 패키지 확인 후 도입 문의 접수 (2026-12-11)
+
+> KR AX Cloud는 표준 MCP 서버를 공개합니다. 고객사의 AI 비서가 4개 도입 패키지(Starter·Pro·Enterprise·4주 PoC)와 범위를 확인하고, 사람을 대신해 도입 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 접수는 `platform: "cloud"` 로 들어갑니다.
+
+- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- 도구:
+  - `aidodo_get_requirements` (`target: "cloud"`) — 도입 문의에 필요한 항목(업무 1~2개·연동 시스템·승인 지점·부서/사용자/볼륨), 계약 단계 서류(사업자등록증·NDA·개인정보 처리 위탁 계약·보안 요구사항서), 체크리스트
+  - `aidodo_submit_request` (`platform: "cloud"`) — 접수번호 반환
+  - `aidodo_list_services` (`platform: "cloud"`) — 패키지·가격(세팅비 + 월 구독, 4주 PoC)
+  - `aidodo_check_status` — 확인 채널과 SLA 안내(고객사 원장 비노출)
+- 가격(2026년 12월, 범위 확정 전 제안치·부가세 별도): Starter 300만 원대 + 월 150만 원 · Pro 500만 원대 + 월 300만 원대 · Enterprise 규모별 견적 + 연간 유지보수 20%대 · 파일럿 PoC(4주) 500만 원대. 해외 고객사는 USD 인보이스.
+- 원칙: "AI가 실행하고 사람이 승인합니다." 접수는 문의이며 금액·범위는 사람의 회신으로 확정됩니다. 결제는 MCP에서 이뤄지지 않습니다. 1차 회신은 KST 업무시간 30분 내.
+- English: KR AX Cloud exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. An assistant can read the four introduction packages (Starter, Pro, Enterprise, four-week PoC) with their proposal pricing, fetch the intake fields and contract-stage documents (`aidodo_get_requirements` with `target: "cloud"`), and submit an introduction inquiry (`aidodo_submit_request`, `platform: "cloud"`) with a case id. Prices are proposals until scope is fixed; KRW excludes VAT; overseas customers are invoiced in USD. Submission is an inquiry — amount and scope are confirmed by a human reply.
+
 ## 문의
 
 - 도입 문의 폼: https://cloud.aidodo.kr/#inquiry
