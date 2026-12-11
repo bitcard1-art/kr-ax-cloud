@@ -1,5 +1,22 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 4개 사업 통합 관리자 `/admin/` 구축·배포 (2026-12-11 21:51–22:15 ICT)
+
+- **경로**: https://cloud.aidodo.kr/admin/ — 정적 한 장(`admin/index.html`, 빌드 없음). 기존 `/`·`/portal/`은 손대지 않았습니다(둘 다 200 유지).
+- **인증**: `PLATFORM_ADMIN_KEY` 입력 → `GET /v1/platform/overview` 로 실제 인증을 확인한 뒤 진입. 키는 `sessionStorage`(`krx.admin.key`)에만 두고 로그아웃·탭 종료 시 삭제, 401이면 즉시 로그인 화면으로 돌아갑니다. 입력란은 `type=password`.
+- **화면 5개**:
+  1. **통합 대시보드** — 전체 문의 총건수 + 업종/소스별 분포 카드, 전체 고객사 수·상태별 분포, 전 고객사 승인 대기/실행/차단 합계, 최근 문의, 최근 TRACE 30건.
+  2. **문의 접수** — 상태 칩(new·screening·quoted·won·closed·spam) + 업종/소스 필터 + 건수(50/100/200), 행 클릭 상세(회사·담당·연락·시장·수량·원문·소스·메일 발송 여부), 상태·관리자 메모 저장(`PATCH /v1/platform/inquiries/:id`).
+  3. **고객사 · 포털 토큰 · 작업 제어** — 신규 고객사 생성(slug/이름/플랜/지역/통화/상태, PPR 5개 시드), 포털 토큰 발급·재발급(1회 표시 + 복사 + `/portal/` 열기)·회수, 작업 승인/승인 후 실행/반려(사유 필수), PPR 승인선 조회, 고객사 삭제(slug 재입력 확인, cascade).
+  4. **TRACE** — 전 고객사 최근 30건 또는 고객사별 30/100/200건, 행 클릭 시 판정 근거 + before/after JSON.
+  5. **플랫폼 생태계** — aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr + `/portal/` + API 상태 바로가기.
+- **API 연동**: `overview`, `GET/PATCH inquiries`, `POST/DELETE tenants`, `POST/GET/DELETE tenants/:slug/portal-token`, `GET tenants/:slug/work|ppr|trace`, `POST work/:id/approve|reject`.
+- **API 쪽 변경 1건**: 브라우저에서 고객사 삭제(DELETE)를 호출할 수 있도록 CORS `Access-Control-Allow-Methods`에 `DELETE`를 추가했습니다(`b2b-aidodo-api` `f741c51`, preflight 테스트 1건 추가). 배포 후 preflight `204` + `allow-methods: GET, POST, PUT, PATCH, DELETE, OPTIONS` 확인.
+- **배포**: `bitcard1-art/kr-ax-cloud` `9e50f74` → … → `f9b0f65`. `/admin/` 200. 390px 확인용 임시 하네스(`admin/_m.html`)는 검증 후 삭제(404 확인).
+- **검증(실제 브라우저 E2E)**: 정상 키 로그인 / 오답 키 차단 → 대시보드 → 임시 고객사 `admin-e2e-1156` 생성 → 작업 2건 생성 후 승인(즉시 실행)·반려(사유 없으면 차단) → 포털 토큰 발급(1회 표시) → PPR 조회 → TRACE 8건·상세 확인 → 고객사 삭제(작업 4건·TRACE 8건 cascade) → 최종 DB `inquiries 0 · tenants 0 · trace 0`. 모바일 390px: 대시보드·고객사·TRACE 확인, 문서 가로 넘침 0(390/375).
+- **스크린샷**: `work/admin-screenshots/` 01–15.
+- **남긴 한계**: `b2b_rfq_inquiries`에 실제 문의가 0건이라 문의 목록·상세는 빈 상태로만 확인했습니다. 상태·메모 저장 경로는 API 계약(`400 no_updatable_fields`, `400 validation_failed`, `404 inquiry_not_found`)으로 확인했고, 실제 행이 들어오면 같은 화면에서 그대로 동작합니다.
+
 ## 고객사 포털 `/portal/` 추가 (2026-12-11 21:20–21:45 ICT)
 
 - **경로**: https://cloud.aidodo.kr/portal/ — 정적 한 장(`portal/index.html`), 빌드 없음, 별도 DNS 불필요.
