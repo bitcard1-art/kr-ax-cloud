@@ -1,5 +1,14 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## b2b.aidodo.kr 글로벌 크로스보더 데스크 확장에 맞춘 문구 정합 (2026-12-11 21:10–21:40 ICT)
+
+- b2b.aidodo.kr이 "전 세계 중소기업 대상 글로벌 크로스보더 B2B AI 소싱 데스크(한국 1차 가동)"로 확장된 데 맞춰 `#overseas` 원스톱 밴드와 `llms.txt`를 고쳤다.
+- **`#overseas`(index.html)**: osH "…<b>b2b.aidodo.kr</b> 글로벌 크로스보더 B2B AI 소싱 데스크가 협업해 원스톱으로 연결합니다", osLead에 "전 세계 중소기업이 서로 사고파는 국가 간 소싱… 한국 파트너망 1차 가동, 어느 나라 문의든 24시간 영·국문 접수·매칭" 추가, os4 "제휴 포워더 3~5곳(한국 로스터 우선)", os5 "인증·규제 — GCC ECAS 추가", osCta "글로벌 B2B 소싱 데스크 열기", osNote "전 세계 중소기업 대상 · 7대 업종…".
+- **`assets/ax-en.js`**: 같은 키의 영문 문구 동시 수정(이중 언어 유지).
+- **`llms.txt`**: 핵심 사실의 1호 실증·해외 영업 원스톱 줄과 `## 해외 영업 원스톱 협업 (b2b.aidodo.kr)` 섹션을 글로벌 데스크·커버리지 상태·한국 로스터 우선으로 갱신.
+- **배포**: `bitcard1-art/kr-ax-cloud` `f6ee99b`. 라이브 200, `ax-en.js`에 영문 문구, `llms.txt` 200(4,685 bytes) 확인. 390px 임시 iframe 하네스에서 `#overseas` 가로 넘침 0(`scrollWidth` 375) 확인 후 제거.
+- 스크린샷: `screenshots/global-open-overseas-ko.png`(데스크톱), `browser/cloud-mobile390-overseas-*.png`(390px).
+
 ## 해외 영업 원스톱 협업 연결 — b2b.aidodo.kr (2026-12-11 19:10–19:40 ICT)
 
 - 사용자 지시: "해외 영업은 b2b.aidodo 가 협업하여 원스톱으로 연결". 사내 AX 구축 상품(cloud.aidodo.kr)과 1호 실증 B2B 소싱 데스크(b2b.aidodo.kr)를 양방향으로 연결.
