@@ -273,6 +273,15 @@
     .eco-grid{grid-template-columns:1fr}
     table.tbl{font-size:12px}
     table.tbl th.hide-sm,table.tbl td.hide-sm{display:none}
+    table.stack-sm{display:block}
+    table.stack-sm thead{display:none}
+    table.stack-sm tbody{display:block}
+    table.stack-sm tr{display:block;padding:11px 13px;border-top:1px solid var(--line-2)}
+    table.stack-sm tr:first-child{border-top:0}
+    table.stack-sm td{display:block;border:0;padding:1px 0;font-size:12.5px;text-align:left}
+    table.stack-sm td:empty{display:none}
+    table.stack-sm td.num{text-align:left}
+    table.stack-sm td .act{white-space:normal;word-break:break-all}
     .trow{grid-template-columns:1fr;gap:8px}
     .t-counts{justify-content:flex-start}
     .trow .chev{display:none}
@@ -1108,7 +1117,7 @@
             '<button class="btn btn-ghost btn-sm" data-act="reject" data-id="' + esc(w.id) + '" type="button">반려</button>'
           : '<span class="tiny muted">—</span>') + "</td></tr>";
     }).join("");
-    $("#tdBody").innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
+    $("#tdBody").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
       "<th>접수</th><th>업무</th><th>건</th><th>상태</th><th>판단</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
   }
 
@@ -1129,7 +1138,7 @@
     $("#tdBody").innerHTML =
       '<div class="panel-body" style="padding-bottom:0"><div class="alert info show" style="margin-bottom:0">' +
       "승인선은 고객사 포털에서 담당자가 직접 조정합니다. 여기서는 현재 값을 조회만 합니다.</div></div>" +
-      '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>업무</th><th class="num">자동 승인 한도</th><th>Shadow Run</th>' +
+      '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>업무</th><th class="num">자동 승인 한도</th><th>Shadow Run</th>' +
       "<th>사람 승인 필수</th><th>금지 행동</th></tr></thead><tbody>" +
       (rows || '<tr><td colspan="5"><div class="empty">PPR 정책이 없습니다</div></td></tr>') + "</tbody></table></div>";
   }
@@ -1361,7 +1370,7 @@
         '<td><span class="act">' + esc(t.action) + "</span></td>" +
         '<td class="tiny">' + esc(t.decision_basis || "—") + "</td></tr>";
     }).join("");
-    return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>시각</th><th>고객사</th><th>주체</th><th>액션</th><th>판정 근거</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    return '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>시각</th><th>고객사</th><th>주체</th><th>액션</th><th>판정 근거</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   }
 
   function openTrace(id) {
