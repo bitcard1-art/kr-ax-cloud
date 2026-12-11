@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AIDODO 통합 회원 · 마이페이지</title>
+<meta name="description" content="AIDODO 통합 회원(SSO) — 한 번 가입으로 aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr 의 내 접수 내역과 프로필을 한 곳에서 관리합니다.">
+<style>
+  :root{
+    --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
+    --line:#e2e8f2; --line-2:#eef2f8; --surface:#f6f8fc; --white:#fff;
+    --accent:#2f6fed; --accent-soft:#eaf1ff;
+    --ok:#0f8a5f; --ok-soft:#e7f6ef;
+    --warn:#b4530a; --warn-soft:#fdf1e3;
+    --danger:#c0392b; --danger-soft:#fdeceb;
+    --grey:#6b7a94; --grey-soft:#eef1f6;
+    --violet:#6b46c1; --violet-soft:#f0ebff;
+    --radius:14px; --shadow:0 1px 2px rgba(16,30,56,.05),0 8px 24px rgba(16,30,56,.06);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    color:var(--ink); background:var(--surface); -webkit-font-smoothing:antialiased; line-height:1.5;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button{font:inherit;cursor:pointer}
+  input,select{font:inherit;color:inherit}
+  .hidden{display:none !important}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ── 헤더 ─────────────────────────────────────────── */
+  header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.08)}
+  .top-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#5a8bff,#2f6fed);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:-.5px}
+  .brand-name{font-weight:700;font-size:14.5px;letter-spacing:-.02em}
+  .brand-name small{display:block;font-weight:500;font-size:11px;opacity:.66;letter-spacing:0}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+  .who{font-size:12.5px;color:#c9d5ea;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;border:0;color:#c3cee4;font-size:12px;font-weight:700;padding:5px 9px}
+  .lang button.on{background:#fff;color:var(--navy)}
+  .icon-btn{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dbe4f5;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600}
+  .icon-btn:hover{background:rgba(255,255,255,.08)}
+
+  /* ── 레이아웃 ─────────────────────────────────────── */
+  main.wrap{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  footer.foot{border-top:1px solid var(--line);background:#fff}
+  .foot-inner{max-width:1120px;margin:0 auto;padding:16px 20px;display:flex;gap:14px;flex-wrap:wrap;
+    font-size:12px;color:var(--muted);align-items:center}
+  .foot-inner .spacer{flex:1}
+
+  h1{font-size:26px;letter-spacing:-.03em;margin:0 0 6px}
+  h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
+  h3{margin:0;font-size:15px;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:14px;margin:0}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* ── 로그인/가입 ──────────────────────────────────── */
+  #authView{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:start}
+  .auth-hero{padding:10px 0}
+  .auth-hero h1{font-size:28px;line-height:1.32}
+  .auth-hero .lead{font-size:14.5px;line-height:1.7;max-width:520px}
+  .hero-points{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#33415c}
+  .hero-points .tick{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
+  .platform-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pchip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:#3b4a66;display:inline-flex;align-items:center;gap:6px}
+  .pchip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+
+  .auth-card{padding:22px 22px 24px}
+  .tabs{display:flex;gap:4px;background:#f1f5fb;border-radius:10px;padding:4px;margin-bottom:18px}
+  .tabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 6px;font-size:13px;font-weight:650;color:#4b5b76}
+  .tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,30,56,.10)}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:12.5px;font-weight:650;margin-bottom:6px;color:#33415c}
+  .field .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .input{width:100%;padding:11px 12px;border:1px solid #cfd8e6;border-radius:10px;background:#fff;font-size:14px;
+    transition:border-color .15s,box-shadow .15s}
+  .input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+  .input:disabled{background:#f5f7fb;color:#8b97ab}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid transparent;
+    padding:11px 16px;font-weight:650;font-size:14px;transition:background .15s,border-color .15s,color .15s,opacity .15s}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn-primary{background:var(--accent);color:#fff;width:100%}
+  .btn-primary:hover:not(:disabled){background:#255fd6}
+  .btn-ghost{background:#fff;border-color:#cfd8e6;color:#33415c}
+  .btn-ghost:hover:not(:disabled){border-color:#a9b7cc;background:#f8fafd}
+  .btn-sm{padding:7px 12px;font-size:12.5px;border-radius:8px}
+  .alert{border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px;display:none;line-height:1.55}
+  .alert.show{display:block}
+  .alert.err{background:var(--danger-soft);color:#8f2a20;border:1px solid #f3cfcb}
+  .alert.info{background:var(--accent-soft);color:#1e4ba8;border:1px solid #cfdffb}
+  .alert.ok{background:var(--ok-soft);color:#0a6a48;border:1px solid #c8e9d9}
+  .alert a{font-weight:700}
+  .auth-foot{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+  .spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;
+    animation:spin .7s linear infinite;display:inline-block}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ── 대시보드 ─────────────────────────────────────── */
+  .dash-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .dash-head .spacer{flex:1}
+  .pill{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--ok-soft);color:var(--ok);
+    border:1px solid #c9e9d9;display:inline-flex;align-items:center;gap:5px}
+  .pill.neutral{background:var(--grey-soft);color:var(--grey);border-color:#e0e5ee}
+  .pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .panel-head .spacer{flex:1}
+  .panel-body{padding:16px}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .tiny{font-size:11.5px}
+  .mono{font-family:var(--mono);font-size:12px;word-break:break-all}
+
+  .me-head{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid var(--line-2)}
+  .avatar{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#5a8bff,#2f6fed);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+  .me-head .name{font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+  .me-head .email{font-size:12.5px;color:var(--muted);word-break:break-all}
+
+  .kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;font-size:13px;margin-bottom:14px}
+  .kv dt{color:var(--muted);font-weight:600}
+  .kv dd{margin:0;word-break:break-word}
+  .divider{height:1px;background:var(--line-2);margin:16px 0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:2px}
+  .chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:#f2f5fa;color:#40506e;border:1px solid var(--line)}
+  .chip b{font-weight:800;color:var(--navy)}
+
+  .inq-list{display:flex;flex-direction:column}
+  .inq{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-bottom:1px solid var(--line-2)}
+  .inq:last-child{border-bottom:0}
+  .inq:hover{background:#fbfcfe}
+  .badge{flex:none;font-size:11px;font-weight:800;letter-spacing:.01em;padding:4px 8px;border-radius:7px;margin-top:1px;
+    border:1px solid transparent;white-space:nowrap}
+  .b-aidodo{background:var(--accent-soft);color:#1e4ba8;border-color:#cfdffb}
+  .b-pro{background:#fdeef6;color:#a1246b;border-color:#f6d5e6}
+  .b-b2b{background:#e9f5ff;color:#0f5f9e;border-color:#cae6fa}
+  .b-cloud{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .b-bpo{background:var(--violet-soft);color:var(--violet);border-color:#ddd2fb}
+  .b-pay{background:#e9f7f1;color:#0a6a48;border-color:#c8e9d9}
+  .inq-body{min-width:0;flex:1}
+  .inq-title{font-weight:650;font-size:13.5px;letter-spacing:-.01em;word-break:break-word}
+  .inq-meta{font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .status{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;margin-top:1px}
+  .s-new{background:var(--accent-soft);color:#1e4ba8}
+  .s-screening{background:var(--warn-soft);color:var(--warn)}
+  .s-quoted{background:#f0ebff;color:var(--violet)}
+  .s-won{background:var(--ok-soft);color:var(--ok)}
+  .s-closed{background:var(--grey-soft);color:var(--grey)}
+  .s-spam{background:var(--danger-soft);color:var(--danger)}
+  .empty{padding:34px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+  .empty .big{font-size:26px;margin-bottom:8px}
+
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .link-card{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:#20304d;font-size:13px;font-weight:650;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .link-card:hover{border-color:#c3d2ea;box-shadow:var(--shadow);text-decoration:none;transform:translateY(-1px)}
+  .link-card .ico{width:26px;height:26px;border-radius:8px;background:#f2f5fa;display:grid;place-items:center;font-size:11px;font-weight:800;color:#40506e;flex:none}
+  .link-card small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+  .link-card.portal{border-color:#c9d9f5;background:linear-gradient(180deg,#f7faff,#fff)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;
+    background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;
+    box-shadow:0 10px 30px rgba(15,30,61,.28);transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:900px){
+    #authView{grid-template-columns:1fr;gap:22px}
+    .auth-hero{padding:0}
+    .auth-hero h1{font-size:23px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .top-inner{padding:0 14px;height:56px}
+    .brand-name small{display:none}
+    .who{display:none}
+    main.wrap{padding:20px 14px 48px}
+    h1{font-size:22px}
+    .auth-card{padding:18px 16px 20px}
+    .row-2{grid-template-columns:1fr}
+    .inq{padding:12px 13px;gap:9px;flex-wrap:wrap}
+    .inq-body{flex:1 1 100%;order:3}
+    .status{margin-left:auto}
+    .kv{grid-template-columns:76px minmax(0,1fr)}
+    .links{grid-template-columns:1fr 1fr}
+    .foot-inner{padding:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="https://cloud.aidodo.kr/">
+      <div class="brand-mark">A</div>
+      <div class="brand-name">AIDODO <small data-i18n="brandSub">통합 회원 · 마이페이지</small></div>
+    </a>
+    <div class="top-right">
+      <span class="who hidden" id="whoBox"></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" class="on">KO</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn hidden" id="logoutBtn" data-i18n="logout">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── 로그인 / 가입 / 재설정 ─────────────────────── -->
+  <section id="authView">
+    <div class="auth-hero">
+      <h1 data-i18n="heroTitle">AIDODO 통합 회원 — 한 번 가입으로 다섯 사이트</h1>
+      <p class="lead" data-i18n="heroLead">aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr 에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.</p>
+      <ul class="hero-points">
+        <li><span class="tick">✓</span><span data-i18n="point1">5개 사이트 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태</span></li>
+        <li><span class="tick">✓</span><span data-i18n="point2">이름·회사·국가·연락처를 한 번만 수정해 전 사이트 공통 적용</span></li>
+        <li><span class="tick">✓</span><span data-i18n="point3">계약 고객사는 KR AX Cloud 포털로 바로 이동</span></li>
+        <li><span class="tick">✓</span><span data-i18n="point4">내 이메일로 접수된 내 내역만 — 타인 데이터는 보이지 않습니다</span></li>
+      </ul>
+      <div class="platform-row" id="platformChips" aria-hidden="true">
+        <span class="pchip"><i></i>AIDODO</span>
+        <span class="pchip"><i></i>AIDODO /pro/</span>
+        <span class="pchip"><i></i>AIDODO B2B</span>
+        <span class="pchip"><i></i>KR AX Cloud</span>
+        <span class="pchip"><i></i>AI BPO</span>
+        <span class="pchip"><i></i>AIDODO Pay</span>
+      </div>
+    </div>
+
+    <div class="card auth-card">
+      <div class="tabs" role="tablist" aria-label="인증">
+        <button type="button" role="tab" data-tab="login" class="on" aria-selected="true" data-i18n="tabLogin">로그인</button>
+        <button type="button" role="tab" data-tab="signup" aria-selected="false" data-i18n="tabSignup">회원가입</button>
+        <button type="button" role="tab" data-tab="reset" aria-selected="false" data-i18n="tabReset">비밀번호 재설정</button>
+      </div>
+
+      <div id="alertBox" class="alert" role="alert" aria-live="assertive"></div>
+
+      <!-- 로그인 -->
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail" data-i18n="email">이메일</label>
+          <input class="input" id="loginEmail" type="email" autocomplete="username" inputmode="email" required placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword" data-i18n="password">비밀번호</label>
+          <input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary" id="loginSubmit" type="submit" data-i18n="signIn">로그인</button>
+        <p class="auth-foot" data-i18n="loginFoot">계정이 없으신가요? 위의 <b>회원가입</b> 탭에서 이메일과 비밀번호만 넣으면 바로 만들어집니다.</p>
+      </form>
+
+      <!-- 회원가입 -->
+      <form id="signupForm" class="hidden" novalidate>
+        <div class="field">
+          <label for="signupName" data-i18n="name">이름</label>
+          <input class="input" id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="signupEmail" data-i18n="email">이메일</label>
+          <input class="input" id="signupEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com">
+          <div class="hint" data-i18n="signupEmailHint">접수 내역은 이 이메일로 묶입니다. 사이트에서 문의할 때 쓴 주소와 같게 가입하세요.</div>
+        </div>
+        <div class="field">
+          <label for="signupPassword" data-i18n="password">비밀번호</label>
+          <input class="input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상">
+          <div class="hint" data-i18n="signupPwHint">8자 이상. 영문·숫자를 섞으면 더 안전합니다.</div>
+        </div>
+        <button class="btn btn-primary" id="signupSubmit" type="submit" data-i18n="createAccount">회원가입</button>
+        <p class="auth-foot" data-i18n="signupFoot">가입 후 확인 메일의 링크를 누르면 로그인할 수 있습니다.</p>
+      </form>
+
+      <!-- 비밀번호 재설정 -->
+      <form id="resetForm" class="hidden" novalidate>
+        <p class="lead small" style="margin-bottom:14px" data-i18n="resetLead">가입한 이메일로 재설정 링크를 보내 드립니다. 링크를 열면 새 비밀번호를 정할 수 있습니다.</p>
+        <div class="field">
+          <label for="resetEmail" data-i18n="email">이메일</label>
+          <input class="input" id="resetEmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@company.com">
+        </div>
+        <button class="btn btn-primary" id="resetSubmit" type="submit" data-i18n="sendReset">재설정 메일 보내기</button>
+      </form>
+
+      <!-- 재설정 링크로 들어온 경우: 새 비밀번호 -->
+      <form id="newPasswordForm" class="hidden" novalidate>
+        <h2 data-i18n="newPwTitle">새 비밀번호 설정</h2>
+        <p class="lead small" style="margin:4px 0 14px" data-i18n="newPwLead">재설정 링크가 확인되었습니다. 새 비밀번호를 입력해 주세요.</p>
+        <div class="field">
+          <label for="newPassword" data-i18n="newPassword">새 비밀번호</label>
+          <input class="input" id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상">
+        </div>
+        <button class="btn btn-primary" id="newPasswordSubmit" type="submit" data-i18n="savePassword">비밀번호 저장</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── 내 페이지 ─────────────────────────────────── -->
+  <section id="dashView" class="hidden">
+    <div class="dash-head">
+      <div>
+        <h1 id="greeting">안녕하세요</h1>
+        <p class="lead" id="greetingSub">내 프로필과 접수 내역입니다.</p>
+      </div>
+      <div class="spacer"></div>
+      <span class="pill" id="memberPill"><i></i><span data-i18n="member">통합 회원</span></span>
+      <span class="pill neutral" id="confirmPill"></span>
+    </div>
+
+    <div class="grid">
+      <!-- 프로필 -->
+      <div>
+        <div class="panel">
+          <div class="me-head">
+            <div class="avatar" id="avatar">A</div>
+            <div style="min-width:0">
+              <div class="name" id="meName">—</div>
+              <div class="email" id="meEmail">—</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <dl class="kv" id="profileView">
+              <dt data-i18n="company">회사</dt><dd id="vCompany">—</dd>
+              <dt data-i18n="country">국가</dt><dd id="vCountry">—</dd>
+              <dt data-i18n="phone">연락처</dt><dd id="vPhone">—</dd>
+              <dt data-i18n="prefLang">선호 언어</dt><dd id="vLang">—</dd>
+              <dt data-i18n="joined">가입일</dt><dd id="vJoined">—</dd>
+            </dl>
+
+            <button class="btn btn-ghost btn-sm" id="editBtn" type="button" data-i18n="editProfile">프로필 수정</button>
+
+            <form id="profileForm" class="hidden" novalidate>
+              <div class="field">
+                <label for="pfName" data-i18n="name">이름</label>
+                <input class="input" id="pfName" type="text" maxlength="80" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="pfCompany" data-i18n="company">회사</label>
+                <input class="input" id="pfCompany" type="text" maxlength="120" autocomplete="organization">
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="pfCountry" data-i18n="country">국가</label>
+                  <input class="input" id="pfCountry" type="text" maxlength="60" autocomplete="country-name" placeholder="KR">
+                </div>
+                <div class="field">
+                  <label for="pfPhone" data-i18n="phone">연락처</label>
+                  <input class="input" id="pfPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="+82 10-0000-0000">
+                </div>
+              </div>
+              <div class="field">
+                <label for="pfLang" data-i18n="prefLang">선호 언어</label>
+                <select class="input" id="pfLang">
+                  <option value="ko">한국어</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-primary" id="saveProfile" type="submit" data-i18n="save">저장</button>
+                <button class="btn btn-ghost" id="cancelEdit" type="button" data-i18n="cancel">취소</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 접수 내역 + 바로가기 -->
+      <div style="display:grid;gap:18px">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-i18n="myInquiries">내 접수 내역</h3>
+            <span class="spacer"></span>
+            <span class="tiny muted" id="inqUpdated"></span>
+            <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button" data-i18n="refresh">새로고침</button>
+          </div>
+          <div class="panel-body" style="padding-bottom:4px">
+            <div class="chips" id="summaryChips"></div>
+          </div>
+          <div class="inq-list" id="inqList">
+            <div class="empty"><div class="big">·</div>불러오는 중…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3 data-i18n="quickLinks">바로가기</h3></div>
+          <div class="panel-body">
+            <div class="links">
+              <a class="link-card portal" href="https://cloud.aidodo.kr/portal/">
+                <span class="ico">PP</span>
+                <span>고객사 포털<small data-i18n="portalSub">승인·TRACE</small></span>
+              </a>
+              <a class="link-card" href="https://aidodo.kr/"><span class="ico">A</span><span>AIDODO<small>aidodo.kr</small></span></a>
+              <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span>AIDODO /pro/<small>AX 패키지</small></span></a>
+              <a class="link-card" href="https://b2b.aidodo.kr/"><span class="ico">B</span><span>B2B<small>b2b.aidodo.kr</small></span></a>
+              <a class="link-card" href="https://cloud.aidodo.kr/"><span class="ico">C</span><span>KR AX Cloud<small>cloud.aidodo.kr</small></span></a>
+              <a class="link-card" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
+              <a class="link-card" href="https://pay.aidodo.kr/"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>AIDODO 통합 회원 · SSO</span>
+    <span class="muted" data-i18n="footMuted">계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.</span>
+    <span class="spacer"></span>
+    <span class="tiny muted"><a href="https://cloud.aidodo.kr/">cloud.aidodo.kr</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ── 설정 ─────────────────────────────────────────────
+  const DEFAULT_API = "https://b2b-aidodo-api.onrender.com";
+  const API = (window.AIDODO_ACCOUNT_API || DEFAULT_API).replace(/\/+$/, "");
+  // 공개 클라이언트 키(브라우저 노출 전제). /v1/account/config 가 오면 그 값으로 덮어쓴다.
+  const CLOUD = {
+    supabaseUrl: "https://gpuqbakwiktozqaidzck.supabase.co",
+    anonKey: "sb_publishable_qqJ_3RECSH-rzaYL_Nmh9A_0VFYF9-m",
+    siteUrl: "https://cloud.aidodo.kr/account/",
+  };
+  const LS = { session: "aidodo.sso.session", lang: "aidodo.sso.lang" };
+
+  const state = {
+    lang: "ko",
+    cfg: { ...CLOUD },
+    session: null,     // { access_token, refresh_token, expires_at }
+    me: null,          // /v1/account/me 응답
+    busy: false,
+  };
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  // ── 문구 ─────────────────────────────────────────────
+  const I18N = {
+    ko: {
+      brandSub: "통합 회원 · 마이페이지",
+      logout: "로그아웃",
+      heroTitle: "AIDODO 통합 회원 — 한 번 가입으로 다섯 플랫폼",
+      heroLead: "aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr 에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.",
+      point1: "5개 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태",
+      point2: "이름·회사·국가·연락처를 한 번만 수정해 전 사이트 공통 적용",
+      point3: "계약 고객사는 KR AX Cloud 포털로 바로 이동",
+      point4: "내 이메일로 접수된 내 내역만 — 타인 데이터는 보이지 않습니다",
+      tabLogin: "로그인",
+      tabSignup: "회원가입",
+      tabReset: "비밀번호 재설정",
+      email: "이메일",
+      password: "비밀번호",
+      name: "이름",
+      company: "회사",
+      country: "국가",
+      phone: "연락처",
+      prefLang: "선호 언어",
+      joined: "가입일",
+      signIn: "로그인",
+      createAccount: "회원가입",
+      sendReset: "재설정 메일 보내기",
+      newPwTitle: "새 비밀번호 설정",
+      newPwLead: "재설정 링크가 확인되었습니다. 새 비밀번호를 입력해 주세요.",
+      newPassword: "새 비밀번호",
+      savePassword: "비밀번호 저장",
+      loginFoot: "계정이 없으신가요? 위의 <b>회원가입</b> 탭에서 이메일과 비밀번호만 넣으면 바로 만들어집니다.",
+      signupFoot: "가입 후 확인 메일의 링크를 누르면 로그인할 수 있습니다.",
+      signupEmailHint: "접수 내역은 이 이메일로 묶입니다. 사이트에서 문의할 때 쓴 주소와 같게 가입하세요.",
+      signupPwHint: "8자 이상. 영문·숫자를 섞으면 더 안전합니다.",
+      resetLead: "가입한 이메일로 재설정 링크를 보내 드립니다. 링크를 열면 새 비밀번호를 정할 수 있습니다.",
+      member: "통합 회원",
+      confirmed: "이메일 확인됨",
+      unconfirmed: "이메일 확인 대기",
+      editProfile: "프로필 수정",
+      save: "저장",
+      cancel: "취소",
+      myInquiries: "내 접수 내역",
+      refresh: "새로고침",
+      quickLinks: "바로가기",
+      portalSub: "승인·TRACE",
+      emptyTitle: "아직 접수 내역이 없습니다",
+      emptyBody: "aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr 에서 문의하면 이곳에 모입니다.",
+      emptyEmailHint: "가입한 이메일({email})로 접수된 내역만 표시됩니다.",
+      all: "전체",
+      statusNew: "접수",
+      statusScreening: "검토중",
+      statusQuoted: "견적 발송",
+      statusWon: "계약·수주",
+      statusClosed: "종료",
+      statusSpam: "제외",
+      saved: "저장했습니다.",
+      welcome: "{name}님, 안녕하세요",
+      welcomeFallback: "안녕하세요",
+      sub: "프로필과 접수 내역입니다. 프로필은 모든 AIDODO 사이트에 함께 적용됩니다.",
+      notFoundTitle: "로그인이 필요합니다",
+      loading: "불러오는 중…",
+      signupDone: "가입되었습니다. <b>{email}</b> 로 확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.",
+      resend: "확인 메일 다시 받기",
+      resendDone: "확인 메일을 다시 보냈습니다.",
+      resetSent: "재설정 링크를 보냈습니다. <b>{email}</b> 의 받은 편지함을 확인해 주세요.",
+      pwChanged: "비밀번호를 저장했습니다. 로그인해 주세요.",
+      errGeneric: "문제가 생겼습니다. 잠시 후 다시 시도해 주세요.",
+      errNetwork: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      errCreds: "이메일 또는 비밀번호가 올바르지 않습니다.",
+      errEmailUnconfirmed: "이메일 확인이 필요합니다. 받은 편지함의 확인 링크를 눌러 주세요.",
+      errExists: "이미 가입된 이메일입니다. 로그인하거나 비밀번호를 재설정해 주세요.",
+      errWeakPw: "비밀번호는 8자 이상이어야 합니다.",
+      errEmail: "이메일 주소를 확인해 주세요.",
+      errSamePassword: "기존 비밀번호와 다른 값을 입력해 주세요.",
+      footMuted: "계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.",
+    },
+    en: {
+      brandSub: "Unified account · My page",
+      logout: "Sign out",
+      heroTitle: "AIDODO unified account — one sign-up, five platforms",
+      heroLead: "See every inquiry you filed on aidodo.kr, b2b.aidodo.kr, cloud.aidodo.kr, bpo.aidodo.kr and pay.aidodo.kr in one place, and update your profile once for all of them.",
+      point1: "All five platforms in one list — platform, category, date, status",
+      point2: "Edit name, company, country and phone once for every site",
+      point3: "Contract customers go straight to the KR AX Cloud portal",
+      point4: "Only inquiries filed with your own email — never anyone else's",
+      tabLogin: "Sign in",
+      tabSignup: "Sign up",
+      tabReset: "Reset password",
+      email: "Email",
+      password: "Password",
+      name: "Name",
+      company: "Company",
+      country: "Country",
+      phone: "Phone",
+      prefLang: "Preferred language",
+      joined: "Joined",
+      signIn: "Sign in",
+      createAccount: "Create account",
+      sendReset: "Send reset link",
+      newPwTitle: "Set a new password",
+      newPwLead: "Your reset link is verified. Enter a new password.",
+      newPassword: "New password",
+      savePassword: "Save password",
+      loginFoot: "No account yet? Open <b>Sign up</b> above with just an email and password.",
+      signupFoot: "After signing up, click the link in the confirmation email to sign in.",
+      signupEmailHint: "Inquiries are matched to this email. Use the same address you used on our sites.",
+      signupPwHint: "At least 8 characters. Mixing letters and numbers is safer.",
+      resetLead: "We'll email a reset link to your account address. Open it to choose a new password.",
+      member: "Unified member",
+      confirmed: "Email confirmed",
+      unconfirmed: "Email pending",
+      editProfile: "Edit profile",
+      save: "Save",
+      cancel: "Cancel",
+      myInquiries: "My inquiries",
+      refresh: "Refresh",
+      quickLinks: "Quick links",
+      portalSub: "Approvals · TRACE",
+      emptyTitle: "No inquiries yet",
+      emptyBody: "Anything you file on aidodo.kr, b2b.aidodo.kr, cloud.aidodo.kr, bpo.aidodo.kr or pay.aidodo.kr shows up here.",
+      emptyEmailHint: "Only inquiries filed with your account email ({email}) are shown.",
+      all: "All",
+      statusNew: "Received",
+      statusScreening: "Screening",
+      statusQuoted: "Quoted",
+      statusWon: "Won",
+      statusClosed: "Closed",
+      statusSpam: "Excluded",
+      saved: "Saved.",
+      welcome: "Hello, {name}",
+      welcomeFallback: "Hello",
+      sub: "Your profile and inquiries. Your profile applies to every AIDODO site.",
+      notFoundTitle: "Sign-in required",
+      loading: "Loading…",
+      signupDone: "Account created. We sent a confirmation email to <b>{email}</b>. Click the link, then sign in.",
+      resend: "Resend confirmation email",
+      resendDone: "Confirmation email sent again.",
+      resetSent: "Reset link sent. Check the inbox for <b>{email}</b>.",
+      pwChanged: "Password saved. Please sign in.",
+      errGeneric: "Something went wrong. Please try again shortly.",
+      errNetwork: "Could not reach the server. Please try again shortly.",
+      errCreds: "Email or password is incorrect.",
+      errEmailUnconfirmed: "Your email needs confirming. Open the link in your inbox.",
+      errExists: "This email is already registered. Sign in or reset the password.",
+      errWeakPw: "Password must be at least 8 characters.",
+      errEmail: "Please check the email address.",
+      errSamePassword: "Choose a password different from the current one.",
+      footMuted: "Accounts are verified by Supabase Auth; the AIDODO API only returns inquiries filed with your own email.",
+    },
+  };
+
+  function t(key, vars) {
+    const dict = I18N[state.lang] || I18N.ko;
+    let text = dict[key] ?? I18N.ko[key] ?? key;
+    if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, v ?? "");
+    return text;
+  }
+
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    $$("[data-i18n]").forEach((el) => {
+      el.innerHTML = t(el.dataset.i18n);
+    });
+    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === state.lang));
+    if (state.me) renderDash();
+  }
+
+  // ── 유틸 ─────────────────────────────────────────────
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function showAlert(kind, html) {
+    const el = $("#alertBox");
+    [...el.classList].filter((c) => c !== "alert").forEach((c) => el.classList.remove(c));
+    el.classList.add("show", kind);
+    el.innerHTML = html;
+  }
+  function hideAlert() {
+    const el = $("#alertBox");
+    el.classList.remove("show", "ok", "err", "info");
+    el.innerHTML = "";
+  }
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function fmtDay(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function busy(btn, on, label) {
+    if (!btn) return;
+    if (on) {
+      btn.dataset.label = btn.textContent;
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> ${esc(label || "…")}`;
+    } else {
+      btn.disabled = false;
+      btn.textContent = btn.dataset.label || label || "";
+    }
+  }
+
+  // ── 설정 로드 ────────────────────────────────────────
+  async function loadConfig() {
+    try {
+      const res = await fetch(`${API}/v1/account/config`, { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (cfg.supabaseUrl) state.cfg.supabaseUrl = String(cfg.supabaseUrl).replace(/\/+$/, "");
+      if (cfg.supabaseAnonKey) state.cfg.anonKey = cfg.supabaseAnonKey;
+      if (cfg.siteUrl) state.cfg.siteUrl = cfg.siteUrl;
+    } catch {
+      /* 기본값(공개 키)으로 계속 진행 */
+    }
+  }
+
+  // ── Supabase Auth REST (브라우저 → Supabase 직접) ────
+  function sbHeaders(extra = {}) {
+    return { apikey: state.cfg.anonKey, "Content-Type": "application/json", ...extra };
+  }
+
+  async function sbAuth(path, body) {
+    const res = await fetch(`${state.cfg.supabaseUrl}/auth/v1/${path}`, {
+      method: "POST",
+      headers: sbHeaders(),
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+    if (!res.ok) {
+      const err = new Error(data?.msg || data?.error_description || data?.error || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.code = data?.error_code || data?.code || "";
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function saveSession(payload) {
+    if (!payload?.access_token) return null;
+    const session = {
+      access_token: payload.access_token,
+      refresh_token: payload.refresh_token || state.session?.refresh_token || null,
+      expires_at: Date.now() + (Number(payload.expires_in || 3600) - 30) * 1000,
+      user: payload.user ? { id: payload.user.id, email: payload.user.email } : state.session?.user || null,
+    };
+    state.session = session;
+    try { localStorage.setItem(LS.session, JSON.stringify(session)); } catch { /* private mode */ }
+    return session;
+  }
+
+  function clearSession() {
+    state.session = null;
+    state.me = null;
+    try { localStorage.removeItem(LS.session); } catch { /* ignore */ }
+  }
+
+  function loadSession() {
+    try {
+      const raw = localStorage.getItem(LS.session);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed?.access_token || !parsed?.refresh_token) return null;
+      state.session = parsed;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  async function refreshSession() {
+    const rt = state.session?.refresh_token;
+    if (!rt) return null;
+    try {
+      const data = await sbAuth("token?grant_type=refresh_token", { refresh_token: rt });
+      return saveSession(data);
+    } catch {
+      return null;
+    }
+  }
+
+  async function accessToken() {
+    if (!state.session) return null;
+    if (state.session.expires_at && Date.now() < state.session.expires_at) return state.session.access_token;
+    const refreshed = await refreshSession();
+    return refreshed?.access_token || null;
+  }
+
+  // ── AIDODO API ───────────────────────────────────────
+  async function apiFetch(path, { method = "GET", body } = {}) {
+    let token = await accessToken();
+    if (!token) throw Object.assign(new Error("no_session"), { code: "no_session" });
+    const call = (tk) =>
+      fetch(`${API}${path}`, {
+        method,
+        headers: { Authorization: `Bearer ${tk}`, ...(body ? { "Content-Type": "application/json" } : {}), Accept: "application/json" },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    let res = await call(token);
+    if (res.status === 401) {
+      const refreshed = await refreshSession();
+      if (refreshed?.access_token) res = await call(refreshed.access_token);
+    }
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+    if (!res.ok) {
+      const err = new Error(data?.error || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  // ── 화면 전환 ────────────────────────────────────────
+  function showAuth(tab = "login") {
+    $("#dashView").classList.add("hidden");
+    $("#authView").classList.remove("hidden");
+    $("#logoutBtn").classList.add("hidden");
+    $("#whoBox").classList.add("hidden");
+    setTab(tab);
+  }
+
+  function showDash() {
+    $("#authView").classList.add("hidden");
+    $("#dashView").classList.remove("hidden");
+    $("#logoutBtn").classList.remove("hidden");
+    $("#whoBox").classList.remove("hidden");
+  }
+
+  function setTab(tab) {
+    $$(".tabs button").forEach((b) => {
+      const on = b.dataset.tab === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $("#loginForm").classList.toggle("hidden", tab !== "login");
+    $("#signupForm").classList.toggle("hidden", tab !== "signup");
+    $("#resetForm").classList.toggle("hidden", tab !== "reset");
+    hideAlert();
+  }
+
+  // ── 대시보드 렌더 ────────────────────────────────────
+  const STATUS_KEY = {
+    new: "statusNew",
+    screening: "statusScreening",
+    quoted: "statusQuoted",
+    won: "statusWon",
+    closed: "statusClosed",
+    spam: "statusSpam",
+  };
+  const PLATFORM_LABEL = {
+    aidodo: "AIDODO",
+    pro: "AIDODO /pro/",
+    b2b: "AIDODO B2B",
+    cloud: "KR AX Cloud",
+    bpo: "AI BPO",
+    pay: "AIDODO Pay",
+  };
+
+  function renderDash() {
+    const me = state.me;
+    if (!me) return;
+    const profile = me.profile || {};
+    const name = profile.name || (me.user?.email || "").split("@")[0] || t("member");
+
+    $("#greeting").textContent = profile.name ? t("welcome", { name: profile.name }) : t("welcomeFallback");
+    $("#greetingSub").textContent = t("sub");
+    $("#meName").textContent = name;
+    $("#meEmail").textContent = me.user?.email || profile.email || "—";
+    $("#avatar").textContent = (name || "A").trim().charAt(0).toUpperCase();
+    $("#whoBox").textContent = me.user?.email || "";
+
+    $("#vCompany").textContent = profile.company || "—";
+    $("#vCountry").textContent = profile.country || "—";
+    $("#vPhone").textContent = profile.phone || "—";
+    $("#vLang").textContent = profile.preferred_lang === "en" ? "English" : "한국어";
+    $("#vJoined").textContent = fmtDay(profile.created_at || me.user?.created_at);
+
+    const confirmPill = $("#confirmPill");
+    if (me.user?.email_confirmed_at) {
+      confirmPill.textContent = t("confirmed");
+      confirmPill.classList.remove("hidden");
+    } else {
+      confirmPill.textContent = t("unconfirmed");
+      confirmPill.classList.remove("hidden");
+    }
+
+    // 폼 값
+    $("#pfName").value = profile.name || "";
+    $("#pfCompany").value = profile.company || "";
+    $("#pfCountry").value = profile.country || "";
+    $("#pfPhone").value = profile.phone || "";
+    $("#pfLang").value = profile.preferred_lang || "ko";
+
+    renderInquiries(me);
+  }
+
+  function renderInquiries(me) {
+    const items = Array.isArray(me.inquiries) ? me.inquiries : [];
+    $("#inqUpdated").textContent = fmtDate(new Date().toISOString());
+
+    const chips = [];
+    chips.push(`<span class="chip">${esc(t("all"))} <b>${items.length}</b></span>`);
+    const byPlatform = me.summary?.by_platform || {};
+    for (const [key, count] of Object.entries(byPlatform)) {
+      chips.push(`<span class="chip">${esc(PLATFORM_LABEL[key] || key)} <b>${count}</b></span>`);
+    }
+    $("#summaryChips").innerHTML = chips.join("");
+
+    const list = $("#inqList");
+    if (!items.length) {
+      const email = esc(me.user?.email || "");
+      list.innerHTML = `<div class="empty">
+        <div class="big" aria-hidden="true">✉</div>
+        <div style="font-weight:700;color:#33415c;margin-bottom:4px">${esc(t("emptyTitle"))}</div>
+        <div>${esc(t("emptyBody"))}</div>
+        <div class="tiny" style="margin-top:8px">${t("emptyEmailHint", { email })}</div>
+      </div>`;
+      return;
+    }
+
+    list.innerHTML = items
+      .map((q) => {
+        const platform = q.platform || "aidodo";
+        const title = q.vertical || q.category || q.market || "—";
+        const meta = [fmtDate(q.received_at), q.company, q.source].filter(Boolean).map(esc).join(" · ");
+        const statusKey = STATUS_KEY[q.status] || "statusNew";
+        return `<div class="inq">
+          <span class="badge b-${esc(platform)}">${esc(PLATFORM_LABEL[platform] || platform)}</span>
+          <div class="inq-body">
+            <div class="inq-title">${esc(title)}</div>
+            <div class="inq-meta">${meta}</div>
+          </div>
+          <span class="status s-${esc(q.status || "new")}">${esc(t(statusKey))}</span>
+        </div>`;
+      })
+      .join("");
+  }
+
+  // ── 세션 → 대시보드 ─────────────────────────────────
+  async function enterDash() {
+    showDash();
+    $("#inqList").innerHTML = `<div class="empty"><div class="big">·</div>${esc(t("loading"))}</div>`;
+    try {
+      state.me = await apiFetch("/v1/account/me");
+      renderDash();
+    } catch (err) {
+      if (err.status === 401 || err.code === "no_session") {
+        clearSession();
+        showAuth("login");
+        showAlert("info", esc(t("notFoundTitle")));
+        return;
+      }
+      $("#inqList").innerHTML = `<div class="empty"><div class="big">!</div>${esc(t("errGeneric"))}</div>`;
+    }
+  }
+
+  // ── Supabase 오류 → 사용자 문구 ──────────────────────
+  function authError(err) {
+    const msg = String(err?.message || "");
+    const code = String(err?.code || "");
+    if (/invalid login credentials/i.test(msg)) return t("errCreds");
+    if (/email not confirmed/i.test(msg) || code === "email_not_confirmed") return t("errEmailUnconfirmed");
+    if (/already registered|already exists/i.test(msg) || code === "user_already_exists") return t("errExists");
+    if (/password should be at least|password is too short/i.test(msg)) return t("errWeakPw");
+    if (/different from the old password|same password/i.test(msg)) return t("errSamePassword");
+    if (/invalid format|unable to validate email/i.test(msg)) return t("errEmail");
+    if (err?.status === 0) return t("errNetwork");
+    return t("errGeneric");
+  }
+
+  // ── 이벤트: 언어 ─────────────────────────────────────
+  $$(".lang button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang === "en" ? "en" : "ko";
+      try { localStorage.setItem(LS.lang, state.lang); } catch { /* ignore */ }
+      applyLang();
+    });
+  });
+
+  // ── 이벤트: 탭 ──────────────────────────────────────
+  $$(".tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+  });
+
+  // ── 로그인 ──────────────────────────────────────────
+  $("#loginForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
+    if (!email || !password) {
+      showAlert("err", esc(t("errEmail")));
+      return;
+    }
+    state.busy = true;
+    busy($("#loginSubmit"), true, t("signIn"));
+    hideAlert();
+    try {
+      const data = await sbAuth("token?grant_type=password", { email, password });
+      saveSession(data);
+      $("#loginPassword").value = "";
+      await enterDash();
+    } catch (err) {
+      showAlert("err", esc(authError(err)));
+    } finally {
+      state.busy = false;
+      busy($("#loginSubmit"), false, t("signIn"));
+    }
+  });
+
+  // ── 회원가입 ────────────────────────────────────────
+  $("#signupForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const name = $("#signupName").value.trim();
+    const email = $("#signupEmail").value.trim();
+    const password = $("#signupPassword").value;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showAlert("err", esc(t("errEmail")));
+      return;
+    }
+    if (password.length < 8) {
+      showAlert("err", esc(t("errWeakPw")));
+      return;
+    }
+    state.busy = true;
+    busy($("#signupSubmit"), true, t("createAccount"));
+    hideAlert();
+    try {
+      const data = await sbAuth("signup", {
+        email,
+        password,
+        data: { name, preferred_lang: state.lang },
+      });
+      if (data?.access_token) {
+        saveSession(data);
+        $("#signupPassword").value = "";
+        await enterDash();
+      } else {
+        // 확인 메일 발송형(autoconfirm off) — 로그인 탭으로 옮기고 안내를 남긴다.
+        $("#signupPassword").value = "";
+        setTab("login");
+        $("#loginEmail").value = email;
+        showAlert("ok", t("signupDone", { email: esc(email) }) +
+          ` <button type="button" class="btn btn-ghost btn-sm" id="resendBtn" style="margin-left:6px">${esc(t("resend"))}</button>`);
+        $("#resendBtn")?.addEventListener("click", async () => {
+          try {
+            await sbAuth("resend", { type: "signup", email });
+            toast(t("resendDone"));
+          } catch (err) {
+            toast(authError(err));
+          }
+        });
+      }
+    } catch (err) {
+      showAlert("err", esc(authError(err)));
+    } finally {
+      state.busy = false;
+      busy($("#signupSubmit"), false, t("createAccount"));
+    }
+  });
+
+  // ── 비밀번호 재설정 요청 ─────────────────────────────
+  $("#resetForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const email = $("#resetEmail").value.trim();
+    if (!email) {
+      showAlert("err", esc(t("errEmail")));
+      return;
+    }
+    state.busy = true;
+    busy($("#resetSubmit"), true, t("sendReset"));
+    hideAlert();
+    try {
+      await sbAuth("recover", { email, redirect_to: state.cfg.siteUrl });
+      showAlert("ok", t("resetSent", { email: esc(email) }));
+    } catch (err) {
+      // 계정 존재 여부를 노출하지 않기 위해 같은 문구를 쓴다.
+      showAlert("ok", t("resetSent", { email: esc(email) }));
+      console.info("[account] recover failed", err?.message);
+    } finally {
+      state.busy = false;
+      busy($("#resetSubmit"), false, t("sendReset"));
+    }
+  });
+
+  // ── 확인/재설정 링크로 들어온 경우 ──────────────────
+  function parseRecovery() {
+    const hash = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+    const query = new URLSearchParams(location.search || "");
+    const token = hash.get("access_token") || query.get("access_token");
+    const type = hash.get("type") || query.get("type");
+    const refresh = hash.get("refresh_token") || query.get("refresh_token");
+    if (token && type) {
+      saveSession({ access_token: token, refresh_token: refresh, expires_in: Number(hash.get("expires_in") || 3600) });
+      return { type };
+    }
+    // PKCE(?code=) 링크 — 코드를 세션으로 교환
+    const code = query.get("code");
+    if (code) return { code };
+    return false;
+  }
+
+  async function maybeRecovery() {
+    const parsed = parseRecovery();
+    if (!parsed) return false;
+    if (parsed.code) {
+      try {
+        const data = await sbAuth("token?grant_type=pkce", { auth_code: parsed.code });
+        saveSession(data);
+      } catch (err) {
+        console.info("[account] pkce exchange failed", err?.message);
+        return false;
+      }
+    }
+    history.replaceState(null, "", location.pathname);
+    if (parsed.type === "recovery") {
+      $("#loginForm").classList.add("hidden");
+      $("#signupForm").classList.add("hidden");
+      $("#resetForm").classList.add("hidden");
+      $$(".tabs").forEach((el) => el.classList.add("hidden"));
+      $("#newPasswordForm").classList.remove("hidden");
+      return true;
+    }
+    // 확인 메일(type=signup 등) 링크 — 세션이 생겼으니 바로 내 페이지로
+    await enterDash();
+    return true;
+  }
+
+  $("#newPasswordForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const password = $("#newPassword").value;
+    if (password.length < 8) {
+      showAlert("err", esc(t("errWeakPw")));
+      return;
+    }
+    state.busy = true;
+    busy($("#newPasswordSubmit"), true, t("savePassword"));
+    hideAlert();
+    try {
+      const token = state.session?.access_token;
+      const res = await fetch(`${state.cfg.supabaseUrl}/auth/v1/user`, {
+        method: "PUT",
+        headers: sbHeaders({ Authorization: `Bearer ${token}` }),
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw Object.assign(new Error(data?.msg || data?.error_description || `HTTP ${res.status}`), { status: res.status });
+      }
+      clearSession();
+      toast(t("pwChanged"));
+      $("#newPassword").value = "";
+      $("#newPasswordForm").classList.add("hidden");
+      $$(".tabs").forEach((el) => el.classList.remove("hidden"));
+      setTab("login");
+    } catch (err) {
+      showAlert("err", esc(authError(err)));
+    } finally {
+      state.busy = false;
+      busy($("#newPasswordSubmit"), false, t("savePassword"));
+    }
+  });
+
+  // ── 프로필 수정 ─────────────────────────────────────
+  $("#editBtn").addEventListener("click", () => {
+    $("#profileView").classList.add("hidden");
+    $("#editBtn").classList.add("hidden");
+    $("#profileForm").classList.remove("hidden");
+    $("#pfName").focus();
+  });
+
+  $("#cancelEdit").addEventListener("click", () => {
+    $("#profileForm").classList.add("hidden");
+    $("#profileView").classList.remove("hidden");
+    $("#editBtn").classList.remove("hidden");
+    renderDash();
+  });
+
+  $("#profileForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    state.busy = true;
+    busy($("#saveProfile"), true, t("save"));
+    try {
+      const payload = {
+        name: $("#pfName").value.trim(),
+        company: $("#pfCompany").value.trim(),
+        country: $("#pfCountry").value.trim(),
+        phone: $("#pfPhone").value.trim(),
+        preferred_lang: $("#pfLang").value,
+      };
+      const data = await apiFetch("/v1/account/profile", { method: "PATCH", body: payload });
+      state.me.profile = { ...state.me.profile, ...data.profile };
+      renderDash();
+      $("#profileForm").classList.add("hidden");
+      $("#profileView").classList.remove("hidden");
+      $("#editBtn").classList.remove("hidden");
+      toast(t("saved"));
+    } catch (err) {
+      if (err.status === 401) {
+        clearSession();
+        showAuth("login");
+      } else {
+        toast(t("errGeneric"));
+      }
+    } finally {
+      state.busy = false;
+      busy($("#saveProfile"), false, t("save"));
+    }
+  });
+
+  // ── 새로고침·로그아웃 ────────────────────────────────
+  $("#refreshBtn").addEventListener("click", async () => {
+    try {
+      state.me = await apiFetch("/v1/account/me");
+      renderDash();
+      toast(t("refresh"));
+    } catch {
+      toast(t("errGeneric"));
+    }
+  });
+
+  $("#logoutBtn").addEventListener("click", async () => {
+    const token = state.session?.access_token;
+    if (token) {
+      try {
+        await fetch(`${state.cfg.supabaseUrl}/auth/v1/logout`, {
+          method: "POST",
+          headers: sbHeaders({ Authorization: `Bearer ${token}` }),
+        });
+      } catch { /* 무시 — 로컬 세션은 지운다 */ }
+    }
+    clearSession();
+    showAuth("login");
+  });
+
+  // ── 시작 ────────────────────────────────────────────
+  (async function boot() {
+    try {
+      const saved = localStorage.getItem(LS.lang);
+      if (saved === "en" || saved === "ko") state.lang = saved;
+    } catch { /* ignore */ }
+    applyLang();
+    await loadConfig();
+
+    const recovery = await maybeRecovery();
+    if (recovery) return;
+
+    if (loadSession()) {
+      await enterDash();
+    } else {
+      showAuth("login");
+    }
+  })();
+})();
+</script>
+</body>
+</html>
