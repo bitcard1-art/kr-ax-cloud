@@ -149,6 +149,19 @@
 
   /* 표 */
   .tbl-wrap{overflow-x:auto}
+  .tlist{display:flex;flex-direction:column}
+  .trow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 18px;gap:12px;padding:13px 16px;border-top:1px solid var(--line-2);cursor:pointer;background:#fff;align-items:center}
+  .trow:first-child{border-top:0}
+  .trow:hover{background:#f8faff}
+  .trow.sel{background:#f1f6ff;box-shadow:inset 3px 0 0 var(--accent)}
+  .t-name{font-weight:650;font-size:14px;letter-spacing:-.01em;word-break:break-word}
+  .t-meta{margin-top:4px;font-size:11.5px;color:var(--muted);display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center}
+  .t-counts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .cnt{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--grey-soft);color:#4c5b75;white-space:nowrap}
+  .cnt.warn{background:var(--warn-soft);color:var(--warn)}
+  .cnt.ok{background:var(--ok-soft);color:var(--ok)}
+  .cnt.bad{background:var(--danger-soft);color:var(--danger)}
+  .trow .chev{color:#b7c2d4;font-size:16px;text-align:center}
   table.tbl{width:100%;border-collapse:collapse;font-size:12.8px}
   table.tbl th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7a88a0;
     padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfcfe;font-weight:800;white-space:nowrap}
@@ -260,6 +273,9 @@
     .eco-grid{grid-template-columns:1fr}
     table.tbl{font-size:12px}
     table.tbl th.hide-sm,table.tbl td.hide-sm{display:none}
+    .trow{grid-template-columns:1fr;gap:8px}
+    .t-counts{justify-content:flex-start}
+    .trow .chev{display:none}
     nav.side{scrollbar-width:none}
     nav.side::-webkit-scrollbar{height:0;display:none}
     .btn{padding:9px 13px}
@@ -1019,19 +1035,23 @@
       const c = t.counts || {};
       const p = t.portal || {};
       const portalBadge = p.active
-        ? '<span class="badge b-portal-on">활성 ' + esc(p.hint || "") + "</span>"
-        : '<span class="badge b-portal-off">미발급</span>';
-      return '<tr data-tenant="' + esc(t.slug) + '" style="cursor:pointer">' +
-        '<td><div class="co">' + esc(t.name) + '</div><div class="sub mono">' + esc(t.slug) + "</div></td>" +
-        '<td><div>' + esc(t.plan) + '</div><div class="sub">' + esc(t.region) + " · " + esc(t.currency) + "</div></td>" +
-        "<td>" + badge(t.status, TENANT_STATUS_LABEL[t.status] || t.status) + "</td>" +
-        '<td class="num">' + num(c.awaiting_approval) + '</td><td class="num">' + num(c.executed) + '</td><td class="num">' + num(c.rejected) + "</td>" +
-        '<td class="hide-sm">' + portalBadge + '</td>' +
-        '<td class="t-time hide-sm">' + esc(fmtTime(t.created_at)) + "</td></tr>";
+        ? '<span class="badge b-portal-on">포털 활성 ' + esc(p.hint || "") + "</span>"
+        : '<span class="badge b-portal-off">포털 미발급</span>';
+      return '<div class="trow" data-tenant="' + esc(t.slug) + '">' +
+        "<div><div class=\"t-name\">" + esc(t.name) + '</div>' +
+          '<div class="t-meta"><span class="mono">' + esc(t.slug) + "</span>" +
+          badge(t.status, TENANT_STATUS_LABEL[t.status] || t.status) +
+          "<span>" + esc(t.plan) + " · " + esc(t.region) + "/" + esc(t.currency) + "</span>" +
+          portalBadge +
+          "<span>개설 " + esc(fmtTime(t.created_at)) + "</span></div></div>" +
+        '<div class="t-counts">' +
+          '<span class="cnt' + (c.awaiting_approval ? " warn" : "") + '">승인 대기 ' + num(c.awaiting_approval) + "</span>" +
+          '<span class="cnt' + (c.executed ? " ok" : "") + '">실행 ' + num(c.executed) + "</span>" +
+          '<span class="cnt' + (c.rejected ? " bad" : "") + '">차단 ' + num(c.rejected) + "</span>" +
+        "</div>" +
+        '<div class="chev">›</div></div>';
     }).join("");
-    $("#tenantList").innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr>' +
-      "<th>고객사</th><th>플랜</th><th>상태</th><th class=\"num\">승인 대기</th><th class=\"num\">실행</th><th class=\"num\">차단</th>" +
-      '<th class="hide-sm">포털 토큰</th><th class="hide-sm">개설</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    $("#tenantList").innerHTML = '<div class="tlist">' + rows + "</div>";
   }
 
   async function openTenant(slug, tab) {
@@ -1045,7 +1065,7 @@
     $("#tdStatus").textContent = TENANT_STATUS_LABEL[t.status] || t.status;
     $("#tdStatus").className = "badge b-" + t.status;
     $$("#tdTabs .chip").forEach((c) => c.classList.toggle("on", c.dataset.tdtab === state.tenantTab));
-    $$("#tenantList tr[data-tenant]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.tenant === slug));
+    $$("#tenantList [data-tenant]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.tenant === slug));
     $("#tdBody").innerHTML = '<div align="center" style="padding:26px"><div class="skeleton" style="width:60%;margin:0 auto"></div></div>';
     try {
       const [w, p] = await Promise.all([
@@ -1490,13 +1510,13 @@
       el.value = el.value.toLowerCase().replace(/[^a-z0-9-]/g, "");
     });
     $("#tenantList").addEventListener("click", (e) => {
-      const tr = e.target.closest("tr[data-tenant]");
-      if (tr) openTenant(tr.dataset.tenant);
+      const row = e.target.closest("[data-tenant]");
+      if (row) openTenant(row.dataset.tenant);
     });
     $("#tdClose").addEventListener("click", () => {
       $("#tenantDetailPanel").classList.add("hidden");
       state.tenantSel = null;
-      $$("#tenantList tr[data-tenant]").forEach((tr) => tr.classList.remove("sel"));
+      $$("#tenantList [data-tenant]").forEach((tr) => tr.classList.remove("sel"));
     });
     $("#tdTabs").addEventListener("click", (e) => {
       const c = e.target.closest("[data-tdtab]");
