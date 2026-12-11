@@ -238,7 +238,7 @@ window.AX_EN = {
   pk4b: "Two or three first-proof companies",
   pk4c: "One workstream knowledge base + 1–2 parallel agents + results report",
   pk4d: "From KRW 5.0M for four weeks*<small>Converts to a contract on success · setup fee credited<br>approx. USD 3,600+ for four weeks</small>",
-  pkGlobal: "<b>Global SMEs can adopt the same product.</b> Intake in English and Korean is open 24 hours regardless of country, and tenants are opened through remote video onboarding. Overseas customers are invoiced in <b>USD</b>; Korean customers are settled by tax invoice with VAT excluded. USD figures are approximate conversions of the KRW basis.",
+  pkGlobal: "<b>Global SMEs can adopt the same product.</b> Intake in English and Korean is open 24 hours regardless of country, and tenants are opened through remote video onboarding. Overseas customers are invoiced in <b>USD</b>; Korean customers are settled by tax invoice with VAT excluded. USD figures are approximate conversions of the KRW basis. Payment and settlement routes for overseas invoices are handled by <a href=\"https://pay.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">AIDODO Pay · pay.aidodo.kr</a>.",
   pkCallout: "Amounts marked * are <b>proposed figures</b> before the scope is fixed. The final price is set once the customer's scope is confirmed. All amounts exclude VAT; the setup fee is charged once at contract. Overseas customers are invoiced in USD, and USD figures are approximate conversions. Special security requirements (physical separation, dedicated hardware) remain open to separate discussion.",
   pkOs: "<b>One-stop overseas sales is part of all four packages.</b> On top of the in-house AX build, buyer discovery, English replies, export documents, forwarding and certification are handled in collaboration with the <a href=\"https://b2b.aidodo.kr\" target=\"_blank\" rel=\"noopener\">b2b.aidodo.kr</a> B2B sourcing desk. Without an export sales team of its own, a customer uses the same intake desk and the same approval line.",
 
@@ -314,7 +314,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Four sites run by the same team and the same engine.",
+  ecoLead: "Five sites run by the same team and the same engine.",
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Lino",
   ecoLinoRole: "Unmanned AX diagnosis — one workstream, a 4-page report by email within 24 hours",
@@ -324,6 +324,8 @@ window.AX_EN = {
   ecoCloudRole: "The same engine inside your company — enterprise AI SaaS work infrastructure",
   ecoBpoName: "AIDODO AI Outsourcing",
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
+  ecoPayName: "AIDODO Pay · Non-Custodial Global Settlement",
+  ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
 
 
   /* form runtime messages */
