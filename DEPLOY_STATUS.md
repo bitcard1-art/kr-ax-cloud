@@ -36,9 +36,16 @@ Render 서비스 `srv-dcdn3au7bikc73etuc8g`(`b2b-aidodo-api`)의 `ALLOWED_ORIGIN
 6. `06-desktop-1440-ko-guide-faq.png` — 도입 가이드 5단계 + FAQ
 7. `07-mobile-390-ko-hero.png` — 모바일 히어로 (390×844)
 8. `08-mobile-390-ko-inquiry.png` — 모바일 도입 문의 폼
+9. `09-desktop-ko-trust-panc-card.png` — 기반 섹션 + 판크 명함 카드(대표 사진)
 
 ## 남긴 것
 
 - `ax.krsys.net` 등 다른 도메인을 쓰려면: DNS CNAME + 저장소 `CNAME` 파일 + Pages Custom domain + API `ALLOWED_ORIGINS` 네 곳을 함께 바꿔야 합니다.
 - Google Search Console 등록·사이트맵 제출은 이 작업에서 하지 않았습니다(원하면 `cloud.aidodo.kr` 속성 추가 후 `sitemap.xml` 제출).
 - 가격은 rev.3 제안가 그대로 게재했고, 각주에 "도입 범위 확정 전 제안 금액"임을 명시했습니다.
+
+## 참고 (GitHub Pages 화면 상태)
+
+Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남아 있지만, 실제로는
+`https://cloud.aidodo.kr/` 200 + `http://` → 301 → `https://` 로 동작하고 Enforce HTTPS도 켜진 상태입니다
+(인증서 발급 완료). 배지 표시는 GitHub 쪽 지연이며, 시간이 지나면 "DNS check successful"로 바뀝니다.
