@@ -1032,16 +1032,17 @@
       '<th class="hide-sm">포털 토큰</th><th class="hide-sm">개설</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
   }
 
-  async function openTenant(slug) {
+  async function openTenant(slug, tab) {
     const t = state.tenants.find((x) => x.slug === slug);
     if (!t) return;
+    const wasHidden = $("#tenantDetailPanel").classList.contains("hidden");
     state.tenantSel = slug;
-    state.tenantTab = "work";
+    state.tenantTab = tab || "work";
     $("#tenantDetailPanel").classList.remove("hidden");
     $("#tdTitle").textContent = t.name + " · " + t.slug;
     $("#tdStatus").textContent = TENANT_STATUS_LABEL[t.status] || t.status;
     $("#tdStatus").className = "badge b-" + t.status;
-    $$("#tdTabs .chip").forEach((c) => c.classList.toggle("on", c.dataset.tdtab === "work"));
+    $$("#tdTabs .chip").forEach((c) => c.classList.toggle("on", c.dataset.tdtab === state.tenantTab));
     $$("#tenantList tr[data-tenant]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.tenant === slug));
     $("#tdBody").innerHTML = '<div align="center" style="padding:26px"><div class="skeleton" style="width:60%;margin:0 auto"></div></div>';
     try {
@@ -1056,7 +1057,7 @@
       handleErr(err);
       $("#tdBody").innerHTML = '<div class="empty"><b>불러오지 못했습니다</b>' + esc(err.message) + "</div>";
     }
-    $("#tenantDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (wasHidden) $("#tenantDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function renderTenantTab() {
@@ -1493,9 +1494,7 @@
     $("#tdTabs").addEventListener("click", (e) => {
       const c = e.target.closest("[data-tdtab]");
       if (!c) return;
-      state.tenantTab = c.dataset.tdtab;
-      $$("#tdTabs .chip").forEach((b) => b.classList.toggle("on", b === c));
-      renderTenantTab();
+      openTenant(state.tenantSel, c.dataset.tdtab);
     });
     $("#tdBody").addEventListener("click", (e) => {
       const act = e.target.closest("[data-act]");
