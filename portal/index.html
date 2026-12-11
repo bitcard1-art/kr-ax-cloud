@@ -1122,6 +1122,12 @@
   function renderPpr() {
     const grid = $("#pprGrid");
     const cur = state.me?.tenant?.currency || "KRW";
+    const order = (state.me?.modules || []).map((m) => m.key);
+    state.ppr.sort((a, b) => {
+      const ia = order.indexOf(a.module);
+      const ib = order.indexOf(b.module);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
     if (!state.ppr.length) {
       grid.innerHTML = `<div class="panel"><div class="empty"><b>${esc(t("pprEmpty"))}</b></div></div>`;
       return;
@@ -1148,7 +1154,7 @@
             </div>
           </div>
           <div class="switch">
-            <button class="sw${d.shadow_run ? " on" : ""}" type="button" data-shadow aria-pressed="${d.shadow_run ? "true" : "false"}"></button>
+            <button class="sw${d.shadow_run ? " on" : ""}" type="button" data-shadow aria-pressed="${d.shadow_run ? "true" : "false"}" aria-label="${esc(t("shadowRun"))}"></button>
             <span>${esc(t("shadowRun"))}</span>
           </div>
           <div>
