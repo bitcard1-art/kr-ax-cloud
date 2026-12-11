@@ -1,0 +1,15 @@
+# KR AX Cloud — KRSYS Inc.
+User-agent: *
+Allow: /
+
+# AI 크롤러 허용 (공개 상품 소개 페이지)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://cloud.aidodo.kr/sitemap.xml
