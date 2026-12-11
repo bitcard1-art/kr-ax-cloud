@@ -251,7 +251,13 @@
   }
   @media (max-width:640px){
     .top-inner{height:auto;padding:10px 14px;flex-wrap:wrap;gap:10px}
-    .tenant-box{margin-left:0;width:100%;justify-content:space-between}
+    .tenant-box{margin-left:0;width:100%;justify-content:flex-start;gap:8px;flex-wrap:nowrap;min-width:0}
+    .tenant-name{max-width:120px}
+    .pill{display:none}
+    .icon-btn{white-space:nowrap;flex:none}
+    .lang{flex:none}
+    nav.side{scrollbar-width:none}
+    nav.side::-webkit-scrollbar{height:0;display:none}
     .shell{padding:16px 14px 40px}
     .page-head h2{font-size:19px}
     .stats{gap:9px}
