@@ -1314,6 +1314,11 @@
     });
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     if (state.me) {
+      // 언어가 바뀌면 JS 로 만든 <option> 들도 다시 만든다
+      ["#traceAction", "#moduleFilter"].forEach((sel) => {
+        const el = $(sel);
+        if (el) delete el.dataset.ready;
+      });
       renderTenant();
       renderAll();
       if (state.selectedId && state.detail) renderDetail(state.detail);
