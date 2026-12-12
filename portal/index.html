@@ -1367,7 +1367,7 @@
           .map(
             (x) =>
               "<tr><td class=\"tiny mono\">" + esc((x.created_at || "").replace("T", " ").slice(0, 16)) + "</td>" +
-              "<td class=\"tiny mono\">" + esc(x.action) + "</td><td class=\"tiny\">" + esc(x.decision_basis || "—") + "</td></tr>",
+              "<td class=\"tiny\">" + esc(x.label || x.action) + "</td><td class=\"tiny\">" + esc(x.note || "—") + "</td></tr>",
           )
           .join("")
       : '<tr><td colspan="3" class="tiny muted" style="padding:18px">' + esc(t("svNoTrace")) + "</td></tr>";
