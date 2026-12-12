@@ -14,7 +14,8 @@
 - **계정 페이지**(`account/index.html`): API 기본값 `https://api.aidodo.kr`, 로그인·가입 성공 직후 `POST /v1/auth/session`(Bearer access_token + refresh_token, `credentials:'include'`)으로 `.aidodo.kr` HttpOnly 쿠키 발급 → `?next=` 가 있으면 즉시 복귀, 로그아웃 시 `POST /v1/auth/logout` 병행. `?next=` 는 `aidodo.kr`·`www.aidodo.kr`·`*.aidodo.kr` 만 허용(아이디·비밀번호 포함 URL 거부). KAMF 바로가기 카드에 **사장님 관리 화면**(`kamf.aidodo.kr/?mode=owner`) 버튼, 내 접수 내역에 `#inq` 앵커, SSO 쿠키만 있는 상태의 안내 문구.
 - **문의 폼**: `https://api.aidodo.kr/api/rfq` + `credentials:'include'` + `site:'cloud'`(b2b·bpo·pay·kamf·pro 동일). `ax.js v20261212sso`.
 - **검증**: 위젯 로컬 31/31(미로그인·회원·메뉴·역할전환·로그아웃·390·다크·5개국어) · API 계약 17/17 · 라이브 8개 사이트 1440·390 렌더(위젯 표시·가로 넘침 0) · 계정 페이지 로그인 → kamf `?mode=owner` 복귀.
-- **남은 외부 조건**: `api.aidodo.kr` CNAME 은 살아 있고 Render 도메인 상태 `verified` 이나 **TLS 인증서가 아직 발급되지 않아**(SSL alert 40) 브라우저에서 API 접근 불가 → 인증서 발급 후 통합 로그인 E2E 재실행 필요.
+- **남은 외부 조건**: `api.aidodo.kr` CNAME 은 살아 있고 Render 도메인 검증은 `Verified` 인데, Render 대시보드의 **Certificate Status 가 `Certificate Error`**(발급 실패, SSL alert 40)입니다. 도메인을 DNS 레코드보다 먼저 등록해 최초 발급이 실패한 것으로 보이며, 대시보드 **Retry Verification**(2회)으로 재요청했으나 다시 Error 로 돌아왔습니다. 인증서가 발급되면 `work/verify/widget/check_live.py` 한 번으로 통합 로그인 E2E(로그인→kamf ?mode=owner 복귀→8개 사이트 쿠키 전파→위젯 로그아웃)를 돌릴 수 있게 준비해 두었습니다.
+- **폴백**: 그동안에도 계정 화면이 멈추지 않도록 `api.aidodo.kr` 무응답 시 `b2b-aidodo-api.onrender.com` 으로 자동 폴백(로그인·접수 내역 정상, SSO 쿠키 전파만 불가 → 화면에 안내).
 
 ## 관리자(role=admin) 배지 · 통합 관리자 콘솔 바로가기 — `/account/` (2026-12-12 14:20–14:40 ICT)
 
