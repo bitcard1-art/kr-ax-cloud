@@ -78,7 +78,7 @@
       loading: "확인 중"
     },
     en: {
-      login: "Sign in", loginAria: "Sign in · AIDODO account",
+      login: "Log in", loginAria: "Log in · AIDODO account",
       menuAria: "Account menu", mySpace: "My space", spaceInq: "My inquiries",
       spaceOwner: "Owner console", spaceDiary: "My diary",
       spaceInvoice: "My invoices", spaceSettle: "Settlement account", spaceWallet: "Points wallet",
@@ -268,7 +268,7 @@
     ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
     "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
     // 390px 좁은 헤더에서 가로 넘침이 생기지 않게 — 게스트는 아이콘만(문구는 aria-label 로 남긴다), 회원은 이니셜+캐럿만
-    "@media (max-width:430px){.aw-btn{height:32px;padding:0 8px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:none;}}"
+    "@media (max-width:430px){.aw-btn{height:32px;padding:0 9px;gap:0;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:inline;font-size:12px;letter-spacing:0;}.aw-ico{display:none;}}"
   ].join("");
 
   var MENU_CSS = [
@@ -745,6 +745,15 @@
 
   /* ---------- 초기화 ---------- */
   function boot() {
+    /* 정적 로그인 폴백 — 스크립트가 뜨기 전 첫 로딩에서도 /account/ 로 바로 갈 수 있게 HTML 에 둔 링크.
+       위젯이 실제로 부팅하면 중복을 막기 위해 걷어낸다(스크립트가 막히면 링크는 그대로 남는다). */
+    try {
+      var fbs = document.querySelectorAll("[data-aidodo-fallback]");
+      for (var fi = 0; fi < fbs.length; fi++) {
+        if (fbs[fi].parentNode) fbs[fi].parentNode.removeChild(fbs[fi]);
+      }
+    } catch (e) { /* ignore */ }
+
     hosts = Array.prototype.slice.call(document.querySelectorAll("[data-aidodo-account]"));
     if (!hosts.length) return;
     var host = hosts[0];
