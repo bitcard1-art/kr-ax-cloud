@@ -269,6 +269,7 @@
     table.trace th:nth-child(4),table.trace td:nth-child(4){display:none}
   }
 </style>
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
 
@@ -309,6 +310,15 @@
     <p class="tiny" style="color:#9fb0cd;text-align:center;margin:16px 0 0">
       <span data-i18n="loginFoot">KR AX Cloud · AIDODO AI BPO — 승인선(PPR)과 판정 이력(TRACE)이 함께 남는 AI 운영 콘솔</span>
     </p>
+    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name" data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+    </div>
+
   </div>
 </div>
 
@@ -511,6 +521,14 @@
       <span class="muted" data-i18n="footMuted">승인 대기 → 담당자 판단 → TRACE 기록. AI가 실행하지 않은 일은 실행되지 않은 채로 남습니다.</span>
       <div class="spacer"></div>
       <span id="footApi" class="tiny muted"></span>
+    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name" data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+    </div>
     </div>
   </footer>
 </div>
@@ -617,7 +635,15 @@
       todayStats: "오늘 처리", traceTotalSuffix: "건 기록",
       sessionHint: "이 탭에서만 유지됩니다 (탭을 닫으면 로그아웃).",
       refreshed: "최신 상태로 새로고침했습니다.",
-    },
+    
+      bizName: "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
+      bizReg: "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
+      bizAddr: "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",
+      bizContact: "대표전화 02-1544-7668 · 이메일 ydlee@krsys.net",
+      bizTerms: "이용약관",
+      bizPrivacy: "개인정보처리방침",
+      bizInfo: "사업자 정보",
+},
     en: {
       brandSub: "Customer Portal · AIDODO AI BPO",
       loginTitle: "Customer portal sign-in",
@@ -685,7 +711,15 @@
       todayStats: "Processed today", traceTotalSuffix: "records",
       sessionHint: "Kept for this tab only (closing the tab signs you out).",
       refreshed: "Refreshed.",
-    },
+    
+  bizName: "KRSYS Inc. · CEO Youngdo Lee",
+  bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
+  bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
+  bizContact: "Tel +82-2-1544-7668 · ydlee@krsys.net",
+  bizTerms: "Terms of Service",
+  bizPrivacy: "Privacy Policy",
+  bizInfo: "Business information",
+},
   };
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.ko[key] || key;
 

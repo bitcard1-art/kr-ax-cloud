@@ -257,6 +257,7 @@
     .wnote{padding-left:10px}
   }
 </style>
+<link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
 
@@ -547,6 +548,14 @@
     <span class="muted" data-i18n="footMuted">계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.</span>
     <span class="spacer"></span>
     <span class="tiny muted"><a href="https://cloud.aidodo.kr/">cloud.aidodo.kr</a></span>
+    <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
+    <div class="biz" id="biz-info" aria-label="사업자 정보">
+      <p class="biz-name" data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+      <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+      <p class="biz-line" data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+      <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+    </div>
   </div>
 </footer>
 
@@ -688,7 +697,15 @@
       wLedger: "연동 준비 중",
       wBarNote: "잔액·적립·정산 내역은 서버 원장 연동 후 실제 값으로 채워집니다.",
       walletNote: "<b>정직한 안내</b> — 지갑 잔액과 적립·정산 내역은 서버 원장 연동이 끝난 시점부터 실제 값으로 채워집니다. 지금 보이는 것은 구조와 한도·세무 기준을 미리 보여 주는 <b>체험·안내 상태</b>이고, 위 링크는 각 사이트의 기존 신청·상담 화면으로 이동합니다. 통합 회원 로그인과 접수 내역 조회 API는 이번 변경과 무관하게 그대로 동작합니다.<br><b>법적 기준</b> — 이 포인트는 현금 충전이나 계정 간 이전이 없는 활동 보상으로만 적립되므로, 전자금융거래법상 선불전자지급수단 발행·관리 의무가 붙지 않는 범위(면제 구간)에서 운영합니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따르고, 정식 지급 전에 세무 검토를 거칩니다.",
-    },
+    
+      bizName: "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
+      bizReg: "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
+      bizAddr: "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",
+      bizContact: "대표전화 02-1544-7668 · 이메일 ydlee@krsys.net",
+      bizTerms: "이용약관",
+      bizPrivacy: "개인정보처리방침",
+      bizInfo: "사업자 정보",
+},
     en: {
       brandSub: "Unified account · My page",
       logout: "Sign out",
@@ -797,7 +814,15 @@
       wLedger: "Not connected yet",
       wBarNote: "Balance, earnings and payouts fill in once the server ledger is connected.",
       walletNote: "<b>Straight answer</b> — the balance, earnings and payout figures appear only once the server ledger is connected. What you see now is a <b>preview</b> of the structure, limits and tax rules, and the links above go to each site's existing request or consultation screen. Unified sign-in and the inquiry API keep working exactly as before.<br><b>Legal basis</b> — these points are earned only as activity rewards, with no cash top-up and no transfer between accounts, so they are run within the scope exempt from prepaid e-money issuance under Korea's Electronic Financial Transactions Act. Payouts follow other-income withholding rules and go through a tax review before they go live.",
-    },
+    
+  bizName: "KRSYS Inc. · CEO Youngdo Lee",
+  bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
+  bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
+  bizContact: "Tel +82-2-1544-7668 · ydlee@krsys.net",
+  bizTerms: "Terms of Service",
+  bizPrivacy: "Privacy Policy",
+  bizInfo: "Business information",
+},
   };
 
   function t(key, vars) {
