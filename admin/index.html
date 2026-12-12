@@ -421,6 +421,7 @@
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
       <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
+      <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
@@ -780,7 +781,83 @@
         </div>
       </section>
 
-      <!-- 6. 플랫폼 생태계 -->
+      <!-- 6. 정산 · 배분 -->
+      <section id="view-settlements" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>정산 · 배분 관제</h2>
+            <p>과금 이벤트 → 플랫폼 수수료(기본 15%) → 세무(개인 3.3% 원천징수 / 사업자 세금계산서·VAT 10%) → 정산 명세서 → 지급 확정. <b>정산 계좌가 없는 수취인은 자동으로 보류</b>됩니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="stlRefresh" type="button">새로고침</button>
+            <button class="btn btn-dark btn-sm" id="stlNewEvent" type="button">+ 과금 기록</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat hot">
+            <div class="k">정산 대기 (미배분)</div>
+            <div class="v" id="stlQueued">—</div>
+            <div class="s" id="stlQueuedSub">—</div>
+          </div>
+          <div class="stat blue">
+            <div class="k">지급 대기</div>
+            <div class="v" id="stlPending">—</div>
+            <div class="s" id="stlPendingSub">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">보류</div>
+            <div class="v" id="stlHold">—</div>
+            <div class="s" id="stlHoldSub">—</div>
+          </div>
+          <div class="stat green">
+            <div class="k">지급 완료</div>
+            <div class="v" id="stlPaid">—</div>
+            <div class="s" id="stlPaidSub">—</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>정산 배분 실행</h3><div class="spacer"></div>
+            <label class="tiny muted" style="display:flex;align-items:center;gap:6px">수수료율
+              <input class="input select-sm" id="stlFeeRate" type="number" step="0.5" min="0" max="50" value="15" style="width:72px"> %
+            </label>
+            <label class="tiny muted" style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="stlDryRun"> 미리보기</label>
+            <button class="btn btn-primary btn-sm" id="stlRun" type="button">배분 실행</button>
+          </div>
+          <div class="panel-body" id="stlRunResult">
+            <div class="empty"><b>아직 실행하지 않았습니다</b><span>대기 중인 과금 이벤트를 수취인 × 통화 단위의 명세서로 묶습니다. 미리보기는 아무것도 만들지 않습니다.</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>정산 대기 과금 이벤트</h3><div class="spacer"></div>
+            <span class="tiny muted" id="stlEventNote">—</span>
+          </div>
+          <div class="panel-body tight" id="stlEvents"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>정산 명세서</h3><div class="spacer"></div>
+            <div class="chips" id="stlStatusChips"></div>
+            <select class="input select-sm" id="stlLimit" aria-label="건수">
+              <option value="50">50건</option><option value="100">100건</option><option value="200">200건</option>
+            </select>
+          </div>
+          <div class="panel-body tight" id="stlList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>정산 TRACE</h3><div class="spacer"></div><span class="tiny muted">run · pay · hold · release · void · notify</span></div>
+          <div class="panel-body tight" id="stlTrace"></div>
+        </div>
+      </section>
+
+      <!-- 7. 플랫폼 생태계 -->
       <section id="view-eco" class="hidden">
         <div class="page-head">
           <div>
@@ -879,6 +956,8 @@
     trace: [],
     traceTenant: "",
     traceLimit: 30,
+    stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
+    memberOptions: null,
     busy: false,
   };
 
@@ -1310,6 +1389,339 @@
   async function loadMembersView() {
     await Promise.all([loadMembers(), loadInvoices(), loadInfra()]);
   }
+
+  // ── 정산 · 배분 (과금 → 배분 → 세무 → 지급 확정) ──────────
+  const STL_STATUS = [
+    { key: "", label: "전체" },
+    { key: "pending", label: "지급 대기" },
+    { key: "hold", label: "보류" },
+    { key: "paid", label: "지급 완료" },
+    { key: "void", label: "취소" },
+  ];
+  const STL_STATUS_LABEL = { pending: "지급 대기", paid: "지급 완료", hold: "보류", void: "취소" };
+  const STL_STATUS_BADGE = { pending: "b-quoted", paid: "b-executed", hold: "b-awaiting_approval", void: "b-closed" };
+  const STL_TAX_LABEL = { withholding_3_3: "3.3% 원천징수", tax_invoice: "세금계산서 · VAT 10%", overseas: "해외 통화" };
+  const STL_KIND = [
+    ["time", "상담 시간 (10초·10분 단위)"],
+    ["unit", "이용 단위"],
+    ["package", "패키지"],
+    ["diagnosis", "진단 · 리포트"],
+    ["brokerage", "B2B 중개"],
+    ["reward", "데이터 보상"],
+    ["consult", "상담(건당)"],
+  ];
+  const STL_KIND_LABEL = Object.fromEntries(STL_KIND.map(([k, v]) => [k, v]));
+  const STL_SITES = [
+    ["pro", "AIDODO Pro (pro.aidodo.kr)"],
+    ["aidodo", "AIDODO (aidodo.kr)"],
+    ["b2b", "B2B (b2b.aidodo.kr)"],
+    ["cloud", "KR AX Cloud"],
+    ["bpo", "AI BPO"],
+    ["pay", "AIDODO Pay"],
+    ["kamf", "KAMF"],
+    ["showcase", "Showcase"],
+  ];
+
+  async function loadSettlementsView() {
+    const st = state.stl;
+    const qs = new URLSearchParams({ limit: String(st.limit) });
+    if (st.status) qs.set("status", st.status);
+    const [overview, events, list, trace] = await Promise.all([
+      api("/v1/platform/settlements/overview"),
+      api("/v1/platform/billing/events?status=recorded&limit=50"),
+      api("/v1/platform/settlements?" + qs.toString()),
+      api("/v1/platform/settlements/trace?limit=30"),
+    ]);
+    st.overview = overview;
+    st.events = events;
+    st.list = list;
+    st.trace = trace;
+    renderStlOverview();
+    renderStlEvents();
+    renderStlList();
+    renderStlTrace();
+  }
+
+  function renderStlOverview() {
+    const o = (state.stl && state.stl.overview) || {};
+    const q = o.queued || {};
+    const p = o.pending || {};
+    const h = o.hold || {};
+    const pd = o.paid || {};
+    $("#stlQueued").textContent = num(q.events);
+    $("#stlQueuedSub").textContent = "수취인 " + num(q.members) + "명 · " + money(q.net) + " (수수료 " + money(q.fee) + ")";
+    $("#stlPending").textContent = num(p.count);
+    $("#stlPendingSub").textContent = money(p.payable) + " 지급 대기";
+    $("#stlHold").textContent = num(h.count);
+    $("#stlHoldSub").textContent = money(h.payable) + " 보류";
+    $("#stlPaid").textContent = num(pd.count);
+    $("#stlPaidSub").textContent = money(pd.payable) + " 지급 완료";
+    const nav = $("#navStl");
+    if (nav) {
+      const n = (Number(p.count) || 0) + (Number(h.count) || 0);
+      nav.textContent = String((Number(q.events) || 0) + n);
+      nav.className = "count" + (n || Number(q.events) ? "" : " zero");
+    }
+    if (q.feeRate != null && $("#stlFeeRate") && !state.stl.touchedRate) {
+      $("#stlFeeRate").value = String(Math.round(Number(q.feeRate) * 1000) / 10);
+    }
+  }
+
+  function renderStlEvents() {
+    const d = (state.stl && state.stl.events) || {};
+    const rows = d.events || [];
+    $("#stlEventNote").textContent = rows.length
+      ? "대기 " + num(rows.length) + "건 · 공급가액 " + money(d.totals && d.totals.gross) + " · 수취인 몫 " + money(d.totals && d.totals.net)
+      : "정산을 기다리는 과금 이벤트가 없습니다";
+    if (!rows.length) {
+      $("#stlEvents").innerHTML = '<div class="empty"><b>대기 중인 과금 이벤트가 없습니다</b><span>오른쪽 위 [+ 과금 기록]으로 상담·진단·중개 과금을 남기면 여기에 쌓입니다.</span></div>';
+      return;
+    }
+    $("#stlEvents").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>과금 시각</th><th>수취인</th><th class="hide-sm">플랫폼</th><th>내용</th><th class="num">공급가액</th>' +
+      '<th class="num hide-sm">수수료</th><th class="num">수취인 몫</th><th></th></tr></thead><tbody>' +
+      rows.map((e) => '<tr>' +
+        '<td class="t-time">' + esc(fmtTime(e.occurredAt)) + '</td>' +
+        '<td class="mono tiny">' + esc(shortId(e.memberId)) + '</td>' +
+        '<td class="hide-sm">' + esc(e.site) + '</td>' +
+        '<td>' + esc(e.subject) + ' <span class="tiny muted">' + esc(e.units + " " + e.unitLabel + " · " + (STL_KIND_LABEL[e.kind] || e.kind)) + '</span></td>' +
+        '<td class="num">' + money(e.grossAmount, e.currency) + '</td>' +
+        '<td class="num hide-sm">' + money(e.feeAmount, e.currency) + '</td>' +
+        '<td class="num">' + money(e.netAmount, e.currency) + '</td>' +
+        '<td class="act"><button class="btn btn-ghost btn-sm" data-evvoid="' + esc(e.id) + '" type="button">취소</button></td></tr>').join("") +
+      "</tbody></table></div>";
+  }
+
+  function renderStlList() {
+    const chips = $("#stlStatusChips");
+    if (chips) {
+      chips.innerHTML = STL_STATUS.map((s) =>
+        '<button class="chip' + (state.stl.status === s.key ? " on" : "") + '" data-stlstatus="' + esc(s.key) + '" type="button">' + esc(s.label) + '</button>').join("");
+    }
+    const d = (state.stl && state.stl.list) || {};
+    const rows = d.settlements || [];
+    if (!rows.length) {
+      $("#stlList").innerHTML = '<div class="empty"><b>정산 명세서가 없습니다</b><span>위 [배분 실행]을 누르면 수취인별 명세서가 만들어집니다.</span></div>';
+      return;
+    }
+    $("#stlList").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>명세서</th><th>수취인</th><th class="hide-sm">기간</th><th class="num">공급가액</th><th class="num hide-sm">수수료</th>' +
+      '<th>세무</th><th class="num">실지급액</th><th>상태 · 계좌</th><th class="act">처리</th></tr></thead><tbody>' +
+      rows.map((v) => {
+        const account = v.account ? (v.account.bankName + " " + v.account.masked) : "계좌 없음";
+        const canPay = v.status === "pending" || v.status === "hold";
+        return '<tr>' +
+          '<td class="mono tiny">' + esc(v.statementNo) + '</td>' +
+          '<td class="mono tiny">' + esc(shortId(v.memberId)) + '</td>' +
+          '<td class="hide-sm tiny">' + esc(fmtTime(v.periodStart).slice(0, 8)) + ' ~ ' + esc(fmtTime(v.periodEnd).slice(0, 8)) + '</td>' +
+          '<td class="num">' + money(v.grossAmount, v.currency) + '<br><span class="tiny muted">' + num(v.eventsCount) + '건</span></td>' +
+          '<td class="num hide-sm">' + money(v.feeAmount, v.currency) + '</td>' +
+          '<td class="tiny">' + esc(STL_TAX_LABEL[v.taxType] || v.taxType) +
+            (v.withholdingAmount ? '<br><span class="muted">−' + money(v.withholdingAmount, v.currency) + '</span>' : "") +
+            (v.vatAmount ? '<br><span class="muted">+' + money(v.vatAmount, v.currency) + '</span>' : "") + '</td>' +
+          '<td class="num"><b>' + money(v.payableAmount, v.currency) + '</b></td>' +
+          '<td><span class="badge ' + esc(STL_STATUS_BADGE[v.status] || "") + '">' + esc(STL_STATUS_LABEL[v.status] || v.status) + '</span>' +
+            '<div class="tiny muted">' + esc(account) + '</div>' +
+            (v.holdReason ? '<div class="tiny" style="color:var(--warn)">' + esc(v.holdReason) + '</div>' : "") + '</td>' +
+          '<td class="act">' +
+            (canPay ? '<button class="btn btn-primary btn-sm" data-stlpay="' + esc(v.id) + '" type="button"' + (v.account ? '' : ' disabled title="정산 계좌 미등록"') + '>지급 확정</button>' : '') +
+            (v.status !== "paid" && v.status !== "void" ? '<button class="btn btn-ghost btn-sm" data-stlhold="' + esc(v.id) + '" type="button">보류</button>' : '') +
+            (v.status === "hold" ? '<button class="btn btn-ghost btn-sm" data-stlrelease="' + esc(v.id) + '" type="button">보류 해제</button>' : '') +
+            (v.status !== "paid" && v.status !== "void" ? '<button class="btn btn-ghost btn-sm" data-stlvoid="' + esc(v.id) + '" type="button">취소</button>' : '') +
+            '<button class="btn btn-ghost btn-sm" data-stldoc="' + esc(v.id) + '" type="button">명세서</button>' +
+          '</td></tr>';
+      }).join("") +
+      "</tbody></table></div>";
+  }
+
+  function renderStlTrace() {
+    const d = (state.stl && state.stl.trace) || {};
+    const rows = d.trace || [];
+    if (!rows.length) {
+      $("#stlTrace").innerHTML = '<div class="empty"><b>기록이 없습니다</b><span>배분 실행·지급 확정·보류가 일어나면 주체와 금액이 여기에 남습니다.</span></div>';
+      return;
+    }
+    $("#stlTrace").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>시각</th><th>동작</th><th>주체</th><th class="hide-sm">명세서</th><th>근거</th></tr></thead><tbody>' +
+      rows.map((t) => '<tr>' +
+        '<td class="t-time">' + esc(fmtTime(t.created_at)) + '</td>' +
+        '<td>' + esc(t.action) + '</td>' +
+        '<td class="tiny">' + esc(t.actor || "—") + '</td>' +
+        '<td class="hide-sm mono tiny">' + esc(t.settlement_id ? shortId(t.settlement_id) : "—") + '</td>' +
+        '<td class="tiny muted" style="word-break:break-all">' + esc(JSON.stringify(t.detail || {})) + '</td></tr>').join("") +
+      "</tbody></table></div>";
+  }
+
+  function shortId(id) {
+    const s = String(id || "");
+    return s.length > 12 ? s.slice(0, 8) + "…" : s;
+  }
+
+  async function runSettlements() {
+    const btn = $("#stlRun");
+    const dryRun = Boolean($("#stlDryRun") && $("#stlDryRun").checked);
+    const ratePct = Number($("#stlFeeRate").value);
+    const feeRate = Number.isFinite(ratePct) ? Math.min(Math.max(ratePct / 100, 0), 0.5) : 0.15;
+    btn.disabled = true;
+    $("#stlRunResult").innerHTML = '<div class="empty"><b>계산 중…</b><span>대기 이벤트를 수취인별로 묶고 있습니다.</span></div>';
+    try {
+      const d = await api("/v1/platform/settlements/run", { method: "POST", body: { dryRun, feeRate, notify: !dryRun } });
+      const created = d.created || [];
+      if (!created.length) {
+        $("#stlRunResult").innerHTML = '<div class="empty"><b>정산할 과금 이벤트가 없습니다</b><span>먼저 [+ 과금 기록]으로 과금을 남겨 주세요.</span></div>';
+      } else {
+        $("#stlRunResult").innerHTML = '<div class="alert ok">' + (dryRun ? "미리보기" : "배분 완료") + ' — ' + num(created.length) + '개 그룹 · ' + num(d.events) + '건</div>' +
+          '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>수취인</th><th>세무</th><th class="num">공급가액</th><th class="num">수수료</th><th class="num">세금</th><th class="num">실지급액</th><th>계좌</th></tr></thead><tbody>' +
+          created.map((c) => '<tr><td>' + esc((c.member && (c.member.email || c.member.name)) || shortId(c.memberId)) + '</td>' +
+            '<td class="tiny">' + esc(STL_TAX_LABEL[c.taxType] || c.taxType) + '</td>' +
+            '<td class="num">' + money(c.gross, c.currency) + '</td>' +
+            '<td class="num">' + money(c.fee, c.currency) + '</td>' +
+            '<td class="num">' + money((c.taxTotals ? c.taxTotals.withholding + c.taxTotals.vat : 0), c.currency) + '</td>' +
+            '<td class="num"><b>' + money(c.payable, c.currency) + '</b></td>' +
+            '<td class="tiny">' + (c.accountRegistered === false || c.status === "hold" ? '<span style="color:var(--warn)">계좌 필요 · 보류</span>' : "등록됨") + '</td></tr>').join("") +
+          "</tbody></table></div>";
+      }
+      toast(dryRun ? "미리보기를 만들었습니다 (저장 안 함)" : "정산 배분을 실행했습니다", "ok");
+      await loadSettlementsView();
+    } catch (err) {
+      handleErr(err);
+      $("#stlRunResult").innerHTML = '<div class="empty"><b>배분하지 못했습니다</b><span>' + esc(err.message || "") + '</span></div>';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function openEventModal() {
+    if (!state.memberOptions) {
+      const d = await api("/v1/platform/members?limit=200").catch(() => ({ members: [] }));
+      state.memberOptions = d.members || [];
+    }
+    const members = state.memberOptions || [];
+    if (!members.length) {
+      toast("과금을 기록할 회원이 없습니다. 먼저 회원가입이 필요합니다.", "err");
+      return;
+    }
+    const opts = members.map((m) => '<option value="' + esc(m.id) + '">' + esc((m.email || "") + (m.name ? " · " + m.name : "")) + '</option>').join("");
+    openModal({
+      title: "과금 이벤트 기록",
+      body:
+        '<div class="alert err" id="stlEvAlert"></div>' +
+        '<div class="form-grid">' +
+        '<div class="field"><label for="stlEvMember">수취인 *</label><select class="input" id="stlEvMember">' + opts + '</select></div>' +
+        '<div class="field"><label for="stlEvSite">플랫폼 *</label><select class="input" id="stlEvSite">' + STL_SITES.map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join("") + '</select></div>' +
+        '<div class="field"><label for="stlEvKind">구분 *</label><select class="input" id="stlEvKind">' + STL_KIND.map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join("") + '</select></div>' +
+        '<div class="field"><label for="stlEvSubject">내용 *</label><input class="input" id="stlEvSubject" placeholder="예: AX 상담 10분 × 3" maxlength="120"></div>' +
+        '<div class="field"><label for="stlEvUnits">수량</label><input class="input" id="stlEvUnits" type="number" min="0.01" step="1" value="1"></div>' +
+        '<div class="field"><label for="stlEvUnit">단위</label><input class="input" id="stlEvUnit" value="10분" maxlength="20"></div>' +
+        '<div class="field"><label for="stlEvPrice">단가 (원)</label><input class="input" id="stlEvPrice" type="number" min="0" step="100" value="3000"></div>' +
+        '<div class="field"><label for="stlEvCur">통화</label><select class="input" id="stlEvCur"><option value="KRW">KRW</option><option value="USD">USD</option></select></div>' +
+        '<div class="field"><label for="stlEvRate">수수료율 (%)</label><input class="input" id="stlEvRate" type="number" min="0" max="50" step="0.5" value="15"></div>' +
+        '<div class="field"><label for="stlEvKey">멱등 키 (선택)</label><input class="input mono" id="stlEvKey" placeholder="같은 키는 중복 과금되지 않습니다"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label for="stlEvNote">비고 (선택)</label><input class="input" id="stlEvNote" maxlength="300"></div>' +
+        '</div>' +
+        '<div class="hint" style="margin-top:8px">공급가액 = 수량 × 단가. 수수료는 공급가액에서 자동 차감되고, 세무(3.3% 또는 VAT)는 배분 실행 때 수취인의 세무 정보로 결정됩니다.</div>',
+      foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-primary btn-sm" id="stlEvSubmit" type="button">과금 기록</button>',
+      onMount: () => {
+        $("#stlEvSubmit").addEventListener("click", async () => {
+          const btn = $("#stlEvSubmit");
+          const body = {
+            memberId: $("#stlEvMember").value,
+            site: $("#stlEvSite").value,
+            kind: $("#stlEvKind").value,
+            subject: $("#stlEvSubject").value.trim(),
+            units: Number($("#stlEvUnits").value),
+            unitLabel: $("#stlEvUnit").value.trim() || "건",
+            unitPrice: Number($("#stlEvPrice").value),
+            currency: $("#stlEvCur").value,
+            feeRate: Math.min(Math.max(Number($("#stlEvRate").value) / 100, 0), 0.5),
+          };
+          const key = $("#stlEvKey").value.trim();
+          if (key) body.eventKey = key;
+          const note = $("#stlEvNote").value.trim();
+          if (note) body.note = note;
+          if (!body.subject) { $("#stlEvAlert").textContent = "내용을 입력하세요."; $("#stlEvAlert").className = "alert err"; return; }
+          btn.disabled = true;
+          try {
+            const d = await api("/v1/platform/billing/events", { method: "POST", body });
+            closeModal();
+            toast(d.created ? "과금을 기록했습니다 · " + money(d.events[0].grossAmount, d.events[0].currency) : "이미 기록된 멱등 키입니다", d.created ? "ok" : "");
+            await loadSettlementsView();
+          } catch (err) {
+            $("#stlEvAlert").textContent = err.message || "기록하지 못했습니다";
+            $("#stlEvAlert").className = "alert err";
+            btn.disabled = false;
+          }
+        });
+      },
+    });
+  }
+
+  function openPayModal(id) {
+    openModal({
+      title: "지급 확정",
+      body: '<div class="alert err" id="stlPayAlert"></div>' +
+        '<div class="field"><label for="stlPayRef">이체 참조번호</label><input class="input mono" id="stlPayRef" placeholder="예: KB-20261213-001" maxlength="80"></div>' +
+        '<div class="field"><label for="stlPayMemo">메모</label><input class="input" id="stlPayMemo" maxlength="300" placeholder="예: 12월 1차 정산"></div>' +
+        '<div class="hint">지급 확정하면 명세서 상태가 paid 로 바뀌고 회원의 /account/ 정산 탭에 지급 완료로 표시됩니다. 이체는 은행에서 직접 실행합니다.</div>',
+      foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-primary btn-sm" id="stlPayGo" type="button">지급 확정</button>',
+      onMount: () => {
+        $("#stlPayGo").addEventListener("click", async () => {
+          const btn = $("#stlPayGo");
+          btn.disabled = true;
+          try {
+            await api("/v1/platform/settlements/" + encodeURIComponent(id) + "/pay", {
+              method: "POST",
+              body: { transferRef: $("#stlPayRef").value.trim(), memo: $("#stlPayMemo").value.trim() },
+            });
+            closeModal();
+            toast("지급 확정했습니다", "ok");
+            await loadSettlementsView();
+          } catch (err) {
+            $("#stlPayAlert").textContent = err.message || "지급 확정하지 못했습니다";
+            $("#stlPayAlert").className = "alert err";
+            btn.disabled = false;
+          }
+        });
+      },
+    });
+  }
+
+  function openHoldModal(id) {
+    openModal({
+      title: "정산 보류",
+      body: '<div class="field"><label for="stlHoldReason">보류 사유</label><input class="input" id="stlHoldReason" maxlength="160" value="세금계산서 확인 대기"></div>' +
+        '<div class="hint">보류해도 명세서·금액은 그대로 남고, 지급만 막힙니다. 보류 해제로 다시 지급 대기로 돌릴 수 있습니다.</div>',
+      foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="stlHoldGo" type="button">보류</button>',
+      onMount: () => {
+        $("#stlHoldGo").addEventListener("click", async () => {
+          try {
+            await api("/v1/platform/settlements/" + encodeURIComponent(id) + "/hold", { method: "POST", body: { reason: $("#stlHoldReason").value.trim() } });
+            closeModal();
+            toast("보류했습니다", "ok");
+            await loadSettlementsView();
+          } catch (err) { handleErr(err); }
+        });
+      },
+    });
+  }
+
+  async function openStatement(id) {
+    const base = state.api.replace(/\/$/, "");
+    const headers = { Accept: "text/html" };
+    if (state.key) headers["X-Admin-Key"] = state.key;
+    const win = window.open("", "_blank");
+    try {
+      const res = await fetch(base + "/v1/platform/settlements/" + encodeURIComponent(id) + "/statement?format=html", { headers, credentials: "include" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const html = await res.text();
+      if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+      else toast("팝업이 차단되었습니다. 브라우저의 팝업 허용을 켜 주세요.", "err");
+    } catch (err) {
+      if (win) win.close();
+      toast("명세서를 열지 못했습니다 (" + (err.message || "") + ")", "err");
+    }
+  }
+
 
   // ── 1. 대시보드 ──────────────────────────────────
   function renderOverview() {
@@ -2783,7 +3195,7 @@
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "trace", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "trace", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -2792,6 +3204,7 @@
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "members") loadMembersView().catch(handleErr);
+    if (v === "settlements") loadSettlementsView().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -2816,7 +3229,63 @@
     ));
     if ($("#ssoEnter")) $("#ssoEnter").addEventListener("click", () => ssoEnter());
     if ($("#membersRefresh")) $("#membersRefresh").addEventListener("click", () => {
+      state.memberOptions = null;
       loadMembersView().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    });
+    if ($("#stlRefresh")) $("#stlRefresh").addEventListener("click", () => {
+      loadSettlementsView().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    });
+    if ($("#stlNewEvent")) $("#stlNewEvent").addEventListener("click", () => openEventModal().catch(handleErr));
+    if ($("#stlRun")) $("#stlRun").addEventListener("click", () => runSettlements());
+    if ($("#stlFeeRate")) $("#stlFeeRate").addEventListener("input", () => { state.stl.touchedRate = true; });
+    if ($("#stlLimit")) $("#stlLimit").addEventListener("change", () => { state.stl.limit = Number($("#stlLimit").value) || 50; loadSettlementsView().catch(handleErr); });
+    if ($("#stlStatusChips")) $("#stlStatusChips").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-stlstatus]");
+      if (!c) return;
+      state.stl.status = c.getAttribute("data-stlstatus") || "";
+      loadSettlementsView().catch(handleErr);
+    });
+    if ($("#stlEvents")) $("#stlEvents").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-evvoid]");
+      if (!btn) return;
+      if (!window.confirm("이 과금 이벤트를 취소할까요? 정산에서 제외됩니다.")) return;
+      btn.disabled = true;
+      try {
+        await api("/v1/platform/billing/events/" + encodeURIComponent(btn.getAttribute("data-evvoid")) + "/void", { method: "POST", body: { reason: "관리자 취소" } });
+        toast("과금을 취소했습니다", "ok");
+        await loadSettlementsView();
+      } catch (err) { btn.disabled = false; handleErr(err); }
+    });
+    if ($("#stlList")) $("#stlList").addEventListener("click", async (e) => {
+      const pay = e.target.closest("[data-stlpay]");
+      const hold = e.target.closest("[data-stlhold]");
+      const release = e.target.closest("[data-stlrelease]");
+      const voidBtn = e.target.closest("[data-stlvoid]");
+      const doc = e.target.closest("[data-stldoc]");
+      try {
+        if (pay) return openPayModal(pay.getAttribute("data-stlpay"));
+        if (hold) return openHoldModal(hold.getAttribute("data-stlhold"));
+        if (doc) return await openStatement(doc.getAttribute("data-stldoc"));
+        if (release) {
+          const id = release.getAttribute("data-stlrelease");
+          release.disabled = true;
+          await api("/v1/platform/settlements/" + encodeURIComponent(id) + "/release", { method: "POST", body: {} });
+          toast("보류를 해제했습니다 — 지급 대기로 돌아갑니다", "ok");
+          await loadSettlementsView();
+          return undefined;
+        }
+        if (voidBtn) {
+          const id = voidBtn.getAttribute("data-stlvoid");
+          if (!window.confirm("이 명세서를 취소할까요? 포함된 과금은 다음 배분 때 다시 묶입니다.")) return undefined;
+          voidBtn.disabled = true;
+          await api("/v1/platform/settlements/" + encodeURIComponent(id) + "/void", { method: "POST", body: { reason: "관리자 취소" } });
+          toast("명세서를 취소했습니다 — 과금은 다시 정산 대기로 돌아갑니다", "ok");
+          await loadSettlementsView();
+        }
+      } catch (err) {
+        handleErr(err);
+      }
+      return undefined;
     });
     if ($("#memberQ")) {
       let mh = null;

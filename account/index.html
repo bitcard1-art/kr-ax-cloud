@@ -284,6 +284,8 @@
   .row-del{flex:none;border:1px solid #f3cfcb;background:#fff;color:var(--danger);border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700}
   .row-del:hover{background:var(--danger-soft)}
   .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
+  .stat-cards.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  @media (max-width:900px){.stat-cards.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .stat{background:#f7f9fd;border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;min-width:0}
   .stat em{font-style:normal;display:block;font-size:11.5px;color:var(--muted);font-weight:650}
   .stat b{display:block;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:3px;word-break:break-all}
@@ -298,6 +300,38 @@
   .formmsg{font-size:12px;line-height:1.6}
   .formmsg.bad{color:var(--danger)}
   .formmsg.good{color:var(--ok)}
+
+  /* ── 정산 명세서 (payouts) ───────────────────────── */
+  .pay-ready{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 16px 0;padding:11px 13px;
+    border:1px solid #f0dcc0;background:var(--warn-soft);border-radius:10px;font-size:12.5px;color:#7a4308;line-height:1.55}
+  .pay-ready b{color:#5f3406}
+  .pay-ready .spacer{flex:1}
+  .pay-ready a{flex:none;font-weight:800;color:#7a4308;text-decoration:underline}
+  .pay-row{cursor:pointer;align-items:center}
+  .pay-row:hover{background:#f8faff}
+  .pay-row .row-t{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pay-row .chev{flex:none;color:#8a97ad;font-size:11px;font-weight:800;transition:transform .15s}
+  .pay-row.open .chev{transform:rotate(90deg)}
+  .pstat{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .pstat.pending{background:var(--accent-soft);color:#1e4ba8;border-color:#cfe0ff}
+  .pstat.paid{background:var(--ok-soft);color:var(--ok);border-color:#c9e9d9}
+  .pstat.hold{background:var(--warn-soft);color:var(--warn);border-color:#f0dcc0}
+  .pstat.void{background:var(--grey-soft);color:var(--grey);border-color:#e0e5ee}
+  .pay-detail{padding:2px 16px 16px;background:#fbfcfe;border-bottom:1px solid var(--line-2)}
+  .pay-detail h4{margin:10px 0 6px;font-size:12px;letter-spacing:.02em;color:#41506b}
+  .pay-detail table{width:100%;border-collapse:collapse;font-size:12px}
+  .pay-detail th{text-align:left;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#7a88a0;padding:6px 6px;border-bottom:1px solid var(--line)}
+  .pay-detail td{padding:7px 6px;border-bottom:1px solid var(--line-2);vertical-align:top}
+  .pay-detail td.n,.pay-detail th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pay-sum{display:grid;gap:4px;margin:10px 0 0;font-size:12.5px;max-width:420px}
+  .pay-sum div{display:flex;justify-content:space-between;gap:10px}
+  .pay-sum .k{color:var(--muted)}
+  .pay-sum .v{font-variant-numeric:tabular-nums;font-weight:700}
+  .pay-sum .total{border-top:1px solid var(--line);border-style:solid;padding-top:6px;margin-top:2px;font-weight:800}
+  .doc-links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .doc-links a{display:inline-flex;align-items:center;gap:5px;font-size:11.8px;font-weight:750;color:#1e4ba8;
+    border:1px solid #cfe0ff;background:#fff;border-radius:8px;padding:5px 10px}
+  .doc-links a:hover{background:var(--accent-soft);text-decoration:none}
 
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;
     background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;
@@ -531,6 +565,7 @@
           <div class="space-tabs" role="tablist" aria-label="내 공간">
             <button type="button" role="tab" data-space="inquiries" aria-selected="true" class="on" data-i18n="tabInquiries">접수 내역</button>
             <button type="button" role="tab" data-space="wallet" aria-selected="false" data-i18n="tabWallet">포인트 지갑</button>
+            <button type="button" role="tab" data-space="payouts" aria-selected="false" data-i18n="tabPayouts">정산 명세서</button>
             <button type="button" role="tab" data-space="settlement" aria-selected="false" data-i18n="tabSettlement">정산 계좌</button>
             <button type="button" role="tab" data-space="tax" aria-selected="false" data-i18n="tabTax">세금계산서</button>
             <button type="button" role="tab" data-space="invoices" aria-selected="false" data-i18n="tabInvoices">인보이스</button>
@@ -554,6 +589,31 @@
             </div>
             <div class="rows" id="walletRows"></div>
             <p class="space-note" data-i18n="walletNoteReal">잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 8대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.</p>
+          </div>
+
+          <!-- 정산 명세서 · 수익 배분 -->
+          <div class="space-panel" data-space-panel="payouts" hidden>
+            <div class="stat-cards five">
+              <div class="stat"><em data-i18n="pyGross">총 매출</em><b id="pyGross">—</b><small data-i18n="pyCurUnit">원 · 공급가액</small></div>
+              <div class="stat"><em data-i18n="pyFee">플랫폼 수수료</em><b id="pyFee">—</b><small data-i18n="pyFeeSub">15% 기준</small></div>
+              <div class="stat"><em data-i18n="pyTax">세무 공제</em><b id="pyTax">—</b><small id="pyTaxSub" data-i18n="pyTaxSub">3.3% 또는 VAT</small></div>
+              <div class="stat"><em data-i18n="pyPayable">실지급 예정</em><b id="pyPayable">—</b><small data-i18n="pyPayableSub">지급 대기·보류</small></div>
+              <div class="stat"><em data-i18n="pyPaid">지급 완료</em><b id="pyPaid">—</b><small data-i18n="pyPaidSub">이체 확정</small></div>
+            </div>
+            <div id="payReady"></div>
+            <div class="space-bar">
+              <strong data-i18n="pyStatements">정산 명세서</strong>
+              <span class="spacer"></span>
+              <span class="tiny muted" id="pyCount"></span>
+            </div>
+            <div class="rows" id="payRows"></div>
+            <div class="space-bar">
+              <strong data-i18n="pyEvents">건별 수익 배분</strong>
+              <span class="spacer"></span>
+              <span class="tiny muted" id="pyEventNote"></span>
+            </div>
+            <div class="rows" id="payEventRows"></div>
+            <p class="space-note" data-i18n="pyNote">금액은 통합 회원 정산 원장의 실제 값입니다. 공급가액에서 플랫폼 수수료(기본 15%)를 뺀 수취인 몫에 대해, 개인은 소득세 3%·지방소득세 0.3%(합 3.3%)를 원천징수하고 사업자는 부가세 10%를 더해 세금계산서 발행 대상으로 기록합니다. 명세서는 발행 시점 금액으로 고정되어 이후 과금이 바뀌어도 달라지지 않습니다.</p>
           </div>
 
           <!-- 정산 계좌 -->
@@ -874,10 +934,70 @@
       mySpace: "내 공간",
       tabInquiries: "접수 내역",
       tabWallet: "포인트 지갑",
+      tabPayouts: "정산 명세서",
       tabSettlement: "정산 계좌",
       tabTax: "세금계산서",
       tabInvoices: "인보이스",
       tabSessions: "로그인 기기",
+      pyGross: "총 매출",
+      pyFee: "플랫폼 수수료",
+      pyFeeSub: "기본 15% · 공급가액 기준",
+      pyTax: "세무 공제",
+      pyTaxSub: "3.3% 원천징수 또는 VAT 10%",
+      pyTaxSubWithhold: "소득세 3% + 지방소득세 0.3%",
+      pyTaxSubInvoice: "부가세 10% 가산 지급",
+      pyPayable: "실지급 예정",
+      pyPayableSub: "지급 대기 + 보류",
+      pyPaid: "지급 완료",
+      pyPaidSub: "자가 확정된 이체",
+      pyCurUnit: "원 · 공급가액",
+      pyStatements: "정산 명세서",
+      pyEvents: "건별 수익 배분",
+      pyCountN: "{n}건",
+      pyEmptyT: "아직 정산 명세서가 없습니다",
+      pyEmptyB: "상담·이용 과금이 발생하면 플랫폼이 명세서를 만들어 이곳에 쌓습니다. 지급 대기·보류 중인 금액은 위 카드에 보입니다.",
+      pyEventEmptyT: "아직 과금 내역이 없습니다",
+      pyEventEmptyB: "pro 상담 시간·건당, 진단 리포트, B2B 중개, 데이터 보상이 과금되면 건별로 이곳에 남습니다.",
+      pyNoAccountT: "정산을 받으려면 정산 계좌를 등록하세요.",
+      pyNoAccountB: "계좌가 없으면 명세서는 보류로 발행되고 지급하지 않습니다. 예금주는 본인 명의여야 합니다.",
+      pyNoTaxT: "세금계산서가 필요하면 세무 정보를 등록하세요.",
+      pyNoTaxB: "등록하지 않으면 개인(비사업자) 기준으로 소득세 3% + 지방소득세 0.3%를 원천징수합니다.",
+      pyGoAccount: "정산 계좌 등록",
+      pyGoTax: "세무 정보 입력",
+      pyPeriod: "{from} ~ {to}",
+      pyEventsCount: "배분 {n}건",
+      pyPaidAt: "지급",
+      pyStatusPending: "지급 대기",
+      pyStatusPaid: "지급 완료",
+      pyStatusHold: "보류",
+      pyStatusVoid: "취소",
+      pyTaxWithhold: "3.3% 원천징수",
+      pyTaxInvoice: "세금계산서 · VAT 10%",
+      pyTaxOverseas: "해외 통화",
+      pyDetailItems: "배분 항목 (명세서 발행 시 금액 고정)",
+      pyColItem: "내용",
+      pyColQty: "수량",
+      pyColGross: "공급가액",
+      pyColFee: "수수료",
+      pyColNet: "수취인 몫",
+      pyNoItems: "배분 항목이 없습니다.",
+      pyNet: "수취인 몫",
+      pyVat: "부가세 (10%)",
+      pyIncomeTax: "소득세 (3%)",
+      pyLocalTax: "지방소득세 (0.3%)",
+      pyOverseas: "국내 원천징수",
+      pyNone: "없음",
+      pyAccountLine: "지급 계좌 — {bank} {masked} (예금주 {holder})",
+      pyTaxLine: "사업자 — {company} · {biz}",
+      pyTransferLine: "이체 참조 — {ref}",
+      pyDocPrint: "명세서 보기 · 인쇄",
+      pyEventSplit: "공급가액 {gross} · 수수료 −{fee}",
+      pyEventUnsettled: "미정산",
+      pyEventSettled: "정산 반영",
+      pyUnitCount: "건",
+      pyUnsettledN: "미정산 {n}건 · 수취인 몫 {amount}",
+      pyEventsAllSettled: "모든 과금이 정산에 반영됐습니다",
+      pyNote: "금액은 통합 회원 정산 원장의 실제 값입니다. 공급가액에서 플랫폼 수수료(기본 15%)를 뺀 수취인 몫에 대해, 개인은 소득세 3%·지방소득세 0.3%(합 3.3%)를 원천징수하고 사업자는 부가세 10%를 더해 세금계산서 발행 대상으로 기록합니다. 명세서는 발행 시점 금액으로 고정되어 이후 과금이 바뀌어도 달라지지 않습니다.",
       spaceError: "불러오지 못했습니다. 잠시 후 새로고침을 눌러 주세요.",
       spaceUnavailable: "서버 준비 중입니다. 잠시 후 다시 시도해 주세요.",
       delete: "삭제",
@@ -1067,10 +1187,70 @@
       mySpace: "My space",
       tabInquiries: "Inquiries",
       tabWallet: "Points wallet",
+      tabPayouts: "Payout statements",
       tabSettlement: "Settlement account",
       tabTax: "Tax profile",
       tabInvoices: "Invoices",
       tabSessions: "Signed-in devices",
+      pyGross: "Revenue",
+      pyFee: "Platform fee",
+      pyFeeSub: "15% default, on the supply amount",
+      pyTax: "Tax withheld",
+      pyTaxSub: "3.3% withholding or 10% VAT",
+      pyTaxSubWithhold: "Income tax 3% + local 0.3%",
+      pyTaxSubInvoice: "10% VAT added to the payout",
+      pyPayable: "Payout due",
+      pyPayableSub: "Pending + on hold",
+      pyPaid: "Paid out",
+      pyPaidSub: "Transfers confirmed",
+      pyCurUnit: "KRW · supply amount",
+      pyStatements: "Payout statements",
+      pyEvents: "Earning breakdown",
+      pyCountN: "{n}",
+      pyEmptyT: "No statements yet",
+      pyEmptyB: "When a consultation or usage is billed, the platform issues a statement that appears here. Amounts pending or on hold show in the cards above.",
+      pyEventEmptyT: "Nothing billed yet",
+      pyEventEmptyB: "Per-minute consultations, per-case diagnostics, B2B brokerage and data rewards each leave a line here once billed.",
+      pyNoAccountT: "Register a settlement account to get paid.",
+      pyNoAccountB: "Without an account the statement is issued on hold and no transfer is made. The holder must be you.",
+      pyNoTaxT: "Add tax details if you need a tax invoice.",
+      pyNoTaxB: "Without them we withhold 3% income tax + 0.3% local tax as an individual.",
+      pyGoAccount: "Add settlement account",
+      pyGoTax: "Add tax details",
+      pyPeriod: "{from} – {to}",
+      pyEventsCount: "{n} items",
+      pyPaidAt: "Paid",
+      pyStatusPending: "Pending",
+      pyStatusPaid: "Paid",
+      pyStatusHold: "On hold",
+      pyStatusVoid: "Void",
+      pyTaxWithhold: "3.3% withheld",
+      pyTaxInvoice: "Tax invoice · 10% VAT",
+      pyTaxOverseas: "Foreign currency",
+      pyDetailItems: "Allocated items (amounts fixed when issued)",
+      pyColItem: "Item",
+      pyColQty: "Qty",
+      pyColGross: "Supply",
+      pyColFee: "Fee",
+      pyColNet: "Net",
+      pyNoItems: "No allocated items.",
+      pyNet: "Your share",
+      pyVat: "VAT (10%)",
+      pyIncomeTax: "Income tax (3%)",
+      pyLocalTax: "Local tax (0.3%)",
+      pyOverseas: "Domestic withholding",
+      pyNone: "none",
+      pyAccountLine: "Payout account — {bank} {masked} (holder {holder})",
+      pyTaxLine: "Business — {company} · {biz}",
+      pyTransferLine: "Transfer reference — {ref}",
+      pyDocPrint: "View & print statement",
+      pyEventSplit: "Supply {gross} · fee −{fee}",
+      pyEventUnsettled: "not settled",
+      pyEventSettled: "in a statement",
+      pyUnitCount: "items",
+      pyUnsettledN: "{n} unsettled · {amount} net",
+      pyEventsAllSettled: "Every billed item is in a statement",
+      pyNote: "Every figure comes from the unified settlement ledger. From the supply amount we deduct the platform fee (15% by default); individuals then have 3% income tax + 0.3% local tax withheld, while businesses get 10% VAT added and a tax invoice is issued. A statement freezes its amounts at issue time, so later billing never changes it.",
       spaceError: "Could not load this. Please press refresh in a moment.",
       spaceUnavailable: "The server is still being prepared. Please try again shortly.",
       delete: "Delete",
@@ -1453,7 +1633,7 @@
   /* ══════════════ 내 공간 — 탭 6개, 모두 실 API ══════════════
      ?tab=inquiries|wallet|settlement|tax|invoices|sessions
      — 위젯 드로어의 "내 공간" 딥링크와 1:1로 맞는다. */
-  const SPACE_TABS = ["inquiries", "wallet", "settlement", "tax", "invoices", "sessions"];
+  const SPACE_TABS = ["inquiries", "wallet", "payouts", "settlement", "tax", "invoices", "sessions"];
   const space = { tab: "inquiries", loaded: {}, busy: {}, invoicesAll: false };
 
   function spaceTabFromUrl() {
@@ -1516,6 +1696,7 @@
     space.busy[tab] = true;
     try {
       if (tab === "wallet") await loadWalletTab();
+      else if (tab === "payouts") await loadPayoutsTab();
       else if (tab === "settlement") await loadSettleTab();
       else if (tab === "tax") await loadTaxTab();
       else if (tab === "invoices") await loadInvoicesTab();
@@ -1536,7 +1717,7 @@
   }
 
   function spaceFail(tab, err) {
-    const box = { wallet: "#walletRows", settlement: "#settleRows", invoices: "#invRows", sessions: "#sessionRows" }[tab];
+    const box = { wallet: "#walletRows", payouts: "#payRows", settlement: "#settleRows", invoices: "#invRows", sessions: "#sessionRows" }[tab];
     const detail = err && err.status === 503 ? t("spaceUnavailable") : t("spaceError");
     if (box) $(box).innerHTML = `<div class="empty"><div class="big" aria-hidden="true">!</div>${esc(detail)}</div>`;
     else if (tab === "tax") spaceMsg("#txMsg", detail, "bad");
@@ -1564,6 +1745,164 @@
         <span class="row-amt ${inPlus ? "in" : "out"}">${sign}${pts(Math.abs(Number(e.delta) || 0))} P</span>
       </div>`;
     }).join("");
+  }
+
+  /* ── 정산 명세서 · 수익 배분 ── */
+  const PAY_STATUS = { pending: "pyStatusPending", paid: "pyStatusPaid", hold: "pyStatusHold", void: "pyStatusVoid" };
+  const TAX_LABEL = { withholding_3_3: "pyTaxWithhold", tax_invoice: "pyTaxInvoice", overseas: "pyTaxOverseas" };
+
+  async function loadPayoutsTab() {
+    const data = await apiFetch("/v1/account/settlements");
+    const s = (data && data.summary) || {};
+    const tax = s.tax || {};
+    const cur = (data && data.settlements && data.settlements[0] && data.settlements[0].currency) || "KRW";
+    $("#pyGross").textContent = pyMoney(s.gross);
+    $("#pyFee").textContent = pyMoney(s.fee);
+    $("#pyTax").textContent = pyMoney(tax.total);
+    $("#pyTaxSub").textContent = tax.vat
+      ? t("pyTaxSubInvoice")
+      : tax.withholding
+        ? t("pyTaxSubWithhold")
+        : t("pyTaxSub");
+    $("#pyPayable").textContent = pyMoney((Number(s.pending) || 0) + (Number(s.hold) || 0));
+    $("#pyPaid").textContent = pyMoney(s.paid);
+
+    // 정산 준비 상태 — 계좌·세무 정보가 없으면 바로 이동하도록 안내한다.
+    const ready = (data && data.readiness) || {};
+    const acct = ready.account || {};
+    const taxInfo = ready.tax || {};
+    const notices = [];
+    if (!acct.registered) {
+      notices.push(`<div class="pay-ready"><span><b>${esc(t("pyNoAccountT"))}</b> ${esc(t("pyNoAccountB"))}</span><span class="spacer"></span><a href="#" data-goto="settlement">${esc(t("pyGoAccount"))} →</a></div>`);
+    }
+    if (!taxInfo.registered) {
+      notices.push(`<div class="pay-ready"><span><b>${esc(t("pyNoTaxT"))}</b> ${esc(t("pyNoTaxB"))}</span><span class="spacer"></span><a href="#" data-goto="tax">${esc(t("pyGoTax"))} →</a></div>`);
+    }
+    const readyBox = $("#payReady");
+    if (readyBox) readyBox.innerHTML = notices.join("");
+
+    const list = (data && data.settlements) || [];
+    $("#pyCount").textContent = list.length ? t("pyCountN", { n: list.length }) : "";
+    const rows = $("#payRows");
+    if (!list.length) {
+      rows.innerHTML = emptyBox("pyEmptyT", "pyEmptyB");
+    } else {
+      rows.innerHTML = list.map((v) => {
+        const statusKey = PAY_STATUS[v.status] || "pyStatusPending";
+        const meta = [
+          t("pyPeriod", { from: fmtDay(v.periodStart), to: fmtDay(v.periodEnd) }),
+          t("pyEventsCount", { n: v.eventsCount }),
+          t(TAX_LABEL[v.taxType] || v.taxType),
+          v.paidAt ? `${t("pyPaidAt")} ${fmtDay(v.paidAt)}` : "",
+        ].filter(Boolean).join(" · ");
+        return `<div class="row pay-row" data-pay="${esc(v.id)}" role="button" tabindex="0" aria-expanded="false">
+          <span class="chev" aria-hidden="true">▶</span>
+          <div class="row-main">
+            <div class="row-t">${esc(v.statementNo)} <span class="pstat ${esc(v.status)}">${esc(t(statusKey))}</span></div>
+            <div class="row-m">${esc(meta)}</div>
+            ${v.holdReason ? `<div class="row-m">${esc(v.holdReason)}</div>` : ""}
+          </div>
+          <span class="row-amt">${esc(pyMoney(v.payableAmount))}</span>
+        </div>
+        <div class="pay-detail" id="payDetail-${esc(v.id)}" hidden></div>`;
+      }).join("");
+    }
+
+    // 건별 수익 배분 — 과금 이벤트(미정산 포함)
+    const events = (data && data.events) || [];
+    const evRows = $("#payEventRows");
+    const unsettled = (s.unsettled && s.unsettled.count) || 0;
+    if ($("#pyEventNote")) {
+      $("#pyEventNote").textContent = unsettled
+        ? t("pyUnsettledN", { n: unsettled, amount: pyMoney(s.unsettled.net) })
+        : t("pyEventsAllSettled");
+    }
+    if (!events.length) {
+      evRows.innerHTML = emptyBox("pyEventEmptyT", "pyEventEmptyB");
+    } else {
+      evRows.innerHTML = events.slice(0, 30).map((e) => {
+        const meta = [
+          PLATFORM_LABEL[e.site] || e.site,
+          e.kindLabel || e.kind,
+          `${pts(e.units)}${e.unitLabel && e.unitLabel !== "건" ? " " + e.unitLabel : t("pyUnitCount")}`,
+          fmtDate(e.occurredAt),
+          e.status === "recorded" ? t("pyEventUnsettled") : t("pyEventSettled"),
+        ].filter(Boolean).join(" · ");
+        return `<div class="row">
+          <div class="row-main">
+            <div class="row-t">${esc(e.subject || "—")}</div>
+            <div class="row-m">${esc(meta)}</div>
+            <div class="row-m">${esc(t("pyEventSplit", { gross: pyMoney(e.grossAmount), fee: pyMoney(e.feeAmount) }))}</div>
+          </div>
+          <span class="row-amt in">${esc(pyMoney(e.netAmount))}</span>
+        </div>`;
+      }).join("");
+    }
+  }
+
+  function pyMoney(amount, currency) {
+    const n = Number(amount || 0);
+    const cur = String(currency || "KRW").toUpperCase();
+    if (cur === "KRW") return "₩" + n.toLocaleString("ko-KR");
+    return n.toLocaleString("en-US") + " " + cur;
+  }
+
+  // 행 펼치기 — 배분 항목·계산 요약·문서 링크(인쇄/CSV/MD)
+  async function togglePayDetail(id) {
+    const box = $(`#payDetail-${id}`);
+    if (!box) return;
+    const row = $(`.pay-row[data-pay="${id}"]`);
+    if (!box.hidden) {
+      box.hidden = true;
+      if (row) { row.classList.remove("open"); row.setAttribute("aria-expanded", "false"); }
+      return;
+    }
+    box.hidden = false;
+    if (row) { row.classList.add("open"); row.setAttribute("aria-expanded", "true"); }
+    box.innerHTML = `<div class="empty"><div class="big">·</div>${esc(t("loading"))}</div>`;
+    try {
+      const data = await apiFetch(`/v1/account/settlements/${id}`);
+      const v = data.settlement || {};
+      const items = data.items || [];
+      const cur = v.currency || "KRW";
+      const itemRows = items.map((it) => `<tr>
+        <td>${esc(it.description)}</td>
+        <td class="n">${esc(pts(it.units))} ${esc(it.unitLabel || "")}</td>
+        <td class="n">${esc(pyMoney(it.grossAmount, cur))}</td>
+        <td class="n">−${esc(pyMoney(it.feeAmount, cur))}</td>
+        <td class="n">${esc(pyMoney(it.netAmount, cur))}</td>
+      </tr>`).join("");
+      const taxLine = v.taxType === "tax_invoice"
+        ? `<div><span class="k">${esc(t("pyVat"))}</span><span class="v">+${esc(pyMoney(v.vatAmount, cur))}</span></div>`
+        : v.taxType === "withholding_3_3"
+          ? `<div><span class="k">${esc(t("pyIncomeTax"))}</span><span class="v">−${esc(pyMoney(v.incomeTax, cur))}</span></div>
+             <div><span class="k">${esc(t("pyLocalTax"))}</span><span class="v">−${esc(pyMoney(v.localTax, cur))}</span></div>`
+          : `<div><span class="k">${esc(t("pyOverseas"))}</span><span class="v">${esc(t("pyNone"))}</span></div>`;
+      const base = `${API}/v1/account/settlements/${encodeURIComponent(v.id)}/statement`;
+      box.innerHTML = `
+        <h4>${esc(t("pyDetailItems"))}</h4>
+        <table><thead><tr><th>${esc(t("pyColItem"))}</th><th class="n">${esc(t("pyColQty"))}</th><th class="n">${esc(t("pyColGross"))}</th><th class="n">${esc(t("pyColFee"))}</th><th class="n">${esc(t("pyColNet"))}</th></tr></thead>
+        <tbody>${itemRows || `<tr><td colspan="5">${esc(t("pyNoItems"))}</td></tr>`}</tbody></table>
+        <div class="pay-sum">
+          <div><span class="k">${esc(t("pyGross"))}</span><span class="v">${esc(pyMoney(v.grossAmount, cur))}</span></div>
+          <div><span class="k">${esc(t("pyFee"))}</span><span class="v">−${esc(pyMoney(v.feeAmount, cur))}</span></div>
+          <div><span class="k">${esc(t("pyNet"))}</span><span class="v">${esc(pyMoney(v.netAmount, cur))}</span></div>
+          ${taxLine}
+          <div class="total"><span class="k">${esc(t("pyPayable"))}</span><span class="v">${esc(pyMoney(v.payableAmount, cur))}</span></div>
+        </div>
+        <div class="row-m" style="margin-top:10px">
+          ${esc(t("pyAccountLine", { bank: v.account?.bankName || t("pyNone"), masked: v.account?.masked || t("pyNone"), holder: v.account?.holderName || "—" }))}
+          ${v.taxProfile?.bizNo ? `<br>${esc(t("pyTaxLine", { company: v.taxProfile.companyName || "", biz: v.taxProfile.bizNo }))}` : ""}
+          ${v.transferRef ? `<br>${esc(t("pyTransferLine", { ref: v.transferRef }))}` : ""}
+        </div>
+        <div class="doc-links">
+          <a href="${base}?format=html" target="_blank" rel="noopener">${esc(t("pyDocPrint"))}</a>
+          <a href="${base}?format=csv&download=1" target="_blank" rel="noopener">CSV</a>
+          <a href="${base}?format=md&download=1" target="_blank" rel="noopener">Markdown</a>
+        </div>`;
+    } catch (err) {
+      box.innerHTML = `<div class="empty"><div class="big" aria-hidden="true">!</div>${esc(t("spaceError"))}</div>`;
+    }
   }
 
   /* ── 정산 계좌 ── */
@@ -2127,6 +2466,26 @@
       state.busy = false;
       busy($("#stSubmit"), false, t("stAdd"));
     }
+  });
+
+  // ── 정산 명세서 — 행 펼치기 · 계좌/세무 탭 이동 ──────
+  $("#payRows").addEventListener("click", (ev) => {
+    const row = ev.target && ev.target.closest ? ev.target.closest("[data-pay]") : null;
+    if (!row) return;
+    togglePayDetail(row.getAttribute("data-pay"));
+  });
+  $("#payRows").addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    const row = ev.target && ev.target.closest ? ev.target.closest("[data-pay]") : null;
+    if (!row) return;
+    ev.preventDefault();
+    togglePayDetail(row.getAttribute("data-pay"));
+  });
+  $("#payReady").addEventListener("click", (ev) => {
+    const link = ev.target && ev.target.closest ? ev.target.closest("[data-goto]") : null;
+    if (!link) return;
+    ev.preventDefault();
+    setSpace(link.getAttribute("data-goto"));
   });
 
   $("#settleRows").addEventListener("click", async (ev) => {
