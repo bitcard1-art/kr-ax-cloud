@@ -464,7 +464,7 @@
                 <span><span data-i18n="portalTitle">고객사 포털</span><small data-i18n="portalSub">승인·TRACE</small></span>
               </a>
               <a class="link-card" href="https://aidodo.kr/"><span class="ico">A</span><span>AIDODO<small>aidodo.kr</small></span></a>
-              <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span><span data-i18n="proCard">AIDODO AX 패키지</span><small>aidodo.kr/pro/</small></span></a>
+              <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span><span data-i18n="proSub">AX 패키지</span><small>aidodo.kr/pro/</small></span></a>
               <a class="link-card" href="https://b2b.aidodo.kr/"><span class="ico">B</span><span>B2B<small>b2b.aidodo.kr</small></span></a>
               <a class="link-card" href="https://cloud.aidodo.kr/"><span class="ico">C</span><span>KR AX Cloud<small>cloud.aidodo.kr</small></span></a>
               <a class="link-card" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
@@ -625,7 +625,6 @@
       portalSub: "승인·TRACE",
       portalTitle: "고객사 포털",
       proSub: "AX 패키지",
-      proCard: "AIDODO AX 패키지",
       pwHint8: "8자 이상",
       emptyTitle: "아직 접수 내역이 없습니다",
       emptyBody: "aidodo.kr · cloud · bpo · b2b · pay · kamf · pro · showcase 8대 플랫폼에서 문의하면 이곳에 모입니다.",
@@ -735,7 +734,6 @@
       portalSub: "Approvals · TRACE",
       portalTitle: "Customer portal",
       proSub: "AX package",
-      proCard: "AIDODO AX package",
       pwHint8: "8+ characters",
       emptyTitle: "No inquiries yet",
       emptyBody: "Anything you file on the eight AIDODO platforms — aidodo.kr, cloud, bpo, b2b, pay, kamf, pro, showcase — shows up here.",
@@ -1085,6 +1083,7 @@
     $("#pfLang").value = profile.preferred_lang || "ko";
 
     renderInquiries(me);
+    renderWallet();
   }
 
   function renderInquiries(me) {
