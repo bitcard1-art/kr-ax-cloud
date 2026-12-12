@@ -664,6 +664,7 @@
       kamfOwnerBtn: "사장님 관리 화면",
       ssoReturn: "로그인되었습니다. 이동합니다…",
       ssoActive: "이 브라우저는 이미 AIDODO 통합 로그인 상태입니다. 계정 관리 화면을 열려면 한 번 더 로그인해 주세요.",
+      ssoFailed: "로그인은 되었지만 다른 사이트로 이어지는 통합 로그인(SSO) 연결에 실패했습니다. 이 화면에서 접수 내역·프로필은 그대로 쓸 수 있습니다.",
       portalTitle: "고객사 포털",
       proSub: "AX 패키지",
       pwHint8: "8자 이상",
@@ -787,6 +788,7 @@
       kamfOwnerBtn: "Owner console",
       ssoReturn: "Signed in. Taking you back…",
       ssoActive: "This browser is already signed in to AIDODO. Sign in once more to open the account dashboard.",
+      ssoFailed: "You are signed in, but single sign-on to the other sites could not be established. Inquiries and profile still work on this page.",
       portalTitle: "Customer portal",
       proSub: "AX package",
       pwHint8: "8+ characters",
@@ -1084,7 +1086,7 @@
     if (next) {
       if (!sso) {
         await enterDash();
-        showAlert("err", esc(t("errGeneric")) + " — AIDODO SSO");
+        showAlert("err", esc(t("ssoFailed")));
         return false;
       }
       toast(t("ssoReturn"));
