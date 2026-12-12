@@ -287,6 +287,8 @@
   .ax-quote{border:1px solid #e6e9f0;border-radius:10px;padding:10px 12px;margin-bottom:8px}
   .ax-quote.on{border-color:#bcd0f7;background:#f6f9ff}
   .ax-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #axOppList table.tbl tr.sel td{box-shadow:none;background:#f1f6ff}
+  #axOppList table.tbl tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .ax-mini{font-size:11.5px;color:#5a677d}
   @media (max-width:640px){ .ax-grid{grid-template-columns:1fr 1fr} }
   .tl{display:flex;flex-direction:column}
@@ -1956,18 +1958,15 @@
       return;
     }
     $("#axOppList").innerHTML =
-      '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>기회번호</th><th>회사 · 건</th><th>영업 구분</th><th>단계</th><th class="hide-sm">예상 공급가</th><th class="hide-sm">견적</th><th class="hide-sm">티켓</th></tr></thead><tbody>' +
+      '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>기회 · 회사</th><th>단계</th><th class="hide-sm">예상 공급가</th><th class="hide-sm">견적</th></tr></thead><tbody>' +
       rows
         .map(
           (o) =>
             '<tr data-opp="' + esc(o.id) + '" style="cursor:pointer"' + (state.ax.sel === o.id ? ' class="sel"' : "") + ">" +
-            '<td class="mono tiny">' + esc(o.opp_code) + "</td>" +
-            '<td><div class="co">' + esc(o.company_name) + '</div><div class="sub">' + esc(o.title) + "</div></td>" +
-            '<td class="tiny hide-sm">' + esc(o.sales_category) + "</td>" +
+            '<td><div class="co">' + esc(o.company_name) + '</div><div class="sub mono">' + esc(o.opp_code) + " · " + esc(o.sales_category) + '</div><div class="sub">' + esc(o.title) + "</div></td>" +
             "<td>" + axBadge(AX_STAGE_BADGE, o.stage, o.stage) + "</td>" +
             '<td class="tiny hide-sm">' + axMoney(o.expected_supply_price) + "</td>" +
-            '<td class="tiny hide-sm">' + num(o.approved_quotes || 0) + " / " + num(o.quote_count || 0) + "</td>" +
-            '<td class="tiny hide-sm">' + num(o.open_tickets || 0) + "</td></tr>",
+            '<td class="tiny hide-sm">' + num(o.approved_quotes || 0) + " / " + num(o.quote_count || 0) + (o.open_tickets ? " · 티켓 " + num(o.open_tickets) : "") + "</td></tr>",
         )
         .join("") +
       "</tbody></table></div>";

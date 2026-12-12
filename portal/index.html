@@ -562,6 +562,15 @@
 
         <div class="panel" style="margin-bottom:14px">
           <div class="panel-head">
+            <h3 data-i18n="salesDelivTitle">납품 · 지원 자료</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="salesDelivNote">—</span>
+          </div>
+          <div class="panel-body tight" id="salesDelivList"></div>
+        </div>
+
+        <div class="panel" style="margin-bottom:14px">
+          <div class="panel-head">
             <h3 data-i18n="salesTicketTitle">유지보수 요청</h3>
             <div class="spacer"></div>
             <span class="tiny muted" id="salesTicketNote">—</span>
@@ -810,6 +819,8 @@
       salesQuoteTitle: "발행된 견적서",
       salesTicketTitle: "유지보수 요청",
       salesTraceTitle: "견적 · 진행 TRACE",
+      salesDelivTitle: "납품 · 지원 자료", salesDelivKind: "구분", salesDelivName: "자료", salesDelivStatus: "상태", salesDelivOpen: "열기 ↗",
+      salesDelivEmpty: "등록된 납품·지원 자료가 없습니다",
       salesTicketNew: "새 요청 등록",
       salesTicketTitleLabel: "제목",
       salesTicketPriority: "우선순위",
@@ -927,6 +938,8 @@
       salesQuoteTitle: "Issued quotes",
       salesTicketTitle: "Support requests",
       salesTraceTitle: "Quote · progress TRACE",
+      salesDelivTitle: "Deliverables", salesDelivKind: "Type", salesDelivName: "Item", salesDelivStatus: "Status", salesDelivOpen: "Open ↗",
+      salesDelivEmpty: "No deliverables shared yet",
       salesTicketNew: "New request",
       salesTicketTitleLabel: "Title",
       salesTicketPriority: "Priority",
@@ -1237,12 +1250,13 @@
   }
 
   async function loadSalesView() {
-    const [sum, opps, quotes, tickets, trace] = await Promise.all([
+    const [sum, opps, quotes, tickets, trace, deliv] = await Promise.all([
       api("/v1/portal/sales/summary"),
       api("/v1/portal/sales/opportunities"),
       api("/v1/portal/sales/quotes"),
       api("/v1/portal/sales/tickets"),
       api("/v1/portal/sales/trace?limit=100"),
+      api("/v1/portal/sales/deliverables").catch(() => ({ deliverables: [] })),
     ]);
     state.sv = {
       summary: sum,
@@ -1250,6 +1264,7 @@
       quotes: quotes.quotes || [],
       tickets: tickets.tickets || [],
       trace: trace.trace || [],
+      deliverables: deliv.deliverables || [],
     };
     renderSalesView();
   }
@@ -1335,6 +1350,21 @@
           })
           .join("")
       : '<div class="empty"><b>' + esc(t("svNoQuote")) + "</b>" + esc(t("svNoQuoteBody")) + "</div>";
+
+    // 납품 · 지원 자료
+    const delivs = sv.deliverables || [];
+    $("#salesDelivNote").textContent = delivs.length + "건";
+    $("#salesDelivList").innerHTML = delivs.length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(t("salesDelivKind")) + "</th><th>" + esc(t("salesDelivName")) + "</th><th>" + esc(t("salesDelivStatus")) + "</th><th></th></tr></thead><tbody>" +
+        delivs
+          .map(
+            (x) =>
+              '<tr><td class="tiny">' + esc(x.kind) + "</td><td>" + esc(x.title) + "</td>" +
+              '<td class="tiny">' + esc(x.status) + "</td>" +
+              "<td>" + (x.deliverable_url ? '<a class="tiny" href="' + esc(x.deliverable_url) + '" target="_blank" rel="noopener">' + esc(t("salesDelivOpen")) + "</a>" : "") + "</td></tr>",
+          )
+          .join("") + "</tbody></table></div>"
+      : '<div class="empty" style="padding:26px 16px"><b>' + esc(t("salesDelivEmpty")) + "</b></div>";
 
     // 유지보수 요청
     $("#salesTicketNote").textContent = (sv.tickets || []).length + "건";
