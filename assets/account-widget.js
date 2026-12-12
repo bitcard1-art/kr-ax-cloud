@@ -4,7 +4,7 @@
    ----------------------------------------------------------------------------
    사용법 (각 사이트 헤더):
      <div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>
-     <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212" defer></script>
+     <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213b" defer></script>
 
    data-site  : aidodo | b2b | cloud | bpo | pay | kamf | pro | showcase
    data-theme : light(기본) | dark
@@ -268,7 +268,9 @@
     ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
     "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
     // 390px 좁은 헤더에서 가로 넘침이 생기지 않게 — 게스트는 아이콘만(문구는 aria-label 로 남긴다), 회원은 이니셜+캐럿만
-    "@media (max-width:430px){.aw-btn{height:32px;padding:0 9px;gap:0;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:inline;font-size:12px;letter-spacing:0;}.aw-ico{display:none;}}"
+    "@media (max-width:430px){.aw-btn{height:32px;padding:0 8px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:none;}}",
+    // cloud 헤더는 '로그인' 글자 라벨을 390px에서도 유지한다(다른 사이트는 기존 아이콘 유지 — 좁은 헤더 넘침 방지)
+    "@media (max-width:430px){:host([data-aidodo-site='cloud']) .aw-btn{padding:0 9px;gap:0;}:host([data-aidodo-site='cloud']) .aw-lbl{display:inline;font-size:12px;letter-spacing:0;}:host([data-aidodo-site='cloud']) .aw-ico{display:none;}}"
   ].join("");
 
   var MENU_CSS = [
