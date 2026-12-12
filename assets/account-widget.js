@@ -1,0 +1,730 @@
+/* ============================================================================
+   AIDODO 공통 계정 위젯 — 8대 플랫폼(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase)
+   공통 상단 로그인 상태 위젯 + .aidodo.kr SSO 쿠키 연동
+   ----------------------------------------------------------------------------
+   사용법 (각 사이트 헤더):
+     <div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>
+     <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212" defer></script>
+
+   data-site  : aidodo | b2b | cloud | bpo | pay | kamf | pro | showcase
+   data-theme : light(기본) | dark
+   data-name-max : 이름 표시 최대 글자수(기본 10)
+
+   동작
+     · GET  {API}/v1/account/session (credentials:'include') — HttpOnly 쿠키(aidodo_sid)로 로그인 확인
+     · sessionStorage 캐시를 먼저 그려 콜드스타트 지연에도 위젯이 늦게 나타나지 않게 함
+     · 미로그인 : [아이콘] 로그인 → cloud.aidodo.kr/account/?next=<현재 URL> (같은 탭)
+     · 로그인됨 : [이니셜] 이름 · 역할배지 ▾ → 드롭다운
+         내 공간(사이트별) · 계정 설정 · (관리자) 관리자 콘솔 ·
+         (관리자) 역할 전환 테스트(4역할, kamf는 사장님/고객 모드 빠른 전환) · 로그아웃
+     · 로그아웃 : POST {API}/v1/auth/logout (credentials:'include') → 위젯 즉시 갱신
+     · 언어 : ko·en·vi·ja·zh (사이트 언어를 따라가고, 바뀌면 다시 그린다)
+     · 드로어/지갑 카드의 <a data-aidodo-drawer-link> 는 로그인 상태에 맞춰 href 를 바꾼다
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  if (window.__aidodoAccountWidgetLoaded) return;
+  window.__aidodoAccountWidgetLoaded = true;
+
+  var API = String(window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
+  var ACCOUNT_URL = "https://cloud.aidodo.kr/account/";
+  var ADMIN_URL = "https://cloud.aidodo.kr/admin/";
+  var CACHE_KEY = "aidodo.sso.widget.v1";
+  var ROLE_KEY = "aidodo.test.role";
+  var CACHE_TTL = 6 * 60 * 60 * 1000; // 6시간 — 그 뒤에는 서버 확인 전까지 쓰지 않는다
+  var SESSION_TIMEOUT = 7000;
+
+  /* ---------- 사이트 정의 ---------- */
+  var SITES = {
+    aidodo: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    b2b: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    cloud: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    bpo: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    pay: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    kamf: { space: { href: "https://kamf.aidodo.kr/?mode=owner", key: "spaceOwner" } },
+    pro: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    showcase: { space: { href: "https://showcase.aidodo.kr/#memo", key: "spaceDiary" } }
+  };
+
+  var ROLES = ["owner", "customer", "expert", "client"];
+
+  /* ---------- 문구 (5개국어) ---------- */
+  var L = {
+    ko: {
+      login: "로그인", loginAria: "로그인 · AIDODO 통합 회원",
+      menuAria: "계정 메뉴", mySpace: "내 공간", spaceInq: "내 문의",
+      spaceOwner: "사장님 관리 화면", spaceDiary: "내 일기",
+      settings: "계정 설정", admin: "관리자 콘솔", roleTest: "역할 전환 테스트",
+      modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
+      owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
+      loading: "확인 중"
+    },
+    en: {
+      login: "Sign in", loginAria: "Sign in · AIDODO account",
+      menuAria: "Account menu", mySpace: "My space", spaceInq: "My inquiries",
+      spaceOwner: "Owner console", spaceDiary: "My diary",
+      settings: "Account settings", admin: "Admin console", roleTest: "Role test",
+      modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
+      owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
+      loading: "Checking"
+    },
+    vi: {
+      login: "Đăng nhập", loginAria: "Đăng nhập · Tài khoản AIDODO",
+      menuAria: "Menu tài khoản", mySpace: "Không gian của tôi", spaceInq: "Yêu cầu của tôi",
+      spaceOwner: "Màn hình quản lý", spaceDiary: "Nhật ký của tôi",
+      settings: "Cài đặt tài khoản", admin: "Bảng quản trị", roleTest: "Kiểm thử vai trò",
+      modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
+      owner: "Chủ quán", customer: "Khách", expert: "Chuyên gia", client: "Khách thuê", adminRole: "Quản trị",
+      loading: "Đang kiểm tra"
+    },
+    ja: {
+      login: "ログイン", loginAria: "ログイン · AIDODO アカウント",
+      menuAria: "アカウントメニュー", mySpace: "マイスペース", spaceInq: "私の相談",
+      spaceOwner: "オーナー管理画面", spaceDiary: "私の日記",
+      settings: "アカウント設定", admin: "管理コンソール", roleTest: "ロール切替テスト",
+      modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
+      owner: "オーナー", customer: "お客様", expert: "専門家", client: "依頼者", adminRole: "管理者",
+      loading: "確認中"
+    },
+    zh: {
+      login: "登入", loginAria: "登入 · AIDODO 帳戶",
+      menuAria: "帳戶選單", mySpace: "我的空間", spaceInq: "我的詢問",
+      spaceOwner: "老闆管理畫面", spaceDiary: "我的日記",
+      settings: "帳戶設定", admin: "管理主控台", roleTest: "角色切換測試",
+      modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",
+      owner: "老闆", customer: "顧客", expert: "專家", client: "委託人", adminRole: "管理員",
+      loading: "確認中"
+    }
+  };
+
+  function normLang(value) {
+    var v = String(value || "").toLowerCase();
+    if (!v) return "";
+    if (v === "kr") v = "ko";
+    if (v.indexOf("zh") === 0 || v === "cn" || v === "tw") return "zh";
+    if (v.indexOf("ko") === 0) return "ko";
+    if (v.indexOf("en") === 0) return "en";
+    if (v.indexOf("vi") === 0) return "vi";
+    if (v.indexOf("ja") === 0) return "ja";
+    return "";
+  }
+
+  function pickLang() {
+    try {
+      var q = normLang(new URLSearchParams(location.search).get("lang"));
+      if (q) return q;
+    } catch (e) { /* ignore */ }
+    var keys = ["aidodo.lang", "aidodo-lang", "showcase.lang", "aidodo-kamf-lang", "aidodo-b2b-lang", "aidodo-pay-lang", "aidodo-oss-lang"];
+    for (var i = 0; i < keys.length; i++) {
+      try {
+        var v = normLang(localStorage.getItem(keys[i]));
+        if (v) return v;
+      } catch (e) { /* ignore */ }
+    }
+    var doc = document.documentElement;
+    var hl = normLang(doc.getAttribute("lang")) || normLang(doc.getAttribute("data-lang"));
+    if (hl) return hl;
+    return normLang(navigator.language || navigator.userLanguage) || "ko";
+  }
+
+  var lang = pickLang();
+  function t(key) {
+    return (L[lang] && L[lang][key]) || L.en[key] || L.ko[key] || key;
+  }
+  function roleLabel(role, isAdmin) {
+    if (role === "admin" || (isAdmin && role === "admin")) return t("adminRole");
+    return t(role) || role;
+  }
+
+  /* ---------- 유틸 ---------- */
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function withNext(url) {
+    try {
+      var here = location.href;
+      if (!/^https?:/i.test(here)) return url;
+      return url + "?next=" + encodeURIComponent(here);
+    } catch (e) {
+      return url;
+    }
+  }
+  function shortName(name, max) {
+    var n = String(name || "").trim();
+    if (!n) return "";
+    return n.length > max ? n.slice(0, max) : n;
+  }
+  function initialsOf(name, email) {
+    var base = String(name || "").trim();
+    if (base) {
+      var words = base.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
+      return base.slice(0, 2).toUpperCase();
+    }
+    var local = String(email || "").split("@")[0];
+    return local.slice(0, 2).toUpperCase();
+  }
+  function readCache() {
+    try {
+      var raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !parsed.at || Date.now() - parsed.at > CACHE_TTL) return null;
+      if (!parsed.session || !parsed.session.authenticated) return null;
+      if (parsed.api && parsed.api !== API) return null;
+      return parsed.session;
+    } catch (e) {
+      return null;
+    }
+  }
+  function writeCache(session) {
+    try {
+      if (session && session.authenticated) {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), api: API, session: session }));
+      } else {
+        sessionStorage.removeItem(CACHE_KEY);
+      }
+    } catch (e) { /* private mode */ }
+  }
+  function testRole() {
+    try { return sessionStorage.getItem(ROLE_KEY) || ""; } catch (e) { return ""; }
+  }
+  function setTestRole(role) {
+    try {
+      if (role) sessionStorage.setItem(ROLE_KEY, role);
+      else sessionStorage.removeItem(ROLE_KEY);
+    } catch (e) { /* ignore */ }
+    document.documentElement.setAttribute("data-aidodo-role", role || "");
+    try {
+      document.dispatchEvent(new CustomEvent("aidodo:role", { detail: { role: role || null, site: siteKey } }));
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- 상태 ---------- */
+  var state = {
+    session: null,
+    status: "loading", // loading | guest | member
+    open: false,
+    busy: false
+  };
+
+  /* ---------- 스타일 ---------- */
+  var CSS = [
+    ":host{all:initial;display:inline-flex;align-items:center;vertical-align:middle;",
+    "font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;",
+    "font-size:13px;line-height:1;color:#0F1C2E;--aw-bg:#FFFFFF;--aw-bd:#D7DFE9;--aw-fg:#0F1C2E;",
+    "--aw-mut:#5A6B80;--aw-soft:#F3F6FA;--aw-acc:#8A6412;--aw-acc-bg:rgba(184,134,11,.13);",
+    "--aw-av1:#16324F;--aw-av2:#B8860B;--aw-sh:0 18px 44px rgba(15,28,46,.18);--aw-z:2147483000;}",
+    ":host([data-theme='dark']){--aw-bg:#12202F;--aw-bd:rgba(255,255,255,.22);--aw-fg:#F2F6FB;",
+    "--aw-mut:#A8B8C9;--aw-soft:rgba(255,255,255,.08);--aw-acc:#F2C75C;--aw-acc-bg:rgba(242,199,92,.16);",
+    "--aw-av1:#F2C75C;--aw-av2:#B8860B;--aw-sh:0 18px 44px rgba(0,0,0,.45);}",
+    "*,*::before,*::after{box-sizing:border-box;}",
+    ".aw-root{display:inline-flex;align-items:center;gap:0;position:relative;}",
+    ".aw-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;",
+    "border:1px solid var(--aw-bd);border-radius:999px;background:var(--aw-bg);color:var(--aw-fg);",
+    "font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;text-decoration:none;",
+    "box-shadow:0 1px 2px rgba(15,28,46,.06);transition:border-color .15s,background .15s,color .15s;white-space:nowrap;}",
+    ".aw-btn:hover{border-color:var(--aw-fg);background:var(--aw-soft);}",
+    ".aw-btn:focus-visible{outline:2px solid var(--aw-acc);outline-offset:2px;}",
+    ".aw-ico{width:15px;height:15px;flex:0 0 auto;opacity:.85;}",
+    ".aw-ph{display:inline-block;width:96px;height:34px;border-radius:999px;border:1px dashed var(--aw-bd);opacity:.5;}",
+    ".aw-av{width:22px;height:22px;flex:0 0 auto;border-radius:50%;display:inline-flex;align-items:center;",
+    "justify-content:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#fff;",
+    "background:linear-gradient(140deg,var(--aw-av1),var(--aw-av2));}",
+    ".aw-nm{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    ".aw-rb{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;",
+    "background:var(--aw-acc-bg);color:var(--aw-acc);border:1px solid transparent;white-space:nowrap;}",
+    ".aw-cv{width:11px;height:11px;flex:0 0 auto;opacity:.7;transition:transform .18s;}",
+    ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
+    "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
+    "@media (max-width:430px){.aw-btn{height:32px;padding:0 9px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}}"
+  ].join("");
+
+  var MENU_CSS = [
+    ":host{all:initial;}",
+    "*{box-sizing:border-box;}",
+    ".aw-menu{position:fixed;z-index:2147483000;min-width:232px;max-width:min(300px,calc(100vw - 16px));",
+    "padding:8px;border:1px solid #D7DFE9;border-radius:14px;background:#fff;color:#0F1C2E;",
+    "box-shadow:0 18px 44px rgba(15,28,46,.18);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;",
+    "font-size:13px;line-height:1.35;text-align:left;overflow:auto;max-height:min(70vh,520px);",
+    "--aw-bd:#D7DFE9;--aw-soft:#F3F6FA;--aw-acc:#8A6412;--aw-acc-bg:rgba(184,134,11,.13);--aw-mut:#5A6B80;}",
+    ".aw-menu[data-theme='dark']{background:#12202F;color:#F2F6FB;border-color:rgba(255,255,255,.22);",
+    "--aw-bd:rgba(255,255,255,.18);--aw-soft:rgba(255,255,255,.08);--aw-acc:#F2C75C;--aw-acc-bg:rgba(242,199,92,.16);--aw-mut:#A8B8C9;}",
+    ".aw-id{display:flex;flex-direction:column;gap:3px;padding:8px 10px 10px;border-bottom:1px solid var(--aw-bd);margin-bottom:6px;}",
+    ".aw-id b{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
+    ".aw-id span{font-size:11px;color:var(--aw-mut);}",
+    ".aw-item{appearance:none;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;",
+    "border-radius:9px;background:transparent;color:inherit;font:inherit;font-weight:650;text-align:left;",
+    "text-decoration:none;cursor:pointer;}",
+    ".aw-item:hover,.aw-item:focus-visible{background:var(--aw-soft);outline:none;}",
+    ".aw-item .aw-dot{width:5px;height:5px;border-radius:50%;background:var(--aw-acc);flex:0 0 auto;}",
+    ".aw-item .aw-sp{flex:1 1 auto;}",
+    ".aw-item .aw-tag{font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:2px 6px;border-radius:999px;",
+    "background:var(--aw-acc-bg);color:var(--aw-acc);}",
+    ".aw-sec{padding:10px 10px 4px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--aw-mut);}",
+    ".aw-sep{height:1px;background:var(--aw-bd);margin:6px 4px;}",
+    ".aw-sub{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 4px 4px;}",
+    ".aw-role{appearance:none;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 8px;",
+    "border:1px solid var(--aw-bd);border-radius:9px;background:transparent;color:inherit;font:inherit;",
+    "font-size:11.5px;font-weight:750;cursor:pointer;}",
+    ".aw-role[aria-checked='true']{background:var(--aw-acc-bg);border-color:var(--aw-acc);color:var(--aw-acc);}",
+    ".aw-role:hover{background:var(--aw-soft);}",
+    ".aw-quick{display:flex;gap:6px;padding:6px 4px 2px;}",
+    ".aw-quick a{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;padding:7px 6px;",
+    "border:1px solid var(--aw-bd);border-radius:9px;text-decoration:none;color:inherit;font-size:11.5px;font-weight:750;}",
+    ".aw-quick a:hover{background:var(--aw-soft);}",
+    ".aw-out{color:#B42318;}",
+    ".aw-menu[data-theme='dark'] .aw-out{color:#FF9B8A;}"
+  ].join("");
+
+  /* ---------- 위젯 렌더 ---------- */
+  var hosts = [];
+  var siteKey = "aidodo";
+  var nameMax = 10;
+  var theme = "light";
+  var root = null;      // 위젯 shadow root
+  var portal = null;    // 드롭다운(별도 fixed 레이어) — backdrop-filter 헤더에 잘리지 않게
+  var portalRoot = null;
+  var menuEl = null;
+
+  var USER_ICON = '<svg class="aw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.9 20a7.1 7.1 0 0 1 14.2 0"/></svg>';
+  var CARET = '<svg class="aw-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+  function site() {
+    return SITES[siteKey] || SITES.aidodo;
+  }
+
+  function ensurePortal() {
+    if (portal) return;
+    portal = document.createElement("div");
+    portal.setAttribute("data-aidodo-account-portal", "");
+    portal.style.cssText = "position:fixed;top:0;left:0;width:0;height:0;z-index:2147483000;";
+    portalRoot = portal.attachShadow({ mode: "open" });
+    var style = document.createElement("style");
+    style.textContent = MENU_CSS;
+    portalRoot.appendChild(style);
+    (document.body || document.documentElement).appendChild(portal);
+  }
+
+  function closeMenu(returnFocus) {
+    if (!state.open) return;
+    state.open = false;
+    if (menuEl) menuEl.hidden = true;
+    var btn = root && root.querySelector(".aw-btn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+    document.removeEventListener("click", onDocClick, true);
+    document.removeEventListener("keydown", onDocKey, true);
+    window.removeEventListener("scroll", placeMenu, true);
+    window.removeEventListener("resize", placeMenu, true);
+    if (returnFocus && btn) {
+      try { btn.focus(); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function onDocClick(ev) {
+    if (!state.open) return;
+    var path = ev.composedPath ? ev.composedPath() : [];
+    if (path.indexOf(portal) >= 0 || (root && path.indexOf(root.host) >= 0)) return;
+    if (menuEl && menuEl.contains(ev.target)) return;
+    closeMenu(false);
+  }
+
+  function onDocKey(ev) {
+    if (!state.open) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeMenu(true);
+      return;
+    }
+    if (ev.key !== "Tab") return;
+    closeMenu(false);
+  }
+
+  function placeMenu() {
+    if (!state.open || !menuEl) return;
+    var btn = root && root.querySelector(".aw-btn");
+    if (!btn) return;
+    var r = btn.getBoundingClientRect();
+    var vw = window.innerWidth || 390;
+    var vh = window.innerHeight || 800;
+    menuEl.style.visibility = "hidden";
+    menuEl.hidden = false;
+    var mw = Math.min(300, Math.max(232, menuEl.offsetWidth || 232));
+    var mh = menuEl.offsetHeight || 240;
+    var left = Math.round(r.right - mw);
+    if (left + mw > vw - 8) left = Math.round(vw - 8 - mw);
+    if (left < 8) left = 8;
+    var top = Math.round(r.bottom + 8);
+    if (top + mh > vh - 8) {
+      var above = Math.round(r.top - 8 - mh);
+      top = above >= 8 ? above : Math.max(8, vh - 8 - mh);
+    }
+    menuEl.style.left = left + "px";
+    menuEl.style.top = top + "px";
+    menuEl.style.minWidth = Math.round(mw) + "px";
+    menuEl.style.visibility = "visible";
+  }
+
+  function menuButton(cls, label, onClick, role) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = cls || "aw-item";
+    b.setAttribute("role", role || "menuitem");
+    b.textContent = label;
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      onClick(ev);
+    });
+    return b;
+  }
+
+  function menuLink(href, label, cls, extra) {
+    var a = document.createElement("a");
+    a.className = cls || "aw-item";
+    a.setAttribute("role", "menuitem");
+    a.href = href;
+    if (extra) extra(a);
+    a.appendChild(el("span", "aw-dot"));
+    a.appendChild(el("span", "aw-sp", label));
+    return a;
+  }
+
+  function buildMenu() {
+    var s = state.session || {};
+    var user = s.user || {};
+    var frag = document.createDocumentFragment();
+
+    var id = el("div", "aw-id");
+    id.appendChild(el("b", null, shortName(user.name || user.email || "", nameMax) || "AIDODO"));
+    id.appendChild(el("span", null, roleLabel(user.role || (s.roles || [])[0], user.isAdmin)));
+    frag.appendChild(id);
+
+    var sp = site().space || SITES.aidodo.space;
+    frag.appendChild(menuLink(sp.href, t(sp.key || "mySpace")));
+    frag.appendChild(menuLink(ACCOUNT_URL, t("settings")));
+
+    if (user.isAdmin) {
+      frag.appendChild(menuLink(ADMIN_URL, t("admin"), "aw-item", function (a) {
+        a.appendChild(el("span", "aw-tag", "ADMIN"));
+      }));
+    }
+
+    if (s.canTestAllRoles) {
+      frag.appendChild(el("div", "aw-sep"));
+      frag.appendChild(el("div", "aw-sec", t("roleTest")));
+      var grid = el("div", "aw-sub");
+      var current = testRole() || user.role || "";
+      ROLES.forEach(function (role) {
+        var b = menuButton("aw-role", roleLabel(role), function () {
+          var next = testRole() === role ? "" : role;
+          setTestRole(next);
+          renderMenuItems();
+          applyBadge();
+        }, "menuitemradio");
+        b.setAttribute("aria-checked", role === current ? "true" : "false");
+        b.dataset.role = role;
+        grid.appendChild(b);
+      });
+      frag.appendChild(grid);
+
+      if (siteKey === "kamf") {
+        var quick = el("div", "aw-quick");
+        var mo = document.createElement("a");
+        mo.href = "https://kamf.aidodo.kr/?mode=owner";
+        mo.textContent = t("modeOwner");
+        var mg = document.createElement("a");
+        mg.href = "https://kamf.aidodo.kr/?mode=guest";
+        mg.textContent = t("modeGuest");
+        quick.appendChild(mo);
+        quick.appendChild(mg);
+        frag.appendChild(quick);
+      }
+    }
+
+    frag.appendChild(el("div", "aw-sep"));
+    var out = menuButton("aw-item aw-out", t("logout"), function () { doLogout(); });
+    frag.appendChild(out);
+    return frag;
+  }
+
+  function renderMenuItems() {
+    if (!menuEl) return;
+    while (menuEl.firstChild) menuEl.removeChild(menuEl.firstChild);
+    menuEl.setAttribute("data-theme", theme);
+    menuEl.appendChild(buildMenu());
+  }
+
+  function openMenu() {
+    if (state.open) return;
+    ensurePortal();
+    if (!menuEl) {
+      menuEl = el("div", "aw-menu");
+      menuEl.setAttribute("role", "menu");
+      menuEl.hidden = true;
+      portalRoot.appendChild(menuEl);
+    }
+    renderMenuItems();
+    state.open = true;
+    var btn = root && root.querySelector(".aw-btn");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    placeMenu();
+    document.addEventListener("click", onDocClick, true);
+    document.addEventListener("keydown", onDocKey, true);
+    window.addEventListener("scroll", placeMenu, true);
+    window.addEventListener("resize", placeMenu, true);
+    var first = menuEl.querySelector(".aw-item, .aw-role");
+    if (first && window.matchMedia && window.matchMedia("(min-width:761px)").matches) {
+      try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function applyBadge() {
+    if (state.status !== "member") return;
+    var user = (state.session && state.session.user) || {};
+    var badge = root && root.querySelector(".aw-rb");
+    if (badge) {
+      var role = testRole() || user.role || (state.session.roles || [])[0] || "customer";
+      badge.textContent = roleLabel(role, user.isAdmin);
+      badge.hidden = false;
+    }
+  }
+
+  function updateDrawerLinks() {
+    var member = state.status === "member";
+    var links = document.querySelectorAll("a[data-aidodo-drawer-link]");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      a.setAttribute("href", member ? ACCOUNT_URL : withNext(ACCOUNT_URL));
+      a.setAttribute("data-aidodo-state", member ? "member" : "guest");
+    }
+  }
+
+  function paint() {
+    if (!root) return;
+    var box = root.querySelector(".aw-root");
+    while (box.firstChild) box.removeChild(box.firstChild);
+
+    if (state.status === "loading") {
+      var ph = el("span", "aw-ph");
+      ph.setAttribute("aria-hidden", "true");
+      ph.setAttribute("title", t("loading"));
+      box.appendChild(ph);
+      return;
+    }
+
+    if (state.status === "guest") {
+      var a = document.createElement("a");
+      a.className = "aw-btn";
+      a.href = withNext(ACCOUNT_URL);
+      a.setAttribute("aria-label", t("loginAria"));
+      a.innerHTML = USER_ICON + '<span class="aw-lbl">' + esc(t("login")) + "</span>";
+      box.appendChild(a);
+      return;
+    }
+
+    var s = state.session || {};
+    var user = s.user || {};
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "aw-btn";
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-expanded", state.open ? "true" : "false");
+    btn.setAttribute("aria-label", t("menuAria") + " · " + (user.name || user.email || ""));
+    btn.innerHTML =
+      '<span class="aw-av" aria-hidden="true">' + esc(user.initials || initialsOf(user.name, user.email)) + "</span>" +
+      '<span class="aw-nm">' + esc(shortName(user.name || user.email || "", nameMax)) + "</span>" +
+      '<span class="aw-rb"></span>' + CARET;
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (state.open) closeMenu(false);
+      else openMenu();
+    });
+    btn.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" && !state.open) {
+        ev.preventDefault();
+        openMenu();
+      }
+    });
+    box.appendChild(btn);
+    applyBadge();
+  }
+
+  /* ---------- 세션 ---------- */
+  function sessionFetch(url, options, ms) {
+    var opts = options || {};
+    opts.credentials = "include";
+    opts.cache = "no-store";
+    opts.headers = Object.assign({ Accept: "application/json" }, opts.headers || {});
+    var controller = null;
+    var timer = null;
+    if (typeof AbortController !== "undefined") {
+      controller = new AbortController();
+      opts.signal = controller.signal;
+      timer = setTimeout(function () { try { controller.abort(); } catch (e) { /* ignore */ } }, ms || SESSION_TIMEOUT);
+    }
+    return fetch(url, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+        return { status: res.status, ok: res.ok, data: data };
+      });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function applySession(session) {
+    if (session && session.authenticated) {
+      state.session = session;
+      state.status = "member";
+      writeCache(session);
+    } else {
+      state.session = null;
+      state.status = "guest";
+      writeCache(null);
+    }
+    paint();
+    updateDrawerLinks();
+    try {
+      document.dispatchEvent(new CustomEvent("aidodo:account", { detail: { status: state.status, session: state.session } }));
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadSession() {
+    return sessionFetch(API + "/v1/account/session?probe=1", { method: "GET" }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.authenticated) {
+        applySession(r.data);
+      } else if (r.status === 401 || r.status === 403) {
+        applySession(null);
+      } else {
+        // 서버 장애(503 등) — 캐시가 있으면 회원 상태를 유지하고, 없으면 로그인 버튼을 보여 준다.
+        if (state.status !== "member") applySession(null);
+      }
+      return state.session;
+    }).catch(function () {
+      if (state.status !== "member") applySession(null);
+      return state.session;
+    });
+  }
+
+  function doLogout() {
+    if (state.busy) return;
+    state.busy = true;
+    closeMenu(false);
+    sessionFetch(API + "/v1/auth/logout", { method: "POST" }).then(function () {
+      state.busy = false;
+      try { localStorage.removeItem("aidodo.sso.session"); } catch (e) { /* 다른 도메인·무시 */ }
+      applySession(null);
+    }).catch(function () {
+      state.busy = false;
+      applySession(null);
+    });
+  }
+
+  /* ---------- 초기화 ---------- */
+  function boot() {
+    hosts = Array.prototype.slice.call(document.querySelectorAll("[data-aidodo-account]"));
+    if (!hosts.length) return;
+    var host = hosts[0];
+
+    var attrSite = String(host.getAttribute("data-site") || "").trim().toLowerCase();
+    if (SITES[attrSite]) siteKey = attrSite;
+    else {
+      var h = location.hostname.toLowerCase();
+      if (/^b2b\./.test(h)) siteKey = "b2b";
+      else if (/^cloud\./.test(h)) siteKey = "cloud";
+      else if (/^bpo\./.test(h)) siteKey = "bpo";
+      else if (/^pay\./.test(h)) siteKey = "pay";
+      else if (/^kamf\./.test(h)) siteKey = "kamf";
+      else if (/^pro\./.test(h)) siteKey = "pro";
+      else if (/^showcase\./.test(h)) siteKey = "showcase";
+      else siteKey = "aidodo";
+    }
+    theme = String(host.getAttribute("data-theme") || "light").toLowerCase() === "dark" ? "dark" : "light";
+    nameMax = Math.max(4, Math.min(24, parseInt(host.getAttribute("data-name-max"), 10) || 10));
+    host.setAttribute("data-aidodo-site", siteKey);
+
+    root = host.shadowRoot || host.attachShadow({ mode: "open" });
+    var style = document.createElement("style");
+    style.textContent = CSS;
+    var wrap = el("div", "aw-root");
+    root.appendChild(style);
+    root.appendChild(wrap);
+
+    var cached = readCache();
+    if (cached) {
+      state.session = cached;
+      state.status = "member";
+    }
+    paint();
+    updateDrawerLinks();
+
+    loadSession();
+
+    // 사이트 언어 변경을 따라간다 — html lang/data-lang 변화, 언어 버튼 클릭, 'aidodo:lang' 이벤트
+    var updateLang = function () {
+      var next = pickLang();
+      if (next === lang) return;
+      lang = next;
+      if (!root) return;
+      var lbl = root.querySelector(".aw-lbl");
+      if (lbl) lbl.textContent = t("login");
+      var a = root.querySelector("a.aw-btn");
+      if (a) a.setAttribute("aria-label", t("loginAria"));
+      var btn = root.querySelector("button.aw-btn");
+      if (btn) btn.setAttribute("aria-label", t("menuAria"));
+      if (state.open) renderMenuItems();
+      else if (state.status === "member") applyBadge();
+    };
+    try {
+      var mo = new MutationObserver(updateLang);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-lang"] });
+    } catch (e) { /* ignore */ }
+    document.addEventListener("aidodo:lang", function () { setTimeout(updateLang, 0); });
+    document.addEventListener("click", function (ev) {
+      var tgt = ev.target && ev.target.closest ? ev.target.closest("[data-lang], .lang-btn") : null;
+      if (tgt) setTimeout(updateLang, 60);
+    }, true);
+    window.addEventListener("storage", function (ev) {
+      if (ev && ev.key) updateLang();
+    });
+
+    // 관리자 역할 테스트 값은 새로 열 때 그대로 이어진다.
+    if (testRole()) document.documentElement.setAttribute("data-aidodo-role", testRole());
+  }
+
+  function api() {
+    return {
+      refresh: function () { return loadSession(); },
+      getSession: function () { return state.session; },
+      status: function () { return state.status; },
+      logout: doLogout,
+      setLang: function (value) {
+        var v = normLang(value);
+        if (v) { lang = v; if (state.open) renderMenuItems(); }
+        return lang;
+      },
+      apiBase: API
+    };
+  }
+
+  window.aidodoAccount = api();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

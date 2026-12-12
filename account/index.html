@@ -142,6 +142,13 @@
   .role-badge::before{content:"\2713";font-size:9px;line-height:1;opacity:.9}
   .link-card.admin{border-color:#b9cdf0;background:linear-gradient(180deg,#f4f8ff,#fff)}
   .link-card.admin .ico{background:var(--navy);color:#fff}
+  /* KAMF 카드 — 홈 링크 + 사장님 관리 화면(?mode=owner) 버튼을 함께 */
+  .link-card.duo{padding:7px 9px;gap:6px}
+  .link-card.duo .duo-main{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;text-decoration:none;color:inherit;font:inherit}
+  .link-card.duo .duo-main:hover{text-decoration:none}
+  .link-card.duo .duo-btn{flex:none;font-size:11px;font-weight:800;padding:6px 9px;border-radius:8px;border:1px solid var(--line);
+    background:#f2f6fc;color:#20304d;text-decoration:none;white-space:nowrap}
+  .link-card.duo .duo-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
 
   .kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;font-size:13px;margin-bottom:14px}
   .kv dt{color:var(--muted);font-weight:600}
@@ -449,7 +456,7 @@
 
       <!-- 접수 내역 + 바로가기 -->
       <div style="display:grid;gap:18px">
-        <div class="panel">
+        <div class="panel" id="inq">
           <div class="panel-head">
             <h3 data-i18n="myInquiries">내 접수 내역</h3>
             <span class="spacer"></span>
@@ -480,7 +487,10 @@
               <a class="link-card" href="https://cloud.aidodo.kr/"><span class="ico">C</span><span>KR AX Cloud<small>cloud.aidodo.kr</small></span></a>
               <a class="link-card" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
               <a class="link-card" href="https://pay.aidodo.kr/"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
-              <a class="link-card" href="https://kamf.aidodo.kr/"><span class="ico">K</span><span>KAMF<small>kamf.aidodo.kr</small></span></a>
+              <div class="link-card duo">
+                <a class="duo-main" href="https://kamf.aidodo.kr/"><span class="ico">K</span><span>KAMF<small>kamf.aidodo.kr</small></span></a>
+                <a class="duo-btn" href="https://kamf.aidodo.kr/?mode=owner" data-i18n="kamfOwnerBtn">사장님 관리 화면</a>
+              </div>
               <a class="link-card" href="https://pro.aidodo.kr/"><span class="ico">P</span><span>AIDODO PRO<small>pro.aidodo.kr</small></span></a>
               <a class="link-card" href="https://showcase.aidodo.kr/"><span class="ico">S</span><span>AIDODO Showcase<small>showcase.aidodo.kr</small></span></a>
             </div>
@@ -576,7 +586,8 @@
   "use strict";
 
   // ── 설정 ─────────────────────────────────────────────
-  const DEFAULT_API = "https://b2b-aidodo-api.onrender.com";
+  // 통합 SSO API — 같은 상위 도메인(aidodo.kr)이어야 HttpOnly 쿠키(aidodo_sid)가 전 사이트에 전달된다.
+  const DEFAULT_API = "https://api.aidodo.kr";
   const API = (window.AIDODO_ACCOUNT_API || DEFAULT_API).replace(/\/+$/, "");
   // 공개 클라이언트 키(브라우저 노출 전제). /v1/account/config 가 오면 그 값으로 덮어쓴다.
   const CLOUD = {
@@ -647,6 +658,8 @@
       refresh: "새로고침",
       quickLinks: "바로가기",
       portalSub: "승인·TRACE",
+      kamfOwnerBtn: "사장님 관리 화면",
+      ssoReturn: "로그인되었습니다. 이동합니다…",
       portalTitle: "고객사 포털",
       proSub: "AX 패키지",
       pwHint8: "8자 이상",
@@ -767,6 +780,8 @@
       refresh: "Refresh",
       quickLinks: "Quick links",
       portalSub: "Approvals · TRACE",
+      kamfOwnerBtn: "Owner console",
+      ssoReturn: "Signed in. Taking you back…",
       portalTitle: "Customer portal",
       proSub: "AX package",
       pwHint8: "8+ characters",
@@ -1005,6 +1020,69 @@
   }
 
   // ── AIDODO API ───────────────────────────────────────
+  // ?next= — 로그인 후 돌아갈 주소. *.aidodo.kr / aidodo.kr 만 허용(오픈 리다이렉트 차단).
+  function nextTarget() {
+    let raw = "";
+    try { raw = new URLSearchParams(location.search).get("next") || ""; } catch (e) { return ""; }
+    if (!raw) return "";
+    let url;
+    try { url = new URL(raw, location.href); } catch (e) { return ""; }
+    if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+    if (url.username || url.password) return "";
+    const host = url.hostname.toLowerCase();
+    const allowed = host === "aidodo.kr" || host === "www.aidodo.kr" || /\.aidodo\.kr$/.test(host);
+    if (!allowed) return "";
+    // 계정 페이지 자체로 돌아가는 next 는 무의미하므로 무시한다.
+    if (host === "cloud.aidodo.kr" && url.pathname.replace(/\/+$/, "/") === "/account/") return "";
+    return url.href;
+  }
+
+  // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 8대 플랫폼 위젯이 이 쿠키를 본다.
+  async function establishSso(site) {
+    const token = state.session && state.session.access_token;
+    const rt = state.session && state.session.refresh_token;
+    if (!token || !rt) return null;
+    try {
+      const res = await fetch(`${API}/v1/auth/session`, {
+        method: "POST",
+        credentials: "include",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ refresh_token: rt, site: site || "cloud" }),
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch { data = null; }
+      if (!res.ok || !data || !data.authenticated) return null;
+      return data;
+    } catch {
+      return null;
+    }
+  }
+
+  async function dropSso() {
+    try {
+      await fetch(`${API}/v1/auth/logout`, { method: "POST", credentials: "include", headers: { Accept: "application/json" } });
+    } catch { /* 쿠키가 없거나 네트워크 오류 — 로컬 세션은 지는다 */ }
+  }
+
+  // 인증 성공 후 — SSO 쿠키 발급 → ?next= 가 있으면 그 사이트로 즉시 복귀, 없으면 대시보드.
+  async function afterAuth() {
+    const next = nextTarget();
+    const sso = await establishSso("cloud");
+    if (next) {
+      if (!sso) {
+        await enterDash();
+        showAlert("err", esc(t("errGeneric")) + " — AIDODO SSO");
+        return false;
+      }
+      toast(t("ssoReturn"));
+      location.replace(next);
+      return true;
+    }
+    await enterDash();
+    return false;
+  }
+
   async function apiFetch(path, { method = "GET", body } = {}) {
     let token = await accessToken();
     if (!token) throw Object.assign(new Error("no_session"), { code: "no_session" });
@@ -1287,7 +1365,7 @@
       const data = await sbAuth("token?grant_type=password", { email, password });
       saveSession(data);
       $("#loginPassword").value = "";
-      await enterDash();
+      await afterAuth();
     } catch (err) {
       showAlert("err", esc(authError(err)));
     } finally {
@@ -1323,7 +1401,7 @@
       if (data?.access_token) {
         saveSession(data);
         $("#signupPassword").value = "";
-        await enterDash();
+        await afterAuth();
       } else {
         // 확인 메일 발송형(autoconfirm off) — 로그인 탭으로 옮기고 안내를 남긴다.
         $("#signupPassword").value = "";
@@ -1522,6 +1600,7 @@
         });
       } catch { /* 무시 — 로컬 세션은 지운다 */ }
     }
+    await dropSso();
     clearSession();
     showAuth("login");
   });
@@ -1539,6 +1618,16 @@
     if (recovery) return;
 
     if (loadSession()) {
+      const next = nextTarget();
+      if (next) {
+        // 이미 이 브라우저에 로그인 세션이 있다 — SSO 쿠키만 다시 걸고 바로 복귀한다.
+        const sso = await establishSso("cloud");
+        if (sso) {
+          toast(t("ssoReturn"));
+          location.replace(next);
+          return;
+        }
+      }
       await enterDash();
     } else {
       showAuth("login");
