@@ -1902,12 +1902,14 @@
     if (f.stage) qs.set("stage", f.stage);
     if (f.category) qs.set("category", f.category);
     if (f.q) qs.set("q", f.q);
-    const [pipe, list] = await Promise.all([
+    const [pipe, list, tenants] = await Promise.all([
       api("/v1/platform/sales/pipeline"),
       api("/v1/platform/sales/opportunities?" + qs.toString()),
+      api("/v1/platform/tenants?limit=200").catch(() => ({ tenants: [] })),
     ]);
     state.ax.pipe = pipe;
     state.ax.opps = list.opportunities || [];
+    state.ax.tenants = tenants.tenants || [];
     renderAxAxes();
     renderAxList();
     if (state.ax.sel) await openOpp(state.ax.sel, true).catch(handleErr);
@@ -2103,6 +2105,9 @@
       '<div class="ax-field"><label>수행 방식</label><select id="axMode"><option value="">—</option>' + opt(AX_MODES, o.execution_mode || "") + "</select></div>" +
       '<div class="ax-field"><label>납기</label><input id="axDue" type="date" value="' + esc(o.due_date || "") + '"></div>' +
       '<div class="ax-field"><label>담당</label><input id="axOwner" type="text" value="' + esc(o.owner || "") + '"></div>' +
+      '<div class="ax-field"><label>고객사(포털) 연결</label><select id="axTenant"><option value="">— 연결 안 함 —</option>' +
+      (state.ax.tenants || []).map((x) => '<option value="' + esc(x.id) + '"' + (x.id === o.tenant_id ? " selected" : "") + ">" + esc(x.name + " (" + x.slug + ")") + "</option>").join("") +
+      "</select></div>" +
       "</div>" +
       '<div class="ax-field" style="margin-top:8px"><label>메모 · 사업성 판단 근거</label><textarea id="axNotes" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit">' + esc(o.notes || "") + "</textarea></div>" +
       '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="save-opp" type="button">사업성 저장</button>' +
@@ -2240,6 +2245,7 @@
             due_date: $("#axDue").value || null,
             owner: $("#axOwner").value.trim() || null,
             notes: $("#axNotes").value.trim() || null,
+            tenant_id: $("#axTenant") ? $("#axTenant").value || null : undefined,
             note: "사업성·수주 전략 갱신",
           },
         });
