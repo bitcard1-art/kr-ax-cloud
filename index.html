@@ -55,7 +55,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="assets/ax.css?v=20261212c">
+<link rel="stylesheet" href="assets/ax.css?v=20261212d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,7 @@
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#why" data-i18n="navWhy">왜 필요한가</a>
       <a href="#arch" data-i18n="navArch">구조</a>
+      <a href="#data" data-i18n="navData">데이터</a>
       <a href="#use" data-i18n="navUse">업무별 적용</a>
       <a href="#proof" data-i18n="navProof">1호 실증</a>
       <a href="#packages" data-i18n="navPack">도입 패키지</a>
@@ -222,6 +223,58 @@
       <li><span class="st">STEP 03</span><span class="tt" data-i18n="fl3t">병렬 에이전트 실행</span><span class="dd" data-i18n="fl3d">접수·판별·1차 응대</span></li>
       <li><span class="st">STEP 04</span><span class="tt" data-i18n="fl4t">승인 및 계약</span><span class="dd" data-i18n="fl4d">대표·담당자 승인 · TRACE 기록</span></li>
     </ul>
+  </div>
+</section>
+
+<!-- ======================= DATA NETWORK ======================= -->
+<section class="sec" id="data">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="dtKicker">보유 데이터 네트워크</span>
+      <h2 class="sec-h" data-i18n="dtH">도입 첫 주에 붙는 참조 데이터 —<br>국내 기업 69,787곳 · 해외 바이어 32,379개사</h2>
+      <p class="sec-lead" data-i18n="dtLead">KR AX Cloud의 지식베이스는 빈 화면에서 시작하지 않습니다. 저희가 실제로 보유·정제한 기업·바이어·상권 데이터를 참조 계층으로 연결해, 고객사가 자기 기준을 올리는 첫 주에 이미 비교 대상과 후보 풀이 있습니다. 아래 수치는 DB를 조회한 값이며, 개인 연락처와 원본 이메일은 고객사 테넌트로 복제하지 않습니다.</p>
+    </div>
+    <div class="grid g4 reveal">
+      <div class="card">
+        <span class="num" data-i18n="dt1n">국내 기업</span>
+        <h3 data-i18n="dt1v">69,787곳</h3>
+        <p data-i18n="dt1p">나라장터 조달업체 39,002 + 벤처확인기업 25,964 + 이노비즈 제품기업 4,718 + 공식 페이지에서 직접 검증한 파트너 103.</p>
+        <div class="who"><span data-i18n="dt1w">공공데이터 + 직접 검증</span><b data-i18n="dt1b">2026-12</b></div>
+      </div>
+      <div class="card">
+        <span class="num" data-i18n="dt2n">해외 바이어</span>
+        <h3 data-i18n="dt2v">32,379개사</h3>
+        <p data-i18n="dt2p">KOTRA 바이어정보 원본 47,073행을 중복 제거·업종 분류한 자체 풀. 국가코드 기준 190개국, 국가 미상 23개사 별도.</p>
+        <div class="who"><span data-i18n="dt2w">KOTRA 공공데이터 정제</span><b data-i18n="dt2b">190개국</b></div>
+      </div>
+      <div class="card">
+        <span class="num" data-i18n="dt3n">수입 인콰이어리</span>
+        <h3 data-i18n="dt3v">40,230건</h3>
+        <p data-i18n="dt3p">121개국의 실제 수입 문의 기록. 화장품 3,120 · 식품 2,089 · 반도체·전자 1,487 · 건기식 1,093 · 의료·웰니스 752.</p>
+        <div class="who"><span data-i18n="dt3w">KOTRA 공공데이터</span><b data-i18n="dt3b">121개국</b></div>
+      </div>
+      <div class="card">
+        <span class="num" data-i18n="dt4n">소상공인 · KAMF</span>
+        <h3 data-i18n="dt4v">2,753,776곳</h3>
+        <p data-i18n="dt4p">소상공인시장진흥공단 상가(상권)정보 기준 247개 업종. 17개 시·도를 순차 적재 중이며, 아직 구축 완료가 아닙니다.</p>
+        <div class="who"><span data-i18n="dt4w">KAMF 연계</span><b data-i18n="dt4b">구축 중</b></div>
+      </div>
+    </div>
+    <div class="grid g3 reveal" style="margin-top:18px">
+      <div class="card">
+        <h3 data-i18n="du1h">영업 · 리드 판별</h3>
+        <p data-i18n="du1p">문의한 회사가 국내 기업 풀에 있는지, 업종·규모가 어떤지 먼저 확인한 뒤 리드 등급과 응대 순서를 정합니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="du2h">CS · 문의 이력</h3>
+        <p data-i18n="du2p">같은 회사에서 온 이전 문의와 거래 이력을 함께 보여 주고, 그 위에서 응대 스크립트와 예외 기준을 태웁니다.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="du3h">시장 · 경쟁 분석</h3>
+        <p data-i18n="du3p">업종·지역별 기업·상가 분포를 세어 시장 규모와 경쟁 밀도를 숫자로 먼저 잡고 분석을 시작합니다.</p>
+      </div>
+    </div>
+    <div class="callout reveal" style="margin-top:20px" data-i18n="dtNote"><b>데이터 경계.</b> 참조 데이터는 집계·분류 수준으로만 연결하고, 개인 이름·전화번호·원본 이메일은 고객사 테넌트에 복제하지 않습니다. 고객사가 등록한 지식베이스와 처리 기록은 그 테넌트에 남고, 참조 데이터는 재판매하지 않습니다.</div>
   </div>
 </section>
 
@@ -772,7 +825,7 @@
   </div>
 </footer>
 
-<script src="assets/ax-en.js?v=20261212c"></script>
+<script src="assets/ax-en.js?v=20261212d"></script>
 <script src="assets/ax.js?v=20261211c"></script>
 </body>
 </html>
