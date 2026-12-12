@@ -1,5 +1,17 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 관리자(role=admin) 배지 · 통합 관리자 콘솔 바로가기 — `/account/` (2026-12-12 14:20–14:40 ICT)
+
+- **경로**: https://cloud.aidodo.kr/account/ — `account/index.html` 한 장. `/admin/`·`/portal/`·`/`는 손대지 않았습니다.
+- **표시 조건**: 로그인 후 Supabase Auth 의 `app_metadata` 에서 `role === 'admin'` 또는 `roles` 배열에 `'admin'` 포함일 때만.
+  - 1차: `/v1/account/me` 응답의 `user.app_metadata` (API가 내려 줄 때 — 현재 API `v1.0.0` 은 이 필드를 내려주지 않음)
+  - 2차: `GET {supabase}/auth/v1/user` 의 `app_metadata` — 관리자 역할의 실제 원본(브라우저가 access_token 으로 직접 조회). 두 경로 모두 `role`/`roles` 를 같은 규칙으로 판정.
+- **관리자 화면**: ① 프로필 카드 이름 옆 `관리자`(EN `Admin`) 네이비 배지 ② 바로가기 맨 앞 `통합 관리자 콘솔 · cloud.aidodo.kr/admin/` 카드(AD 아이콘) — 10장 → 11장.
+- **일반 회원**: 배지·링크를 숨기는 방식이 아니라 **관리자일 때만 DOM 에 주입** — 배지 0개·`a[href*="/admin/"]` 0개·카드 10장 유지(본문 텍스트에도 노출 없음). 로그아웃/세션 만료 시 `isAdmin` 도 초기화.
+- **기존 기능**: 로그인·회원가입·재설정, 프로필 수정, 내 접수 내역, 포인트 지갑·정산 센터, 사업자 정보 푸터, KO/EN 전환 그대로. 문구 키 `roleAdmin`·`adminConsole`·`adminConsoleSub` 만 추가.
+- **검증(로컬·라이브 목)**: 6개 시나리오 — admin(데스크톱 KO/EN·390 모바일 2건, me 응답 `roles:["admin"]` 경로 포함) / 일반 회원(데스크톱·모바일) — 전부 PASS, 콘솔 에러 0, 가로 넘침 0. 스크린샷 `screenshots/admin-role/`.
+- **참고**: `/admin/` 콘솔 자체는 종전대로 관리자 키(`PLATFORM_ADMIN_KEY`) 로그인으로 보호 — 배지는 화면 안내일 뿐 접근 권한을 주지 않습니다.
+
 ## 8대 플랫폼 통합 회원 + 포인트 지갑·정산 센터 (2026-12-12 12:40–13:05 ICT)
 
 - **경로**: https://cloud.aidodo.kr/account/ — `account/index.html` 한 장(빌드 없음). `showcase.aidodo.kr`은 다른 작업이 반영 중이라 손대지 않았습니다.
