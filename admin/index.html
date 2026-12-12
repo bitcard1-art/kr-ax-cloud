@@ -1330,9 +1330,11 @@
     try {
       d = await api("/v1/account/invoices?all=1&limit=50");
     } catch (err) {
-      if (err.status === 403) {
+      // 관리자 키로 들어온 경우 회원 인보이스 API 는 쿠키 세션이 없어 401 이다 —
+      // 이때 로그아웃시키지 않고 안내만 남긴다(통합 로그인 관리자는 200).
+      if (err.status === 403 || err.status === 401) {
         $("#stInvoices").textContent = "—";
-        $("#invList").innerHTML = '<div class="empty"><b>관리자 인보이스 조회 권한이 없습니다</b>관리자 계정으로 로그인해야 전체 인보이스를 볼 수 있습니다.</div>';
+        $("#invList").innerHTML = '<div class="empty"><b>인보이스를 볼 수 없습니다</b>통합 로그인(SSO) 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
         return;
       }
       throw err;
