@@ -1,5 +1,25 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+
+## 관리자 SSO 진입 — 통합 로그인으로 /admin/ · /portal/ 바로 들어가기 (2026-12-12 22:15–23:40 ICT)
+
+- **문제**: `/admin/`은 `PLATFORM_ADMIN_KEY` 입력만 받았고, `/portal/`은 고객사 토큰만 받았다. `bitcard1@gmail.com`(role=admin)으로 통합 로그인해도 두 화면에 들어가려면 키·토큰을 다시 찾아야 했다.
+- **계정(`/account/`)**: 관리자(`isAdmin`)일 때 대시보드 제목 바로 아래에 **관리자 전용 밴드**(네이비, 2장 카드) — **[통합 관리자 콘솔 열기 →](/admin/)** · **[고객사 포털 열기 →](/portal/)**. 일반 회원에게는 DOM 자체가 없다(밴드 `hidden`·내용 0, 하단 바로가기에도 관리자 카드 0). 하단 바로가기의 `통합 관리자 콘솔`·`고객사 포털` 링크와 위젯 드롭다운의 `관리자 콘솔`·`고객사 포털` 링크 href 를 함께 확인.
+- **관리자 콘솔(`/admin/`)**: 열면 통합 로그인 세션을 먼저 확인해 **관리자면 키 없이 바로 진입**(좌측 하단 `SSO 관리자 세션`, 상단에 계정 이메일). 키 입력은 예비 경로로 남기고, 세션이 없거나 관리자가 아니면 기존처럼 키 로그인 화면. 세션 만료 시 다시 로그인 화면 + SSO 재확인. 기본 API를 `api.aidodo.kr`(쿠키가 전달되는 주소)로 바꾸고, 무응답이면 `b2b-aidodo-api.onrender.com`으로 폴백(이때는 키 입력 경로만).
+- **회원 · 매출 탭 신설**: 통합 회원 목록·검색(`/v1/platform/members`), 인보이스 전체 보기(`/v1/account/invoices?all=1`) 청구·수수료·지급 합계, KAMF·쇼케이스 연동 상태(`/v1/kamf/health`·`/v1/showcase/health`).
+- **고객사 포털(`/portal/`)**: 공통 위젯(`#aidodoAccount`, `data-site="cloud"`)을 상단에 붙였다. 관리자면 로그인 화면에 **관리자 미리보기 카드**(실제 DB 고객사 선택 → 토큰 없이 그 고객사 화면)가 먼저 뜨고, 앱 안에는 **관리자 미리보기 밴드**(고객사 변경·관리자 콘솔)가 남는다. 미리보기는 `/v1/portal/me` 응답 `preview:true`·`viewer`로 구분하고, 승인·반려는 TRACE 에 `admin:<이메일>` 로 기록된다. 새로고침해도 sessionStorage 의 고객사로 복원, `고객사 변경` 으로 선택 화면 복귀.
+- **API(`b2b-aidodo-api` v1.10.0)**: `/v1/platform/*`·`/v1/platform/members`·`/v1/portal/*` 가 `X-Admin-Key` **또는** SSO 관리자 쿠키를 받는다(`app_metadata.role=admin`·`roles[]`·`SSO_ADMIN_EMAILS`, Supabase 조회 실패 시 거부). `GET /v1/platform/whoami`, 포털 `X-Portal-Tenant` 헤더(+CORS 허용), `?tenant=` 없으면 400·없는 slug 404. 일반 회원·비로그인은 그대로 401.
+- **계정 링크 로그인 버그 수정**: 확인 메일·매직링크로 들어오면 대시보드만 열고 SSO 쿠키를 발급하지 않던 문제 — `afterAuth()` 로 바꿔 링크 로그인도 `.aidodo.kr` 쿠키를 걸게 했다(링크로 들어온 관리자가 곧바로 /admin/ 으로 이어짐).
+- **검증(라이브, headless Chrome)**: 테스트 관리자(role=admin)·일반 회원 계정을 만들어
+  1) 매직링크 로그인 → `.aidodo.kr` 쿠키 발급 → `/account/` 관리자 밴드(두 링크 href 정확) → 밴드의 관리자 콘솔 클릭 → **키 없이** `/admin/` 진입(상단 `e2e-admin-1212@aidodo.kr`, 고객사 1 · 문의 1 · 승인 대기 4, 실데이터 TRACE 10건) → 회원·매출(회원 5, 인보이스 빈 상태, KAMF·쇼케이스 정상) — 콘솔 에러 0
+  2) `/portal/` → 관리자 미리보기 카드(고객사 `krsys-pilot`) → 미리보기 대시보드(승인 대기 4 · 전체 8 · 대기함 4건 · TRACE 20행) → 새로고침 자동 복원 → `고객사 변경` 복귀 — 콘솔 에러 0
+  3) 일반 회원: `/account/` 밴드 없음·관리자 링크 0, `/admin/`·`/portal/` 로그인 화면 + API 401
+  4) 비로그인: `/admin/` 키 로그인, `/portal/` 토큰 로그인, API 401
+  5) 로그아웃 후 `/admin/` 다시 차단(API 401)
+  6) 1440·390px: 문서 가로 넘침 0(`scrollWidth = innerWidth`), 콘솔 에러 0 — 스크린샷 `work/kr-ax-cloud/screenshots/admin-sso/`(01–15, `final_report.json`)
+- **정리**: 테스트 계정 2개(관리자·회원)는 Supabase Auth·`member_profiles`·`member_sessions` 에서 삭제(현재 회원 2명: bitcard1@gmail.com·dd523@naver.com). 검증 스크립트 `verify_admin_sso.py`·`verify_admin_sso_final.py`.
+- **배포**: kr-ax-cloud `addc4fd` → `b662765`(계정 링크 SSO) → `826d065`(포털 카드 다듬기) → `5d982e6`; b2b-aidodo-api `1cce9ec`(v1.10.0, Render 자동배포 완료).
+
 ## 통합 회원 「내 공간」 6탭 실 API 연동 (2026-12-12 21:xx ICT)
 
 - `cloud.aidodo.kr/account/` 대시보드에 탭: **접수 내역**(`GET /v1/account/inquiries`·8개 플랫폼 배지) · **포인트 지갑**(`GET /v1/wallet` 잔액·정산 대기·원장) · **정산 계좌**(`GET/POST/DELETE /v1/account/settlement-accounts`, 마스킹·기본 계좌·삭제) · **세금계산서**(`GET/PUT /v1/account/tax-profile`) · **인보이스**(`GET /v1/account/invoices`, 관리자만 `?all=1` 토글) · **로그인 기기**(`GET /v1/account/sessions`). 데모·안내 문구는 제거하고 실데이터만 그린다.
