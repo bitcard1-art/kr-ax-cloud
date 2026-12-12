@@ -10,8 +10,13 @@
    data-theme : light(기본) | dark
    data-name-max : 이름 표시 최대 글자수(기본 10)
 
+   폼 자동 채움 (로그인 상태일 때)
+     · <input data-aidodo-prefill="name|email|company"> 에 값을 채운다(비어 있을 때만, 한 번만)
+     · 이름·이메일은 세션에서, 회사명은 내 세금계산서 정보(/v1/account/tax-profile)에서 읽는다
+     · 채운 뒤 input/change 이벤트를 보내 사이트 스크립트가 알아채게 한다
+
    동작
-     · GET  {API}/v1/account/session (credentials:'include') — HttpOnly 쿠키(aidodo_sid)로 로그인 확인
+     · GET  {API}/v1/account/session?probe=1 (credentials:'include') — HttpOnly 쿠키(aidodo_sid)로 로그인 확인
      · sessionStorage 캐시를 먼저 그려 콜드스타트 지연에도 위젯이 늦게 나타나지 않게 함
      · 미로그인 : [아이콘] 로그인 → cloud.aidodo.kr/account/?next=<현재 URL> (같은 탭)
      · 로그인됨 : [이니셜] 이름 · 역할배지 ▾ → 드롭다운
@@ -36,15 +41,25 @@
   var SESSION_TIMEOUT = 7000;
 
   /* ---------- 사이트 정의 ---------- */
+  // "내 공간" 목적지 — cloud.aidodo.kr/account/ 의 ?tab= 딥링크와 1:1로 맞춘다.
+  //   tab = inquiries | wallet | settlement | tax | invoices | sessions
+  var ACCOUNT_TAB = function (tab) { return ACCOUNT_URL + "?tab=" + tab; };
   var SITES = {
-    aidodo: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
-    b2b: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
-    cloud: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
-    bpo: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
-    pay: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    aidodo: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    b2b: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    cloud: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    bpo: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    pay: { space: { href: ACCOUNT_TAB("invoices"), key: "spaceInvoice" } },
     kamf: { space: { href: "https://kamf.aidodo.kr/?mode=owner", key: "spaceOwner" } },
-    pro: { space: { href: "https://cloud.aidodo.kr/account/#inq", key: "spaceInq" } },
+    pro: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
     showcase: { space: { href: "https://showcase.aidodo.kr/#memo", key: "spaceDiary" } }
+  };
+  // 사이트별 추가 바로가기(역할에 맞는 화면) — pay 는 인보이스·정산 계좌를 바로 연다.
+  var SITE_EXTRAS = {
+    pay: [
+      { href: ACCOUNT_TAB("settlement"), key: "spaceSettle" },
+      { href: ACCOUNT_TAB("wallet"), key: "spaceWallet" }
+    ]
   };
 
   var ROLES = ["owner", "customer", "expert", "client"];
@@ -55,6 +70,7 @@
       login: "로그인", loginAria: "로그인 · AIDODO 통합 회원",
       menuAria: "계정 메뉴", mySpace: "내 공간", spaceInq: "내 문의",
       spaceOwner: "사장님 관리 화면", spaceDiary: "내 일기",
+      spaceInvoice: "내 인보이스", spaceSettle: "정산 계좌", spaceWallet: "포인트 지갑",
       settings: "계정 설정", admin: "관리자 콘솔", roleTest: "역할 전환 테스트",
       modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
       owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
@@ -64,6 +80,7 @@
       login: "Sign in", loginAria: "Sign in · AIDODO account",
       menuAria: "Account menu", mySpace: "My space", spaceInq: "My inquiries",
       spaceOwner: "Owner console", spaceDiary: "My diary",
+      spaceInvoice: "My invoices", spaceSettle: "Settlement account", spaceWallet: "Points wallet",
       settings: "Account settings", admin: "Admin console", roleTest: "Role test",
       modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
       owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
@@ -73,6 +90,7 @@
       login: "Đăng nhập", loginAria: "Đăng nhập · Tài khoản AIDODO",
       menuAria: "Menu tài khoản", mySpace: "Không gian của tôi", spaceInq: "Yêu cầu của tôi",
       spaceOwner: "Màn hình quản lý", spaceDiary: "Nhật ký của tôi",
+      spaceInvoice: "Hóa đơn của tôi", spaceSettle: "Tài khoản quyết toán", spaceWallet: "Ví điểm",
       settings: "Cài đặt tài khoản", admin: "Bảng quản trị", roleTest: "Kiểm thử vai trò",
       modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
       owner: "Chủ quán", customer: "Khách", expert: "Chuyên gia", client: "Khách thuê", adminRole: "Quản trị",
@@ -82,6 +100,7 @@
       login: "ログイン", loginAria: "ログイン · AIDODO アカウント",
       menuAria: "アカウントメニュー", mySpace: "マイスペース", spaceInq: "私の相談",
       spaceOwner: "オーナー管理画面", spaceDiary: "私の日記",
+      spaceInvoice: "私の請求書", spaceSettle: "精算口座", spaceWallet: "ポイント財布",
       settings: "アカウント設定", admin: "管理コンソール", roleTest: "ロール切替テスト",
       modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
       owner: "オーナー", customer: "お客様", expert: "専門家", client: "依頼者", adminRole: "管理者",
@@ -91,6 +110,7 @@
       login: "登入", loginAria: "登入 · AIDODO 帳戶",
       menuAria: "帳戶選單", mySpace: "我的空間", spaceInq: "我的詢問",
       spaceOwner: "老闆管理畫面", spaceDiary: "我的日記",
+      spaceInvoice: "我的發票", spaceSettle: "結算帳戶", spaceWallet: "點數錢包",
       settings: "帳戶設定", admin: "管理主控台", roleTest: "角色切換測試",
       modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",
       owner: "老闆", customer: "顧客", expert: "專家", client: "委託人", adminRole: "管理員",
@@ -415,6 +435,9 @@
 
     var sp = site().space || SITES.aidodo.space;
     frag.appendChild(menuLink(sp.href, t(sp.key || "mySpace")));
+    (SITE_EXTRAS[siteKey] || []).forEach(function (extra) {
+      frag.appendChild(menuLink(extra.href, t(extra.key)));
+    });
     frag.appendChild(menuLink(ACCOUNT_URL, t("settings")));
 
     if (user.isAdmin) {
@@ -513,6 +536,59 @@
     return out;
   }
 
+  /* ---------- 폼 자동 채움 ----------
+     로그인한 회원의 이름·이메일을 [data-aidodo-prefill] 칸에 넣는다.
+     회사명은 내 세금계산서 정보(/v1/account/tax-profile)에서 읽어 한 번만 채운다(엔드포인트가 없으면 생략). */
+  var companyCache = null;
+  function fillField(node, value) {
+    if (!node || !value) return false;
+    if (String(node.value || "").trim()) return false;
+    node.value = String(value);
+    node.setAttribute("data-aidodo-prefilled", "1");
+    try {
+      node.dispatchEvent(new Event("input", { bubbles: true }));
+      node.dispatchEvent(new Event("change", { bubbles: true }));
+    } catch (e) { /* ignore */ }
+    return true;
+  }
+  function storedCompany() {
+    if (companyCache !== null) return companyCache;
+    try { companyCache = sessionStorage.getItem("aidodo.sso.company") || ""; } catch (e) { companyCache = ""; }
+    return companyCache;
+  }
+  function loadCompany() {
+    if (storedCompany()) return Promise.resolve(storedCompany());
+    return sessionFetch(API + "/v1/account/tax-profile", { method: "GET" }).then(function (r) {
+      var name = (r.data && r.data.profile && r.data.profile.companyName) || "";
+      if (name) {
+        companyCache = name;
+        try { sessionStorage.setItem("aidodo.sso.company", name); } catch (e) { /* ignore */ }
+      }
+      return name;
+    }).catch(function () { return ""; });
+  }
+  function prefillFields(session) {
+    if (!session || !session.authenticated) return;
+    var user = session.user || {};
+    var nodes = document.querySelectorAll("[data-aidodo-prefill]");
+    if (!nodes.length) return;
+    var companyNodes = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (node.getAttribute("data-aidodo-prefilled") === "1") continue;
+      var kind = String(node.getAttribute("data-aidodo-prefill") || "").toLowerCase();
+      if (kind === "name") fillField(node, user.name || "");
+      else if (kind === "email") fillField(node, user.email || "");
+      else if (kind === "company") companyNodes.push(node);
+    }
+    if (companyNodes.length) {
+      var apply = function (name) { companyNodes.forEach(function (n) { fillField(n, name); }); };
+      var known = storedCompany();
+      if (known) apply(known);
+      else loadCompany().then(apply);
+    }
+  }
+
   function updateDrawerLinks() {
     var member = state.status === "member";
     var links = document.querySelectorAll("a[data-aidodo-drawer-link]");
@@ -520,6 +596,12 @@
       var a = links[i];
       a.setAttribute("href", member ? ACCOUNT_URL : withNext(ACCOUNT_URL));
       a.setAttribute("data-aidodo-state", member ? "member" : "guest");
+    }
+    /* 로그인한 회원에게만 보이면 되는 영역 — 사이트가 data-aidodo-member-only 로 표시한다 */
+    var only = document.querySelectorAll("[data-aidodo-member-only]");
+    for (var j = 0; j < only.length; j++) {
+      only[j].hidden = !member;
+      only[j].setAttribute("data-aidodo-state", member ? "member" : "guest");
     }
   }
 
@@ -618,6 +700,7 @@
     }
     paint();
     updateDrawerLinks();
+    prefillFields(state.session);
     try {
       document.dispatchEvent(new CustomEvent("aidodo:account", { detail: { status: state.status, session: state.session } }));
     } catch (e) { /* ignore */ }
@@ -702,6 +785,7 @@
     }
     paint();
     updateDrawerLinks();
+    if (cached) prefillFields(cached);
 
     loadSession();
 
@@ -749,6 +833,7 @@
         if (v) { lang = v; if (state.open) renderMenuItems(); }
         return lang;
       },
+      prefill: function () { prefillFields(state.session); },
       apiBase: API
     };
   }

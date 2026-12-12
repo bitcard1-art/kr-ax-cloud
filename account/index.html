@@ -238,6 +238,42 @@
     border-left:3px solid #dbe4f4;padding:2px 0 2px 12px}
   .wnote b{color:#33415c}
 
+  /* ── 내 공간 (탭 · 실데이터) ─────────────────────── */
+  .space-tabs{display:flex;gap:4px;background:#f1f5fb;border-radius:10px;padding:4px;margin:14px 16px 0;overflow:auto}
+  .space-tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:700;color:#4b5b76;white-space:nowrap}
+  .space-tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,30,56,.10)}
+  .space-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .space-panel[hidden]{display:none}
+  .space-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px 10px}
+  .space-bar .spacer{flex:1}
+  .space-note{padding:0 16px 14px;font-size:11.8px;line-height:1.72;color:var(--muted);border-left:3px solid #dbe4f4;margin:6px 16px 16px;padding:2px 0 2px 12px}
+  .rows{display:flex;flex-direction:column}
+  .row{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+  .row:last-child{border-bottom:0}
+  .row-main{flex:1;min-width:0}
+  .row-t{font-weight:650;font-size:13.5px;letter-spacing:-.01em;word-break:break-word}
+  .row-m{font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .row-amt{flex:none;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .row-amt.in{color:var(--ok)}
+  .row-amt.out{color:var(--danger)}
+  .row-del{flex:none;border:1px solid #f3cfcb;background:#fff;color:var(--danger);border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700}
+  .row-del:hover{background:var(--danger-soft)}
+  .stat-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 4px}
+  .stat{background:#f7f9fd;border:1px solid var(--line-2);border-radius:10px;padding:11px 12px;min-width:0}
+  .stat em{font-style:normal;display:block;font-size:11.5px;color:var(--muted);font-weight:650}
+  .stat b{display:block;font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:3px;word-break:break-all}
+  .stat small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+  .sform{padding:6px 16px 16px;display:grid;gap:11px}
+  .sform .row-2{grid-template-columns:1fr 1fr}
+  .sform .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .sform .field{margin:0}
+  .checkline{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;color:#33415c;font-weight:600}
+  .ace{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);border:1px solid #c9e9d9;white-space:nowrap}
+  .now{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:#1e4ba8;white-space:nowrap}
+  .formmsg{font-size:12px;line-height:1.6}
+  .formmsg.bad{color:var(--danger)}
+  .formmsg.good{color:var(--ok)}
+
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);opacity:0;pointer-events:none;
     background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;
     box-shadow:0 10px 30px rgba(15,30,61,.28);transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px)}
@@ -454,20 +490,149 @@
         </div>
       </div>
 
-      <!-- 접수 내역 + 바로가기 -->
+      <!-- 내 공간 — 6개 탭이 모두 실 API 와 연결된다 (?tab= 딥링크) -->
       <div style="display:grid;gap:18px">
-        <div class="panel" id="inq">
+        <div class="panel" id="space">
           <div class="panel-head">
-            <h3 data-i18n="myInquiries">내 접수 내역</h3>
+            <h3 data-i18n="mySpace">내 공간</h3>
             <span class="spacer"></span>
-            <span class="tiny muted" id="inqUpdated"></span>
+            <span class="tiny muted" id="spaceUpdated"></span>
             <button class="btn btn-ghost btn-sm" id="refreshBtn" type="button" data-i18n="refresh">새로고침</button>
           </div>
-          <div class="panel-body" style="padding-bottom:4px">
-            <div class="chips" id="summaryChips"></div>
+
+          <div class="space-tabs" role="tablist" aria-label="내 공간">
+            <button type="button" role="tab" data-space="inquiries" aria-selected="true" class="on" data-i18n="tabInquiries">접수 내역</button>
+            <button type="button" role="tab" data-space="wallet" aria-selected="false" data-i18n="tabWallet">포인트 지갑</button>
+            <button type="button" role="tab" data-space="settlement" aria-selected="false" data-i18n="tabSettlement">정산 계좌</button>
+            <button type="button" role="tab" data-space="tax" aria-selected="false" data-i18n="tabTax">세금계산서</button>
+            <button type="button" role="tab" data-space="invoices" aria-selected="false" data-i18n="tabInvoices">인보이스</button>
+            <button type="button" role="tab" data-space="sessions" aria-selected="false" data-i18n="tabSessions">로그인 기기</button>
           </div>
-          <div class="inq-list" id="inqList">
-            <div class="empty"><div class="big">·</div>불러오는 중…</div>
+
+          <!-- 접수 내역 -->
+          <div class="space-panel" data-space-panel="inquiries">
+            <div class="space-bar"><div class="chips" id="summaryChips"></div></div>
+            <div class="inq-list" id="inqList">
+              <div class="empty"><div class="big">·</div>불러오는 중…</div>
+            </div>
+          </div>
+
+          <!-- 포인트 지갑 -->
+          <div class="space-panel" data-space-panel="wallet" hidden>
+            <div class="stat-cards">
+              <div class="stat"><em data-i18n="wBalLabel">내 지갑 잔액</em><b id="walletBalance">—</b><small data-i18n="wPointUnit">P</small></div>
+              <div class="stat"><em data-i18n="wPendingLabel">정산 대기</em><b id="walletPending">—</b><small data-i18n="wPointUnit">P</small></div>
+              <div class="stat"><em data-i18n="wLedgerLabel">원장 기록</em><b id="walletLedger">—</b><small data-i18n="wLedgerUnit">건</small></div>
+            </div>
+            <div class="rows" id="walletRows"></div>
+            <p class="space-note" data-i18n="walletNoteReal">잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 8대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.</p>
+          </div>
+
+          <!-- 정산 계좌 -->
+          <div class="space-panel" data-space-panel="settlement" hidden>
+            <div class="rows" id="settleRows"></div>
+            <form class="sform" id="settleForm" novalidate autocomplete="off">
+              <div class="row-2">
+                <div class="field">
+                  <label for="stBank" data-i18n="stBank">은행</label>
+                  <select class="input" id="stBank">
+                    <option value="004|KB국민은행">KB국민은행</option>
+                    <option value="088|신한은행">신한은행</option>
+                    <option value="020|우리은행">우리은행</option>
+                    <option value="081|하나은행">하나은행</option>
+                    <option value="011|NH농협은행">NH농협은행</option>
+                    <option value="003|IBK기업은행">IBK기업은행</option>
+                    <option value="090|카카오뱅크">카카오뱅크</option>
+                    <option value="092|토스뱅크">토스뱅크</option>
+                    <option value="045|새마을금고">새마을금고</option>
+                    <option value="071|우체국">우체국</option>
+                    <option value="023|SC제일은행">SC제일은행</option>
+                    <option value="032|부산은행">부산은행</option>
+                    <option value="031|대구은행">대구은행</option>
+                    <option value="037|전북은행">전북은행</option>
+                    <option value="039|경남은행">경남은행</option>
+                    <option value="007|수협은행">수협은행</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="stHolder" data-i18n="stHolder">예금주</label>
+                  <input class="input" id="stHolder" type="text" maxlength="40" placeholder="홍길동">
+                </div>
+              </div>
+              <div class="field">
+                <label for="stNumber" data-i18n="stNumber">계좌번호</label>
+                <input class="input" id="stNumber" type="text" inputmode="numeric" maxlength="20" placeholder="123456-01-234567">
+                <div class="hint" data-i18n="stNumberHint">원번호는 암호화되어 저장되고, 화면과 API 응답에는 끝 4자리만 표시됩니다.</div>
+              </div>
+              <div class="acts">
+                <label class="checkline"><input type="checkbox" id="stDefault" checked> <span data-i18n="stDefaultLabel">기본 정산 계좌로 설정</span></label>
+                <span class="spacer" style="flex:1"></span>
+                <button class="btn btn-primary btn-sm" id="stSubmit" type="submit" data-i18n="stAdd">계좌 등록</button>
+              </div>
+              <p class="formmsg" id="stMsg" role="status"></p>
+            </form>
+          </div>
+
+          <!-- 세금계산서 정보 -->
+          <div class="space-panel" data-space-panel="tax" hidden>
+            <form class="sform" id="taxForm" novalidate autocomplete="off">
+              <div class="row-2">
+                <div class="field">
+                  <label for="txBizNo" data-i18n="txBizNo">사업자등록번호</label>
+                  <input class="input" id="txBizNo" type="text" inputmode="numeric" maxlength="12" placeholder="123-45-67890">
+                </div>
+                <div class="field">
+                  <label for="txCompany" data-i18n="txCompany">상호</label>
+                  <input class="input" id="txCompany" type="text" maxlength="120" placeholder="주식회사 ○○">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="txCeo" data-i18n="txCeo">대표자</label>
+                  <input class="input" id="txCeo" type="text" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="txEmail" data-i18n="txEmail">수취 메일</label>
+                  <input class="input" id="txEmail" type="email" maxlength="160" placeholder="tax@company.com">
+                </div>
+              </div>
+              <div class="field">
+                <label for="txAddress" data-i18n="txAddress">주소</label>
+                <input class="input" id="txAddress" type="text" maxlength="300">
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="txType" data-i18n="txType">업태</label>
+                  <input class="input" id="txType" type="text" maxlength="80">
+                </div>
+                <div class="field">
+                  <label for="txItem" data-i18n="txItem">종목</label>
+                  <input class="input" id="txItem" type="text" maxlength="80">
+                </div>
+              </div>
+              <div class="acts">
+                <button class="btn btn-primary btn-sm" id="txSubmit" type="submit" data-i18n="save">저장</button>
+                <span class="tiny muted" id="txSavedAt"></span>
+              </div>
+              <p class="formmsg" id="txMsg" role="status"></p>
+            </form>
+          </div>
+
+          <!-- 인보이스 · 청구 -->
+          <div class="space-panel" data-space-panel="invoices" hidden>
+            <div class="space-bar">
+              <label class="checkline" id="invAllWrap" hidden><input type="checkbox" id="invAll"> <span data-i18n="invAll">관리자: 전체 회원 인보이스 보기</span></label>
+              <span class="spacer"></span>
+              <span class="tiny muted" id="invCount"></span>
+            </div>
+            <div class="rows" id="invRows"></div>
+            <p class="space-note" data-i18n="invNote">인보이스는 발행·정산이 끝난 청구만 표시됩니다. 세금계산서 발행일과 정산 금액(수수료·지급액)이 함께 보입니다.</p>
+          </div>
+
+          <!-- 로그인 기기 -->
+          <div class="space-panel" data-space-panel="sessions" hidden>
+            <div class="rows" id="sessionRows"></div>
+            <p class="space-note" data-i18n="sessionsNote">통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.</p>
           </div>
         </div>
 
@@ -500,66 +665,6 @@
     </div>
   </section>
 
-  <!-- ── 포인트 지갑 · 정산 센터 (Showcase · Pro · KAMF 연계) ─────── -->
-  <section id="walletSec" class="wallet-sec" aria-labelledby="walletTitle">
-    <div class="wallet-head">
-      <div>
-        <p class="kicker" data-i18n="walletKicker">Showcase · Pro · KAMF 연계</p>
-        <h2 id="walletTitle" data-i18n="walletTitle">포인트 지갑 · 정산 센터</h2>
-        <p class="lead" data-i18n="walletLead">쇼케이스 기록과 시장조사·체험 미션, KAMF 실방문 피드백으로 쌓인 포인트를 계좌 현금 또는 생태계 크레딧으로 바꿉니다. 지갑은 이 통합 회원 하나로 8대 플랫폼에 함께 적용됩니다.</p>
-      </div>
-      <div class="spacer"></div>
-      <span class="wstate demo"><i></i><span data-i18n="walletDemo">체험 · 안내 단계</span></span>
-    </div>
-
-    <div class="wgrid">
-      <!-- 적립 -->
-      <div class="wcard">
-        <h3><span class="num" aria-hidden="true">＋</span><span data-i18n="wEarnTitle">적립 — 어디서 쌓이나</span></h3>
-        <ul class="wlist">
-          <li><span data-i18n="wEarn1"><span class="dom">showcase.aidodo.kr</span> 일상 기록과 기업 시장조사·체험 미션을 끝내면 적립</span></li>
-          <li><span data-i18n="wEarn2"><span class="dom">kamf.aidodo.kr</span> 실방문 인증(예약·QR 체크인) 뒤 남긴 매장 피드백 리워드</span></li>
-        </ul>
-        <p class="tiny muted" style="margin:0" data-i18n="wEarn3">가짜 후기·중복 계정은 적립에서 제외합니다.</p>
-        <a class="wlink" href="https://showcase.aidodo.kr/" target="_blank" rel="noopener"><span data-i18n="wEarnLink">쇼케이스에서 적립 시작 · showcase.aidodo.kr →</span></a>
-      </div>
-
-      <!-- 정산 ① 계좌 현금 -->
-      <div class="wcard accent">
-        <h3><span class="num" aria-hidden="true">1</span><span data-i18n="wCashTitle">정산 ① 계좌 현금 · pay.aidodo.kr</span></h3>
-        <dl class="wkv">
-          <dt data-i18n="wCash1t">건별 5만 원 이하</dt>
-          <dd data-i18n="wCash1d">기타소득 비과세 구간 — 먼저 지급</dd>
-          <dt data-i18n="wCash2t">건별 5만 원 초과</dt>
-          <dd data-i18n="wCash2d">기타소득 원천징수(8.8%) 적용 후 지급</dd>
-          <dt data-i18n="wAcctLabel">정산 계좌</dt>
-          <dd data-i18n="wAcctNone">미등록 — pay.aidodo.kr 정산 연동 시 본인 명의 계좌로 등록</dd>
-        </dl>
-        <a class="wlink" href="https://pay.aidodo.kr/" target="_blank" rel="noopener"><span data-i18n="wCashLink">정산·계좌 안내 · pay.aidodo.kr →</span></a>
-      </div>
-
-      <!-- 정산 ② 생태계 크레딧 -->
-      <div class="wcard alt">
-        <h3><span class="num" aria-hidden="true">2</span><span data-i18n="wCreditTitle">정산 ② 생태계 크레딧 즉시 전환</span></h3>
-        <ul class="wlist">
-          <li><span data-i18n="wCredit1"><span class="dom">pro.aidodo.kr</span> 전문가 PANC 상담 크레딧 — 10초·10분 단위 상담에 바로 사용</span></li>
-          <li><span data-i18n="wCredit2"><span class="dom">kamf.aidodo.kr</span> 실방문 검증 매장 할인 크레딧</span></li>
-        </ul>
-        <p class="tiny muted" style="margin:0" data-i18n="wCredit3">계좌 정산보다 즉시 반영되고, 전환한 크레딧은 현금으로 되돌릴 수 없습니다.</p>
-        <a class="wlink" href="https://pro.aidodo.kr/" target="_blank" rel="noopener"><span data-i18n="wCreditLink">전문가 상담 둘러보기 · pro.aidodo.kr →</span></a>
-      </div>
-    </div>
-
-    <div class="wbar">
-      <span class="kv-inline"><em data-i18n="wBalLabel">내 지갑 잔액</em><b id="walletBalance">—</b></span>
-      <span class="kv-inline"><em data-i18n="wAcctLabel">정산 계좌</em><b id="walletAcctState">—</b></span>
-      <span class="kv-inline"><em data-i18n="wLedgerLabel">서버 원장</em><b id="walletLedger">—</b></span>
-      <span class="spacer"></span>
-      <span class="tiny muted" data-i18n="wBarNote">잔액·적립·정산 내역은 서버 원장 연동 후 실제 값으로 채워집니다.</span>
-    </div>
-
-    <p class="wnote" data-i18n="walletNote"><b>정직한 안내</b> — 지갑 잔액과 적립·정산 내역은 서버 원장 연동이 끝난 시점부터 실제 값으로 채워집니다. 지금 보이는 것은 구조와 한도·세무 기준을 미리 보여 주는 <b>체험·안내 상태</b>이고, 위 링크는 각 사이트의 기존 신청·상담 화면으로 이동합니다. 통합 회원 로그인과 접수 내역 조회 API는 이번 변경과 무관하게 그대로 동작합니다.<br><b>법적 기준</b> — 이 포인트는 현금 충전이나 계정 간 이전이 없는 활동 보상으로만 적립되므로, 전자금융거래법상 선불전자지급수단 발행·관리 의무가 붙지 않는 범위(면제 구간)에서 운영합니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따르고, 정식 지급 전에 세무 검토를 거칩니다.</p>
-  </section>
 </main>
 
 <footer class="foot">
@@ -730,6 +835,68 @@
       wLedger: "연동 준비 중",
       wBarNote: "잔액·적립·정산 내역은 서버 원장 연동 후 실제 값으로 채워집니다.",
       walletNote: "<b>정직한 안내</b> — 지갑 잔액과 적립·정산 내역은 서버 원장 연동이 끝난 시점부터 실제 값으로 채워집니다. 지금 보이는 것은 구조와 한도·세무 기준을 미리 보여 주는 <b>체험·안내 상태</b>이고, 위 링크는 각 사이트의 기존 신청·상담 화면으로 이동합니다. 통합 회원 로그인과 접수 내역 조회 API는 이번 변경과 무관하게 그대로 동작합니다.<br><b>법적 기준</b> — 이 포인트는 현금 충전이나 계정 간 이전이 없는 활동 보상으로만 적립되므로, 전자금융거래법상 선불전자지급수단 발행·관리 의무가 붙지 않는 범위(면제 구간)에서 운영합니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따르고, 정식 지급 전에 세무 검토를 거칩니다.",
+
+      mySpace: "내 공간",
+      tabInquiries: "접수 내역",
+      tabWallet: "포인트 지갑",
+      tabSettlement: "정산 계좌",
+      tabTax: "세금계산서",
+      tabInvoices: "인보이스",
+      tabSessions: "로그인 기기",
+      spaceError: "불러오지 못했습니다. 잠시 후 새로고침을 눌러 주세요.",
+      spaceUnavailable: "서버 준비 중입니다. 잠시 후 다시 시도해 주세요.",
+      delete: "삭제",
+      wPendingLabel: "정산 대기",
+      wPointUnit: "P (포인트)",
+      wLedgerUnit: "건",
+      walletNoteReal: "잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 8대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.",
+      walletEmptyT: "아직 원장 기록이 없습니다",
+      walletEmptyB: "쇼케이스에서 적립하거나 체험을 남기면 이 원장에 쌓입니다.",
+      lsEarned: "적립",
+      lsSpent: "사용",
+      lsPending: "정산 대기",
+      lsPayout: "지급 완료",
+      stBank: "은행",
+      stHolder: "예금주",
+      stNumber: "계좌번호",
+      stNumberHint: "원번호는 암호화되어 저장되고, 화면과 API 응답에는 끝 4자리만 표시됩니다.",
+      stDefaultLabel: "기본 정산 계좌로 설정",
+      stDefaultBadge: "기본",
+      stVerified: "실명확인",
+      stAdd: "계좌 등록",
+      stSaved: "정산 계좌를 등록했습니다.",
+      stDeleted: "정산 계좌를 삭제했습니다.",
+      stDeleteConfirm: "이 정산 계좌를 삭제할까요?",
+      stErrNumber: "계좌번호는 숫자 8~16자리로 입력해 주세요.",
+      stErrHolder: "예금주를 입력해 주세요.",
+      stErrLimit: "정산 계좌는 회원당 5개까지 등록할 수 있습니다.",
+      stEmptyT: "등록된 정산 계좌가 없습니다",
+      stEmptyB: "포인트를 계좌로 받으려면 본인 명의 계좌를 등록해 주세요.",
+      txBizNo: "사업자등록번호",
+      txCompany: "상호",
+      txCeo: "대표자",
+      txEmail: "수취 메일",
+      txAddress: "주소",
+      txType: "업태",
+      txItem: "종목",
+      txSavedAt: "마지막 저장 {at}",
+      txErrBizNo: "사업자등록번호는 숫자 10자리입니다.",
+      txErrCompany: "상호를 입력해 주세요.",
+      txErrInvalid: "입력값을 확인해 주세요. (사업자번호 10자리·상호·올바른 메일)",
+      invAll: "관리자: 전체 회원 인보이스 보기",
+      invCount: "{n}건",
+      invEmptyT: "아직 인보이스가 없습니다",
+      invEmptyB: "발행·정산이 끝난 청구가 이곳에 표시됩니다.",
+      invTaxIssued: "세금계산서 {at}",
+      invFee: "수수료 {fee} · 지급액 {payout}",
+      invAdminOnly: "관리자만 전체 보기를 할 수 있습니다.",
+      invNote: "인보이스는 발행·정산이 끝난 청구만 표시됩니다. 세금계산서 발행일과 정산 금액(수수료·지급액)이 함께 보입니다.",
+      sessUnnamed: "AIDODO 통합 로그인",
+      sessNow: "현재 기기",
+      sessMeta: "{device} · 마지막 사용 {last} · 만료 {exp}",
+      sessEmptyT: "활성 세션이 없습니다",
+      sessEmptyB: "로그인하면 기기별 세션이 여기에 쌓입니다.",
+      sessionsNote: "통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.",
     
       bizName: "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
       bizReg: "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
@@ -854,6 +1021,68 @@
       wLedger: "Not connected yet",
       wBarNote: "Balance, earnings and payouts fill in once the server ledger is connected.",
       walletNote: "<b>Straight answer</b> — the balance, earnings and payout figures appear only once the server ledger is connected. What you see now is a <b>preview</b> of the structure, limits and tax rules, and the links above go to each site's existing request or consultation screen. Unified sign-in and the inquiry API keep working exactly as before.<br><b>Legal basis</b> — these points are earned only as activity rewards, with no cash top-up and no transfer between accounts, so they are run within the scope exempt from prepaid e-money issuance under Korea's Electronic Financial Transactions Act. Payouts follow other-income withholding rules and go through a tax review before they go live.",
+
+      mySpace: "My space",
+      tabInquiries: "Inquiries",
+      tabWallet: "Points wallet",
+      tabSettlement: "Settlement account",
+      tabTax: "Tax profile",
+      tabInvoices: "Invoices",
+      tabSessions: "Signed-in devices",
+      spaceError: "Could not load this. Please press refresh in a moment.",
+      spaceUnavailable: "The server is still being prepared. Please try again shortly.",
+      delete: "Delete",
+      wPendingLabel: "Pending payout",
+      wPointUnit: "P (points)",
+      wLedgerUnit: "entries",
+      walletNoteReal: "The balance and every earning and spend come from the unified member ledger on the server (/v1/wallet). The Showcase wallet is carried over once at sign-in, and points earned afterwards by all eight platforms use the same ledger. Payouts follow other-income withholding rules.",
+      walletEmptyT: "No ledger entries yet",
+      walletEmptyB: "Earn on Showcase or leave an experience review and it lands in this ledger.",
+      lsEarned: "Earned",
+      lsSpent: "Spent",
+      lsPending: "Pending",
+      lsPayout: "Paid out",
+      stBank: "Bank",
+      stHolder: "Account holder",
+      stNumber: "Account number",
+      stNumberHint: "The full number is stored encrypted; the screen and API show only the last four digits.",
+      stDefaultLabel: "Set as the default settlement account",
+      stDefaultBadge: "Default",
+      stVerified: "Verified",
+      stAdd: "Add account",
+      stSaved: "Settlement account added.",
+      stDeleted: "Settlement account deleted.",
+      stDeleteConfirm: "Delete this settlement account?",
+      stErrNumber: "Enter an account number of 8 to 16 digits.",
+      stErrHolder: "Enter the account holder name.",
+      stErrLimit: "You can register up to five settlement accounts.",
+      stEmptyT: "No settlement account yet",
+      stEmptyB: "Register an account in your own name to receive points as a bank payout.",
+      txBizNo: "Business registration number",
+      txCompany: "Company name",
+      txCeo: "CEO",
+      txEmail: "Invoice email",
+      txAddress: "Address",
+      txType: "Business type",
+      txItem: "Business item",
+      txSavedAt: "Last saved {at}",
+      txErrBizNo: "The business registration number is 10 digits.",
+      txErrCompany: "Enter the company name.",
+      txErrInvalid: "Check the values: 10-digit business number, company name and a valid email.",
+      invAll: "Admin: invoices of all members",
+      invCount: "{n}",
+      invEmptyT: "No invoices yet",
+      invEmptyB: "Issued and settled bills appear here.",
+      invTaxIssued: "Tax invoice {at}",
+      invFee: "Fee {fee} · payout {payout}",
+      invAdminOnly: "Only an administrator can see all members.",
+      invNote: "Only issued and settled bills are listed, with the tax invoice date and the settlement amounts (fee and payout).",
+      sessUnnamed: "AIDODO single sign-on",
+      sessNow: "This device",
+      sessMeta: "{device} · last used {last} · expires {exp}",
+      sessEmptyT: "No active sessions",
+      sessEmptyB: "Sessions appear here per device once you sign in.",
+      sessionsNote: "Single sign-on sessions last 30 days. If a device looks unfamiliar, change your password, sign out here and sign in again.",
     
   bizName: "KRSYS Inc. · CEO Youngdo Lee",
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
@@ -880,7 +1109,6 @@
     $$("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === state.lang));
     if (state.me) renderDash();
-    renderWallet();
   }
 
   // ── 유틸 ─────────────────────────────────────────────
@@ -1054,8 +1282,11 @@
     const token = state.session && state.session.access_token;
     const rt = state.session && state.session.refresh_token;
     if (!token || !rt) return null;
-    // 예비 주소로 붙은 경우 쿠키가 *.aidodo.kr 로 전달되지 않는다 — 성공한 척하지 않는다.
-    if (API !== DEFAULT_API.replace(/\/+$/, "")) return null;
+    // 예비 주소(onrender)로 붙은 경우에만 쿠키가 *.aidodo.kr 로 전달되지 않는다 — 성공한 척하지 않는다.
+    // api.aidodo.kr(기본) 이거나 페이지와 같은 오리진(로컬 검증·단일 도메인 배포)이면 쿠키가 공유된다.
+    const norm = (v) => String(v || "").replace(/\/+$/, "");
+    const sameOrigin = norm(API) === norm(location.origin);
+    if (norm(API) !== norm(DEFAULT_API) && !sameOrigin) return null;
     try {
       const res = await fetch(`${API}/v1/auth/session`, {
         method: "POST",
@@ -1097,17 +1328,23 @@
     return false;
   }
 
+  // Bearer(localStorage Supabase 세션) 또는 SSO 쿠키(aidodo_sid) 중 하나로 동작한다.
+  // 계정 화면에서 막 로그인해 로컬 세션이 없어도, 다른 사이트 위젯에서 로그인한 쿠키만으로 열린다.
   async function apiFetch(path, { method = "GET", body } = {}) {
-    let token = await accessToken();
-    if (!token) throw Object.assign(new Error("no_session"), { code: "no_session" });
+    const token = await accessToken();
     const call = (tk) =>
       fetch(`${API}${path}`, {
         method,
-        headers: { Authorization: `Bearer ${tk}`, ...(body ? { "Content-Type": "application/json" } : {}), Accept: "application/json" },
+        credentials: "include",
+        headers: {
+          ...(tk ? { Authorization: `Bearer ${tk}` } : {}),
+          ...(body ? { "Content-Type": "application/json" } : {}),
+          Accept: "application/json",
+        },
         body: body ? JSON.stringify(body) : undefined,
       });
     let res = await call(token);
-    if (res.status === 401) {
+    if (res.status === 401 && token) {
       const refreshed = await refreshSession();
       if (refreshed?.access_token) res = await call(refreshed.access_token);
     }
@@ -1130,7 +1367,6 @@
     $("#logoutBtn").classList.add("hidden");
     $("#whoBox").classList.add("hidden");
     setTab(tab);
-    renderWallet();
   }
 
   function showDash() {
@@ -1138,7 +1374,6 @@
     $("#dashView").classList.remove("hidden");
     $("#logoutBtn").classList.remove("hidden");
     $("#whoBox").classList.remove("hidden");
-    renderWallet();
   }
 
   function setTab(tab) {
@@ -1172,6 +1407,197 @@
     kamf: "KAMF",
     showcase: "AIDODO Showcase",
   };
+
+  /* ══════════════ 내 공간 — 탭 6개, 모두 실 API ══════════════
+     ?tab=inquiries|wallet|settlement|tax|invoices|sessions
+     — 위젯 드로어의 "내 공간" 딥링크와 1:1로 맞는다. */
+  const SPACE_TABS = ["inquiries", "wallet", "settlement", "tax", "invoices", "sessions"];
+  const space = { tab: "inquiries", loaded: {}, busy: {}, invoicesAll: false };
+
+  function spaceTabFromUrl() {
+    let raw = "";
+    try { raw = String(new URLSearchParams(location.search).get("tab") || "").toLowerCase(); } catch (e) { raw = ""; }
+    if (SPACE_TABS.indexOf(raw) > -1) return raw;
+    const h = String(location.hash || "").replace(/^#/, "").toLowerCase();
+    if (h === "inq" || h === "inquiries") return "inquiries";
+    if (SPACE_TABS.indexOf(h) > -1) return h;
+    return "inquiries";
+  }
+
+  function setSpace(tab, opts) {
+    opts = opts || {};
+    if (SPACE_TABS.indexOf(tab) < 0) tab = "inquiries";
+    space.tab = tab;
+    $$(".space-tabs button").forEach((b) => {
+      const on = b.dataset.space === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$("[data-space-panel]").forEach((p) => { p.hidden = p.getAttribute("data-space-panel") !== tab; });
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set("tab", tab);
+      u.hash = "";
+      history.replaceState(null, "", u.pathname + u.search);
+    } catch (e) { /* ignore */ }
+    if (!opts.silent) loadSpace(tab, opts.force === true);
+  }
+
+  function pts(n) { return Number(n || 0).toLocaleString("en-US"); }
+  function money(amount, currency) {
+    const n = Number(amount || 0);
+    const cur = String(currency || "KRW").toUpperCase();
+    if (cur === "KRW") return "₩" + n.toLocaleString("ko-KR");
+    return n.toLocaleString("en-US") + " " + cur;
+  }
+  function emptyBox(titleKey, bodyKey) {
+    return `<div class="empty"><div class="big" aria-hidden="true">·</div>` +
+      `<div style="font-weight:700;color:#33415c;margin-bottom:4px">${esc(t(titleKey))}</div>` +
+      `<div>${esc(t(bodyKey))}</div></div>`;
+  }
+  function spaceMsg(sel, text, kind) {
+    const el = $(sel);
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "formmsg" + (kind ? " " + kind : "");
+  }
+  function ledgerStatus(delta, status) {
+    const key = { earned: "lsEarned", spent: "lsSpent", pending: "lsPending", payout: "lsPayout" }[status];
+    if (key) return t(key);
+    return Number(delta) > 0 ? t("lsEarned") : t("lsSpent");
+  }
+
+  async function loadSpace(tab, force) {
+    if (!state.me) return;
+    if (space.busy[tab]) return;
+    if (!force && space.loaded[tab]) return;
+    space.busy[tab] = true;
+    try {
+      if (tab === "wallet") await loadWalletTab();
+      else if (tab === "settlement") await loadSettleTab();
+      else if (tab === "tax") await loadTaxTab();
+      else if (tab === "invoices") await loadInvoicesTab();
+      else if (tab === "sessions") await loadSessionsTab();
+      space.loaded[tab] = true;
+    } catch (err) {
+      if (err && (err.status === 401 || err.code === "no_session")) {
+        clearSession();
+        showAuth("login");
+        return;
+      }
+      spaceFail(tab, err);
+    } finally {
+      space.busy[tab] = false;
+      const up = $("#spaceUpdated");
+      if (up) up.textContent = fmtDate(new Date().toISOString());
+    }
+  }
+
+  function spaceFail(tab, err) {
+    const box = { wallet: "#walletRows", settlement: "#settleRows", invoices: "#invRows", sessions: "#sessionRows" }[tab];
+    const detail = err && err.status === 503 ? t("spaceUnavailable") : t("spaceError");
+    if (box) $(box).innerHTML = `<div class="empty"><div class="big" aria-hidden="true">!</div>${esc(detail)}</div>`;
+    else if (tab === "tax") spaceMsg("#txMsg", detail, "bad");
+  }
+
+  /* ── 포인트 지갑 ── */
+  async function loadWalletTab() {
+    const data = await apiFetch("/v1/wallet");
+    const w = (data && data.wallet) || {};
+    $("#walletBalance").textContent = pts(w.balance);
+    $("#walletPending").textContent = pts(w.pendingBalance);
+    const list = (data && data.ledger) || [];
+    $("#walletLedger").textContent = data && data.count != null ? String(data.count) : String(list.length);
+    const rows = $("#walletRows");
+    if (!list.length) {
+      rows.innerHTML = emptyBox("walletEmptyT", "walletEmptyB");
+      return;
+    }
+    rows.innerHTML = list.map((e) => {
+      const inPlus = Number(e.delta) > 0;
+      const sign = inPlus ? "+" : "−";
+      const meta = [PLATFORM_LABEL[e.site] || e.site, ledgerStatus(e.delta, e.status), fmtDate(e.createdAt)].filter(Boolean).join(" · ");
+      return `<div class="row">
+        <div class="row-main"><div class="row-t">${esc(e.reason || "—")}</div><div class="row-m">${esc(meta)}</div></div>
+        <span class="row-amt ${inPlus ? "in" : "out"}">${sign}${pts(Math.abs(Number(e.delta) || 0))} P</span>
+      </div>`;
+    }).join("");
+  }
+
+  /* ── 정산 계좌 ── */
+  async function loadSettleTab() {
+    const data = await apiFetch("/v1/account/settlement-accounts");
+    const list = (data && data.accounts) || [];
+    const rows = $("#settleRows");
+    if (!list.length) {
+      rows.innerHTML = emptyBox("stEmptyT", "stEmptyB");
+      return;
+    }
+    rows.innerHTML = list.map((a) => `<div class="row" data-account="${esc(a.id)}">
+      <div class="row-main">
+        <div class="row-t">${esc(a.bankName)} ${esc(a.masked)}
+          ${a.isDefault ? `<span class="ace">${esc(t("stDefaultBadge"))}</span>` : ""}
+          ${a.verifiedAt ? `<span class="ace">${esc(t("stVerified"))}</span>` : ""}</div>
+        <div class="row-m">${esc(a.holderName)} · ${esc(fmtDay(a.createdAt))}</div>
+      </div>
+      <button type="button" class="row-del" data-del-account="${esc(a.id)}">${esc(t("delete"))}</button>
+    </div>`).join("");
+  }
+
+  /* ── 세금계산서 정보 ── */
+  async function loadTaxTab() {
+    const data = await apiFetch("/v1/account/tax-profile");
+    const p = (data && data.profile) || null;
+    $("#txBizNo").value = p && p.bizNo ? String(p.bizNo) : "";
+    $("#txCompany").value = p && p.companyName ? p.companyName : "";
+    $("#txCeo").value = p && p.ceoName ? p.ceoName : "";
+    $("#txEmail").value = p && p.taxEmail ? p.taxEmail : "";
+    $("#txAddress").value = p && p.address ? p.address : "";
+    $("#txType").value = p && p.bizType ? p.bizType : "";
+    $("#txItem").value = p && p.bizItem ? p.bizItem : "";
+    $("#txSavedAt").textContent = p && p.updatedAt ? t("txSavedAt", { at: fmtDate(p.updatedAt) }) : "";
+    spaceMsg("#txMsg", "");
+  }
+
+  /* ── 인보이스 · 청구 ── */
+  async function loadInvoicesTab() {
+    const q = space.invoicesAll ? "?all=1" : "";
+    const data = await apiFetch("/v1/account/invoices" + q);
+    const list = (data && data.invoices) || [];
+    $("#invCount").textContent = t("invCount", { n: list.length });
+    const rows = $("#invRows");
+    if (!list.length) {
+      rows.innerHTML = emptyBox("invEmptyT", "invEmptyB");
+      return;
+    }
+    rows.innerHTML = list.map((v) => {
+      const parts = [fmtDate(v.createdAt), v.status ? String(v.status) : "", v.taxInvoiceIssuedAt ? t("invTaxIssued", { at: fmtDay(v.taxInvoiceIssuedAt) }) : ""]
+        .filter(Boolean).map(esc).join(" · ");
+      const fee = Number(v.feeAmount) ? `<div class="row-m">${esc(t("invFee", { fee: money(v.feeAmount, v.currency), payout: money(v.payoutAmount, v.currency) }))}</div>` : "";
+      return `<div class="row">
+        <span class="badge b-${esc(v.platform || "aidodo")}">${esc(PLATFORM_LABEL[v.platform] || v.platform || "—")}</span>
+        <div class="row-main"><div class="row-t">${esc(parts)}</div>${fee}</div>
+        <span class="row-amt">${esc(money(v.amount, v.currency))}</span>
+      </div>`;
+    }).join("");
+  }
+
+  /* ── 로그인 기기 ── */
+  async function loadSessionsTab() {
+    const data = await apiFetch("/v1/account/sessions");
+    const list = (data && data.sessions) || [];
+    const rows = $("#sessionRows");
+    if (!list.length) {
+      rows.innerHTML = emptyBox("sessEmptyT", "sessEmptyB");
+      return;
+    }
+    rows.innerHTML = list.map((s) => `<div class="row">
+      <div class="row-main">
+        <div class="row-t">${esc(s.label || t("sessUnnamed"))} ${s.current ? `<span class="now">${esc(t("sessNow"))}</span>` : ""}</div>
+        <div class="row-m">${esc(t("sessMeta", { device: s.device || "—", last: fmtDate(s.lastUsedAt || s.createdAt), exp: fmtDay(s.expiresAt) }))}</div>
+      </div>
+    </div>`).join("");
+  }
 
   // ── 관리자(role=admin) 판별 · 전용 UI ──────────────────
   // 1차: /v1/account/me 의 user.app_metadata (API 가 내려 줄 때)
@@ -1221,16 +1647,8 @@
     }
   }
 
-  // 포인트 지갑 · 정산 센터 — 원장 연동 전이라 상태만 보여 준다(금액은 체험 표기).
-  function renderWallet() {
-    const signedIn = !!state.me;
-    const balance = $("#walletBalance");
-    const acct = $("#walletAcctState");
-    const ledger = $("#walletLedger");
-    if (balance) balance.textContent = signedIn ? t("wBalDemo") : t("wBalGuest");
-    if (acct) acct.textContent = t("wAcctShort");
-    if (ledger) ledger.textContent = t("wLedger");
-  }
+  // 포인트 지갑 · 정산 · 세무 · 인보이스 · 기기 탭은 모두 서버 API 의 실제 값을 그린다.
+  // (아래 renderWallet 은 더 이상 쓰지 않는다 — 호출부도 함께 정리했다)
 
   function renderDash() {
     const me = state.me;
@@ -1269,12 +1687,10 @@
 
     renderInquiries(me);
     renderRole();
-    renderWallet();
   }
 
   function renderInquiries(me) {
     const items = Array.isArray(me.inquiries) ? me.inquiries : [];
-    $("#inqUpdated").textContent = fmtDate(new Date().toISOString());
 
     const chips = [];
     chips.push(`<span class="chip">${esc(t("all"))} <b>${items.length}</b></span>`);
@@ -1322,6 +1738,9 @@
       state.me = await apiFetch("/v1/account/me");
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
+      const invAllWrap = $("#invAllWrap");
+      if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
+      setSpace(spaceTabFromUrl(), { force: true });
     } catch (err) {
       if (err.status === 401 || err.code === "no_session") {
         clearSession();
@@ -1592,12 +2011,128 @@
     }
   });
 
+  // ── 내 공간 탭 ───────────────────────────────────────
+  $$(".space-tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => setSpace(btn.dataset.space));
+  });
+
+  // ── 정산 계좌 등록·삭제 ──────────────────────────────
+  $("#settleForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const raw = $("#stBank").value || "";
+    const [bankCode, bankName] = raw.split("|");
+    const accountNumber = $("#stNumber").value.replace(/\D/g, "");
+    const holderName = $("#stHolder").value.trim();
+    if (accountNumber.length < 8 || accountNumber.length > 16) {
+      spaceMsg("#stMsg", t("stErrNumber"), "bad");
+      $("#stNumber").focus();
+      return;
+    }
+    if (!holderName) {
+      spaceMsg("#stMsg", t("stErrHolder"), "bad");
+      $("#stHolder").focus();
+      return;
+    }
+    state.busy = true;
+    busy($("#stSubmit"), true, t("stAdd"));
+    spaceMsg("#stMsg", "");
+    try {
+      await apiFetch("/v1/account/settlement-accounts", {
+        method: "POST",
+        body: { bankCode, bankName, accountNumber, holderName, isDefault: $("#stDefault").checked },
+      });
+      $("#stNumber").value = "";
+      $("#stHolder").value = "";
+      spaceMsg("#stMsg", t("stSaved"), "good");
+      space.loaded.settlement = false;
+      await loadSettleTab();
+    } catch (err) {
+      if (err.status === 409) spaceMsg("#stMsg", t("stErrLimit"), "bad");
+      else if (err.status === 401) { clearSession(); showAuth("login"); }
+      else spaceMsg("#stMsg", t("errGeneric"), "bad");
+    } finally {
+      state.busy = false;
+      busy($("#stSubmit"), false, t("stAdd"));
+    }
+  });
+
+  $("#settleRows").addEventListener("click", async (ev) => {
+    const btn = ev.target && ev.target.closest ? ev.target.closest("[data-del-account]") : null;
+    if (!btn) return;
+    if (!window.confirm(t("stDeleteConfirm"))) return;
+    const id = btn.getAttribute("data-del-account");
+    btn.disabled = true;
+    try {
+      await apiFetch(`/v1/account/settlement-accounts/${encodeURIComponent(id)}`, { method: "DELETE" });
+      spaceMsg("#stMsg", t("stDeleted"), "good");
+      space.loaded.settlement = false;
+      await loadSettleTab();
+    } catch (err) {
+      btn.disabled = false;
+      if (err.status === 401) { clearSession(); showAuth("login"); return; }
+      spaceMsg("#stMsg", t("errGeneric"), "bad");
+    }
+  });
+
+  // ── 세금계산서 정보 저장 ─────────────────────────────
+  $("#taxForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (state.busy) return;
+    const bizNo = $("#txBizNo").value.replace(/\D/g, "");
+    const companyName = $("#txCompany").value.trim();
+    const taxEmail = $("#txEmail").value.trim();
+    if (bizNo.length !== 10) { spaceMsg("#txMsg", t("txErrBizNo"), "bad"); $("#txBizNo").focus(); return; }
+    if (!companyName) { spaceMsg("#txMsg", t("txErrCompany"), "bad"); $("#txCompany").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(taxEmail)) { spaceMsg("#txMsg", t("errEmail"), "bad"); $("#txEmail").focus(); return; }
+    state.busy = true;
+    busy($("#txSubmit"), true, t("save"));
+    spaceMsg("#txMsg", "");
+    try {
+      const data = await apiFetch("/v1/account/tax-profile", {
+        method: "PUT",
+        body: {
+          bizNo,
+          companyName,
+          ceoName: $("#txCeo").value.trim(),
+          address: $("#txAddress").value.trim(),
+          bizType: $("#txType").value.trim(),
+          bizItem: $("#txItem").value.trim(),
+          taxEmail,
+        },
+      });
+      const p = (data && data.profile) || {};
+      $("#txSavedAt").textContent = p.updatedAt ? t("txSavedAt", { at: fmtDate(p.updatedAt) }) : "";
+      spaceMsg("#txMsg", t("saved"), "good");
+      try { sessionStorage.removeItem("aidodo.sso.company"); } catch (e) { /* ignore */ }
+    } catch (err) {
+      if (err.status === 401) { clearSession(); showAuth("login"); }
+      else if (err.status === 400) spaceMsg("#txMsg", t("txErrInvalid"), "bad");
+      else spaceMsg("#txMsg", t("errGeneric"), "bad");
+    } finally {
+      state.busy = false;
+      busy($("#txSubmit"), false, t("save"));
+    }
+  });
+
+  // ── 인보이스: 관리자 전체 보기 ───────────────────────
+  $("#invAll").addEventListener("change", () => {
+    space.invoicesAll = !!$("#invAll").checked;
+    space.loaded.invoices = false;
+    loadInvoicesTab().then(() => { space.loaded.invoices = true; }).catch((err) => {
+      if (err.status === 403) { space.invoicesAll = false; $("#invAll").checked = false; spaceMsg("#invCount", t("invAdminOnly")); }
+      else spaceFail("invoices", err);
+    });
+  });
+
   // ── 새로고침·로그아웃 ────────────────────────────────
   $("#refreshBtn").addEventListener("click", async () => {
     try {
       state.me = await apiFetch("/v1/account/me");
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
+      space.loaded = {};
+      await loadSpace(space.tab, true);
       toast(t("refresh"));
     } catch {
       toast(t("errGeneric"));
