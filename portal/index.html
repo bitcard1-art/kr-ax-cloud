@@ -1248,9 +1248,10 @@
       const me = await api("/v1/portal/me");
       state.me = me;
       state.preview = Boolean(me.preview);
-      showApp();
+      // 로그인 직후 사용자가 다른 탭을 먼저 눌러도 덮어쓰지 않게 화면을 먼저 맞춘 뒤 보여 준다.
       setView("dash");
       renderAll();
+      showApp();
       await Promise.all([loadWork(), loadPpr()]);
     } catch (err) {
       state.mode = "token";
@@ -1348,9 +1349,9 @@
       const me = await api("/v1/portal/me");
       state.me = me;
       sessionStorage.setItem(LS.token, token);
-      showApp();
       setView("dash");
       renderAll();
+      showApp();
       await Promise.all([loadWork(), loadPpr()]);
     } catch (err) {
       state.token = "";

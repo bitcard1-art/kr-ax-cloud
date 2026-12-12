@@ -47,7 +47,11 @@ def login(page):
 
 
 def nav(page):
-    page.click("button[data-view=bpo]")
+    for _ in range(4):
+        page.click("button[data-view=bpo]")
+        page.wait_for_timeout(600)
+        if page.locator("#view-bpo").is_visible() and page.locator("#bpoCards .bpo-card").count():
+            break
     page.wait_for_selector("#view-bpo:not(.hidden)", timeout=20000)
     page.wait_for_selector("#bpoCards .bpo-card", timeout=30000)
 
