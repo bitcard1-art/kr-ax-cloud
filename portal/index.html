@@ -660,6 +660,7 @@
           </div>
           <div class="panel-body">
             <div class="bpo-fields" id="bpoFormFields"></div>
+            <div class="tiny" id="bpoSampleNote" style="margin-top:8px;color:var(--warn)" hidden></div>
             <div class="bpo-form-actions">
               <button class="btn btn-ghost" id="bpoSampleBtn" type="button" data-i18n="bpoExamples">예시 채우기</button>
               <button class="btn btn-primary" id="bpoRunBtn" type="button" data-i18n="bpoRun">실행 요청</button>
@@ -814,6 +815,7 @@
     bpoSelected: null,  // 선택한 서비스
     bpoJobList: null,   // 내 BPO 작업 목록
     bpoCurrent: null,   // 열린 산출물
+    bpoSample: false,   // 예시 채우기로 만든 검증 작업 표시
     busy: false,
   };
 
@@ -948,6 +950,7 @@
       bpoDelete: "검증 데이터 삭제", bpoDeleteConfirm: "이 검증 작업을 삭제할까요? TRACE 에 삭제 기록만 남습니다.", bpoDeleted: "검증 작업을 삭제했습니다.",
       bpoSampleTag: "검증(sample)", bpoRunMsg: "산출물을 만들었습니다. 승인 대기함에도 함께 표시됩니다.",
       bpoSelectService: "업무를 선택하세요", bpoSelectBody: "카드를 누르면 입력 폼이 열립니다.",
+      bpoSampleHint: "검증(sample) 작업으로 표시됩니다 — 생성 후 [검증 데이터 삭제]로 정리할 수 있습니다.",
       bpoNeedService: "6대 업무 중 하나를 먼저 선택하세요.", bpoRequired: "필수",
       bpoNoJobs: "해당 상태의 업무가 없습니다", bpoOpen: "열기",
       bpoTableMore: "표는 앞부분만 화면에 보여 줍니다. 전체는 CSV 로 내려받으세요.",
@@ -1087,6 +1090,7 @@
       bpoDelete: "Delete test data", bpoDeleteConfirm: "Delete this test job? Only the deletion record stays in TRACE.", bpoDeleted: "Test job deleted.",
       bpoSampleTag: "sample", bpoRunMsg: "Deliverable created. It also appears in the approval inbox.",
       bpoSelectService: "Select a service", bpoSelectBody: "Press a card to open its input form.",
+      bpoSampleHint: "Marked as a sample job — you can clean it up with [Delete test data] after reviewing.",
       bpoNeedService: "Select one of the six services first.", bpoRequired: "required",
       bpoNoJobs: "No work in this status", bpoOpen: "Open",
       bpoTableMore: "Only the first rows are shown. Download the CSV for the full list.",
@@ -1661,6 +1665,7 @@
       </button>`).join("");
     $$("#bpoCards [data-bpo-service]").forEach((el) => el.addEventListener("click", () => {
       state.bpoSelected = el.dataset.bpoService;
+      state.bpoSample = false;
       renderBpoCards();
       renderBpoForm();
       $("#bpoFormPanel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1674,6 +1679,8 @@
     panel.hidden = false;
     $("#bpoFormTitle").textContent = `${t("bpoFormTitle")} · ${s.label}`;
     $("#bpoFormOuts").textContent = `${t("bpoOutputs")}: ${(s.outputs || []).join(" · ")}`;
+    const note = $("#bpoSampleNote");
+    if (note) note.hidden = !state.bpoSample;
     $("#bpoFormFields").innerHTML = s.fields.map((f) => {
       const req = f.required ? ' <span style="color:var(--danger)">*</span>' : "";
       const cls = f.type === "textarea" ? "field full" : "field";
@@ -1715,7 +1722,10 @@
     btn.disabled = true;
     try {
       const res = await api("/v1/portal/bpo/sample", { method: "POST", body: { service: state.bpoSelected } });
+      state.bpoSample = true;
       bpoFill(res.inputs || {});
+      const note = $("#bpoSampleNote");
+      if (note) { note.hidden = false; note.textContent = t("bpoSampleHint"); }
     } catch (err) {
       pageAlert(err.body?.detail || err.message);
     } finally { btn.disabled = false; }
@@ -1734,8 +1744,9 @@
     state.bpoCurrent = null;
     renderBpoResult();
     try {
-      const res = await api("/v1/portal/bpo/jobs", { method: "POST", body: { service: state.bpoSelected, inputs, lang: state.lang } });
+      const res = await api("/v1/portal/bpo/jobs", { method: "POST", body: { service: state.bpoSelected, inputs, lang: state.lang, sample: state.bpoSample === true } });
       state.bpoCurrent = res.job;
+      state.bpoSample = false;
       renderBpoResult();
       toast(t("bpoRunMsg"));
       await loadBpo();
@@ -1913,6 +1924,7 @@
         close();
         toast(t("bpoRevisionMsg"));
         state.bpoSelected = job.service;
+        state.bpoSample = job.sample === true;
         state.bpoCurrent = null;
         renderBpoResult();
         await loadBpo();
