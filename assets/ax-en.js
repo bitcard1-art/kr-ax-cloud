@@ -427,7 +427,7 @@ window.AX_EN = {
   cmp4b: "A four-week pilot PoC proving one workstream → monthly subscription",
   cmp4c: "A two-week Shadow Run against the current way → monthly outsourcing",
   cmpFoot: "BPO scope and market rates are on <a href=\"https://bpo.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">bpo.aidodo.kr ↗</a>. Both products run on the same 8 platforms; only the contract differs.",
-  pkPilotBox: "<b>About the pilot PoC.</b> The pilot PoC runs four weeks for KRW 5.0M (VAT excluded). When you convert to a formal engagement, the pilot fee is credited against the setup fee. The workstream scope is fixed in writing before the start.",
+  pkPilotBox: "<b>About the pilot PoC.</b> The pilot PoC runs four weeks for KRW 5.0M (VAT excluded). When you convert to a formal engagement, the pilot fee is credited against the setup fee.",
   volTh0: "Monthly volume basis",
   volTh1: "Starter",
   volTh2: "Pro",
