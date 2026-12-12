@@ -1,0 +1,3 @@
+127.0.0.1 - - [13/Dec/2026 00:21:43] "GET /portal/ HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 00:21:43] "GET /assets/legal.css?v=20261212a HTTP/1.1" 200 -
+127.0.0.1 - - [13/Dec/2026 00:21:43] "GET /assets/account-widget.js?v=20261212w3 HTTP/1.1" 200 -
