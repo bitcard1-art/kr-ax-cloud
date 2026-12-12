@@ -1326,6 +1326,12 @@
   }
 
   async function loadInvoices() {
+    // 관리자 키 모드에는 회원 쿠키 세션이 없어 이 API 가 401 이 된다 — 요청 자체를 보내지 않고 안내만 남긴다.
+    if (state.mode === "key") {
+      $("#stInvoices").textContent = "—";
+      $("#invList").innerHTML = '<div class="empty"><b>인보이스는 통합 로그인(SSO) 관리자 전용입니다</b>통합 로그인 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
+      return;
+    }
     let d = null;
     try {
       d = await api("/v1/account/invoices?all=1&limit=50");
