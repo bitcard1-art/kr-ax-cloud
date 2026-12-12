@@ -276,6 +276,19 @@
   .b-blocked{background:var(--danger-soft);color:var(--danger)}
   .b-won2{background:var(--ok-soft);color:var(--ok)}
   .b-rejected2{background:var(--grey-soft);color:#4c5b75}
+
+  /* ── 영업 5축 워크벤치 ─────────────────────────── */
+  .ax-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 4px}
+  .ax-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .ax-field label{font-size:11px;color:#6b7890;font-weight:600}
+  .ax-field input,.ax-field select,.ax-field textarea{padding:6px 9px;font-size:12.5px;border:1px solid #e2e6ee;border-radius:8px;background:#fff;color:inherit;font-family:inherit;width:100%;box-sizing:border-box}
+  .ax-sec{margin-top:18px;padding-top:14px;border-top:1px solid #e9ecf2}
+  .ax-sec h4{margin:0 0 8px;font-size:13px}
+  .ax-quote{border:1px solid #e6e9f0;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .ax-quote.on{border-color:#bcd0f7;background:#f6f9ff}
+  .ax-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ax-mini{font-size:11.5px;color:#5a677d}
+  @media (max-width:640px){ .ax-grid{grid-template-columns:1fr 1fr} }
   .tl{display:flex;flex-direction:column}
   .tl-item{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line-2)}
   .tl-item:first-child{border-top:0}
@@ -609,37 +622,62 @@
         <div class="page-head">
           <div>
             <h2>영업 5단계 · AI 관제</h2>
-            <p>거래처 1곳 = 업무번호(<span class="mono">KRSYS-2026-NNN</span>) 1개. 빅토리아·메일 AI·콜 AI·판크·매칭 AI가 같은 타임라인을 읽고 씁니다.</p>
+            <p>⑤ 영업기회·사업성 → ① 제품·견적(PPR 승인 발행) → ② 거래처 접점 → ③ 영업지원 → ④ 유지보수 티켓. <b>승인(approved)된 견적만</b> 고객사 포털로 나가고, 내부 원가·이익률은 포털에 절대 나가지 않습니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
-            <button class="btn btn-ghost btn-sm" id="salesRefresh" type="button">새로고침</button>
+            <button class="btn btn-ghost btn-sm" id="axRefresh" type="button">새로고침</button>
           </div>
         </div>
 
-        <div class="stats five" id="salesStages"></div>
-        <div class="tiny muted" id="salesSummary" style="margin:-6px 0 16px">—</div>
+        <div class="stats five" id="axAxes"></div>
+        <div class="tiny muted" id="axSummary" style="margin:-6px 0 16px">—</div>
 
         <div class="grid-2">
           <div class="panel">
-            <div class="panel-head"><h3>이슈 · 막힌 건</h3><div class="spacer"></div><span class="tiny muted" id="salesIssueNote">—</span></div>
-            <div class="panel-body tight" id="salesIssues"></div>
+            <div class="panel-head">
+              <h3>⑤ 영업기회 · 사업성</h3>
+              <div class="spacer"></div>
+              <select class="input select-sm" id="axStageFilter" aria-label="단계 필터"></select>
+              <select class="input select-sm" id="axCatFilter" aria-label="영업 구분 필터"></select>
+              <input class="input select-sm" id="axQ" placeholder="회사·기회번호" style="max-width:140px" aria-label="검색">
+              <button class="btn btn-dark btn-sm" id="axNewOpp" type="button">+ 영업기회</button>
+            </div>
+            <div class="panel-body tight" id="axOppList"></div>
           </div>
-          <div class="panel">
-            <div class="panel-head"><h3>다음 대처 방향</h3><div class="spacer"></div><span class="tiny muted" id="salesNextNote">—</span></div>
-            <div class="panel-body tight" id="salesNext"></div>
+          <div class="panel detail" id="axDetailPanel">
+            <div class="empty" id="axDetailEmpty">
+              <b>영업기회를 선택하세요</b>
+              <span>왼쪽에서 건을 누르면 사업성·견적·접점·지원·티켓이 한 화면에 열립니다.</span>
+            </div>
+            <div id="axDetail" class="hidden"></div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-head">
-            <div class="chips" id="salesStageChips"></div>
-            <div class="spacer"></div>
-            <select class="input select-sm" id="salesPlatform" aria-label="플랫폼 필터"><option value="">전체 플랫폼</option></select>
-            <select class="input select-sm" id="salesStatus" aria-label="상태 필터"><option value="">전체 상태</option></select>
-            <input class="input select-sm" id="salesQ" placeholder="회사명·업무번호 검색" style="max-width:190px" aria-label="검색">
+          <div class="panel-head"><h3>거래처 파이프라인 · AI 공용 타임라인 (기존 운영)</h3><div class="spacer"></div><button class="btn btn-ghost btn-sm" id="salesRefresh" type="button">새로고침</button></div>
+          <div class="panel-body">
+            <div class="stats five" id="salesStages"></div>
+            <div class="tiny muted" id="salesSummary" style="margin:-6px 0 16px">—</div>
+            <div class="grid-2">
+              <div>
+                <div class="panel-head"><h3>이슈 · 막힌 건</h3><div class="spacer"></div><span class="tiny muted" id="salesIssueNote">—</span></div>
+                <div class="panel-body tight" id="salesIssues"></div>
+              </div>
+              <div>
+                <div class="panel-head"><h3>다음 대처 방향</h3><div class="spacer"></div><span class="tiny muted" id="salesNextNote">—</span></div>
+                <div class="panel-body tight" id="salesNext"></div>
+              </div>
+            </div>
+            <div class="panel-head" style="margin-top:12px">
+              <div class="chips" id="salesStageChips"></div>
+              <div class="spacer"></div>
+              <select class="input select-sm" id="salesPlatform" aria-label="플랫폼 필터"><option value="">전체 플랫폼</option></select>
+              <select class="input select-sm" id="salesStatus" aria-label="상태 필터"><option value="">전체 상태</option></select>
+              <input class="input select-sm" id="salesQ" placeholder="회사명·업무번호 검색" style="max-width:190px" aria-label="검색">
+            </div>
+            <div class="panel-body tight" id="salesList"></div>
           </div>
-          <div class="panel-body tight" id="salesList"></div>
         </div>
 
         <div class="panel hidden" id="salesDetailPanel">
@@ -835,6 +873,7 @@
     tenantWork: [],
     tenantPpr: [],
     sales: { overview: null, accounts: [], filters: { stage: "", platform: "", status: "", q: "" }, sel: null, detail: null, timeline: [], total: 0 },
+    ax: { pipe: null, opps: [], filters: { stage: "", category: "", q: "" }, sel: null, detail: null, editQuote: null },
     trace: [],
     traceTenant: "",
     traceLimit: 30,
@@ -1342,7 +1381,7 @@
       return '<div class="empty"><b>조건에 맞는 문의가 없습니다</b>아직 접수된 문의가 없거나, 필터가 좁습니다.</div>';
     }
     const head = "<tr><th>접수</th><th>회사 · 업종</th>" + (compact ? "" : '<th class="hide-sm">담당 · 연락</th>') +
-      '<th class="hide-sm">시장 · 수량</th><th>상태</th><th class="hide-sm">소스</th></tr>';
+      '<th class="hide-sm">시장 · 수량</th><th>상태</th><th>영업기회</th><th class="hide-sm">소스</th></tr>';
     const body = rows.map((r) => {
       const st = r.status || "new";
       return '<tr data-inq="' + esc(r.id) + '" style="cursor:pointer">' +
@@ -1351,6 +1390,7 @@
         (compact ? "" : '<td class="hide-sm"><div>' + esc(r.contact_name || "—") + '</div><div class="sub">' + esc(r.email || "—") + "</div></td>") +
         '<td class="hide-sm"><div>' + esc(r.market || "—") + '</div><div class="sub">' + esc(r.quantity || "—") + "</div></td>" +
         "<td>" + badge(st, INQ_STATUS_LABEL[st] || st) + "</td>" +
+        '<td><button class="btn btn-ghost btn-sm" data-promote="' + esc(r.id) + '" type="button">영업기회로 등록 →</button></td>' +
         '<td class="hide-sm mono tiny">' + esc(r.source || "—") + "</td></tr>";
     }).join("");
     return '<div class="tbl-wrap"><table class="tbl"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>";
@@ -1783,6 +1823,647 @@
     return badge(SALES_STATUS_BADGE[status] || status, SALES_STATUS_LABEL[status] || status);
   }
 
+  // ── 영업 5축 워크벤치 (⑤ 기회·사업성 → ① 견적·PPR 승인 → ② 접점 → ③ 지원 → ④ 티켓) ──
+  const AX_CATEGORIES = ["지자체 ARS 및 기타", "전자문서", "EDC", "AX", "B2B 소싱", "AI BPO"];
+  const AX_STAGES = ["접수", "사업성검토", "견적산출", "제안·협상", "수주", "실주"];
+  const AX_STAGE_BADGE = { 접수: "new", 사업성검토: "screening", 견적산출: "quoted", "제안·협상": "awaiting_approval", 수주: "won", 실주: "closed" };
+  const AX_QUOTE_LABEL = { draft: "초안", approved: "승인·발행", superseded: "이전 버전", accepted: "고객 수락", revision_requested: "수정 요청", rejected: "반려" };
+  const AX_QUOTE_BADGE = { draft: "ai_drafted", approved: "approved", superseded: "closed", accepted: "won", revision_requested: "screening", rejected: "rejected" };
+  const AX_BID_LABEL = { undecided: "미정", bid: "추진", no_bid: "미추진" };
+  const AX_MODES = ["자체", "외주", "혼합"];
+  const AX_TICKET_BADGE = { open: "screening", in_progress: "awaiting_approval", resolved: "executed", closed: "closed" };
+  const AX_SUPPORT_BADGE = { planned: "ai_drafted", in_progress: "awaiting_approval", done: "executed", dropped: "closed" };
+
+  const axMoney = (v) => (v === null || v === undefined || v === "" ? "—" : Number(v).toLocaleString("ko-KR"));
+  const axPct = (v) => (v === null || v === undefined ? "—" : (Number(v) * 100).toFixed(1) + "%");
+
+  function axBadge(map, key, label) {
+    return '<span class="badge b-' + esc(map[key] || "closed") + '">' + esc(label) + "</span>";
+  }
+
+  function axParseItems(text) {
+    return String(text || "")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split("|").map((s) => s.trim());
+        return {
+          name: parts[0] || "",
+          qty: Number(String(parts[1] || "1").replace(/,/g, "")) || 0,
+          unit_price: Number(String(parts[2] || "0").replace(/,/g, "")) || 0,
+        };
+      })
+      .filter((it) => it.name);
+  }
+
+  // 서버(salesOps.computeQuote)와 같은 산식 — 미리보기용.
+  function axCalc() {
+    const items = axParseItems($("#axItemLines") ? $("#axItemLines").value : "");
+    const itemsTotal = items.reduce((s, it) => s + it.qty * it.unit_price, 0);
+    const labor = Number($("#axLabor").value || 0);
+    const outsource = Number($("#axOutsource").value || 0);
+    const direct = Number($("#axDirect").value || 0);
+    const cost = labor + outsource + direct;
+    const comm = Number($("#axComm").value || 0) / 100;
+    const margin = Number($("#axMargin").value || 0) / 100;
+    const denom = 1 - comm - margin;
+    if (denom <= 0.01) return { ok: false, cost, itemsTotal };
+    const base = cost / denom;
+    const supply = itemsTotal > 0 ? itemsTotal : base;
+    const vat = supply * 0.1;
+    const profit = supply - cost - supply * comm;
+    return { ok: true, items, itemsTotal, cost, base, supply, vat, total: supply + vat, profit, margin: supply ? profit / supply : 0, below: supply < base };
+  }
+
+  function axRenderPreview() {
+    const el = $("#axPreview");
+    if (!el) return;
+    const c = axCalc();
+    if (!c.ok) {
+      el.innerHTML = '<span style="color:#b23b3b">수수료율 + 목표이익률이 100% 이상이라 기준가를 만들 수 없습니다.</span>';
+      return;
+    }
+    el.innerHTML =
+      '<div class="ax-line" style="gap:14px">' +
+      "<span>계약 원가 <b>" + axMoney(Math.round(c.cost)) + "</b></span>" +
+      "<span>기준가 <b>" + axMoney(Math.round(c.base)) + "</b></span>" +
+      "<span>공급가 <b>" + axMoney(Math.round(c.supply)) + "</b></span>" +
+      "<span>부가세 <b>" + axMoney(Math.round(c.vat)) + "</b></span>" +
+      "<span>총액 <b>" + axMoney(Math.round(c.total)) + "</b></span>" +
+      "<span>예상 이익 <b>" + axMoney(Math.round(c.profit)) + "</b> (" + axPct(c.margin) + ")</span>" +
+      (c.below ? '<span style="color:#b23b3b">⚠ 기준가(승인 하한) 미달 — 승인 시 사유 필수</span>' : "") +
+      "</div>";
+  }
+
+  async function loadSaleAx() {
+    const f = state.ax.filters;
+    const qs = new URLSearchParams();
+    if (f.stage) qs.set("stage", f.stage);
+    if (f.category) qs.set("category", f.category);
+    if (f.q) qs.set("q", f.q);
+    const [pipe, list] = await Promise.all([
+      api("/v1/platform/sales/pipeline"),
+      api("/v1/platform/sales/opportunities?" + qs.toString()),
+    ]);
+    state.ax.pipe = pipe;
+    state.ax.opps = list.opportunities || [];
+    renderAxAxes();
+    renderAxList();
+    if (state.ax.sel) await openOpp(state.ax.sel, true).catch(handleErr);
+  }
+
+  function renderAxAxes() {
+    const p = state.ax.pipe;
+    const a = p && p.axes;
+    const navEl = $("#navSales");
+    if (navEl) {
+      const n = a ? Number(a.quote.draft) + Number(a.quote.revision) : 0;
+      navEl.textContent = String(n);
+      navEl.className = "count" + (n ? "" : " zero");
+    }
+    const cards = a
+      ? [
+          { k: "⑤ 영업기회", v: a.opportunity.total, s: "진행 " + num(a.opportunity.open) + " · 예상 " + axMoney(a.opportunity.value) },
+          { k: "① 견적 · 승인", v: a.quote.total, s: "초안 " + num(a.quote.draft) + " · 승인 " + num(a.quote.approved) + " · 수락 " + num(a.quote.accepted) },
+          { k: "② 거래처 접점", v: a.contact.total, s: "기록된 접점·약속" },
+          { k: "③ 영업지원", v: a.support.total, s: "진행 " + num(a.support.open) + "건" },
+          { k: "④ 유지보수", v: a.maintenance.total, s: "미결 " + num(a.maintenance.open) + " · 유상 " + num(a.maintenance.paid) },
+        ]
+      : [];
+    $("#axAxes").innerHTML = cards.length
+      ? cards
+          .map(
+            (c) =>
+              '<div class="stat"><div class="k">' + esc(c.k) + '</div><div class="v">' + num(c.v) + '</div><div class="s">' + esc(c.s) + "</div></div>",
+          )
+          .join("")
+      : '<div class="stat"><div class="k">영업 5축</div><div class="v">—</div><div class="s">불러오는 중</div></div>';
+
+    $("#axSummary").textContent = a
+      ? "승인 발행 견적 " + axMoney(a.quote.approved_value) + "원 · " + (p.trace || []).length + "건 최근 TRACE · " + fmtTime(p.time)
+      : "영업 5축을 불러오는 중입니다.";
+  }
+
+  function renderAxList() {
+    const rows = state.ax.opps;
+    if (!rows.length) {
+      $("#axOppList").innerHTML =
+        '<div class="empty"><b>영업기회가 없습니다</b>문의 접수에서 [영업기회로 등록 →] 을 누르거나 + 영업기회로 직접 만드세요.</div>';
+      return;
+    }
+    $("#axOppList").innerHTML =
+      '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>기회번호</th><th>회사 · 건</th><th>영업 구분</th><th>단계</th><th class="hide-sm">예상 공급가</th><th class="hide-sm">견적</th><th class="hide-sm">티켓</th></tr></thead><tbody>' +
+      rows
+        .map(
+          (o) =>
+            '<tr data-opp="' + esc(o.id) + '" style="cursor:pointer"' + (state.ax.sel === o.id ? ' class="sel"' : "") + ">" +
+            '<td class="mono tiny">' + esc(o.opp_code) + "</td>" +
+            '<td><div class="co">' + esc(o.company_name) + '</div><div class="sub">' + esc(o.title) + "</div></td>" +
+            '<td class="tiny hide-sm">' + esc(o.sales_category) + "</td>" +
+            "<td>" + axBadge(AX_STAGE_BADGE, o.stage, o.stage) + "</td>" +
+            '<td class="tiny hide-sm">' + axMoney(o.expected_supply_price) + "</td>" +
+            '<td class="tiny hide-sm">' + num(o.approved_quotes || 0) + " / " + num(o.quote_count || 0) + "</td>" +
+            '<td class="tiny hide-sm">' + num(o.open_tickets || 0) + "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table></div>";
+  }
+
+  async function openOpp(id, quietReload) {
+    state.ax.sel = id;
+    $("#axDetailEmpty").classList.add("hidden");
+    $("#axDetail").classList.remove("hidden");
+    if (!quietReload) $("#axDetail").innerHTML = '<div style="padding:26px" align="center"><div class="skeleton" style="width:60%;margin:0 auto"></div></div>';
+    const d = await api("/v1/platform/sales/opportunities/" + encodeURIComponent(id));
+    if (state.ax.sel === id) {
+      state.ax.detail = d;
+      renderAxDetail();
+      $$("#axOppList tr[data-opp]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.opp === id));
+    }
+  }
+
+  function renderAxDetail() {
+    const d = state.ax.detail;
+    if (!d) return;
+    const o = d.opportunity;
+    const quotes = d.quotes || [];
+    const editing = state.ax.editQuote && quotes.find((q) => q.id === state.ax.editQuote);
+    const draft = editing || null;
+
+    const opt = (list, sel) => list.map((v) => '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(v) + "</option>").join("");
+
+    const stageChips = AX_STAGES.map(
+      (s) =>
+        '<button class="chip' + (o.stage === s ? " on" : "") + '" data-ax="set-stage" data-id="' + esc(s) + '" type="button">' + esc(s) + "</button>",
+    ).join("");
+
+    const quoteRows = quotes.length
+      ? quotes
+          .map((q) => {
+            const canApprove = q.status === "draft";
+            return (
+              '<div class="ax-quote' + (q.status === "approved" ? " on" : "") + '">' +
+              '<div class="ax-line"><b class="mono">' + esc(q.quote_no) + "</b>" +
+              '<span class="tiny muted">v' + num(q.version) + "</span>" +
+              axBadge(AX_QUOTE_BADGE, q.status, AX_QUOTE_LABEL[q.status] || q.status) +
+              '<span class="spacer" style="flex:1"></span>' +
+              "<span>공급가 <b>" + axMoney(q.supply_price) + "</b></span>" +
+              '<span class="ax-mini">부가세 ' + axMoney(q.vat) + " · 총액 " + axMoney(q.total_amount) + "</span>" +
+              "</div>" +
+              '<div class="ax-line ax-mini" style="margin-top:6px">' +
+              "<span>원가 " + axMoney(q.cost_total) + "</span><span>기준가 " + axMoney(q.base_price) + "</span>" +
+              "<span>이익 " + axMoney(q.expected_profit) + " (" + axPct(q.margin_rate) + ")</span>" +
+              (q.approved_by ? "<span>승인 " + esc(q.approved_by) + " · " + esc(fmtTime(q.approved_at)) + "</span>" : "") +
+              "</div>" +
+              (canApprove
+                ? '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="approve-quote" data-id="' + esc(q.id) + '" type="button">PPR 승인 · 포털 발행</button>' +
+                  '<button class="btn btn-ghost btn-sm" data-ax="edit-quote" data-id="' + esc(q.id) + '" type="button">초안 수정</button>' +
+                  '<button class="btn btn-ghost btn-sm" data-ax="reject-quote" data-id="' + esc(q.id) + '" type="button">반려</button></div>'
+                : "") +
+              "</div>"
+            );
+          })
+          .join("")
+      : '<div class="empty"><b>아직 견적이 없습니다</b>아래에서 품목·원가를 넣고 초안을 만드세요.</div>';
+
+    const contacts = (d.contacts || []).length
+      ? (d.contacts || [])
+          .map(
+            (c) =>
+              '<div class="ax-quote"><div class="ax-line"><b>' + esc(c.name) + "</b>" +
+              (c.role_title ? '<span class="tiny muted">' + esc(c.role_title) + "</span>" : "") +
+              '<span class="badge b-new">' + esc(c.channel) + "</span>" +
+              '<span class="spacer" style="flex:1"></span><span class="tiny muted">' + esc(fmtTime(c.met_at)) + "</span></div>" +
+              (c.summary ? '<div class="tiny" style="margin-top:4px">' + esc(c.summary) + "</div>" : "") +
+              (c.next_action ? '<div class="ax-mini">다음: ' + esc(c.next_action) + "</div>" : "") +
+              "</div>",
+          )
+          .join("")
+      : '<div class="empty"><b>접점 기록이 없습니다</b>② 거래처관리 — 누구와 무엇을 이야기했는지 남기세요.</div>';
+
+    const support = (d.support || []).length
+      ? (d.support || [])
+          .map(
+            (s) =>
+              '<div class="ax-quote"><div class="ax-line"><b>' + esc(s.title) + "</b>" +
+              axBadge(AX_SUPPORT_BADGE, s.status, s.status) +
+              '<span class="tiny muted">' + esc(s.kind) + (s.due_date ? " · " + esc(s.due_date) : "") + "</span>" +
+              '<span class="spacer" style="flex:1"></span>' +
+              (s.status !== "done" ? '<button class="btn btn-ghost btn-sm" data-ax="done-support" data-id="' + esc(s.id) + '" type="button">완료</button>' : "") +
+              "</div></div>",
+          )
+          .join("")
+      : '<div class="empty"><b>산출물이 없습니다</b>③ 영업지원 — 제안서·미팅·자료를 등록하세요.</div>';
+
+    const tickets = (d.tickets || []).length
+      ? (d.tickets || [])
+          .map(
+            (t) =>
+              '<div class="ax-quote"><div class="ax-line"><b class="mono">' + esc(t.ticket_no) + "</b>" +
+              "<span>" + esc(t.title) + "</span>" +
+              axBadge(AX_TICKET_BADGE, t.status, t.status) +
+              '<span class="badge b-' + (t.support_type === "유상" ? "quoted" : "queued") + '">' + esc(t.support_type) + "</span>" +
+              '<span class="spacer" style="flex:1"></span>' +
+              '<span class="ax-mini">실공수 ' + (t.actual_hours === null || t.actual_hours === undefined ? "—" : t.actual_hours + "h") + "</span>" +
+              (["open", "in_progress"].includes(t.status)
+                ? '<button class="btn btn-ghost btn-sm" data-ax="resolve-ticket" data-id="' + esc(t.id) + '" type="button">해결</button>'
+                : "") +
+              "</div></div>",
+          )
+          .join("")
+      : '<div class="empty"><b>티켓이 없습니다</b>④ 유지보수 — 무상/유상 경계를 여기서 가릅니다.</div>';
+
+    const trace = (d.trace || []).length
+      ? '<div class="tl">' + (d.trace || [])
+          .map(
+            (t) =>
+              '<div class="tl-item"><div><div class="tl-when">' + esc(fmtTime(t.created_at)) + '</div><div class="tiny muted">' + esc(t.actor_id || t.actor_type) + "</div></div>" +
+              '<div><div class="tl-who mono">' + esc(t.action) + '</div><div class="tl-sum">' + esc(t.decision_basis || "—") + "</div></div></div>",
+          )
+          .join("") + "</div>"
+      : '<div class="empty"><b>기록이 없습니다</b></div>';
+
+    $("#axDetail").innerHTML =
+      '<div class="panel-head"><h3 id="axCompany">' + esc(o.company_name) + "</h3>" +
+      axBadge(AX_STAGE_BADGE, o.stage, o.stage) +
+      '<div class="spacer"></div><span class="tiny muted mono">' + esc(o.opp_code) + "</span></div>" +
+      '<div class="panel-body">' +
+      '<div class="chips" style="margin-bottom:6px">' + stageChips + "</div>" +
+
+      '<div class="ax-sec"><h4>⑤ 사업성 · 수주 전략</h4>' +
+      '<div class="ax-grid">' +
+      '<div class="ax-field"><label>영업 구분</label><select id="axCategory">' + opt(AX_CATEGORIES, o.sales_category) + "</select></div>" +
+      '<div class="ax-field"><label>Bid/No-Bid</label><select id="axBid">' +
+      Object.keys(AX_BID_LABEL).map((k) => '<option value="' + k + '"' + (k === o.bid_decision ? " selected" : "") + ">" + AX_BID_LABEL[k] + "</option>").join("") +
+      "</select></div>" +
+      '<div class="ax-field"><label>Bid 점수 (0~100)</label><input id="axScore" type="number" min="0" max="100" value="' + (o.bid_score ?? "") + '"></div>' +
+      '<div class="ax-field"><label>예상 공급가</label><input id="axSupply" type="number" value="' + (o.expected_supply_price ?? "") + '"></div>' +
+      '<div class="ax-field"><label>내부 원가</label><input id="axCost" type="number" value="' + (o.internal_cost ?? "") + '"></div>' +
+      '<div class="ax-field"><label>수행 방식</label><select id="axMode"><option value="">—</option>' + opt(AX_MODES, o.execution_mode || "") + "</select></div>" +
+      '<div class="ax-field"><label>납기</label><input id="axDue" type="date" value="' + esc(o.due_date || "") + '"></div>' +
+      '<div class="ax-field"><label>담당</label><input id="axOwner" type="text" value="' + esc(o.owner || "") + '"></div>' +
+      "</div>" +
+      '<div class="ax-field" style="margin-top:8px"><label>메모 · 사업성 판단 근거</label><textarea id="axNotes" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit">' + esc(o.notes || "") + "</textarea></div>" +
+      '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="save-opp" type="button">사업성 저장</button>' +
+      '<span class="ax-mini">이익 = 예상 공급가 − 내부 원가 · 포털에는 공급가·견적만 나갑니다</span></div>' +
+      "</div>" +
+
+      '<div class="ax-sec"><h4>① 제품·견적 — 원가·기준가·PPR 승인 발행</h4>' + quoteRows +
+      '<div class="ax-quote" style="margin-top:10px">' +
+      '<div class="ax-line"><b>' + (draft ? "초안 수정 · " + esc(draft.quote_no) : "새 견적 초안") + "</b>" +
+      '<span class="spacer" style="flex:1"></span>' +
+      (draft ? '<button class="btn btn-ghost btn-sm" data-ax="cancel-edit" type="button">새 초안으로</button>' : "") +
+      "</div>" +
+      '<div class="ax-field" style="margin-top:8px"><label>품목 — 한 줄에 하나, 이름|수량|단가 (예: 공공 AX 챗봇 모듈|1|30000000)</label>' +
+      '<textarea id="axItemLines" rows="3" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit">' +
+      esc(draft ? (draft.items || []).map((it) => it.name + "|" + it.qty + "|" + it.unit_price).join("\n") : "") +
+      "</textarea></div>" +
+      '<div class="ax-grid">' +
+      '<div class="ax-field"><label>투입 인건비</label><input id="axLabor" type="number" value="' + (draft ? draft.labor_cost : "") + '"></div>' +
+      '<div class="ax-field"><label>외주비</label><input id="axOutsource" type="number" value="' + (draft ? draft.outsourcing_cost : "") + '"></div>' +
+      '<div class="ax-field"><label>직접비</label><input id="axDirect" type="number" value="' + (draft ? draft.direct_cost : "") + '"></div>' +
+      '<div class="ax-field"><label>수수료율 %</label><input id="axComm" type="number" step="0.1" value="' + (draft ? Number(draft.commission_rate) * 100 : 0) + '"></div>' +
+      '<div class="ax-field"><label>목표이익률 %</label><input id="axMargin" type="number" step="0.1" value="' + (draft ? Number(draft.target_margin) * 100 : 20) + '"></div>' +
+      '<div class="ax-field"><label>유효기간</label><input id="axValid" type="date" value="' + esc(draft ? draft.valid_until || "" : "") + '"></div>' +
+      "</div>" +
+      '<div id="axPreview" class="ax-mini" style="margin-top:8px">계산을 누르면 기준가·공급가·이익이 나옵니다.</div>' +
+      '<div class="ax-line" style="margin-top:8px"><button class="btn btn-ghost btn-sm" data-ax="calc" type="button">계산</button>' +
+      '<button class="btn btn-dark btn-sm" data-ax="save-quote" type="button">' + (draft ? "초안 저장" : "초안 만들기") + "</button></div>" +
+      "</div></div>" +
+
+      '<div class="ax-sec"><h4>② 거래처 접점 · 약속</h4>' + contacts +
+      '<div class="ax-grid" style="margin-top:8px">' +
+      '<div class="ax-field"><label>이름</label><input id="axContactName" type="text" placeholder="김담당"></div>' +
+      '<div class="ax-field"><label>직함</label><input id="axContactRole" type="text" placeholder="정보화팀장"></div>' +
+      '<div class="ax-field"><label>채널</label><select id="axContactChannel"><option value="call">통화</option><option value="meeting">미팅</option><option value="email">메일</option><option value="visit">방문</option><option value="panc">판크</option><option value="etc">기타</option></select></div>' +
+      '<div class="ax-field"><label>다음 약속</label><input id="axContactNext" type="text" placeholder="제안서 송부"></div>' +
+      "</div>" +
+      '<div class="ax-field" style="margin-top:8px"><label>내용</label><input id="axContactSummary" type="text" placeholder="요구·합의 사항"></div>' +
+      '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="add-contact" type="button">접점 등록</button></div>' +
+      "</div>" +
+
+      '<div class="ax-sec"><h4>③ 영업지원 산출물</h4>' + support +
+      '<div class="ax-grid" style="margin-top:8px">' +
+      '<div class="ax-field"><label>구분</label><select id="axSupportKind"><option value="proposal">제안서</option><option value="meeting">미팅</option><option value="material">자료</option><option value="demo">데모</option><option value="other">기타</option></select></div>' +
+      '<div class="ax-field"><label>제목</label><input id="axSupportTitle" type="text" placeholder="공공 AX 제안서 v1"></div>' +
+      '<div class="ax-field"><label>기한</label><input id="axSupportDue" type="date"></div>' +
+      "</div>" +
+      '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="add-support" type="button">산출물 등록</button></div>' +
+      "</div>" +
+
+      '<div class="ax-sec"><h4>④ 유지보수 티켓</h4>' + tickets +
+      '<div class="ax-grid" style="margin-top:8px">' +
+      '<div class="ax-field"><label>제목</label><input id="axTicketTitle" type="text" placeholder="ARS 응답 지연"></div>' +
+      '<div class="ax-field"><label>구분</label><select id="axTicketType"><option value="무상">무상</option><option value="유상">유상</option></select></div>' +
+      '<div class="ax-field"><label>우선순위</label><select id="axTicketPriority"><option value="normal">보통</option><option value="high">높음</option><option value="urgent">긴급</option><option value="low">낮음</option></select></div>' +
+      "</div>" +
+      '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="add-ticket" type="button">티켓 등록</button></div>' +
+      "</div>" +
+
+      '<div class="ax-sec"><h4>TRACE — 이 건의 판단·승인 기록</h4>' + trace + "</div>" +
+      "</div>";
+  }
+
+  function axNewOppModal() {
+    openModal({
+      title: "영업기회 등록",
+      body:
+        '<div class="ax-grid">' +
+        '<div class="ax-field"><label>회사</label><input id="noCompany" type="text" placeholder="광명시청 세정과"></div>' +
+        '<div class="ax-field"><label>영업 구분</label><select id="noCategory">' + AX_CATEGORIES.map((c) => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("") + "</select></div>" +
+        "</div>" +
+        '<div class="ax-field" style="margin-top:8px"><label>건명</label><input id="noTitle" type="text" placeholder="지방세 ARS 갱신 + 무인수납기 2대"></div>' +
+        '<div class="ax-field" style="margin-top:8px"><label>고객사(테넌트) 연결 — 포털에 보이게 하려면 필수</label><select id="noTenant"><option value="">— 연결 안 함 —</option></select></div>' +
+        '<div class="ax-field" style="margin-top:8px"><label>요구사항</label><textarea id="noReq" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit"></textarea></div>',
+      foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="noSave" type="button">등록</button>',
+      onMount: async () => {
+        try {
+          const t = await api("/v1/platform/tenants?limit=200");
+          const sel = $("#noTenant");
+          (t.tenants || []).forEach((x) => {
+            const op = document.createElement("option");
+            op.value = x.id;
+            op.textContent = x.name + " (" + x.slug + ")";
+            sel.appendChild(op);
+          });
+        } catch (err) { /* 테넌트 목록 실패는 무시 — 연결 없이 등록 가능 */ }
+        $("#noSave").addEventListener("click", async () => {
+          const body = {
+            company_name: $("#noCompany").value.trim(),
+            title: $("#noTitle").value.trim() || "신규 영업기회",
+            sales_category: $("#noCategory").value,
+            tenant_id: $("#noTenant").value || null,
+            requirement: $("#noReq").value.trim() || null,
+          };
+          if (!body.company_name) { toast("회사를 입력하세요.", "err"); return; }
+          try {
+            const r = await api("/v1/platform/sales/opportunities", { method: "POST", body });
+            closeModal();
+            toast("영업기회를 등록했습니다.", "ok");
+            await loadSaleAx();
+            await openOpp(r.opportunity.id);
+          } catch (err) { handleErr(err); }
+        });
+      },
+    });
+  }
+
+  async function axAct(act, id, el) {
+    const d = state.ax.detail;
+    const o = d && d.opportunity;
+    try {
+      if (act === "refresh") { await loadSaleAx(); return; }
+      if (act === "new-opp") { axNewOppModal(); return; }
+      if (!o) return;
+
+      if (act === "set-stage") {
+        if (id === o.stage) return;
+        await api("/v1/platform/sales/opportunities/" + encodeURIComponent(o.id), {
+          method: "PATCH",
+          body: { stage: id, note: "관리자 콘솔 단계 이동" },
+        });
+        await loadSaleAx();
+        return;
+      }
+
+      if (act === "save-opp") {
+        await api("/v1/platform/sales/opportunities/" + encodeURIComponent(o.id), {
+          method: "PATCH",
+          body: {
+            sales_category: $("#axCategory").value,
+            bid_decision: $("#axBid").value,
+            bid_score: $("#axScore").value === "" ? null : Number($("#axScore").value),
+            expected_supply_price: $("#axSupply").value === "" ? null : Number($("#axSupply").value),
+            internal_cost: $("#axCost").value === "" ? null : Number($("#axCost").value),
+            execution_mode: $("#axMode").value || null,
+            due_date: $("#axDue").value || null,
+            owner: $("#axOwner").value.trim() || null,
+            notes: $("#axNotes").value.trim() || null,
+            note: "사업성·수주 전략 갱신",
+          },
+        });
+        toast("사업성 정보를 저장했습니다.", "ok");
+        await loadSaleAx();
+        return;
+      }
+
+      if (act === "calc") { axRenderPreview(); return; }
+
+      if (act === "edit-quote") {
+        state.ax.editQuote = id;
+        renderAxDetail();
+        axRenderPreview();
+        $("#axItemLines").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (act === "cancel-edit") { state.ax.editQuote = null; renderAxDetail(); return; }
+
+      if (act === "save-quote") {
+        const c = axCalc();
+        if (!c.ok) { toast("수수료율 + 목표이익률이 100% 이상입니다.", "err"); return; }
+        const body = {
+          items: c.items,
+          labor_cost: Number($("#axLabor").value || 0),
+          outsourcing_cost: Number($("#axOutsource").value || 0),
+          direct_cost: Number($("#axDirect").value || 0),
+          commission_rate: Number($("#axComm").value || 0) / 100,
+          target_margin: Number($("#axMargin").value || 0) / 100,
+          valid_until: $("#axValid").value || null,
+        };
+        if (state.ax.editQuote) {
+          await api("/v1/platform/sales/quotes/" + encodeURIComponent(state.ax.editQuote), { method: "PATCH", body });
+          state.ax.editQuote = null;
+          toast("초안을 수정했습니다.", "ok");
+        } else {
+          body.opp_id = o.id;
+          const r = await api("/v1/platform/sales/quotes", { method: "POST", body });
+          toast("견적 초안 " + r.quote.quote_no + " 을 만들었습니다.", "ok");
+        }
+        await loadSaleAx();
+        return;
+      }
+
+      if (act === "approve-quote") {
+        const q = (d.quotes || []).find((x) => x.id === id);
+        const below = q && Number(q.supply_price) < Number(q.base_price);
+        openModal({
+          title: "PPR 승인 · 고객사 포털 발행",
+          body:
+            '<div class="alert show" style="margin-bottom:12px">승인하면 이 견적이 고객사 포털에 발행되고, 같은 건의 이전 승인본은 자동으로 내려갑니다. 판단 근거는 TRACE 에 남습니다.</div>' +
+            '<dl class="kv"><dt>견적</dt><dd class="mono">' + esc(q ? q.quote_no + " v" + q.version : "") + "</dd>" +
+            "<dt>공급가</dt><dd>" + axMoney(q && q.supply_price) + "원</dd>" +
+            "<dt>기준가(하한)</dt><dd>" + axMoney(q && q.base_price) + "원</dd>" +
+            "<dt>예상 이익</dt><dd>" + axMoney(q && q.expected_profit) + "원 (" + axPct(q && q.margin_rate) + ")</dd></dl>" +
+            (below ? '<div class="alert warn show" style="margin:12px 0"><b>기준가 미달</b> — 전결권자 승인 사유가 필요합니다(필수).</div>' : "") +
+            '<div class="ax-field" style="margin-top:10px"><label>승인 사유' + (below ? " (필수)" : " (선택)") + "</label><input id=\"aqNote\" type=\"text\" placeholder=\"" + (below ? "예: 전략 실증 — 3개월 후 유료 전환" : "예: 대표 승인") + '"></div>',
+          foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="aqGo" type="button">승인하고 발행</button>',
+          onMount: () => {
+            $("#aqGo").addEventListener("click", async () => {
+              const note = $("#aqNote").value.trim();
+              if (below && !note) { toast("기준가 미달 건은 승인 사유가 필요합니다.", "err"); return; }
+              try {
+                await api("/v1/platform/sales/quotes/" + encodeURIComponent(id) + "/approve", { method: "POST", body: { note: note || null } });
+                closeModal();
+                toast("승인·발행했습니다. 고객사 포털에 표시됩니다.", "ok");
+                await loadSaleAx();
+              } catch (err) { handleErr(err); }
+            });
+          },
+        });
+        return;
+      }
+
+      if (act === "reject-quote") {
+        openModal({
+          title: "견적 초안 반려",
+          body: '<div class="ax-field"><label>반려 사유 (필수)</label><input id="rqNote" type="text" placeholder="원가 재산정 필요"></div>',
+          foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-danger btn-sm" id="rqGo" type="button">반려</button>',
+          onMount: () => {
+            $("#rqGo").addEventListener("click", async () => {
+              const note = $("#rqNote").value.trim();
+              if (!note) { toast("반려 사유를 입력하세요.", "err"); return; }
+              try {
+                await api("/v1/platform/sales/quotes/" + encodeURIComponent(id) + "/reject", { method: "POST", body: { note } });
+                closeModal();
+                toast("반려했습니다.", "ok");
+                await loadSaleAx();
+              } catch (err) { handleErr(err); }
+            });
+          },
+        });
+        return;
+      }
+
+      if (act === "add-contact") {
+        const name = $("#axContactName").value.trim();
+        if (!name) { toast("이름을 입력하세요.", "err"); return; }
+        await api("/v1/platform/sales/contacts", {
+          method: "POST",
+          body: {
+            opp_id: o.id,
+            name,
+            role_title: $("#axContactRole").value.trim() || null,
+            channel: $("#axContactChannel").value,
+            summary: $("#axContactSummary").value.trim() || null,
+            next_action: $("#axContactNext").value.trim() || null,
+          },
+        });
+        toast("접점을 기록했습니다.", "ok");
+        await loadSaleAx();
+        return;
+      }
+
+      if (act === "add-support") {
+        const title = $("#axSupportTitle").value.trim();
+        if (!title) { toast("산출물 제목을 입력하세요.", "err"); return; }
+        await api("/v1/platform/sales/support", {
+          method: "POST",
+          body: { opp_id: o.id, kind: $("#axSupportKind").value, title, due_date: $("#axSupportDue").value || null },
+        });
+        toast("산출물을 등록했습니다.", "ok");
+        await loadSaleAx();
+        return;
+      }
+      if (act === "done-support") {
+        await api("/v1/platform/sales/support/" + encodeURIComponent(id), { method: "PATCH", body: { status: "done" } });
+        await loadSaleAx();
+        return;
+      }
+
+      if (act === "add-ticket") {
+        const title = $("#axTicketTitle").value.trim();
+        if (!title) { toast("티켓 제목을 입력하세요.", "err"); return; }
+        await api("/v1/platform/sales/maintenance", {
+          method: "POST",
+          body: { opp_id: o.id, title, support_type: $("#axTicketType").value, priority: $("#axTicketPriority").value },
+        });
+        toast("티켓을 등록했습니다.", "ok");
+        await loadSaleAx();
+        return;
+      }
+      if (act === "resolve-ticket") {
+        openModal({
+          title: "티켓 해결 처리",
+          body:
+            '<div class="ax-grid"><div class="ax-field"><label>실공수 (h)</label><input id="tkHours" type="number" step="0.5" placeholder="2"></div>' +
+            '<div class="ax-field"><label>구분</label><select id="tkType"><option value="무상">무상</option><option value="유상">유상</option></select></div></div>',
+          foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="tkGo" type="button">해결</button>',
+          onMount: () => {
+            $("#tkGo").addEventListener("click", async () => {
+              try {
+                await api("/v1/platform/sales/maintenance/" + encodeURIComponent(id), {
+                  method: "PATCH",
+                  body: {
+                    status: "resolved",
+                    actual_hours: $("#tkHours").value === "" ? null : Number($("#tkHours").value),
+                    support_type: $("#tkType").value,
+                  },
+                });
+                closeModal();
+                toast("티켓을 해결 처리했습니다.", "ok");
+                await loadSaleAx();
+              } catch (err) { handleErr(err); }
+            });
+          },
+        });
+        return;
+      }
+    } catch (err) {
+      handleErr(err);
+    }
+  }
+
+  async function promoteInquiry(id) {
+    try {
+      const r = await api("/v1/platform/sales/opportunities", { method: "POST", body: { inquiry_id: id } });
+      toast("영업기회 " + r.opportunity.opp_code + " 로 등록했습니다.", "ok");
+      switchView("sales");
+      await loadSaleAx();
+      await openOpp(r.opportunity.id);
+    } catch (err) {
+      if (err.status === 409 && err.data && err.data.opportunity) {
+        toast("이미 영업기회로 등록된 문의입니다. 해당 건을 엽니다.", "ok");
+        switchView("sales");
+        await loadSaleAx();
+        await openOpp(err.data.opportunity.id);
+        return;
+      }
+      handleErr(err);
+    }
+  }
+
+  function bindSaleAx() {
+    const refresh = () => loadSaleAx().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    if ($("#axRefresh")) $("#axRefresh").addEventListener("click", refresh);
+    if ($("#axNewOpp")) $("#axNewOpp").addEventListener("click", axNewOppModal);
+
+    const sf = $("#axStageFilter");
+    const cf = $("#axCatFilter");
+    if (sf) sf.innerHTML = '<option value="">전체 단계</option>' + AX_STAGES.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
+    if (cf) cf.innerHTML = '<option value="">전체 구분</option>' + AX_CATEGORIES.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
+    if (sf) sf.addEventListener("change", () => { state.ax.filters.stage = sf.value; loadSaleAx().catch(handleErr); });
+    if (cf) cf.addEventListener("change", () => { state.ax.filters.category = cf.value; loadSaleAx().catch(handleErr); });
+    let qt = null;
+    if ($("#axQ")) $("#axQ").addEventListener("input", () => {
+      clearTimeout(qt);
+      qt = setTimeout(() => { state.ax.filters.q = $("#axQ").value.trim(); loadSaleAx().catch(handleErr); }, 350);
+    });
+
+    const vs = $("#view-sales");
+    if (vs) {
+      vs.addEventListener("click", (e) => {
+        const act = e.target.closest("[data-ax]");
+        if (act) { e.preventDefault(); axAct(act.dataset.ax, act.dataset.id, act); return; }
+        const tr = e.target.closest("tr[data-opp]");
+        if (tr) openOpp(tr.dataset.opp).catch(handleErr);
+      });
+      vs.addEventListener("input", (e) => {
+        if (["axItemLines", "axLabor", "axOutsource", "axDirect", "axComm", "axMargin"].includes(e.target.id)) axRenderPreview();
+      });
+    }
+  }
+
   function renderSales() {
     const o = state.sales.overview;
     const f = state.sales.filters;
@@ -2103,12 +2784,13 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") loadTrace().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
-    if (v === "sales") loadSales().catch(handleErr);
+    if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "members") loadMembersView().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
   function bind() {
+    bindSaleAx();
     $("#loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const key = $("#keyInput").value.trim();
@@ -2168,6 +2850,8 @@
     $("#fLimit").addEventListener("change", async () => { state.inqFilters.limit = Number($("#fLimit").value) || 50; await loadInquiries(); });
     $("#inqRefresh").addEventListener("click", async () => { await loadOverview(); await loadInquiries(); toast("새로고침했습니다.", "ok"); });
     $("#inqList").addEventListener("click", (e) => {
+      const promo = e.target.closest("[data-promote]");
+      if (promo) { e.preventDefault(); e.stopPropagation(); promoteInquiry(promo.dataset.promote); return; }
       const tr = e.target.closest("tr[data-inq]");
       if (tr) openInquiry(tr.dataset.inq);
     });
