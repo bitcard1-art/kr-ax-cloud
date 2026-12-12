@@ -1160,7 +1160,8 @@
     await loadOverview();
     await loadInquiries();
     await loadTrace();
-    switchView("overview");
+    // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
+    if (state.view === "overview") switchView("overview");
   }
 
   // ── 데이터 ──────────────────────────────────────
