@@ -196,3 +196,10 @@ Render 서비스 `srv-dcdn3au7bikc73etuc8g`(`b2b-aidodo-api`)의 `ALLOWED_ORIGIN
 Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남아 있지만, 실제로는
 `https://cloud.aidodo.kr/` 200 + `http://` → 301 → `https://` 로 동작하고 Enforce HTTPS도 켜진 상태입니다
 (인증서 발급 완료). 배지 표시는 GitHub 쪽 지연이며, 시간이 지나면 "DNS check successful"로 바뀝니다.
+
+## 2026-12-13 — /admin/ 「전문가 마켓」 관제
+
+- `GET /v1/platform/pro/experts` — 입점 심사 목록(승인 대기·게시 중·일시정지), 카드 요금·활동유형·수취인·신청 경로.
+- **[승인 · 마켓 게시] / [일시정지] / [다시 게시]** — pro.aidodo.kr 마켓에 즉시 반영.
+- `GET /v1/platform/pro/consultations` — AI 분신 상담 최근 50건, 경과·단위·공급가액·정산 상태(recorded/skipped/failed).
+- **[+ 전문가 시드 등록]** — 실제 검증된 전문가를 관리자 키로 바로 게시(수취인 UUID 비우면 정산 생략 경고).

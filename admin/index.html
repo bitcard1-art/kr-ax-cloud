@@ -422,6 +422,7 @@
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
       <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
       <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
+      <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
@@ -695,6 +696,47 @@
         </div>
       </section>
 
+      <!-- 6-2. 전문가 마켓 (pro.aidodo.kr) -->
+      <section id="view-pro" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>전문가 마켓 · AI 분신 상담</h2>
+            <p>pro.aidodo.kr 입점 신청을 심사하고 마켓에 게시합니다. 상담이 끝나면 실제 경과 시간만큼 <b>billing_events</b>에 자동 기록되어 「정산 · 배분」으로 이어집니다. 게스트 체험·본인 분신·무료 상담은 과금 기록을 만들지 않습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://pro.aidodo.kr/#market" target="_blank" rel="noopener">마켓 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="proRefresh" type="button">새로고침</button>
+            <button class="btn btn-dark btn-sm" id="proNew" type="button">+ 전문가 시드 등록</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat hot"><div class="k">심사 대기</div><div class="v" id="proPending">—</div><div class="s">승인 전 게시 안 됨</div></div>
+          <div class="stat green"><div class="k">마켓 게시 중</div><div class="v" id="proApproved">—</div><div class="s">고객 상담 가능</div></div>
+          <div class="stat"><div class="k">일시정지</div><div class="v" id="proSuspended">—</div><div class="s">마켓에서 내림</div></div>
+          <div class="stat blue"><div class="k">상담 과금 합계</div><div class="v" id="proBilled">—</div><div class="s" id="proBilledSub">최근 50건 · 기록된 건</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>입점 심사 · 게시 관리</h3><div class="spacer"></div>
+            <div class="chips" id="proStatusChips">
+              <button class="chip on" data-prostatus="" type="button">전체</button>
+              <button class="chip" data-prostatus="pending" type="button">승인 대기</button>
+              <button class="chip" data-prostatus="approved" type="button">게시 중</button>
+              <button class="chip" data-prostatus="suspended" type="button">일시정지</button>
+            </div>
+          </div>
+          <div class="panel-body tight" id="proExpertList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>AI 분신 상담 · 정산 상태</h3><div class="spacer"></div><span class="tiny muted" id="proConsultNote">—</span></div>
+          <div class="panel-body tight" id="proConsultList"></div>
+        </div>
+      </section>
+
       <!-- 5. TRACE -->
       <section id="view-trace" class="hidden">
         <div class="page-head">
@@ -957,6 +999,7 @@
     traceTenant: "",
     traceLimit: 30,
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
+    pro: { status: "", experts: [], consults: null },
     memberOptions: null,
     busy: false,
   };
@@ -3220,11 +3263,187 @@
     modalMount = null;
   }
 
+  // ── 전문가 마켓 (pro.aidodo.kr) ───────────────────
+  const PRO_STATUS_LABEL = { pending: "승인 대기", approved: "게시 중", suspended: "일시정지" };
+  const PRO_VERIFY_LABEL = { personal: "개인 전문가", business: "사업자 인증", license: "면허 인증" };
+  const PRO_RATE_LABEL = { sec: "10초", time: "10분", case: "건" };
+  const PRO_BILL_LABEL = { none: "과금 없음", recorded: "과금 기록", skipped: "기록 생략", failed: "기록 실패" };
+
+  async function loadProView() {
+    const [list, cons] = await Promise.all([
+      api("/v1/platform/pro/experts"),
+      api("/v1/platform/pro/consultations?limit=50"),
+    ]);
+    state.pro.experts = list.experts || [];
+    state.pro.summary = list.summary || {};
+    state.pro.consults = cons;
+    renderProStats();
+    renderProExperts();
+    renderProConsults();
+  }
+
+  function renderProStats() {
+    const s = state.pro.summary || {};
+    $("#proPending").textContent = num(s.pending || 0);
+    $("#proApproved").textContent = num(s.approved || 0);
+    $("#proSuspended").textContent = num(s.suspended || 0);
+    const t = (state.pro.consults && state.pro.consults.totals) || { billed: 0, billedCount: 0 };
+    $("#proBilled").textContent = money(t.billed || 0);
+    $("#proBilledSub").textContent = "최근 50건 중 " + num(t.billedCount || 0) + "건 기록";
+    const nav = $("#navPro");
+    if (nav) {
+      const n = Number(s.pending || 0);
+      nav.textContent = String(n);
+      nav.className = "count" + (n ? "" : " zero");
+    }
+  }
+
+  function renderProExperts() {
+    const all = state.pro.experts || [];
+    const rows = state.pro.status ? all.filter((e) => e.status === state.pro.status) : all;
+    const wrap = $("#proExpertList");
+    if (!wrap) return;
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty"><b>해당 상태의 전문가가 없습니다</b><span>pro.aidodo.kr 「내 분신 올리기」에서 회원이 신청하면 여기로 들어옵니다. 관리자 시드 등록도 할 수 있습니다.</span></div>';
+      return;
+    }
+    wrap.innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>전문가</th><th>분야 · 요금</th><th class="hide-sm">활동 유형</th><th class="hide-sm">수취인(정산)</th><th>상태</th><th>신청</th><th></th>' +
+      '</tr></thead><tbody>' + rows.map((e) => {
+        const act = e.status === "pending"
+          ? '<button class="btn btn-primary btn-sm" data-proapprove="' + esc(e.id) + '" type="button">승인 · 마켓 게시</button>'
+          : e.status === "suspended"
+            ? '<button class="btn btn-primary btn-sm" data-proapprove="' + esc(e.id) + '" type="button">다시 게시</button>'
+            : '<button class="btn btn-ghost btn-sm" data-prosuspend="' + esc(e.id) + '" type="button">일시정지</button>';
+        return '<tr>' +
+          '<td><b>' + esc(e.displayName) + '</b><div class="tiny muted">' + esc(e.roleTitle || e.categoryLabel) + ' · <span class="mono">' + esc(e.slug) + '</span></div></td>' +
+          '<td>' + esc(e.categoryLabel) + '<div class="tiny muted">' + esc(e.rateModeLabel + " · " + e.rateText) + '</div></td>' +
+          '<td class="hide-sm">' + esc(PRO_VERIFY_LABEL[e.verifyType] || e.verifyType) + '</td>' +
+          '<td class="hide-sm mono tiny">' + (e.memberId ? esc(String(e.memberId).slice(0, 8) + "…") : '<span class="tiny" style="color:#B42318">미연결 — 과금 생략</span>') + '<div class="tiny muted">' + esc(e.contactEmail || "") + '</div></td>' +
+          '<td>' + badge(e.status === "approved" ? "executed" : e.status === "pending" ? "awaiting_approval" : "blocked", PRO_STATUS_LABEL[e.status] || e.status) + '</td>' +
+          '<td class="tiny muted">' + esc(fmtDay(e.createdAt)) + '<div>' + esc(e.source === "self_apply" ? "회원 신청" : "관리자 등록") + '</div></td>' +
+          '<td class="act">' + act + '</td></tr>';
+      }).join("") + "</tbody></table></div>";
+  }
+
+  function renderProConsults() {
+    const d = state.pro.consults || {};
+    const rows = d.consultations || [];
+    const note = $("#proConsultNote");
+    if (note) note.textContent = rows.length ? "최근 " + num(rows.length) + "건 · 기록된 과금 " + money((d.totals && d.totals.billed) || 0) : "아직 상담이 없습니다";
+    const wrap = $("#proConsultList");
+    if (!wrap) return;
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty"><b>아직 AI 분신 상담이 없습니다</b><span>마켓에서 고객이 [AI 분신 상담하기]를 누르면 대화와 종료 시 과금 기록이 여기에 쌓입니다.</span></div>';
+      return;
+    }
+    wrap.innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>시작</th><th>전문가</th><th class="hide-sm">고객</th><th>구분</th><th>경과 · 단위</th><th class="num">공급가액</th><th>정산 상태</th></tr></thead><tbody>' +
+      rows.map((c) => '<tr>' +
+        '<td class="t-time">' + esc(fmtTime(c.startedAt)) + '</td>' +
+        '<td><span class="mono tiny">' + esc(c.expertSlug) + '</span></td>' +
+        '<td class="hide-sm mono tiny">' + (c.customerMemberId ? esc(String(c.customerMemberId).slice(0, 8) + "…") : "게스트") + '</td>' +
+        '<td>' + (c.mode === "billable" ? badge("executed", "정산 상담") : badge("new", "체험")) + '</td>' +
+        '<td>' + esc(Math.floor((c.elapsedSeconds || 0) / 60) + "분 " + ((c.elapsedSeconds || 0) % 60) + "초") + '<div class="tiny muted">' + esc((c.units || 0) + c.unitLabel) + '</div></td>' +
+        '<td class="num">' + money(c.grossAmount || 0, c.currency) + '</td>' +
+        '<td>' + badge(c.billingStatus === "recorded" ? "executed" : c.billingStatus === "failed" ? "blocked" : "awaiting_approval", PRO_BILL_LABEL[c.billingStatus] || c.billingStatus) + '<div class="tiny muted">' + esc(c.billingNote || "") + '</div></td>' +
+        '</tr>').join("") + "</tbody></table></div>";
+  }
+
+  async function approveProExpert(id) {
+    try {
+      const res = await api("/v1/platform/pro/experts/" + encodeURIComponent(id) + "/approve", { method: "POST", body: {} });
+      toast((res.notice || "마켓에 게시되었습니다.") + (res.warnings && res.warnings.length ? " (수취인 미연결 — 정산 기록이 생략됩니다)" : ""), res.warnings && res.warnings.length ? "" : "ok");
+      await loadProView();
+    } catch (err) { handleErr(err); }
+  }
+
+  async function suspendProExpert(id) {
+    const reason = window.prompt("일시정지 사유를 적어 주세요. (마켓에서 내려갑니다)", "서류 재확인");
+    if (reason === null) return;
+    try {
+      const res = await api("/v1/platform/pro/experts/" + encodeURIComponent(id) + "/suspend", { method: "POST", body: { reason: reason || "관리자 일시정지" } });
+      toast(res.notice || "일시정지했습니다.", "ok");
+      await loadProView();
+    } catch (err) { handleErr(err); }
+  }
+
+  function bindPro() {
+    const r = $("#proRefresh");
+    if (r) r.addEventListener("click", () => loadProView().catch(handleErr));
+    const n = $("#proNew");
+    if (n) n.addEventListener("click", () => openProSeedModal());
+    const chips = $("#proStatusChips");
+    if (chips) chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-prostatus]");
+      if (!b) return;
+      state.pro.status = b.getAttribute("data-prostatus") || "";
+      $$("#proStatusChips .chip").forEach((x) => x.classList.toggle("on", x === b));
+      renderProExperts();
+    });
+    const list = $("#proExpertList");
+    if (list) list.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-proapprove]");
+      if (a) return approveProExpert(a.getAttribute("data-proapprove"));
+      const s = e.target.closest("[data-prosuspend]");
+      if (s) return suspendProExpert(s.getAttribute("data-prosuspend"));
+    });
+  }
+
+  function openProSeedModal() {
+    openModal({
+      title: "전문가 시드 등록",
+      body:
+        '<p class="hint" style="margin:0 0 12px">실제 검증된 전문가만 등록하세요. 기본은 승인 상태로 바로 게시됩니다. 정산 수취인(회원 UUID)을 비우면 상담은 되지만 정산 기록은 생략됩니다.</p>' +
+        '<div class="form-grid">' +
+        '<div class="field"><label for="proSeedName">표시 이름 *</label><input class="input" id="proSeedName" maxlength="60"></div>' +
+        '<div class="field"><label for="proSeedSlug">슬러그(비우면 자동)</label><input class="input" id="proSeedSlug" maxlength="60" placeholder="lino"></div>' +
+        '<div class="field"><label for="proSeedRole">직함</label><input class="input" id="proSeedRole" maxlength="80"></div>' +
+        '<div class="field"><label for="proSeedCat">분야</label><select class="input" id="proSeedCat"><option value="ax">AX · 경영진단</option><option value="tax">세무 · 지방세</option><option value="trade">K-뷰티 · 무역</option><option value="legal">법무 · 특허</option><option value="labor">노무 · 인사</option><option value="it">IT · 아키텍처</option><option value="marketing">마케팅 · SNS</option><option value="creative">크리에이티브 · 번역</option><option value="field">생활 · 시공</option><option value="global">한국 문화 · 로컬</option></select></div>' +
+        '<div class="field"><label for="proSeedVerify">활동 유형</label><select class="input" id="proSeedVerify"><option value="business">사업자 인증</option><option value="personal">개인 전문가</option><option value="license">면허 인증</option></select></div>' +
+        '<div class="field"><label for="proSeedMode">과금 단위</label><select class="input" id="proSeedMode"><option value="time">10분</option><option value="sec">10초</option><option value="case">건당</option></select></div>' +
+        '<div class="field"><label for="proSeedRate">단위 요금(정수)</label><input class="input" id="proSeedRate" type="number" min="0" step="1" value="3000"></div>' +
+        '<div class="field"><label for="proSeedCur">통화</label><select class="input" id="proSeedCur"><option value="KRW">KRW</option><option value="USD">USD</option></select></div>' +
+        '<div class="field" style="grid-column:1/-1"><label for="proSeedMember">정산 수취인 회원 UUID</label><input class="input" id="proSeedMember" placeholder="비우면 정산 기록 생략"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label for="proSeedBio">카드 소개 *</label><textarea class="input" id="proSeedBio" rows="3" maxlength="600"></textarea></div>' +
+        '<div class="field" style="grid-column:1/-1"><label for="proSeedPrompt">AI 분신 지침(선택)</label><textarea class="input" id="proSeedPrompt" rows="2" maxlength="4000" placeholder="가격을 지어내지 않는다. 범위·기한·자료를 확인한다."></textarea></div>' +
+        '</div><p class="field-err" id="proSeedErr" style="color:#B42318;font-size:12px;margin:8px 0 0"></p>',
+      foot: '<button class="btn btn-ghost" data-close type="button">취소</button><button class="btn btn-primary" id="proSeedGo" type="button">등록 · 게시</button>',
+      onMount: () => {
+        $("#proSeedGo").addEventListener("click", async () => {
+          const body = {
+            displayName: $("#proSeedName").value.trim(),
+            slug: $("#proSeedSlug").value.trim() || undefined,
+            roleTitle: $("#proSeedRole").value.trim() || undefined,
+            category: $("#proSeedCat").value,
+            verifyType: $("#proSeedVerify").value,
+            rateMode: $("#proSeedMode").value,
+            rateAmount: Number($("#proSeedRate").value),
+            currency: $("#proSeedCur").value,
+            memberId: $("#proSeedMember").value.trim() || undefined,
+            bio: $("#proSeedBio").value.trim(),
+            personaPrompt: $("#proSeedPrompt").value.trim() || undefined,
+            status: "approved",
+          };
+          try {
+            const res = await api("/v1/platform/pro/experts", { method: "POST", body });
+            closeModal();
+            toast("등록·게시했습니다." + (res.warnings && res.warnings.length ? " (수취인 미연결 — 정산 기록 생략)" : ""), "ok");
+            await loadProView();
+          } catch (err) {
+            const f = err.data && err.data.fields ? err.data.fields.join(" · ") : err.message;
+            $("#proSeedErr").textContent = "등록하지 못했습니다: " + f;
+          }
+        });
+      },
+    });
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "trace", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -3234,11 +3453,13 @@
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
+    if (v === "pro") loadProView().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
   function bind() {
     bindSaleAx();
+    bindPro();
     $("#loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const key = $("#keyInput").value.trim();
