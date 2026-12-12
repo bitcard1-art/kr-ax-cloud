@@ -627,6 +627,9 @@
     return sessionFetch(API + "/v1/account/session?probe=1", { method: "GET" }).then(function (r) {
       if (r.status === 200 && r.data && r.data.authenticated) {
         applySession(r.data);
+      } else if (r.status === 200 && r.data && r.data.authenticated === false) {
+        // ?probe=1 은 미로그인도 200 이다 — 캐시가 남아 있어도 즉시 미로그인으로 내린다.
+        applySession(null);
       } else if (r.status === 401 || r.status === 403) {
         applySession(null);
       } else {
