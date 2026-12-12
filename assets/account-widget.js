@@ -246,7 +246,8 @@
     ".aw-cv{width:11px;height:11px;flex:0 0 auto;opacity:.7;transition:transform .18s;}",
     ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
     "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
-    "@media (max-width:430px){.aw-btn{height:32px;padding:0 9px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}}"
+    // 390px 좁은 헤더에서 가로 넘침이 생기지 않게 — 게스트는 아이콘만(문구는 aria-label 로 남긴다), 회원은 이니셜+캐럿만
+    "@media (max-width:430px){.aw-btn{height:32px;padding:0 8px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:none;}}"
   ].join("");
 
   var MENU_CSS = [
@@ -288,10 +289,11 @@
 
   /* ---------- 위젯 렌더 ---------- */
   var hosts = [];
+  var instances = [];   // [{ host, root }] — 한 페이지에 헤더가 둘(kamf 고객/사장님)일 수 있다
   var siteKey = "aidodo";
   var nameMax = 10;
   var theme = "light";
-  var root = null;      // 위젯 shadow root
+  var activeRoot = null; // 드롭다운을 연 위젯의 shadow root
   var portal = null;    // 드롭다운(별도 fixed 레이어) — backdrop-filter 헤더에 잘리지 않게
   var portalRoot = null;
   var menuEl = null;
@@ -319,8 +321,8 @@
     if (!state.open) return;
     state.open = false;
     if (menuEl) menuEl.hidden = true;
-    var btn = root && root.querySelector(".aw-btn");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    instanceButtons().forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+    var btn = activeRoot && activeRoot.querySelector(".aw-btn");
     document.removeEventListener("click", onDocClick, true);
     document.removeEventListener("keydown", onDocKey, true);
     window.removeEventListener("scroll", placeMenu, true);
@@ -333,7 +335,10 @@
   function onDocClick(ev) {
     if (!state.open) return;
     var path = ev.composedPath ? ev.composedPath() : [];
-    if (path.indexOf(portal) >= 0 || (root && path.indexOf(root.host) >= 0)) return;
+    if (path.indexOf(portal) >= 0) return;
+    for (var i = 0; i < instances.length; i++) {
+      if (path.indexOf(instances[i].host) >= 0) return;
+    }
     if (menuEl && menuEl.contains(ev.target)) return;
     closeMenu(false);
   }
@@ -351,7 +356,7 @@
 
   function placeMenu() {
     if (!state.open || !menuEl) return;
-    var btn = root && root.querySelector(".aw-btn");
+    var btn = activeRoot && activeRoot.querySelector(".aw-btn");
     if (!btn) return;
     var r = btn.getBoundingClientRect();
     var vw = window.innerWidth || 390;
@@ -474,8 +479,7 @@
     }
     renderMenuItems();
     state.open = true;
-    var btn = root && root.querySelector(".aw-btn");
-    if (btn) btn.setAttribute("aria-expanded", "true");
+    instanceButtons().forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     placeMenu();
     document.addEventListener("click", onDocClick, true);
     document.addEventListener("keydown", onDocKey, true);
@@ -490,12 +494,23 @@
   function applyBadge() {
     if (state.status !== "member") return;
     var user = (state.session && state.session.user) || {};
-    var badge = root && root.querySelector(".aw-rb");
-    if (badge) {
-      var role = testRole() || user.role || (state.session.roles || [])[0] || "customer";
-      badge.textContent = roleLabel(role, user.isAdmin);
-      badge.hidden = false;
-    }
+    var role = testRole() || user.role || (state.session.roles || [])[0] || "customer";
+    instances.forEach(function (inst) {
+      var badge = inst.root.querySelector(".aw-rb");
+      if (badge) {
+        badge.textContent = roleLabel(role, user.isAdmin);
+        badge.hidden = false;
+      }
+    });
+  }
+
+  function instanceButtons() {
+    var out = [];
+    instances.forEach(function (inst) {
+      var b = inst.root.querySelector(".aw-btn");
+      if (b) out.push(b);
+    });
+    return out;
   }
 
   function updateDrawerLinks() {
@@ -509,7 +524,12 @@
   }
 
   function paint() {
-    if (!root) return;
+    if (!instances.length) return;
+    instances.forEach(function (inst) { paintInstance(inst); });
+  }
+
+  function paintInstance(inst) {
+    var root = inst.root;
     var box = root.querySelector(".aw-root");
     while (box.firstChild) box.removeChild(box.firstChild);
 
@@ -547,11 +567,12 @@
       ev.preventDefault();
       ev.stopPropagation();
       if (state.open) closeMenu(false);
-      else openMenu();
+      else { activeRoot = root; openMenu(); }
     });
     btn.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowDown" && !state.open) {
         ev.preventDefault();
+        activeRoot = root;
         openMenu();
       }
     });
@@ -654,14 +675,22 @@
     }
     theme = String(host.getAttribute("data-theme") || "light").toLowerCase() === "dark" ? "dark" : "light";
     nameMax = Math.max(4, Math.min(24, parseInt(host.getAttribute("data-name-max"), 10) || 10));
-    host.setAttribute("data-aidodo-site", siteKey);
 
-    root = host.shadowRoot || host.attachShadow({ mode: "open" });
-    var style = document.createElement("style");
-    style.textContent = CSS;
-    var wrap = el("div", "aw-root");
-    root.appendChild(style);
-    root.appendChild(wrap);
+    instances = hosts.map(function (node) {
+      var site = String(node.getAttribute("data-site") || "").trim().toLowerCase();
+      node.setAttribute("data-aidodo-site", SITES[site] ? site : siteKey);
+      var nodeTheme = String(node.getAttribute("data-theme") || theme).toLowerCase() === "dark" ? "dark" : "light";
+      node.setAttribute("data-theme", nodeTheme);
+      var shadow = node.shadowRoot || node.attachShadow({ mode: "open" });
+      if (!shadow.querySelector(".aw-root")) {
+        var style = document.createElement("style");
+        style.textContent = CSS;
+        var wrap = el("div", "aw-root");
+        shadow.appendChild(style);
+        shadow.appendChild(wrap);
+      }
+      return { host: node, root: shadow };
+    });
 
     var cached = readCache();
     if (cached) {
@@ -678,13 +707,14 @@
       var next = pickLang();
       if (next === lang) return;
       lang = next;
-      if (!root) return;
-      var lbl = root.querySelector(".aw-lbl");
-      if (lbl) lbl.textContent = t("login");
-      var a = root.querySelector("a.aw-btn");
-      if (a) a.setAttribute("aria-label", t("loginAria"));
-      var btn = root.querySelector("button.aw-btn");
-      if (btn) btn.setAttribute("aria-label", t("menuAria"));
+      instances.forEach(function (inst) {
+        var lbl = inst.root.querySelector(".aw-lbl");
+        if (lbl) lbl.textContent = t("login");
+        var a = inst.root.querySelector("a.aw-btn");
+        if (a) a.setAttribute("aria-label", t("loginAria"));
+        var btn = inst.root.querySelector("button.aw-btn");
+        if (btn) btn.setAttribute("aria-label", t("menuAria"));
+      });
       if (state.open) renderMenuItems();
       else if (state.status === "member") applyBadge();
     };
