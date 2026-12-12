@@ -68,6 +68,18 @@
   .login-note{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2);color:var(--muted);font-size:12px}
   .login-note b{color:#33415c}
   .api-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* 관리자 SSO 진입 — 키를 다시 묻지 않고 통합 로그인 관리자 세션으로 들어간다 */
+  .sso-box{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #c3d4f2;border-radius:11px;
+    background:linear-gradient(180deg,#f5f9ff,#fff);margin:0 0 14px}
+  .sso-box .sso-ico{flex:none;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-size:10.5px;font-weight:900;letter-spacing:.04em}
+  .sso-box .sso-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .sso-box b{font-size:13px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sso-box small{font-size:11.5px;color:var(--muted);line-height:1.35}
+  .sso-box .btn{margin-left:auto;flex:none}
+  .or-line{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:#8a98ae;font-size:11.5px;font-weight:700}
+  .or-line::before,.or-line::after{content:"";height:1px;background:var(--line);flex:1}
   .dot{width:7px;height:7px;border-radius:50%;background:#c8d1de;display:inline-block;flex:none}
   .dot.ok{background:#22a06b}.dot.warn{background:#e0a12b}.dot.err{background:#d8483a}
   details.advanced{margin-top:12px}
@@ -332,8 +344,14 @@
     </div>
     <div class="card login-card">
       <h1>관리자 로그인</h1>
-      <p class="lead">플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 접속합니다. 이 화면은 대표님 전용이며, 4개 사업의 문의 원장·고객사·작업 승인·TRACE를 한 곳에서 다룹니다.</p>
+      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, 4개 사업의 문의 원장·고객사·작업 승인·TRACE를 한 곳에서 다룹니다.</p>
       <div id="loginAlert" class="alert err" role="alert"></div>
+      <div class="sso-box" id="ssoBox" hidden>
+        <span class="sso-ico" aria-hidden="true">SSO</span>
+        <span class="sso-body"><b id="ssoWho">—</b><small id="ssoMsg">통합 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.</small></span>
+        <button class="btn btn-primary btn-sm" id="ssoEnter" type="button">바로 들어가기</button>
+      </div>
+      <div class="or-line" id="orLine" hidden><span>또는 관리자 키</span></div>
       <form id="loginForm" autocomplete="off">
         <div class="field">
           <label for="keyInput">관리자 키</label>
@@ -371,6 +389,7 @@
       </div>
       <div class="top-right">
         <span class="pill live">● LIVE</span>
+        <span class="pill" id="topWho" hidden></span>
         <span class="top-api" id="topApi">—</span>
         <button class="icon-btn" id="refreshBtn" type="button">새로고침</button>
         <button class="icon-btn" id="logoutBtn" type="button">로그아웃</button>
@@ -386,6 +405,7 @@
       <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
+      <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
@@ -659,6 +679,68 @@
       </section>
 
       <!-- 5. 생태계 -->
+      <!-- 5. 회원 · 매출 -->
+      <section id="view-members" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>회원 · 매출</h2>
+            <p>8대 사이트 공통 통합 회원과 인보이스, 외부 연동(KAMF·쇼케이스) 현황입니다. 모두 실제 API 값을 그립니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="membersRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat blue">
+            <div class="k">통합 회원</div>
+            <div class="v" id="stMembers">—</div>
+            <div class="s" id="stMembersSub">가입 계정</div>
+          </div>
+          <div class="stat">
+            <div class="k">인보이스</div>
+            <div class="v" id="stInvoices">—</div>
+            <div class="s" id="stInvoicesSub">최근 50건 기준</div>
+          </div>
+          <div class="stat green">
+            <div class="k">청구 합계</div>
+            <div class="v" id="stInvAmount">—</div>
+            <div class="s" id="stInvFee">수수료 —</div>
+          </div>
+          <div class="stat">
+            <div class="k">정산 예정</div>
+            <div class="v" id="stInvPayout">—</div>
+            <div class="s">지급액 합계</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>통합 회원</h3><div class="spacer"></div>
+            <input class="input" id="memberQ" type="search" placeholder="이메일·이름·회사 검색" style="max-width:230px">
+          </div>
+          <div class="panel-body tight" id="memberList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>인보이스 (관리자 전체 보기)</h3><div class="spacer"></div><span class="tiny muted" id="invNote">—</span></div>
+          <div class="panel-body tight" id="invList"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>KAMF 외부 연동</h3></div>
+            <div class="panel-body" id="kamfState"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>쇼케이스 동기화</h3></div>
+            <div class="panel-body" id="showcaseState"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 플랫폼 생태계 -->
       <section id="view-eco" class="hidden">
         <div class="page-head">
           <div>
@@ -731,11 +813,16 @@
 (() => {
   "use strict";
 
-  const DEFAULT_API = "https://b2b-aidodo-api.onrender.com";
+  const DEFAULT_API = "https://api.aidodo.kr";
+  // api.aidodo.kr 이 응답하지 않을 때(도메인·TLS 장애) 화면이 멈추지 않게 두는 예비 주소.
+  // 이 주소로 붙으면 SSO 쿠키가 가지 않아 관리자 계정 자동 진입만 숨고, 키 입력은 그대로 동작한다.
+  const FALLBACK_API = "https://b2b-aidodo-api.onrender.com";
   const SS = { key: "krx.admin.key", api: "krx.admin.api" };
 
   const state = {
     key: "",
+    mode: "",          // key | sso
+    adminEmail: "",
     api: DEFAULT_API,
     view: "overview",
     overview: null,
@@ -860,6 +947,7 @@
   }
 
   // ── API ─────────────────────────────────────────
+  // 인증은 두 갈래: ① 입력한 관리자 키 ② 통합 로그인(SSO) 관리자 쿠키(credentials:'include').
   async function api(path, { method = "GET", body, key } = {}) {
     const headers = { Accept: "application/json" };
     const k = key !== undefined ? key : state.key;
@@ -870,6 +958,7 @@
       res = await fetch(state.api.replace(/\/$/, "") + path, {
         method,
         headers,
+        credentials: "include",
         body: body === undefined ? undefined : JSON.stringify(body),
         cache: "no-store",
       });
@@ -893,6 +982,14 @@
 
   function handleErr(err) {
     if (err.status === 401) {
+      if (state.mode === "sso") {
+        state.mode = "";
+        state.adminEmail = "";
+        showLogin("관리자 세션이 끝났습니다. 통합 로그인으로 다시 들어오거나 관리자 키를 넣으세요.");
+        probeApi();
+        refreshSsoBox();
+        return;
+      }
       logout("관리자 키가 만료되었거나 올바르지 않습니다. 다시 로그인하세요.");
       return;
     }
@@ -931,6 +1028,8 @@
     try {
       await api("/v1/platform/overview", { key });
       state.key = key;
+      state.mode = "key";
+      state.adminEmail = "";
       sessionStorage.setItem(SS.key, key);
       $("#keyInput").value = "";
       await enterApp();
@@ -943,14 +1042,67 @@
     }
   }
 
+  // ── 통합 로그인(SSO) 관리자 진입 — 키 없이 쿠키로 들어간다 ──
+  async function ssoAdminSession() {
+    try {
+      const r = await fetch(state.api.replace(/\/$/, "") + "/v1/account/session?probe=1", {
+        credentials: "include", cache: "no-store",
+      });
+      if (!r.ok) return null;
+      const d = await r.json().catch(() => null);
+      if (!d || !d.authenticated || !d.user || !d.user.isAdmin) return null;
+      return d.user;
+    } catch { return null; }
+  }
+
+  async function refreshSsoBox() {
+    const box = $("#ssoBox");
+    if (!box) return;
+    const user = await ssoAdminSession();
+    if (!user) {
+      box.hidden = true;
+      $("#orLine").hidden = true;
+      return;
+    }
+    box.hidden = false;
+    $("#orLine").hidden = false;
+    $("#ssoWho").textContent = user.email || "통합 로그인 관리자";
+  }
+
+  async function ssoEnter() {
+    const btn = $("#ssoEnter");
+    btn.disabled = true;
+    try {
+      await api("/v1/platform/overview");
+      state.key = "";
+      state.mode = "sso";
+      state.adminEmail = $("#ssoWho").textContent || "";
+      await enterApp();
+    } catch (err) {
+      if (err.status === 401) {
+        showLogin("관리자 권한이 있는 통합 로그인 계정이 아닙니다. 관리자 키로 접속하거나 관리자 계정으로 다시 로그인하세요.");
+        refreshSsoBox();
+      } else if (err.status === 503) {
+        showLogin("플랫폼 API가 아직 구성되지 않았습니다 (platform_store_not_configured).");
+      } else {
+        showLogin(err.message || "접속하지 못했습니다.");
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   function logout(msg) {
     state.key = "";
+    state.mode = "";
+    state.adminEmail = "";
     sessionStorage.removeItem(SS.key);
     state.overview = null;
     state.tenants = [];
     state.inquiries = [];
     showLogin(msg || "");
     probeApi();
+    refreshSsoBox();
   }
 
   async function enterApp() {
@@ -958,7 +1110,13 @@
     $("#app").classList.remove("hidden");
     $("#topApi").textContent = state.api.replace(/^https?:\/\//, "");
     $("#sideApi").textContent = state.api.replace(/^https?:\/\//, "");
-    $("#sideKeyState").textContent = "세션 보관";
+    const viaSso = state.mode === "sso";
+    $("#sideKeyState").textContent = viaSso ? "SSO 관리자 세션" : "세션 보관";
+    const who = $("#topWho");
+    if (who) {
+      who.hidden = !viaSso;
+      who.textContent = viaSso ? (state.adminEmail || "SSO 관리자") : "";
+    }
     alertBox("");
     await loadOverview();
     await loadInquiries();
@@ -1001,6 +1159,114 @@
       state.trace = (state.overview.trace && state.overview.trace.items) || [];
     }
     renderTraceTable();
+  }
+
+  // ── 회원 · 인보이스 · 외부 연동 (실제 API) ────────
+  function money(n, cur = "KRW") {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return "—";
+    try {
+      return new Intl.NumberFormat("ko-KR", { style: "currency", currency: cur || "KRW", maximumFractionDigits: 0 }).format(v);
+    } catch { return num(v) + " " + (cur || ""); }
+  }
+
+  async function loadMembers() {
+    const q = ($("#memberQ") && $("#memberQ").value.trim()) || "";
+    const qs = new URLSearchParams({ limit: "200" });
+    if (q) qs.set("q", q);
+    const d = await api("/v1/platform/members?" + qs.toString());
+    $("#stMembers").textContent = num(d.total);
+    $("#stMembersSub").textContent = "최근 " + num(d.returned) + "명 표시";
+    $("#navMembers").textContent = String(d.total ?? 0);
+    $("#navMembers").className = "count" + (d.total ? "" : " zero");
+    const rows = d.members || [];
+    if (!rows.length) {
+      $("#memberList").innerHTML = '<div class="empty"><b>아직 가입한 회원이 없습니다</b>8대 사이트 어디서든 회원가입하면 여기에 모입니다.</div>';
+      return;
+    }
+    $("#memberList").innerHTML = '<table class="tbl stack-sm"><thead><tr>' +
+      '<th>이메일</th><th>이름</th><th class="hide-sm">회사</th><th class="hide-sm">국가</th>' +
+      '<th class="num">문의</th><th>확인</th><th class="hide-sm">가입</th></tr></thead><tbody>' +
+      rows.map((m) => '<tr>' +
+        '<td class="mono">' + esc(m.email) + '</td>' +
+        '<td>' + esc(m.name || "—") + '</td>' +
+        '<td class="hide-sm">' + esc(m.company || "—") + '</td>' +
+        '<td class="hide-sm">' + esc(m.country || "—") + '</td>' +
+        '<td class="num">' + num(m.inquiries) + '</td>' +
+        '<td>' + (m.email_confirmed ? badge("executed", "확인") : badge("awaiting_approval", "대기")) + '</td>' +
+        '<td class="hide-sm tiny muted">' + esc(fmtTime(m.created_at)) + '</td></tr>').join("") +
+      '</tbody></table>';
+  }
+
+  async function loadInvoices() {
+    let d = null;
+    try {
+      d = await api("/v1/account/invoices?all=1&limit=50");
+    } catch (err) {
+      if (err.status === 403) {
+        $("#stInvoices").textContent = "—";
+        $("#invList").innerHTML = '<div class="empty"><b>관리자 인보이스 조회 권한이 없습니다</b>관리자 계정으로 로그인해야 전체 인보이스를 볼 수 있습니다.</div>';
+        return;
+      }
+      throw err;
+    }
+    const sum = d.summary || {};
+    $("#stInvoices").textContent = num(d.count);
+    $("#stInvoicesSub").textContent = "최근 " + num(d.count) + "건 · " + (d.scope === "admin" ? "전체" : "본인");
+    $("#stInvAmount").textContent = money(sum.amount);
+    $("#stInvFee").textContent = "수수료 " + money(sum.fee);
+    $("#stInvPayout").textContent = money(sum.payout);
+    $("#invNote").textContent = "합계 " + money(sum.amount) + " · " + num(d.count) + "건";
+    const rows = d.invoices || [];
+    if (!rows.length) {
+      $("#invList").innerHTML = '<div class="empty"><b>발행된 인보이스가 없습니다</b>지갑·정산이 발생하면 플랫폼별로 이기에 쌓입니다.</div>';
+      return;
+    }
+    $("#invList").innerHTML = '<table class="tbl stack-sm"><thead><tr>' +
+      '<th>플랫폼</th><th class="num">금액</th><th class="num hide-sm">수수료</th><th class="num">지급액</th>' +
+      '<th>상태</th><th class="hide-sm">발행일</th></tr></thead><tbody>' +
+      rows.map((v) => '<tr>' +
+        '<td>' + esc(v.platform || "—") + '</td>' +
+        '<td class="num">' + money(v.amount, v.currency) + '</td>' +
+        '<td class="num hide-sm">' + money(v.feeAmount, v.currency) + '</td>' +
+        '<td class="num">' + money(v.payoutAmount, v.currency) + '</td>' +
+        '<td>' + esc(v.status || "—") + '</td>' +
+        '<td class="hide-sm tiny muted">' + esc(fmtTime(v.createdAt)) + '</td></tr>').join("") +
+      '</tbody></table>';
+  }
+
+  async function loadInfra() {
+    const base = state.api.replace(/\/$/, "");
+    const [kamf, show] = await Promise.all([
+      fetch(base + "/v1/kamf/health", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+      fetch(base + "/v1/showcase/health", { cache: "no-store" }).then((r) => r.json()).catch(() => null),
+    ]);
+    const kv = (rows) => '<dl class="kv">' + rows.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + (v === null || v === undefined ? '—' : esc(String(v))) + '</dd>').join("") + '</dl>';
+    $("#kamfState").innerHTML = kamf
+      ? kv([
+          ["상태", kamf.ok ? "정상" : "이상"],
+          ["버전", kamf.version || "—"],
+          ["구글 Places", kamf.keys?.googlePlaces ? "연결" : "미설정"],
+          ["카카오", kamf.keys?.kakaoRest ? "연결" : "미설정"],
+          ["네이버", kamf.keys?.naverOpenApi ? "연결" : "미설정"],
+          ["리뷰 저장", kamf.reviews?.storage?.table?.ok ? "정상" : "미설정"],
+          ["Gemini 대화", kamf.chat?.geminiConfigured ? (kamf.chat.model || "연결") : "미설정"],
+        ])
+      : '<div class="empty"><b>KAMF 상태를 읽지 못했습니다</b>API 응답이 없습니다.</div>';
+    $("#showcaseState").innerHTML = show
+      ? kv([
+          ["상태", show.ok ? "정상" : "이상"],
+          ["버전", show.version || "—"],
+          ["엔트리", num(show.storage?.entries?.count)],
+          ["프로필", num(show.storage?.profile?.count)],
+          ["파일", num(show.storage?.files?.count)],
+          ["버킷", show.storage?.bucket?.ok ? (show.storage.bucket.public ? "공개" : "비공개") : "미설정"],
+        ])
+      : '<div class="empty"><b>쇼케이스 상태를 읽지 못했습니다</b>API 응답이 없습니다.</div>';
+  }
+
+  async function loadMembersView() {
+    await Promise.all([loadMembers(), loadInvoices(), loadInfra()]);
   }
 
   // ── 1. 대시보드 ──────────────────────────────────
@@ -1830,7 +2096,7 @@
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "trace", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "trace", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -1838,6 +2104,7 @@
     if (v === "trace") loadTrace().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") loadSales().catch(handleErr);
+    if (v === "members") loadMembersView().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -1854,7 +2121,22 @@
       sessionStorage.setItem(SS.api, state.api);
       probeApi();
     });
-    $("#logoutBtn").addEventListener("click", () => logout("로그아웃했습니다. 키는 세션에서 삭제되었습니다."));
+    $("#logoutBtn").addEventListener("click", () => logout(
+      state.mode === "sso"
+        ? "관리자 화면에서 나왔습니다. 통합 로그인 세션은 위젯에서 로그아웃할 때 끝납니다."
+        : "로그아웃했습니다. 키는 세션에서 삭제되었습니다.",
+    ));
+    if ($("#ssoEnter")) $("#ssoEnter").addEventListener("click", () => ssoEnter());
+    if ($("#membersRefresh")) $("#membersRefresh").addEventListener("click", () => {
+      loadMembersView().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    });
+    if ($("#memberQ")) {
+      let mh = null;
+      $("#memberQ").addEventListener("input", () => {
+        clearTimeout(mh);
+        mh = setTimeout(() => { loadMembers().catch(handleErr); }, 350);
+      });
+    }
     $("#refreshBtn").addEventListener("click", async () => {
       try {
         await loadOverview(); await loadInquiries(); await loadTrace();
@@ -2010,12 +2292,24 @@
   // ── 시작 ────────────────────────────────────────
   async function boot() {
     bind();
-    state.api = sessionStorage.getItem(SS.api) || DEFAULT_API;
+    const savedApi = sessionStorage.getItem(SS.api);
+    state.api = savedApi || DEFAULT_API;
     $("#apiInput").value = state.api;
+    if (!savedApi) {
+      // 기본 API(api.aidodo.kr)가 못 살아 있으면 예비 주소로 — 이때는 SSO 쿠키 진입만 숨어지고 키 입력은 그대로 된다.
+      try {
+        const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined;
+        const r = await fetch(state.api.replace(/\/$/, "") + "/health", { cache: "no-store", signal });
+        if (!r.ok) state.api = FALLBACK_API;
+      } catch { state.api = FALLBACK_API; }
+      $("#apiInput").value = state.api;
+    }
     probeApi();
+
     const saved = sessionStorage.getItem(SS.key);
     if (saved) {
       state.key = saved;
+      state.mode = "key";
       try {
         await api("/v1/platform/overview");
         await enterApp();
@@ -2023,11 +2317,18 @@
       } catch (err) {
         sessionStorage.removeItem(SS.key);
         state.key = "";
+        state.mode = "";
         showLogin(err.status === 401 ? "저장된 세션 키가 만료되었습니다. 다시 입력하세요." : "");
-        return;
       }
     }
+
+    // 키가 없으면: 통합 로그인 관리자 세션이 있는지 보고, 있으면 키를 다시 받지 않고 그대로 들어간다.
     showLogin("");
+    await refreshSsoBox();
+    const box = $("#ssoBox");
+    if (box && !box.hidden) {
+      await ssoEnter();
+    }
   }
 
   boot();

@@ -35,6 +35,7 @@
   var API = String(window.AIDODO_API_BASE || "https://api.aidodo.kr").replace(/\/+$/, "");
   var ACCOUNT_URL = "https://cloud.aidodo.kr/account/";
   var ADMIN_URL = "https://cloud.aidodo.kr/admin/";
+  var PORTAL_URL = "https://cloud.aidodo.kr/portal/";
   var CACHE_KEY = "aidodo.sso.widget.v1";
   var ROLE_KEY = "aidodo.test.role";
   var CACHE_TTL = 6 * 60 * 60 * 1000; // 6시간 — 그 뒤에는 서버 확인 전까지 쓰지 않는다
@@ -71,7 +72,7 @@
       menuAria: "계정 메뉴", mySpace: "내 공간", spaceInq: "내 문의",
       spaceOwner: "사장님 관리 화면", spaceDiary: "내 일기",
       spaceInvoice: "내 인보이스", spaceSettle: "정산 계좌", spaceWallet: "포인트 지갑",
-      settings: "계정 설정", admin: "관리자 콘솔", roleTest: "역할 전환 테스트",
+      settings: "계정 설정", admin: "관리자 콘솔", portal: "고객사 포털", roleTest: "역할 전환 테스트",
       modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
       owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
       loading: "확인 중"
@@ -81,7 +82,7 @@
       menuAria: "Account menu", mySpace: "My space", spaceInq: "My inquiries",
       spaceOwner: "Owner console", spaceDiary: "My diary",
       spaceInvoice: "My invoices", spaceSettle: "Settlement account", spaceWallet: "Points wallet",
-      settings: "Account settings", admin: "Admin console", roleTest: "Role test",
+      settings: "Account settings", admin: "Admin console", portal: "Customer portal", roleTest: "Role test",
       modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
       owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
       loading: "Checking"
@@ -91,7 +92,7 @@
       menuAria: "Menu tài khoản", mySpace: "Không gian của tôi", spaceInq: "Yêu cầu của tôi",
       spaceOwner: "Màn hình quản lý", spaceDiary: "Nhật ký của tôi",
       spaceInvoice: "Hóa đơn của tôi", spaceSettle: "Tài khoản quyết toán", spaceWallet: "Ví điểm",
-      settings: "Cài đặt tài khoản", admin: "Bảng quản trị", roleTest: "Kiểm thử vai trò",
+      settings: "Cài đặt tài khoản", admin: "Bảng quản trị", portal: "Cổng khách hàng", roleTest: "Kiểm thử vai trò",
       modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
       owner: "Chủ quán", customer: "Khách", expert: "Chuyên gia", client: "Khách thuê", adminRole: "Quản trị",
       loading: "Đang kiểm tra"
@@ -101,7 +102,7 @@
       menuAria: "アカウントメニュー", mySpace: "マイスペース", spaceInq: "私の相談",
       spaceOwner: "オーナー管理画面", spaceDiary: "私の日記",
       spaceInvoice: "私の請求書", spaceSettle: "精算口座", spaceWallet: "ポイント財布",
-      settings: "アカウント設定", admin: "管理コンソール", roleTest: "ロール切替テスト",
+      settings: "アカウント設定", admin: "管理コンソール", portal: "顧客ポータル", roleTest: "ロール切替テスト",
       modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
       owner: "オーナー", customer: "お客様", expert: "専門家", client: "依頼者", adminRole: "管理者",
       loading: "確認中"
@@ -111,7 +112,7 @@
       menuAria: "帳戶選單", mySpace: "我的空間", spaceInq: "我的詢問",
       spaceOwner: "老闆管理畫面", spaceDiary: "我的日記",
       spaceInvoice: "我的發票", spaceSettle: "結算帳戶", spaceWallet: "點數錢包",
-      settings: "帳戶設定", admin: "管理主控台", roleTest: "角色切換測試",
+      settings: "帳戶設定", admin: "管理主控台", portal: "客戶入口網站", roleTest: "角色切換測試",
       modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",
       owner: "老闆", customer: "顧客", expert: "專家", client: "委託人", adminRole: "管理員",
       loading: "確認中"
@@ -444,6 +445,8 @@
       frag.appendChild(menuLink(ADMIN_URL, t("admin"), "aw-item", function (a) {
         a.appendChild(el("span", "aw-tag", "ADMIN"));
       }));
+      // 관리자는 고객사 포털도 같은 계정으로 들어간다(포털 화면이 관리자 미리보기 모드로 열린다).
+      frag.appendChild(menuLink(PORTAL_URL, t("portal")));
     }
 
     if (s.canTestAllRoles) {

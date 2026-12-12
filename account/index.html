@@ -142,6 +142,31 @@
   .role-badge::before{content:"\2713";font-size:9px;line-height:1;opacity:.9}
   .link-card.admin{border-color:#b9cdf0;background:linear-gradient(180deg,#f4f8ff,#fff)}
   .link-card.admin .ico{background:var(--navy);color:#fff}
+
+  /* 관리자 전용 진입 밴드 — 관리자(isAdmin)일 때만 DOM 에 주입된다 */
+  .admin-band{padding:18px 20px;border-radius:16px;margin:0 0 20px;background:linear-gradient(135deg,#0b1730 0%,#16294d 60%,#1d3766 100%);
+    box-shadow:0 14px 32px rgba(9,20,40,.20);color:#fff}
+  .admin-band .ab-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .admin-band .ab-head b{font-size:13.5px;letter-spacing:-.01em}
+  .admin-band .ab-head .ab-tag{font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:#fff;color:#0b1730}
+  .admin-band .ab-head small{color:#a7b8d4;font-size:11.5px;font-weight:600}
+  .admin-band .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .admin-band a.ab-card{display:flex;align-items:center;gap:13px;min-width:0;padding:15px 16px;border-radius:12px;text-decoration:none;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background .15s,border-color .15s,transform .15s}
+  .admin-band a.ab-card:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.34);transform:translateY(-1px)}
+  .admin-band a.ab-card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .admin-band .ab-ico{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;color:#0b1730;
+    font-weight:900;font-size:12.5px;letter-spacing:.02em}
+  .admin-band .ab-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .admin-band .ab-title{font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-band .ab-sub{font-size:11.5px;color:#b9c8de;line-height:1.35}
+  .admin-band .ab-go{margin-left:auto;font-weight:900;font-size:16px;color:#fff;flex:none}
+
+  @media (max-width:640px){
+    .admin-band{padding:14px}
+    .admin-band .ab-grid{grid-template-columns:1fr}
+    .admin-band .ab-title{white-space:normal}
+  }
   /* KAMF 카드 — 홈 링크 + 사장님 관리 화면(?mode=owner) 버튼을 함께 */
   .link-card.duo{flex-direction:column;align-items:stretch;padding:9px 10px;gap:7px}
   .link-card.duo .duo-main{display:flex;align-items:center;gap:9px;min-width:0;width:100%;text-decoration:none;color:inherit;font:inherit}
@@ -432,6 +457,9 @@
       <span class="dash-pills"><span class="pill" id="memberPill"><i></i><span data-i18n="member">통합 회원</span></span>
         <span class="pill neutral" id="confirmPill"></span></span>
     </div>
+
+    <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
+    <div id="adminBand" hidden></div>
 
     <div class="grid">
       <!-- 프로필 -->
@@ -757,6 +785,13 @@
       roleAdmin: "관리자",
       adminConsole: "통합 관리자 콘솔",
       adminConsoleSub: "cloud.aidodo.kr/admin/",
+      adminBandTitle: "관리자 전용 바로가기",
+      adminBandTag: "ADMIN",
+      adminBandSub: "대표님 계정으로 운영 화면을 한 번에 엽니다",
+      adminOpen: "통합 관리자 콘솔 열기",
+      adminOpenDesc: "문의·회원·고객사·작업 승인·TRACE",
+      portalOpen: "고객사 포털 열기",
+      portalOpenDesc: "승인 대기함·PPR 승인선·TRACE 감사 로그",
       confirmed: "이메일 확인됨",
       unconfirmed: "이메일 확인 대기",
       editProfile: "프로필 수정",
@@ -943,6 +978,13 @@
       roleAdmin: "Admin",
       adminConsole: "Admin console",
       adminConsoleSub: "cloud.aidodo.kr/admin/",
+      adminBandTitle: "Admin shortcuts",
+      adminBandTag: "ADMIN",
+      adminBandSub: "Open the operating screens in one tap with your admin account",
+      adminOpen: "Open admin console",
+      adminOpenDesc: "Inquiries · members · tenants · approvals · TRACE",
+      portalOpen: "Open customer portal",
+      portalOpenDesc: "Approval inbox · PPR approval line · TRACE audit log",
       confirmed: "Email confirmed",
       unconfirmed: "Email pending",
       editProfile: "Edit profile",
@@ -1632,6 +1674,7 @@
     const on = !!state.isAdmin;
     const badgeSlot = $("#roleBadgeSlot");
     const linkSlot = $("#adminLinks");
+    const bandSlot = $("#adminBand");
     if (badgeSlot) {
       badgeSlot.innerHTML = on
         ? `<span class="role-badge" title="${esc(t("roleAdmin"))}">${esc(t("roleAdmin"))}</span>`
@@ -1644,6 +1687,34 @@
             <span><span>${esc(t("adminConsole"))}</span><small>${esc(t("adminConsoleSub"))}</small></span>
           </a>`
         : "";
+    }
+    // 관리자가 아니면 밴드는 DOM 에도 남지 않는다(innerHTML 비우고 hidden).
+    if (bandSlot) {
+      if (on) {
+        bandSlot.className = "admin-band";
+        bandSlot.innerHTML = `
+          <div class="ab-head">
+            <span class="ab-tag">${esc(t("adminBandTag"))}</span>
+            <b>${esc(t("adminBandTitle"))}</b>
+            <small>${esc(t("adminBandSub"))}</small>
+          </div>
+          <div class="ab-grid">
+            <a class="ab-card" href="https://cloud.aidodo.kr/admin/" data-admin-entry>
+              <span class="ab-ico" aria-hidden="true">AD</span>
+              <span class="ab-body"><span class="ab-title">${esc(t("adminOpen"))}</span><span class="ab-sub">${esc(t("adminOpenDesc"))}</span></span>
+              <span class="ab-go" aria-hidden="true">→</span>
+            </a>
+            <a class="ab-card" href="https://cloud.aidodo.kr/portal/" data-portal-entry>
+              <span class="ab-ico" aria-hidden="true">PP</span>
+              <span class="ab-body"><span class="ab-title">${esc(t("portalOpen"))}</span><span class="ab-sub">${esc(t("portalOpenDesc"))}</span></span>
+              <span class="ab-go" aria-hidden="true">→</span>
+            </a>
+          </div>`;
+        bandSlot.hidden = false;
+      } else {
+        bandSlot.innerHTML = "";
+        bandSlot.hidden = true;
+      }
     }
   }
 
