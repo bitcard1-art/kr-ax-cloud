@@ -1,5 +1,15 @@
 # KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## 통합 회원 「내 공간」 6탭 실 API 연동 (2026-12-12 21:xx ICT)
+
+- `cloud.aidodo.kr/account/` 대시보드에 탭: **접수 내역**(`GET /v1/account/inquiries`·8개 플랫폼 배지) · **포인트 지갑**(`GET /v1/wallet` 잔액·정산 대기·원장) · **정산 계좌**(`GET/POST/DELETE /v1/account/settlement-accounts`, 마스킹·기본 계좌·삭제) · **세금계산서**(`GET/PUT /v1/account/tax-profile`) · **인보이스**(`GET /v1/account/invoices`, 관리자만 `?all=1` 토글) · **로그인 기기**(`GET /v1/account/sessions`). 데모·안내 문구는 제거하고 실데이터만 그린다.
+- 딥링크 `?tab=inquiries|wallet|settlement|tax|invoices|sessions` (위젯 "내 공간"과 1:1). `apiFetch` 는 Bearer 또는 SSO 쿠키(`credentials:'include'`) 어느 쪽으로도 동작.
+- 공통 위젯(`assets/account-widget.js?v=20261212w2`): "내 공간" 목적지를 `?tab=` 로, pay 는 인보이스·정산·지갑 바로가기, `data-aidodo-prefill="name|email|company"` 폼 자동 채움(회사명은 내 세금계산서 정보), `data-aidodo-member-only` 영역 표시.
+- **검증(실서버)**: 정산 계좌 등록 201→ 마스킹 `********6789`·원번호 비노출 → 삭제 200 / 세금계산서 저장 200·새로고침 유지 / 지갑 0·원장 0 / 인보이스 빈 상태·관리자 토글 숨김 / 기기 2건(현재 기기 표시). 1440·390 콘솔 에러 0·가로 넘침 0.
+
+---
+
+
 ## 8대 플랫폼 공통 상단 로그인 위젯 + `.aidodo.kr` SSO 연동 (2026-12-12 20:40–21:10 ICT · 1단계-2)
 
 - **위젯**: `assets/account-widget.js?v=20261212` (https://cloud.aidodo.kr/assets/account-widget.js?v=20261212, 200 · 31KB). 각 사이트는 `<div id="aidodoAccount" data-aidodo-account data-site="b2b" data-theme="light"></div>` 한 줄 + 스크립트 한 줄만 넣는다.
@@ -14,18 +24,8 @@
 - **계정 페이지**(`account/index.html`): API 기본값 `https://api.aidodo.kr`, 로그인·가입 성공 직후 `POST /v1/auth/session`(Bearer access_token + refresh_token, `credentials:'include'`)으로 `.aidodo.kr` HttpOnly 쿠키 발급 → `?next=` 가 있으면 즉시 복귀, 로그아웃 시 `POST /v1/auth/logout` 병행. `?next=` 는 `aidodo.kr`·`www.aidodo.kr`·`*.aidodo.kr` 만 허용(아이디·비밀번호 포함 URL 거부). KAMF 바로가기 카드에 **사장님 관리 화면**(`kamf.aidodo.kr/?mode=owner`) 버튼, 내 접수 내역에 `#inq` 앵커, SSO 쿠키만 있는 상태의 안내 문구.
 - **문의 폼**: `https://api.aidodo.kr/api/rfq` + `credentials:'include'` + `site:'cloud'`(b2b·bpo·pay·kamf·pro 동일). `ax.js v20261212sso`.
 - **검증**: 위젯 로컬 31/31(미로그인·회원·메뉴·역할전환·로그아웃·390·다크·5개국어) · API 계약 17/17 · 라이브 8개 사이트 1440·390 렌더(위젯 표시·가로 넘침 0) · 계정 페이지 로그인 → kamf `?mode=owner` 복귀.
-- **`api.aidodo.kr` TLS**: 처음엔 Render 대시보드의 Certificate Status 가 `Certificate Error`(도메인을 DNS 레코드보다 먼저 등록해 최초 발급 실패)였습니다. 대시보드 **Retry Verification** 3회째에 발급이 완료되어 `https://api.aidodo.kr/health` **200**(v1.9.0 · `sso:true`)로 응답합니다.
-- **폴백**: 만약 `api.aidodo.kr` 이 응답하지 않으면 계정 화면이 멈추지 않도록 `b2b-aidodo-api.onrender.com` 으로 자동 폴백합니다(로그인·접수 내역 정상, SSO 쿠키 전파만 불가 → 화면에 안내). 인증서가 살아 있는 지금은 폴백이 쓰이지 않습니다. CNAME D-정리: `api.aidodo.kr CNAME b2b-aidodo-api.onrender.com`.
-- **라이브 E2E (2026-12-12 21:35–21:55 ICT, `work/verify/widget/check_live_auth.py`) 22/22 PASS**
-  - 계정 페이지 로그인 → `.aidodo.kr` **HttpOnly 쿠키(aidodo_sid, Domain=.aidodo.kr)** 발급 → `?next=https://kamf.aidodo.kr/?mode=owner` 로 **자동 복귀 + 사장님 관리 화면 열림**
-  - 그 쿠키로 **8개 사이트(aidodo·b2b·cloud·bpo·pay·kamf·pro·showcase) 모두 회원 위젯 표시**(이름·역할배지)
-  - kamf 관리자 메뉴: 사장님 관리 화면 · 계정 설정 · 관리자 콘솔 · 역할 전환 테스트(4역할) · 사장님/고객 모드 · 로그아웃
-  - kamf **사장님 로그인 버튼**: 로그인 상태에서 모달 없이 `?mode=owner` 진입
-  - b2b 문의 폼: `https://api.aidodo.kr/api/rfq`, `credentials:"include"`, `site:"b2b"` (홈·서브페이지 모두)
-  - 위젯 로그아웃 → 전 사이트 즉시 미로그인 + 쿠키 삭제, `?next=evil.example` 무시
-  - 위젯 로컬 하네스 31/31 · 회원 상태 실사이트 목 주입 88/88 · 8개 사이트 1440·390 렌더(위젯 표시·가로 넘침 0·콘솔 에러 0)
-- **버그 수정 2건**: ① `?probe=1` 의 `200 {authenticated:false}` 를 '서버 장애'로 오판해 로그아웃 후 다른 사이트에 회원 캐시가 남던 문제 ② b2b 홈 인라인 스크립트가 옛 엔드포인트(onrender, no credentials)를 쓰던 문제
-- **위젯 버전 쿼리**: `?v=20261212b`(이후 병행 작업에서 `bw2`) — 45개 페이지 일괄 갱신
+- **남은 외부 조건**: `api.aidodo.kr` CNAME 은 살아 있고 Render 도메인 검증은 `Verified` 인데, Render 대시보드의 **Certificate Status 가 `Certificate Error`**(발급 실패, SSL alert 40)입니다. 도메인을 DNS 레코드보다 먼저 등록해 최초 발급이 실패한 것으로 보이며, 대시보드 **Retry Verification**(2회)으로 재요청했으나 다시 Error 로 돌아왔습니다. 인증서가 발급되면 `work/verify/widget/check_live.py` 한 번으로 통합 로그인 E2E(로그인→kamf ?mode=owner 복귀→8개 사이트 쿠키 전파→위젯 로그아웃)를 돌릴 수 있게 준비해 두었습니다.
+- **폴백**: 그동안에도 계정 화면이 멈추지 않도록 `api.aidodo.kr` 무응답 시 `b2b-aidodo-api.onrender.com` 으로 자동 폴백(로그인·접수 내역 정상, SSO 쿠키 전파만 불가 → 화면에 안내).
 
 ## 관리자(role=admin) 배지 · 통합 관리자 콘솔 바로가기 — `/account/` (2026-12-12 14:20–14:40 ICT)
 
