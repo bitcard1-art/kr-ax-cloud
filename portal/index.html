@@ -35,6 +35,8 @@
   #login{min-height:100vh;display:grid;place-items:center;padding:32px 20px;
     background:radial-gradient(1200px 600px at 50% -10%,#1d3563 0%,#0f1e3d 45%,#0b1730 100%);}
   .login-wrap{width:100%;max-width:460px}
+  .login-wrap > .card + .card{margin-top:14px}
+  .login-wrap > .card + p{margin-top:16px}
   .brand{display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:26px;justify-content:center}
   .brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#5a8bff,#2f6fed);
     display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.5px}
@@ -310,7 +312,7 @@
       <div class="field">
         <label for="adminTenantSelect" data-i18n="adminTenantLabel">고객사</label>
         <select class="input" id="adminTenantSelect"></select>
-        <div class="hint" id="adminTenantHint" data-i18n="adminTenantHint">실제 DB 의 고객사만 나옵니다. 데이터는 고객사 담당자가 보는 것과 같은 화면입니다.</div>
+        <div class="tiny muted" id="adminTenantHint" style="margin-top:6px" data-i18n="adminTenantHint">실제 DB 의 고객사만 나옵니다. 데이터는 고객사 담당자가 보는 것과 같은 화면입니다.</div>
       </div>
       <button class="btn btn-primary btn-block" id="adminOpenBtn" type="button" data-i18n="adminOpen">포털 미리보기 열기</button>
       <div class="admin-preview-list" id="adminTenantList"></div>
@@ -697,6 +699,7 @@
       adminNoteTitle: "관리자 전용",
       adminNoteBody: "승인·반려·PPR 저장은 실제 고객사 데이터에 반영되고 TRACE 에 admin 계정으로 기록됩니다.",
       adminNoTenant: "아직 등록된 고객사가 없습니다. 관리자 콘솔에서 고객사를 만들면 여기에서 바로 미리 볼 수 있습니다.",
+      adminNoToken: "포털 토큰 미발급",
       adminNotAdmin: "이 계정에는 관리자 권한이 없습니다. 고객사 포털은 발급받은 토큰으로 접속하세요.",
       adminPickFirst: "미리 볼 고객사를 먼저 선택하세요.",
       previewSwitch: "고객사 변경",
@@ -787,6 +790,7 @@
       adminNoteTitle: "Admin only",
       adminNoteBody: "Approvals, rejections and PPR saves apply to real tenant data and are recorded in TRACE under the admin account.",
       adminNoTenant: "No tenants yet. Create one in the admin console and it can be previewed here right away.",
+      adminNoToken: "No portal token",
       adminNotAdmin: "This account has no admin role. Sign in to the customer portal with an issued token.",
       adminPickFirst: "Pick a tenant to preview first.",
       previewSwitch: "Switch tenant",
@@ -918,9 +922,11 @@
         `<option value="${esc(tn.slug)}">${esc(tn.name || tn.slug)} (${esc(tn.slug)} · ${esc(tn.status || "-")})</option>`
       ).join("");
       list.innerHTML = tenants.slice(0, 5).map((tn) => {
-        const c = tn.counts || {};
-        return `<div class="ap-row"><b>${esc(tn.name || tn.slug)}</b><span class="spacer" style="flex:1"></span>
-          <span>${esc(t("statAwaiting"))} ${c.awaiting_approval ?? 0} · ${esc(t("statTotal"))} ${(Number(c.awaiting_approval || 0) + Number(c.executed || 0) + Number(c.rejected || 0)) || "—"}</span></div>`;
+        const plan = [tn.plan, tn.currency, tn.region].filter(Boolean).join(" · ");
+        const portalOn = tn.portal && tn.portal.active;
+        return `<div class="ap-row"><b>${esc(tn.name || tn.slug)}</b><span style="flex:1"></span>
+          <span>${esc(plan || "—")}</span>
+          <span style="margin-left:8px">${portalOn ? esc(tn.status || "active") : esc(t("adminNoToken"))}</span></div>`;
       }).join("");
       const saved = sessionStorage.getItem(LS.tenant);
       if (saved && tenants.some((tn) => tn.slug === saved)) sel.value = saved;
