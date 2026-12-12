@@ -316,7 +316,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "Six sites run by the same team and the same engine.",
+  ecoLead: "Eight sites run by the same team and the same engine.",
   /* lineup · enterprise path */
   luKicker: "Product line · How it scales",
   luH: "Prove it in a pilot,<br>then scale into KRSYS enterprise",
@@ -335,7 +335,7 @@ window.AX_EN = {
   lu4p: "Approval and execution record. What the AI asked, decided and was allowed to do, and what a person confirmed, kept as an audit log.",
   lu4w: "Audit · record",
   lu5h: "AI DODO",
-  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the six sites B2B, Cloud, BPO, Pay and KAMF, all run on this engine.",
+  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the eight sites B2B, Cloud, BPO, Pay, KAMF, PRO and Showcase, all run on this engine.",
   lu5w: "Execution engine",
   luF1t: "4-week pilot · proof",
   luF1d: "One workflow's knowledge base plus 1–2 agents in parallel; a report on items handled, response time and the share a person had to touch",
@@ -348,7 +348,11 @@ window.AX_EN = {
 
   ecoBadge: "Current site",
   ecoLinoName: "AIDODO · Lino",
-  ecoLinoRole: "Practical AX consulting — from the brief to execution on six platforms",
+  ecoLinoRole: "Practical AX consulting — from the brief to execution on eight platforms",
+  ecoProName: "AIDODO PRO · Expert twin market",
+  ecoProRole: "Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA",
+  ecoShowcaseName: "AIDODO Showcase · Life and judgement record",
+  ecoShowcaseRole: "One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches",
   ecoB2bName: "AIDODO B2B · Global Trade",
   ecoB2bRole: "Cross-border B2B sourcing desk across seven verticals",
   ecoCloudName: "KR AX Cloud",

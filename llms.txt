@@ -24,9 +24,20 @@
 ## 라인업 — 파일럿에서 케이알시스 엔터프라이즈로
 
 - KR AX Cloud는 케이알시스가 공공·민간에 공급하는 기업용 AI 엔터프라이즈 클라우드 SaaS의 **중소기업용 에디션**입니다. 제품을 갈아타지 않고 같은 라인업 안에서 단계만 올라갑니다.
-- 같은 엔진 위 라인업: **KR OFFICE**(업무·결재) · **PANC**(AI 페르소나 명함 — 24시간 접수·1차 응대, PPR 권한 분리) · **KAMF**(공식 챗봇 — 조직·솔루션·유지보수 안내, 담당자 연결) · **TRACE**(승인·실행 감사 기록) · **AI DODO**(AX 에이전트 플랫폼 — aidodo.kr 진단·납품과 B2B·Cloud·BPO·Pay 다섯 사이트의 실행 엔진).
+- 같은 엔진 위 라인업: **KR OFFICE**(업무·결재) · **PANC**(AI 페르소나 명함 — 24시간 접수·1차 응대, PPR 권한 분리) · **KAMF**(공식 챗봇 — 조직·솔루션·유지보수 안내, 담당자 연결) · **TRACE**(승인·실행 감사 기록) · **AI DODO**(AX 에이전트 플랫폼 — aidodo.kr 진단·납품과 B2B·Cloud·BPO·Pay·KAMF·PRO·Showcase 여덟 사이트의 실행 엔진).
 - 확장 경로: ① 4주 파일럿(업무 1개 + 에이전트 1~2 병렬, 처리 건수·응답 시간·사람 개입 비율 리포트) → ② 월 구독으로 PPR·에이전트·업무 범위 확장 → ③ 사내망·SSO 연동·정식 제품 사내 구축(규모별 견적, 연간 유지보수 20%대).
 - 진단 연계: https://aidodo.kr/ 의 네 쪽 AX 경영진단서(1단계 $149)가 업무 하나를 일 나누기 표로 정리하며, 그 표가 그대로 이 테넌트의 도입 범위가 됩니다. 진단 상품에 구축·개발·운영은 포함되지 않습니다.
+
+## AIDODO 생태계 사이트 (같은 엔진)
+
+- https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서, $149)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 사람·AI 비서와 24시간 먼저 상담·사전 조율(상담 10분 단위·건당 과금, 5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 태그·시간축으로 정리해 시장조사·우선 채용·코호트 매칭으로 잇는 쇼케이스(5개국어·PWA)
+- https://b2b.aidodo.kr/ — AIDODO B2B · 글로벌 트레이드(7대 업종 크로스보더 소싱 데스크)
+- https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱(콜센터·CS·수출입 서류·정산 AI BPO)
+- https://pay.aidodo.kr/ — AIDODO Pay(비수탁 결제·정산 오케스트레이션)
+- https://kamf.aidodo.kr/ — KAMF · 매장 AI 매니저(손님 ↔ 매장, Verified by KAMF)
+- https://www.krsys.net — 주식회사 케이알시스(KRSYS Inc.)
 
 ## 결제·정산 (pay.aidodo.kr)
 
