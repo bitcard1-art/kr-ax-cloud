@@ -177,7 +177,8 @@ def main():
                 check(overflow(page) <= 0, f"{tag} — 가로 넘침 0px", overflow(page))
 
                 page.locator("#payRows .pay-row").first.click()
-                page.wait_for_timeout(1200)
+                page.wait_for_selector(f"#payDetail-{statement_id} .doc-links a", timeout=20000)
+                page.wait_for_timeout(400)
                 detail = page.locator(f"#payDetail-{statement_id}")
                 check(detail.count() == 1 and detail.is_visible(), f"{tag} — 명세서 상세 펼침")
                 text = detail.inner_text()
@@ -199,7 +200,7 @@ def main():
             msgs = []
             console_all["admin-1440"] = msgs
             watch(page, msgs)
-            page.goto(ADM, wait_until="networkidle", timeout=90000)
+            page.goto(f"{ADM}?v={int(time.time())}", wait_until="networkidle", timeout=90000)
             page.wait_for_timeout(1000)
             if page.locator("#login:not(.hidden)").count() and page.locator("#loginForm").is_visible():
                 page.fill("#keyInput", AK)
@@ -215,6 +216,7 @@ def main():
             check(statement_no in list_text, "관리자 — 방금 만든 명세서 표시", statement_no)
             check("3.3% 원천징수" in list_text, "관리자 — 개인 3.3% 세무 구분 표시")
             check("KB국민은행" in list_text, "관리자 — 정산 계좌 표시")
+            check(user["email"] in list_text, "관리자 — 수취인 이메일 표시", user["email"])
             check(overflow(page) <= 0, "admin-1440 — 가로 넘침 0px", overflow(page))
             page.screenshot(path=f"{OUT}/admin-1440-01-settlements.png", full_page=True)
 
@@ -243,7 +245,8 @@ def main():
             ev_text = page.inner_text("#stlEvents")
             check("모달 과금 테스트" in ev_text, "관리자 — 모달로 과금 기록")
             page.click('[data-evvoid]')
-            page.wait_for_timeout(1600)
+            page.wait_for_function("() => !document.querySelector('#stlEvents').innerText.includes('모달 과금 테스트')", timeout=20000)
+            page.wait_for_timeout(300)
             ev_text = page.inner_text("#stlEvents")
             check("모달 과금 테스트" not in ev_text, "관리자 — 과금 취소 후 대기 목록에서 제거")
             errs = [m for m in msgs if m.startswith("error") or m.startswith("pageerror")]
@@ -265,7 +268,8 @@ def main():
             check("지급 완료" in body, "회원 — 명세서 상태 지급 완료")
             # 문서 링크 실제 동작 (인쇄용 HTML 새 탭)
             page.locator("#payRows .pay-row").first.click()
-            page.wait_for_timeout(1000)
+            page.wait_for_selector(f"#payDetail-{statement_id} .doc-links a", timeout=20000)
+            page.wait_for_timeout(400)
             with ctx.expect_page(timeout=20000) as newp:
                 page.locator(f"#payDetail-{statement_id} .doc-links a").first.click()
             doc = newp.value
