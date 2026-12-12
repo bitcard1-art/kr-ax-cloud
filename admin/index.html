@@ -1035,6 +1035,12 @@
     const s = d.toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
     return s.replace(/\.\s?/g, ".").replace(/\.$/, "");
   }
+  function fmtDay(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("ko-KR", { month: "2-digit", day: "2-digit" });
+  }
   function fmtFull(iso) {
     if (!iso) return "—";
     const d = new Date(iso);
@@ -1482,7 +1488,7 @@
       '<th class="num hide-sm">수수료</th><th class="num">수취인 몫</th><th></th></tr></thead><tbody>' +
       rows.map((e) => '<tr>' +
         '<td class="t-time">' + esc(fmtTime(e.occurredAt)) + '</td>' +
-        '<td class="mono tiny">' + esc(shortId(e.memberId)) + '</td>' +
+        '<td class="mono tiny">' + esc(memberLabel(e.memberId)) + '</td>' +
         '<td class="hide-sm">' + esc(e.site) + '</td>' +
         '<td>' + esc(e.subject) + ' <span class="tiny muted">' + esc(e.units + " " + e.unitLabel + " · " + (STL_KIND_LABEL[e.kind] || e.kind)) + '</span></td>' +
         '<td class="num">' + money(e.grossAmount, e.currency) + '</td>' +
@@ -1512,8 +1518,8 @@
         const canPay = v.status === "pending" || v.status === "hold";
         return '<tr>' +
           '<td class="mono tiny">' + esc(v.statementNo) + '</td>' +
-          '<td class="mono tiny">' + esc(shortId(v.memberId)) + '</td>' +
-          '<td class="hide-sm tiny">' + esc(fmtTime(v.periodStart).slice(0, 8)) + ' ~ ' + esc(fmtTime(v.periodEnd).slice(0, 8)) + '</td>' +
+          '<td class="mono tiny">' + esc(memberLabel(v.memberId)) + '</td>' +
+          '<td class="hide-sm tiny">' + esc(fmtDay(v.periodStart)) + ' ~ ' + esc(fmtDay(v.periodEnd)) + '</td>' +
           '<td class="num">' + money(v.grossAmount, v.currency) + '<br><span class="tiny muted">' + num(v.eventsCount) + '건</span></td>' +
           '<td class="num hide-sm">' + money(v.feeAmount, v.currency) + '</td>' +
           '<td class="tiny">' + esc(STL_TAX_LABEL[v.taxType] || v.taxType) +
@@ -1555,6 +1561,21 @@
   function shortId(id) {
     const s = String(id || "");
     return s.length > 12 ? s.slice(0, 8) + "…" : s;
+  }
+
+  // 회원 목록을 불러 두고 id → 이메일로 보여준다(없으면 id 앞 8자).
+  function memberLabel(id) {
+    const found = (state.memberOptions || []).find((m) => m.id === id);
+    if (found) return found.email || found.name || shortId(id);
+    if (state.memberOptions) return shortId(id);
+    if (!state.memberLoading) {
+      state.memberLoading = true;
+      api("/v1/platform/members?limit=200")
+        .then((d) => { state.memberOptions = d.members || []; if (state.view === "settlements") { renderStlList(); renderStlEvents(); } })
+        .catch(() => { state.memberOptions = []; })
+        .finally(() => { state.memberLoading = false; });
+    }
+    return shortId(id);
   }
 
   async function runSettlements() {
