@@ -44,6 +44,7 @@ def login(page):
     page.fill("#tokenInput", TOKEN)
     page.click("#loginBtn")
     page.wait_for_selector("#app:not(.hidden)", timeout=30000)
+    page.wait_for_timeout(2500)  # 부팅·첫 통계 로드가 끝난 뒤 탭 이동(경합 방지)
 
 
 def nav(page):
