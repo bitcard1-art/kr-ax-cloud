@@ -588,7 +588,10 @@
   // ── 설정 ─────────────────────────────────────────────
   // 통합 SSO API — 같은 상위 도메인(aidodo.kr)이어야 HttpOnly 쿠키(aidodo_sid)가 전 사이트에 전달된다.
   const DEFAULT_API = "https://api.aidodo.kr";
-  const API = (window.AIDODO_ACCOUNT_API || DEFAULT_API).replace(/\/+$/, "");
+  // api.aidodo.kr 이 응답하지 않을 때(도메인·TLS 준비 전) 계정 화면 자체가 멈추지 않도록 두는 예비 주소.
+  // 이 주소로 붙으면 SSO 쿠키는 사이트 간에 전달되지 않으므로(next 복귀 불가) 화면만 정상 동작한다.
+  const FALLBACK_API = "https://b2b-aidodo-api.onrender.com";
+  let API = (window.AIDODO_ACCOUNT_API || DEFAULT_API).replace(/\/+$/, "");
   // 공개 클라이언트 키(브라우저 노출 전제). /v1/account/config 가 오면 그 값으로 덮어쓴다.
   const CLOUD = {
     supabaseUrl: "https://gpuqbakwiktozqaidzck.supabase.co",
@@ -933,15 +936,20 @@
 
   // ── 설정 로드 ────────────────────────────────────────
   async function loadConfig() {
-    try {
-      const res = await fetch(`${API}/v1/account/config`, { headers: { Accept: "application/json" } });
-      if (!res.ok) return;
-      const cfg = await res.json();
-      if (cfg.supabaseUrl) state.cfg.supabaseUrl = String(cfg.supabaseUrl).replace(/\/+$/, "");
-      if (cfg.supabaseAnonKey) state.cfg.anonKey = cfg.supabaseAnonKey;
-      if (cfg.siteUrl) state.cfg.siteUrl = cfg.siteUrl;
-    } catch {
-      /* 기본값(공개 키)으로 계속 진행 */
+    const bases = [API, FALLBACK_API].filter((v, i, a) => v && a.indexOf(v) === i);
+    for (const base of bases) {
+      try {
+        const res = await fetch(`${base}/v1/account/config`, { headers: { Accept: "application/json" } });
+        if (!res.ok) continue;
+        const cfg = await res.json();
+        API = base;
+        if (cfg.supabaseUrl) state.cfg.supabaseUrl = String(cfg.supabaseUrl).replace(/\/+$/, "");
+        if (cfg.supabaseAnonKey) state.cfg.anonKey = cfg.supabaseAnonKey;
+        if (cfg.siteUrl) state.cfg.siteUrl = cfg.siteUrl;
+        return;
+      } catch {
+        /* 다음 주소 시도 — 둘 다 실패하면 기본값(공개 키)으로 계속 진행 */
+      }
     }
   }
 
@@ -1044,6 +1052,8 @@
     const token = state.session && state.session.access_token;
     const rt = state.session && state.session.refresh_token;
     if (!token || !rt) return null;
+    // 예비 주소로 붙은 경우 쿠키가 *.aidodo.kr 로 전달되지 않는다 — 성공한 척하지 않는다.
+    if (API !== DEFAULT_API.replace(/\/+$/, "")) return null;
     try {
       const res = await fetch(`${API}/v1/auth/session`, {
         method: "POST",
