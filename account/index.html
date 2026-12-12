@@ -660,6 +660,7 @@
       portalSub: "승인·TRACE",
       kamfOwnerBtn: "사장님 관리 화면",
       ssoReturn: "로그인되었습니다. 이동합니다…",
+      ssoActive: "이 브라우저는 이미 AIDODO 통합 로그인 상태입니다. 계정 관리 화면을 열려면 한 번 더 로그인해 주세요.",
       portalTitle: "고객사 포털",
       proSub: "AX 패키지",
       pwHint8: "8자 이상",
@@ -782,6 +783,7 @@
       portalSub: "Approvals · TRACE",
       kamfOwnerBtn: "Owner console",
       ssoReturn: "Signed in. Taking you back…",
+      ssoActive: "This browser is already signed in to AIDODO. Sign in once more to open the account dashboard.",
       portalTitle: "Customer portal",
       proSub: "AX package",
       pwHint8: "8+ characters",
@@ -1631,6 +1633,12 @@
       await enterDash();
     } else {
       showAuth("login");
+      // SSO 쿠키만 있는 상태(다른 사이트 위젯에서 로그인) — 왜 로그인 화면인지 알려 준다.
+      try {
+        const r = await fetch(`${API}/v1/account/session?probe=1`, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } });
+        const d = await r.json();
+        if (d && d.authenticated) showAlert("info", esc(t("ssoActive")));
+      } catch { /* 안내는 실패해도 화면을 막지 않는다 */ }
     }
   })();
 })();
