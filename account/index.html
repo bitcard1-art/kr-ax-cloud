@@ -1993,8 +1993,9 @@
       $("#newPasswordForm").classList.remove("hidden");
       return true;
     }
-    // 확인 메일(type=signup 등) 링크 — 세션이 생겼으니 바로 내 페이지로
-    await enterDash();
+    // 확인 메일·매직링크(type=signup, magiclink 등) 링크 — 세션이 생겼으니 바로 내 페이지로.
+    // 이때도 통합 로그인(SSO) 쿠키를 걸어 두어야 다른 사이트(관리자 콘솔·포털·위젯)가 같은 로그인을 인식한다.
+    await afterAuth();
     return true;
   }
 
