@@ -1,4 +1,4 @@
-# KR AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
+# AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
 
 ## 미주 QA quick-win 일괄 반영 — T02·T03·T04·T06·T09·T10·T14·T27·T28·T29·T36 (2026-12-13)
@@ -103,7 +103,7 @@
 - **화면**
   1. **로그인 / 회원가입 / 비밀번호 재설정** 탭. 오류는 Supabase 코드를 한국어·영어 문구로 매핑(자격 증명 오류·미확인 이메일·이미 가입·짧은 비밀번호·잘못된 주소·메일 발송 한도 429). 가입 후 확인 메일 안내 + "확인 메일 다시 받기".
   2. **재설정 링크**: Supabase 메일의 `#access_token=…&type=recovery` 를 읽어 새 비밀번호 폼으로 전환(PKCE `?code=` 도 교환). 확인 메일 링크(`type=signup`)는 세션을 받아 바로 대시보드로.
-  3. **내 페이지**: 프로필 카드 + 수정 폼(이름·회사·국가·연락처·선호 언어), **내 접수 내역**(플랫폼 배지 AIDODO / /pro/ / B2B / KR AX Cloud / AI BPO / Pay · 업종 · 접수일 · 상태 배지), 요약 칩(전체·플랫폼별), **고객사 포털 `/portal/`** + 5개 사이트 바로가기.
+  3. **내 페이지**: 프로필 카드 + 수정 폼(이름·회사·국가·연락처·선호 언어), **내 접수 내역**(플랫폼 배지 AIDODO / /pro/ / B2B / AX Cloud / AI BPO / Pay · 업종 · 접수일 · 상태 배지), 요약 칩(전체·플랫폼별), **고객사 포털 `/portal/`** + 5개 사이트 바로가기.
 - **세션**: `localStorage`(`aidodo.sso.session`)에 access/refresh token, 만료 30초 전 자동 갱신, 401 이면 갱신 후 1회 재시도 → 실패 시 로그인 화면. 로그아웃은 Supabase `/auth/v1/logout` + 로컬 삭제.
 - **KO/EN**: 상단 토글로 전체 문구 전환(`data-i18n`, 선택은 `localStorage`). 서버에서 내려주는 값(업종·회사명 등)은 원문 유지.
 - **모바일**: 384px(500% 줌) 실측 — 문서 가로 넘침 0, 카드 1열·바로가기 2열·문의 행 wrap·헤더 이메일 숨김.
@@ -181,7 +181,7 @@
 | `assets/*` (css·js·en·og·사진) | 모두 200 |
 | 375px 가로 오버플로 | 없음 (`scrollWidth` 375 = `clientWidth`) |
 | KO/EN | 모든 `data-i18n` 키 253개 + placeholder 5개 영어 사전 존재, 전환 시 제목·메타 설명도 영어로 교체 |
-| 문의 폼 (실제 제출) | 201, 접수번호 `14708104-49d6-4c4f-a07e-09cfc4867fdf`, Supabase 행 `vertical:"KR AX Cloud SaaS"`, `category:"파일럿 PoC (4주)"`, `mail.admin:true` → **테스트 행 삭제 완료(테이블 비어 있음)** |
+| 문의 폼 (실제 제출) | 201, 접수번호 `14708104-49d6-4c4f-a07e-09cfc4867fdf`, Supabase 행 `vertical:"AX Cloud SaaS"`, `category:"파일럿 PoC (4주)"`, `mail.admin:true` → **테스트 행 삭제 완료(테이블 비어 있음)** |
 
 ### CORS (API 쪽 변경)
 

@@ -1,6 +1,6 @@
-# KR AX Cloud — 공식 홈페이지 (cloud.aidodo.kr)
+# AX Cloud — 공식 홈페이지 (cloud.aidodo.kr)
 
-케이알시스(KRSYS Inc.)의 중소기업용 클라우드 AX SaaS **KR AX Cloud** 공식 홈페이지입니다.
+케이알시스(KRSYS Inc.)의 중소기업용 클라우드 AX SaaS **AX Cloud** 공식 홈페이지입니다.
 정적 사이트(GitHub Pages)로, 빌드 과정 없이 이 폴더의 파일이 그대로 배포됩니다.
 
 ## 구성
@@ -36,7 +36,7 @@
 `assets/ax.js`가 다음 엔드포인트로 JSON을 전송합니다.
 
 - `POST https://b2b-aidodo-api.onrender.com/api/rfq`
-- `vertical: "KR AX Cloud SaaS"` (고정) · `role: "SMB"` · `source: location.href` · `lang: ko|en`
+- `vertical: "AX Cloud SaaS"` (고정) · `role: "SMB"` · `source: location.href` · `lang: ko|en`
 - 필수: `company`, `email` / 허니팟: `company_url` (채워지면 서버가 조용히 버림)
 - 201 + `id` → 접수번호 표시. 429/400/네트워크 오류는 안내 문구 + `bitcard1@gmail.com` 대체 경로
 

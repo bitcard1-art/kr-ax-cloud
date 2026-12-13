@@ -1,4 +1,4 @@
-/* KR AX Cloud — language toggle, reveal animation and the inquiry form.
+/* AX Cloud — language toggle, reveal animation and the inquiry form.
    Korean is the source text in the HTML; window.AX_EN holds the English text. */
 (function () {
   "use strict";
@@ -136,7 +136,7 @@
       quantity: document.getElementById("f_qty").value.trim(),
       message: document.getElementById("f_message").value.trim(),
       trap: document.getElementById("f_hp").value.trim(),
-      vertical: "KR AX Cloud SaaS",
+      vertical: "AX Cloud SaaS",
       role: "SMB",
       source: location.href,
       lang: current,

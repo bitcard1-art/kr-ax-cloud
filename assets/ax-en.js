@@ -1,9 +1,9 @@
-/* KR AX Cloud — English dictionary.
+/* AX Cloud — English dictionary.
    The HTML source text is Korean; this file holds the English render for every
    [data-i18n] key. Loaded before ax.js. */
 window.AX_EN = {
   /* meta */
-  metaTitle: "KR AX Cloud — Cloud AX SaaS for Korean and Global SMEs | KRSYS Inc.",
+  metaTitle: "AX Cloud — Cloud AX SaaS for Korean and Global SMEs | KRSYS Inc.",
   metaDesc: "A cloud AX SaaS for Korean and global SMEs: repetitive inbound work, transactions and call-centre handling run on their own, inside the company's own rules — without cutting staff. AI executes, a person approves. KRSYS Inc., founder & chairman Youngdo Lee.",
 
   /* header */
@@ -28,7 +28,7 @@ window.AX_EN = {
   /* hero */
   heroEyebrow: "KRSYS Inc. · Cloud AX (AI transformation) SaaS for Korean and global SMEs",
   heroH: "Without cutting staff,<br>repetitive work, transactions<br>and the call centre<br><em>run on their own</em>",
-  heroLead: "KR AX Cloud runs on the <strong>same infrastructure</strong> as KRSYS's enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO), delivered to each customer in a dedicated tenant with its own permissions — an AX (AI transformation) product for SMEs. <strong>AI executes. A person approves.</strong> Companies outside Korea can adopt the same product through English/Korean intake open 24 hours and remote onboarding.",
+  heroLead: "AX Cloud runs on the <strong>same infrastructure</strong> as KRSYS's enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO), delivered to each customer in a dedicated tenant with its own permissions — an AX (AI transformation) product for SMEs. <strong>AI executes. A person approves.</strong> Companies outside Korea can adopt the same product through English/Korean intake open 24 hours and remote onboarding.",
   btnInquiry: "Start an inquiry",
   btnPanc: "Ask through the PANC card ↗",
   btnPilot: "See the 4-week pilot",
@@ -62,7 +62,7 @@ window.AX_EN = {
   /* why */
   whyKicker: "Why it is needed",
   whyH: "An SME cannot keep adding people,<br>but repetitive work has to run around the clock",
-  whyLead: "An SME has the product and the technology, but it cannot keep hiring for inquiries, quotes, purchase orders and contract confirmations. A general-purpose AI tool left to itself drifts past the company's price, lead-time and contract rules, and nothing records who confirmed what. KR AX Cloud fixes all three at once.",
+  whyLead: "An SME has the product and the technology, but it cannot keep hiring for inquiries, quotes, purchase orders and contract confirmations. A general-purpose AI tool left to itself drifts past the company's price, lead-time and contract rules, and nothing records who confirmed what. AX Cloud fixes all three at once.",
   why1h: "Hiring more people is hard",
   why1p: "Inquiries, quotes, orders and contract confirmations have to run 24 hours a day. Staffing that continuously is the most expensive option an SME has.",
   why2h: "A general AI does not know your rules",
@@ -75,7 +75,7 @@ window.AX_EN = {
   navData: "Data",
   dtKicker: "Data network we hold",
   dtH: "Reference data that comes with the first week —<br>108,358 Korean companies · 32,379 overseas buyers",
-  dtLead: "The knowledge base in KR AX Cloud does not start from an empty screen. The company, buyer and commercial-district data we actually hold and clean is connected as a reference layer, so in the first week — while the client loads its own rules — the comparison set and the candidate pool are already there. The figures below were read from the databases; personal contacts and raw e-mail addresses are not copied into a client tenant.",
+  dtLead: "The knowledge base in AX Cloud does not start from an empty screen. The company, buyer and commercial-district data we actually hold and clean is connected as a reference layer, so in the first week — while the client loads its own rules — the comparison set and the candidate pool are already there. The figures below were read from the databases; personal contacts and raw e-mail addresses are not copied into a client tenant.",
   dt1n: "Korean companies",
   dt1v: "108,358",
   dt1p: "Public procurement 39,002 + venture-confirmed 25,964 + MainBiz 18,389 + Innobiz 15,881 + KOTRA overseas 4,769 + BI centres 4,029 + Gobiz 221 + 103 partners verified on their own pages. 26,303 of them have a live website.",
@@ -105,7 +105,7 @@ window.AX_EN = {
   dtNote: "<b>Data boundary.</b> Reference data is connected only at aggregate and classification level; no personal name, phone number or raw e-mail address is copied into a client tenant. The knowledge base and processing records a client registers stay in that tenant, and the reference data is never resold.",
   archKicker: "Architecture",
   archH: "Three layers, installed as one bundle",
-  archLead: "KR AX Cloud is delivered on the <b>same infrastructure</b> as the KRSYS enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO), with a dedicated workspace, tenant and permissions per customer. No separate infrastructure is built.",
+  archLead: "AX Cloud is delivered on the <b>same infrastructure</b> as the KRSYS enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO), with a dedicated workspace, tenant and permissions per customer. No separate infrastructure is built.",
   a1h: "Domain knowledge base",
   a1p: "The company's own judgment criteria become an asset. Industry-specific check items, required documents and price, exclusivity and credit guardrails are taught, with a built-in rule against inventing unit prices, MOQs or references.",
   a1w1: "Owner",
@@ -130,7 +130,7 @@ window.AX_EN = {
   /* use by department */
   usKicker: "By department",
   usH: "Every department has its own repetitive work;<br>all of it runs on the same three layers",
-  usLead: "Each kind of work has its own split between what the AI does and what a person confirms. KR AX Cloud installs that boundary per workstream. Anything outside it is stopped at the approval line (PPR), and every confirmation lands in the audit log (TRACE).",
+  usLead: "Each kind of work has its own split between what the AI does and what a person confirms. AX Cloud installs that boundary per workstream. Anything outside it is stopped at the approval line (PPR), and every confirmation lands in the audit log (TRACE).",
   usAi: "AI does",
   usHuman: "A person confirms",
   usGuard: "Guardrail",
@@ -266,15 +266,15 @@ window.AX_EN = {
   pkTh2: "For",
   pkTh3: "Composition",
   pkTh4: "Price (proposed)",
-  pk1a: "KR AX Cloud<br>Starter · monthly",
+  pk1a: "AX Cloud<br>Starter · monthly",
   pk1b: "Small firms and one-person sales teams that want a low entry cost",
   pk1c: "Standard PANC engine + 1–2 PPRs + 2 parallel agents, 1,500 items a month included",
   pk1d: "Setup from KRW 3.0M*<small>+ KRW 1.5M per month (VAT excluded)<br>approx. USD 2,200+ setup · USD 1,100+/mo</small>",
-  pk2a: "KR AX Cloud<br>Pro · monthly",
+  pk2a: "AX Cloud<br>Pro · monthly",
   pk2b: "SMEs running sales and procurement together",
   pk2c: "Multiple PPRs + 3–5 parallel agents, priority response, 4,000 items a month included",
   pk2d: "Setup from KRW 5.0M*<small>+ KRW 3.0M per month (VAT excluded)<br>approx. USD 3,600+ setup · USD 2,200+/mo</small>",
-  pk3a: "KR AX Cloud<br>Enterprise · dedicated tenant",
+  pk3a: "AX Cloud<br>Enterprise · dedicated tenant",
   pk3b: "Mid-sized and small firms needing a dedicated tenant or intranet connection",
   pk3c: "Dedicated tenant on the same cloud SaaS infrastructure, intranet and SSO connection, knowledge-base migration, operator training",
   pk3d: "Setup and migration quoted by scope<small>+ annual maintenance in the 20% range</small>",
@@ -289,7 +289,7 @@ window.AX_EN = {
   /* trust */
   trKicker: "Foundation",
   trH: "On KRSYS infrastructure, in a tenant of its own",
-  trLead: "KR AX Cloud runs on the same infrastructure as the KRSYS enterprise AI cloud SaaS. Each customer gets its own workspace, tenant and permissions, and the customer's knowledge base never leaving the control engine is the standard we hold ourselves to.",
+  trLead: "AX Cloud runs on the same infrastructure as the KRSYS enterprise AI cloud SaaS. Each customer gets its own workspace, tenant and permissions, and the customer's knowledge base never leaving the control engine is the standard we hold ourselves to.",
   tr1k: "Company",
   tr1v: "KRSYS Inc.<small>Enterprise AI cloud SaaS · public and private sector</small>",
   tr2k: "Founder & chairman",
@@ -353,7 +353,7 @@ window.AX_EN = {
   ctCallout: "<b>From a four-week pilot.</b> The pilot PoC runs four weeks for KRW 5.0M (VAT excluded). When you convert to a formal engagement, the pilot fee is credited against the setup fee.",
 
   /* footer */
-  footNote: "KR AX Cloud is a product for Korean and global SMEs delivered on the same infrastructure as the KRSYS Inc. enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO). AI executes; a person approves. Prices are proposals before scope is fixed, and proof labelling separates running in-house systems from design-stage models.",
+  footNote: "AX Cloud is a product for Korean and global SMEs delivered on the same infrastructure as the KRSYS Inc. enterprise AI cloud SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO). AI executes; a person approves. Prices are proposals before scope is fixed, and proof labelling separates running in-house systems from design-stage models.",
   footLegal: "Information is used only to answer inquiries",
 
   /* related sites · AIDODO ecosystem */
@@ -362,7 +362,7 @@ window.AX_EN = {
   /* lineup · enterprise path */
   luKicker: "Product line · How it scales",
   luH: "Prove it in a pilot,<br>then scale into KRSYS enterprise",
-  luLead: "KR AX Cloud is the SME edition of the enterprise AI cloud SaaS KRSYS supplies to public institutions and private companies. On the same engine, you run a four-week pilot on one or two workflows, look at the results, widen it on a monthly subscription, and move to an in-house build of the KRSYS products when on-premise network access or a dedicated tenant is needed. Nothing is swapped out — you move up inside one product line.",
+  luLead: "AX Cloud is the SME edition of the enterprise AI cloud SaaS KRSYS supplies to public institutions and private companies. On the same engine, you run a four-week pilot on one or two workflows, look at the results, widen it on a monthly subscription, and move to an in-house build of the KRSYS products when on-premise network access or a dedicated tenant is needed. Nothing is swapped out — you move up inside one product line.",
   luWho: "Role",
   lu1h: "KR OFFICE",
   lu1p: "Work and approval platform. Work consultations and sign-off in one place, with a record of who approved what. Supplied to public institutions and private companies.",
@@ -397,7 +397,7 @@ window.AX_EN = {
   ecoShowcaseRole: "One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches",
   ecoB2bName: "AIDODO B2B · Global Trade",
   ecoB2bRole: "Cross-border B2B sourcing desk across seven verticals",
-  ecoCloudName: "KR AX Cloud",
+  ecoCloudName: "AX Cloud",
   ecoCloudRole: "The same engine inside your company — enterprise AI SaaS work infrastructure",
   ecoBpoName: "AIDODO AI Outsourcing",
   ecoBpoRole: "Call centre, CS, trade documents and settlement — AI BPO",
@@ -412,7 +412,7 @@ window.AX_EN = {
   cmpH: "Cloud or BPO — what is the difference?",
   cmpLead: "Both run on the same three-layer KRSYS engine, but <b>a product your staff use</b> and <b>a service that runs the work for you</b> carry different contracts and responsibilities.",
   cmpTh0: "Item",
-  cmpTh1: "KR AX Cloud — your staff use it",
+  cmpTh1: "AX Cloud — your staff use it",
   cmpTh2: "AIDODO AI BPO — we run it for you",
   cmp1a: "Who runs it",
   cmp1b: "Your staff use and approve it. AI helps execute; a person confirms",

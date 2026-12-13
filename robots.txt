@@ -1,4 +1,4 @@
-# KR AX Cloud — KRSYS Inc.
+# AX Cloud — KRSYS Inc.
 User-agent: *
 Allow: /
 

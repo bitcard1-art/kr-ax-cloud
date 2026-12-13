@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""KR AX Cloud OG image (1200x630) — dark navy · gold · white."""
+"""AX Cloud OG image (1200x630) — dark navy · gold · white."""
 from PIL import Image, ImageDraw, ImageFont
 import os
 
@@ -40,7 +40,7 @@ d.line([(84, 110), (101, 76), (118, 110)], fill=(255, 255, 255), width=5)
 d.rectangle([114, 106, 122, 114], fill=(176, 131, 68))
 
 brand = f(BOLD, 26)
-d.text((148, 74), "KR AX CLOUD", font=brand, fill=(255, 255, 255))
+d.text((148, 74), "AX CLOUD", font=brand, fill=(255, 255, 255))
 d.text((148, 106), "KRSYS Inc. · Cloud AX SaaS", font=f(REG, 17), fill=(150, 165, 185))
 
 # eyebrow
