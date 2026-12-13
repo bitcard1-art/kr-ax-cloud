@@ -154,7 +154,7 @@
   .admin-band .ab-head b{font-size:13.5px;letter-spacing:-.01em}
   .admin-band .ab-head .ab-tag{font-size:10px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px;background:#fff;color:#0b1730}
   .admin-band .ab-head small{color:#a7b8d4;font-size:11.5px;font-weight:600}
-  .admin-band .ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .admin-band .ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
   .admin-band a.ab-card{display:flex;align-items:center;gap:13px;min-width:0;padding:15px 16px;border-radius:12px;text-decoration:none;
     background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;transition:background .15s,border-color .15s,transform .15s}
   .admin-band a.ab-card:hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.34);transform:translateY(-1px)}
@@ -859,6 +859,8 @@
       adminOpenDesc: "문의·회원·고객사·작업 승인·TRACE",
       portalOpen: "고객사 포털 열기",
       portalOpenDesc: "승인 대기함·PPR 승인선·TRACE 감사 로그",
+      kamfOwnerOpen: "KAMF 사장님 관리 열기",
+      kamfOwnerDesc: "내 매장 AI 연결·예약·동의 관리",
       confirmed: "이메일 확인됨",
       unconfirmed: "이메일 확인 대기",
       editProfile: "프로필 수정",
@@ -1112,6 +1114,8 @@
       adminOpenDesc: "Inquiries · members · tenants · approvals · TRACE",
       portalOpen: "Open customer portal",
       portalOpenDesc: "Approval inbox · PPR approval line · TRACE audit log",
+      kamfOwnerOpen: "Open KAMF owner console",
+      kamfOwnerDesc: "Connect your store AI · bookings · consent",
       confirmed: "Email confirmed",
       unconfirmed: "Email pending",
       editProfile: "Edit profile",
@@ -2054,6 +2058,11 @@
             <a class="ab-card" href="https://cloud.aidodo.kr/portal/" data-portal-entry>
               <span class="ab-ico" aria-hidden="true">PP</span>
               <span class="ab-body"><span class="ab-title">${esc(t("portalOpen"))}</span><span class="ab-sub">${esc(t("portalOpenDesc"))}</span></span>
+              <span class="ab-go" aria-hidden="true">→</span>
+            </a>
+            <a class="ab-card" href="https://kamf.aidodo.kr/?mode=owner" data-kamf-owner-entry target="_blank" rel="noopener">
+              <span class="ab-ico" aria-hidden="true">KM</span>
+              <span class="ab-body"><span class="ab-title">${esc(t("kamfOwnerOpen"))}</span><span class="ab-sub">${esc(t("kamfOwnerDesc"))}</span></span>
               <span class="ab-go" aria-hidden="true">→</span>
             </a>
           </div>`;

@@ -406,6 +406,15 @@
   .geo-list b{display:block;font-size:12.8px;color:#26334d;margin-bottom:3px}
   .geo-list span{font-size:12.2px;color:var(--muted);line-height:1.5}
   .geo-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}
+  .cs-card{border:1px solid var(--line);border-left:4px solid #d9a441;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffdf8}
+  .cs-card.done{border-left-color:var(--ok);background:#fbfdf9}
+  .cs-card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:5px}
+  .cs-card p{margin:4px 0;font-size:13px;color:#33415c;white-space:pre-wrap;overflow-wrap:anywhere}
+  .cs-card .meta{font-size:12px;color:#6b7891}
+  .cs-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+  .cs-note{flex:1 1 220px;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;background:#fff}
+  .cs-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .cs-filters select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:12.5px}
   .geo-kpi{border:1px solid var(--line-2);border-radius:9px;padding:9px 10px;background:#fff}
   .geo-kpi .k{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
   .geo-kpi .v{font-size:19px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -475,7 +484,7 @@
         <span class="pill live">● LIVE</span>
         <span class="pill" id="topWho" hidden></span>
         <span class="top-api" id="topApi">—</span>
-        <label class="lang-dd" id="adminLangWrap" hidden title="TRACE · GEO 언어 / Language">
+        <label class="lang-dd" id="adminLangWrap" hidden title="화면 언어 / Language (TRACE · GEO · CS)">
           <select id="adminLang" class="lang-select" aria-label="TRACE GEO 화면 언어">
             <option value="ko">KO · 한국어</option>
             <option value="en">EN · English</option>
@@ -500,6 +509,7 @@
       <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
       <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
+      <button class="nav-btn" data-view="cs" type="button"><span data-cs-nav>고객센터 · 예외 승인 (CS)</span><span class="count zero" id="navCs">0</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
         <div>관리자 키 <b id="sideKeyState">세션</b></div>
@@ -508,6 +518,10 @@
         <div class="side-links">
           <a href="https://cloud.aidodo.kr/portal/">고객 포털 ↗</a>
           <a href="https://cloud.aidodo.kr/">AX Cloud 홈 ↗</a>
+          <a href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener" title="KAMF 사장님 관리 — 내 매장 AI 연결·예약·동의">KAMF 사장님 ↗</a>
+        </div>
+        <div class="tiny muted" style="margin-top:8px;line-height:1.5">
+          KAMF 동의 매장 <b id="sideKamfConsent">—</b> · AI 응답 <b id="sideKamfAi">—</b>
         </div>
       </div>
     </nav>
@@ -879,6 +893,25 @@
         </div>
       </section>
 
+      <!-- 5-2. 고객센터 · 예외 승인 (CS) -->
+      <section id="view-cs" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2 id="csTitle">고객센터 · 예외 승인 (CS)</h2>
+            <p id="csLead">cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 10개 프로젝트의 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료 처리합니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr 열기 ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">KAMF 사장님 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="csRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+        <div id="csBody">
+          <div class="panel"><div class="panel-body"><div class="empty"><b>불러오는 중…</b><span>GET /v1/admin/cs/summary</span></div></div></div>
+        </div>
+      </section>
+
       <!-- 5. 생태계 -->
       <!-- 5. 회원 · 매출 -->
       <section id="view-members" class="hidden">
@@ -1153,6 +1186,7 @@
     traceTenant: "",
     traceLimit: 30,
     geo: { data: null, lang: "ko", loading: false, error: null },
+    cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
     pro: { status: "", experts: [], consults: null },
     memberOptions: null,
@@ -4249,19 +4283,228 @@
         (p2.items || []).map((it) => '<li><b>' + esc(en ? it.en : it.ko) + '</b><span>' + esc(en ? it.detail_en : it.detail_ko) + '</span></li>').join("") + '</ul></div></div>';
   }
 
+  // ── 고객센터 · 예외 승인 (CS) ────────────────────
+  // cs.aidodo.kr 상담 원장(cs_consultations)을 그린다. 일반 문의는 AI가 1차 처리(auto_resolved),
+  // 민원·환불·해지·계약·예외 견적만 needs_owner_approval 로 올라와 여기서 대표가 승인/완료한다.
+  const CS_L = {
+    ko: {
+      title: "고객센터 · 예외 승인 (CS)",
+      lead: "cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 10개 프로젝트의 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료합니다.",
+      refresh: "새로고침", openSite: "cs.aidodo.kr 열기 ↗", openKamf: "KAMF 사장님 ↗",
+      kpiTotal: "상담 접수", kpiTotalSub: "최근 {days}일 · 전체 {total}",
+      kpiToday: "오늘 접수", kpiTodaySub: "7일 {n}건",
+      kpiAuto: "AI 1차 처리율", kpiAutoSub: "자동 1차 처리 {n}건",
+      kpiPending: "대표 최종 승인 대기", kpiPendingSub: "승인 {a} · 완료 {d}",
+      fAll: "전체", fApproval: "승인 대기", fProgress: "진행", fAuto: "AI 처리", fApproved: "승인됨", fDone: "완료",
+      fSiteAll: "프로젝트 전체",
+      pendingTitle: "대표 최종 승인 필요", pendingNote: "민원·환불·해지·계약·예외 견적만 여기 모입니다. 승인하면 처리 절차로 넘어가고, 완료하면 종결됩니다.",
+      pendingEmpty: "대표 승인이 필요한 상담이 없습니다.",
+      approve: "승인", complete: "처리 완료", reopen: "진행으로", memoPh: "대표 메모 (선택 — 승인·완료 시 근거로 남습니다)",
+      sitesTitle: "프로젝트별 상담", thProject: "프로젝트", thTotal: "접수", thAuto: "AI 처리", thPending: "승인 대기",
+      catTitle: "분류별", agentTitle: "에이전트별 처리",
+      recentTitle: "최근 상담", thNo: "접수번호", thSite: "프로젝트", thCat: "분류", thAgent: "담당", thStatus: "상태", thCustomer: "고객", thTime: "접수 시각",
+      recentEmpty: "해당 조건의 상담이 없습니다.",
+      stAuto: "AI 처리", stProgress: "진행", stApproval: "대표 승인 대기", stApproved: "대표 승인", stDone: "완료",
+      loading: "불러오는 중…",
+      stateNotConfigured: "DB 저장소가 설정되지 않았습니다.", stateNotCollected: "원장이 아직 없습니다 — 0건 · 수집 시작 전.",
+      truncated: "최근 1,000건까지만 집계합니다.",
+      okApprove: "승인 처리했습니다. 처리 절차로 넘어갑니다.", okComplete: "처리 완료로 닫았습니다.", okReopen: "진행 상태로 되돌렸습니다.",
+      approvalReason: "자동 분류 사유",
+    },
+    en: {
+      title: "Customer center · Exception approval (CS)",
+      lead: "The consultation ledger of the cs.aidodo.kr AI customer center. See all ten projects in one screen and approve or close only the cases AI must not decide alone — complaints, refunds, cancellations, contracts and exception quotes.",
+      refresh: "Refresh", openSite: "Open cs.aidodo.kr ↗", openKamf: "KAMF owner ↗",
+      kpiTotal: "Consultations", kpiTotalSub: "Last {days} days · all {total}",
+      kpiToday: "Today", kpiTodaySub: "7 days {n}",
+      kpiAuto: "AI-first rate", kpiAutoSub: "{n} handled by AI first",
+      kpiPending: "Owner approval pending", kpiPendingSub: "approved {a} · done {d}",
+      fAll: "All", fApproval: "Approval pending", fProgress: "In progress", fAuto: "AI handled", fApproved: "Approved", fDone: "Done",
+      fSiteAll: "All projects",
+      pendingTitle: "Awaiting owner final approval", pendingNote: "Only complaints, refunds, cancellations, contracts and exception quotes land here. Approve to move it into handling, complete to close it.",
+      pendingEmpty: "Nothing needs owner approval right now.",
+      approve: "Approve", complete: "Mark done", reopen: "Reopen", memoPh: "Owner note (optional — kept as the reason)",
+      sitesTitle: "Consultations by project", thProject: "Project", thTotal: "Total", thAuto: "AI handled", thPending: "Pending",
+      catTitle: "By category", agentTitle: "By agent",
+      recentTitle: "Recent consultations", thNo: "Receipt", thSite: "Project", thCat: "Category", thAgent: "Agent", thStatus: "Status", thCustomer: "Customer", thTime: "Received",
+      recentEmpty: "No consultations match this filter.",
+      stAuto: "AI handled", stProgress: "In progress", stApproval: "Owner approval pending", stApproved: "Owner approved", stDone: "Done",
+      loading: "Loading…",
+      stateNotConfigured: "No database store is configured.", stateNotCollected: "No ledger yet — 0 records, collection not started.",
+      truncated: "Only the latest 1,000 records are counted.",
+      okApprove: "Approved — moved into handling.", okComplete: "Closed as done.", okReopen: "Reopened as in progress.",
+      approvalReason: "Auto classification",
+    },
+  };
+  function cl(key, vars) {
+    const dict = CS_L[state.geo.lang] || CS_L.ko;
+    let s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (CS_L.ko[key] || key);
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? "—" : String(vars[k])));
+    return s;
+  }
+  const CS_SITE_CODES = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo"];
+  const CS_SITE_NAME = { aidodo: "aidodo.kr", axc: "axc", cloud: "cloud", bpo: "bpo", b2b: "b2b", pro: "pro", showcase: "showcase", kamf: "kamf", pay: "pay", geo: "geo" };
+  const CS_FILTERS = [
+    { key: "", label: "fAll" },
+    { key: "needs_owner_approval", label: "fApproval" },
+    { key: "in_progress", label: "fProgress" },
+    { key: "auto_resolved", label: "fAuto" },
+    { key: "approved", label: "fApproved" },
+    { key: "done", label: "fDone" },
+  ];
+  function csStatusBadge(s) {
+    const map = { auto_resolved: ["executed", "stAuto"], in_progress: ["new", "stProgress"], needs_owner_approval: ["awaiting_approval", "stApproval"], approved: ["approved", "stApproved"], done: ["closed", "stDone"] };
+    const pair = map[s] || ["closed", s || "—"];
+    return badge(pair[0], cl(pair[1]));
+  }
+  function csTime(iso) {
+    if (!iso) return "—";
+    try {
+      return new Date(iso).toLocaleString(state.geo.lang === "en" ? "en-US" : "ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch { return String(iso); }
+  }
+
+  async function loadCs() {
+    if (state.cs.loading) return;
+    state.cs.loading = true;
+    try {
+      const data = await api("/v1/admin/cs/summary?days=30");
+      state.cs.data = data;
+      renderCs();
+    } finally {
+      state.cs.loading = false;
+    }
+  }
+
+  function updateNavCs(n) {
+    const el = $("#navCs");
+    if (!el) return;
+    el.textContent = n;
+    el.classList.toggle("zero", !n);
+  }
+
+  function renderCs() {
+    const el = $("#csBody");
+    if (!el) return;
+    $("#csTitle").textContent = cl("title");
+    $("#csLead").textContent = cl("lead");
+    $("#csRefresh").textContent = cl("refresh");
+    const navLabel = $("[data-cs-nav]");
+    if (navLabel) navLabel.textContent = cl("title");
+    const d = state.cs.data;
+    if (!d) {
+      el.innerHTML = '<div class="panel"><div class="panel-body"><div class="empty"><b>' + esc(cl("loading")) + '</b><span>GET /v1/admin/cs/summary</span></div></div></div>';
+      return;
+    }
+    const c = d.cs || {};
+    const pendingCount = Number((c.by_status && c.by_status.needs_owner_approval) || 0);
+    updateNavCs(pendingCount);
+    if (c.state !== "ok") {
+      el.innerHTML = '<div class="panel"><div class="panel-body"><div class="empty"><b>' + esc(c.state === "not_configured" ? cl("stateNotConfigured") : cl("stateNotCollected")) + '</b><span>' + esc(c.note_ko || "") + '</span></div></div></div>';
+      return;
+    }
+
+    const kpi = (k, v, sub, tone) => '<div class="stat blue"><div class="k">' + esc(k) + '</div><div class="v"' + (tone ? ' style="color:' + tone + '"' : '') + '>' + v + '</div><div class="s">' + sub + '</div></div>';
+    const stats = '<div class="stats">'
+      + kpi(cl("kpiTotal"), num(c.total), esc(cl("kpiTotalSub", { days: d.window_days || 30, total: c.total })))
+      + kpi(cl("kpiToday"), num(c.today), esc(cl("kpiTodaySub", { n: c.last_7d })))
+      + kpi(cl("kpiAuto"), (c.auto_resolved_rate_pct === null || c.auto_resolved_rate_pct === undefined ? "—" : c.auto_resolved_rate_pct + "%"), esc(cl("kpiAutoSub", { n: c.by_status.auto_resolved })))
+      + kpi(cl("kpiPending"), '<span style="display:inline-flex;align-items:center">' + num(pendingCount) + (pendingCount ? '<span class="cs-badge-count">!</span>' : '') + '</span>', esc(cl("kpiPendingSub", { a: c.by_status.approved, d: c.by_status.done })), pendingCount ? "#a45a07" : "")
+      + '</div>';
+
+    // 필터
+    const f = state.cs.filter;
+    const chips = CS_FILTERS.map((x) => '<button type="button" class="chip' + (f.status === x.key ? " on" : "") + '" data-cs-filter="' + x.key + '">' + esc(cl(x.label))
+      + (x.key && c.by_status && c.by_status[x.key] !== undefined ? '<span class="n">' + num(c.by_status[x.key]) + '</span>' : "") + '</button>').join("");
+    const siteOptions = '<option value="">' + esc(cl("fSiteAll")) + '</option>' + CS_SITE_CODES.map((code) => '<option value="' + code + '"' + (f.site === code ? " selected" : "") + '>' + esc((c.by_site.find((s) => s.code === code) || {}).label || code) + '</option>').join("");
+    const filters = '<div class="cs-filters"><div class="chips">' + chips + '</div><div class="spacer"></div><select id="csSiteFilter" aria-label="' + esc(cl("thProject")) + '">' + siteOptions + '</select></div>';
+
+    // 예외 승인 대기
+    const pendingRows = (c.pending_approval || []).filter((r) => !f.site || r.site === f.site);
+    const pendingHtml = pendingRows.length
+      ? pendingRows.map((r) => {
+          const reason = (r.owner_note || "").replace(/^\[자동 분류\]\s*/, "");
+          return '<div class="cs-card" data-cs-card="' + esc(r.id) + '">'
+            + '<div class="cs-card-head"><b class="mono">' + esc(r.receipt_no) + '</b>' + csStatusBadge(r.status)
+            + '<span class="meta">' + esc(r.site_label || CS_SITE_NAME[r.site] || r.site) + ' · ' + esc(r.category) + ' · ' + esc(r.agent_name) + ' · ' + esc(csTime(r.created_at)) + '</span></div>'
+            + '<p>' + esc(r.summary) + '</p>'
+            + '<div class="meta">' + esc(cl("thCustomer")) + ': <b>' + esc(r.customer_name) + '</b> · ' + esc(r.customer_contact || "—") + (reason ? ' · ' + esc(cl("approvalReason")) + ': ' + esc(reason) : '') + '</div>'
+            + '<div class="cs-actions"><input class="cs-note" data-cs-note placeholder="' + esc(cl("memoPh")) + '" aria-label="' + esc(cl("memoPh")) + '">'
+            + '<button class="btn btn-dark btn-sm" type="button" data-cs-act="approve" data-id="' + esc(r.id) + '">' + esc(cl("approve")) + '</button>'
+            + '<button class="btn btn-ghost btn-sm" type="button" data-cs-act="complete" data-id="' + esc(r.id) + '">' + esc(cl("complete")) + '</button>'
+            + '<button class="btn btn-ghost btn-sm" type="button" data-cs-act="reopen" data-id="' + esc(r.id) + '">' + esc(cl("reopen")) + '</button></div>'
+            + '</div>';
+        }).join("")
+      : '<div class="empty"><b>' + esc(cl("pendingEmpty")) + '</b><span>' + esc(cl("pendingNote")) + '</span></div>';
+
+    // 프로젝트별
+    const siteRows = (c.by_site || []).map((s) => '<tr><td><b>' + esc(s.label || CS_SITE_NAME[s.code] || s.code) + '</b></td><td class="num">' + num(s.total) + '</td><td class="num">' + num(s.auto_resolved) + '</td><td class="num">' + (s.pending ? '<b style="color:#a45a07">' + num(s.pending) + '</b>' : num(0)) + '</td></tr>').join("");
+    const catRows = (c.by_category || []).map((x) => '<div class="geo-row"><span>' + esc(x.category) + '</span><span class="tiny muted">' + num(x.total) + '</span></div>').join("");
+    const agentRows = (c.by_agent || []).slice().sort((a, b) => b.total - a.total).map((x) => '<div class="geo-row"><span>' + esc(x.name) + '</span><span class="tiny muted">' + num(x.total) + '</span></div>').join("");
+
+    // 최근
+    const recent = (c.recent || []).filter((r) => (!f.status || r.status === f.status) && (!f.site || r.site === f.site));
+    const recentHtml = recent.length
+      ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(cl("thNo")) + '</th><th>' + esc(cl("thSite")) + '</th><th>' + esc(cl("thCat")) + '</th><th class="hide-sm">' + esc(cl("thAgent")) + '</th><th>' + esc(cl("thStatus")) + '</th><th class="hide-sm">' + esc(cl("thCustomer")) + '</th><th class="hide-sm">' + esc(cl("thTime")) + '</th></tr></thead><tbody>'
+        + recent.map((r) => '<tr>'
+          + '<td><b class="mono">' + esc(r.receipt_no) + '</b><div class="tiny muted" style="max-width:280px;white-space:normal">' + esc((r.summary || "").slice(0, 90)) + '</div></td>'
+          + '<td>' + esc(r.site_label || CS_SITE_NAME[r.site] || r.site) + '</td>'
+          + '<td>' + esc(r.category) + '</td>'
+          + '<td class="hide-sm">' + esc(r.agent_name) + '</td>'
+          + '<td>' + csStatusBadge(r.status) + '</td>'
+          + '<td class="hide-sm">' + esc(r.customer_name) + '<div class="tiny muted">' + esc(r.customer_contact || "—") + '</div></td>'
+          + '<td class="hide-sm"><span class="tiny muted" style="white-space:nowrap">' + esc(csTime(r.created_at)) + '</span></td>'
+          + '</tr>').join("") + '</tbody></table></div>'
+      : '<div class="empty"><b>' + esc(cl("recentEmpty")) + '</b><span>' + esc(cl("thNo")) + '</span></div>';
+
+    el.innerHTML = stats + filters
+      + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("pendingTitle")) + '</h3><div class="spacer"></div><span class="tiny muted">' + esc(cl("pendingNote")) + '</span></div><div class="panel-body tight">' + pendingHtml + '</div></div>'
+      + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("sitesTitle")) + '</h3><div class="spacer"></div>' + (c.truncated ? '<span class="tiny muted">' + esc(cl("truncated")) + '</span>' : '') + '</div><div class="panel-body tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(cl("thProject")) + '</th><th class="num">' + esc(cl("thTotal")) + '</th><th class="num">' + esc(cl("thAuto")) + '</th><th class="num">' + esc(cl("thPending")) + '</th></tr></thead><tbody>' + siteRows + '</tbody></table></div></div></div>'
+      + '<div class="geo-grid" style="margin-bottom:18px"><div class="panel"><div class="panel-head"><h3>' + esc(cl("catTitle")) + '</h3></div><div class="panel-body"><div class="geo-rows">' + catRows + '</div></div></div>'
+      + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("agentTitle")) + '</h3></div><div class="panel-body"><div class="geo-rows">' + agentRows + '</div></div></div></div>'
+      + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("recentTitle")) + '</h3></div><div class="panel-body tight">' + recentHtml + '</div></div>';
+  }
+
+  async function csDecide(id, decision, note) {
+    if (!id || state.cs.busyId) return;
+    state.cs.busyId = id;
+    try {
+      const body = { decision };
+      if (note) body.note = note;
+      await api("/v1/admin/cs/" + encodeURIComponent(id) + "/decision", { method: "POST", body });
+      toast(decision === "approve" ? cl("okApprove") : decision === "complete" ? cl("okComplete") : cl("okReopen"), "ok");
+      await loadCs();
+    } finally {
+      state.cs.busyId = "";
+    }
+  }
+
+  async function loadKamfSide() {
+    try {
+      const r = await fetch(state.api.replace(/\/$/, "") + "/v1/kamf/stats", { cache: "no-store" });
+      if (!r.ok) return;
+      const d = await r.json();
+      const consent = $("#sideKamfConsent");
+      const ai = $("#sideKamfAi");
+      if (consent) consent.textContent = num(d.consented_stores);
+      if (ai) ai.textContent = num(d.ai_responses_total);
+    } catch (e) { /* 사이드 표시는 실패해도 무시 */ }
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "cs", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
     const langWrap = $("#adminLangWrap");
-    if (langWrap) langWrap.hidden = v !== "geo";
+    if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") loadTrace().catch(handleErr);
     if (v === "geo") loadGeo().catch(handleErr);
+    if (v === "cs") loadCs().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "members") loadMembersView().catch(handleErr);
@@ -4509,11 +4752,27 @@
     $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); toast("새로고침했습니다.", "ok"); });
     if ($("#geoRefresh")) $("#geoRefresh").addEventListener("click", () => loadGeo().then(() => toast("GEO 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
     if ($("#geoRemeasure")) $("#geoRemeasure").addEventListener("click", () => loadGeo(true).then(() => toast("자사 10곳을 다시 측정했습니다.", "ok")).catch(handleErr));
+    if ($("#csRefresh")) $("#csRefresh").addEventListener("click", () => loadCs().then(() => toast("상담 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#csBody")) $("#csBody").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-cs-filter]");
+      if (chip) { state.cs.filter.status = chip.getAttribute("data-cs-filter") || ""; renderCs(); return; }
+      const btn = e.target.closest("[data-cs-act]");
+      if (btn) {
+        const card = btn.closest("[data-cs-card]");
+        const note = card ? ((card.querySelector("[data-cs-note]") || {}).value || "").trim() : "";
+        csDecide(btn.getAttribute("data-id"), btn.getAttribute("data-cs-act"), note).catch(handleErr);
+      }
+    });
+    if ($("#csBody")) $("#csBody").addEventListener("change", (e) => {
+      if (e.target && e.target.id === "csSiteFilter") { state.cs.filter.site = e.target.value || ""; renderCs(); }
+    });
+    setTimeout(loadKamfSide, 1500);
     if ($("#adminLang")) $("#adminLang").addEventListener("change", () => {
       state.geo.lang = $("#adminLang").value === "en" ? "en" : "ko";
       try { localStorage.setItem("krx.admin.geolang", state.geo.lang); } catch (e) { /* ignore */ }
       document.documentElement.lang = state.geo.lang;
       if (state.geo.data) renderGeo();
+      if (state.cs.data) renderCs();
     });
     $("#traceTenant").addEventListener("change", async () => { state.traceTenant = $("#traceTenant").value; await loadTrace(); });
     $("#traceLimit").addEventListener("change", async () => { state.traceLimit = Number($("#traceLimit").value) || 30; await loadTrace(); });
