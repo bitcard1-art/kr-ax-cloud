@@ -4094,6 +4094,13 @@
     const extra = fresh.age_days === null || fresh.age_days === undefined ? "" : ' <span class="tiny muted">' + esc(fresh.age_days) + (state.geo.lang === "en" ? "d" : "일") + '</span>';
     return badge(tone, label) + extra;
   }
+  function gtime(iso) {
+    if (!iso) return gl("na");
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    const loc = state.geo.lang === "en" ? "en-US" : "ko-KR";
+    return d.toLocaleString(loc, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
   function gdate(iso) {
     if (!iso) return gl("na");
     const d = new Date(iso);
@@ -4163,7 +4170,7 @@
     const gradeRows = (a.by_grade || []).map((g) => ({ label: g.grade, count: g.count }));
     const recentAudits = (a.recent || []).length
       ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thQuery")) + '</th><th class="hide-sm">' + esc(gl("thType")) + '</th><th>' + esc(gl("thScore")) + '</th><th class="hide-sm">' + esc(gl("thSource")) + '</th></tr></thead><tbody>' +
-        a.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(fmtTime(r.at)) + '</td><td>' + esc(r.domain || r.query || "—") + '</td><td class="hide-sm">' + esc(gl(GEO_TYPE_LABEL[r.business_type] || "na")) + '</td><td>' + geoScoreCell(r.score, r.grade) + '</td><td class="hide-sm">' + esc(r.source === "mcp" ? gl("sourceMcp") : gl("sourceWeb")) + '</td></tr>').join("") + '</tbody></table></div>'
+        a.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</td><td>' + esc(r.domain || r.query || "—") + '</td><td class="hide-sm">' + esc(gl(GEO_TYPE_LABEL[r.business_type] || "na")) + '</td><td>' + geoScoreCell(r.score, r.grade) + '</td><td class="hide-sm">' + esc(r.source === "mcp" ? gl("sourceMcp") : gl("sourceWeb")) + '</td></tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pAudit")) + '</span></div>';
 
     // 2) MCP
@@ -4178,7 +4185,7 @@
       : '<p class="tiny muted" style="margin:0">' + esc(gl("emptyTable")) + '</p>';
     const convRecent = (c.recent || []).length
       ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thCompany")) + '</th><th>' + esc(gl("thPlan")) + '</th><th class="hide-sm">' + esc(gl("thStatus")) + '</th></tr></thead><tbody>' +
-        c.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(fmtTime(r.at)) + '</td><td>' + esc(r.company || "—") + '</td><td>' + esc(r.plan || "—") + '</td><td class="hide-sm">' + badge(INQ_STATUS_LABEL[r.status] ? r.status : "new", INQ_STATUS_LABEL[r.status] || r.status || "—") + '</td></tr>').join("") + '</tbody></table></div>'
+        c.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</td><td>' + esc(r.company || "—") + '</td><td>' + esc(r.plan || "—") + '</td><td class="hide-sm">' + badge(INQ_STATUS_LABEL[r.status] ? r.status : "new", INQ_STATUS_LABEL[r.status] || r.status || "—") + '</td></tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pConv")) + '</span></div>';
 
     // 4) 자사 사이트
@@ -4215,7 +4222,7 @@
 
       '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pSites")) + '</h3><div class="spacer"></div>' +
         '<span class="tiny muted">' + esc(gfmt(gl("sitesSummary"), { total: (s.summary && s.summary.total) || 0, reach: (s.summary && s.summary.reachable) || 0, llms: (s.summary && s.summary.llms_ok) || 0, avg: (s.summary && s.summary.avg_score) === null || (s.summary && s.summary.avg_score) === undefined ? gl("na") : s.summary.avg_score })) + '</span>' +
-        '<span class="tiny muted" style="margin-left:10px">' + esc(gl("measuredAt")) + ' ' + esc(fmtTime(s.measured_at)) + (s.cached ? ' · ' + esc(gl("cached")) : '') + '</span></div>' +
+        '<span class="tiny muted" style="margin-left:10px">' + esc(gl("measuredAt")) + ' ' + esc(gtime(s.measured_at)) + (s.cached ? ' · ' + esc(gl("cached")) : '') + '</span></div>' +
         '<div class="panel-body">' + geoNote(s) + '</div><div class="panel-body tight">' + siteRows + '</div></div>' +
 
       '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pPhase2")) + '</h3><div class="spacer"></div>' + badge("awaiting_approval", gl("notMeasured")) + '</div>' +
