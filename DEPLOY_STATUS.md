@@ -1,5 +1,15 @@
 # AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
+## TRACE · GEO 경영관리 뷰 + 생태계 10곳 표기 + 언어 선택 드롭다운 (2026-12-13, 커밋 9e4035f→0c14465)
+
+- **새 뷰 `/admin/` 「TRACE · GEO 경영관리」**: `GET /v1/admin/trace/geo`(관리자 키/SSO) 연동. KPI 4개(GEO 실측 진단 누적·최근 30일·MCP 툴 호출·GEO 접수), GEO 진단 패널(업종·등급 막대 + 최근 12건: 시각·도메인/입력·업종·점수/등급·경로), MCP 툴 6종 표, GEO→접수 전환(플랜·상태·최근 10건·진단 대비 비율), 자사 10곳 표(점수·등급·llms.txt 제목/바이트·최신성·AI 크롤러·sitemap·HTTP), 2차 예정(미측정) 4개 영역. 원장이 없으면 "0건 · 수집 시작", 측정 실패는 실패로 표시.
+- **KO/EN**: 헤더에 언어 드롭다운(`#adminLang`) — GEO 뷰에서만 표시되고, 선택은 localStorage(`krx.admin.geolang`)에 남는다. 뷰 문구·표 머리·시간 표기(en-US)까지 전환.
+- **생태계 8개 → 10개**: aidodo·**axc**·cloud·**geo**·b2b·bpo·pay·kamf·pro·showcase. 홈(eco 카드 10장·푸터 링크)·관리자(eco 그리드 12장=10 플랫폼+포털+API, 푸터)·계정(히어로·빈 상태·지갑 안내)·약관/방침(플랫폼 표에 axc·geo 행 추가)·llms.txt.
+- **언어 선택 UI 통일**: 가로 나열 `KO/EN` 버튼을 **버튼 하나를 누르면 열리는 셀렉트**로 — 홈 헤더(`#langSelect`, `lang-dd`/`lang-select`), 계정, 포털, 관리자 헤더, 약관·방침(`#legalLang`). 기존 `.lang-btn`/`.lang button`/`.langsw button` 리스너 제거, 선택값 동기화. 헤더 겹침 없음(1440에서 셀렉트 우측 1047px, 390에서 112px).
+- **KAMF 매장 수**: llms.txt·관리자 eco 카드에 국내 256개 시·군·구 · 해외 95개 도시 · **3,184,227곳**(백엔드 기본값도 같은 값으로 갱신).
+- **검증(라이브, Playwright `verify_trace_geo.py`)**: `/admin/` 1440×900·390×844 KO·EN — API 200 `GET /v1/admin/trace/geo`, 콘솔 에러 0, 가로 넘침 0, 표 21행, 등급 배지·2차 예정 4건 렌더 확인. 홈 1440/390 KO/EN — eco 카드 10장, 푸터 axc·geo 링크, 셀렉트 1개(`.lang-btn` 0), EN 전환 시 문구 10개 사이트. 계정 — 히어로 "10대 플랫폼", 셀렉트 1개. 모바일 표는 `stack-sm`+셀 라벨(사이트·점수·llms.txt·HTTP)로 세로 정리.
+- **스크린샷**: `screenshots/trace-geo/` (admin-geo-1440-ko/en, admin-geo-390-ko, admin-geo-390-sites2, home-lang-1440/390, account-1440/390, report.json).
+
 
 ## 서비스명 표기 변경 — 국가 접두(KR) 제거 (2026-12-13)
 
