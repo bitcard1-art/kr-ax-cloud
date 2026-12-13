@@ -357,6 +357,8 @@
     table.stack-sm tr:first-child{border-top:0}
     table.stack-sm td{display:block;border:0;padding:1px 0;font-size:12.5px;text-align:left}
     table.stack-sm td:empty{display:none}
+    table.stack-sm td[data-label]::before{content:attr(data-label);display:inline-block;min-width:66px;margin-right:8px;
+      font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.02em}
     table.stack-sm td.num{text-align:left}
     table.stack-sm td .act{white-space:normal;word-break:break-all}
     .trow{grid-template-columns:1fr;gap:8px}
@@ -4094,6 +4096,9 @@
     const extra = fresh.age_days === null || fresh.age_days === undefined ? "" : ' <span class="tiny muted">' + esc(fresh.age_days) + (state.geo.lang === "en" ? "d" : "일") + '</span>';
     return badge(tone, label) + extra;
   }
+  function gtd(label, html, cls) {
+    return '<td' + (cls ? ' class="' + cls + '"' : '') + ' data-label="' + esc(gl(label)) + '">' + html + '</td>';
+  }
   function gtime(iso) {
     if (!iso) return gl("na");
     const d = new Date(iso);
@@ -4170,13 +4175,22 @@
     const gradeRows = (a.by_grade || []).map((g) => ({ label: g.grade, count: g.count }));
     const recentAudits = (a.recent || []).length
       ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thQuery")) + '</th><th class="hide-sm">' + esc(gl("thType")) + '</th><th>' + esc(gl("thScore")) + '</th><th class="hide-sm">' + esc(gl("thSource")) + '</th></tr></thead><tbody>' +
-        a.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</td><td>' + esc(r.domain || r.query || "—") + '</td><td class="hide-sm">' + esc(gl(GEO_TYPE_LABEL[r.business_type] || "na")) + '</td><td>' + geoScoreCell(r.score, r.grade) + '</td><td class="hide-sm">' + esc(r.source === "mcp" ? gl("sourceMcp") : gl("sourceWeb")) + '</td></tr>').join("") + '</tbody></table></div>'
+        a.recent.map((r) => '<tr>' +
+          gtd("thTime", '<span class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</span>') +
+          gtd("thQuery", esc(r.domain || r.query || "—")) +
+          '<td class="hide-sm">' + esc(gl(GEO_TYPE_LABEL[r.business_type] || "na")) + '</td>' +
+          gtd("thScore", geoScoreCell(r.score, r.grade)) +
+          '<td class="hide-sm">' + esc(r.source === "mcp" ? gl("sourceMcp") : gl("sourceWeb")) + '</td></tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pAudit")) + '</span></div>';
 
     // 2) MCP
     const toolRows = (m.by_tool || []).length
       ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(gl("thTool")) + '</th><th>' + esc(gl("thCount")) + '</th><th>' + esc(gl("thOk")) + '</th><th class="hide-sm">' + esc(gl("thFail")) + '</th><th class="hide-sm">' + esc(gl("thAvg")) + '</th></tr></thead><tbody>' +
-        m.by_tool.map((t) => '<tr><td class="mono tiny">' + esc(t.tool) + '</td><td>' + num(t.count) + '</td><td>' + num(t.ok) + '</td><td class="hide-sm">' + num(t.fail) + '</td><td class="hide-sm">' + (t.avg_ms === null || t.avg_ms === undefined ? "—" : num(t.avg_ms)) + '</td></tr>').join("") + '</tbody></table></div>'
+        m.by_tool.map((t) => '<tr>' +
+          gtd("thTool", '<span class="mono tiny">' + esc(t.tool) + '</span>') +
+          gtd("thCount", num(t.count)) +
+          gtd("thOk", num(t.ok)) +
+          '<td class="hide-sm">' + num(t.fail) + '</td><td class="hide-sm">' + (t.avg_ms === null || t.avg_ms === undefined ? "—" : num(t.avg_ms)) + '</td></tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pMcp")) + '</span></div>';
 
     // 3) 전환
@@ -4185,7 +4199,11 @@
       : '<p class="tiny muted" style="margin:0">' + esc(gl("emptyTable")) + '</p>';
     const convRecent = (c.recent || []).length
       ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thCompany")) + '</th><th>' + esc(gl("thPlan")) + '</th><th class="hide-sm">' + esc(gl("thStatus")) + '</th></tr></thead><tbody>' +
-        c.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</td><td>' + esc(r.company || "—") + '</td><td>' + esc(r.plan || "—") + '</td><td class="hide-sm">' + badge(INQ_STATUS_LABEL[r.status] ? r.status : "new", INQ_STATUS_LABEL[r.status] || r.status || "—") + '</td></tr>').join("") + '</tbody></table></div>'
+        c.recent.map((r) => '<tr>' +
+          gtd("thTime", '<span class="tiny muted" style="white-space:nowrap">' + esc(gtime(r.at)) + '</span>') +
+          gtd("thCompany", esc(r.company || "—")) +
+          gtd("thPlan", esc(r.plan || "—")) +
+          '<td class="hide-sm">' + badge(INQ_STATUS_LABEL[r.status] ? r.status : "new", INQ_STATUS_LABEL[r.status] || r.status || "—") + '</td></tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pConv")) + '</span></div>';
 
     // 4) 자사 사이트
@@ -4194,13 +4212,14 @@
         s.items.map((it) => {
           const label = en ? (it.label && it.label.en) || it.host : (it.label && it.label.ko) || it.host;
           const llmsTxt = it.llms && it.llms.present ? '<b class="tiny">' + esc(it.llms.title || "llms.txt") + '</b> <span class="tiny muted">' + num(it.llms.bytes) + 'B</span>' : badge("rejected", gl("missing"));
-          return '<tr><td><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><b>' + esc(it.host) + '</b></a><div class="tiny muted">' + esc(label) + '</div></td>' +
-            '<td>' + geoScoreCell(it.score, it.grade) + '</td>' +
-            '<td>' + llmsTxt + '</td>' +
+          return '<tr>' +
+            gtd("thSite", '<a href="' + esc(it.url) + '" target="_blank" rel="noopener"><b>' + esc(it.host) + '</b></a><div class="tiny muted">' + esc(label) + '</div>') +
+            gtd("thScore", geoScoreCell(it.score, it.grade)) +
+            gtd("thLlms", llmsTxt) +
             '<td class="hide-sm">' + geoFreshness(it.freshness) + '</td>' +
             '<td class="hide-sm">' + (it.robots && it.robots.ai_allowed === null ? '<span class="muted">—</span>' : it.robots && it.robots.ai_allowed ? badge("executed", "OK") : badge("rejected", (it.robots && it.robots.blocked && it.robots.blocked.length ? it.robots.blocked.join(", ") : "blocked"))) + '</td>' +
             '<td class="hide-sm">' + (it.sitemap && it.sitemap.status === "ok" ? '<span class="tiny">' + num(it.sitemap.url_count || 0) + ' URL</span>' : badge("rejected", gl("missing"))) + '</td>' +
-            '<td>' + (it.http_status ? esc(it.http_status) : '<span class="muted">' + esc(it.error || "—") + '</span>') + '</td></tr>';
+            gtd("thHttp", it.http_status ? esc(it.http_status) : '<span class="muted">' + esc(it.error || "—") + '</span>') + '</tr>';
         }).join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(gl("emptyTable")) + '</b><span>' + esc(gl("pSites")) + '</span></div>';
 
