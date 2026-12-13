@@ -1517,7 +1517,12 @@
     await loadInquiries();
     await loadTrace();
     // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
-    if (state.view === "overview") switchView("overview");
+    if (state.view === "overview") {
+      // #cs · #geo 같은 해시는 그 화면으로 바로 연다(고객센터 · 전체 화면 링크).
+      const hv = String(location.hash || "").replace(/^#/, "");
+      if (hv && $("#view-" + hv)) switchView(hv);
+      else switchView("overview");
+    }
   }
 
   // ── 데이터 ──────────────────────────────────────
@@ -4767,6 +4772,10 @@
       if (e.target && e.target.id === "csSiteFilter") { state.cs.filter.site = e.target.value || ""; renderCs(); }
     });
     setTimeout(loadKamfSide, 1500);
+    window.addEventListener("hashchange", () => {
+      const hv = String(location.hash || "").replace(/^#/, "");
+      if (hv && $("#view-" + hv) && $("#app") && !$("#app").classList.contains("hidden")) switchView(hv);
+    });
     if ($("#adminLang")) $("#adminLang").addEventListener("change", () => {
       state.geo.lang = $("#adminLang").value === "en" ? "en" : "ko";
       try { localStorage.setItem("krx.admin.geolang", state.geo.lang); } catch (e) { /* ignore */ }
