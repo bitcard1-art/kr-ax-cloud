@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>KR AX Cloud · 통합 관리자</title>
-<meta name="description" content="AIDODO 4개 사업 통합 관리자 — 문의 원장, 고객사(테넌트), 포털 토큰, 작업 승인, TRACE 감사 로그.">
+<meta name="description" content="AIDODO 8대 프로젝트 통합 관리자 — 문의 원장, 고객사(테넌트), 영업 5축(카탈로그 32종·사업성·견적·승인), TRACE 감사 로그.">
 <style>
   :root{
     --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
@@ -290,6 +290,28 @@
   #axOppList table.tbl tr.sel td{box-shadow:none;background:#f1f6ff}
   #axOppList table.tbl tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .ax-mini{font-size:11.5px;color:#5a677d}
+  .gate-panel .chips .chip{font-size:12px;padding:5px 10px}
+  .chip .g{font-size:11px;opacity:.75;margin-left:5px}
+  .chip.g-open{border-color:#bfe6d0;background:#f2fbf6}
+  .chip.g-sched{border-color:#f2ddb8;background:#fffaf0}
+  .b-owner{background:var(--danger-soft);color:var(--danger)}
+  .cat-scroll{max-height:460px;overflow:auto;border-top:1px solid var(--line-2)}
+  .cat-scroll thead th{position:sticky;top:0;background:#fff;z-index:1;box-shadow:0 1px 0 var(--line-2)}
+  .cat-tbl td{vertical-align:top}
+  .cat-name{font-weight:700}
+  .cat-sub{font-size:11px;color:#6b7890}
+  .cat-price{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .score-bar{height:9px;border-radius:999px;background:#eef2f8;overflow:hidden;margin:4px 0 8px}
+  .score-bar>span{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#7aa7ff)}
+  .score-num{font-size:26px;font-weight:800;line-height:1}
+  .ax-flags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .flag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--danger-soft);color:var(--danger)}
+  .flag.soft{background:var(--warn-soft);color:var(--warn)}
+  .ax-pick{max-height:250px;overflow:auto;border:1px solid #e6e9f0;border-radius:10px;padding:8px 10px}
+  .ax-pick label{display:flex;gap:8px;align-items:flex-start;font-size:12.3px;padding:4px 0;cursor:pointer}
+  .ax-pick .t{flex:1;min-width:0}
+  .ax-pick .p{font-size:11px;color:#6b7890}
+  .ax-pick .grp{font-size:11px;font-weight:800;color:#41506b;margin:6px 0 2px;letter-spacing:.02em}
   @media (max-width:640px){ .ax-grid{grid-template-columns:1fr 1fr} }
   .tl{display:flex;flex-direction:column}
   .tl-item{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line-2)}
@@ -355,11 +377,11 @@
   <div class="login-wrap">
     <div class="brand">
       <div class="brand-mark">AX</div>
-      <div class="brand-name">KR AX Cloud <small>AIDODO 4개 사업 · 통합 관리자</small></div>
+      <div class="brand-name">KR AX Cloud <small>AIDODO 8대 프로젝트 · 통합 관리자</small></div>
     </div>
     <div class="card login-card">
       <h1>관리자 로그인</h1>
-      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, 4개 사업의 문의 원장·고객사·작업 승인·TRACE를 한 곳에서 다룹니다.</p>
+      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 8대 프로젝트의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE를 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
       <div id="loginAlert" class="alert err" role="alert"></div>
       <div class="sso-box" id="ssoBox" hidden>
         <span class="sso-ico" aria-hidden="true">SSO</span>
@@ -444,7 +466,7 @@
         <div class="page-head">
           <div>
             <h2>통합 대시보드</h2>
-            <p>aidodo.kr · b2b.aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr — 4개 사업의 문의 접수와 고객사 작업 현황입니다.</p>
+            <p>aidodo.kr · b2b · bpo · cloud · kamf · pro · showcase · pay — AIDODO 8대 프로젝트의 문의 접수와 고객사 작업 현황입니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -457,7 +479,7 @@
           <div class="stat blue">
             <div class="k">전체 문의 접수</div>
             <div class="v" id="stInq">—</div>
-            <div class="s" id="stInqSub">4개 사업 통합</div>
+            <div class="s" id="stInqSub">8대 프로젝트 통합</div>
           </div>
           <div class="stat">
             <div class="k">전체 고객사</div>
@@ -626,7 +648,7 @@
         <div class="page-head">
           <div>
             <h2>영업 5단계 · AI 관제</h2>
-            <p>⑤ 영업기회·사업성 → ① 제품·견적(PPR 승인 발행) → ② 거래처 접점 → ③ 영업지원 → ④ 유지보수 티켓. <b>승인(approved)된 견적만</b> 고객사 포털로 나가고, 내부 원가·이익률은 포털에 절대 나가지 않습니다.</p>
+            <p>⑤ 영업기획·수주관리 → ① 제품·견적(PPR 2단계 승인 발행) → ② 거래처 접점 → ③ 영업지원 → ④ 유지보수 티켓. <b>승인(approved)된 견적만</b> 고객사 포털로 나가고, 내부 원가·이익률은 포털에 절대 나가지 않습니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -637,22 +659,46 @@
         <div class="stats five" id="axAxes"></div>
         <div class="tiny muted" id="axSummary" style="margin:-6px 0 16px">—</div>
 
+        <div class="panel gate-panel">
+          <div class="panel-head">
+            <h3>24시간 AI 백오피스 · 현지 업무시간 발송 게이트</h3>
+            <div class="spacer"></div>
+            <span class="badge b-approved">접수·사업성·견적 초안 24시간 즉시</span>
+          </div>
+          <div class="panel-body tight">
+            <p class="tiny muted" id="axGateNote" style="padding:0 16px;margin:6px 0 8px">현지 시각을 계산하는 중입니다.</p>
+            <div class="chips" id="axGateChips" style="padding:0 16px 12px"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="axCatalogPanel">
+          <div class="panel-head">
+            <h3>표준 상품 카탈로그 <span class="tiny muted" id="axCatalogCount">—</span></h3>
+            <div class="spacer"></div>
+            <input class="input select-sm" id="axCatalogQ" placeholder="상품·플랫폼 검색" style="max-width:180px" aria-label="카탈로그 검색">
+          </div>
+          <div class="panel-body tight">
+            <div class="chips" id="axCatalogChips" style="padding:0 16px 10px"></div>
+            <div id="axCatalogList"></div>
+          </div>
+        </div>
+
         <div class="grid-2">
           <div class="panel">
             <div class="panel-head">
-              <h3>⑤ 영업기회 · 사업성</h3>
+              <h3>⑤ 영업기획 · 수주관리</h3>
               <div class="spacer"></div>
               <select class="input select-sm" id="axStageFilter" aria-label="단계 필터"></select>
               <select class="input select-sm" id="axCatFilter" aria-label="영업 구분 필터"></select>
               <input class="input select-sm" id="axQ" placeholder="회사·기회번호" style="max-width:140px" aria-label="검색">
-              <button class="btn btn-dark btn-sm" id="axNewOpp" type="button">+ 영업기회</button>
+              <button class="btn btn-dark btn-sm" id="axNewOpp" type="button">+ 신규 수주건</button>
             </div>
             <div class="panel-body tight" id="axOppList"></div>
           </div>
           <div class="panel detail" id="axDetailPanel">
             <div class="empty" id="axDetailEmpty">
-              <b>영업기회를 선택하세요</b>
-              <span>왼쪽에서 건을 누르면 사업성·견적·접점·지원·티켓이 한 화면에 열립니다.</span>
+              <b>수주건을 선택하세요</b>
+              <span>왼쪽에서 건을 누르면 사업성·견적·접점·지원·티켓과 승인선(판크 명함 → 대표)이 한 화면에 열립니다.</span>
             </div>
             <div id="axDetail" class="hidden"></div>
           </div>
@@ -904,7 +950,7 @@
         <div class="page-head">
           <div>
             <h2>플랫폼 생태계</h2>
-            <p>4개 사업 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">b2b-aidodo-api</span>) 위에서 돕니다.</p>
+            <p>AIDODO 8대 프로젝트 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">b2b-aidodo-api</span>) 위에서 돕니다.</p>
           </div>
         </div>
         <div class="eco-grid">
@@ -994,7 +1040,7 @@
     tenantWork: [],
     tenantPpr: [],
     sales: { overview: null, accounts: [], filters: { stage: "", platform: "", status: "", q: "" }, sel: null, detail: null, timeline: [], total: 0 },
-    ax: { pipe: null, opps: [], filters: { stage: "", category: "", q: "" }, sel: null, detail: null, editQuote: null },
+    ax: { pipe: null, opps: [], filters: { stage: "", category: "", q: "" }, sel: null, detail: null, editQuote: null, catalog: null, markets: null, catFilter: "", catQ: "" },
     trace: [],
     traceTenant: "",
     traceLimit: 30,
@@ -1905,7 +1951,7 @@
       return '<div class="empty"><b>조건에 맞는 문의가 없습니다</b>아직 접수된 문의가 없거나, 필터가 좁습니다.</div>';
     }
     const head = "<tr><th>접수</th><th>회사 · 업종</th>" + (compact ? "" : '<th class="hide-sm">담당 · 연락</th>') +
-      '<th class="hide-sm">시장 · 수량</th><th>상태</th><th>영업기회</th><th class="hide-sm">소스</th></tr>';
+      '<th class="hide-sm">시장 · 수량</th><th>상태</th><th>수주건</th><th class="hide-sm">소스</th></tr>';
     const body = rows.map((r) => {
       const st = r.status || "new";
       return '<tr data-inq="' + esc(r.id) + '" style="cursor:pointer">' +
@@ -1914,7 +1960,7 @@
         (compact ? "" : '<td class="hide-sm"><div>' + esc(r.contact_name || "—") + '</div><div class="sub">' + esc(r.email || "—") + "</div></td>") +
         '<td class="hide-sm"><div>' + esc(r.market || "—") + '</div><div class="sub">' + esc(r.quantity || "—") + "</div></td>" +
         "<td>" + badge(st, INQ_STATUS_LABEL[st] || st) + "</td>" +
-        '<td><button class="btn btn-ghost btn-sm" data-promote="' + esc(r.id) + '" type="button">영업기회로 등록 →</button></td>' +
+        '<td><button class="btn btn-ghost btn-sm" data-promote="' + esc(r.id) + '" type="button">수주건으로 등록 →</button></td>' +
         '<td class="hide-sm mono tiny">' + esc(r.source || "—") + "</td></tr>";
     }).join("");
     return '<div class="tbl-wrap"><table class="tbl"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>";
@@ -2348,7 +2394,30 @@
   }
 
   // ── 영업 5축 워크벤치 (⑤ 기회·사업성 → ① 견적·PPR 승인 → ② 접점 → ③ 지원 → ④ 티켓) ──
-  const AX_CATEGORIES = ["지자체 ARS 및 기타", "전자문서", "EDC", "AX", "B2B 소싱", "AI BPO"];
+  // AIDODO 8대 프로젝트가 기본 카탈로그, KRSYS 엔터프라이즈 6종은 별도 운영 그룹으로 남긴다.
+  const AX_CATEGORY_GROUPS = [
+    {
+      id: "aidodo",
+      label: "AIDODO 8대 프로젝트",
+      categories: [
+        "aidodo.kr · AX 진단·특강",
+        "b2b.aidodo.kr · B2B 무역·소싱",
+        "bpo.aidodo.kr · AI BPO",
+        "cloud.aidodo.kr · KR AX Cloud",
+        "kamf.aidodo.kr · 소상공인 AI",
+        "pro.aidodo.kr · 전문가 AI 마켓",
+        "showcase.aidodo.kr · 개인 데이터 마켓",
+        "pay.aidodo.kr · 결제 오케스트레이션",
+      ],
+    },
+    {
+      id: "krsys",
+      label: "KRSYS 엔터프라이즈 · 별도 운영",
+      categories: ["지자체 ARS 및 기타", "전자문서", "EDC", "AX", "B2B 소싱", "AI BPO"],
+    },
+  ];
+  const AX_CATEGORIES = AX_CATEGORY_GROUPS.flatMap((g) => g.categories);
+  const AX_MARKET_KEYS = ["KR", "VN", "TH", "JP", "TW", "SG", "CN", "GB", "FR", "ES", "AE", "US_EAST", "US_WEST", "AU"];
   const AX_STAGES = ["접수", "사업성검토", "견적산출", "제안·협상", "수주", "실주"];
   const AX_STAGE_BADGE = { 접수: "new", 사업성검토: "screening", 견적산출: "quoted", "제안·협상": "awaiting_approval", 수주: "won", 실주: "closed" };
   const AX_QUOTE_LABEL = { draft: "초안", approved: "승인·발행", superseded: "이전 버전", accepted: "고객 수락", revision_requested: "수정 요청", rejected: "반려" };
@@ -2363,6 +2432,88 @@
 
   function axBadge(map, key, label) {
     return '<span class="badge b-' + esc(map[key] || "closed") + '">' + esc(label) + "</span>";
+  }
+
+  // ── 카탈로그 · 발송 게이트 · 승인선 도우미 ──────────────
+  function axCategoryOptions(selected, groups) {
+    return (groups || AX_CATEGORY_GROUPS)
+      .map(
+        (g) =>
+          '<optgroup label="' + esc(g.label) + '">' +
+          g.categories
+            .map((c) => '<option value="' + esc(c) + '"' + (c === selected ? " selected" : "") + ">" + esc(c) + "</option>")
+            .join("") +
+          "</optgroup>",
+      )
+      .join("");
+  }
+
+  function axMarketOptions(selected) {
+    const list = (state.ax.markets && state.ax.markets.markets) || [];
+    const opts = list.length
+      ? list.map((m) => '<option value="' + esc(m.market) + '"' + (m.market === selected ? " selected" : "") + ">" + esc(m.market_label) + " (" + esc(m.tz) + ")" + "</option>")
+      : AX_MARKET_KEYS.map((k) => '<option value="' + esc(k) + '"' + (k === selected ? " selected" : "") + ">" + esc(k) + "</option>");
+    return '<option value="">— 대상 국가 미지정 —</option>' + opts;
+  }
+
+  function axGateBadge(gate) {
+    if (!gate) return '<span class="badge b-closed">현지 시각 계산 전</span>';
+    const kind = gate.status === "open" ? "b-won" : gate.status === "scheduled" ? "b-screening" : "b-closed";
+    return '<span class="badge ' + kind + '">' + esc(gate.status_label) + "</span>";
+  }
+
+  function axGateLine(gate) {
+    if (!gate) return "대상 국가를 지정하면 현지 업무시간 게이트가 계산됩니다.";
+    if (gate.status === "open") return "현지 " + gate.local_time + " · 지금 발송 가능(마감 " + fmtTime(gate.close_at) + ")";
+    if (gate.status === "scheduled") return "현지 " + gate.local_time + " · 다음 창 " + (gate.next_send_local || "—") + (gate.wait_hours !== null ? " (" + gate.wait_hours + "시간 후)" : "");
+    return gate.status_label;
+  }
+
+  function axCatalogProduct(code) {
+    const c = state.ax.catalog;
+    return c ? (c.products || []).find((p) => p.code === code) : null;
+  }
+
+  function axCatalogSelectOptions(selected) {
+    const c = state.ax.catalog;
+    if (!c) return '<option value="">카탈로그를 불러오는 중…</option>';
+    const platforms = c.platforms || [];
+    return (
+      '<option value="">— 표준 상품 선택 —</option>' +
+      platforms
+        .map((pl) => {
+          const items = (c.products || []).filter((p) => p.platform === pl.key);
+          if (!items.length) return "";
+          return (
+            '<optgroup label="' + esc(pl.name) + " · " + items.length + '종">' +
+            items
+              .map(
+                (p) =>
+                  '<option value="' + esc(p.code) + '"' + (p.code === selected ? " selected" : "") + ">" +
+                  esc(p.name) + " — " + esc(p.price_text) + (p.status === "deferred" ? " (비용 보류)" : "") +
+                  "</option>",
+              )
+              .join("") +
+            "</optgroup>"
+          );
+        })
+        .join("")
+    );
+  }
+
+  function axApprovalBadge(ap) {
+    if (!ap) return "";
+    return '<span class="badge ' + (ap.tier === "owner_required" ? "b-owner" : "b-approved") + '">' + esc(ap.tier_label || ap.tier) + "</span>";
+  }
+
+  function axApprovalLine(ap) {
+    if (!ap) return "";
+    const panc = ap.panc && ap.panc.name
+      ? (ap.panc.url ? '<a href="' + esc(ap.panc.url) + '" target="_blank" rel="noopener" class="mono">' + esc(ap.panc.name) + " ↗</a>" : esc(ap.panc.name))
+      : "명함 미지정";
+    return '<div class="ax-line ax-mini" style="margin-top:4px">' + axApprovalBadge(ap) + "<span>1차 " + panc + "</span>" +
+      (ap.flags && ap.flags.length ? '<span class="ax-flags">' + ap.flags.map((f) => '<span class="flag">' + esc(f) + "</span>").join("") + "</span>" : "") +
+      "</div>";
   }
 
   function axParseItems(text) {
@@ -2426,17 +2577,99 @@
     if (f.stage) qs.set("stage", f.stage);
     if (f.category) qs.set("category", f.category);
     if (f.q) qs.set("q", f.q);
-    const [pipe, list, tenants] = await Promise.all([
+    const [pipe, list, tenants, catalog, markets] = await Promise.all([
       api("/v1/platform/sales/pipeline"),
       api("/v1/platform/sales/opportunities?" + qs.toString()),
       api("/v1/platform/tenants?limit=200").catch(() => ({ tenants: [] })),
+      api("/v1/platform/sales/catalog").catch(() => null),
+      api("/v1/platform/sales/markets").catch(() => null),
     ]);
     state.ax.pipe = pipe;
     state.ax.opps = list.opportunities || [];
     state.ax.tenants = tenants.tenants || [];
+    if (catalog) state.ax.catalog = catalog;
+    if (markets) state.ax.markets = markets;
     renderAxAxes();
+    renderAxGates();
+    renderAxCatalog();
     renderAxList();
     if (state.ax.sel) await openOpp(state.ax.sel, true).catch(handleErr);
+  }
+
+  // ── 24시간 백오피스 · 현지 업무시간 발송 게이트 스트립 ──
+  function renderAxGates() {
+    const box = $("#axGateChips");
+    if (!box) return;
+    const m = state.ax.markets;
+    if (!m) {
+      box.innerHTML = '<span class="tiny muted">시장 게이트를 불러오는 중입니다.</span>';
+      return;
+    }
+    const openCount = (m.markets || []).filter((x) => x.status === "open").length;
+    $("#axGateNote").innerHTML =
+      "접수·사업성 점수·견적 초안은 <b>현지 시각과 무관하게 24시간 즉시</b> 실행합니다. 고객·거래처로 나가는 발송(제안서·견적 메일·안내)만 상대 국가의 <b>현지 평일 09:00–18:00</b>에 맞춥니다. 지금 발송 가능 <b>" + openCount + "</b>개국 · 공휴일은 반영하지 않습니다.";
+    box.innerHTML = (m.markets || [])
+      .map((g) => {
+        const cls = g.status === "open" ? "g-open" : g.status === "scheduled" ? "g-sched" : "";
+        const when = g.status === "open" ? g.local_time : g.next_send_local || g.local_time || "—";
+        return (
+          '<span class="chip ' + cls + '" title="' + esc(g.business_hours) + '">' +
+          '<b>' + esc(g.market_label) + '</b><span class="g">' + esc(g.status === "open" ? "지금 발송" : when) + "</span></span>"
+        );
+      })
+      .join("");
+  }
+
+  // ── 32종 표준 상품 카탈로그 ──────────────────────────
+  function axCatalogFiltered() {
+    const c = state.ax.catalog;
+    if (!c) return [];
+    const f = state.ax.catFilter;
+    const q = (state.ax.catQ || "").trim().toLowerCase();
+    return (c.products || []).filter(
+      (p) =>
+        (!f || p.platform === f) &&
+        (!q || [p.name, p.code, p.category, p.price_text, p.desc].join(" ").toLowerCase().includes(q)),
+    );
+  }
+
+  function renderAxCatalog() {
+    const c = state.ax.catalog;
+    const count = $("#axCatalogCount");
+    const chipsEl = $("#axCatalogChips");
+    const listEl = $("#axCatalogList");
+    if (!c || !listEl) {
+      if (count) count.textContent = "불러오는 중";
+      return;
+    }
+    count.textContent = c.counts.total + "종 · 판매 " + c.counts.active + " · 안정화 후 유료화 " + c.counts.deferred;
+    const platforms = c.platforms || [];
+    const chip = (key, label, n) =>
+      '<button class="chip' + (state.ax.catFilter === key ? " on" : "") + '" data-ax="cat-filter" data-id="' + esc(key) + '" type="button">' +
+      esc(label) + '<span class="n">' + n + "</span></button>";
+    chipsEl.innerHTML =
+      chip("", "전체", c.counts.total) +
+      platforms.map((pl) => chip(pl.key, pl.name, (c.products || []).filter((p) => p.platform === pl.key).length)).join("") +
+      '<span class="chip" style="border-style:dashed;cursor:default">KRSYS 엔터프라이즈 6종은 별도 운영</span>';
+
+    const rows = axCatalogFiltered();
+    listEl.innerHTML =
+      '<div style="padding:2px 16px 6px"><span class="tiny muted">표시 ' + rows.length + "종 · 카탈로그 전체 " + c.counts.total + "종</span></div>" +
+      (rows.length
+        ? '<div class="tbl-wrap cat-scroll"><table class="tbl stack-sm cat-tbl"><thead><tr><th>플랫폼</th><th>상품</th><th>과금 · 단가</th><th>상태</th><th></th></tr></thead><tbody>' +
+          rows
+            .map(
+              (p) =>
+                '<tr><td class="tiny"><b>' + esc(p.platform) + '</b><div class="cat-sub">' + esc((platforms.find((x) => x.key === p.platform) || {}).role || "") + "</div></td>" +
+                '<td><div class="cat-name">' + esc(p.name) + '</div><div class="cat-sub">' + esc(p.desc || "") + "</div></td>" +
+                '<td class="cat-price tiny">' + esc(p.price_text || "—") + '<div class="cat-sub">' + esc(p.billing_label || "") + " · 원가율 가정 " + Math.round((Number(p.cost_ratio) || 0) * 100) + "%</div></td>" +
+                "<td>" + (p.status === "deferred" ? '<span class="badge b-screening">안정화 후 유료화</span>' : '<span class="badge b-active">판매 중</span>') + "</td>" +
+                '<td class="tiny" style="white-space:nowrap"><button class="btn btn-ghost btn-sm" data-ax="catalog-draft" data-id="' + esc(p.code) + '" type="button">AI 초안</button>' +
+                '<button class="btn btn-ghost btn-sm" data-ax="catalog-add" data-id="' + esc(p.code) + '" type="button">이 건에 넣기</button></td></tr>',
+            )
+            .join("") +
+          "</tbody></table></div>"
+        : '<div class="empty"><b>조건에 맞는 상품이 없습니다</b>검색어를 지우거나 플랫폼 칩을 바꿔 보세요.</div>');
   }
 
   function renderAxAxes() {
@@ -2450,7 +2683,7 @@
     }
     const cards = a
       ? [
-          { k: "⑤ 영업기회", v: a.opportunity.total, s: "진행 " + num(a.opportunity.open) + " · 예상 " + axMoney(a.opportunity.value) },
+          { k: "⑤ 영업기획·수주관리", v: a.opportunity.total, s: "진행 " + num(a.opportunity.open) + " · 예상 " + axMoney(a.opportunity.value) },
           { k: "① 견적 · 승인", v: a.quote.total, s: "초안 " + num(a.quote.draft) + " · 승인 " + num(a.quote.approved) + " · 수락 " + num(a.quote.accepted) },
           { k: "② 거래처 접점", v: a.contact.total, s: "기록된 접점·약속" },
           { k: "③ 영업지원", v: a.support.total, s: "진행 " + num(a.support.open) + "건" },
@@ -2475,7 +2708,7 @@
     const rows = state.ax.opps;
     if (!rows.length) {
       $("#axOppList").innerHTML =
-        '<div class="empty"><b>영업기회가 없습니다</b>문의 접수에서 [영업기회로 등록 →] 을 누르거나 + 영업기회로 직접 만드세요.</div>';
+        '<div class="empty"><b>수주건이 없습니다</b>문의 접수에서 [수주건으로 등록 →] 을 누르거나 + 신규 수주건으로 직접 만드세요.</div>';
       return;
     }
     $("#axOppList").innerHTML =
@@ -2539,6 +2772,7 @@
               "<span>이익 " + axMoney(q.expected_profit) + " (" + axPct(q.margin_rate) + ")</span>" +
               (q.approved_by ? "<span>승인 " + esc(q.approved_by) + " · " + esc(fmtTime(q.approved_at)) + "</span>" : "") +
               "</div>" +
+              axApprovalLine(q.approval) +
               (canApprove
                 ? '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="approve-quote" data-id="' + esc(q.id) + '" type="button">PPR 승인 · 포털 발행</button>' +
                   '<button class="btn btn-ghost btn-sm" data-ax="edit-quote" data-id="' + esc(q.id) + '" type="button">초안 수정</button>' +
@@ -2616,7 +2850,7 @@
 
       '<div class="ax-sec"><h4>⑤ 사업성 · 수주 전략</h4>' +
       '<div class="ax-grid">' +
-      '<div class="ax-field"><label>영업 구분</label><select id="axCategory">' + opt(AX_CATEGORIES, o.sales_category) + "</select></div>" +
+      '<div class="ax-field"><label>영업 구분</label><select id="axCategory">' + axCategoryOptions(o.sales_category) + "</select></div>" +
       '<div class="ax-field"><label>Bid/No-Bid</label><select id="axBid">' +
       Object.keys(AX_BID_LABEL).map((k) => '<option value="' + k + '"' + (k === o.bid_decision ? " selected" : "") + ">" + AX_BID_LABEL[k] + "</option>").join("") +
       "</select></div>" +
@@ -2629,10 +2863,13 @@
       '<div class="ax-field"><label>고객사(포털) 연결</label><select id="axTenant"><option value="">— 연결 안 함 —</option>' +
       (state.ax.tenants || []).map((x) => '<option value="' + esc(x.id) + '"' + (x.id === o.tenant_id ? " selected" : "") + ">" + esc(x.name + " (" + x.slug + ")") + "</option>").join("") +
       "</select></div>" +
+      '<div class="ax-field"><label>대상 국가 · 현지 업무시간 게이트</label><select id="axMarket">' + axMarketOptions(o.target_market) + "</select></div>" +
       "</div>" +
+      '<div class="ax-line" style="margin-top:8px">' + axGateBadge(o.send_gate) + '<span class="ax-mini">' + esc(axGateLine(o.send_gate)) + "</span></div>" +
       '<div class="ax-field" style="margin-top:8px"><label>메모 · 사업성 판단 근거</label><textarea id="axNotes" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit">' + esc(o.notes || "") + "</textarea></div>" +
       '<div class="ax-line" style="margin-top:8px"><button class="btn btn-dark btn-sm" data-ax="save-opp" type="button">사업성 저장</button>' +
-      '<span class="ax-mini">이익 = 예상 공급가 − 내부 원가 · 포털에는 공급가·견적만 나갑니다</span></div>' +
+      '<button class="btn btn-ghost btn-sm" data-ax="ai-draft" type="button">AI 사업성·견적 초안 생성</button>' +
+      '<span class="ax-mini">법적·금전 사유가 있으면 대표 최종 승인으로 잠깁니다 · 포털에는 공급가·견적만 나갑니다</span></div>' +
       "</div>" +
 
       '<div class="ax-sec"><h4>① 제품·견적 — 원가·기준가·PPR 승인 발행</h4>' + quoteRows +
@@ -2641,6 +2878,10 @@
       '<span class="spacer" style="flex:1"></span>' +
       (draft ? '<button class="btn btn-ghost btn-sm" data-ax="cancel-edit" type="button">새 초안으로</button>' : "") +
       "</div>" +
+      '<div class="ax-field" style="margin-top:8px"><label>표준 카탈로그에서 상품 고르기 — 플랫폼·상품을 고르면 표준 단가·과금·원가 가정(예상)이 채워집니다</label>' +
+      '<div class="ax-line"><select id="axCatalogPick" style="flex:1;min-width:200px">' + axCatalogSelectOptions() + "</select>" +
+      '<button class="btn btn-ghost btn-sm" data-ax="catalog-fill" type="button">단가·과금 채우기</button></div>' +
+      '<div class="ax-mini" id="axCatalogHint">예: bpo.aidodo.kr 24시간 CS — 월 100만~190만 원 · 월 위탁</div></div>' +
       '<div class="ax-field" style="margin-top:8px"><label>품목 — 한 줄에 하나, 이름|수량|단가 (예: 공공 AX 챗봇 모듈|1|30000000)</label>' +
       '<textarea id="axItemLines" rows="3" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit">' +
       esc(draft ? (draft.items || []).map((it) => it.name + "|" + it.qty + "|" + it.unit_price).join("\n") : "") +
@@ -2691,15 +2932,153 @@
       "</div>";
   }
 
+  // 표준 상품 1개를 견적 폼에 채운다 — 단가·과금·원가 가정을 함께 넣고 미리보기를 갱신한다.
+  function axApplyCatalogItem(item) {
+    if (!item) { toast("상품을 먼저 고르세요.", "err"); return; }
+    const lines = $("#axItemLines");
+    if (!lines) { toast("수주건을 먼저 여세요 — ① 제품·견적 폼에서 채웁니다.", "err"); return; }
+    const monthly = item.billing === "monthly";
+    const unit = item.currency === "USD" ? 0 : Number(item.price) || 0;
+    const label = monthly ? " (월 단가)" : item.billing === "per_call" ? " (콜당)" : (item.billing === "success_fee" || item.billing === "rate" || item.billing === "quote") ? " (요율·범위 견적)" : "";
+    lines.value = (lines.value.trim() ? lines.value.trim() + "\n" : "") + item.name.replace(/\|/g, "/") + label + "|1|" + unit;
+    if (item.target_margin) $("#axMargin").value = String(Math.round(Number(item.target_margin) * 1000) / 10);
+    if (unit) {
+      const cost = Math.round(unit * (Number(item.cost_ratio) || 0));
+      $("#axLabor").value = String((Number($("#axLabor").value) || 0) + cost);
+    }
+    axRenderPreview();
+    const hint = $("#axCatalogHint");
+    if (hint) {
+      hint.innerHTML = "<b>" + esc(item.name) + "</b> · " + esc(item.price_text) + " · " + esc(item.billing_label) +
+        (item.status === "deferred" ? " · <b>비용 보류(안정화 후 유료화)</b>" : "") +
+        (unit === 0 ? " · 단가 0원으로 넣었습니다(거래액·환율·요율 기준은 AI 초안에서 계산)" : "");
+    }
+    toast(item.name + " — 표준 단가를 채웠습니다.", "ok");
+  }
+
+  function axDraftResultHtml(r) {
+    const a = r.assess || {};
+    const v = r.draft || {};
+    const verdictKind = a.verdict === "go" ? "b-won" : a.verdict === "no_go" ? "b-rejected" : "b-screening";
+    const rows = (a.reasons || [])
+      .map(
+        (x) =>
+          '<tr><td class="tiny" style="white-space:nowrap">' + esc(x.label) + '</td><td class="tiny" style="white-space:nowrap">' + x.points + " / " + x.max + '</td><td class="tiny">' + esc(x.detail) + "</td></tr>",
+      )
+      .join("");
+    const items = (v.items || [])
+      .map(
+        (it) =>
+          '<tr><td class="tiny">' + esc(it.name) + '</td><td class="tiny" style="text-align:right">' + num(it.qty) + '</td><td class="tiny" style="text-align:right">' + axMoney(it.unit_price) + '</td><td class="tiny" style="text-align:right">' + axMoney(it.amount) + "</td></tr>",
+      )
+      .join("");
+    return (
+      '<div class="ax-quote on" style="margin-top:10px">' +
+      '<div class="ax-line"><span class="score-num">' + num(a.score) + '</span><span class="tiny muted">/100</span>' +
+      '<span class="badge ' + verdictKind + '">' + esc(a.verdict_label || "") + '</span>' +
+      '<span class="spacer" style="flex:1"></span><span class="tiny muted">' + esc((r.send_gate || {}).status_label || "") + "</span></div>" +
+      '<div class="score-bar"><span style="width:' + Math.max(0, Math.min(100, Number(a.score) || 0)) + '%"></span></div>' +
+      '<div class="ax-line ax-mini"><span>공급가 <b>' + axMoney(v.supply_price) + "</b></span><span>원가 " + axMoney(v.cost_total) + "</span><span>기준가 " + axMoney(v.base_price) + "</span><span>총액 " + axMoney(v.total_amount) + "</span><span>이익률 " + axPct(v.margin_rate) + "</span></div>" +
+      '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>점수 근거</th><th>점수</th><th>내용</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+      (items ? '<div class="tbl-wrap" style="margin-top:8px"><table class="tbl"><thead><tr><th>품목</th><th>수량</th><th>단가</th><th>금액</th></tr></thead><tbody>' + items + "</tbody></table></div>" : "") +
+      (a.risks && a.risks.length ? '<div class="ax-mini" style="margin-top:8px"><b>위험 · 확인</b><ul style="margin:4px 0 0 16px">' + a.risks.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
+      (a.next_actions && a.next_actions.length ? '<div class="ax-mini" style="margin-top:8px"><b>다음 행동</b><ul style="margin:4px 0 0 16px">' + a.next_actions.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" : "") +
+      (v.warnings && v.warnings.length ? '<div class="ax-flags">' + v.warnings.map((w) => '<span class="flag soft">' + esc(w) + "</span>").join("") + "</div>" : "") +
+      axApprovalLine(r.approval) +
+      '<div class="ax-mini" style="margin-top:6px">' + esc((r.backoffice || {}).note || "") + "</div>" +
+      "</div>"
+    );
+  }
+
+  function axDraftModal(preselect) {
+    const d = state.ax.detail;
+    const o = d && d.opportunity;
+    if (!o) { toast("수주건을 먼저 선택하세요.", "err"); return; }
+    const c = state.ax.catalog;
+    const groups = c
+      ? (c.platforms || []).map((pl) => ({ key: pl.key, name: pl.name, items: (c.products || []).filter((p) => p.platform === pl.key) }))
+      : [];
+    const picks = groups
+      .filter((g) => g.items.length)
+      .map(
+        (g) =>
+          '<div class="grp">' + esc(g.name) + "</div>" +
+          g.items
+            .map(
+              (p) =>
+                '<label><input type="checkbox" class="axPick" value="' + esc(p.code) + '"' + (p.code === preselect ? " checked" : "") + ">" +
+                '<span class="t"><b>' + esc(p.name) + '</b><span class="p">' + esc(p.price_text) + " · " + esc(p.billing_label) +
+                (p.status === "deferred" ? " · 비용 보류(안정화 후 유료화)" : "") + "</span></span></label>",
+            )
+            .join(""),
+      )
+      .join("");
+
+    openModal({
+      title: "AI 사업성 · 견적 초안 — " + o.company_name,
+      body:
+        '<div class="ax-line ax-mini" style="margin-bottom:6px">' + axBadge(AX_STAGE_BADGE, o.stage, o.stage) + "<span>" + esc(o.sales_category) + "</span>" +
+        '<span class="spacer" style="flex:1"></span>' + axGateBadge(o.send_gate) + "</div>" +
+        '<div class="tiny muted" style="margin-bottom:8px">' + esc(axGateLine(o.send_gate)) + " · 접수·점수·초안은 24시간 즉시, 외부 발송만 현지 업무시간.</div>" +
+        '<div class="ax-pick" id="axPickBox">' + (picks || '<span class="tiny muted">카탈로그를 불러오는 중입니다.</span>') + "</div>" +
+        '<div class="ax-grid" style="margin-top:8px">' +
+        '<div class="ax-field"><label>기준 거래액 (성사 수수료·정산 요율 상품)</label><input id="axDraftDeal" type="number" placeholder="예: 100000000"></div>' +
+        '<div class="ax-field"><label>통화</label><select id="axDraftCurrency"><option value="KRW">KRW</option><option value="USD">USD</option></select></div>' +
+        '<div class="ax-field"><label>환율 (USD 상품 → KRW)</label><input id="axDraftFx" type="number" placeholder="예: 1400"></div>' +
+        '<div class="ax-field"><label>월 단가 상품 개월 수</label><input id="axDraftMonths" type="number" min="1" value="1"></div>' +
+        "</div>" +
+        '<div id="axDraftOut" class="tiny muted" style="margin-top:8px">상품을 고르고 [AI 사업성·견적 초안 생성]을 누르세요. Gemini 없이 규칙 기반으로 즉시 계산합니다.</div>',
+      foot:
+        '<button class="btn btn-ghost btn-sm" data-close="1" type="button">닫기</button>' +
+        '<button class="btn btn-dark btn-sm" id="axDraftGo" type="button">AI 사업성·견적 초안 생성</button>' +
+        '<button class="btn btn-ghost btn-sm hidden" id="axDraftApply" type="button">초안 저장</button>',
+      onMount: () => {
+        const collect = () => [...document.querySelectorAll(".axPick:checked")].map((x) => x.value);
+        const payload = (apply) => ({
+          method: "POST",
+          body: {
+            product_codes: collect(),
+            deal_amount: Number($("#axDraftDeal").value || 0),
+            currency: $("#axDraftCurrency").value,
+            fx_rate: Number($("#axDraftFx").value || 0),
+            months: Number($("#axDraftMonths").value || 1),
+            apply: apply === true,
+          },
+        });
+        let lastCodes = "";
+        $("#axDraftGo").addEventListener("click", async () => {
+          try {
+            const r = await api("/v1/platform/sales/opportunities/" + encodeURIComponent(o.id) + "/draft", payload(false));
+            lastCodes = collect().join(",");
+            $("#axDraftOut").innerHTML = axDraftResultHtml(r);
+            $("#axDraftApply").classList.remove("hidden");
+            $("#axDraftApply").textContent = "초안 저장 (사업성 반영 + 견적 v" + ((d.quotes || []).length + 1) + ")";
+          } catch (err) { handleErr(err); }
+        });
+        $("#axDraftApply").addEventListener("click", async () => {
+          if (collect().join(",") !== lastCodes) { toast("상품 선택이 바뀌었습니다 — 초안을 다시 생성하세요.", "err"); return; }
+          try {
+            const r = await api("/v1/platform/sales/opportunities/" + encodeURIComponent(o.id) + "/draft", payload(true));
+            closeModal();
+            toast("사업성 " + r.assess.score + "점 · 견적 " + (r.quote ? r.quote.quote_no : "없음") + " 초안을 저장했습니다.", "ok");
+            await loadSaleAx();
+            await openOpp(o.id);
+          } catch (err) { handleErr(err); }
+        });
+      },
+    });
+  }
+
   function axNewOppModal() {
     openModal({
-      title: "영업기회 등록",
+      title: "신규 수주건 등록",
       body:
         '<div class="ax-grid">' +
         '<div class="ax-field"><label>회사</label><input id="noCompany" type="text" placeholder="광명시청 세정과"></div>' +
-        '<div class="ax-field"><label>영업 구분</label><select id="noCategory">' + AX_CATEGORIES.map((c) => '<option value="' + esc(c) + '">' + esc(c) + "</option>").join("") + "</select></div>" +
+        '<div class="ax-field"><label>영업 구분</label><select id="noCategory">' + axCategoryOptions("") + "</select></div>" +
         "</div>" +
         '<div class="ax-field" style="margin-top:8px"><label>건명</label><input id="noTitle" type="text" placeholder="지방세 ARS 갱신 + 무인수납기 2대"></div>' +
+        '<div class="ax-field" style="margin-top:8px"><label>대상 국가 (외부 발송은 현지 평일 09:00–18:00에 맞춥니다)</label><select id="noMarket">' + axMarketOptions("") + "</select></div>" +
         '<div class="ax-field" style="margin-top:8px"><label>고객사(테넌트) 연결 — 포털에 보이게 하려면 필수</label><select id="noTenant"><option value="">— 연결 안 함 —</option></select></div>' +
         '<div class="ax-field" style="margin-top:8px"><label>요구사항</label><textarea id="noReq" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit"></textarea></div>',
       foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="noSave" type="button">등록</button>',
@@ -2717,8 +3096,9 @@
         $("#noSave").addEventListener("click", async () => {
           const body = {
             company_name: $("#noCompany").value.trim(),
-            title: $("#noTitle").value.trim() || "신규 영업기회",
+            title: $("#noTitle").value.trim() || "신규 수주건",
             sales_category: $("#noCategory").value,
+            target_market: $("#noMarket") ? $("#noMarket").value || null : null,
             tenant_id: $("#noTenant").value || null,
             requirement: $("#noReq").value.trim() || null,
           };
@@ -2726,7 +3106,7 @@
           try {
             const r = await api("/v1/platform/sales/opportunities", { method: "POST", body });
             closeModal();
-            toast("영업기회를 등록했습니다.", "ok");
+            toast("수주건을 등록했습니다.", "ok");
             await loadSaleAx();
             await openOpp(r.opportunity.id);
           } catch (err) { handleErr(err); }
@@ -2741,6 +3121,14 @@
     try {
       if (act === "refresh") { await loadSaleAx(); return; }
       if (act === "new-opp") { axNewOppModal(); return; }
+      if (act === "cat-filter") { state.ax.catFilter = id || ""; renderAxCatalog(); return; }
+      if (act === "catalog-add") { axApplyCatalogItem(axCatalogProduct(id)); return; }
+      if (act === "catalog-fill") {
+        const pick = $("#axCatalogPick");
+        axApplyCatalogItem(pick ? axCatalogProduct(pick.value) : null);
+        return;
+      }
+      if (act === "ai-draft") { axDraftModal(id || ""); return; }
       if (!o) return;
 
       if (act === "set-stage") {
@@ -2766,7 +3154,8 @@
             due_date: $("#axDue").value || null,
             owner: $("#axOwner").value.trim() || null,
             notes: $("#axNotes").value.trim() || null,
-            tenant_id: $("#axTenant") ? $("#axTenant").value || null : undefined,
+            tenant_id: $("#axTenant") ? $("#axTenant").value || undefined : undefined,
+            target_market: $("#axMarket") ? $("#axMarket").value || null : undefined,
             note: "사업성·수주 전략 갱신",
           },
         });
@@ -2814,6 +3203,8 @@
       if (act === "approve-quote") {
         const q = (d.quotes || []).find((x) => x.id === id);
         const below = q && Number(q.supply_price) < Number(q.base_price);
+        const ap = (q && q.approval) || { tier: "panc_card", tier_label: "판크 명함 AI 1차 승인", flags: [] };
+        const owner = ap.tier === "owner_required" || below;
         openModal({
           title: "PPR 승인 · 고객사 포털 발행",
           body:
@@ -2822,19 +3213,31 @@
             "<dt>공급가</dt><dd>" + axMoney(q && q.supply_price) + "원</dd>" +
             "<dt>기준가(하한)</dt><dd>" + axMoney(q && q.base_price) + "원</dd>" +
             "<dt>예상 이익</dt><dd>" + axMoney(q && q.expected_profit) + "원 (" + axPct(q && q.margin_rate) + ")</dd></dl>" +
+            '<div class="ax-quote" style="margin-top:10px">' +
+            '<div class="ax-line"><b>승인선 2단계</b>' + axApprovalBadge(ap) + '<span class="spacer" style="flex:1"></span></div>' +
+            '<div class="ax-mini" style="margin-top:4px">1차 — ' + (ap && ap.panc && ap.panc.url ? '<a href="' + esc(ap.panc.url) + '" target="_blank" rel="noopener">' + esc(ap.panc.name) + " ↗</a>" : esc((ap && ap.panc && ap.panc.name) || "명함 미지정")) + "</div>" +
+            (ap && ap.flags && ap.flags.length ? '<div class="ax-flags">' + ap.flags.map((f) => '<span class="flag">' + esc(f) + "</span>").join("") + "</div>" : "") +
+            '<div class="ax-mini">' + esc((ap && ap.note) || "") + "</div>" +
+            "</div>" +
             (below ? '<div class="alert warn show" style="margin:12px 0"><b>기준가 미달</b> — 전결권자 승인 사유가 필요합니다(필수).</div>' : "") +
+            (owner ? '<label class="ax-mini" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0;padding:10px;border:1px solid #f0d6d6;border-radius:10px;background:#fff7f7"><input type="checkbox" id="aqOwner" style="margin-top:2px"><span><b>진짜 이영도 최종 승인</b> — 법적 검토·금전 집행이 걸린 건입니다. 판크 명함 AI가 단독 확정하지 못하며, 이 확인이 있어야 발행됩니다.</span></label>' : "") +
             '<div class="ax-field" style="margin-top:10px"><label>승인 사유' + (below ? " (필수)" : " (선택)") + "</label><input id=\"aqNote\" type=\"text\" placeholder=\"" + (below ? "예: 전략 실증 — 3개월 후 유료 전환" : "예: 대표 승인") + '"></div>',
           foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="aqGo" type="button">승인하고 발행</button>',
           onMount: () => {
             $("#aqGo").addEventListener("click", async () => {
               const note = $("#aqNote").value.trim();
               if (below && !note) { toast("기준가 미달 건은 승인 사유가 필요합니다.", "err"); return; }
+              const ownerOk = $("#aqOwner") ? $("#aqOwner").checked : false;
+              if (owner && !ownerOk) { toast("법적·금전 사유가 있는 건입니다 — 대표 최종 승인 체크가 필요합니다.", "err"); return; }
               try {
-                await api("/v1/platform/sales/quotes/" + encodeURIComponent(id) + "/approve", { method: "POST", body: { note: note || null } });
+                await api("/v1/platform/sales/quotes/" + encodeURIComponent(id) + "/approve", { method: "POST", body: { note: note || null, owner_approved: ownerOk } });
                 closeModal();
                 toast("승인·발행했습니다. 고객사 포털에 표시됩니다.", "ok");
                 await loadSaleAx();
-              } catch (err) { handleErr(err); }
+              } catch (err) {
+                if (err && err.status === 409) toast("대표 최종 승인이 필요합니다 — 체크 후 다시 발행하세요.", "err");
+                else handleErr(err);
+              }
             });
           },
         });
@@ -2944,13 +3347,13 @@
   async function promoteInquiry(id) {
     try {
       const r = await api("/v1/platform/sales/opportunities", { method: "POST", body: { inquiry_id: id } });
-      toast("영업기회 " + r.opportunity.opp_code + " 로 등록했습니다.", "ok");
+      toast("수주건 " + r.opportunity.opp_code + " 로 등록했습니다.", "ok");
       switchView("sales");
       await loadSaleAx();
       await openOpp(r.opportunity.id);
     } catch (err) {
       if (err.status === 409 && err.data && err.data.opportunity) {
-        toast("이미 영업기회로 등록된 문의입니다. 해당 건을 엽니다.", "ok");
+        toast("이미 수주건으로 등록된 문의입니다. 해당 건을 엽니다.", "ok");
         switchView("sales");
         await loadSaleAx();
         await openOpp(err.data.opportunity.id);
@@ -2968,13 +3371,18 @@
     const sf = $("#axStageFilter");
     const cf = $("#axCatFilter");
     if (sf) sf.innerHTML = '<option value="">전체 단계</option>' + AX_STAGES.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
-    if (cf) cf.innerHTML = '<option value="">전체 구분</option>' + AX_CATEGORIES.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
+    if (cf) cf.innerHTML = '<option value="">전체 구분</option>' + axCategoryOptions("");
     if (sf) sf.addEventListener("change", () => { state.ax.filters.stage = sf.value; loadSaleAx().catch(handleErr); });
     if (cf) cf.addEventListener("change", () => { state.ax.filters.category = cf.value; loadSaleAx().catch(handleErr); });
     let qt = null;
     if ($("#axQ")) $("#axQ").addEventListener("input", () => {
       clearTimeout(qt);
       qt = setTimeout(() => { state.ax.filters.q = $("#axQ").value.trim(); loadSaleAx().catch(handleErr); }, 350);
+    });
+    let cq = null;
+    if ($("#axCatalogQ")) $("#axCatalogQ").addEventListener("input", () => {
+      clearTimeout(cq);
+      cq = setTimeout(() => { state.ax.catQ = $("#axCatalogQ").value.trim(); renderAxCatalog(); }, 200);
     });
 
     const vs = $("#view-sales");
@@ -2987,6 +3395,20 @@
       });
       vs.addEventListener("input", (e) => {
         if (["axItemLines", "axLabor", "axOutsource", "axDirect", "axComm", "axMargin"].includes(e.target.id)) axRenderPreview();
+      });
+      vs.addEventListener("change", (e) => {
+        if (e.target.id === "axCatalogPick") {
+          const item = axCatalogProduct(e.target.value);
+          const hint = $("#axCatalogHint");
+          if (hint) hint.innerHTML = item
+            ? "<b>" + esc(item.name) + "</b> · " + esc(item.price_text) + " · " + esc(item.billing_label) + " — [단가·과금 채우기]를 누르면 품목·원가 가정이 들어갑니다."
+            : "상품을 고르면 표준 단가·과금 방식·예상 설명이 표시됩니다.";
+        }
+        if (e.target.id === "axMarket") {
+          const gate = ((state.ax.markets || {}).markets || []).find((x) => x.market === e.target.value);
+          const badgeEl = $("#axDetail .ax-line .badge");
+          if (badgeEl && gate) badgeEl.className = "badge " + (gate.status === "open" ? "b-won" : gate.status === "scheduled" ? "b-screening" : "b-closed");
+        }
       });
     }
   }
