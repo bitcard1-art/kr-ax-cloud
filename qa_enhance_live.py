@@ -30,6 +30,11 @@ async def reveal(pg):
     await pg.evaluate("document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))")
     await pg.wait_for_timeout(700)
 
+async def shot_section(pg, sel, path):
+    await pg.evaluate("""(sel) => { const el = document.querySelector(sel); if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 92); }""", sel)
+    await pg.wait_for_timeout(350)
+    await pg.locator(sel).screenshot(path=path)
+
 async def set_range(pg, sel, val):
     await pg.eval_on_selector(sel, """(el, v) => { el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); }""", val)
     await pg.wait_for_timeout(150)
@@ -85,11 +90,11 @@ async def main():
                 await pg.locator("#calc").scroll_into_view_if_needed()
                 await set_range(pg, "#calcVol", 1500)
                 r["calc_1500"] = await calc_state(pg)
-                await pg.locator("#calc").screenshot(path=f"{OUT}/{tag}-{lang}-calculator-1500.png")
+                await shot_section(pg, "#calc", f"{OUT}/{tag}-{lang}-calculator-1500.png")
                 # calculator: 4,500
                 await set_range(pg, "#calcVol", 4500)
                 r["calc_4500"] = await calc_state(pg)
-                await pg.locator("#calc").screenshot(path=f"{OUT}/{tag}-{lang}-calculator-4500.png")
+                await shot_section(pg, "#calc", f"{OUT}/{tag}-{lang}-calculator-4500.png")
                 # calculator: 3,375 tie
                 await set_range(pg, "#calcVol", 3375)
                 r["calc_3375"] = await calc_state(pg)
@@ -104,13 +109,13 @@ async def main():
                 # CEO preview
                 await pg.locator("#ceo").scroll_into_view_if_needed()
                 await pg.wait_for_timeout(300)
-                await pg.locator("#ceo").screenshot(path=f"{OUT}/{tag}-{lang}-ceo-q1.png")
+                await shot_section(pg, "#ceo", f"{OUT}/{tag}-{lang}-ceo-q1.png")
                 await pg.click(".ceo-qbtn[data-ceo='q2']")
                 await pg.wait_for_timeout(200)
                 r["ceo_q2"] = await pg.evaluate("""() => ({text: document.getElementById('ceoAnswerText').textContent,
                     pressed: document.querySelector(".ceo-qbtn[data-ceo='q2']").getAttribute('aria-pressed'),
                     q1pressed: document.querySelector(".ceo-qbtn[data-ceo='q1']").getAttribute('aria-pressed')})""")
-                await pg.locator("#ceo").screenshot(path=f"{OUT}/{tag}-{lang}-ceo-q2.png")
+                await shot_section(pg, "#ceo", f"{OUT}/{tag}-{lang}-ceo-q2.png")
                 await pg.click(".ceo-qbtn[data-ceo='q4']")
                 await pg.wait_for_timeout(200)
                 r["ceo_q4"] = await pg.evaluate("""() => ({text: document.getElementById('ceoAnswerText').textContent,
@@ -119,13 +124,13 @@ async def main():
                 # domains
                 await pg.locator("#enterprise").scroll_into_view_if_needed()
                 await pg.wait_for_timeout(300)
-                await pg.locator("#enterprise").screenshot(path=f"{OUT}/{tag}-{lang}-domains.png")
+                await shot_section(pg, "#enterprise", f"{OUT}/{tag}-{lang}-domains.png")
 
                 # hero + packages
                 await pg.evaluate("window.scrollTo(0,0)")
                 await pg.wait_for_timeout(400)
                 await pg.screenshot(path=f"{OUT}/{tag}-{lang}-hero.png")
-                await pg.locator("#packages").screenshot(path=f"{OUT}/{tag}-{lang}-packages.png")
+                await shot_section(pg, "#packages", f"{OUT}/{tag}-{lang}-packages.png")
 
                 report[key] = r
                 await ctx.close()
