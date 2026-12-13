@@ -2428,6 +2428,10 @@
   async function routeByRole() {
     const me = state.me;
     if (!me) return;
+    // ?stay=1 — 계정 설정처럼 대시보드를 보러 온 경우(위젯의 "계정 설정" 링크).
+    try {
+      if (new URLSearchParams(location.search).get("stay") === "1") return;
+    } catch { /* noop */ }
     const roles = myRoles();
     if (state.isAdmin) return; // 관리자: /account/ 에 남아 "내 역할" 에서 전환·미리보기
     if (!autoBootEnabled()) return;

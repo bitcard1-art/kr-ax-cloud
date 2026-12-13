@@ -466,7 +466,8 @@
     (SITE_EXTRAS[siteKey] || []).forEach(function (extra) {
       frag.appendChild(menuLink(extra.href, t(extra.key)));
     });
-    frag.appendChild(menuLink(ACCOUNT_URL, t("settings")));
+    // 계정 설정은 항상 대시보드로 — 역할 전용 화면으로 튕기지 않게 ?stay=1
+    frag.appendChild(menuLink(ACCOUNT_URL + "?stay=1", t("settings")));
 
     if (user.isAdmin) {
       frag.appendChild(menuLink(ADMIN_URL, t("admin"), "aw-item", function (a) {
