@@ -3082,17 +3082,21 @@
         '<div class="ax-field" style="margin-top:8px"><label>고객사(테넌트) 연결 — 포털에 보이게 하려면 필수</label><select id="noTenant"><option value="">— 연결 안 함 —</option></select></div>' +
         '<div class="ax-field" style="margin-top:8px"><label>요구사항</label><textarea id="noReq" rows="2" style="padding:7px 9px;border:1px solid #e2e6ee;border-radius:8px;font:inherit"></textarea></div>',
       foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-dark btn-sm" id="noSave" type="button">등록</button>',
-      onMount: async () => {
-        try {
-          const t = await api("/v1/platform/tenants?limit=200");
-          const sel = $("#noTenant");
-          (t.tenants || []).forEach((x) => {
-            const op = document.createElement("option");
-            op.value = x.id;
-            op.textContent = x.name + " (" + x.slug + ")";
-            sel.appendChild(op);
-          });
-        } catch (err) { /* 테넌트 목록 실패는 무시 — 연결 없이 등록 가능 */ }
+      onMount: () => {
+        // 버튼은 먼저 붙인다 — 테넌트 목록을 기다리는 사이 누른 클릭이 사라지면 안 된다.
+        (async () => {
+          try {
+            const t = await api("/v1/platform/tenants?limit=200");
+            const sel = $("#noTenant");
+            if (!sel) return;
+            (t.tenants || []).forEach((x) => {
+              const op = document.createElement("option");
+              op.value = x.id;
+              op.textContent = x.name + " (" + x.slug + ")";
+              sel.appendChild(op);
+            });
+          } catch (err) { /* 테넌트 목록 실패는 무시 — 연결 없이 등록 가능 */ }
+        })();
         $("#noSave").addEventListener("click", async () => {
           const body = {
             company_name: $("#noCompany").value.trim(),
