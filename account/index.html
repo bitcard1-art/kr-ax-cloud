@@ -342,6 +342,45 @@
     box-shadow:0 10px 30px rgba(15,30,61,.28);transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+  /* ── 6역할 + 관리자 — 가입 선택·내 역할 패널·전환 ── */
+  .role-pick{display:grid;gap:8px;margin-top:2px}
+  .role-opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:11px 13px;border:1px solid var(--line);
+    border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s}
+  .role-opt:hover{border-color:#c7d7f5;background:#fbfcff}
+  .role-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .role-opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(47,111,237,.12)}
+  .role-opt .ro-ico{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;
+    background:var(--grey-soft);color:#3b4a66;letter-spacing:.02em}
+  .role-opt[aria-checked="true"] .ro-ico{background:var(--accent);color:#fff}
+  .role-opt .ro-body{min-width:0;display:grid;gap:1px}
+  .role-opt .ro-t{font-size:13px;font-weight:750;letter-spacing:-.01em}
+  .role-opt .ro-s{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .check-row{display:flex;align-items:flex-start;gap:8px;margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .check-row input{margin:1px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none}
+  .role-panel{margin:0 0 20px}
+  .role-panel .panel-head h3{display:flex;align-items:center;gap:8px}
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .role-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;display:grid;gap:8px;min-width:0}
+  .role-card.on{border-color:var(--accent);background:linear-gradient(180deg,#f7faff,#fff);box-shadow:0 0 0 3px rgba(47,111,237,.09)}
+  .role-card .rc-top{display:flex;align-items:center;gap:7px;min-width:0}
+  .role-card .rc-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .role-card .rc-now{font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:var(--accent);color:#fff}
+  .role-card .rc-scope{font-size:11.5px;color:var(--muted);line-height:1.5;min-height:34px}
+  .role-card .rc-actions{display:flex;gap:7px;flex-wrap:wrap}
+  .role-card .rc-actions a,.role-card .rc-actions button{font-size:11.5px;font-weight:750;border-radius:8px;padding:5px 10px;border:1px solid #cfe0ff;background:#fff;color:#1e4ba8}
+  .role-card .rc-actions a:hover{background:var(--accent-soft);text-decoration:none}
+  .role-card .rc-actions .rc-main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .role-card .rc-actions .rc-main:hover{background:#2a61d6}
+  .role-panel .role-note{font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:11px}
+  .role-add{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .role-add select{font-size:12.5px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;max-width:230px}
+  .overlay{position:fixed;inset:0;background:rgba(15,30,61,.5);display:grid;place-items:center;padding:18px;z-index:80}
+  .overlay .modal{width:100%;max-width:460px;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(15,30,61,.3);
+    padding:20px 20px 18px;max-height:calc(100vh - 36px);overflow:auto}
+  .overlay .modal h2{font-size:17px;margin:0 0 4px;letter-spacing:-.02em}
+  .overlay .modal p.lead{font-size:12.5px;margin:0 0 14px}
+  .overlay .modal .modal-foot{display:flex;justify-content:flex-end;margin-top:12px}
+
   @media (max-width:900px){
     #authView{grid-template-columns:1fr;gap:22px}
     .auth-hero{padding:0}
@@ -369,6 +408,8 @@
     .wbar{padding:11px 13px;gap:8px 14px}
     .wbar .spacer{display:none}
     .wnote{padding-left:10px}
+    .role-grid{grid-template-columns:1fr}
+    .role-card .rc-scope{min-height:0}
   }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
@@ -440,6 +481,7 @@
           <label for="loginPassword" data-i18n="password">비밀번호</label>
           <input class="input" id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••">
         </div>
+        <label class="check-row"><input type="checkbox" id="loginBoot" checked><span data-i18n="loginBoot">로그인 후 내 역할 전용 화면으로 바로 이동합니다 (고객사 포털 · B2B 데스크 · 사장님 화면 등). 이 화면에 머무르려면 체크를 해제하세요.</span></label>
         <button class="btn btn-primary" id="loginSubmit" type="submit" data-i18n="signIn">로그인</button>
         <p class="auth-foot" data-i18n="loginFoot">계정이 없으신가요? 위의 <b>회원가입</b> 탭에서 이메일과 비밀번호만 넣으면 바로 만들어집니다.</p>
       </form>
@@ -449,6 +491,11 @@
         <div class="field">
           <label for="signupName" data-i18n="name">이름</label>
           <input class="input" id="signupName" type="text" autocomplete="name" maxlength="80" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label data-i18n="signupRole">가입 역할</label>
+          <div class="role-pick" id="signupRoles" role="radiogroup" aria-label="가입 역할"></div>
+          <div class="hint" data-i18n="signupRoleHint">사이트에 맞는 역할로 시작합니다. 한 계정에 역할을 더하거나 로그인한 뒤 전환할 수 있습니다.</div>
         </div>
         <div class="field">
           <label for="signupEmail" data-i18n="email">이메일</label>
@@ -501,6 +548,23 @@
 
     <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
+
+    <!-- 내 역할 (6역할 + 관리자) — 역할 전환·추가 -->
+    <div id="rolePanel" class="panel role-panel" hidden>
+      <div class="panel-head">
+        <h3><span data-i18n="myRoles">내 역할</span> <span class="tiny muted" id="roleCount"></span></h3>
+        <div class="spacer"></div>
+        <span class="tiny muted" data-i18n="myRolesNote">역할마다 보는 화면과 데이터가 다릅니다</span>
+      </div>
+      <div class="panel-body">
+        <div class="role-grid" id="roleGrid"></div>
+        <div class="role-add" id="roleAddWrap" hidden>
+          <select id="roleAddSelect" aria-label="추가할 역할"></select>
+          <button type="button" class="btn btn-ghost btn-sm" id="roleAddBtn" data-i18n="roleAdd">역할 추가</button>
+        </div>
+        <p class="role-note" data-i18n="rolePanelNote">한 계정으로 여러 역할을 가질 수 있습니다. 다른 역할의 비공개 데이터(다른 회사 포털, 공급사 내부 하한가, 다른 매장)는 API 단에서 차단됩니다.</p>
+      </div>
+    </div>
 
     <div class="grid">
       <!-- 프로필 -->
@@ -781,6 +845,18 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- 역할 선택(복수 역할 계정) — 로그인 직후 어느 역할로 들어갈지 -->
+<div id="rolePickOverlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="rolePickTitle">
+  <div class="modal">
+    <h2 id="rolePickTitle" data-i18n="rolePickTitle">어느 역할로 들어갈까요?</h2>
+    <p class="lead" data-i18n="rolePickLead">이 계정에는 역할이 여러 개 있습니다. 역할마다 보는 화면과 데이터가 다릅니다.</p>
+    <div class="role-pick" id="rolePickList" role="radiogroup" aria-label="들어갈 역할"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost btn-sm" id="rolePickStay" data-i18n="rolePickStay">이 화면에 머무르기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   "use strict";
@@ -798,7 +874,47 @@
     anonKey: "sb_publishable_qqJ_3RECSH-rzaYL_Nmh9A_0VFYF9-m",
     siteUrl: "https://cloud.aidodo.kr/account/",
   };
-  const LS = { session: "aidodo.sso.session", lang: "aidodo.sso.lang" };
+  const LS = { session: "aidodo.sso.session", lang: "aidodo.sso.lang", boot: "aidodo.login.boot", activeRole: "aidodo.active.role" };
+
+  // 6역할 + 관리자 — /v1/account/config 가 오기 전에도 화면이 멈추지 않게 하는 기본값.
+  // (정본은 API 의 src/roles.js 이고, config 응답이 오면 그 값으로 덮어쓴다.)
+  const ROLE_FALLBACK = {
+    supplier: { ko: "B2B 공급사", en: "B2B supplier", home: "https://b2b.aidodo.kr/supplier/", icon: "SU",
+      scope: { ko: "내 제품·MOQ·내부 하한가와 내 업종의 바이어 RFQ 응답만", en: "Own products, MOQ, internal floor price and RFQs in own categories" } },
+    buyer: { ko: "해외 바이어", en: "Overseas buyer", home: "https://b2b.aidodo.kr/buyer/", icon: "BU",
+      scope: { ko: "내 견적 요청·샘플·선적 추적만 (공급사 내부 하한가는 표시되지 않습니다)", en: "Own quotes, samples and shipments (supplier floor price is never shown)" } },
+    client: { ko: "고객사", en: "Client company", home: "https://cloud.aidodo.kr/portal/", icon: "CL",
+      scope: { ko: "우리 회사 포털(처리량·승인 대기·월간 리포트)만", en: "Own company portal only" } },
+    owner: { ko: "매장 사장님", en: "Store owner", home: "https://kamf.aidodo.kr/?mode=owner", icon: "OW",
+      scope: { ko: "내 매장 AI 동의·예약·리뷰만", en: "Own store's AI consent, bookings and reviews" } },
+    expert: { ko: "전문가", en: "Expert", home: "https://pro.aidodo.kr/", icon: "EX",
+      scope: { ko: "내 상담·일정·정산만", en: "Own consultations, schedule and settlements" } },
+    customer: { ko: "일반 회원", en: "Member", home: "https://cloud.aidodo.kr/account/", icon: "ME",
+      scope: { ko: "내 쇼케이스 기록·KAMF 손님 예약·GEO 진단 이력", en: "Own showcase record, guest bookings and GEO audits" } },
+    admin: { ko: "통합 관리자", en: "Admin", home: "https://cloud.aidodo.kr/admin/", icon: "AD",
+      scope: { ko: "10개 플랫폼 전체 + 모든 역할 화면 전환 테스트", en: "All ten platforms plus role preview for every role" } },
+  };
+  const ROLE_ORDER = ["supplier", "buyer", "client", "owner", "expert", "customer"];
+  const SITE_FALLBACK = {
+    b2b: ["supplier", "buyer"], cloud: ["client"], bpo: ["client"], pay: ["client", "customer"],
+    kamf: ["owner", "customer"], pro: ["expert", "customer"], showcase: ["customer"], geo: ["customer"], aidodo: ["customer"],
+  };
+  const SITE_INTENT = {
+    b2b: { supplier: { ko: "한국 공급사로 입점", en: "List as a Korean supplier" }, buyer: { ko: "해외 바이어로 소싱", en: "Source as an overseas buyer" } },
+    kamf: { owner: { ko: "매장 사장님으로 시작", en: "Start as a store owner" }, customer: { ko: "KAMF 손님으로 시작", en: "Start as a KAMF guest" } },
+    pro: { expert: { ko: "전문가로 활동", en: "Work as an expert" }, customer: { ko: "의뢰인으로 시작", en: "Start as a requester" } },
+    cloud: { client: { ko: "AX Cloud 고객사로 시작", en: "Start as an AX Cloud client" } },
+    bpo: { client: { ko: "AI BPO 고객사로 시작", en: "Start as an AI BPO client" } },
+    pay: { client: { ko: "정산받는 고객사로 시작", en: "Start as a client company" }, customer: { ko: "결제 이용자로 시작", en: "Start as a payer" } },
+    showcase: { customer: { ko: "내 쇼케이스를 시작", en: "Start my showcase" } },
+    geo: { customer: { ko: "GEO 진단 받기", en: "Get a GEO audit" } },
+    aidodo: { customer: { ko: "일반 회원으로 시작", en: "Start as a member" } },
+  };
+  const SITE_HOST = {
+    "b2b.aidodo.kr": "b2b", "kamf.aidodo.kr": "kamf", "pro.aidodo.kr": "pro", "bpo.aidodo.kr": "bpo",
+    "pay.aidodo.kr": "pay", "showcase.aidodo.kr": "showcase", "geo.aidodo.kr": "geo",
+    "axc.aidodo.kr": "cloud", "cloud.aidodo.kr": "cloud", "aidodo.kr": "aidodo", "www.aidodo.kr": "aidodo",
+  };
 
   const state = {
     lang: "ko",
@@ -807,6 +923,10 @@
     me: null,          // /v1/account/me 응답
     authMeta: null,    // Supabase Auth app_metadata (role·roles 판별용)
     isAdmin: false,    // app_metadata.role === 'admin' 또는 roles 에 'admin'
+    site: "cloud",     // ?site= 또는 들어온 사이트
+    roleOptions: [],   // 이 사이트에서 고를 수 있는 역할
+    signupRole: "",    // 회원가입 때 고른 역할
+    activeRole: "",    // 지금 보고 있는 역할
     busy: false,
   };
 
@@ -850,6 +970,28 @@
       resetLead: "가입한 이메일로 재설정 링크를 보내 드립니다. 링크를 열면 새 비밀번호를 정할 수 있습니다.",
       member: "통합 회원",
       roleAdmin: "관리자",
+      signupRole: "가입 역할",
+      signupRoleHint: "이 사이트에 맞는 역할로 시작합니다. 한 계정에 역할을 더하거나 로그인한 뒤 전환할 수 있습니다.",
+      loginBoot: "로그인 후 내 역할 전용 화면으로 바로 이동합니다 (고객사 포털 · B2B 데스크 · 사장님 화면 등). 이 화면에 머무르려면 체크를 해제하세요.",
+      myRoles: "내 역할",
+      myRolesNote: "역할마다 보는 화면과 데이터가 다릅니다",
+      roleAdd: "역할 추가",
+      rolePanelNote: "한 계정으로 여러 역할을 가질 수 있습니다. 다른 역할의 비공개 데이터(다른 회사 포털, 공급사 내부 하한가, 다른 매장)는 API 단에서 차단됩니다.",
+      rolePickTitle: "어느 역할로 들어갈까요?",
+      rolePickLead: "이 계정에는 역할이 여러 개 있습니다. 역할마다 보는 화면과 데이터가 다릅니다.",
+      rolePickStay: "이 화면에 머무르기",
+      roleOpen: "전용 화면 열기",
+      roleSwitch: "이 역할로 전환",
+      roleRemove: "제거",
+      roleRemoveConfirm: "이 역할을 계정에서 제거할까요?",
+      roleRemoved: "역할을 제거했습니다.",
+      roleAdded: "역할을 추가했습니다.",
+      roleCountN: "{n}개",
+      roleNow: "현재",
+      rolePreview: "미리보기",
+      roleAdminNote: "관리자는 6역할 전부를 테스트할 수 있습니다.",
+      roleBootTo: "{role} 화면으로 이동합니다…",
+      roleStayHint: "이 화면에서 역할을 바꿀 수 있습니다(아래 \"내 역할\").",
       adminConsole: "통합 관리자 콘솔",
       adminConsoleSub: "cloud.aidodo.kr/admin/",
       adminBandTitle: "관리자 전용 바로가기",
@@ -1105,6 +1247,28 @@
       resetLead: "We'll email a reset link to your account address. Open it to choose a new password.",
       member: "Unified member",
       roleAdmin: "Admin",
+      signupRole: "Sign-up role",
+      signupRoleHint: "Start with the role that fits this site. You can add more roles to the same account, or switch after signing in.",
+      loginBoot: "Go straight to the screen for my role after signing in (customer portal, B2B desk, owner console…). Clear this to stay on this page.",
+      myRoles: "My roles",
+      myRolesNote: "Each role sees its own screens and data",
+      roleAdd: "Add role",
+      rolePanelNote: "One account can hold several roles. Private data of another role (another company's portal, a supplier's internal floor price, another store) is blocked at the API.",
+      rolePickTitle: "Which role should we open?",
+      rolePickLead: "This account has several roles. Each one sees its own screens and data.",
+      rolePickStay: "Stay on this page",
+      roleOpen: "Open its screen",
+      roleSwitch: "Switch to this role",
+      roleRemove: "Remove",
+      roleRemoveConfirm: "Remove this role from the account?",
+      roleRemoved: "Role removed.",
+      roleAdded: "Role added.",
+      roleCountN: "{n}",
+      roleNow: "Now",
+      rolePreview: "Preview",
+      roleAdminNote: "An admin can test all six roles.",
+      roleBootTo: "Taking you to the {role} screen…",
+      roleStayHint: "You can switch roles on this page (see \"My roles\" below).",
       adminConsole: "Admin console",
       adminConsoleSub: "cloud.aidodo.kr/admin/",
       adminBandTitle: "Admin shortcuts",
@@ -1342,6 +1506,7 @@
     $$("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
     const langSelectEl = $("#langSelect");
     if (langSelectEl) langSelectEl.value = state.lang;
+    renderSignupRoles();
     if (state.me) renderDash();
   }
 
@@ -1398,18 +1563,91 @@
     }
   }
 
+  // ── 사이트·역할 문맥 ──────────────────────────────────
+  // ?site=b2b 로 들어오면 B2B 선택지(공급사 입점/바이어 소싱)를 보여 준다.
+  function siteParam() {
+    let raw = "";
+    try { raw = new URLSearchParams(location.search).get("site") || ""; } catch { raw = ""; }
+    const key = String(raw || "").trim().toLowerCase();
+    if (key === "axc" || key === "ax-cloud") return "cloud";
+    if (key && SITE_FALLBACK[key]) return key;
+    const next = nextTarget();
+    if (next) {
+      try {
+        const host = new URL(next).hostname.toLowerCase();
+        if (SITE_HOST[host]) return SITE_HOST[host];
+      } catch { /* noop */ }
+    }
+    return SITE_HOST[String(location.hostname || "").toLowerCase()] || "cloud";
+  }
+
+  function roleInfo(role) {
+    const code = String(role || "").trim().toLowerCase();
+    const fromApi = Array.isArray(state.cfg.roles) ? state.cfg.roles.find((r) => r.code === code) : null;
+    const fallback = ROLE_FALLBACK[code];
+    const lang = state.lang === "en" ? "en" : "ko";
+    return {
+      code,
+      label: (fromApi?.label?.[lang]) || (fallback ? fallback[lang] : code),
+      home: fromApi?.home || fallback?.home || "https://cloud.aidodo.kr/account/",
+      scope: (fromApi?.scope?.[lang]) || (fallback?.scope ? fallback.scope[lang] : ""),
+      icon: (fallback?.icon || code.slice(0, 2).toUpperCase()),
+    };
+  }
+
+  function roleHomeOf(role) {
+    return roleInfo(role).home;
+  }
+
+  function roleOptionsOf(site) {
+    if (Array.isArray(state.roleOptions) && state.roleOptions.length) return state.roleOptions;
+    const api = Array.isArray(state.cfg.roleOptions) ? state.cfg.roleOptions : [];
+    if (api.length) return api;
+    const lang = state.lang === "en" ? "en" : "ko";
+    const codes = SITE_FALLBACK[site] || SITE_FALLBACK.cloud;
+    return codes.map((role) => {
+      const info = roleInfo(role);
+      const intent = (SITE_INTENT[site] && SITE_INTENT[site][role]) || null;
+      return { role, label: { [lang]: info.label }, intent: intent || { [lang]: info.label }, home: info.home };
+    });
+  }
+
+  function autoBootEnabled() {
+    try {
+      const saved = localStorage.getItem(LS.boot);
+      return saved === null ? true : saved === "1";
+    } catch { return true; }
+  }
+
+  function rememberActiveRole(role) {
+    state.activeRole = role || "";
+    try {
+      if (role) localStorage.setItem(LS.activeRole, role);
+      else localStorage.removeItem(LS.activeRole);
+    } catch { /* private mode */ }
+    try { document.documentElement.setAttribute("data-aidodo-role", role || ""); } catch { /* noop */ }
+  }
+
   // ── 설정 로드 ────────────────────────────────────────
   async function loadConfig() {
     const bases = [API, FALLBACK_API].filter((v, i, a) => v && a.indexOf(v) === i);
+    const site = siteParam();
+    state.site = site;
     for (const base of bases) {
       try {
-        const res = await fetch(`${base}/v1/account/config`, { headers: { Accept: "application/json" } });
+        const res = await fetch(`${base}/v1/account/config?site=${encodeURIComponent(site)}`, { headers: { Accept: "application/json" } });
         if (!res.ok) continue;
         const cfg = await res.json();
         API = base;
         if (cfg.supabaseUrl) state.cfg.supabaseUrl = String(cfg.supabaseUrl).replace(/\/+$/, "");
         if (cfg.supabaseAnonKey) state.cfg.anonKey = cfg.supabaseAnonKey;
         if (cfg.siteUrl) state.cfg.siteUrl = cfg.siteUrl;
+        if (Array.isArray(cfg.roles)) state.cfg.roles = cfg.roles;
+        if (Array.isArray(cfg.roleOptions)) {
+          state.cfg.roleOptions = cfg.roleOptions;
+          state.roleOptions = cfg.roleOptions;
+        }
+        if (cfg.site) state.site = cfg.site;
         return;
       } catch {
         /* 다음 주소 시도 — 둘 다 실패하면 기본값(공개 키)으로 계속 진행 */
@@ -1544,10 +1782,10 @@
     } catch { /* 쿠키가 없거나 네트워크 오류 — 로컬 세션은 지는다 */ }
   }
 
-  // 인증 성공 후 — SSO 쿠키 발급 → ?next= 가 있으면 그 사이트로 즉시 복귀, 없으면 대시보드.
+  // 인증 성공 후 — SSO 쿠키 발급 → ?next= 가 있으면 그 사이트로 즉시 복귀, 없으면 역할 처리 후 대시보드.
   async function afterAuth() {
     const next = nextTarget();
-    const sso = await establishSso("cloud");
+    const sso = await establishSso(state.site || "cloud");
     if (next) {
       if (!sso) {
         await enterDash();
@@ -1558,7 +1796,7 @@
       location.replace(next);
       return true;
     }
-    await enterDash();
+    await enterDash({ fresh: true });
     return false;
   }
 
@@ -1619,6 +1857,7 @@
     $("#loginForm").classList.toggle("hidden", tab !== "login");
     $("#signupForm").classList.toggle("hidden", tab !== "signup");
     $("#resetForm").classList.toggle("hidden", tab !== "reset");
+    if (tab === "signup") renderSignupRoles();
     hideAlert();
   }
 
@@ -2027,9 +2266,11 @@
     const linkSlot = $("#adminLinks");
     const bandSlot = $("#adminBand");
     if (badgeSlot) {
-      badgeSlot.innerHTML = on
-        ? `<span class="role-badge" title="${esc(t("roleAdmin"))}">${esc(t("roleAdmin"))}</span>`
-        : "";
+      const current = state.me ? activeRoleNow() : "";
+      const info = current ? roleInfo(current) : null;
+      badgeSlot.innerHTML = info
+        ? `<span class="role-badge" title="${esc(info.label)}">${esc(info.label)}</span>`
+        : (on ? `<span class="role-badge" title="${esc(t("roleAdmin"))}">${esc(t("roleAdmin"))}</span>` : "");
     }
     if (linkSlot) {
       linkSlot.innerHTML = on
@@ -2077,6 +2318,185 @@
   // 포인트 지갑 · 정산 · 세무 · 인보이스 · 기기 탭은 모두 서버 API 의 실제 값을 그린다.
   // (아래 renderWallet 은 더 이상 쓰지 않는다 — 호출부도 함께 정리했다)
 
+  // ── 내 역할 (6역할 + 관리자) ───────────────────────
+  // 서버(/v1/account/me)가 준 역할만 그린다. 화면이 역할을 만들지 않는다.
+  function myRoles() {
+    const me = state.me || {};
+    const roles = Array.isArray(me.roles) ? me.roles.slice() : [];
+    if (state.isAdmin && !roles.includes("admin")) roles.unshift("admin");
+    return roles;
+  }
+
+  function activeRoleNow() {
+    const me = state.me || {};
+    const roles = myRoles();
+    const stored = state.activeRole || (() => { try { return localStorage.getItem(LS.activeRole) || ""; } catch { return ""; } })();
+    if (stored && roles.includes(stored)) return stored;
+    if (me.activeRole && roles.includes(me.activeRole)) return me.activeRole;
+    if (state.isAdmin) return "admin";
+    return roles[0] || me.activeRole || "customer";
+  }
+
+  function renderRolePanel() {
+    const panel = $("#rolePanel");
+    const grid = $("#roleGrid");
+    if (!panel || !grid) return;
+    const roles = myRoles();
+    if (!roles.length) {
+      panel.hidden = true;
+      grid.innerHTML = "";
+      return;
+    }
+    const current = activeRoleNow();
+    state.activeRole = current;
+    const count = $("#roleCount");
+    if (count) count.textContent = t("roleCountN", { n: roles.length });
+
+    grid.innerHTML = roles
+      .map((role) => {
+        const info = roleInfo(role);
+        const on = role === current;
+        const canRemove = role !== "admin" && roles.length > 1;
+        return `<div class="role-card${on ? " on" : ""}" data-role-card="${esc(role)}">
+          <div class="rc-top"><span class="ro-ico" aria-hidden="true" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;background:${on ? "var(--accent)" : "var(--grey-soft)"};color:${on ? "#fff" : "#3b4a66"}">${esc(info.icon)}</span>
+            <span class="rc-name">${esc(info.label)}</span>${on ? `<span class="rc-now">${esc(t("roleNow"))}</span>` : ""}${role === "admin" ? `<span class="rc-now" style="background:var(--violet)">ADMIN</span>` : ""}</div>
+          <div class="rc-scope">${esc(info.scope)}</div>
+          <div class="rc-actions">
+            <a class="rc-main" href="${esc(info.home)}" data-role-open="${esc(role)}">${esc(t("roleOpen"))} ↗</a>
+            ${on ? "" : `<button type="button" class="btn-ghost" data-role-switch="${esc(role)}">${esc(t("roleSwitch"))}</button>`}
+            ${canRemove ? `<button type="button" class="btn-ghost" data-role-remove="${esc(role)}">${esc(t("roleRemove"))}</button>` : ""}
+          </div></div>`;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-role-switch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const role = btn.getAttribute("data-role-switch");
+        rememberActiveRole(role);
+        const info = roleInfo(role);
+        toast(t("roleBootTo", { role: info.label }));
+        location.href = info.home;
+      });
+    });
+    grid.querySelectorAll("[data-role-open]").forEach((a) => {
+      a.addEventListener("click", () => rememberActiveRole(a.getAttribute("data-role-open")));
+    });
+    grid.querySelectorAll("[data-role-remove]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const role = btn.getAttribute("data-role-remove");
+        if (!window.confirm(t("roleRemoveConfirm"))) return;
+        try {
+          await apiFetch(`/v1/account/roles/${encodeURIComponent(role)}`, { method: "DELETE" });
+          toast(t("roleRemoved"));
+          await enterDash();
+        } catch (err) {
+          toast(err.data?.error === "last_role" ? t("roleRemove") + " ✕" : t("errGeneric"));
+        }
+      });
+    });
+
+    // 역할 추가 — 카탈로그에서 아직 없는 역할만 보여 준다.
+    const addWrap = $("#roleAddWrap");
+    const select = $("#roleAddSelect");
+    if (addWrap && select) {
+      const addable = ROLE_ORDER.filter((role) => !roles.includes(role));
+      select.innerHTML = addable.map((role) => `<option value="${esc(role)}">${esc(roleInfo(role).label)}</option>`).join("");
+      addWrap.hidden = addable.length === 0;
+    }
+    panel.hidden = false;
+  }
+
+  // 역할을 서버에 남긴다 — 같은 역할을 다시 눌러도 200(멱등). 실패해도 화면은 계속된다.
+  async function ensureRole(role) {
+    if (!role) return null;
+    try {
+      const saved = await apiFetch("/v1/account/roles", {
+        method: "POST",
+        body: { role, site: state.site || "cloud" },
+      });
+      if (Array.isArray(saved?.roles)) {
+        if (state.me) state.me.roles = saved.roles;
+      }
+      return saved;
+    } catch {
+      return null;
+    }
+  }
+
+  // 로그인 직후 — 자기 역할 전용 화면으로. 관리자는 대시보드에 남아 미리보기 패널을 쓴다.
+  async function routeByRole() {
+    const me = state.me;
+    if (!me) return;
+    const roles = myRoles();
+    if (state.isAdmin) return; // 관리자: /account/ 에 남아 "내 역할" 에서 전환·미리보기
+    if (!autoBootEnabled()) return;
+    const assigned = roles.filter((role) => role !== "admin");
+    if (!assigned.length) return;
+    if (assigned.length === 1) {
+      const role = assigned[0];
+      rememberActiveRole(role);
+      const home = roleHomeOf(role);
+      if (role !== "customer" && home && !home.startsWith(location.origin + "/account")) {
+        toast(t("roleBootTo", { role: roleInfo(role).label }));
+        location.replace(home);
+      }
+      return;
+    }
+    openRolePick(assigned);
+  }
+
+  function openRolePick(roles) {
+    const overlay = $("#rolePickOverlay");
+    const list = $("#rolePickList");
+    if (!overlay || !list) return;
+    list.innerHTML = roles
+      .map((role) => {
+        const info = roleInfo(role);
+        return `<button type="button" class="role-opt" role="radio" aria-checked="false" data-pick-role="${esc(role)}">
+          <span class="ro-ico" aria-hidden="true">${esc(info.icon)}</span>
+          <span class="ro-body"><span class="ro-t">${esc(info.label)}</span><span class="ro-s">${esc(info.scope)}</span></span></button>`;
+      })
+      .join("");
+    list.querySelectorAll("[data-pick-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const role = btn.getAttribute("data-pick-role");
+        rememberActiveRole(role);
+        overlay.hidden = true;
+        location.href = roleHomeOf(role);
+      });
+    });
+    overlay.hidden = false;
+    const first = list.querySelector("[data-pick-role]");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  // ── 가입 역할 선택 — 사이트에 맞는 선택지(예: b2b → 공급사 입점/바이어 소싱)
+  function renderSignupRoles() {
+    const wrap = $("#signupRoles");
+    if (!wrap) return;
+    const options = roleOptionsOf(state.site);
+    if (!state.signupRole || !options.some((o) => o.role === state.signupRole)) {
+      state.signupRole = options[0]?.role || "customer";
+    }
+    const lang = state.lang === "en" ? "en" : "ko";
+    wrap.innerHTML = options
+      .map((opt) => {
+        const info = roleInfo(opt.role);
+        const intent = (opt.intent && (opt.intent[lang] || opt.intent.ko)) || info.label;
+        const on = opt.role === state.signupRole;
+        return `<button type="button" class="role-opt" role="radio" aria-checked="${on ? "true" : "false"}" data-sign-role="${esc(opt.role)}">
+          <span class="ro-ico" aria-hidden="true">${esc(info.icon)}</span>
+          <span class="ro-body"><span class="ro-t">${esc(intent)}</span><span class="ro-s">${esc(info.scope)}</span></span></button>`;
+      })
+      .join("");
+    wrap.querySelectorAll("[data-sign-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.signupRole = btn.getAttribute("data-sign-role");
+        wrap.querySelectorAll("[data-sign-role]").forEach((b) => b.setAttribute("aria-checked", b === btn ? "true" : "false"));
+      });
+    });
+  }
+
   function renderDash() {
     const me = state.me;
     if (!me) return;
@@ -2114,6 +2534,7 @@
 
     renderInquiries(me);
     renderRole();
+    renderRolePanel();
   }
 
   function renderInquiries(me) {
@@ -2158,16 +2579,18 @@
   }
 
   // ── 세션 → 대시보드 ─────────────────────────────────
-  async function enterDash() {
+  async function enterDash(opts = {}) {
     showDash();
     $("#inqList").innerHTML = `<div class="empty"><div class="big">·</div>${esc(t("loading"))}</div>`;
     try {
-      state.me = await apiFetch("/v1/account/me");
+      state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
       const invAllWrap = $("#invAllWrap");
       if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
       setSpace(spaceTabFromUrl(), { force: true });
+      // 로그인 직후에만 역할별 전용 화면으로 보낸다 — "계정 설정" 으로 다시 들어왔을 때 튕기지 않게.
+      if (opts.fresh) await routeByRole();
     } catch (err) {
       if (err.status === 401 || err.code === "no_session") {
         clearSession();
@@ -2209,6 +2632,43 @@
   $$(".tabs button").forEach((btn) => {
     btn.addEventListener("click", () => setTab(btn.dataset.tab));
   });
+
+  // ── 이벤트: 역할 ────────────────────────────────────
+  // 로그인 후 자동 이동 여부 — 기본 켬. 해제하면 이 화면에 머물고 "내 역할" 에서 직접 고른다.
+  const bootChk = $("#loginBoot");
+  if (bootChk) {
+    bootChk.checked = autoBootEnabled();
+    bootChk.addEventListener("change", () => {
+      try { localStorage.setItem(LS.boot, bootChk.checked ? "1" : "0"); } catch { /* noop */ }
+    });
+  }
+
+  const roleAddBtn = $("#roleAddBtn");
+  if (roleAddBtn) {
+    roleAddBtn.addEventListener("click", async () => {
+      const select = $("#roleAddSelect");
+      const role = select ? select.value : "";
+      if (!role) return;
+      busy(roleAddBtn, true, t("roleAdd"));
+      const saved = await ensureRole(role);
+      busy(roleAddBtn, false, t("roleAdd"));
+      if (saved) {
+        toast(t("roleAdded"));
+        await enterDash();
+      } else {
+        toast(t("errGeneric"));
+      }
+    });
+  }
+
+  const rolePickStay = $("#rolePickStay");
+  if (rolePickStay) {
+    rolePickStay.addEventListener("click", () => {
+      const overlay = $("#rolePickOverlay");
+      if (overlay) overlay.hidden = true;
+      toast(t("roleStayHint"));
+    });
+  }
 
   // ── 로그인 ──────────────────────────────────────────
   $("#loginForm").addEventListener("submit", async (ev) => {
@@ -2258,11 +2718,18 @@
       const data = await sbAuth("signup", {
         email,
         password,
-        data: { name, preferred_lang: state.lang },
+        data: {
+          name,
+          preferred_lang: state.lang,
+          roles: [state.signupRole].filter(Boolean),
+          site: state.site || null,
+        },
       });
       if (data?.access_token) {
         saveSession(data);
         $("#signupPassword").value = "";
+        // 고른 역할을 계정에 남긴다(서버 member_roles) — 이후 어느 사이트에서든 같은 역할로 들어간다.
+        if (state.signupRole) await ensureRole(state.signupRole);
         await afterAuth();
       } else {
         // 확인 메일 발송형(autoconfirm off) — 로그인 탭으로 옮기고 안내를 남긴다.
@@ -2612,6 +3079,7 @@
     } catch { /* ignore */ }
     applyLang();
     await loadConfig();
+    renderSignupRoles();
 
     const recovery = await maybeRecovery();
     if (recovery) return;
@@ -2620,7 +3088,7 @@
       const next = nextTarget();
       if (next) {
         // 이미 이 브라우저에 로그인 세션이 있다 — SSO 쿠키만 다시 걸고 바로 복귀한다.
-        const sso = await establishSso("cloud");
+        const sso = await establishSso(state.site || "cloud");
         if (sso) {
           toast(t("ssoReturn"));
           location.replace(next);

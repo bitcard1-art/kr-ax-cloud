@@ -248,6 +248,23 @@
   .toast.ok{background:#0a6a48}
 
   .eco-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  /* 6역할 + 관리자 — 전환 미리보기 카드 */
+  .role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .role-card{display:flex;flex-direction:column;gap:8px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);min-width:0}
+  .role-card.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,237,.1)}
+  .role-card .rt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .role-card .ric{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:var(--grey-soft);color:#3b4a66}
+  .role-card.on .ric{background:var(--accent);color:#fff}
+  .role-card .rn{font-weight:800;font-size:14px;letter-spacing:-.01em}
+  .role-card .rc{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .role-card .rd{font-size:12.3px;color:var(--muted);line-height:1.5;min-height:36px}
+  .role-card .ra{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+  .role-card .ra a,.role-card .ra button{font-size:11.8px;font-weight:750;border-radius:8px;padding:6px 11px;border:1px solid #cfe0ff;background:#fff;color:#1e4ba8;text-decoration:none}
+  .role-card .ra a:hover{background:var(--accent-soft)}
+  .role-card .ra .main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .role-card .ra .main:hover{background:#2a61d6}
+  .role-note{font-size:12.2px;color:var(--muted);line-height:1.6;margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;background:#fbfcff}
+  .role-note b{color:var(--ink)}
   .eco-card{display:flex;flex-direction:column;gap:6px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
   .eco-card:hover{border-color:#c9d9fb;box-shadow:0 6px 20px rgba(16,30,56,.09);text-decoration:none}
   .eco-card .t{font-weight:700;font-size:14.5px;color:var(--ink);display:flex;align-items:center;gap:7px}
@@ -348,6 +365,8 @@
     .form-grid{grid-template-columns:1fr}
     .kv{grid-template-columns:88px minmax(0,1fr)}
     .eco-grid{grid-template-columns:1fr}
+    .role-grid{grid-template-columns:1fr}
+    .role-card .rd{min-height:0}
     table.tbl{font-size:12px}
     table.tbl th.hide-sm,table.tbl td.hide-sm{display:none}
     table.stack-sm{display:block}
@@ -511,6 +530,7 @@
       <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
       <button class="nav-btn" data-view="cs" type="button"><span data-cs-nav>고객센터 · 예외 승인 (CS)</span><span class="count zero" id="navCs">0</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
+      <button class="nav-btn" data-view="role" type="button"><span>역할 전환 미리보기</span><span class="count zero">6+1</span></button>
       <div class="side-foot">
         <div>관리자 키 <b id="sideKeyState">세션</b></div>
         <div style="margin-top:4px">API <code id="sideApi">—</code></div>
@@ -1119,6 +1139,32 @@
             <div class="u">b2b-aidodo-api.onrender.com</div>
             <div class="d">/health · /v1/platform · /v1/admin/trace/geo · /v1/portal — Render 서비스</div>
           </a>
+        </div>
+      </section>
+
+      <!-- 8. 역할 전환 미리보기 — 대표님 전용(테스트) -->
+      <section id="view-role" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>역할 전환 미리보기 <span class="badge b-new">6역할 + 관리자</span></h2>
+            <p>대표님 계정으로 <b>6역할 각각의 화면</b>을 그대로 열어 확인합니다(테스트용). 역할마다 보이는 데이터가 다르고, 다른 역할의 비공개 데이터는 API 단에서 차단됩니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-ghost btn-sm" id="roleReload" type="button">다시 읽기</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>이 계정의 역할</h3><div class="spacer"></div><span class="tiny muted" id="roleWho">—</span></div>
+          <div class="panel-body" id="roleGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>역할별 데이터 경계</h3><div class="spacer"></div><span class="tiny muted">roles.js 정본 · GET /v1/account/roles</span></div>
+          <div class="panel-body tight" id="roleBoundary"></div>
+        </div>
+
+        <div class="role-note">
+          <b>미리보기 방법</b> — 카드의 <b>미리보기 열기</b>를 누르면 그 역할의 전용 화면이 새 탭에서 열리고, 이 브라우저에는 <code>aidodo.test.role</code>·<code>aidodo.active.role</code> 이 기록됩니다. B2B 공급사·바이어 데스크는 <code>GET /v1/desk/b2b/supplier|buyer?as=&lt;역할&gt;</code> 로 관리자 미리보기 응답(<code>preview:true</code>)을 받습니다.
         </div>
       </section>
     </main>
@@ -4496,11 +4542,105 @@
     } catch (e) { /* 사이드 표시는 실패해도 무시 */ }
   }
 
+  // ── 역할 전환 미리보기 (6역할 + 관리자) ────────────────
+  // 정본은 API /v1/account/config 의 roles(roles.js roleSummary) · 세션은 /v1/account/session.
+  const ROLE_HOME_FALLBACK = {
+    supplier: "https://b2b.aidodo.kr/supplier/",
+    buyer: "https://b2b.aidodo.kr/buyer/",
+    client: "https://cloud.aidodo.kr/portal/",
+    owner: "https://kamf.aidodo.kr/?mode=owner",
+    expert: "https://pro.aidodo.kr/",
+    customer: "https://cloud.aidodo.kr/account/",
+    admin: "https://cloud.aidodo.kr/admin/",
+  };
+  const ROLE_ORDER_ALL = ["supplier", "buyer", "client", "owner", "expert", "customer", "admin"];
+  const ROLE_ICON = { supplier: "SU", buyer: "BU", client: "CL", owner: "OW", expert: "EX", customer: "ME", admin: "AD" };
+  const ROLE_SCOPE_FALLBACK = {
+    supplier: "내 제품·MOQ·내부 하한가와 내 업종의 바이어 RFQ 응답만",
+    buyer: "내 견적 요청·샘플·선적 추적만 (공급사 내부 하한가는 표시되지 않습니다)",
+    client: "우리 회사 포털(처리량·승인 대기·월간 리포트)만",
+    owner: "내 매장 AI 동의·예약·리뷰만",
+    expert: "내 상담·일정·정산만",
+    customer: "내 쇼케이스 기록·KAMF 손님 예약·GEO 진단 이력",
+    admin: "10개 플랫폼 전체 + 모든 역할 화면 전환 테스트",
+  };
+
+  async function loadRolePreview() {
+    const base = String(state.api || "").replace(/\/$/, "");
+    const grid = $("#roleGrid");
+    if (!grid) return;
+    grid.innerHTML = '<div class="empty">불러오는 중…</div>';
+    let catalog = [];
+    let session = null;
+    try {
+      const [cfgRes, sesRes] = await Promise.all([
+        fetch(`${base}/v1/account/config?site=b2b`, { headers: { Accept: "application/json" } }).catch(() => null),
+        fetch(`${base}/v1/account/session`, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } }).catch(() => null),
+      ]);
+      const cfg = cfgRes && cfgRes.ok ? await cfgRes.json().catch(() => null) : null;
+      session = sesRes && sesRes.ok ? await sesRes.json().catch(() => null) : null;
+      catalog = Array.isArray(cfg?.roles) ? cfg.roles : [];
+    } catch { /* 아래 기본값으로 그린다 */ }
+
+    const info = {};
+    for (const code of ROLE_ORDER_ALL) {
+      const hit = catalog.find((r) => r.code === code);
+      info[code] = {
+        code,
+        label: (hit && hit.label && (hit.label.ko || hit.label.en)) || code,
+        home: (hit && hit.home) || ROLE_HOME_FALLBACK[code],
+        scope: (hit && hit.scope && (hit.scope.ko || hit.scope.en)) || ROLE_SCOPE_FALLBACK[code],
+      };
+    }
+    const mine = Array.isArray(session?.roles) ? session.roles : [];
+    const current = (session && (session.activeRole || session.user?.role)) || "";
+    const who = $("#roleWho");
+    if (who) who.textContent = session?.user?.email ? `${session.user.email} · ${mine.join(" · ")}` : "통합 로그인 세션이 없습니다";
+
+    grid.innerHTML = ROLE_ORDER_ALL.map((code) => {
+      const r = info[code];
+      const on = code === current;
+      const has = mine.includes(code);
+      return `<div class="role-card${on ? " on" : ""}" data-role="${esc(code)}">
+        <div class="rt"><span class="ric">${esc(ROLE_ICON[code] || code.slice(0, 2).toUpperCase())}</span>
+          <span class="rn">${esc(r.label)}</span>
+          ${on ? '<span class="badge b-new">지금</span>' : ""}
+          ${has ? '<span class="badge b-executed">내 역할</span>' : ""}
+          <span class="spacer"></span><span class="rc">${esc(code)}</span></div>
+        <div class="rd">${esc(r.scope)}</div>
+        <div class="ra">
+          <a class="main" href="${esc(r.home)}" target="_blank" rel="noopener" data-preview="${esc(code)}">미리보기 열기 ↗</a>
+          <a href="${esc(r.home)}" data-preview-same="${esc(code)}">이 탭에서</a>
+        </div></div>`;
+    }).join("");
+
+    // 미리보기 역할을 이 브라우저에 기록 — 각 사이트 계정 위젯의 역할 배지·데모 모드가 따라간다.
+    grid.querySelectorAll("[data-preview], [data-preview-same]").forEach((el) => {
+      el.addEventListener("click", () => {
+        try {
+          localStorage.setItem("aidodo.test.role", el.getAttribute("data-preview") || el.getAttribute("data-preview-same") || "");
+          localStorage.setItem("aidodo.active.role", el.getAttribute("data-preview") || el.getAttribute("data-preview-same") || "");
+        } catch { /* private mode */ }
+      });
+    });
+
+    const boundary = $("#roleBoundary");
+    if (boundary) {
+      boundary.innerHTML = ROLE_ORDER_ALL.map((code) => {
+        const r = info[code];
+        return `<div class="panel-body" style="display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-bottom:1px solid var(--line-2)">
+          <b style="flex:none;width:96px;font-size:12.5px">${esc(r.label)}</b>
+          <span style="font-size:12.2px;color:var(--muted);line-height:1.55">${esc(r.scope)}</span>
+          <span class="spacer"></span><span class="tiny muted mono" style="flex:none">${esc(code)}</span></div>`;
+      }).join("");
+    }
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "cs", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -4515,6 +4655,7 @@
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
+    if (v === "role") loadRolePreview().catch(handleErr);
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -4539,6 +4680,7 @@
         : "로그아웃했습니다. 키는 세션에서 삭제되었습니다.",
     ));
     if ($("#ssoEnter")) $("#ssoEnter").addEventListener("click", () => ssoEnter());
+    if ($("#roleReload")) $("#roleReload").addEventListener("click", () => loadRolePreview().then(() => toast("역할 정보를 다시 읽었습니다.", "ok")).catch(handleErr));
     if ($("#membersRefresh")) $("#membersRefresh").addEventListener("click", () => {
       state.memberOptions = null;
       loadMembersView().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);

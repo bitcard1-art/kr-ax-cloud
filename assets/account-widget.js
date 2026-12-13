@@ -63,7 +63,17 @@
     ]
   };
 
-  var ROLES = ["owner", "customer", "expert", "client"];
+  // 6역할 + 관리자 — roles.js(src/roles.js)와 같은 정의. 관리자는 전부 테스트한다.
+  var ROLES = ["supplier", "buyer", "owner", "customer", "expert", "client"];
+  var ROLE_HOME = {
+    supplier: "https://b2b.aidodo.kr/supplier/",
+    buyer: "https://b2b.aidodo.kr/buyer/",
+    client: "https://cloud.aidodo.kr/portal/",
+    owner: "https://kamf.aidodo.kr/?mode=owner",
+    expert: "https://pro.aidodo.kr/",
+    customer: "https://cloud.aidodo.kr/account/",
+    admin: "https://cloud.aidodo.kr/admin/"
+  };
 
   /* ---------- 문구 (5개국어) ---------- */
   var L = {
@@ -75,6 +85,7 @@
       settings: "계정 설정", admin: "관리자 콘솔", portal: "고객사 포털", roleTest: "역할 전환 테스트",
       modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
       owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
+      supplier: "B2B 공급사", buyer: "해외 바이어", myRoles: "내 역할", roleOpen: "전용 화면 열기",
       loading: "확인 중"
     },
     en: {
@@ -85,6 +96,7 @@
       settings: "Account settings", admin: "Admin console", portal: "Customer portal", roleTest: "Role test",
       modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
       owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
+      supplier: "B2B supplier", buyer: "Overseas buyer", myRoles: "My roles", roleOpen: "Open role screen",
       loading: "Checking"
     },
     vi: {
@@ -95,6 +107,7 @@
       settings: "Cài đặt tài khoản", admin: "Bảng quản trị", portal: "Cổng khách hàng", roleTest: "Kiểm thử vai trò",
       modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
       owner: "Chủ quán", customer: "Khách", expert: "Chuyên gia", client: "Khách thuê", adminRole: "Quản trị",
+      supplier: "Nhà cung cấp B2B", buyer: "Người mua nước ngoài", myRoles: "Vai trò của tôi", roleOpen: "Mở màn hình vai trò",
       loading: "Đang kiểm tra"
     },
     ja: {
@@ -105,6 +118,7 @@
       settings: "アカウント設定", admin: "管理コンソール", portal: "顧客ポータル", roleTest: "ロール切替テスト",
       modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
       owner: "オーナー", customer: "お客様", expert: "専門家", client: "依頼者", adminRole: "管理者",
+      supplier: "B2B サプライヤー", buyer: "海外バイヤー", myRoles: "マイロール", roleOpen: "専用画面を開く",
       loading: "確認中"
     },
     zh: {
@@ -115,6 +129,7 @@
       settings: "帳戶設定", admin: "管理主控台", portal: "客戶入口網站", roleTest: "角色切換測試",
       modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",
       owner: "老闆", customer: "顧客", expert: "專家", client: "委託人", adminRole: "管理員",
+      supplier: "B2B 供應商", buyer: "海外買家", myRoles: "我的角色", roleOpen: "開啟專屬畫面",
       loading: "確認中"
     }
   };
@@ -216,6 +231,16 @@
       }
     } catch (e) { /* private mode */ }
   }
+  // 회원이 스스로 고른 역할(계정 화면의 "내 역할" 전환) — 내 역할 목록에 있을 때만 쓴다.
+  var ACTIVE_ROLE_KEY = "aidodo.active.role";
+  function memberActiveRole(roles) {
+    try {
+      var v = localStorage.getItem(ACTIVE_ROLE_KEY) || "";
+      if (!v) return "";
+      return (Array.isArray(roles) ? roles : []).indexOf(v) >= 0 ? v : "";
+    } catch (e) { return ""; }
+  }
+
   function testRole() {
     try { return sessionStorage.getItem(ROLE_KEY) || ""; } catch (e) { return ""; }
   }
@@ -433,7 +458,7 @@
 
     var id = el("div", "aw-id");
     id.appendChild(el("b", null, shortName(user.name || user.email || "", nameMax) || "AIDODO"));
-    id.appendChild(el("span", null, roleLabel(user.role || (s.roles || [])[0], user.isAdmin)));
+    id.appendChild(el("span", null, roleLabel(testRole() || memberActiveRole(s.roles) || user.role || (s.roles || [])[0], user.isAdmin)));
     frag.appendChild(id);
 
     var sp = site().space || SITES.aidodo.space;
@@ -449,6 +474,18 @@
       }));
       // 관리자는 고객사 포털도 같은 계정으로 들어간다(포털 화면이 관리자 미리보기 모드로 열린다).
       frag.appendChild(menuLink(PORTAL_URL, t("portal")));
+    }
+
+    // 복수 역할 회원 — 역할별 전용 화면으로 바로 (관리자는 아래 테스트 그리드를 쓴다).
+    var mine = Array.isArray(s.roles) ? s.roles.filter(function (r) { return ROLE_HOME[r] && r !== "admin"; }) : [];
+    if (!s.canTestAllRoles && mine.length > 1) {
+      frag.appendChild(el("div", "aw-sep"));
+      frag.appendChild(el("div", "aw-sec", t("myRoles")));
+      var roleGrid = el("div", "aw-sub");
+      mine.forEach(function (role) {
+        roleGrid.appendChild(menuLink(ROLE_HOME[role], roleLabel(role), "aw-item"));
+      });
+      frag.appendChild(roleGrid);
     }
 
     if (s.canTestAllRoles) {
@@ -468,6 +505,13 @@
         grid.appendChild(b);
       });
       frag.appendChild(grid);
+
+      // 각 역할 전용 화면으로 바로 가는 줄 — 테스트 그리드 아래.
+      var openRow = el("div", "aw-sub");
+      ROLES.forEach(function (role) {
+        openRow.appendChild(menuLink(ROLE_HOME[role], roleLabel(role) + " ↗", "aw-item"));
+      });
+      frag.appendChild(openRow);
 
       if (siteKey === "kamf") {
         var quick = el("div", "aw-quick");
@@ -522,7 +566,7 @@
   function applyBadge() {
     if (state.status !== "member") return;
     var user = (state.session && state.session.user) || {};
-    var role = testRole() || user.role || (state.session.roles || [])[0] || "customer";
+    var role = testRole() || memberActiveRole(state.session.roles) || user.role || (state.session.roles || [])[0] || "customer";
     instances.forEach(function (inst) {
       var badge = inst.root.querySelector(".aw-rb");
       if (badge) {
