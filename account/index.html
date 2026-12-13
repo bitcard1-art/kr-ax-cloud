@@ -2357,7 +2357,8 @@
       .map((role) => {
         const info = roleInfo(role);
         const on = role === current;
-        const canRemove = role !== "admin" && roles.length > 1;
+        // 관리자 역할은 계정 설정(app_metadata·SSO_ADMIN_EMAILS)에서 오므로 화면에서 지울 수 없다.
+        const canRemove = role !== "admin" && roles.length > 1 && !state.isAdmin;
         return `<div class="role-card${on ? " on" : ""}" data-role-card="${esc(role)}">
           <div class="rc-top"><span class="ro-ico" aria-hidden="true" style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;background:${on ? "var(--accent)" : "var(--grey-soft)"};color:${on ? "#fff" : "#3b4a66"}">${esc(info.icon)}</span>
             <span class="rc-name">${esc(info.label)}</span>${on ? `<span class="rc-now">${esc(t("roleNow"))}</span>` : ""}${role === "admin" ? `<span class="rc-now" style="background:var(--violet)">ADMIN</span>` : ""}</div>
