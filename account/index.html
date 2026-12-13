@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AIDODO 통합 회원 · 마이페이지</title>
-<meta name="description" content="AIDODO 통합 회원(SSO) — 한 번 가입으로 aidodo.kr · cloud · bpo · b2b · pay · kamf · pro · showcase 8대 플랫폼의 내 접수 내역과 프로필을 한 곳에서 관리하고, 쇼케이스·KAMF 활동 포인트를 계좌 정산 또는 생태계 크레딧으로 바꿉니다.">
+<meta name="description" content="AIDODO 통합 회원(SSO) — 한 번 가입으로 aidodo.kr · axc · cloud · b2b · bpo · pay · kamf · pro · showcase · geo 10대 플랫폼의 내 접수 내역과 프로필을 한 곳에서 관리하고, 쇼케이스·KAMF 활동 포인트를 계좌 정산 또는 생태계 크레딧으로 바꿉니다.">
 <style>
   :root{
     --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
@@ -45,9 +45,13 @@
   .top-right{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
   .who{font-size:12.5px;color:#c9d5ea;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:2px}
   .lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
-  .lang button{background:transparent;border:0;color:#c3cee4;font-size:12px;font-weight:700;padding:5px 9px}
-  .lang button.on{background:#fff;color:var(--navy)}
-  .lang button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+  .lang-dd{display:inline-flex;align-items:center;flex:none}
+  .lang-select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.22);border-radius:8px;
+    background:rgba(255,255,255,.06);color:#dbe4f5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    padding:5px 24px 5px 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23dbe4f5' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center}
+  .lang-select:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .lang-select option{color:#14203a;background:#fff}
   .icon-btn:focus-visible{outline:2px solid #fff;outline-offset:1px}
   .icon-btn{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dbe4f5;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600}
   .icon-btn:hover{background:rgba(255,255,255,.08)}
@@ -379,10 +383,13 @@
     </a>
     <div class="top-right">
       <span class="who hidden" id="whoBox"></span>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="ko" class="on">KO</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
+      <label class="lang-dd">
+        <span class="sr">Language</span>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ko">KO · 한국어</option>
+          <option value="en">EN · English</option>
+        </select>
+      </label>
       <button type="button" class="icon-btn hidden" id="logoutBtn" data-i18n="logout">로그아웃</button>
     </div>
   </div>
@@ -393,10 +400,10 @@
   <!-- ── 로그인 / 가입 / 재설정 ─────────────────────── -->
   <section id="authView">
     <div class="auth-hero">
-      <h1 data-i18n="heroTitle">AIDODO 통합 회원 — 한 번 가입으로 8대 플랫폼</h1>
-      <p class="lead" data-i18n="heroLead">aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · b2b.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr — 8대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.</p>
+      <h1 data-i18n="heroTitle">AIDODO 통합 회원 — 한 번 가입으로 10대 플랫폼</h1>
+      <p class="lead" data-i18n="heroLead">aidodo.kr · axc.aidodo.kr · cloud.aidodo.kr · b2b.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr · geo.aidodo.kr — 10대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.</p>
       <ul class="hero-points">
-        <li><span class="tick">✓</span><span data-i18n="point1">8대 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태</span></li>
+        <li><span class="tick">✓</span><span data-i18n="point1">10대 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태</span></li>
         <li><span class="tick">✓</span><span data-i18n="point2">이름·회사·국가·연락처를 한 번만 수정해 전 사이트 공통 적용</span></li>
         <li><span class="tick">✓</span><span data-i18n="point3">계약 고객사는 AX Cloud 포털로 바로 이동</span></li>
         <li><span class="tick">✓</span><span data-i18n="point5">쇼케이스·KAMF 활동 포인트를 계좌 현금 또는 Pro·KAMF 크레딧으로</span></li>
@@ -588,7 +595,7 @@
               <div class="stat"><em data-i18n="wLedgerLabel">원장 기록</em><b id="walletLedger">—</b><small data-i18n="wLedgerUnit">건</small></div>
             </div>
             <div class="rows" id="walletRows"></div>
-            <p class="space-note" data-i18n="walletNoteReal">잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 8대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.</p>
+            <p class="space-note" data-i18n="walletNoteReal">잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 10대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.</p>
           </div>
 
           <!-- 정산 명세서 · 수익 배분 -->
@@ -811,9 +818,9 @@
     ko: {
       brandSub: "통합 회원 · 마이페이지",
       logout: "로그아웃",
-      heroTitle: "AIDODO 통합 회원 — 한 번 가입으로 8대 플랫폼",
-      heroLead: "aidodo.kr · cloud.aidodo.kr · bpo.aidodo.kr · b2b.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr — 8대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.",
-      point1: "8대 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태",
+      heroTitle: "AIDODO 통합 회원 — 한 번 가입으로 10대 플랫폼",
+      heroLead: "aidodo.kr · axc.aidodo.kr · cloud.aidodo.kr · b2b.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr · geo.aidodo.kr — 10대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.",
+      point1: "10대 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태",
       point2: "이름·회사·국가·연락처를 한 번만 수정해 전 사이트 공통 적용",
       point3: "계약 고객사는 AX Cloud 포털로 바로 이동",
       point4: "내 이메일로 접수된 내 내역만 — 타인 데이터는 보이지 않습니다",
@@ -869,7 +876,7 @@
       proSub: "AX 패키지",
       pwHint8: "8자 이상",
       emptyTitle: "아직 접수 내역이 없습니다",
-      emptyBody: "aidodo.kr · cloud · bpo · b2b · pay · kamf · pro · showcase 8대 플랫폼에서 문의하면 이곳에 모입니다.",
+      emptyBody: "aidodo.kr · axc · cloud · b2b · bpo · pay · kamf · pro · showcase · geo 10대 플랫폼에서 문의하면 이곳에 모입니다.",
       emptyEmailHint: "가입한 이메일({email})로 접수된 내역만 표시됩니다.",
       all: "전체",
       statusNew: "접수",
@@ -902,7 +909,7 @@
       footMuted: "계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.",
       walletKicker: "Showcase · Pro · KAMF 연계",
       walletTitle: "포인트 지갑 · 정산 센터",
-      walletLead: "쇼케이스 기록과 시장조사·체험 미션, KAMF 실방문 피드백으로 쌓인 포인트를 계좌 현금 또는 생태계 크레딧으로 바꿉니다. 지갑은 이 통합 회원 하나로 8대 플랫폼에 함께 적용됩니다.",
+      walletLead: "쇼케이스 기록과 시장조사·체험 미션, KAMF 실방문 피드백으로 쌓인 포인트를 계좌 현금 또는 생태계 크레딧으로 바꿉니다. 지갑은 이 통합 회원 하나로 10대 플랫폼에 함께 적용됩니다.",
       walletDemo: "체험 · 안내 단계",
       wEarnTitle: "적립 — 어디서 쌓이나",
       wEarn1: "<span class=\"dom\">showcase.aidodo.kr</span> 일상 기록과 기업 시장조사·체험 미션을 끝내면 적립",
@@ -1004,7 +1011,7 @@
       wPendingLabel: "정산 대기",
       wPointUnit: "P (포인트)",
       wLedgerUnit: "건",
-      walletNoteReal: "잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 8대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.",
+      walletNoteReal: "잔액과 적립·사용 내역은 통합 회원 서버 원장(/v1/wallet)의 실제 값입니다. 쇼케이스 지갑은 로그인 시 한 번 이관되고, 이후 쌓이는 포인트는 10대 플랫폼이 같은 원장을 씁니다. 지급 시 세무 처리는 기타소득 원천징수 기준을 따릅니다.",
       walletEmptyT: "아직 원장 기록이 없습니다",
       walletEmptyB: "쇼케이스에서 적립하거나 체험을 남기면 이 원장에 쌓입니다.",
       lsEarned: "적립",
@@ -1064,9 +1071,9 @@
     en: {
       brandSub: "Unified account · My page",
       logout: "Sign out",
-      heroTitle: "AIDODO unified account — one sign-up, eight platforms",
+      heroTitle: "AIDODO unified account — one sign-up, ten platforms",
       heroLead: "See every inquiry you filed on aidodo.kr, cloud.aidodo.kr, bpo.aidodo.kr, b2b.aidodo.kr, pay.aidodo.kr, kamf.aidodo.kr, pro.aidodo.kr and showcase.aidodo.kr in one place, and update your profile once for all of them.",
-      point1: "All eight platforms in one list — platform, category, date, status",
+      point1: "All ten platforms in one list — platform, category, date, status",
       point2: "Edit name, company, country and phone once for every site",
       point3: "Contract customers go straight to the AX Cloud portal",
       point4: "Only inquiries filed with your own email — never anyone else's",
@@ -1155,7 +1162,7 @@
       footMuted: "Accounts are verified by Supabase Auth; the AIDODO API only returns inquiries filed with your own email.",
       walletKicker: "Showcase · Pro · KAMF linked",
       walletTitle: "Points wallet · payout centre",
-      walletLead: "Points earned from Showcase records and market-research missions and from KAMF visit feedback can be turned into a bank payout or into ecosystem credit. One unified account carries the wallet across all eight platforms.",
+      walletLead: "Points earned from Showcase records and market-research missions and from KAMF visit feedback can be turned into a bank payout or into ecosystem credit. One unified account carries the wallet across all ten platforms.",
       walletDemo: "Preview · not yet live",
       wEarnTitle: "Where points come from",
       wEarn1: "<span class=\"dom\">showcase.aidodo.kr</span> Daily records, company market-research and experience missions",
@@ -1257,7 +1264,7 @@
       wPendingLabel: "Pending payout",
       wPointUnit: "P (points)",
       wLedgerUnit: "entries",
-      walletNoteReal: "The balance and every earning and spend come from the unified member ledger on the server (/v1/wallet). The Showcase wallet is carried over once at sign-in, and points earned afterwards by all eight platforms use the same ledger. Payouts follow other-income withholding rules.",
+      walletNoteReal: "The balance and every earning and spend come from the unified member ledger on the server (/v1/wallet). The Showcase wallet is carried over once at sign-in, and points earned afterwards by all ten platforms use the same ledger. Payouts follow other-income withholding rules.",
       walletEmptyT: "No ledger entries yet",
       walletEmptyB: "Earn on Showcase or leave an experience review and it lands in this ledger.",
       lsEarned: "Earned",
@@ -1329,7 +1336,8 @@
       el.innerHTML = t(el.dataset.i18n);
     });
     $$("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
-    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === state.lang));
+    const langSelectEl = $("#langSelect");
+    if (langSelectEl) langSelectEl.value = state.lang;
     if (state.me) renderDash();
   }
 
@@ -1499,7 +1507,7 @@
     return url.href;
   }
 
-  // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 8대 플랫폼 위젯이 이 쿠키를 본다.
+  // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 10대 플랫폼 위젯이 이 쿠키를 본다.
   async function establishSso(site) {
     const token = state.session && state.session.access_token;
     const rt = state.session && state.session.refresh_token;
@@ -2177,14 +2185,16 @@
     return t("errGeneric");
   }
 
-  // ── 이벤트: 언어 ─────────────────────────────────────
-  $$(".lang button").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang === "en" ? "en" : "ko";
+  // ── 이벤트: 언어 — 버튼 하나를 누르면 열리는 드롭다운(셀렉트)
+  const langSelect = $("#langSelect");
+  if (langSelect) {
+    langSelect.value = state.lang;
+    langSelect.addEventListener("change", () => {
+      state.lang = langSelect.value === "en" ? "en" : "ko";
       try { localStorage.setItem(LS.lang, state.lang); } catch { /* ignore */ }
       applyLang();
     });
-  });
+  }
 
   // ── 이벤트: 탭 ──────────────────────────────────────
   $$(".tabs button").forEach((btn) => {

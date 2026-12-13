@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AX Cloud · 통합 관리자</title>
-<meta name="description" content="AIDODO 8대 프로젝트 통합 관리자 — 문의 원장, 고객사(테넌트), 영업 5축(카탈로그 32종·사업성·견적·승인), TRACE 감사 로그.">
+<meta name="description" content="AIDODO 10대 프로젝트 통합 관리자 — 문의 원장, 고객사(테넌트), 영업 5축(카탈로그 32종·사업성·견적·승인), TRACE 감사 로그, TRACE · GEO 경영관리.">
 <style>
   :root{
     --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
@@ -188,8 +188,7 @@
   .nowrap{white-space:nowrap}
   .num{font-variant-numeric:tabular-nums;text-align:right}
 
-  .badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 8px;border-radius:999px;white-space:nowrap}
-  .b-new{background:var(--accent-soft);color:#1e4ba8}
+  .badge{display:inline-block;font-size:11px;font-weight:750;padding:3px 8px;border-radius:999px;white-space:nowrap}  .b-new{background:var(--accent-soft);color:#1e4ba8}
   .b-screening{background:var(--warn-soft);color:var(--warn)}
   .b-quoted{background:var(--violet-soft);color:var(--violet)}
   .b-won{background:var(--ok-soft);color:var(--ok)}
@@ -367,6 +366,52 @@
     nav.side::-webkit-scrollbar{height:0;display:none}
     .btn{padding:9px 13px}
   }
+
+  /* ── TRACE · GEO 경영관리 ────────────────────────── */
+  .lang-dd{display:inline-flex;align-items:center;flex:none}
+  .lang-select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);
+    color:#dbe4f5;border-radius:8px;padding:5px 24px 5px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23dbe4f5' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center}
+  .lang-select:focus-visible{outline:2px solid #8fb4ff;outline-offset:1px}
+  .lang-select option{color:#14203a;background:#fff}
+  .geo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .geo-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfcfe}
+  .geo-card h4{margin:0 0 8px;font-size:12.5px;font-weight:750;color:#33415c;display:flex;align-items:center;gap:7px}
+  .geo-rows{display:flex;flex-direction:column;gap:7px}
+  .geo-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12.3px;color:#3b4a66}
+  .geo-bar{grid-column:1 / -1;height:7px;border-radius:999px;background:#e9eef7;overflow:hidden}
+  .geo-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7aa2ff,#2f6fed)}
+  .geo-bar.grade-a i{background:linear-gradient(90deg,#3fbf8f,#0f8a5f)}
+  .geo-bar.grade-b i{background:linear-gradient(90deg,#7aa2ff,#2f6fed)}
+  .geo-bar.grade-c i{background:linear-gradient(90deg,#f2c46b,#b4530a)}
+  .geo-bar.grade-d i{background:linear-gradient(90deg,#f0a06a,#c0392b)}
+  .geo-bar.grade-e i{background:linear-gradient(90deg,#e8897f,#c0392b)}
+  .grade{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:6px;
+    font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .grade.A{background:var(--ok-soft);color:var(--ok)}
+  .grade.B{background:var(--accent-soft);color:#1e4ba8}
+  .grade.C{background:var(--warn-soft);color:var(--warn)}
+  .grade.D{background:#fdeee2;color:#a5490a}
+  .grade.E{background:var(--danger-soft);color:var(--danger)}
+  .grade.na{background:var(--grey-soft);color:var(--grey)}
+  .score-cell{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;font-weight:700}
+  .geo-note{margin:0;padding:10px 12px;border-radius:9px;background:#f4f7fc;border:1px solid var(--line-2);color:#54617a;font-size:12.3px;line-height:1.55}
+  .geo-note.warn{background:var(--warn-soft);border-color:#f2dcc2;color:#8a3f08}
+  .geo-note.ok{background:var(--ok-soft);border-color:#c8e9d9;color:#0a6a48}
+  .geo-list{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+  .geo-list li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+  .geo-list b{display:block;font-size:12.8px;color:#26334d;margin-bottom:3px}
+  .geo-list span{font-size:12.2px;color:var(--muted);line-height:1.5}
+  .geo-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px}
+  .geo-kpi{border:1px solid var(--line-2);border-radius:9px;padding:9px 10px;background:#fff}
+  .geo-kpi .k{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
+  .geo-kpi .v{font-size:19px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .geo-kpi .s{font-size:11.2px;color:var(--muted);margin-top:1px}
+  @media (max-width:640px){
+    .geo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .geo-grid{grid-template-columns:1fr}
+  }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -377,11 +422,11 @@
   <div class="login-wrap">
     <div class="brand">
       <div class="brand-mark">AX</div>
-      <div class="brand-name">AX Cloud <small>AIDODO 8대 프로젝트 · 통합 관리자</small></div>
+      <div class="brand-name">AX Cloud <small>AIDODO 10대 프로젝트 · 통합 관리자</small></div>
     </div>
     <div class="card login-card">
       <h1>관리자 로그인</h1>
-      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 8대 프로젝트의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE를 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
+      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 10대 프로젝트의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE·GEO 경영관리를 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
       <div id="loginAlert" class="alert err" role="alert"></div>
       <div class="sso-box" id="ssoBox" hidden>
         <span class="sso-ico" aria-hidden="true">SSO</span>
@@ -428,6 +473,12 @@
         <span class="pill live">● LIVE</span>
         <span class="pill" id="topWho" hidden></span>
         <span class="top-api" id="topApi">—</span>
+        <label class="lang-dd" id="adminLangWrap" hidden title="TRACE · GEO 언어 / Language">
+          <select id="adminLang" class="lang-select" aria-label="TRACE GEO 화면 언어">
+            <option value="ko">KO · 한국어</option>
+            <option value="en">EN · English</option>
+          </select>
+        </label>
         <button class="icon-btn" id="refreshBtn" type="button">새로고침</button>
         <button class="icon-btn" id="logoutBtn" type="button">로그아웃</button>
       </div>
@@ -446,6 +497,7 @@
       <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
       <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
+      <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
       <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
       <div class="side-foot">
         <div>관리자 키 <b id="sideKeyState">세션</b></div>
@@ -466,7 +518,7 @@
         <div class="page-head">
           <div>
             <h2>통합 대시보드</h2>
-            <p>aidodo.kr · b2b · bpo · cloud · kamf · pro · showcase · pay — AIDODO 8대 프로젝트의 문의 접수와 고객사 작업 현황입니다.</p>
+            <p>aidodo.kr · axc · b2b · bpo · cloud · kamf · pro · showcase · pay · geo — AIDODO 10대 프로젝트의 문의 접수와 고객사 작업 현황입니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -479,7 +531,7 @@
           <div class="stat blue">
             <div class="k">전체 문의 접수</div>
             <div class="v" id="stInq">—</div>
-            <div class="s" id="stInqSub">8대 프로젝트 통합</div>
+            <div class="s" id="stInqSub">10대 프로젝트 통합</div>
           </div>
           <div class="stat">
             <div class="k">전체 고객사</div>
@@ -807,13 +859,31 @@
         </div>
       </section>
 
+      <!-- 5-1. TRACE · GEO 경영관리 -->
+      <section id="view-geo" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2 id="geoTitle">TRACE · GEO 경영관리</h2>
+            <p id="geoLead">GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 10개 사이트의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-ghost btn-sm" id="geoRefresh" type="button">새로고침</button>
+            <button class="btn btn-dark btn-sm" id="geoRemeasure" type="button">사이트 다시 측정</button>
+          </div>
+        </div>
+        <div id="geoBody">
+          <div class="panel"><div class="panel-body"><div class="empty"><b>불러오는 중…</b><span>GEO 실측 원장과 자사 사이트를 확인합니다. 첫 측정은 몇 초 걸립니다.</span></div></div></div>
+        </div>
+      </section>
+
       <!-- 5. 생태계 -->
       <!-- 5. 회원 · 매출 -->
       <section id="view-members" class="hidden">
         <div class="page-head">
           <div>
             <h2>회원 · 매출</h2>
-            <p>8대 사이트 공통 통합 회원과 인보이스, 외부 연동(KAMF·쇼케이스) 현황입니다. 모두 실제 API 값을 그립니다.</p>
+            <p>10대 사이트 공통 통합 회원과 인보이스, 외부 연동(KAMF·쇼케이스·GEO) 현황입니다. 모두 실제 API 값을 그립니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -950,7 +1020,7 @@
         <div class="page-head">
           <div>
             <h2>플랫폼 생태계</h2>
-            <p>AIDODO 8대 프로젝트 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">b2b-aidodo-api</span>) 위에서 돕니다.</p>
+            <p>AIDODO 10대 프로젝트 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">b2b-aidodo-api</span>) 위에서 돕니다.</p>
           </div>
         </div>
         <div class="eco-grid">
@@ -958,6 +1028,11 @@
             <div class="t">aidodo.kr <span class="badge b-executed">1호 실증</span></div>
             <div class="u">https://aidodo.kr/</div>
             <div class="d">케이알시스 자체 실증 사례 · AX 진단·특강 (KO/EN)</div>
+          </a>
+          <a class="eco-card" href="https://axc.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">axc.aidodo.kr <span class="badge b-new">AX 진단</span></div>
+            <div class="u">https://axc.aidodo.kr/</div>
+            <div class="d">AXC — AX 경영진단·특강·$149 진단서</div>
           </a>
           <a class="eco-card" href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">b2b.aidodo.kr <span class="badge b-new">글로벌 소싱</span></div>
@@ -974,6 +1049,31 @@
             <div class="u">https://bpo.aidodo.kr/</div>
             <div class="d">AIDODO AI BPO · 업무 단위 AI 운영 위탁</div>
           </a>
+          <a class="eco-card" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">pay.aidodo.kr <span class="badge b-new">결제</span></div>
+            <div class="u">https://pay.aidodo.kr/</div>
+            <div class="d">AIDODO Pay — 비수탁 결제 오케스트레이션</div>
+          </a>
+          <a class="eco-card" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">kamf.aidodo.kr <span class="badge b-executed">매장</span></div>
+            <div class="u">https://kamf.aidodo.kr/</div>
+            <div class="d">KAMF — 매장 AI 매니저 · 국내 256개 시군구 · 해외 95개 도시</div>
+          </a>
+          <a class="eco-card" href="https://pro.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">pro.aidodo.kr <span class="badge b-quoted">전문가</span></div>
+            <div class="u">https://pro.aidodo.kr/</div>
+            <div class="d">AIDODO PRO — 전문가 AI 분신 상담·마켓</div>
+          </a>
+          <a class="eco-card" href="https://showcase.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">showcase.aidodo.kr <span class="badge b-new">기록</span></div>
+            <div class="u">https://showcase.aidodo.kr/</div>
+            <div class="d">AIDODO Showcase — 메모·일기·AI 판단 카드</div>
+          </a>
+          <a class="eco-card" href="https://geo.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">geo.aidodo.kr <span class="badge b-awaiting_approval">GEO</span></div>
+            <div class="u">https://geo.aidodo.kr/</div>
+            <div class="d">AIDODO GEO — AI 검색 실측 진단·llms.txt 생성</div>
+          </a>
           <a class="eco-card" href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">
             <div class="t">고객 포털 /portal/ <span class="badge b-executed">고객용</span></div>
             <div class="u">https://cloud.aidodo.kr/portal/</div>
@@ -982,7 +1082,7 @@
           <a class="eco-card" href="https://b2b-aidodo-api.onrender.com/health" target="_blank" rel="noopener">
             <div class="t">API 상태 <span class="badge b-executed">운영</span></div>
             <div class="u">b2b-aidodo-api.onrender.com</div>
-            <div class="d">/health · /v1/platform · /v1/portal — Render 서비스</div>
+            <div class="d">/health · /v1/platform · /v1/admin/trace/geo · /v1/portal — Render 서비스</div>
           </a>
         </div>
       </section>
@@ -991,12 +1091,18 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>AIDODO 통합 관리자 — 문의 원장 · 고객사 · 승인선 · TRACE</span>
+      <span>AIDODO 통합 관리자 — 문의 원장 · 고객사 · 승인선 · TRACE · GEO</span>
       <span class="spacer"></span>
       <a href="https://aidodo.kr/" target="_blank" rel="noopener">aidodo.kr ↗</a>
+      <a href="https://axc.aidodo.kr/" target="_blank" rel="noopener">axc.aidodo.kr ↗</a>
       <a href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">b2b.aidodo.kr ↗</a>
       <a href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">cloud.aidodo.kr ↗</a>
       <a href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">bpo.aidodo.kr ↗</a>
+      <a href="https://pay.aidodo.kr/" target="_blank" rel="noopener">pay.aidodo.kr ↗</a>
+      <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">kamf.aidodo.kr ↗</a>
+      <a href="https://pro.aidodo.kr/" target="_blank" rel="noopener">pro.aidodo.kr ↗</a>
+      <a href="https://showcase.aidodo.kr/" target="_blank" rel="noopener">showcase.aidodo.kr ↗</a>
+      <a href="https://geo.aidodo.kr/" target="_blank" rel="noopener">geo.aidodo.kr ↗</a>
       <a href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">고객 포털 ↗</a>
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
     <div class="biz" id="biz-info" aria-label="사업자 정보">
@@ -1044,6 +1150,7 @@
     trace: [],
     traceTenant: "",
     traceLimit: 30,
+    geo: { data: null, lang: "ko", loading: false, error: null },
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
     pro: { status: "", experts: [], consults: null },
     memberOptions: null,
@@ -1434,7 +1541,7 @@
     $("#navMembers").className = "count" + (d.total ? "" : " zero");
     const rows = d.members || [];
     if (!rows.length) {
-      $("#memberList").innerHTML = '<div class="empty"><b>아직 가입한 회원이 없습니다</b>8대 사이트 어디서든 회원가입하면 여기에 모입니다.</div>';
+      $("#memberList").innerHTML = '<div class="empty"><b>아직 가입한 회원이 없습니다</b>10대 사이트 어디서든 회원가입하면 여기에 모입니다.</div>';
       return;
     }
     $("#memberList").innerHTML = '<table class="tbl stack-sm"><thead><tr>' +
@@ -2394,11 +2501,11 @@
   }
 
   // ── 영업 5축 워크벤치 (⑤ 기회·사업성 → ① 견적·PPR 승인 → ② 접점 → ③ 지원 → ④ 티켓) ──
-  // AIDODO 8대 프로젝트가 기본 카탈로그, KRSYS 엔터프라이즈 6종은 별도 운영 그룹으로 남긴다.
+  // AIDODO 10대 프로젝트가 기본 카탈로그, KRSYS 엔터프라이즈 6종은 별도 운영 그룹으로 남긴다.
   const AX_CATEGORY_GROUPS = [
     {
       id: "aidodo",
-      label: "AIDODO 8대 프로젝트",
+      label: "AIDODO 10대 프로젝트",
       categories: [
         "aidodo.kr · AX 진단·특강",
         "b2b.aidodo.kr · B2B 무역·소싱",
@@ -3902,16 +4009,227 @@
     });
   }
 
+  // ── TRACE · GEO 경영관리 ─────────────────────────
+  const GEO_L = {
+    ko: {
+      lead: "GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 10개 사이트의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.",
+      refresh: "새로고침", remeasure: "사이트 다시 측정",
+      kpiAudit: "GEO 실측 진단 누적", kpiAuditSub: "수집 시작 {since}",
+      kpi30: "최근 30일 진단", kpi30Sub: "점수 측정 {n}건 · 평균 {avg}",
+      kpiMcp: "MCP 툴 호출", kpiMcpSub: "오늘 {today} · 7일 {w}",
+      kpiConv: "GEO 접수", kpiConvSub: "30일 {n}건 · 진단 대비 {ratio}%",
+      pAudit: "GEO 실측 진단", pMcp: "MCP 툴 호출 현황", pConv: "GEO → 문의·상담 전환",
+      pSites: "자사 사이트 GEO 상태", pPhase2: "2차 예정(미측정)",
+      typeStore: "소상공인 매장", typeCompany: "기업", typeExpert: "전문가",
+      thTime: "시각", thQuery: "도메인 · 입력", thType: "업종", thScore: "점수", thGrade: "등급", thSource: "경로",
+      thTool: "툴", thCount: "호출", thOk: "성공", thFail: "실패", thAvg: "평균 ms", thStatus: "상태",
+      thCompany: "회사", thPlan: "플랜", thSite: "사이트", thLlms: "llms.txt", thFresh: "최신성",
+      thCrawler: "AI 크롤러", thSitemap: "sitemap", thHttp: "HTTP",
+      sourceWeb: "웹 진단", sourceMcp: "MCP",
+      measuredAt: "측정 시각", cached: "10분 캐시",
+      fresh: "최신", aging: "오래됨", stale: "오래됨", unknown: "시각 미제공", missing: "없음",
+      stCollecting: "수집 중", stNotCollected: "수집 시작 전", stNotConfigured: "미설정", stError: "오류",
+      emptyRecent: "아직 기록이 없습니다 — 진단·호출이 생기면 여기에 쌓입니다.",
+      emptyTable: "기록 없음",
+      sitesSummary: "{total}곳 중 {reach}곳 도달 · llms.txt {llms}/{total} · 평균 {avg}점",
+      phase2Note: "2차 예정(미측정) — 이 화면의 수치가 아닙니다.",
+      loading: "불러오는 중…",
+      notMeasured: "미측정",
+      na: "—",
+    },
+    en: {
+      lead: "Measured GEO audits, MCP tool calls, GEO inquiries and the llms.txt and GEO score of the ten own sites, on one screen. Only values recorded in the ledgers are drawn; phase-2 areas are marked not measured.",
+      refresh: "Refresh", remeasure: "Re-measure sites",
+      kpiAudit: "Measured GEO audits", kpiAuditSub: "Collecting since {since}",
+      kpi30: "Audits, last 30 days", kpi30Sub: "{n} scored · avg {avg}",
+      kpiMcp: "MCP tool calls", kpiMcpSub: "Today {today} · 7 days {w}",
+      kpiConv: "GEO inquiries", kpiConvSub: "{n} in 30 days · {ratio}% of audits",
+      pAudit: "Measured GEO audits", pMcp: "MCP tool calls", pConv: "GEO to inquiry conversion",
+      pSites: "Own-site GEO status", pPhase2: "Phase 2 (not measured)",
+      typeStore: "Store", typeCompany: "Company", typeExpert: "Expert",
+      thTime: "Time", thQuery: "Domain · input", thType: "Type", thScore: "Score", thGrade: "Grade", thSource: "Source",
+      thTool: "Tool", thCount: "Calls", thOk: "OK", thFail: "Fail", thAvg: "Avg ms", thStatus: "Status",
+      thCompany: "Company", thPlan: "Plan", thSite: "Site", thLlms: "llms.txt", thFresh: "Freshness",
+      thCrawler: "AI crawlers", thSitemap: "sitemap", thHttp: "HTTP",
+      sourceWeb: "Web audit", sourceMcp: "MCP",
+      measuredAt: "Measured at", cached: "10-minute cache",
+      fresh: "fresh", aging: "aging", stale: "stale", unknown: "no timestamp", missing: "missing",
+      stCollecting: "collecting", stNotCollected: "not collecting yet", stNotConfigured: "not configured", stError: "error",
+      emptyRecent: "No records yet — they accumulate as audits and calls happen.",
+      emptyTable: "No records",
+      sitesSummary: "{reach} of {total} reachable · llms.txt {llms}/{total} · avg score {avg}",
+      phase2Note: "Planned for phase 2 (not measured) — these are not figures on this screen.",
+      loading: "Loading…",
+      notMeasured: "not measured",
+      na: "—",
+    },
+  };
+  const GEO_TYPE_LABEL = { store: "typeStore", company: "typeCompany", expert: "typeExpert" };
+
+  function gl(key) {
+    const dict = GEO_L[state.geo.lang] || GEO_L.ko;
+    return Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (GEO_L.ko[key] || key);
+  }
+  function gfmt(template, vars) {
+    return String(template).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? gl("na") : String(vars[k])));
+  }
+  function geoStateBadge(stateName) {
+    const map = { collecting: ["executed", gl("stCollecting")], not_collected: ["awaiting_approval", gl("stNotCollected")], not_configured: ["closed", gl("stNotConfigured")], error: ["rejected", gl("stError")] };
+    const pair = map[stateName] || ["closed", stateName || gl("na")];
+    return badge(pair[0], pair[1]);
+  }
+  function geoGradeBadge(grade) {
+    if (!grade) return '<span class="grade na">—</span>';
+    return '<span class="grade ' + esc(grade) + '">' + esc(grade) + '</span>';
+  }
+  function geoScoreCell(score, grade) {
+    if (typeof score !== "number") return '<span class="muted">—</span>' + (grade ? " " + geoGradeBadge(grade) : "");
+    const bar = '<span class="geo-bar grade-' + esc(String(grade || "").toLowerCase()) + '" style="display:inline-block;width:56px;vertical-align:middle"><i style="width:' + Math.max(0, Math.min(100, score)) + '%"></i></span>';
+    return '<span class="score-cell">' + num(score) + geoGradeBadge(grade) + bar + '</span>';
+  }
+  function geoFreshness(fresh) {
+    if (!fresh) return '<span class="muted">—</span>';
+    const tone = fresh.status === "fresh" ? "executed" : fresh.status === "missing" ? "rejected" : "awaiting_approval";
+    const label = gl(fresh.status) || fresh.status;
+    const extra = fresh.age_days === null || fresh.age_days === undefined ? "" : ' <span class="tiny muted">' + esc(fresh.age_days) + (state.geo.lang === "en" ? "d" : "일") + '</span>';
+    return badge(tone, label) + extra;
+  }
+  function geoNote(note, tone) {
+    const text = state.geo.lang === "en" ? (note.en || note.ko) : (note.ko || note.en);
+    if (!text) return "";
+    return '<p class="geo-note' + (tone ? " " + tone : "") + '">' + esc(text) + '</p>';
+  }
+
+  function geoBars(items, { labelKey, valueKey, max, cls } = {}) {
+    const rows = Array.isArray(items) ? items : [];
+    const top = Math.max(1, ...rows.map((r) => Number(r[valueKey]) || 0));
+    return '<div class="geo-rows">' + rows.map((r) => {
+      const v = Number(r[valueKey]) || 0;
+      return '<div class="geo-row"><span>' + esc(labelKey ? r[labelKey] : r) + '</span><span class="tiny muted">' + num(v) + '</span>' +
+        '<span class="geo-bar ' + esc(cls || "") + '"><i style="width:' + Math.round((v / top) * 100) + '%"></i></span></div>';
+    }).join("") + '</div>';
+  }
+
+  async function loadGeo(force) {
+    if (state.geo.loading) return;
+    state.geo.loading = true;
+    try {
+      const data = await api("/v1/admin/trace/geo" + (force ? "?refresh=1" : ""));
+      state.geo.data = data;
+      state.geo.error = null;
+      renderGeo();
+    } finally {
+      state.geo.loading = false;
+    }
+  }
+
+  function renderGeo() {
+    const el = $("#geoBody");
+    if (!el) return;
+    const d = state.geo.data;
+    $("#geoTitle").textContent = state.geo.lang === "en" ? "TRACE · GEO control" : "TRACE · GEO 경영관리";
+    $("#geoLead").textContent = gl("lead");
+    $("#geoRefresh").textContent = gl("refresh");
+    $("#geoRemeasure").textContent = gl("remeasure");
+    if (!d) {
+      el.innerHTML = '<div class="panel"><div class="panel-body"><div class="empty"><b>' + esc(gl("loading")) + '</b><span>GET /v1/admin/trace/geo</span></div></div></div>';
+      return;
+    }
+
+    const a = d.audits || {};
+    const m = d.mcp || {};
+    const c = d.conversion || {};
+    const s = d.sites || {};
+    const p2 = d.phase2 || {};
+    const en = state.geo.lang === "en";
+
+    const kpi = (k, v, sub, tone) => '<div class="geo-kpi"><div class="k">' + esc(k) + '</div><div class="v"' + (tone ? ' style="color:' + tone + '"' : '') + '>' + v + '</div><div class="s">' + sub + '</div></div>';
+
+    const auditsKpi = [
+      kpi(gl("kpiAudit"), num(a.total), esc(gfmt(gl("kpiAuditSub"), { since: a.collecting_since ? fmtDay(a.collecting_since) : gl("na") }))),
+      kpi(gl("kpi30"), num(a.last_30d), esc(gfmt(gl("kpi30Sub"), { n: a.measured_30d || 0, avg: a.score_avg_30d === null || a.score_avg_30d === undefined ? gl("na") : a.score_avg_30d }))),
+      kpi(gl("kpiMcp"), num(m.total), esc(gfmt(gl("kpiMcpSub"), { today: m.today, w: m.last_7d }))),
+      kpi(gl("kpiConv"), num(c.geo_inquiries_total), esc(gfmt(gl("kpiConvSub"), { n: c.last_30d, ratio: c.conversion_ratio_30d_pct === null || c.conversion_ratio_30d_pct === undefined ? gl("na") : c.conversion_ratio_30d_pct }))),
+    ].join("");
+
+    // 1) GEO 진단
+    const typeRows = (a.by_type || []).map((t) => ({ label: gl(GEO_TYPE_LABEL[t.type] || "na"), count: t.count }));
+    const gradeRows = (a.by_grade || []).map((g) => ({ label: g.grade, count: g.count }));
+    const recentAudits = (a.recent || []).length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thQuery")) + '</th><th class="hide-sm">' + esc(gl("thType")) + '</th><th>' + esc(gl("thScore")) + '</th><th class="hide-sm">' + esc(gl("thSource")) + '</th></tr></thead><tbody>' +
+        a.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(fmtTime(r.at)) + '</td><td>' + esc(r.domain || r.query || "—") + '</td><td class="hide-sm">' + esc(gl(GEO_TYPE_LABEL[r.business_type] || "na")) + '</td><td>' + geoScoreCell(r.score, r.grade) + '</td><td class="hide-sm">' + esc(r.source === "mcp" ? gl("sourceMcp") : gl("sourceWeb")) + '</td></tr>').join("") + '</tbody></table></div>'
+      : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pAudit")) + '</span></div>';
+
+    // 2) MCP
+    const toolRows = (m.by_tool || []).length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(gl("thTool")) + '</th><th>' + esc(gl("thCount")) + '</th><th>' + esc(gl("thOk")) + '</th><th class="hide-sm">' + esc(gl("thFail")) + '</th><th class="hide-sm">' + esc(gl("thAvg")) + '</th></tr></thead><tbody>' +
+        m.by_tool.map((t) => '<tr><td class="mono tiny">' + esc(t.tool) + '</td><td>' + num(t.count) + '</td><td>' + num(t.ok) + '</td><td class="hide-sm">' + num(t.fail) + '</td><td class="hide-sm">' + (t.avg_ms === null || t.avg_ms === undefined ? "—" : num(t.avg_ms)) + '</td></tr>').join("") + '</tbody></table></div>'
+      : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pMcp")) + '</span></div>';
+
+    // 3) 전환
+    const planRows = (c.by_plan || []).length
+      ? '<div class="geo-rows">' + c.by_plan.map((p) => '<div class="geo-row"><span>' + esc(p.plan) + '</span><span class="tiny muted">' + num(p.count) + '</span></div>').join("") + '</div>'
+      : '<p class="tiny muted" style="margin:0">' + esc(gl("emptyTable")) + '</p>';
+    const convRecent = (c.recent || []).length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(gl("thTime")) + '</th><th>' + esc(gl("thCompany")) + '</th><th>' + esc(gl("thPlan")) + '</th><th class="hide-sm">' + esc(gl("thStatus")) + '</th></tr></thead><tbody>' +
+        c.recent.map((r) => '<tr><td class="tiny muted" style="white-space:nowrap">' + esc(fmtTime(r.at)) + '</td><td>' + esc(r.company || "—") + '</td><td>' + esc(r.plan || "—") + '</td><td class="hide-sm">' + badge(INQ_STATUS_LABEL[r.status] ? r.status : "new", INQ_STATUS_LABEL[r.status] || r.status || "—") + '</td></tr>').join("") + '</tbody></table></div>'
+      : '<div class="empty"><b>' + esc(gl("emptyRecent")) + '</b><span>' + esc(gl("pConv")) + '</span></div>';
+
+    // 4) 자사 사이트
+    const siteRows = (s.items || []).length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(gl("thSite")) + '</th><th>' + esc(gl("thScore")) + '</th><th>' + esc(gl("thLlms")) + '</th><th class="hide-sm">' + esc(gl("thFresh")) + '</th><th class="hide-sm">' + esc(gl("thCrawler")) + '</th><th class="hide-sm">' + esc(gl("thSitemap")) + '</th><th>' + esc(gl("thHttp")) + '</th></tr></thead><tbody>' +
+        s.items.map((it) => {
+          const label = en ? (it.label && it.label.en) || it.host : (it.label && it.label.ko) || it.host;
+          const llmsTxt = it.llms && it.llms.present ? '<b class="tiny">' + esc(it.llms.title || "llms.txt") + '</b> <span class="tiny muted">' + num(it.llms.bytes) + 'B</span>' : badge("rejected", gl("missing"));
+          return '<tr><td><a href="' + esc(it.url) + '" target="_blank" rel="noopener"><b>' + esc(it.host) + '</b></a><div class="tiny muted">' + esc(label) + '</div></td>' +
+            '<td>' + geoScoreCell(it.score, it.grade) + '</td>' +
+            '<td>' + llmsTxt + '</td>' +
+            '<td class="hide-sm">' + geoFreshness(it.freshness) + '</td>' +
+            '<td class="hide-sm">' + (it.robots && it.robots.ai_allowed === null ? '<span class="muted">—</span>' : it.robots && it.robots.ai_allowed ? badge("executed", "OK") : badge("rejected", (it.robots && it.robots.blocked && it.robots.blocked.length ? it.robots.blocked.join(", ") : "blocked"))) + '</td>' +
+            '<td class="hide-sm">' + (it.sitemap && it.sitemap.status === "ok" ? '<span class="tiny">' + num(it.sitemap.url_count || 0) + ' URL</span>' : badge("rejected", gl("missing"))) + '</td>' +
+            '<td>' + (it.http_status ? esc(it.http_status) : '<span class="muted">' + esc(it.error || "—") + '</span>') + '</td></tr>';
+        }).join("") + '</tbody></table></div>'
+      : '<div class="empty"><b>' + esc(gl("emptyTable")) + '</b><span>' + esc(gl("pSites")) + '</span></div>';
+
+    el.innerHTML =
+      '<div class="stats">' + auditsKpi + '</div>' +
+      '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pAudit")) + '</h3><div class="spacer"></div>' + geoStateBadge(a.state) + '</div>' +
+        '<div class="panel-body">' + geoNote(a) +
+          (a.state === "collecting" ? '<div class="geo-grid" style="margin:12px 0"><div class="geo-card"><h4>' + esc(gl("thType")) + '</h4>' + geoBars(typeRows, { labelKey: "label", valueKey: "count" }) + '</div><div class="geo-card"><h4>' + esc(gl("thGrade")) + '</h4>' + geoBars(gradeRows, { labelKey: "label", valueKey: "count" }) + '</div></div>' : '') +
+        '</div><div class="panel-body tight">' + recentAudits + '</div></div>' +
+
+      '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pMcp")) + '</h3><div class="spacer"></div>' + geoStateBadge(m.state) + '</div>' +
+        '<div class="panel-body">' + geoNote(m) + '</div><div class="panel-body tight">' + toolRows + '</div></div>' +
+
+      '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pConv")) + '</h3><div class="spacer"></div>' + geoStateBadge(c.state) + '</div>' +
+        '<div class="panel-body">' + geoNote(c) + '<div class="geo-grid" style="margin-top:12px"><div class="geo-card"><h4>' + esc(gl("thPlan")) + '</h4>' + planRows + '</div><div class="geo-card"><h4>' + esc(gl("thCount")) + '</h4><div class="geo-kpis">' +
+          '<div class="geo-kpi"><div class="k">30d</div><div class="v">' + num(c.last_30d) + '</div></div>' +
+          '<div class="geo-kpi"><div class="k">ratio</div><div class="v">' + (c.conversion_ratio_30d_pct === null || c.conversion_ratio_30d_pct === undefined ? "—" : c.conversion_ratio_30d_pct + "%") + '</div></div>' +
+        '</div></div></div></div><div class="panel-body tight">' + convRecent + '</div></div>' +
+
+      '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pSites")) + '</h3><div class="spacer"></div>' +
+        '<span class="tiny muted">' + esc(gfmt(gl("sitesSummary"), { total: (s.summary && s.summary.total) || 0, reach: (s.summary && s.summary.reachable) || 0, llms: (s.summary && s.summary.llms_ok) || 0, avg: (s.summary && s.summary.avg_score) === null || (s.summary && s.summary.avg_score) === undefined ? gl("na") : s.summary.avg_score })) + '</span>' +
+        '<span class="tiny muted" style="margin-left:10px">' + esc(gl("measuredAt")) + ' ' + esc(fmtTime(s.measured_at)) + (s.cached ? ' · ' + esc(gl("cached")) : '') + '</span></div>' +
+        '<div class="panel-body">' + geoNote(s) + '</div><div class="panel-body tight">' + siteRows + '</div></div>' +
+
+      '<div class="panel"><div class="panel-head"><h3>' + esc(gl("pPhase2")) + '</h3><div class="spacer"></div>' + badge("awaiting_approval", gl("notMeasured")) + '</div>' +
+        '<div class="panel-body"><p class="geo-note warn" style="margin-bottom:10px">' + esc(gl("phase2Note")) + '</p><ul class="geo-list">' +
+        (p2.items || []).map((it) => '<li><b>' + esc(en ? it.en : it.ko) + '</b><span>' + esc(en ? it.detail_en : it.detail_ko) + '</span></li>').join("") + '</ul></div></div>';
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "eco"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "eco"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
+    const langWrap = $("#adminLangWrap");
+    if (langWrap) langWrap.hidden = v !== "geo";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") loadTrace().catch(handleErr);
+    if (v === "geo") loadGeo().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "members") loadMembersView().catch(handleErr);
@@ -4157,6 +4475,14 @@
       });
     });
     $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); toast("새로고침했습니다.", "ok"); });
+    if ($("#geoRefresh")) $("#geoRefresh").addEventListener("click", () => loadGeo().then(() => toast("GEO 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#geoRemeasure")) $("#geoRemeasure").addEventListener("click", () => loadGeo(true).then(() => toast("자사 10곳을 다시 측정했습니다.", "ok")).catch(handleErr));
+    if ($("#adminLang")) $("#adminLang").addEventListener("change", () => {
+      state.geo.lang = $("#adminLang").value === "en" ? "en" : "ko";
+      try { localStorage.setItem("krx.admin.geolang", state.geo.lang); } catch (e) { /* ignore */ }
+      document.documentElement.lang = state.geo.lang;
+      if (state.geo.data) renderGeo();
+    });
     $("#traceTenant").addEventListener("change", async () => { state.traceTenant = $("#traceTenant").value; await loadTrace(); });
     $("#traceLimit").addEventListener("change", async () => { state.traceLimit = Number($("#traceLimit").value) || 30; await loadTrace(); });
   }
@@ -4164,6 +4490,11 @@
   // ── 시작 ────────────────────────────────────────
   async function boot() {
     bind();
+    try {
+      const savedLang = localStorage.getItem("krx.admin.geolang");
+      if (savedLang === "en" || savedLang === "ko") state.geo.lang = savedLang;
+    } catch (e) { /* ignore */ }
+    if ($("#adminLang")) $("#adminLang").value = state.geo.lang;
     const savedApi = sessionStorage.getItem(SS.api);
     state.api = savedApi || DEFAULT_API;
     $("#apiInput").value = state.api;

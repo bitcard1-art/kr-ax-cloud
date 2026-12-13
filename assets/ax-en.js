@@ -403,7 +403,7 @@ window.AX_EN = {
 
   /* related sites · AIDODO ecosystem */
   ecoHead: "Related Sites · AIDODO Ecosystem",
-  ecoLead: "8 sites run by the same team and the same engine.",
+  ecoLead: "10 sites run by the same team and the same engine.",
   /* lineup · enterprise path */
   luKicker: "Product line · How it scales",
   luH: "Prove it in a pilot,<br>then scale into KRSYS enterprise",
@@ -422,7 +422,7 @@ window.AX_EN = {
   lu4p: "Approval and execution record. What the AI asked, decided and was allowed to do, and what a person confirmed, kept as an audit log.",
   lu4w: "Audit · record",
   lu5h: "AI DODO",
-  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the 8 sites B2B, Cloud, BPO, Pay, KAMF, PRO and Showcase, all run on this engine.",
+  lu5p: "AX agent platform. The diagnosis and delivery on aidodo.kr, and the 10 sites AXC, B2B, Cloud, BPO, Pay, KAMF, PRO, Showcase and GEO, all run on this engine.",
   lu5w: "Execution engine",
   luF1t: "4-week pilot · proof",
   luF1d: "One workflow's knowledge base plus 1–2 agents in parallel; a report on items handled, response time and the share a person had to touch",
@@ -480,6 +480,10 @@ window.AX_EN = {
   ecoPayRole: "Non-custodial payment orchestration — Korea and Hong Kong settlement entities",
   ecoKamfName: "KAMF · Store AI Manager",
   ecoKamfRole: "Guest ↔ store — bookings, guidance, proof of visit; the owner's SNS and tax assistant",
+  ecoAxcName: "AXC · AX diagnosis",
+  ecoAxcRole: "One work item as a four-page diagnosis — $149, KRW 400k/800k deep dives, 60-minute class",
+  ecoGeoName: "AIDODO GEO · AI search audit",
+  ecoGeoRole: "Measured audit of what AI can read — llms.txt, JSON-LD and AI Q&A",
 
 
   /* comparison · volume (T02 · T09 · T29) */
@@ -501,7 +505,7 @@ window.AX_EN = {
   cmp4a: "How it starts",
   cmp4b: "A four-week pilot PoC proving one workstream → monthly subscription",
   cmp4c: "A two-week Shadow Run against the current way → monthly outsourcing",
-  cmpFoot: "BPO scope and market rates are on <a href=\"https://bpo.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">bpo.aidodo.kr ↗</a>. Both products run on the same 8 platforms; only the contract differs.",
+  cmpFoot: "BPO scope and market rates are on <a href=\"https://bpo.aidodo.kr/\" target=\"_blank\" rel=\"noopener\">bpo.aidodo.kr ↗</a>. Both products run on the same 10 platforms; only the contract differs.",
   pkPilotBox: "<b>About the pilot PoC — how the difference is handled on conversion.</b> The pilot PoC runs four weeks for KRW 5.0M (VAT excluded). On conversion to a formal engagement, <b>Starter waives the setup fee (KRW 3.0M range) in full</b>, and <b>the difference of about KRW 2.0M is credited against the first one to two months' subscription</b>. <b>Pro credits the setup fee (KRW 5.0M range) in full</b> against the pilot fee. This is the proposal basis before the scope is fixed; all amounts exclude VAT.",
   volTh0: "Monthly volume basis",
   volTh1: "Starter",
@@ -519,12 +523,12 @@ window.AX_EN = {
   tbAria: "Data protection standards",
   shotKicker: "Actual screens",
   shotH: "This is what the customer portal and unified account look like",
-  shotLead: "These are the screens you see before signing up. Approvals, processing and TRACE sit in one place, and the 8 platforms open from one account. The screens shown are a test tenant; no real customer data is published.",
+  shotLead: "These are the screens you see before signing up. Approvals, processing and TRACE sit in one place, and the 10 platforms open from one account. The screens shown are a test tenant; no real customer data is published.",
   shot1t: "Customer portal · approval queue",
   shot1d: "A person approves or rejects what AI submitted, and every decision lands in TRACE.",
   shot1alt: "Customer portal approval queue — pending approvals, today's work and TRACE work counts",
-  shot2t: "Unified account · 8 platforms, one login",
-  shot2d: "Cloud, BPO, B2B, Pay, KAMF, PRO, Showcase and AIDODO all open from one account.",
+  shot2t: "Unified account · 10 platforms, one login",
+  shot2d: "AIDODO, AXC, Cloud, B2B, BPO, Pay, KAMF, PRO, Showcase and GEO all open from one account.",
   shot2alt: "AIDODO unified account login — one sign-up for 8 platforms",
 
   /* form consent (T28) */

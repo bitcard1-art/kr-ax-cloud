@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이용약관 · Terms of Service — AX Cloud (cloud.aidodo.kr)</title>
-<meta name="description" content="AX Cloud (cloud.aidodo.kr) 이용약관 — 운영사 주식회사 케이알시스(KRSYS Inc.), 시행일 2026년 12월 12일. AIDODO 8대 플랫폼 공통 약관·개인정보처리방침.">
+<meta name="description" content="AX Cloud (cloud.aidodo.kr) 이용약관 — 운영사 주식회사 케이알시스(KRSYS Inc.), 시행일 2026년 12월 12일. AIDODO 10대 플랫폼 공통 약관·개인정보처리방침.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://cloud.aidodo.kr/terms.html">
 <meta property="og:title" content="이용약관 · Terms of Service — AX Cloud (cloud.aidodo.kr)">
@@ -46,9 +46,15 @@ dl.biz2 div{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0 0 4px}
 dl.biz2 dt{min-width:8.5em;color:var(--muted)}
 dl.biz2 dd{margin:0;flex:1 1 14em;min-width:0}
 .legal-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:13px;color:var(--muted)}
-.langsw{display:flex;gap:6px;margin-top:14px}
-.langsw button{font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#D7E1EE;cursor:pointer}
-.langsw button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1B1408;font-weight:700}
+/* 언어 선택 — 나열식 버튼 대신 버튼 하나를 누르면 열리는 드롭다운(셀렉트) */
+.langsw-dd{display:inline-flex;align-items:center;margin-top:14px}
+.langsw-select{appearance:none;-webkit-appearance:none;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  padding:6px 30px 6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background-color:transparent;color:#D7E1EE;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23D7E1EE' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.langsw-select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.langsw-select option{color:#1B2432;background:#fff}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 [data-la]{display:none}
 html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:revert}
 @media (max-width:560px){
@@ -65,29 +71,32 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
     <p class="brand"><span class="dot"></span>AIDODO · KRSYS Inc.</p>
     <h1><span data-la="ko">이용약관</span><span data-la="en">Terms of Service</span></h1>
     <p class="meta">
-      <span data-la="ko">시행일 <b>2026년 12월 12일</b> · 운영사 <b>주식회사 케이알시스</b> · 적용 대상 AIDODO 8대 플랫폼</span>
-      <span data-la="en">Effective <b>12 December 2026</b> · Operated by <b>KRSYS Inc.</b> · Applies to the eight AIDODO platforms</span>
+      <span data-la="ko">시행일 <b>2026년 12월 12일</b> · 운영사 <b>주식회사 케이알시스</b> · 적용 대상 AIDODO 10대 플랫폼</span>
+      <span data-la="en">Effective <b>12 December 2026</b> · Operated by <b>KRSYS Inc.</b> · Applies to the ten AIDODO platforms</span>
     </p>
     <nav class="legal-nav" aria-label="Legal documents">
       <a href="/terms.html" aria-current="page"><span data-la="ko">이용약관</span><span data-la="en">Terms of Service</span></a>
       <a href="/privacy.html"><span data-la="ko">개인정보처리방침</span><span data-la="en">Privacy Policy</span></a>
     </nav>
-    <div class="langsw" role="group" aria-label="Language / 언어">
-      <button type="button" data-l="ko" aria-pressed="true">한국어</button>
-      <button type="button" data-l="en" aria-pressed="false">English</button>
-    </div>
+    <label class="langsw-dd">
+      <span class="sr">Language / 언어</span>
+      <select id="legalLang" class="langsw-select" aria-label="Language / 언어">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+      </select>
+    </label>
   </div>
 </header>
 <main>
   <div class="wrap">
     <article class="doc">
-<p class="notice"><span data-la="ko"><b>요약.</b> 이 약관은 케이알시스가 운영하는 AIDODO 8대 플랫폼의 이용 조건을 정합니다. AI가 만든 결과는 참고 자료이며 최종 판단은 이용자에게 있습니다. 결제·환불·중개·컨설팅의 경계는 사이트별 조항에 적었습니다.</span><span data-la="en"><b>In short.</b> These terms govern use of the eight AIDODO platforms operated by KRSYS Inc. AI output is reference material; the final decision is the user's. The boundaries of payment, refunds, brokerage and consulting are set out per site below.</span></p>
+<p class="notice"><span data-la="ko"><b>요약.</b> 이 약관은 케이알시스가 운영하는 AIDODO 10대 플랫폼의 이용 조건을 정합니다. AI가 만든 결과는 참고 자료이며 최종 판단은 이용자에게 있습니다. 결제·환불·중개·컨설팅의 경계는 사이트별 조항에 적었습니다.</span><span data-la="en"><b>In short.</b> These terms govern use of the ten AIDODO platforms operated by KRSYS Inc. AI output is reference material; the final decision is the user's. The boundaries of payment, refunds, brokerage and consulting are set out per site below.</span></p>
 <h2><span data-la="ko">제1조 (목적)</span><span data-la="en">Article 1 (Purpose)</span></h2>
-<p data-la="ko">본 약관은 주식회사 케이알시스(KRSYS Inc.)가 운영하는 AIDODO 8대 플랫폼(이하 "서비스")의 이용과 관련하여 회사와 이용자 간의 권리·의무, 이용조건 및 절차를 정하는 것을 목적으로 합니다.</p>
-<p data-la="en">These terms set out the rights and obligations between KRSYS Inc. (the "Company") and users, and the conditions and procedures for using the eight AIDODO platforms (the "Service").</p>
+<p data-la="ko">본 약관은 주식회사 케이알시스(KRSYS Inc.)가 운영하는 AIDODO 10대 플랫폼(이하 "서비스")의 이용과 관련하여 회사와 이용자 간의 권리·의무, 이용조건 및 절차를 정하는 것을 목적으로 합니다.</p>
+<p data-la="en">These terms set out the rights and obligations between KRSYS Inc. (the "Company") and users, and the conditions and procedures for using the ten AIDODO platforms (the "Service").</p>
 <h2><span data-la="ko">제2조 (정의)</span><span data-la="en">Article 2 (Definitions)</span></h2>
-<ul data-la="ko"><li>"서비스"란 회사가 운영하는 AIDODO 8대 플랫폼과 그 각각의 웹 페이지·화면·문서·설문·상담 기능을 말합니다.</li><li>"이용자"란 본 약관에 따라 서비스를 이용하는 개인·기업·기관 및 그 AI 비서(에이전트)를 말합니다.</li><li>"산출물"이란 서비스가 생성·전달하는 진단서·보고서·정리 결과·상담 내용·번역·요약 등 일체의 결과물을 말합니다.</li><li>"문의"란 이용자가 폼·이메일·판크(PANC) AI 명함을 통해 접수한 상담·견적·도입 요청을 말합니다.</li></ul>
-<ul data-la="en"><li>The "Service" means the eight AIDODO platforms and their pages, screens, documents, questionnaires and consultation features.</li><li>A "user" means an individual, company or institution using the Service, and their AI assistant or agent.</li><li>An "output" means any result the Service creates or delivers: diagnostic reports, briefs, sorted records, consultation content, translations and summaries.</li><li>An "inquiry" means a consultation, quotation or adoption request submitted through a form, e-mail or the PANC AI card.</li></ul>
+<ul data-la="ko"><li>"서비스"란 회사가 운영하는 AIDODO 10대 플랫폼과 그 각각의 웹 페이지·화면·문서·설문·상담 기능을 말합니다.</li><li>"이용자"란 본 약관에 따라 서비스를 이용하는 개인·기업·기관 및 그 AI 비서(에이전트)를 말합니다.</li><li>"산출물"이란 서비스가 생성·전달하는 진단서·보고서·정리 결과·상담 내용·번역·요약 등 일체의 결과물을 말합니다.</li><li>"문의"란 이용자가 폼·이메일·판크(PANC) AI 명함을 통해 접수한 상담·견적·도입 요청을 말합니다.</li></ul>
+<ul data-la="en"><li>The "Service" means the ten AIDODO platforms and their pages, screens, documents, questionnaires and consultation features.</li><li>A "user" means an individual, company or institution using the Service, and their AI assistant or agent.</li><li>An "output" means any result the Service creates or delivers: diagnostic reports, briefs, sorted records, consultation content, translations and summaries.</li><li>An "inquiry" means a consultation, quotation or adoption request submitted through a form, e-mail or the PANC AI card.</li></ul>
 <h2><span data-la="ko">제3조 (약관의 효력 및 변경)</span><span data-la="en">Article 3 (Effect and amendment)</span></h2>
 <p data-la="ko">① 본 약관은 서비스 화면에 게시함으로써 효력이 발생합니다. ② 회사는 관련 법령을 위배하지 않는 범위에서 약관을 개정할 수 있으며, 개정 시 적용일자와 개정 사유를 명시해 사전에 공지합니다. ③ 개정 약관의 적용일 이후 서비스를 계속 이용하면 개정 내용에 동의한 것으로 봅니다.</p>
 <p data-la="en">① These terms take effect when posted on the Service. ② The Company may amend them within the limits of applicable law, giving notice of the effective date and the reason in advance. ③ Continued use after the effective date of an amendment is taken as consent to it.</p>
@@ -95,10 +104,10 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
 <h3>AX Cloud (cloud.aidodo.kr)</h3>
 <p data-la="ko">cloud.aidodo.kr은 케이알시스의 기업용 AI SaaS(KR OFFICE · PANC · KAMF · TRACE · AI DODO)와 같은 인프라 위에서 제공하는 중소기업용 클라우드 AX SaaS의 소개·도입 창구입니다. 도입 문의 접수, 4주 파일럿 안내, 고객 포털(/portal/)과 계정(/account/) 화면을 운영합니다. 사이트에 표시된 패키지·가격·실증 표기는 도입 범위를 확정하기 전의 제안이며, 실제 도입 범위·요금·일정은 개별 계약으로 확정합니다. 1호 실증 등 표기는 가동 중인 자사 시스템과 설계 단계 모델을 구분해 표시합니다.</p>
 <p data-la="en">cloud.aidodo.kr is the introduction and onboarding channel for a cloud AX SaaS for small and mid-sized companies, delivered on the same infrastructure as KRSYS's enterprise AI SaaS (KR OFFICE · PANC · KAMF · TRACE · AI DODO). It receives adoption inquiries, explains the four-week pilot, and runs the customer portal (/portal/) and account (/account/) screens. Packages, prices and proof labels shown on the site are proposals made before scope is fixed; actual scope, fees and schedule are settled in an individual contract. Proof labels distinguish running in-house systems from design-stage models.</p>
-<p data-la="ko">서비스는 다음 8개 플랫폼으로 이루어지며, 각 플랫폼의 화면·문서에서 안내하는 기능이 그 플랫폼의 서비스 범위입니다.</p>
-<p data-la="en">The Service consists of the eight platforms below; the features described on each platform's pages and documents define that platform's scope.</p>
+<p data-la="ko">서비스는 다음 10개 플랫폼으로 이루어지며, 각 플랫폼의 화면·문서에서 안내하는 기능이 그 플랫폼의 서비스 범위입니다.</p>
+<p data-la="en">The Service consists of the ten platforms below; the features described on each platform's pages and documents define that platform's scope.</p>
 <div class="scroll"><table>
-<caption><span data-la="ko">AIDODO 8대 플랫폼</span><span data-la="en">The eight AIDODO platforms</span></caption>
+<caption><span data-la="ko">AIDODO 10대 플랫폼</span><span data-la="en">The ten AIDODO platforms</span></caption>
 <thead><tr><th>Domain</th><th><span data-la="ko">서비스</span><span data-la="en">Service</span></th></tr></thead>
 <tbody>
 <tr><td>aidodo.kr</td><td><span data-la="ko">AIDODO — AX 경영진단·특강</span><span data-la="en">AIDODO — AX diagnosis and lectures</span></td></tr>
@@ -109,6 +118,8 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
 <tr><td>kamf.aidodo.kr</td><td><span data-la="ko">KAMF — 매장 AI 매니저</span><span data-la="en">KAMF — store AI manager</span></td></tr>
 <tr><td>pro.aidodo.kr</td><td><span data-la="ko">AIDODO PRO — 전문가 PANC 분신 마켓</span><span data-la="en">AIDODO PRO — expert PANC twin market</span></td></tr>
 <tr><td>showcase.aidodo.kr</td><td><span data-la="ko">AIDODO Showcase — 생애·판단 기록</span><span data-la="en">AIDODO Showcase — life and judgement record</span></td></tr>
+<tr><td>axc.aidodo.kr</td><td><span data-la="ko">AXC — AX 경영진단·특강</span><span data-la="en">AXC — AX diagnosis and lectures</span></td></tr>
+<tr><td>geo.aidodo.kr</td><td><span data-la="ko">AIDODO GEO — AI 검색 실측 진단</span><span data-la="en">AIDODO GEO — measured AI search audit</span></td></tr>
 </tbody></table></div>
 <h2><span data-la="ko">제5조 (서비스의 성격과 한계)</span><span data-la="en">Article 5 (Nature and limits)</span></h2>
 <ul data-la="ko"><li>AI가 만든 산출물은 의사결정을 돕기 위한 참고 자료이며, 법률·세무·노무·의료·투자 자문이 아닙니다. 최종 판단과 그 결과에 대한 책임은 이용자에게 있습니다.</li><li>회사는 확인되지 않은 실적·수치·인증을 게재하지 않으며, 시범·프로토타입 단계의 화면과 실제 가동 중인 기능을 구분해 표시합니다.</li><li>해외 거래·수출입·결제와 관련한 표시는 견적·인증·통관·등록·승인의 보증이 아니며, 최종 조건은 계약과 인허가 기관·제조사의 서면 확인으로 확정됩니다.</li><li>회사는 인허가가 필요한 금융·결제·통관 업무를 스스로 수행하지 않고, 해당 인허가를 가진 파트너를 통해 처리합니다.</li></ul>
@@ -148,7 +159,7 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
 <dl class="biz2" id="biz-info"><div><dt><span data-la="ko">운영사</span><span data-la="en">Operator</span></dt><dd><span data-la="ko">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</span><span data-la="en">KRSYS Inc. · CEO Youngdo Lee</span></dd></div><div><dt><span data-la="ko">사업자등록번호</span><span data-la="en">Business registration no.</span></dt><dd>214-87-82859 · <span data-la="ko">통신판매업신고</span><span data-la="en">E-commerce registration</span> 제2014-경기광명-0064호</dd></div><div><dt><span data-la="ko">주소</span><span data-la="en">Address</span></dt><dd><span data-la="ko">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</span><span data-la="en">B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Republic of Korea (Soha-dong, Gwangmyeong Technopark)</span></dd></div><div><dt><span data-la="ko">대표전화</span><span data-la="en">Tel.</span></dt><dd><a href="tel:+82215447668">02-1544-7668</a> · <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></dd></div><div><dt><span data-la="ko">개인정보 보호책임자</span><span data-la="en">Privacy officer</span></dt><dd>이영도 (ydlee@krsys.net · 02-1544-7668)</dd></div></dl>
 <p data-la="ko">부칙 — 본 약관은 2026년 12월 12일부터 시행합니다.</p>
 <p data-la="en">Addendum — These terms take effect on 12 December 2026.</p>      <p class="legal-foot">
-        <span data-la="ko">이 문서는 <a href="https://aidodo.kr/">aidodo.kr</a>을 포함한 AIDODO 8대 플랫폼에 함께 적용됩니다. 함께 보기: <a href="/privacy.html">개인정보처리방침</a> · 문의 <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="tel:+82215447668">02-1544-7668</a></span>
+        <span data-la="ko">이 문서는 <a href="https://aidodo.kr/">aidodo.kr</a>을 포함한 AIDODO 10대 플랫폼에 함께 적용됩니다. 함께 보기: <a href="/privacy.html">개인정보처리방침</a> · 문의 <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="tel:+82215447668">02-1544-7668</a></span>
         <span data-la="en">This document applies to all eight AIDODO platforms including <a href="https://aidodo.kr/">aidodo.kr</a>. See also: <a href="/privacy.html">Privacy Policy</a> · Contact <a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · <a href="tel:+82215447668">02-1544-7668</a></span>
       </p>
     </article>
@@ -162,14 +173,12 @@ html[data-lang="ko"] [data-la="ko"],html[data-lang="en"] [data-la="en"]{display:
   function apply(l){
     document.documentElement.setAttribute('data-lang',l);
     document.documentElement.setAttribute('lang',l);
-    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
-      b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false');
-    });
+    var sel=document.getElementById('legalLang');
+    if(sel) sel.value=l;
     try{localStorage.setItem('aidodo-legal-lang',l);}catch(e){}
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'),function(b){
-    b.addEventListener('click',function(){apply(b.getAttribute('data-l'));});
-  });
+  var legalLang=document.getElementById('legalLang');
+  if(legalLang) legalLang.addEventListener('change',function(){apply(legalLang.value==='en'?'en':'ko');});
   apply(start);
 })();
 </script>

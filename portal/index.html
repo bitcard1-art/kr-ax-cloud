@@ -92,8 +92,13 @@
   .tenant-name{font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
   .pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.12);color:#dbe4f5;white-space:nowrap}
   .lang{display:flex;border:1px solid rgba(255,255,255,.22);border-radius:8px;overflow:hidden}
-  .lang button{background:transparent;border:0;color:#c3cee4;font-size:12px;font-weight:700;padding:5px 9px}
-  .lang button.on{background:#fff;color:var(--navy)}
+  .lang-dd{display:inline-flex;align-items:center;flex:none}
+  .lang-select{appearance:none;-webkit-appearance:none;border:1px solid rgba(255,255,255,.22);border-radius:8px;
+    background:rgba(255,255,255,.06);color:#dbe4f5;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    padding:5px 24px 5px 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%23dbe4f5' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 8px center}
+  .lang-select:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .lang-select option{color:#14203a;background:#fff}
   .icon-btn{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dbe4f5;border-radius:8px;padding:5px 11px;font-size:12.5px;font-weight:600}
   .icon-btn:hover{background:rgba(255,255,255,.08)}
 
@@ -337,7 +342,7 @@
     .tenant-name{max-width:120px}
     .pill{display:none}
     .icon-btn{white-space:nowrap;flex:none}
-    .lang{flex:none}
+    .lang-dd{flex:none}
     nav.side{scrollbar-width:none}
     nav.side::-webkit-scrollbar{height:0;display:none}
     .shell{padding:16px 14px 40px}
@@ -439,10 +444,13 @@
       <div class="tenant-box">
         <span class="pill" id="planPill">—</span>
         <span class="tenant-name" id="tenantName">—</span>
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" data-lang="ko" class="on">KO</button>
-          <button type="button" data-lang="en">EN</button>
-        </div>
+        <label class="lang-dd">
+          <span class="sr">Language</span>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="ko">KO · 한국어</option>
+            <option value="en">EN · English</option>
+          </select>
+        </label>
         <div id="aidodoAccount" data-aidodo-account data-site="cloud" data-theme="light"></div>
         <button class="icon-btn" id="logoutBtn" type="button" data-i18n="logout">로그아웃</button>
       </div>
@@ -2497,7 +2505,8 @@
       const val = t(el.dataset.i18nPh);
       if (val) el.setAttribute("placeholder", val);
     });
-    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    const langSelectEl = $("#langSelect");
+    if (langSelectEl) langSelectEl.value = lang;
     if (state.me) {
       // 언어가 바뀌면 JS 로 만든 <option> 들도 다시 만든다
       ["#traceAction", "#moduleFilter"].forEach((sel) => {
@@ -2588,7 +2597,11 @@
     setView(view);
     if (view === "inbox") renderInbox();
   }));
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  const langSelect = $("#langSelect");
+  if (langSelect) {
+    langSelect.value = state.lang;
+    langSelect.addEventListener("change", () => applyLang(langSelect.value === "en" ? "en" : "ko"));
+  }
   $("#dashRefresh").addEventListener("click", async () => {
     try { await loadMe(); await loadWork(); toast(t("refreshed")); } catch (err) { pageAlert(err.message); }
   });
