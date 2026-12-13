@@ -1,6 +1,15 @@
 # AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
 
+## 서비스명 표기 변경 — 국가 접두(KR) 제거 (2026-12-13)
+
+- 화면·메타·i18n·llms.txt·약관/방침·OG 이미지의 서비스명을 **`AX Cloud`** 로 통일했다. 국가 접두는 이름에서 빼고, 권역 설명(국내·해외 중소기업)은 본문에 그대로 둔다.
+- 바꾼 것: `index.html`(title·og·JSON-LD·브랜드·히어로·섹션 리드·패키지표·에코카드·푸터), `portal/`·`admin/`·`account/`·`404.html`·`terms.html`·`privacy.html`, `assets/ax-en.js`(영문 사전)·`assets/ax.js`(문의 payload `vertical`)·`assets/ax.css`(주석), `llms.txt`, `robots.txt`, `README.md`, `make_og.py` → `assets/og-ax.jpg` 재생성, `sitemap.xml` lastmod.
+- 유지한 것: 도메인(`cloud.aidodo.kr`)·경로·앵커·CSS 클래스·localStorage 키·API 엔드포인트(`/api/rfq`, `/v1/platform`)·플랫폼 키(`cloud`)·브랜드 마크(`AX`). 문의 payload `vertical` 값만 `AX Cloud SaaS` 로 바뀌었고, 그 값을 키로 쓰는 백엔드 로직은 없다(표시용 라벨).
+- 검증(라이브, Playwright): `/`·`/portal/`·`/account/` — 1440×900·390×844, KO/EN, 콘솔 에러 0, 문서 가로 넘침 0px, 본문·meta·shadow DOM 내 이전 표기 0건. 스크린샷 `screenshots/brand-kr-removed/`, 스크립트 `verify_brand_live.py`.
+- 남은 것(별도 저장소): `b2b-aidodo-api` 의 MCP 카탈로그·계정 플랫폼 라벨(`src/mcp-server/data/*`, `src/account.js`, `src/salesCatalog.js`)은 아직 이전 표기를 쓴다. 다음 백엔드 배포 때 함께 정리.
+
+
 ## 미주 QA quick-win 일괄 반영 — T02·T03·T04·T06·T09·T10·T14·T27·T28·T29·T36 (2026-12-13)
 
 - **T02 비교표**: 도입 패키지 섹션 위에 「Cloud와 BPO, 무엇이 다른가요?」 4행표(누가 운영하나 / 잘 맞는 경우 / 비용 형태 / 시작 방법 — Cloud 4주 파일럿 PoC vs BPO 2주 파일럿·Shadow Run) 추가. `bpo.aidodo.kr` 링크 병기.
