@@ -1121,6 +1121,7 @@
     const headers = { Accept: "application/json" };
     const k = key !== undefined ? key : state.key;
     if (k) headers["X-Admin-Key"] = k;
+    else if (state.bearerToken) headers["Authorization"] = "Bearer " + state.bearerToken;
     if (body !== undefined) headers["Content-Type"] = "application/json";
     let res;
     try {
@@ -1211,17 +1212,52 @@
     }
   }
 
-  // ── 통합 로그인(SSO) 관리자 진입 — 키 없이 쿠키로 들어간다 ──
-  async function ssoAdminSession() {
+  // ── 통합 로그인(SSO) 관리자 진입 — 쿠키 또는 같은 출처 localStorage(aidodo.sso.session) ──
+  function readLocalSsoSession() {
     try {
-      const r = await fetch(state.api.replace(/\/$/, "") + "/v1/account/session?probe=1", {
+      const raw = localStorage.getItem("aidodo.sso.session");
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.access_token ? parsed : null;
+    } catch { return null; }
+  }
+
+  async function ssoAdminSession() {
+    const base = state.api.replace(/\/$/, "");
+    try {
+      const r = await fetch(base + "/v1/account/session?probe=1", {
         credentials: "include", cache: "no-store",
       });
-      if (!r.ok) return null;
-      const d = await r.json().catch(() => null);
-      if (!d || !d.authenticated || !d.user || !d.user.isAdmin) return null;
-      return d.user;
-    } catch { return null; }
+      if (r.ok) {
+        const d = await r.json().catch(() => null);
+        if (d && d.authenticated && d.user && d.user.isAdmin) return d.user;
+      }
+    } catch { /* fall through to localStorage */ }
+
+    const local = readLocalSsoSession();
+    if (!local || !local.access_token) return null;
+    try {
+      const r = await fetch(base + "/v1/auth/session", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + local.access_token,
+        },
+        body: JSON.stringify({
+          refresh_token: local.refresh_token || "",
+          site: location.host,
+        }),
+      });
+      if (r.ok) {
+        const d = await r.json().catch(() => null);
+        if (d && d.authenticated && d.user && d.user.isAdmin) {
+          state.bearerToken = local.access_token;
+          return d.user;
+        }
+      }
+    } catch { /* ignore */ }
+    return null;
   }
 
   async function refreshSsoBox() {
@@ -1265,6 +1301,7 @@
     state.key = "";
     state.mode = "";
     state.adminEmail = "";
+    state.bearerToken = "";
     sessionStorage.removeItem(SS.key);
     state.overview = null;
     state.tenants = [];
@@ -3705,9 +3742,9 @@
     state.api = savedApi || DEFAULT_API;
     $("#apiInput").value = state.api;
     if (!savedApi) {
-      // 기본 API(api.aidodo.kr)가 못 살아 있으면 예비 주소로 — 이때는 SSO 쿠키 진입만 숨어지고 키 입력은 그대로 된다.
+      // 기본 API(api.aidodo.kr) 콜드스타트를 고려해 12초 대기 — 쿠키 기반 SSO 유지를 위해 가능하면 기본 API를 쓴다.
       try {
-        const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(6000) : undefined;
+        const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined;
         const r = await fetch(state.api.replace(/\/$/, "") + "/health", { cache: "no-store", signal });
         if (!r.ok) state.api = FALLBACK_API;
       } catch { state.api = FALLBACK_API; }
