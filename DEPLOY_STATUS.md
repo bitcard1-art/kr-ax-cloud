@@ -1,3 +1,14 @@
+## 2026-12-13 — 고객센터 · 예외 승인 (CS) 뷰 + KAMF 사장님 진입점 + AI 챗봇 위젯 (관리자·계정·cloud 홈)
+
+| 항목 | 내용 |
+|---|---|
+| CS 뷰 | `admin/` 좌측 「고객센터 · 예외 승인 (CS)」 — `GET /v1/admin/cs/summary` 로 10개 프로젝트 집계·분류·에이전트·최근 상담, 대표 최종 승인 큐(승인/처리 완료/진행/메모). KO/EN 드롭다운은 GEO 뷰와 공유 |
+| 예외 게이트 | `POST /v1/admin/cs/:id/decision` — 승인 시 `approved`·`needs_owner_approval=false`, 완료 시 `done`. 라이브 실측: needs_owner_approval → approved → done, nav 배지 1→0 |
+| KAMF 사장님 | 사이드바 하단 `KAMF 사장님 ↗`(`kamf.aidodo.kr/?mode=owner`) + 동의 매장·AI 응답 수(`/v1/kamf/stats`) / 계정 화면 관리자 바로가기에 `KAMF 사장님 관리 열기` 카드(내 매장 AI 연결·예약·동의) |
+| 위젯 | `cloud.aidodo.kr` 홈에 `<script src="https://cs.aidodo.kr/widget.js" data-site="cloud" defer>` 1줄 — 우측 하단 AI 상담 버튼·팝업 채팅·상담 접수 |
+| 검증 | 관리자 1440/390 KO·EN 콘솔 오류 0, 문서 가로 넘침 0, API 200. 위젯 cloud 라이브 챗 200·접수 201, 390 패널 374px·하단 8px |
+| 스크린샷 | `work/cs-aidodo/.qa/30~33-admin-cs-*.png`, `c01~c06-cloud-*.png` |
+
 # AX Cloud 공식 홈페이지 — 구축·배포 기록 (2026-12-11)
 
 ## TRACE · GEO 경영관리 뷰 + 생태계 10곳 표기 + 언어 선택 드롭다운 (2026-12-13, 커밋 9e4035f→0c14465)
