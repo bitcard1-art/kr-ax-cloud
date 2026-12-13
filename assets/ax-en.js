@@ -318,7 +318,7 @@ window.AX_EN = {
   calcCostK: "Total annual cost per person",
   calcCostUnit: "× KRW 10,000",
   calcCostHint: "Salary, insurance and benefits combined. Default KRW 35M.",
-  calcRecoTag: "Recommended",
+  calcRecoTag: "Top pick",
   calcMonthK: "Monthly",
   calcYearK: "Year",
   calcRecoK: "Recommended plan",
