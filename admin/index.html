@@ -3103,6 +3103,12 @@
     if (!text) return "—";
     return String(text).replace(/\s*\(.*$/, "").slice(0, 22);
   }
+  function hfEstParts(text) {
+    if (!text) return { v: "—", s: "" };
+    const m = String(text).match(/^(.*?)\s*\((.*)\)\s*(.*)$/);
+    if (!m) return { v: String(text).slice(0, 40), s: "" };
+    return { v: m[1], s: m[2] + (m[3] ? " · " + m[3] : "") };
+  }
 
   function renderHandoff() {
     const board = $("#hfBoard");
@@ -3199,7 +3205,7 @@
 
     const termRows = HF_TERMS.map(function (t) {
       const v = e.terms[t.key];
-      return '<div class="hf-term"><span class="t">' + esc(t.label) + '</span><span class="v">' + esc(t.key === "schedule" ? (o.stage === "접수" ? "시작일 미정" : "협의 중") : t.key === "security" ? "확인서·마스킹" : "형태·기간") + "</span>" +
+      return '<div class="hf-term"><span class="t">' + esc(t.label) + '</span><span class="v">' + esc(t.key === "schedule" ? "시작일·파일럿" : t.key === "security" ? "확인서·마스킹" : "형태·기간") + "</span>" +
         '<button class="hf-cyc ' + (v === "ok" ? "ok" : v === "doing" ? "doing" : "") + '" type="button" data-hf="term" data-id="' + esc(o.id) + '" data-k="' + t.key + '" title="눌러서 미착수 → 조율 중 → 확정">' + esc(HF_TERM_LABEL[v]) + "</button></div>";
     }).join("");
 
@@ -3217,7 +3223,7 @@
       '<p class="hf-note">미확보 항목은 bpo 접수 화면의 [요청 문구 복사]로 담당자에게 그대로 보낼 수 있습니다.</p></div>' +
 
       '<div><h4>가견적 · 사업성</h4>' +
-      '<div class="hf-est"><div class="v" style="font-size:'+ (hfMoneyText(e).length > 12 ? "15px" : "19px") + '">' + esc(hfMoneyText(e)) + '</div><div class="s">' + (e.score ? "사업성 " + esc(e.score) : "사업성 점수 미기재") + " · 원가·할인은 대표 승인 사항</div></div>" +
+      '<div class="hf-est"><div class="v" style="font-size:' + (hfEstParts(hfMoneyText(e)).v.length > 14 ? "15px" : "19px") + '">' + esc(hfEstParts(hfMoneyText(e)).v) + '</div><div class="s">' + esc(hfEstParts(hfMoneyText(e)).s) + '</div><div class="s">' + (e.score ? "사업성 " + esc(e.score) : "사업성 점수 미기재") + " · 원가·할인은 대표 승인 사항</div></div>" +
       '<ul class="hf-risks">' + (risks.length ? risks.map(function (r) { return '<li class="' + (r.hi ? "hi" : "") + '"><b>' + esc(r.t) + "</b> — " + esc(r.m) + "</li>"; }).join("") : '<li>막힌 조건이 없습니다.</li>') + "</ul>" +
       '<p class="hf-note">접수 원문: ' + esc((o.requirement || "—").slice(0, 160)) + ((o.requirement || "").length > 160 ? "…" : "") + "</p></div>" +
 
