@@ -6190,6 +6190,7 @@
             '<div class="mg-w-sub">적재 <b>' + num(x.processed_count) + '</b>건 · 배치 ' + num(x.batches) + '회' +
             (x.last_saved ? ' · 최근 <b>' + esc(String(x.last_saved.name || "").slice(0, 24)) + '</b>' : '') +
             (x.last_saved_at ? ' · ' + esc(mgKst(x.last_saved_at)) : '') +
+            (x.next_run_at ? ' · 다음 ' + esc(mgKst(x.next_run_at)) : '') +
             (x.last_error ? '<br>⚠︎ ' + esc(String(x.last_error).slice(0, 90)) : '') +
             '</div></div>';
         }).join("")
