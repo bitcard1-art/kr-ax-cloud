@@ -1,0 +1,6 @@
+﻿시각,TRACE,출처,업무,범위,사이트,공급가·거래액,통화,수수료율(%),수수료,청구방식,정산예정액,상태,PG,정산명세서,참조
+2026-12-14T02:40:00.000Z,trc_2f8c91ab77,agent_actions,invoice.settled,pay:ledger,pay,2000000,KRW,0.5,10000,별도 인보이스,2000000,에스크로(결제·정산 대기),queue_only,,invoice:INV-2026-1201
+2026-12-14T02:31:00.000Z,trc_77b21c40a3,agent_actions,quote.request,b2b:rfq,b2b,6300,USD,6.0,378,별도 인보이스,6300,에스크로(결제·정산 대기),queue_only,,inquiry:RFQ-20261214-0002
+2026-12-14T02:18:00.000Z,,agent_actions,consult.completed,pro:consult,pro,10000,KRW,15.0,1500,차감,8500,정산 완료,queue_only,STL-20261214-0003,pro_consultation:consult-9f1
+2026-12-14T01:52:00.000Z,trc_5510aa93cd,agent_actions,booking.request,kamf:book,kamf,0,KRW,0,0,별도 인보이스,0,승인 대기,queue_only,,booking:bk_5510
+2026-12-14T01:20:00.000Z,trc_0a2b77e1f4,agent_actions,quote.request,b2b:rfq,b2b,1200000,KRW,6.0,72000,별도 인보이스,1200000,취소,queue_only,,inquiry:RFQ-20261213-0011
