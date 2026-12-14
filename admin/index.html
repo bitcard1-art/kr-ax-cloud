@@ -6248,7 +6248,7 @@
     if (t.entityType) qs.set("entity_type", t.entityType);
     if (t.country) qs.set("country", t.country);
     if (t.q) qs.set("q", t.q);
-    $("#mgTargetList").innerHTML = '<div class="empty"><b>불러오는 중…</b></div>';
+    if (!t.rows.length) $("#mgTargetList").innerHTML = '<div class="empty"><b>불러오는 중…</b></div>';
     const d = await api("/v1/platform/mining/targets?" + qs.toString());
     t.total = d.total;
     t.rows = d.rows || [];
@@ -6279,7 +6279,7 @@
     if (f.hasEmail) qs.set("has_email", "1");
     if (f.hasSns) qs.set("has_sns", "1");
     if (f.q) qs.set("q", f.q);
-    $("#mgLeads").innerHTML = '<div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/leads</span></div>';
+    if (!f.rows.length) $("#mgLeads").innerHTML = '<div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/leads</span></div>';
     const d = await api("/v1/platform/mining/leads?" + qs.toString());
     f.total = d.total;
     f.rows = d.rows || [];
@@ -6524,8 +6524,10 @@
       sel.innerHTML = '<option value="">전체</option>' + cat.map((c) => '<option value="' + esc(c.code) + '">' + esc(c.name) + '</option>').join("");
       sel.dataset.filled = "1";
     }
-    if ((opts && opts.force) || !state.mining.targets.loaded) await loadMiningTargets();
-    await loadMiningLeads();
+    const jobs = [];
+    if ((opts && opts.force) || !state.mining.targets.loaded) jobs.push(loadMiningTargets());
+    jobs.push(loadMiningLeads());
+    await Promise.all(jobs);
   }
 
   // ── 화면 전환 ───────────────────────────────────
