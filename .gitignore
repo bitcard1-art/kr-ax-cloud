@@ -1,2 +1,5 @@
 __pycache__/
 screenshots/
+
+# 에이전트 지도 QA fixture (실데이터 — public 저장소에 올리지 않는다)
+qa-fixtures/agentmap/
