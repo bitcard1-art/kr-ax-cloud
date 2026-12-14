@@ -1851,11 +1851,17 @@
     await loadTrace();
     // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
     if (state.view === "overview") {
-      // #cs · #geo 같은 해시는 그 화면으로 바로 연다(고객센터 · 전체 화면 링크).
-      const hv = String(location.hash || "").replace(/^#/, "");
-      if (hv && $("#view-" + hv)) switchView(hv);
-      else switchView("overview");
+      // #cs · #geo · #settlement · #trace-pay 같은 해시는 그 화면으로 바로 연다.
+      switchView(viewFromHash() || "overview");
     }
+  }
+
+  // 해시 별칭 — #settlement · #trace-pay · #paytrace 로 바로 들어와도 본 화면이 열리게 한다.
+  function viewFromHash() {
+    let hv = String(location.hash || "").replace(/^#/, "");
+    if (hv === "settlement" || hv === "settlements-pay") hv = "settlements";
+    if (hv === "trace-pay" || hv === "paytrace" || hv === "tracepay") hv = "trace";
+    return hv && $("#view-" + hv) ? hv : "";
   }
 
   // ── 데이터 ──────────────────────────────────────
@@ -6028,11 +6034,8 @@
     });
     setTimeout(loadKamfSide, 1500);
     window.addEventListener("hashchange", () => {
-      let hv = String(location.hash || "").replace(/^#/, "");
-      // 해시 별칭 — #settlement · #trace-pay · #paytrace 로 바로 들어와도 본 화면이 열리게 한다.
-      if (hv === "settlement" || hv === "settlements-pay") hv = "settlements";
-      if (hv === "trace-pay" || hv === "paytrace" || hv === "tracepay") hv = "trace";
-      if (hv && $("#view-" + hv) && $("#app") && !$("#app").classList.contains("hidden")) switchView(hv);
+      const hv = viewFromHash();
+      if (hv && $("#app") && !$("#app").classList.contains("hidden")) switchView(hv);
     });
     if ($("#adminLang")) $("#adminLang").addEventListener("change", () => {
       state.geo.lang = $("#adminLang").value === "en" ? "en" : "ko";
