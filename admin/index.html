@@ -442,6 +442,39 @@
     .geo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
     .geo-grid{grid-template-columns:1fr}
   }
+
+  /* ── 📊 통합 DB 활용 ────────────────────────────── */
+  .db-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .db-stats .stat .v{font-size:22px}
+  .db-stats .stat .s{line-height:1.45}
+  .db-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .db-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .db-field>span{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
+  .db-field select,.db-field input{min-width:148px;max-width:100%}
+  .db-field.db-q{flex:1 1 230px;min-width:170px}
+  .db-check{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;color:#3b4a66;padding:8px 2px;white-space:nowrap}
+  .db-check input{width:15px;height:15px;accent-color:#2f6fed}
+  .db-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .db-pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:10px 14px;border-top:1px solid var(--line-2);flex-wrap:wrap}
+  .db-pager .btn{padding:7px 11px}
+  .db-name b{font-weight:700;color:#1d2b45}
+  .db-name .sub{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+  .db-mail{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;overflow-wrap:anywhere}
+  .db-mail.verified{color:#0a6a48;font-weight:650}
+  .db-tag{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:5px;font-size:10.5px;font-weight:800;
+    background:var(--ok-soft);color:var(--ok);vertical-align:1px}
+  .db-tag.cand{background:var(--warn-soft);color:var(--warn)}
+  .db-link{font-size:12px;overflow-wrap:anywhere}
+  .db-empty-note{margin:0;padding:10px 12px;border-radius:9px;background:#f4f7fc;border:1px solid var(--line-2);
+    color:#54617a;font-size:12.4px;line-height:1.55}
+  @media (max-width:900px){
+    .db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .db-actions{margin-left:0;width:100%}
+    .db-actions .btn{flex:1 1 auto}
+    .db-field,.db-field select,.db-field input{min-width:0;width:100%}
+    .db-field.db-q{flex:1 1 100%}
+    .db-pager{justify-content:space-between}
+  }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -523,6 +556,7 @@
       <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
+      <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
       <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
       <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
       <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
@@ -932,6 +966,109 @@
         </div>
       </section>
 
+      <!-- 4-b. 📊 통합 DB 활용 -->
+      <section id="view-db" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>📊 통합 DB 활용</h2>
+            <p>수집을 마친 4대 DB 를 여기서 바로 씁니다 — 소상공인 318만(KAMF 라이브) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">소상공인 DB (KAMF) ↗</a>
+            <button class="btn btn-ghost btn-sm" id="dbRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats db-stats" id="dbCards">
+          <div class="stat blue">
+            <div class="k">소상공인 DB</div>
+            <div class="v" id="dbSmbTotal">—</div>
+            <div class="s" id="dbSmbSub">KAMF 매장 디렉토리</div>
+          </div>
+          <div class="stat">
+            <div class="k">전 세계 중소기업</div>
+            <div class="v" id="dbGlobalTotal">—</div>
+            <div class="s" id="dbGlobalSub">이메일 —</div>
+          </div>
+          <div class="stat green">
+            <div class="k">국내 기업</div>
+            <div class="v" id="dbKrTotal">—</div>
+            <div class="s" id="dbKrSub">이메일 —</div>
+          </div>
+          <div class="stat">
+            <div class="k">KOTRA 바이어</div>
+            <div class="v" id="dbBuyerTotal">—</div>
+            <div class="s" id="dbBuyerSub">국가 —</div>
+          </div>
+          <div class="stat">
+            <div class="k">수입 인콰이어리</div>
+            <div class="v" id="dbInqTotal">—</div>
+            <div class="s" id="dbInqSub">유효 —</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>검색 · 필터</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="dbStatsMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <form class="db-filters" id="dbForm" autocomplete="off">
+              <label class="db-field">
+                <span>DB</span>
+                <select class="input" id="dbSource" aria-label="DB 선택">
+                  <option value="global_sme">전 세계 중소기업</option>
+                  <option value="kr_companies">국내 기업</option>
+                  <option value="kotra_buyers">KOTRA 바이어</option>
+                  <option value="kotra_inquiries">수입 인콰이어리</option>
+                </select>
+              </label>
+              <label class="db-field">
+                <span id="dbCountryLabel">국가</span>
+                <select class="input" id="dbCountry" aria-label="국가·지역"><option value="">전체</option></select>
+              </label>
+              <label class="db-field">
+                <span>업종</span>
+                <select class="input" id="dbSector" aria-label="업종"><option value="">전체</option></select>
+              </label>
+              <label class="db-field db-q">
+                <span>키워드</span>
+                <input class="input" id="dbQ" type="search" placeholder="상호 · 품목 · 지역…">
+              </label>
+              <label class="db-check" id="dbEmailWrap">
+                <input type="checkbox" id="dbHasEmail">
+                <span>이메일 있는 기업만</span>
+              </label>
+              <div class="db-actions">
+                <button class="btn btn-primary btn-sm" id="dbSearchBtn" type="submit">검색</button>
+                <button class="btn btn-ghost btn-sm" id="dbReset" type="button">초기화</button>
+                <button class="btn btn-dark btn-sm" id="dbExport" type="button">CSV 다운로드</button>
+              </div>
+            </form>
+            <p class="db-empty-note" id="dbHint" style="margin-top:12px">검색·내보내기는 관리자 인증으로 보호됩니다. 결과는 이메일·웹사이트가 있는 기업부터 먼저 나옵니다.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3 id="dbResultTitle">검색 결과</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="dbResultMeta">—</span>
+          </div>
+          <div class="panel-body tight" id="dbResults">
+            <div class="empty"><b>불러오는 중…</b><span>GET /v1/db/search</span></div>
+          </div>
+          <div class="db-pager">
+            <span class="tiny muted" id="dbPage">—</span>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="dbPrev" type="button">← 이전</button>
+            <button class="btn btn-ghost btn-sm" id="dbNext" type="button">다음 →</button>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. 생태계 -->
       <!-- 5. 회원 · 매출 -->
       <section id="view-members" class="hidden">
@@ -1235,6 +1372,7 @@
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
     pro: { status: "", experts: [], consults: null },
+    db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
     memberOptions: null,
     busy: false,
   };
@@ -4636,11 +4774,262 @@
     }
   }
 
+  // ── 📊 통합 DB 활용 ─────────────────────────────
+  const DB_SOURCE_LABEL = { global_sme: "전 세계 중소기업", kr_companies: "국내 기업", kotra_buyers: "KOTRA 바이어", kotra_inquiries: "수입 인콰이어리" };
+
+  function dbSyncFromForm() {
+    const d = state.db;
+    if ($("#dbSource")) d.source = $("#dbSource").value || d.source;
+    if ($("#dbCountry")) d.country = $("#dbCountry").value || "";
+    if ($("#dbSector")) d.sector = $("#dbSector").value || "";
+    if ($("#dbQ")) d.q = ($("#dbQ").value || "").trim();
+    if ($("#dbHasEmail")) d.hasEmail = $("#dbHasEmail").checked;
+    return d;
+  }
+
+  function dbQuery() {
+    dbSyncFromForm();
+    const d = state.db;
+    const qs = new URLSearchParams({ source: d.source, limit: String(d.limit), offset: String(d.offset) });
+    if (d.q) qs.set("q", d.q);
+    if (d.country) qs.set("country", d.country);
+    if (d.sector) qs.set("sector", d.sector);
+    if (d.hasEmail) qs.set("has_email", "1");
+    return qs.toString();
+  }
+
+  function dbHeaders(accept = "text/csv") {
+    const h = { Accept: accept };
+    if (state.key) h["X-Admin-Key"] = state.key;
+    else if (state.bearerToken) h["Authorization"] = "Bearer " + state.bearerToken;
+    return h;
+  }
+
+  async function dbLoadStats(force = false) {
+    if (state.db.stats && !force) return state.db.stats;
+    const st = await api("/v1/db/stats");
+    state.db.stats = st;
+    const src = st.sources || {};
+    const smb = src.smb || {}, g = src.global_sme || {}, k = src.kr_companies || {}, b = src.kotra_buyers || {}, q = src.kotra_inquiries || {};
+    $("#dbSmbTotal").textContent = num(smb.total);
+    $("#dbSmbSub").textContent = "국내 " + num(smb.domestic) + " · 해외 " + num(smb.overseas) + " (" + num(smb.overseas_cities) + "개 도시)";
+    $("#dbGlobalTotal").textContent = num(g.total);
+    $("#dbGlobalSub").textContent = "이메일 " + num(g.emails) + " · " + num(g.countries) + "개국";
+    $("#dbKrTotal").textContent = num(k.total);
+    $("#dbKrSub").textContent = "이메일 검증 " + num(k.emails_verified) + " · 전체 " + num(k.emails);
+    $("#dbBuyerTotal").textContent = num(b.total);
+    $("#dbBuyerSub").textContent = "국가 " + num(b.countries) + " · 연락처 원본 없음";
+    $("#dbInqTotal").textContent = num(q.total);
+    $("#dbInqSub").textContent = "국가 " + num(q.countries) + (q.latest_valid_to ? " · 최근 만료 " + esc(q.latest_valid_to) : "");
+    const tot = st.totals || {};
+    $("#dbStatsMeta").textContent = "기준 " + fmtTime(st.generated_at) + " · 검색 가능 " + num(tot.searchable) + "건 · 이메일 보유 " + num(tot.with_email);
+    const nav = $("#navDb");
+    if (nav) {
+      const n = Number(tot.searchable || 0);
+      nav.textContent = n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0);
+      nav.className = "count" + (n ? "" : " zero");
+    }
+    return st;
+  }
+
+  function dbFillFilters(f) {
+    $("#dbCountryLabel").textContent = f.country_label || "국가";
+    const cSel = $("#dbCountry");
+    const sSel = $("#dbSector");
+    cSel.innerHTML = '<option value="">전체</option>' + (f.countries || []).map((c) =>
+      '<option value="' + esc(c.value) + '">' + esc(c.label) + ' · ' + num(c.count) + '</option>').join("");
+    sSel.innerHTML = '<option value="">전체</option>' + (f.sectors || []).map((c) =>
+      '<option value="' + esc(c.value) + '">' + esc(c.value) + ' · ' + num(c.count) + '</option>').join("");
+    cSel.value = state.db.country || "";
+    sSel.value = state.db.sector || "";
+    const wrap = $("#dbEmailWrap");
+    const supported = f.email_supported !== false;
+    wrap.style.display = supported ? "" : "none";
+    if (!supported) { $("#dbHasEmail").checked = false; state.db.hasEmail = false; }
+    $("#dbHint").textContent = supported
+      ? "검색·내보내기는 관리자 인증으로 보호됩니다. 결과는 이메일·웹사이트가 있는 기업부터 먼저 나옵니다."
+      : (DB_SOURCE_LABEL[state.db.source] || "이 소스") + " 는 원본에 연락처가 없어 이메일 필터를 쓰지 않습니다. 목록은 영업 후보 추림용이고, 연락처는 홈페이지·LinkedIn 에서 확인합니다.";
+  }
+
+  async function dbLoadFacets(source) {
+    const f = await api("/v1/db/facets?source=" + encodeURIComponent(source));
+    state.db.facets[source] = f;
+    dbFillFilters(f);
+    return f;
+  }
+
+  async function loadDbView({ force = false } = {}) {
+    if (!state.db.stats || force) await dbLoadStats(force);
+    if (!state.db.facets[state.db.source]) await dbLoadFacets(state.db.source);
+    else dbFillFilters(state.db.facets[state.db.source]);
+    await dbSearch();
+  }
+
+  async function dbSearch() {
+    dbSyncFromForm();
+    const d = state.db;
+    if (d.busy) return;
+    d.busy = true;
+    $("#dbResults").innerHTML = '<div class="empty"><b>검색 중…</b><span>GET /v1/db/search</span></div>';
+    try {
+      const r = await api("/v1/db/search?" + dbQuery());
+      d.total = r.total;
+      dbRender(r);
+    } catch (err) {
+      $("#dbResults").innerHTML = '<div class="empty"><b>검색하지 못했습니다</b><span>' + esc(err.message || "API 오류") + '</span></div>';
+      $("#dbResultMeta").textContent = "—";
+      throw err;
+    } finally {
+      d.busy = false;
+    }
+  }
+
+  function dbRender(r) {
+    const d = state.db;
+    const label = DB_SOURCE_LABEL[r.source] || r.source;
+    $("#dbResultTitle").textContent = label + " · " + num(r.total) + "건";
+    const from = r.total ? r.offset + 1 : 0;
+    const to = r.offset + (r.rows ? r.rows.length : 0);
+    $("#dbResultMeta").textContent = (r.took_ms != null ? r.took_ms + "ms · " : "") + (r.email_supported ? "이메일 포함 우선" : "원본에 연락처 없음");
+    $("#dbPage").textContent = r.total ? (num(from) + "–" + num(to) + " / " + num(r.total)) : "0건";
+    $("#dbPrev").disabled = r.offset <= 0;
+    $("#dbNext").disabled = !r.has_more;
+    $("#dbPrev").style.opacity = r.offset <= 0 ? ".45" : "";
+    $("#dbNext").style.opacity = r.has_more ? "" : ".45";
+
+    const rows = r.rows || [];
+    if (!rows.length) {
+      $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요.</span></div>';
+      return;
+    }
+    $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>상호</th><th>국가/지역</th><th>업종</th><th>이메일</th><th>웹사이트</th><th>전화</th></tr></thead><tbody>' +
+      rows.map((row) => {
+        const where = [row.country_name || row.country || "", row.region || ""].filter(Boolean).join(" · ");
+        const mail = row.email
+          ? '<span class="db-mail' + (row.verified === "verified" ? " verified" : "") + '">' + esc(row.email) + '</span>' +
+            (row.verified === "verified" ? '<span class="db-tag">검증</span>' : row.verified === "candidate" ? '<span class="db-tag cand">후보</span>' : "")
+          : '<span class="tiny muted">—</span>';
+        const site = row.website
+          ? '<a class="db-link" href="' + esc(row.website) + '" target="_blank" rel="noopener noreferrer">' + esc(String(row.website).replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 42)) + '</a>'
+          : '<span class="tiny muted">—</span>';
+        return '<tr>' +
+          '<td data-label="상호"><span class="db-name"><b>' + esc(row.name || "—") + '</b>' +
+            (row.note ? '<span class="sub">' + esc(row.note) + '</span>' : "") + '</span></td>' +
+          '<td data-label="국가/지역">' + esc(where || "—") + '</td>' +
+          '<td data-label="업종">' + esc(row.sector || "—") + '</td>' +
+          '<td data-label="이메일">' + mail + '</td>' +
+          '<td data-label="웹사이트">' + site + '</td>' +
+          '<td data-label="전화">' + esc(row.phone || "—") + '</td>' +
+          '</tr>';
+      }).join("") +
+      '</tbody></table></div>';
+  }
+
+  async function dbExport() {
+    dbSyncFromForm();
+    const d = state.db;
+    const btn = $("#dbExport");
+    btn.disabled = true;
+    try {
+      const res = await fetch(state.api.replace(/\/$/, "") + "/v1/db/export.csv?" + dbQuery(), {
+        headers: dbHeaders(), credentials: "include", cache: "no-store",
+      });
+      if (!res.ok) {
+        let detail = "HTTP " + res.status;
+        try { const j = await res.json(); detail = j.detail || j.error || detail; } catch { /* csv 아님 */ }
+        throw new Error(detail);
+      }
+      const blob = await res.blob();
+      const cd = res.headers.get("content-disposition") || "";
+      const m = cd.match(/filename="([^"]+)"/);
+      const name = m ? m[1] : "aidodo-db-" + d.source + ".csv";
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      const shown = Number(res.headers.get("x-db-export-rows") || 0);
+      const total = Number(res.headers.get("x-db-export-total") || shown);
+      const truncated = res.headers.get("x-db-export-truncated") === "1";
+      toast("CSV " + num(shown) + "행 내려받음" + (truncated ? " (전체 " + num(total) + "건 중 5만 행 상한)" : ""), "ok");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function bindDb() {
+    if (!$("#dbForm")) return;
+    $("#dbForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.db.q = ($("#dbQ").value || "").trim();
+      state.db.offset = 0;
+      dbSearch().catch(handleErr);
+    });
+    $("#dbSource").addEventListener("change", () => {
+      state.db.source = $("#dbSource").value;
+      state.db.country = "";
+      state.db.sector = "";
+      state.db.q = ($("#dbQ").value || "").trim();
+      state.db.hasEmail = $("#dbHasEmail").checked;
+      state.db.offset = 0;
+      (async () => {
+        if (!state.db.facets[state.db.source]) await dbLoadFacets(state.db.source);
+        else dbFillFilters(state.db.facets[state.db.source]);
+        await dbSearch();
+      })().catch(handleErr);
+    });
+    $("#dbCountry").addEventListener("change", () => {
+      state.db.country = $("#dbCountry").value;
+      state.db.offset = 0;
+      dbSearch().catch(handleErr);
+    });
+    $("#dbSector").addEventListener("change", () => {
+      state.db.sector = $("#dbSector").value;
+      state.db.offset = 0;
+      dbSearch().catch(handleErr);
+    });
+    $("#dbHasEmail").addEventListener("change", () => {
+      state.db.hasEmail = $("#dbHasEmail").checked;
+      state.db.offset = 0;
+      dbSearch().catch(handleErr);
+    });
+    $("#dbReset").addEventListener("click", () => {
+      state.db.country = "";
+      state.db.sector = "";
+      state.db.q = "";
+      state.db.hasEmail = false;
+      state.db.offset = 0;
+      $("#dbQ").value = "";
+      $("#dbHasEmail").checked = false;
+      $("#dbCountry").value = "";
+      $("#dbSector").value = "";
+      dbSearch().catch(handleErr);
+    });
+    $("#dbRefresh").addEventListener("click", () => {
+      loadDbView({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    });
+    $("#dbExport").addEventListener("click", () => dbExport().catch(handleErr));
+    $("#dbPrev").addEventListener("click", () => {
+      state.db.offset = Math.max(0, state.db.offset - state.db.limit);
+      dbSearch().catch(handleErr);
+    });
+    $("#dbNext").addEventListener("click", () => {
+      if (!$("#dbNext").disabled) {
+        state.db.offset += state.db.limit;
+        dbSearch().catch(handleErr);
+      }
+    });
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
-    ["overview", "inquiries", "tenants", "sales", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "db", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -4652,6 +5041,7 @@
     if (v === "cs") loadCs().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
+    if (v === "db") loadDbView().catch(handleErr);
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
@@ -4661,6 +5051,7 @@
   // ── 이벤트 ──────────────────────────────────────
   function bind() {
     bindSaleAx();
+    bindDb();
     bindPro();
     $("#loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
