@@ -6262,7 +6262,8 @@
             '<span class="who"><b>' + esc((x.country_name ? x.country_name + " · " : "") + (x.city || x.country)) + '</b>' +
               '<span>' + esc((x.categories || []).join(" · ") || "업종 자동 순환") + (x.origin === "seed-medical" ? " · 의료 전문" : x.origin === "manual" ? " · 직접 추가" : "") + '</span></span>' +
             '<span class="meta">' + (x.last_mined_at ? "방문 " + num(x.pass_count) + "회 · " + num(x.saved) + "건<br>" + esc(mgKst(x.last_mined_at)) : '<span style="color:#a2440f;font-weight:700">미방문</span>') +
-              (x.origin === "manual" ? '<br><button class="x" type="button" data-mgdel="' + esc(x.id) + '" title="타깃 삭제">×</button>' : '') +
+              '<br><button class="x" type="button" data-mgedit="' + esc(x.id) + '" title="타깃 편집">편집</button>' +
+              (x.origin === "manual" ? '<button class="x" type="button" data-mgdel="' + esc(x.id) + '" title="타깃 삭제">×</button>' : '') +
             '</span></div>').join("")
       : '<div class="empty"><b>조건에 맞는 타깃이 없습니다</b><span>구분·국가 필터를 넓히거나 「+ 타겟 추가」로 새 타깃을 넣으세요.</span></div>';
   }
@@ -6387,6 +6388,33 @@
     });
   }
 
+  function openMiningTargetEdit(target) {
+    const body =
+      '<p class="mg-note">도시·업종을 고쳐 저장합니다. 업종을 비우면 그 트랙의 업종 풀을 자동 순환합니다.</p>' +
+      '<div class="field"><label for="mgECity">도시</label><input class="input" id="mgECity" type="text" maxlength="80" value="' + esc(target.city || "") + '"></div>' +
+      '<div class="field"><label for="mgECats">업종 (쉼표로 구분)</label><input class="input" id="mgECats" type="text" maxlength="200" value="' + esc((target.categories || []).join(", ")) + '"></div>' +
+      '<div class="field"><label>구분</label><div class="tiny muted">' + esc(MG_TYPE_LABEL[target.entity_type] || target.entity_type) + ' · ' + esc(target.country) + '</div></div>';
+    openModal({
+      title: "타겟 편집",
+      body,
+      foot: '<button class="btn btn-ghost btn-sm" id="mgECancel" type="button">취소</button><button class="btn btn-primary btn-sm" id="mgESave" type="button">저장</button>',
+      onMount: () => {
+        $("#mgECancel").addEventListener("click", closeModal);
+        $("#mgESave").addEventListener("click", async () => {
+          try {
+            await api("/v1/platform/mining/targets/" + encodeURIComponent(target.id), {
+              method: "PATCH",
+              body: { city: $("#mgECity").value.trim(), categories: ($("#mgECats").value || "").split(",").map((v) => v.trim()).filter(Boolean) },
+            });
+            closeModal();
+            toast("타겟을 저장했습니다.", "ok");
+            await loadMiningTargets();
+          } catch (err) { handleErr(err); }
+        });
+      },
+    });
+  }
+
   function bindMining() {
     if (!$("#mgRefresh")) return;
     $("#mgRefresh").addEventListener("click", () => loadMining({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
@@ -6425,6 +6453,12 @@
       }
     });
     $("#mgTargetList").addEventListener("click", async (e) => {
+      const edit = e.target.closest("[data-mgedit]");
+      if (edit) {
+        const row = state.mining.targets.rows.find((x) => x.id === edit.dataset.mgedit);
+        if (row) openMiningTargetEdit(row);
+        return;
+      }
       const del = e.target.closest("[data-mgdel]");
       if (!del) return;
       if (!confirm("이 타깃을 큐에서 뺄까요? 이미 발굴된 리드는 남습니다.")) return;
