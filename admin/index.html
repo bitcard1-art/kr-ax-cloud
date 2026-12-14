@@ -574,6 +574,67 @@
   .hf-note{font-size:11px;color:#7a88a0;line-height:1.55;margin:9px 0 0}
   @media (max-width:1100px){ .hf-board{grid-template-columns:1fr} .hf-d{grid-template-columns:1fr} }
   @media (max-width:640px){ .hf-board{padding:0 12px 12px} .hf-lead{padding:0 12px} .hf-mat{grid-template-columns:1fr} .hf-seg{justify-self:start} }
+
+  /* ── ⛏️ 24시 데이터 발굴 에이전트 ─────────────────────── */
+  .mg-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mg-stats .stat .v{font-size:23px}
+  .mg-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #d9e1ee;background:#fff;color:#41506b}
+  .mg-badge.on{background:#e8f8f0;border-color:#bfe8d3;color:#0a6a48}
+  .mg-badge.off{background:#fdf3ee;border-color:#f3d6c6;color:#a2440f}
+  .mg-badge .dot{width:7px;height:7px;border-radius:50%;background:#8a97ad}
+  .mg-badge.on .dot{background:#12a15f;box-shadow:0 0 0 3px rgba(18,161,95,.16)}
+  .mg-badge.off .dot{background:#e0651a}
+  .mg-worker-badge{font-size:12px;font-weight:800;color:#1e4ba8;background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-left:6px}
+  .mg-inline{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#41506b}
+  .mg-inline .input{width:74px;min-width:0;padding:6px 8px;text-align:center}
+  .mg-workers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .mg-w{border:1px solid #e6e9f0;border-radius:11px;background:#fbfcfe;padding:10px 11px;min-width:0}
+  .mg-w.run{border-color:#cfe0fb;background:#f7faff}
+  .mg-w.err{border-color:#f3d6c6;background:#fdf8f5}
+  .mg-w-top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#26334d}
+  .mg-w-role{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:#eef2f9;color:#41506b}
+  .mg-w-role.smb{background:#eaf3ff;color:#1e4ba8}
+  .mg-w-role.sme{background:#eefaf2;color:#0a6a48}
+  .mg-w-role.public{background:#f6efff;color:#5b2ea8}
+  .mg-w-state{margin-left:auto;font-size:10.5px;font-weight:800;color:#7a88a0}
+  .mg-w.run .mg-w-state{color:#1e4ba8}
+  .mg-w-target{margin-top:5px;font-size:11.5px;color:#33415c;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .mg-w-sub{margin-top:3px;font-size:11px;color:#7a88a0;line-height:1.4;overflow-wrap:anywhere}
+  .mg-w-sub b{color:#1d2b45;font-variant-numeric:tabular-nums}
+  .mg-regions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .mg-region{border:1px solid #e6e9f0;background:#fbfcfe;border-radius:9px;padding:6px 10px;font-size:11.5px;color:#41506b;line-height:1.4}
+  .mg-region b{color:#1d2b45;font-variant-numeric:tabular-nums}
+  .mg-target-list{display:grid;gap:6px;max-height:420px;overflow:auto;margin-top:12px}
+  .mg-t{display:grid;grid-template-columns:78px 1fr auto;gap:9px;align-items:center;border:1px solid #eceff5;border-radius:9px;padding:8px 10px;font-size:12px;background:#fff;min-width:0}
+  .mg-t .who{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .mg-t .who b{font-size:12.3px;color:#1d2b45;overflow-wrap:anywhere}
+  .mg-t .who span{font-size:11px;color:#7a88a0;overflow-wrap:anywhere}
+  .mg-t .meta{text-align:right;font-size:11px;color:#7a88a0;white-space:nowrap}
+  .mg-t .meta b{color:#1d2b45}
+  .mg-t .x{border:0;background:transparent;color:#a9b4c7;font-size:15px;line-height:1;padding:2px 4px}
+  .mg-t .x:hover{color:#d14343}
+  .mg-sns{display:inline-flex;flex-wrap:wrap;gap:4px}
+  .mg-sns a{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;font-size:10px;font-weight:800;text-decoration:none;background:#eef2f9;color:#41506b}
+  .mg-sns a.instagram{background:#fdeef4;color:#b3246b}
+  .mg-sns a.facebook{background:#eef2fd;color:#1b47a8}
+  .mg-sns a.linkedin{background:#e9f1fa;color:#0a5a99}
+  .mg-sns a.youtube{background:#fdeeee;color:#b3261e}
+  .mg-sns a.x{background:#f0f1f3;color:#22262b}
+  .mg-sns a.tiktok{background:#f0f1f3;color:#111}
+  .mg-sns a.kakao{background:#fff7d6;color:#7a5b00}
+  .mg-sns a.zalo{background:#e9f3ff;color:#0b5ea8}
+  .mg-sns a.line{background:#eafaf1;color:#0a7a3d}
+  .mg-sns a.whatsapp{background:#eaf8ee;color:#0a7a3d}
+  .mg-type{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px}
+  .mg-type.smb{background:#eaf3ff;color:#1e4ba8}
+  .mg-type.sme{background:#eefaf2;color:#0a6a48}
+  .mg-type.public{background:#f6efff;color:#5b2ea8}
+  .mg-actions{display:flex;flex-direction:column;gap:5px}
+  .mg-actions .btn{padding:5px 9px !important;font-size:11.4px !important;white-space:nowrap}
+  .mg-note{margin:0 0 10px;font-size:11.5px;color:#7a88a0;line-height:1.55}
+  @media (max-width:1100px){ .mg-workers{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:900px){ .mg-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-workers{grid-template-columns:1fr} .mg-t{grid-template-columns:1fr} .mg-t .meta{text-align:left;white-space:normal} }
+
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -656,6 +717,7 @@
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
       <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
+      <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
       <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
       <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
       <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
@@ -1231,6 +1293,130 @@
         </div>
       </section>
 
+      <!-- ⛏️ 24시 데이터 발굴 에이전트 -->
+      <section id="view-mining" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>⛏️ 24시 데이터 발굴 에이전트</h2>
+            <p>서버 안의 Gemini 에이전트가 24시간 쉬지 않고 전 세계 <b>소상공인 · 중소기업 · 공공기관</b> 리드를 발굴합니다. 상호·이메일·SNS 는 <b>실제로 열어 본 홈페이지·Google Places</b> 에서만 가져오고, 모델이 만들어 낸 값은 넣지 않습니다. 아래 수치는 전부 실서버 원장(<code class="mono">mined_leads</code> · <code class="mono">mining_runs</code>)에서 온 값입니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <span class="mg-badge" id="mgBadge"><span class="dot"></span><span id="mgBadgeText">확인 중…</span></span>
+            <button class="btn btn-ghost btn-sm" id="mgRefresh" type="button">새로고침</button>
+            <button class="btn btn-dark btn-sm" id="mgToggle" type="button">일시중지</button>
+            <button class="btn btn-primary btn-sm" id="mgRun" type="button">지금 1회 발굴</button>
+          </div>
+        </div>
+
+        <div class="stats mg-stats" id="mgCards">
+          <div class="stat blue"><div class="k">총 발굴</div><div class="v" id="mgTotal">—</div><div class="s" id="mgTotalSub">누적 리드</div></div>
+          <div class="stat"><div class="k">소상공인</div><div class="v" id="mgSmb">—</div><div class="s">매장·병의원·클리닉</div></div>
+          <div class="stat"><div class="k">중소기업</div><div class="v" id="mgSme">—</div><div class="s">제조·수출·IT</div></div>
+          <div class="stat"><div class="k">공공기관</div><div class="v" id="mgPublic">—</div><div class="s">지자체·공공기관</div></div>
+          <div class="stat green"><div class="k">오늘 발굴</div><div class="v" id="mgToday">—</div><div class="s" id="mgTodaySub">KST 기준</div></div>
+          <div class="stat"><div class="k">이메일 확보</div><div class="v" id="mgEmail">—</div><div class="s" id="mgEmailSub">도메인 일치 검증</div></div>
+          <div class="stat"><div class="k">SNS 확보</div><div class="v" id="mgSns">—</div><div class="s">홈페이지에서 발견</div></div>
+          <div class="stat hot"><div class="k">의료·헬스케어</div><div class="v" id="mgMedical">—</div><div class="s">치과·안과·한의원·의료기기</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>병렬 워커 <span class="mg-worker-badge" id="mgWorkerBadge">—</span></h3>
+            <div class="spacer"></div>
+            <label class="mg-inline">워커 수 <input class="input" id="mgWorkerCount" type="number" min="1" max="24" step="1" value="12" aria-label="워커 수"></label>
+            <button class="btn btn-ghost btn-sm" id="mgWorkerSave" type="button">적용</button>
+            <span class="tiny muted" id="mgWorkerMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note">소상공인 · 중소기업 · 공공기관 3트랙에 워커를 고르게 나눠 동시에 돌립니다(12개면 트랙별 4개). 각 워커는 서로 다른 국가·도시·업종을 겹치지 않게 집어 발굴합니다.</p>
+            <div class="mg-workers" id="mgWorkers"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/status</span></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>권역 · 국가 커버리지</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="mgCoverMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="mg-regions" id="mgRegions"></div>
+            <div class="tbl-wrap"><div id="mgCountries"><div class="empty"><b>불러오는 중…</b></div></div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>발굴 타깃 — 전 세계 순환 큐</h3>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="mgTargetReset" type="button">필터 초기화</button>
+            <button class="btn btn-dark btn-sm" id="mgTargetAdd" type="button">+ 타겟 추가</button>
+            <span class="tiny muted" id="mgTargetMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <form class="db-filters" id="mgTargetForm" autocomplete="off">
+              <label class="db-field"><span>구분</span>
+                <select class="input" id="mgTargetRole" aria-label="타깃 구분">
+                  <option value="">전체</option>
+                  <option value="smb">소상공인</option>
+                  <option value="sme">중소기업</option>
+                  <option value="public">공공기관</option>
+                </select>
+              </label>
+              <label class="db-field"><span>국가</span><select class="input" id="mgTargetCountry" aria-label="타깃 국가"><option value="">전체</option></select></label>
+              <label class="db-field db-q"><span>검색</span><input class="input" id="mgTargetQ" type="search" placeholder="도시 · 국가 · 업종…"></label>
+              <div class="db-actions"><button class="btn btn-primary btn-sm" type="submit">검색</button></div>
+            </form>
+            <div class="mg-target-list" id="mgTargetList"><div class="empty"><b>불러오는 중…</b></div></div>
+            <div class="db-pager">
+              <span class="tiny muted" id="mgTargetPage">—</span>
+              <div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" id="mgTargetPrev" type="button">← 이전</button>
+              <button class="btn btn-ghost btn-sm" id="mgTargetNext" type="button">다음 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>발굴 리드</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="mgLeadMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <form class="db-filters" id="mgLeadForm" autocomplete="off">
+              <div class="chips" id="mgLeadChips" style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="chip on" type="button" data-mgtype="">전체</button>
+                <button class="chip" type="button" data-mgtype="smb">소상공인</button>
+                <button class="chip" type="button" data-mgtype="sme">중소기업</button>
+                <button class="chip" type="button" data-mgtype="public">공공기관</button>
+              </div>
+              <label class="db-check"><input type="checkbox" id="mgHasEmail"><span>이메일 있는 리드</span></label>
+              <label class="db-check"><input type="checkbox" id="mgHasSns"><span>SNS 있는 리드</span></label>
+              <label class="db-field db-q"><span>검색</span><input class="input" id="mgLeadQ" type="search" placeholder="상호 · 도시 · 이메일…"></label>
+              <div class="db-actions"><button class="btn btn-primary btn-sm" type="submit">검색</button></div>
+            </form>
+            <div class="tbl-wrap" id="mgLeads"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/leads</span></div></div>
+            <div class="db-pager">
+              <span class="tiny muted" id="mgLeadPage">—</span>
+              <div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" id="mgLeadPrev" type="button">← 이전</button>
+              <button class="btn btn-ghost btn-sm" id="mgLeadNext" type="button">다음 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>최근 실행 로그</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="mgRunsMeta">—</span>
+          </div>
+          <div class="panel-body tight"><div class="tbl-wrap" id="mgRuns"><div class="empty"><b>불러오는 중…</b></div></div></div>
+        </div>
+      </section>
+
       <!-- 5. 생태계 -->
       <!-- 5. 회원 · 매출 -->
       <section id="view-members" class="hidden">
@@ -1545,6 +1731,11 @@
     tp: { data: null, status: "", loading: false },
     pro: { status: "", experts: [], consults: null },
     db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
+    mining: {
+      data: null,
+      targets: { loaded: false, rows: [], total: 0, limit: 30, offset: 0, entityType: "", country: "", q: "" },
+      leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
+    },
     memberOptions: null,
     busy: false,
   };
@@ -5931,6 +6122,375 @@
     });
   }
 
+
+  // ── ⛏️ 24시 데이터 발굴 에이전트 ─────────────────────
+  const MG_TYPE_LABEL = { smb: "소상공인", sme: "중소기업", public: "공공기관" };
+  const MG_STATE_LABEL = { running: "발굴 중", idle: "대기", backoff: "재시도 대기", discovering: "검색 중" };
+  const MG_SNS_LABEL = { instagram: "IG", facebook: "FB", linkedin: "LI", youtube: "YT", x: "X", tiktok: "TT", kakao: "KK", zalo: "ZL", line: "LN", whatsapp: "WA" };
+
+  function mgKst(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    return d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function mgSnsHtml(sns) {
+    const entries = Object.entries(sns || {}).filter(([, v]) => v);
+    if (!entries.length) return '<span class="tiny muted">—</span>';
+    return '<span class="mg-sns">' + entries.map(([k, v]) =>
+      '<a class="' + esc(k) + '" href="' + esc(v) + '" target="_blank" rel="noopener noreferrer" title="' + esc(v) + '">' + esc(MG_SNS_LABEL[k] || k.slice(0, 2).toUpperCase()) + '</a>').join("") + "</span>";
+  }
+
+  function mgRenderStatus(d) {
+    const s = d.summary || {};
+    const w = d.worker || {};
+    const cfg = d.config || {};
+    $("#mgTotal").textContent = num(s.total);
+    $("#mgTotalSub").textContent = (num(s.countries) + "개국 · " + num(s.cities) + "개 도시");
+    $("#mgSmb").textContent = num(s.smb);
+    $("#mgSme").textContent = num(s.sme);
+    $("#mgPublic").textContent = num(s.public);
+    $("#mgToday").textContent = num(s.today);
+    $("#mgTodaySub").textContent = "일일 상한 " + num(cfg.daily_cap);
+    $("#mgEmail").textContent = num(s.with_email);
+    $("#mgEmailSub").textContent = "도메인 일치 " + num(s.verified_email) + "건";
+    $("#mgSns").textContent = num(s.with_sns);
+    $("#mgMedical").textContent = num(s.medical);
+
+    const on = Boolean(w.enabled);
+    const badge = $("#mgBadge");
+    badge.className = "mg-badge " + (on ? "on" : "off");
+    $("#mgBadgeText").textContent = on
+      ? "가동 중 · " + (w.workers || []).length + "개 워커"
+      : "일시중지";
+    $("#mgToggle").textContent = on ? "일시중지" : "가동 시작";
+    $("#mgToggle").classList.toggle("btn-dark", on);
+    $("#mgToggle").classList.toggle("btn-primary", !on);
+    if ($("#navMining")) {
+      $("#navMining").textContent = num(s.today);
+      $("#navMining").classList.toggle("zero", !s.today);
+    }
+
+    const list = w.workers || [];
+    $("#mgWorkerBadge").textContent = list.length + "개 워커 동시 가동";
+    $("#mgWorkerMeta").textContent = on
+      ? "주기 " + Math.round((w.interval_sec || 0) / 60) + "분 · 워커당 " + num(w.per_worker_batch) + "건 · 오늘 적재 " + num(w.day && w.day.stored)
+      : "일시중지 상태 — 지금 1회 발굴만 가능";
+    if (!$("#mgWorkerCount").matches(":focus")) $("#mgWorkerCount").value = w.worker_count || 12;
+    $("#mgWorkers").innerHTML = list.length
+      ? list.map((x) => {
+          const t = x.current_target;
+          const target = t ? [t.country, t.city, t.category].filter(Boolean).join(" · ") : (x.note || "다음 타깃 배정 대기");
+          const stateCls = x.state === "running" ? "run" : x.state === "backoff" ? "err" : "";
+          return '<div class="mg-w ' + stateCls + '">' +
+            '<div class="mg-w-top"><span>' + esc(x.worker_id) + '</span><span class="mg-w-role ' + esc(x.role) + '">' + esc(MG_TYPE_LABEL[x.role] || x.role) + '</span>' +
+            '<span class="mg-w-state">' + esc(MG_STATE_LABEL[x.state] || x.state) + '</span></div>' +
+            '<div class="mg-w-target">' + esc(target) + '</div>' +
+            '<div class="mg-w-sub">적재 <b>' + num(x.processed_count) + '</b>건 · 배치 ' + num(x.batches) + '회' +
+            (x.last_saved ? ' · 최근 <b>' + esc(String(x.last_saved.name || "").slice(0, 24)) + '</b>' : '') +
+            (x.last_saved_at ? ' · ' + esc(mgKst(x.last_saved_at)) : '') +
+            (x.last_error ? '<br>⚠︎ ' + esc(String(x.last_error).slice(0, 90)) : '') +
+            '</div></div>';
+        }).join("")
+      : '<div class="empty"><b>워커가 서 있지 않습니다</b><span>서버 부팅 로그의 mining worker pool 을 확인하세요.</span></div>';
+
+    // 커버리지
+    const cov = d.coverage || {};
+    const regions = cov.regions || [];
+    $("#mgRegions").innerHTML = regions.map((r) =>
+      '<span class="mg-region">' + esc(r.label) + ' · <b>' + num(r.leads) + '</b>건 <span class="tiny muted">' + num(r.countries) + '개국</span></span>').join("");
+    const countries = cov.countries || [];
+    const tg = (cov.targets || {});
+    $("#mgCoverMeta").textContent = "방문 국가 " + countries.length + "곳 · 타깃 " + num(tg.total) + "개 중 " + num(tg.visited) + "개 방문, " + num(tg.never) + "개 미방문";
+    $("#mgCountries").innerHTML = countries.length
+      ? '<table class="tbl stack-sm"><thead><tr><th>국가</th><th>권역</th><th>소상공인</th><th>중소기업</th><th>공공</th><th>이메일</th><th>SNS</th><th class="hide-sm">최근</th></tr></thead><tbody>' +
+        countries.slice(0, 40).map((c) => {
+          const by = c.by_type || {};
+          return '<tr>' +
+            '<td data-label="국가"><b>' + esc(c.country) + '</b></td>' +
+            '<td data-label="권역">' + esc(c.region) + '</td>' +
+            '<td data-label="소상공인">' + num(by.smb || 0) + '</td>' +
+            '<td data-label="중소기업">' + num(by.sme || 0) + '</td>' +
+            '<td data-label="공공">' + num(by.public || 0) + '</td>' +
+            '<td data-label="이메일">' + num(c.with_email) + '</td>' +
+            '<td data-label="SNS">' + num(c.with_sns) + '</td>' +
+            '<td data-label="최근" class="hide-sm">' + esc(mgKst(c.last_at)) + '</td></tr>';
+        }).join("") + "</tbody></table>"
+      : '<div class="empty"><b>아직 발굴된 국가가 없습니다</b><span>「지금 1회 발굴」을 눌러 첫 배치를 돌려 보세요.</span></div>';
+
+    // 실행 로그
+    const runs = d.runs || [];
+    $("#mgRunsMeta").textContent = runs.length ? "최근 " + runs.length + "회" : "실행 기록 없음";
+    $("#mgRuns").innerHTML = runs.length
+      ? '<table class="tbl stack-sm"><thead><tr><th class="hide-sm">시각</th><th>워커 · 트랙</th><th>타깃</th><th>시도</th><th>적재</th><th>중복</th><th>실패</th><th class="hide-sm">소요</th><th class="hide-sm">결과</th></tr></thead><tbody>' +
+        runs.map((r) => {
+          const t = r.target || {};
+          return '<tr>' +
+            '<td data-label="시각" class="hide-sm">' + esc(mgKst(r.run_at)) + '</td>' +
+            '<td data-label="워커">' + esc(String(r.summary || "").split(" ")[0] || "—") + ' <span class="mg-type ' + esc(r.entity_type) + '">' + esc(MG_TYPE_LABEL[r.entity_type] || "—") + '</span>' + (r.trigger === "manual" ? ' <span class="tiny muted">수동</span>' : '') + '</td>' +
+            '<td data-label="타깃">' + esc([t.country, t.city, t.category].filter(Boolean).join(" · ") || "—") + '</td>' +
+            '<td data-label="시도">' + num(r.attempted) + '</td>' +
+            '<td data-label="적재"><b>' + num(r.stored) + '</b></td>' +
+            '<td data-label="중복">' + num(r.duplicates) + '</td>' +
+            '<td data-label="실패">' + num(r.failed) + '</td>' +
+            '<td data-label="소요" class="hide-sm">' + (r.duration_ms != null ? num(Math.round(r.duration_ms / 100) / 10) + "s" : "—") + '</td>' +
+            '<td data-label="결과" class="hide-sm">' + esc(String(r.error || (r.stored ? "적재 " + r.stored + "건" : "신규 없음")).slice(0, 60)) + '</td></tr>';
+        }).join("") + "</tbody></table>"
+      : '<div class="empty"><b>실행 기록이 없습니다</b><span>배치가 한 번 돌면 여기에 쌓입니다.</span></div>';
+  }
+
+  async function loadMiningTargets() {
+    const t = state.mining.targets;
+    const qs = new URLSearchParams({ limit: String(t.limit), offset: String(t.offset) });
+    if (t.entityType) qs.set("entity_type", t.entityType);
+    if (t.country) qs.set("country", t.country);
+    if (t.q) qs.set("q", t.q);
+    $("#mgTargetList").innerHTML = '<div class="empty"><b>불러오는 중…</b></div>';
+    const d = await api("/v1/platform/mining/targets?" + qs.toString());
+    t.total = d.total;
+    t.rows = d.rows || [];
+    t.loaded = true;
+    $("#mgTargetMeta").textContent = num(d.total) + "개 타깃";
+    $("#mgTargetPage").textContent = d.total ? (num(d.offset + 1) + "–" + num(d.offset + t.rows.length) + " / " + num(d.total)) : "0개";
+    $("#mgTargetPrev").disabled = d.offset <= 0;
+    $("#mgTargetNext").disabled = !d.has_more;
+    $("#mgTargetList").innerHTML = t.rows.length
+      ? t.rows.map((x) =>
+          '<div class="mg-t">' +
+            '<span class="mg-type ' + esc(x.entity_type) + '">' + esc(MG_TYPE_LABEL[x.entity_type] || x.entity_type) + '</span>' +
+            '<span class="who"><b>' + esc((x.country_name ? x.country_name + " · " : "") + (x.city || x.country)) + '</b>' +
+              '<span>' + esc((x.categories || []).join(" · ") || "업종 자동 순환") + (x.origin === "seed-medical" ? " · 의료 전문" : x.origin === "manual" ? " · 직접 추가" : "") + '</span></span>' +
+            '<span class="meta">' + (x.last_mined_at ? "방문 " + num(x.pass_count) + "회 · " + num(x.saved) + "건<br>" + esc(mgKst(x.last_mined_at)) : '<span style="color:#a2440f;font-weight:700">미방문</span>') +
+              (x.origin === "manual" ? '<br><button class="x" type="button" data-mgdel="' + esc(x.id) + '" title="타깃 삭제">×</button>' : '') +
+            '</span></div>').join("")
+      : '<div class="empty"><b>조건에 맞는 타깃이 없습니다</b><span>구분·국가 필터를 넓히거나 「+ 타겟 추가」로 새 타깃을 넣으세요.</span></div>';
+  }
+
+  async function loadMiningLeads() {
+    const f = state.mining.leads;
+    const qs = new URLSearchParams({ limit: String(f.limit), offset: String(f.offset) });
+    if (f.entityType) qs.set("entity_type", f.entityType);
+    if (f.country) qs.set("country", f.country);
+    if (f.hasEmail) qs.set("has_email", "1");
+    if (f.hasSns) qs.set("has_sns", "1");
+    if (f.q) qs.set("q", f.q);
+    $("#mgLeads").innerHTML = '<div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/leads</span></div>';
+    const d = await api("/v1/platform/mining/leads?" + qs.toString());
+    f.total = d.total;
+    f.rows = d.rows || [];
+    $("#mgLeadMeta").textContent = num(d.total) + "건";
+    $("#mgLeadPage").textContent = d.total ? (num(d.offset + 1) + "–" + num(d.offset + f.rows.length) + " / " + num(d.total)) : "0건";
+    $("#mgLeadPrev").disabled = d.offset <= 0;
+    $("#mgLeadNext").disabled = !d.has_more;
+    if (!f.rows.length) {
+      $("#mgLeads").innerHTML = '<div class="empty"><b>아직 발굴된 리드가 없습니다</b><span>워커가 첫 배치를 돌면 실제로 확인된 리드가 여기에 쌓입니다.</span></div>';
+      return;
+    }
+    $("#mgLeads").innerHTML = '<table class="tbl stack-sm"><thead><tr><th>구분</th><th>상호 · 기업명</th><th class="hide-sm">국가/도시</th><th>업종</th><th>홈페이지</th><th>이메일</th><th>SNS</th><th class="hide-sm">전화</th><th>샘플 · 승격</th></tr></thead><tbody>' +
+      f.rows.map((r) => {
+        const site = r.website
+          ? '<a class="db-link" href="' + esc(r.website) + '" target="_blank" rel="noopener noreferrer">' + esc(String(r.website).replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 34)) + '</a>'
+          : '<span class="tiny muted">—</span>';
+        const mail = r.email
+          ? '<span class="db-mail' + (r.verified_email ? " verified" : "") + '">' + esc(r.email) + '</span>' + (r.verified_email ? '<span class="db-tag">검증</span>' : "")
+          : '<span class="tiny muted">—</span>';
+        return '<tr>' +
+          '<td data-label="구분"><span class="mg-type ' + esc(r.entity_type) + '">' + esc(MG_TYPE_LABEL[r.entity_type] || r.entity_type) + '</span></td>' +
+          '<td data-label="상호"><span class="db-name"><b>' + esc(r.name) + '</b>' +
+            (r.contact_url ? '<span class="sub"><a class="db-link" href="' + esc(r.contact_url) + '" target="_blank" rel="noopener">민원·부서 안내 ↗</a></span>' : "") +
+            (r.status && r.status !== "new" ? '<span class="sub">' + esc(r.status) + '</span>' : "") + '</span></td>' +
+          '<td data-label="국가/도시" class="hide-sm">' + esc([r.country, r.city].filter(Boolean).join(" · ") || "—") + '</td>' +
+          '<td data-label="업종">' + esc(r.category || "—") + '</td>' +
+          '<td data-label="홈페이지">' + site + '</td>' +
+          '<td data-label="이메일">' + mail + '</td>' +
+          '<td data-label="SNS">' + mgSnsHtml(r.sns) + '</td>' +
+          '<td data-label="전화" class="hide-sm">' + esc(r.phone || "—") + '</td>' +
+          '<td data-label="샘플"><span class="mg-actions">' +
+            '<a class="btn btn-ghost btn-sm" href="' + esc(r.sample_url) + '" target="_blank" rel="noopener noreferrer">CS 샘플 보기</a>' +
+            '<button class="btn btn-dark btn-sm" type="button" data-mgpromote="' + esc(r.id) + '">영업 5축 등록</button>' +
+          '</span></td></tr>';
+      }).join("") + "</tbody></table>";
+  }
+
+  async function mgRunOnce() {
+    const btn = $("#mgRun");
+    btn.disabled = true;
+    btn.textContent = "발굴 중…";
+    try {
+      const d = await api("/v1/platform/mining/run-once", { method: "POST", body: {} });
+      toast(d.summary || "발굴을 실행했습니다.", "ok");
+      await loadMining({ force: true });
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "지금 1회 발굴";
+    }
+  }
+
+  async function mgToggle() {
+    const cur = Boolean(state.mining.data && state.mining.data.worker && state.mining.data.worker.enabled);
+    const d = await api("/v1/platform/mining/config", { method: "POST", body: { enabled: !cur } });
+    toast(!cur ? "에이전트를 가동했습니다." : "에이전트를 일시중지했습니다.", "ok");
+    await loadMining();
+  }
+
+  async function mgSaveWorkers() {
+    const n = Number($("#mgWorkerCount").value) || 12;
+    const d = await api("/v1/platform/mining/config", { method: "POST", body: { worker_count: Math.min(Math.max(n, 1), 24) } });
+    toast("워커 수를 " + d.config.worker_count + "개로 적용했습니다.", "ok");
+    await loadMining();
+  }
+
+  async function mgPromote(id) {
+    const d = await api("/v1/platform/mining/leads/" + encodeURIComponent(id) + "/promote", { method: "POST", body: { to: "sales" } });
+    toast("영업 5축 기회 " + (d.opportunity_code || "") + " 로 등록했습니다.", "ok");
+    await loadMiningLeads();
+  }
+
+  function openMiningTargetModal() {
+    const cat = (state.mining.data && state.mining.data.catalog) || { countries: [] };
+    const options = (cat.countries || []).map((c) => '<option value="' + esc(c.code) + '">' + esc(c.name) + ' (' + esc(c.code) + ')</option>').join("");
+    const body =
+      '<p class="mg-note">타깃을 직접 추가합니다. 업종을 비우면 그 트랙의 업종 풀을 자동으로 순환합니다.</p>' +
+      '<div class="field"><label for="mgTType">구분</label><select class="input" id="mgTType">' +
+        '<option value="smb">소상공인</option><option value="sme">중소기업</option><option value="public">공공기관</option></select></div>' +
+      '<div class="field"><label for="mgTCountry">국가</label><select class="input" id="mgTCountry"><option value="KR">대한민국 (KR)</option>' + options + '</select></div>' +
+      '<div class="field"><label for="mgTCity">도시</label><input class="input" id="mgTCity" type="text" maxlength="80" placeholder="예: 전주 · 다낭 · 포르투"></div>' +
+      '<div class="field"><label for="mgTCats">업종 (쉼표로 구분 · 선택)</label><input class="input" id="mgTCats" type="text" maxlength="200" placeholder="예: 치과, 한의원"></div>';
+    openModal({
+      title: "발굴 타깃 추가",
+      body,
+      foot: '<button class="btn btn-ghost btn-sm" id="mgTCancel" type="button">취소</button><button class="btn btn-primary btn-sm" id="mgTSave" type="button">추가</button>',
+      onMount: () => {
+        $("#mgTCancel").addEventListener("click", closeModal);
+        $("#mgTSave").addEventListener("click", async () => {
+          const payload = {
+            entity_type: $("#mgTType").value,
+            country: $("#mgTCountry").value,
+            city: $("#mgTCity").value.trim(),
+            categories: ($("#mgTCats").value || "").split(",").map((x) => x.trim()).filter(Boolean),
+          };
+          if (!payload.city) { toast("도시를 입력하세요.", "warn"); return; }
+          try {
+            await api("/v1/platform/mining/targets", { method: "POST", body: payload });
+            closeModal();
+            toast("타깃을 추가했습니다.", "ok");
+            state.mining.targets.loaded = false;
+            await loadMiningTargets();
+            await loadMining();
+          } catch (err) {
+            if (err.status === 409) toast("이미 같은 타깃이 있습니다.", "warn");
+            else handleErr(err);
+          }
+        });
+      },
+    });
+  }
+
+  function bindMining() {
+    if (!$("#mgRefresh")) return;
+    $("#mgRefresh").addEventListener("click", () => loadMining({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
+    $("#mgRun").addEventListener("click", () => mgRunOnce().catch(handleErr));
+    $("#mgToggle").addEventListener("click", () => mgToggle().catch(handleErr));
+    $("#mgWorkerSave").addEventListener("click", () => mgSaveWorkers().catch(handleErr));
+    $("#mgTargetAdd").addEventListener("click", () => openMiningTargetModal());
+    $("#mgTargetReset").addEventListener("click", () => {
+      state.mining.targets.entityType = "";
+      state.mining.targets.country = "";
+      state.mining.targets.q = "";
+      state.mining.targets.offset = 0;
+      $("#mgTargetRole").value = "";
+      $("#mgTargetCountry").value = "";
+      $("#mgTargetQ").value = "";
+      loadMiningTargets().catch(handleErr);
+    });
+    $("#mgTargetForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.mining.targets.entityType = $("#mgTargetRole").value;
+      state.mining.targets.country = $("#mgTargetCountry").value;
+      state.mining.targets.q = ($("#mgTargetQ").value || "").trim();
+      state.mining.targets.offset = 0;
+      loadMiningTargets().catch(handleErr);
+    });
+    $("#mgTargetRole").addEventListener("change", () => { $("#mgTargetForm").requestSubmit(); });
+    $("#mgTargetCountry").addEventListener("change", () => { $("#mgTargetForm").requestSubmit(); });
+    $("#mgTargetPrev").addEventListener("click", () => {
+      state.mining.targets.offset = Math.max(0, state.mining.targets.offset - state.mining.targets.limit);
+      loadMiningTargets().catch(handleErr);
+    });
+    $("#mgTargetNext").addEventListener("click", () => {
+      if (!$("#mgTargetNext").disabled) {
+        state.mining.targets.offset += state.mining.targets.limit;
+        loadMiningTargets().catch(handleErr);
+      }
+    });
+    $("#mgTargetList").addEventListener("click", async (e) => {
+      const del = e.target.closest("[data-mgdel]");
+      if (!del) return;
+      if (!confirm("이 타깃을 큐에서 뺄까요? 이미 발굴된 리드는 남습니다.")) return;
+      try {
+        await api("/v1/platform/mining/targets/" + encodeURIComponent(del.dataset.mgdel), { method: "DELETE" });
+        toast("타깃을 삭제했습니다.", "ok");
+        await loadMiningTargets();
+        await loadMining();
+      } catch (err) { handleErr(err); }
+    });
+    $("#mgLeadChips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-mgtype]");
+      if (!chip) return;
+      $$("#mgLeadChips .chip").forEach((c) => c.classList.toggle("on", c === chip));
+      state.mining.leads.entityType = chip.dataset.mgtype || "";
+      state.mining.leads.offset = 0;
+      loadMiningLeads().catch(handleErr);
+    });
+    $("#mgLeadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.mining.leads.q = ($("#mgLeadQ").value || "").trim();
+      state.mining.leads.offset = 0;
+      loadMiningLeads().catch(handleErr);
+    });
+    $("#mgHasEmail").addEventListener("change", () => {
+      state.mining.leads.hasEmail = $("#mgHasEmail").checked;
+      state.mining.leads.offset = 0;
+      loadMiningLeads().catch(handleErr);
+    });
+    $("#mgHasSns").addEventListener("change", () => {
+      state.mining.leads.hasSns = $("#mgHasSns").checked;
+      state.mining.leads.offset = 0;
+      loadMiningLeads().catch(handleErr);
+    });
+    $("#mgLeadPrev").addEventListener("click", () => {
+      state.mining.leads.offset = Math.max(0, state.mining.leads.offset - state.mining.leads.limit);
+      loadMiningLeads().catch(handleErr);
+    });
+    $("#mgLeadNext").addEventListener("click", () => {
+      if (!$("#mgLeadNext").disabled) {
+        state.mining.leads.offset += state.mining.leads.limit;
+        loadMiningLeads().catch(handleErr);
+      }
+    });
+    $("#mgLeads").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mgpromote]");
+      if (btn) mgPromote(btn.dataset.mgpromote).catch(handleErr);
+    });
+  }
+
+  async function loadMining(opts) {
+    if (!$("#view-mining")) return;
+    const d = await api("/v1/platform/mining/status");
+    state.mining.data = d;
+    mgRenderStatus(d);
+    // 국가 필터 옵션 — 카탈로그 + 실발굴 국가를 합친다.
+    const sel = $("#mgTargetCountry");
+    if (sel && !sel.dataset.filled) {
+      const cat = (d.catalog && d.catalog.countries) || [];
+      sel.innerHTML = '<option value="">전체</option>' + cat.map((c) => '<option value="' + esc(c.code) + '">' + esc(c.name) + '</option>').join("");
+      sel.dataset.filled = "1";
+    }
+    if ((opts && opts.force) || !state.mining.targets.loaded) await loadMiningTargets();
+    await loadMiningLeads();
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
@@ -5941,7 +6501,7 @@
     if (side && onBtn && side.scrollWidth > side.clientWidth) {
       side.scrollLeft = Math.max(0, onBtn.offsetLeft - 14);
     }
-    ["overview", "inquiries", "tenants", "sales", "db", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "inquiries", "tenants", "sales", "db", "mining", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -5954,6 +6514,7 @@
     if (v === "inquiries") loadInquiries().catch(handleErr);
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "db") loadDbView().catch(handleErr);
+    if (v === "mining") loadMining().catch(handleErr);
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
@@ -5964,6 +6525,7 @@
   function bind() {
     bindSaleAx();
     bindDb();
+    bindMining();
     bindDbSample();
     bindPro();
     $("#loginForm").addEventListener("submit", (e) => {
