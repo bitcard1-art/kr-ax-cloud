@@ -1391,6 +1391,7 @@
                 <button class="chip" type="button" data-mgtype="smb">소상공인</button>
                 <button class="chip" type="button" data-mgtype="sme">중소기업</button>
                 <button class="chip" type="button" data-mgtype="public">공공기관</button>
+                <button class="chip" type="button" data-mgtype="medical">🞚 의료·헬스케어</button>
               </div>
               <label class="db-check"><input type="checkbox" id="mgHasEmail"><span>이메일 있는 리드</span></label>
               <label class="db-check"><input type="checkbox" id="mgHasSns"><span>SNS 있는 리드</span></label>
@@ -6272,7 +6273,8 @@
   async function loadMiningLeads() {
     const f = state.mining.leads;
     const qs = new URLSearchParams({ limit: String(f.limit), offset: String(f.offset) });
-    if (f.entityType) qs.set("entity_type", f.entityType);
+    if (f.entityType === "medical") qs.set("medical", "1");
+    else if (f.entityType) qs.set("entity_type", f.entityType);
     if (f.country) qs.set("country", f.country);
     if (f.hasEmail) qs.set("has_email", "1");
     if (f.hasSns) qs.set("has_sns", "1");
