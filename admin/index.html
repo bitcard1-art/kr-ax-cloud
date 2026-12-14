@@ -4107,7 +4107,7 @@
         const act = e.target.closest("[data-ax]");
         if (act) { e.preventDefault(); axAct(act.dataset.ax, act.dataset.id, act); return; }
         const hf = e.target.closest("[data-hf]");
-        if (hf) { e.preventDefault(); hfAct(hf.dataset.hf, hf.dataset.id, hf).catch(handleErr); return; }
+        if (hf) { e.preventDefault(); hfAct("hf-" + hf.dataset.hf, hf.dataset.id, hf).catch(handleErr); return; }
         const card = e.target.closest("[data-hf-card]");
         if (card) { hfAct("hf-open", card.dataset.hfCard, card).catch(handleErr); return; }
         const tr = e.target.closest("tr[data-opp]");
