@@ -5034,6 +5034,12 @@
   function switchView(v) {
     state.view = v;
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
+    // 모바일에서 좌측 메뉴는 가로 스크롤이다 — #db 같은 해시로 바로 들어와도 지금 탭이 보이게 민다.
+    const side = $("nav.side");
+    const onBtn = $("nav.side .nav-btn.on");
+    if (side && onBtn && side.scrollWidth > side.clientWidth) {
+      side.scrollLeft = Math.max(0, onBtn.offsetLeft - 14);
+    }
     ["overview", "inquiries", "tenants", "sales", "db", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
