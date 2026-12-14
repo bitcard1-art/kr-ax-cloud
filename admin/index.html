@@ -467,6 +467,23 @@
   .db-link{font-size:12px;overflow-wrap:anywhere}
   .db-empty-note{margin:0;padding:10px 12px;border-radius:9px;background:#f4f7fc;border:1px solid var(--line-2);
     color:#54617a;font-size:12.4px;line-height:1.55}
+  /* DB → 샘플 고객센터 URL */
+  .db-sample{padding:5px 9px !important;font-size:11.5px !important;white-space:nowrap}
+  .db-sample[data-kind="public"]{border-color:#c7d7f5;background:#f3f7ff;color:#1f4b99}
+  .smp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .smp-grid .field{min-width:0}
+  .smp-grid label{font-size:11.5px;color:#7a88a0;letter-spacing:.02em;text-transform:uppercase;font-weight:700}
+  .smp-note{background:#f4f7fc;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;
+    font-size:12.3px;line-height:1.6;color:#54617a;margin-bottom:14px}
+  .smp-note b{color:#1d2b45}
+  .smp-url{display:flex;gap:8px;align-items:flex-start;background:#f8fbff;border:1px solid var(--line-2);
+    border-radius:10px;padding:10px 12px;margin-bottom:4px}
+  .smp-url .u{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+    line-height:1.5;overflow-wrap:anywhere;color:#1d3a6b;word-break:break-all}
+  .smp-url .u b{color:#0a6a48}
+  .smp-pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:#7a88a0;margin-top:10px}
+  .smp-pipe span.s{background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;font-weight:700;color:#44536f}
+  @media (max-width:560px){ .smp-grid{grid-template-columns:1fr} }
   @media (max-width:900px){
     .db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .db-actions{margin-left:0;width:100%}
@@ -1110,7 +1127,7 @@
         <div class="page-head">
           <div>
             <h2>📊 통합 DB 활용</h2>
-            <p>수집을 마친 4대 DB 를 여기서 바로 씁니다 — 소상공인 318만(KAMF 라이브) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다.</p>
+            <p>수집을 마친 4대 DB 를 여기서 바로 씁니다 — 소상공인 318만(KAMF 라이브) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -5605,13 +5622,14 @@
     $("#dbNext").style.opacity = r.has_more ? "" : ".45";
 
     const rows = r.rows || [];
+    d.rows = rows;
     if (!rows.length) {
       $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요.</span></div>';
       return;
     }
     $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
-      '<th>상호</th><th>국가/지역</th><th>업종</th><th>이메일</th><th>웹사이트</th><th>전화</th></tr></thead><tbody>' +
-      rows.map((row) => {
+      '<th>상호</th><th>국가/지역</th><th>업종</th><th>이메일</th><th>웹사이트</th><th class="hide-sm">전화</th><th>샘플</th></tr></thead><tbody>' +
+      rows.map((row, rowIdx) => {
         const where = [row.country_name || row.country || "", row.region || ""].filter(Boolean).join(" · ");
         const mail = row.email
           ? '<span class="db-mail' + (row.verified === "verified" ? " verified" : "") + '">' + esc(row.email) + '</span>' +
@@ -5627,7 +5645,11 @@
           '<td data-label="업종">' + esc(row.sector || "—") + '</td>' +
           '<td data-label="이메일">' + mail + '</td>' +
           '<td data-label="웹사이트">' + site + '</td>' +
-          '<td data-label="전화">' + esc(row.phone || "—") + '</td>' +
+          '<td data-label="전화" class="hide-sm">' + esc(row.phone || "—") + '</td>' +
+          '<td data-label="샘플"><button class="btn btn-ghost btn-sm db-sample" type="button" data-sample-row="' + rowIdx + '"' +
+            ' data-kind="' + (looksPublic(row) ? "public" : "corp") + '"' +
+            ' title="샘플 고객센터 만들기 — 공개 홈페이지 기준 시범 샘플">' +
+            (looksPublic(row) ? "샘플 만들기 (공공)" : "샘플 만들기") + '</button></td>' +
           '</tr>';
       }).join("") +
       '</tbody></table></div>';
@@ -5732,6 +5754,171 @@
     });
   }
 
+  // ── DB 행 → 샘플 고객센터 URL ────────────────────
+  const SAMPLE_BASE = "https://cs.aidodo.kr/sample/";
+  const SAMPLE_LANGS = [
+    { v: "ko", label: "한국어 (KO)" }, { v: "en", label: "English (EN)" }, { v: "ja", label: "日本語 (JA)" },
+    { v: "vi", label: "Tiếng Việt (VI)" }, { v: "zh", label: "中文 (ZH)" },
+  ];
+  const PUBLIC_RE = /(시청|도청|구청|군청|시의회|도의회|교육청|공단|공사|협회|재단|진흥원|박물관|도서관|정부|부처|경찰|소방|공공|자치|보건소|복지관|city|municipal|government|council|agency|association|authority|ministry|public)/i;
+
+  function looksPublic(row) {
+    return PUBLIC_RE.test(String(row && (row.sector || "")) + " " + String(row && (row.name || "")));
+  }
+
+  function smpDomain(u) {
+    return String(u || "").replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
+  }
+
+  function smpNormalUrl(u) {
+    let v = String(u || "").trim().slice(0, 300);
+    if (!v) return "";
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    return v;
+  }
+
+  function smpFieldsFromRow(row) {
+    const country = String(row.country || row.country_name || "").toUpperCase();
+    const region = String(row.region || "").trim();
+    const nation = String(row.country_name || row.country || "").trim();
+    const geo = (region && nation && region.indexOf(nation) < 0 ? region + " " + nation : region || nation).trim();
+    return {
+      name: String(row.name || "").slice(0, 60),
+      url: smpNormalUrl(row.website),
+      type: looksPublic(row) ? "public" : "corp",
+      sector: String(row.sector || "").slice(0, 40),
+      geo: geo.slice(0, 40),
+      lang: country && country !== "KR" ? "en" : "ko",
+    };
+  }
+
+  // 값은 주소에 그대로 읽히도록 공백을 _ 로 바꾸고 주소를 깨는 문자만 지운다.
+  // (한글은 브라우저가 자동 인코딩하므로 메시지에 붙여도 사람이 읽을 수 있는 주소가 된다)
+  function smpSafe(v, n) {
+    return String(v || "").replace(/[\s\u00a0]+/g, "_").replace(/[&#?%<>"']/g, "").trim().slice(0, n || 80);
+  }
+
+  function smpBuildUrl(f) {
+    const out = [];
+    const add = (k, v) => { if (v) out.push(k + "=" + v); };
+    add("name", smpSafe(f.name, 60));
+    add("url", smpSafe(f.url, 200));
+    out.push("type=" + (f.type === "public" ? "public" : "corp"));
+    add("sector", smpSafe(f.sector, 40));
+    add("geo", smpSafe(f.geo, 40));
+    out.push("lang=" + (f.lang || "ko"));
+    return SAMPLE_BASE + "?" + out.join("&");
+  }
+
+  function smpProposal(f, url) {
+    const who = f.name ? f.name + " " : "";
+    return "대표님, AIDODO입니다.\n" +
+      who + "공개 홈페이지를 바탕으로 GEO 진단과 AI 고객센터 샘플을 미리 구성해 두었습니다. 아래 링크에서 보시고 승인만 눌러주세요.\n\n" +
+      url + "\n\n" +
+      "— 케이알시스 · AIDODO 이영도\n" +
+      "(시범 샘플입니다. 대표님 승인 전에는 외부에 공개되지 않으며, 실제 서비스와 무관한 예시 화면입니다.)";
+  }
+
+  function smpCopy(text, label) {
+    const done = () => toast(label + " 복사했습니다.", "ok");
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        if (ok) done();
+        else toast("복사하지 못했습니다. URL 칸에서 직접 선택해 복사하세요.", "warn");
+      } catch (e) {
+        toast("복사하지 못했습니다. URL 칸에서 직접 선택해 복사하세요.", "warn");
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  function openSampleModal(row) {
+    const f = smpFieldsFromRow(row || {});
+    const body =
+      '<div class="smp-note">공개 홈페이지 정보로 <b>시범 샘플</b>을 만듭니다. 샘플은 <b>noindex</b>로 검색에 노출되지 않고, 상단에 “승인 전 대외 비공개 · 공식 제휴 아님” 배지가 붙습니다. 값은 여기서 고쳐도 되고 URL에 바로 반영됩니다.</div>' +
+      '<div class="smp-grid">' +
+        '<div class="field"><label for="smpName">기업·기관명</label><input class="input" id="smpName" type="text" maxlength="60" value="' + esc(f.name) + '"></div>' +
+        '<div class="field"><label for="smpType">구분</label><select class="input" id="smpType">' +
+          '<option value="corp"' + (f.type === "corp" ? " selected" : "") + '>기업</option>' +
+          '<option value="public"' + (f.type === "public" ? " selected" : "") + '>공공기관</option></select></div>' +
+        '<div class="field"><label for="smpUrl">홈페이지 URL</label><input class="input" id="smpUrl" type="text" maxlength="300" placeholder="https://" value="' + esc(f.url) + '"></div>' +
+        '<div class="field"><label for="smpSector">업종</label><input class="input" id="smpSector" type="text" maxlength="40" value="' + esc(f.sector) + '"></div>' +
+        '<div class="field"><label for="smpGeo">지역</label><input class="input" id="smpGeo" type="text" maxlength="40" value="' + esc(f.geo) + '"></div>' +
+        '<div class="field"><label for="smpLang">언어</label><select class="input" id="smpLang">' +
+          SAMPLE_LANGS.map((l) => '<option value="' + l.v + '"' + (f.lang === l.v ? " selected" : "") + '>' + l.label + '</option>').join("") +
+        '</select></div>' +
+      '</div>' +
+      '<div class="field" style="margin-top:2px"><label for="smpFinal">생성된 샘플 URL</label>' +
+        '<div class="smp-url"><input class="input mono" id="smpFinal" type="text" readonly style="flex:1;min-width:0;font-size:12px;color:#1d3a6b" aria-label="생성된 샘플 URL"></div>' +
+        '<div class="smp-pipe"><span class="s">DB 확보</span>→<span class="s">샘플 제시</span>→<span class="s">대표 승인</span>→<span class="s">정식 연동</span></div>' +
+      '</div>';
+
+    const foot =
+      '<button class="btn btn-ghost btn-sm" id="smpCopyMsg" type="button">제안 문구 복사</button>' +
+      '<button class="btn btn-ghost btn-sm" id="smpCopyUrl" type="button">샘플 URL 복사</button>' +
+      '<button class="btn btn-primary btn-sm" id="smpOpen" type="button">샘플 바로 열기 ↗</button>';
+
+    openModal({
+      title: "샘플 고객센터 만들기",
+      body,
+      foot,
+      onMount: () => {
+        const read = () => ({
+          name: ($("#smpName").value || "").trim(),
+          url: smpNormalUrl($("#smpUrl").value || ""),
+          type: $("#smpType").value,
+          sector: ($("#smpSector").value || "").trim(),
+          geo: ($("#smpGeo").value || "").trim(),
+          lang: $("#smpLang").value,
+        });
+        const paint = () => {
+          const cur = read();
+          const url = smpBuildUrl(cur);
+          $("#smpFinal").value = url;
+          $("#smpFinal").dataset.url = url;
+        };
+        ["smpName", "smpUrl", "smpSector", "smpGeo"].forEach((id) => {
+          $("#" + id).addEventListener("input", paint);
+        });
+        ["smpType", "smpLang"].forEach((id) => {
+          $("#" + id).addEventListener("change", paint);
+        });
+        paint();
+        $("#smpOpen").addEventListener("click", () => {
+          const url = $("#smpFinal").dataset.url;
+          window.open(url, "_blank", "noopener");
+          toast("샘플을 새 탭에서 엽니다.", "ok");
+        });
+        $("#smpCopyUrl").addEventListener("click", () => smpCopy($("#smpFinal").dataset.url, "샘플 URL을"));
+        $("#smpCopyMsg").addEventListener("click", () => smpCopy(smpProposal(read(), $("#smpFinal").dataset.url), "제안 문구를"));
+      },
+    });
+  }
+
+  function bindDbSample() {
+    if (!$("#dbResults")) return;
+    $("#dbResults").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sample-row]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-sample-row"));
+      const row = (state.db.rows || [])[idx];
+      if (!row) { toast("행 정보를 찾지 못했습니다. 다시 검색해 주세요.", "warn"); return; }
+      openSampleModal(row);
+    });
+  }
+
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
@@ -5765,6 +5952,7 @@
   function bind() {
     bindSaleAx();
     bindDb();
+    bindDbSample();
     bindPro();
     $("#loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
