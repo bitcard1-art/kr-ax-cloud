@@ -3050,7 +3050,7 @@
     };
     const cnt = text.match(/자료\s*(\d+)\s*\/\s*(\d+)/);
     if (cnt) out.count = { got: Number(cnt[1]), total: Number(cnt[2]) };
-    const est = text.match(/가견적[^:\n]*:\s*([^·\n]+)/);
+    const est = text.match(/가견적[^:\n]*:\s*([^\n]+)/);
     if (est) out.est = est[1].trim();
     const sc = text.match(/사업성[^:\n]*:\s*([^·\n]+)/);
     if (sc) out.score = sc[1].trim();
@@ -3105,9 +3105,12 @@
   }
   function hfEstParts(text) {
     if (!text) return { v: "—", s: "" };
-    const m = String(text).match(/^(.*?)\s*\((.*)\)\s*(.*)$/);
-    if (!m) return { v: String(text).slice(0, 40), s: "" };
-    return { v: m[1], s: m[2] + (m[3] ? " · " + m[3] : "") };
+    const vat = /VAT\s*별도/.test(String(text));
+    const clean = String(text).replace(/\s*·\s*VAT\s*별도\s*$/, "").trim();
+    const m = clean.match(/^(.*?)\s*\((.*)\)\s*(.*)$/);
+    if (!m) return { v: clean.slice(0, 40), s: vat ? "VAT 별도" : "" };
+    const tail = m[3].replace(/^·\s*/, "");
+    return { v: m[1], s: m[2] + (tail ? " · " + tail : "") + (vat ? " · VAT 별도" : "") };
   }
 
   function renderHandoff() {
