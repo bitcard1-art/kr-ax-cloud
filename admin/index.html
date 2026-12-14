@@ -483,7 +483,13 @@
   .smp-url .u b{color:#0a6a48}
   .smp-pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:#7a88a0;margin-top:10px}
   .smp-pipe span.s{background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;font-weight:700;color:#44536f}
-  @media (max-width:560px){ .smp-grid{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    .smp-grid{grid-template-columns:1fr}
+    .smp-grid .field{margin-bottom:10px}
+    .smp-note{font-size:11.9px;padding:9px 11px;margin-bottom:11px}
+    .smp-pipe{font-size:11px}
+    .modal-foot .btn{flex:1 1 auto;padding:7px 8px;font-size:11.9px;white-space:nowrap;justify-content:center}
+  }
   @media (max-width:900px){
     .db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .db-actions{margin-left:0;width:100%}
@@ -5780,8 +5786,12 @@
   function smpFieldsFromRow(row) {
     const country = String(row.country || row.country_name || "").toUpperCase();
     const region = String(row.region || "").trim();
-    const nation = String(row.country_name || row.country || "").trim();
-    const geo = (region && nation && region.indexOf(nation) < 0 ? region + " " + nation : region || nation).trim();
+    const nation = String(row.country_name || "").trim();
+    const code = String(row.country || "").trim().toUpperCase();
+    // 국내는 지역만(국가는 당연히 한국), 해외는 지역 + 국가코드 — 한국어 국가명이 영어 샘플에 섞이지 않게.
+    const geo = (!code || code === "KR")
+      ? (region || nation)
+      : [region, /^[A-Za-z]/.test(nation) ? nation : code].filter(Boolean).join(" ");
     return {
       name: String(row.name || "").slice(0, 60),
       url: smpNormalUrl(row.website),
@@ -5846,8 +5856,14 @@
 
   function openSampleModal(row) {
     const f = smpFieldsFromRow(row || {});
+    const urlBlock =
+      '<div class="field" style="margin-top:0"><label for="smpFinal">생성된 샘플 URL</label>' +
+        '<div class="smp-url"><input class="input mono" id="smpFinal" type="text" readonly style="flex:1;min-width:0;font-size:12px;color:#1d3a6b" aria-label="생성된 샘플 URL"></div>' +
+        '<div class="smp-pipe"><span class="s">DB 확보</span>→<span class="s">샘플 제시</span>→<span class="s">대표 승인</span>→<span class="s">정식 연동</span></div>' +
+      '</div>';
     const body =
       '<div class="smp-note">공개 홈페이지 정보로 <b>시범 샘플</b>을 만듭니다. 샘플은 <b>noindex</b>로 검색에 노출되지 않고, 상단에 “승인 전 대외 비공개 · 공식 제휴 아님” 배지가 붙습니다. 값은 여기서 고쳐도 되고 URL에 바로 반영됩니다.</div>' +
+      urlBlock +
       '<div class="smp-grid">' +
         '<div class="field"><label for="smpName">기업·기관명</label><input class="input" id="smpName" type="text" maxlength="60" value="' + esc(f.name) + '"></div>' +
         '<div class="field"><label for="smpType">구분</label><select class="input" id="smpType">' +
@@ -5859,10 +5875,6 @@
         '<div class="field"><label for="smpLang">언어</label><select class="input" id="smpLang">' +
           SAMPLE_LANGS.map((l) => '<option value="' + l.v + '"' + (f.lang === l.v ? " selected" : "") + '>' + l.label + '</option>').join("") +
         '</select></div>' +
-      '</div>' +
-      '<div class="field" style="margin-top:2px"><label for="smpFinal">생성된 샘플 URL</label>' +
-        '<div class="smp-url"><input class="input mono" id="smpFinal" type="text" readonly style="flex:1;min-width:0;font-size:12px;color:#1d3a6b" aria-label="생성된 샘플 URL"></div>' +
-        '<div class="smp-pipe"><span class="s">DB 확보</span>→<span class="s">샘플 제시</span>→<span class="s">대표 승인</span>→<span class="s">정식 연동</span></div>' +
       '</div>';
 
     const foot =
