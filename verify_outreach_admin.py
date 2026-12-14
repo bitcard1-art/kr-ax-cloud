@@ -136,7 +136,9 @@ async def run_width(browser, width, height, tag):
         state["rowsAfterGenerate"] = await page.evaluate("() => document.querySelectorAll('#otQueue tbody tr').length")
         await page.screenshot(path=f"{OUT}/outreach-{width}-after-generate.png", full_page=False)
 
-    if SEND:
+    if SEND and not report.get("sent_once"):
+        # 테스트 발송은 한 번만 — 두 화면(390·1440)을 돌면서 같은 메일을 두 번 보내지 않는다.
+        report["sent_once"] = True
         page.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
         await page.click("#otTest")
         try:
