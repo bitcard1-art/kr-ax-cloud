@@ -1017,6 +1017,45 @@
             <button class="btn btn-ghost btn-sm" id="traceRefresh" type="button">새로고침</button>
           </div>
         </div>
+
+        <!-- TRACE × PAY — 건별 실행 기록과 정산 예정·수수료를 한 줄에서 대조 (앱리스 4단계) -->
+        <div class="stats" id="tpStats">
+          <div class="stat hot">
+            <div class="k">승인 대기</div>
+            <div class="v" id="tpAwait">—</div>
+            <div class="s" id="tpAwaitSub">—</div>
+          </div>
+          <div class="stat blue">
+            <div class="k">에스크로 (결제·정산 대기)</div>
+            <div class="v" id="tpEscrow">—</div>
+            <div class="s" id="tpEscrowSub">—</div>
+          </div>
+          <div class="stat green">
+            <div class="k">정산 완료</div>
+            <div class="v" id="tpSettled">—</div>
+            <div class="s" id="tpSettledSub">—</div>
+          </div>
+          <div class="stat">
+            <div class="k">수수료 합계</div>
+            <div class="v" id="tpFee">—</div>
+            <div class="s" id="tpFeeSub">—</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>TRACE × PAY 정산 대조</h3><div class="spacer"></div>
+            <span class="tiny muted" id="tpPg">—</span>
+            <div class="chips" id="tpStatusChips"></div>
+            <button class="btn btn-ghost btn-sm" id="tpCsv" type="button">CSV</button>
+            <button class="btn btn-ghost btn-sm" id="tpRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <p class="tiny muted" id="tpNote" style="margin:0 0 12px">—</p>
+            <div id="tpRows"></div>
+          </div>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <h3>기록 조회</h3><div class="spacer"></div>
@@ -1270,6 +1309,15 @@
 
         <div class="panel">
           <div class="panel-head">
+            <h3>TRACE × PAY 원장</h3><div class="spacer"></div>
+            <span class="tiny muted" id="tpMiniNote">—</span>
+            <button class="btn btn-ghost btn-sm" data-view="trace" type="button">대조 화면 →</button>
+          </div>
+          <div class="panel-body tight" id="tpMini"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
             <h3>정산 배분 실행</h3><div class="spacer"></div>
             <label class="tiny muted" style="display:flex;align-items:center;gap:6px">수수료율
               <input class="input select-sm" id="stlFeeRate" type="number" step="0.5" min="0" max="50" value="15" style="width:72px"> %
@@ -1471,6 +1519,7 @@
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
+    tp: { data: null, status: "", loading: false },
     pro: { status: "", experts: [], consults: null },
     db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
     memberOptions: null,
@@ -1998,20 +2047,26 @@
     const st = state.stl;
     const qs = new URLSearchParams({ limit: String(st.limit) });
     if (st.status) qs.set("status", st.status);
-    const [overview, events, list, trace] = await Promise.all([
+    const [overview, events, list, trace, tp] = await Promise.all([
       api("/v1/platform/settlements/overview"),
       api("/v1/platform/billing/events?status=recorded&limit=50"),
       api("/v1/platform/settlements?" + qs.toString()),
       api("/v1/platform/settlements/trace?limit=30"),
+      api("/v1/platform/trace/pay?limit=200").catch(() => null),
     ]);
     st.overview = overview;
     st.events = events;
     st.list = list;
     st.trace = trace;
+    if (tp) {
+      if (!state.tp) state.tp = { data: null, status: "", loading: false };
+      state.tp.data = tp;
+    }
     renderStlOverview();
     renderStlEvents();
     renderStlList();
     renderStlTrace();
+    renderTracePayMini();
   }
 
   function renderStlOverview() {
@@ -4412,6 +4467,241 @@
     });
   }
 
+  // ── TRACE × PAY — 실행 기록과 정산 예정·수수료 대조 (앱리스 4단계) ────
+  const TP_STATUS = [
+    { key: "", label: "전체" },
+    { key: "awaiting_approval", label: "승인 대기" },
+    { key: "escrow", label: "에스크로" },
+    { key: "settled", label: "정산 완료" },
+    { key: "void", label: "취소" },
+  ];
+  const TP_BADGE = { awaiting_approval: "b-awaiting_approval", escrow: "b-new", settled: "b-executed", void: "b-closed" };
+  const TP_STATE_LABEL = { awaiting_approval: "승인 대기", escrow: "에스크로", settled: "정산 완료", void: "취소" };
+  const TP_BILLING = { deducted: "차감", separate_invoice: "별도 인보이스" };
+
+  async function loadTracePay() {
+    if (!state.tp) state.tp = { data: null, status: "", loading: false };
+    const st = state.tp;
+    if (st.loading) return;
+    st.loading = true;
+    try {
+      const qs = new URLSearchParams({ limit: "200" });
+      if (st.status) qs.set("status", st.status);
+      st.data = await api("/v1/platform/trace/pay?" + qs.toString());
+      renderTracePay();
+      renderTracePayMini();
+    } finally {
+      st.loading = false;
+    }
+  }
+
+  function tpStateCounts(d) {
+    const s = (d && d.summary) || {};
+    const out = {};
+    (s.byState || []).forEach((x) => { out[x.state] = x.count; });
+    return out;
+  }
+
+  function renderTracePay() {
+    const d = (state.tp && state.tp.data) || null;
+    const chips = $("#tpStatusChips");
+    if (chips) {
+      chips.innerHTML = TP_STATUS.map((s) =>
+        '<button class="chip' + ((state.tp.status || "") === s.key ? " on" : "") + '" data-tpstatus="' + esc(s.key) + '" type="button">' + esc(s.label) + "</button>").join("");
+    }
+    const pg = $("#tpPg");
+    if (pg) {
+      pg.textContent = d && d.pg ? (d.pg.connected ? d.pg.label : "PG 미연동 · 결제/정산 대기 큐(에스크로)만") : "—";
+      pg.title = d && d.pg ? d.pg.detail || "" : "";
+    }
+    if (!d) {
+      if ($("#tpRows")) $("#tpRows").innerHTML = '<div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/trace/pay</span></div>';
+      return;
+    }
+    const counts = tpStateCounts(d);
+    const s = d.summary || {};
+    $("#tpAwait").textContent = num(counts.awaiting_approval || 0);
+    $("#tpAwaitSub").textContent = "AI 실행이 사람 승인 앞에서 멈춘 건";
+    $("#tpEscrow").textContent = num(counts.escrow || 0);
+    $("#tpEscrowSub").textContent = "공급가 " + money(s.gross) + " · 결제·정산 전";
+    $("#tpSettled").textContent = num(counts.settled || 0);
+    $("#tpSettledSub").textContent = "취소 " + num(counts.void || 0) + "건 · 정산 예정 " + money(s.settlement);
+    $("#tpFee").textContent = money(s.fee);
+    $("#tpFeeSub").textContent = "국내 0.5% · B2B 6% · PRO 15% · 예상 " + num(s.estimated) + "건";
+    $("#tpNote").textContent =
+      "원장 " + num(s.count) + "건 — agent_actions(실행·승인)와 billing_events(정산 엔진)를 합쳐 보여 줍니다. " +
+      (d.pg && d.pg.connected
+        ? "PG 연동: " + d.pg.label
+        : "카드 PG 연동 전이라 결제는 일어나지 않고, 에스크로 상태로만 쌓입니다.");
+
+    const rows = d.rows || [];
+    if (!rows.length) {
+      $("#tpRows").innerHTML = '<div class="empty"><b>아직 원장이 비어 있습니다</b><span>AI 위임 실행(KAMF 예약·B2B RFQ·BPO 접수)이나 PRO 상담 과금이 일어나면 이 자리에 쌓입니다.</span></div>';
+      return;
+    }
+    $("#tpRows").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>시각</th><th>TRACE</th><th>업무 · 범위</th><th class="num">공급가</th>' +
+      '<th class="num hide-sm">수수료</th><th class="num">정산 예정</th><th>상태</th><th class="hide-sm">PG</th>' +
+      '</tr></thead><tbody>' +
+      rows.map((r) => '<tr class="tr-row" data-tp="' + esc(r.id) + '" style="cursor:pointer">' +
+        '<td class="t-time" title="' + esc(fmtFull(r.at)) + '">' + esc(fmtTime(r.at)) + '</td>' +
+        '<td class="mono tiny">' + (r.trace.id ? esc(shortId(r.trace.id)) : '<span class="muted">과금 원장</span>') + '</td>' +
+        '<td>' + esc(r.trace.action) + ' <span class="tiny muted">' + esc(r.trace.scope) + (r.trace.site ? " · " + esc(r.trace.site) : "") + '</span>' +
+          (r.trace.estimated ? '<span class="tiny" style="color:var(--warn)"> 예상</span>' : "") + '</td>' +
+        '<td class="num">' + money(r.pay.gross, r.pay.currency) + '</td>' +
+        '<td class="num hide-sm">' + money(r.pay.feeAmount, r.pay.currency) +
+          '<br><span class="tiny muted">' + esc(Math.round((r.pay.feeRate || 0) * 10000) / 100 + "% · " + (TP_BILLING[r.pay.billingMode] || r.pay.billingMode)) + '</span></td>' +
+        '<td class="num"><b>' + money(r.pay.settlementAmount, r.pay.currency) + '</b></td>' +
+        '<td><span class="badge ' + esc(TP_BADGE[r.pay.state] || "") + '">' + esc(TP_STATE_LABEL[r.pay.state] || r.pay.state) + '</span></td>' +
+        '<td class="hide-sm tiny muted">' + esc(r.pay.pgState === "pg_paid" ? "결제 완료" : r.pay.pgState === "pg_pending" ? "결제 대기" : "미연동") + '</td></tr>').join("") +
+      "</tbody></table></div>";
+  }
+
+  function renderTracePayMini() {
+    const el = $("#tpMini");
+    if (!el) return;
+    const d = (state.tp && state.tp.data) || null;
+    const note = $("#tpMiniNote");
+    if (!d) {
+      el.innerHTML = '<div class="empty"><b>TRACE × PAY 원장을 읽지 못했습니다</b><span>TRACE 탭에서 다시 시도해 보세요.</span></div>';
+      if (note) note.textContent = "—";
+      return;
+    }
+    const counts = tpStateCounts(d);
+    const s = d.summary || {};
+    if (note) {
+      note.textContent = "원장 " + num(s.count) + "건 · 승인 대기 " + num(counts.awaiting_approval || 0) + " · 에스크로 " + num(counts.escrow || 0) +
+        " · 수수료 " + money(s.fee) + " · " + (d.pg && d.pg.connected ? "PG 연동" : "PG 미연동");
+    }
+    const rows = (d.rows || []).slice(0, 6);
+    if (!rows.length) {
+      el.innerHTML = '<div class="empty"><b>아직 원장이 비어 있습니다</b><span>AI 위임 실행·PRO 상담 과금이 일어나면 여기에 정산 예정액이 쌓입니다.</span></div>';
+      return;
+    }
+    el.innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>시각</th><th>업무</th><th class="num">공급가</th><th class="num hide-sm">수수료</th><th class="num">정산 예정</th><th>상태</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr class="tr-row" data-tp="' + esc(r.id) + '" style="cursor:pointer">' +
+        '<td class="t-time">' + esc(fmtTime(r.at)) + '</td>' +
+        '<td>' + esc(r.trace.action) + ' <span class="tiny muted">' + esc(r.trace.scope) + '</span></td>' +
+        '<td class="num">' + money(r.pay.gross, r.pay.currency) + '</td>' +
+        '<td class="num hide-sm">' + money(r.pay.feeAmount, r.pay.currency) + '</td>' +
+        '<td class="num"><b>' + money(r.pay.settlementAmount, r.pay.currency) + '</b></td>' +
+        '<td><span class="badge ' + esc(TP_BADGE[r.pay.state] || "") + '">' + esc(TP_STATE_LABEL[r.pay.state] || r.pay.state) + '</span></td></tr>').join("") +
+      "</tbody></table></div>";
+  }
+
+  async function openTracePay(id) {
+    let d;
+    try {
+      d = await api("/v1/platform/trace/pay/" + encodeURIComponent(id));
+    } catch (err) {
+      return handleErr(err);
+    }
+    const r = d.row;
+    const pay = r.pay || {};
+    const tr = r.trace || {};
+    const canApprove = pay.state === "awaiting_approval";
+    const canSettle = pay.state === "escrow";
+    const canVoid = pay.state !== "void" && pay.state !== "settled";
+    const ai = tr.requestingAi ? [tr.requestingAi.name, tr.requestingAi.id, tr.requestingAi.vendor].filter(Boolean).join(" · ") : "—";
+    const body =
+      '<dl class="kv" style="margin-bottom:14px">' +
+        "<dt>시각</dt><dd>" + esc(fmtFull(r.at)) + "</dd>" +
+        "<dt>TRACE</dt><dd class=\"mono tiny\">" + esc(tr.id || "과금 원장 직접 기록") + "</dd>" +
+        "<dt>업무</dt><dd class=\"mono\">" + esc(tr.action + " · " + tr.scope) + "</dd>" +
+        "<dt>요청 AI</dt><dd>" + esc(ai) + "</dd>" +
+        "<dt>위임자</dt><dd class=\"mono tiny\">" + esc(tr.delegatorId || "—") + "</dd>" +
+        "<dt>승인자</dt><dd>" + esc(tr.approverId || "—") + "</dd>" +
+        "<dt>예외 사유</dt><dd>" + esc(tr.exceptionReason || "—") + "</dd>" +
+        "<dt>공급가</dt><dd>" + esc(money(pay.gross, pay.currency)) + "</dd>" +
+        "<dt>수수료</dt><dd>" + esc(money(pay.feeAmount, pay.currency) + " (" + Math.round((pay.feeRate || 0) * 10000) / 100 + "% · " + (TP_BILLING[pay.billingMode] || pay.billingMode) + ")") + "</dd>" +
+        "<dt>정산 예정액</dt><dd><b>" + esc(money(pay.settlementAmount, pay.currency)) + "</b></dd>" +
+        "<dt>상태</dt><dd>" + esc(TP_STATE_LABEL[pay.state] || pay.state) + (pay.estimated ? " (예상 금액)" : "") + "</dd>" +
+        "<dt>PG</dt><dd>" + esc(d.pg && d.pg.connected ? d.pg.label : "미연동 — 결제/정산 대기 큐") + "</dd>" +
+      "</dl>" +
+      (pay.next ? '<div class="msg-box" style="margin-bottom:12px">' + esc(pay.next) + "</div>" : "") +
+      (r.billing
+        ? '<div class="section-label">연결된 정산</div><dl class="kv">' +
+            "<dt>과금 이벤트</dt><dd class=\"mono tiny\">" + esc(shortId(r.billing.id)) + " · " + esc(r.billing.status || "—") + "</dd>" +
+            "<dt>명세서</dt><dd>" + esc(r.billing.settlementNo || "아직 배분 전") + (r.billing.settlementStatus ? " · " + esc(r.billing.settlementStatus) : "") + "</dd>" +
+            "<dt>실지급액</dt><dd>" + esc(r.billing.payableAmount == null ? "—" : money(r.billing.payableAmount, pay.currency)) + "</dd>" +
+          "</dl>"
+        : '<div class="section-label">연결된 정산</div><div class="msg-box">billing_events 에 지급 이벤트가 없습니다 — 별도 인보이스 방식이거나 금액·수취인이 정해지지 않은 건입니다.</div>') +
+      (d.delegation ? '<div class="section-label">위임 실행</div><dl class="kv">' +
+            "<dt>접수번호</dt><dd class=\"mono\">" + esc(d.delegation.receiptNo || "—") + "</dd>" +
+            "<dt>판정</dt><dd>" + esc(d.delegation.decision || "—") + " / " + esc(d.delegation.status || "—") + "</dd>" +
+          "</dl>" : "") +
+      (r.ledger ? '<div class="section-label">원장 해시</div><div class="mono tiny" style="word-break:break-all">prev ' + esc(r.ledger.prev_hash || "—") + '<br>hash ' + esc(r.ledger.hash || "—") + "</div>" : "");
+
+    const foot =
+      (canApprove ? '<button class="btn btn-primary btn-sm" data-tpact="approve" type="button">승인 → 에스크로</button>' : "") +
+      (canSettle ? '<button class="btn btn-dark btn-sm" data-tpact="settled" type="button">정산 완료 처리</button>' : "") +
+      (canVoid ? '<button class="btn btn-ghost btn-sm" data-tpact="void" type="button">취소</button>' : "") +
+      '<button class="btn btn-ghost btn-sm" data-close="1" type="button">닫기</button>';
+
+    openModal({
+      title: "TRACE × PAY 상세",
+      body,
+      foot,
+      onMount: () => {
+        $$('#modalRoot [data-tpact]').forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const act = btn.dataset.tpact;
+            btn.disabled = true;
+            try {
+              if (act === "approve") {
+                await api("/v1/platform/trace/pay/" + encodeURIComponent(r.id) + "/approve", { method: "POST", body: {} });
+                toast("승인했습니다 — 에스크로로 넘겼습니다", "ok");
+              } else {
+                let reason = "";
+                if (act === "void") {
+                  reason = (window.prompt("취소 사유를 적어 주세요(필수)", "") || "").trim();
+                  if (reason.length < 2) return;
+                }
+                await api("/v1/platform/trace/pay/" + encodeURIComponent(r.id) + "/state", { method: "POST", body: { state: act, reason } });
+                toast(act === "void" ? "취소했습니다" : "정산 완료로 바꿨습니다", "ok");
+              }
+              closeModal();
+              loadTracePay().catch(handleErr);
+            } catch (err) {
+              handleErr(err);
+            } finally {
+              btn.disabled = false;
+            }
+          });
+        });
+      },
+    });
+  }
+
+  async function downloadTracePayCsv() {
+    const headers = { Accept: "text/csv" };
+    if (state.key) headers["X-Admin-Key"] = state.key;
+    else if (state.bearerToken) headers["Authorization"] = "Bearer " + state.bearerToken;
+    const qs = new URLSearchParams();
+    if (state.tp && state.tp.status) qs.set("status", state.tp.status);
+    try {
+      const res = await fetch(state.api.replace(/\/$/, "") + "/v1/platform/trace/pay/export.csv" + (qs.toString() ? "?" + qs.toString() : ""), {
+        headers,
+        credentials: "include",
+        cache: "no-store",
+      });
+      if (!res.ok) throw new Error("CSV " + res.status);
+      const blob = await res.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+      a.download = "aidodo-trace-pay-" + stamp + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast("CSV를 내려받았습니다 (" + (res.headers.get("X-Trace-Pay-Rows") || "?") + "행)", "ok");
+    } catch (err) {
+      toast(err.message || "CSV를 만들지 못했습니다", "err");
+    }
+  }
+
   function renderTraceTable() {
     const el = $("#traceTable");
     el.innerHTML = renderTraceRows(state.trace);
@@ -5444,7 +5734,7 @@
     const langWrap = $("#adminLangWrap");
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs";
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (v === "trace") loadTrace().catch(handleErr);
+    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); }
     if (v === "geo") loadGeo().catch(handleErr);
     if (v === "cs") loadCs().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
@@ -5695,7 +5985,22 @@
         if (tr && tr.dataset.trace) openTrace(tr.dataset.trace);
       });
     });
-    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); toast("새로고침했습니다.", "ok"); });
+    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); toast("새로고침했습니다.", "ok"); });
+    // TRACE × PAY
+    if ($("#tpRefresh")) $("#tpRefresh").addEventListener("click", () => loadTracePay().then(() => toast("TRACE × PAY 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#tpCsv")) $("#tpCsv").addEventListener("click", () => downloadTracePayCsv());
+    if ($("#tpStatusChips")) $("#tpStatusChips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-tpstatus]");
+      if (!chip) return;
+      state.tp.status = chip.getAttribute("data-tpstatus") || "";
+      loadTracePay().catch(handleErr);
+    });
+    ["#tpRows", "#tpMini"].forEach((sel) => {
+      if ($(sel)) $(sel).addEventListener("click", (e) => {
+        const tr = e.target.closest("tr[data-tp]");
+        if (tr && tr.dataset.tp) openTracePay(tr.dataset.tp).catch(handleErr);
+      });
+    });
     if ($("#geoRefresh")) $("#geoRefresh").addEventListener("click", () => loadGeo().then(() => toast("GEO 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
     if ($("#geoRemeasure")) $("#geoRemeasure").addEventListener("click", () => loadGeo(true).then(() => toast("자사 10곳을 다시 측정했습니다.", "ok")).catch(handleErr));
     if ($("#csRefresh")) $("#csRefresh").addEventListener("click", () => loadCs().then(() => toast("상담 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
@@ -5714,7 +6019,10 @@
     });
     setTimeout(loadKamfSide, 1500);
     window.addEventListener("hashchange", () => {
-      const hv = String(location.hash || "").replace(/^#/, "");
+      let hv = String(location.hash || "").replace(/^#/, "");
+      // 해시 별칭 — #settlement · #trace-pay · #paytrace 로 바로 들어와도 본 화면이 열리게 한다.
+      if (hv === "settlement" || hv === "settlements-pay") hv = "settlements";
+      if (hv === "trace-pay" || hv === "paytrace" || hv === "tracepay") hv = "trace";
       if (hv && $("#view-" + hv) && $("#app") && !$("#app").classList.contains("hidden")) switchView(hv);
     });
     if ($("#adminLang")) $("#adminLang").addEventListener("change", () => {
