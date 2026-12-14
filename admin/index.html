@@ -4868,19 +4868,24 @@
   async function dbSearch() {
     dbSyncFromForm();
     const d = state.db;
-    if (d.busy) return;
+    // 소스를 바꾸는 중에 검색을 누르면 먼저 보낸 요청이 늦게 도착해 결과를 덮는다 —
+    // 요청마다 번호를 매기고 마지막 번호의 응답만 그린다(요청을 버리지 않는다).
+    const seq = (d.seq = (d.seq || 0) + 1);
     d.busy = true;
     $("#dbResults").innerHTML = '<div class="empty"><b>검색 중…</b><span>GET /v1/db/search</span></div>';
     try {
       const r = await api("/v1/db/search?" + dbQuery());
+      if (seq !== d.seq) return;
       d.total = r.total;
+      d.offset = r.offset;
       dbRender(r);
     } catch (err) {
+      if (seq !== d.seq) return;
       $("#dbResults").innerHTML = '<div class="empty"><b>검색하지 못했습니다</b><span>' + esc(err.message || "API 오류") + '</span></div>';
       $("#dbResultMeta").textContent = "—";
       throw err;
     } finally {
-      d.busy = false;
+      if (seq === d.seq) d.busy = false;
     }
   }
 
