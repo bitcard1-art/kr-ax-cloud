@@ -238,7 +238,7 @@
   .modal-head{padding:16px 18px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:10px}
   .modal-head h3{margin:0;font-size:16px}
   .modal-head .x{margin-left:auto;border:0;background:transparent;font-size:20px;line-height:1;color:var(--muted)}
-  .modal-body{padding:18px;overflow:auto}
+  .modal-body{padding:18px;overflow:auto;min-width:0}
   .modal-foot{padding:14px 18px;border-top:1px solid var(--line-2);display:flex;gap:8px;justify-content:flex-end;background:#fbfcfe;flex-wrap:wrap}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;
     padding:11px 16px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(9,20,40,.3);
@@ -635,6 +635,41 @@
   @media (max-width:1100px){ .mg-workers{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media (max-width:900px){ .mg-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-workers{grid-template-columns:1fr} .mg-t{grid-template-columns:1fr} .mg-t .meta{text-align:left;white-space:normal} }
 
+  /* ── 🎯 영업 실행 에이전트 ──────────────────────────── */
+  .ot-policy{display:grid;gap:12px}
+  .ot-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .ot-mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid #e0e5ee;background:#fff;border-radius:11px;padding:11px 13px;text-align:left;font-size:13px;font-weight:800;color:#33415c;cursor:pointer;min-width:0}
+  .ot-mode small{font-size:11px;font-weight:600;color:#7a88a0;line-height:1.45}
+  .ot-mode.on{border-color:#1e4ba8;background:#f4f8ff;color:#17408f;box-shadow:0 0 0 2px rgba(30,75,168,.08)}
+  .ot-mode.on.auto{border-color:#c2410c;background:#fff7f2;color:#9a3412;box-shadow:0 0 0 2px rgba(194,65,12,.08)}
+  .ot-fields{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+  .ot-fields label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:#41506b}
+  .ot-fields .input{width:96px;padding:7px 9px;text-align:center}
+  .ot-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .ot-row-draft{max-width:420px}
+  .ot-row-draft b{display:block;font-size:12.3px;color:#1d2b45;line-height:1.4;overflow-wrap:anywhere}
+  .ot-row-draft .snip{display:block;margin-top:3px;font-size:11px;color:#7a88a0;line-height:1.45;max-height:2.9em;overflow:hidden}
+  .ot-mail{font-size:11.5px;overflow-wrap:anywhere}
+  .ot-mail .dom{color:#7a88a0}
+  .ot-acts{display:flex;flex-wrap:wrap;gap:5px}
+  .ot-acts .btn{padding:5px 9px !important;font-size:11.4px !important;white-space:nowrap}
+  .ot-err{display:block;margin-top:3px;font-size:10.5px;color:#B42318;line-height:1.4;overflow-wrap:anywhere}
+  .ot-preview{display:grid;gap:12px;min-width:0}
+  .ot-preview *{min-width:0}
+  .ot-preview .subj{font-size:14px;font-weight:800;color:#1d2b45;line-height:1.45;overflow-wrap:anywhere}
+  .ot-preview .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:#7a88a0;overflow-wrap:anywhere}
+  .ot-preview .steps{display:grid;gap:8px}
+  .ot-preview .step{border:1px solid #e6e9f0;border-radius:9px;padding:8px 10px;background:#fbfcfe}
+  .ot-preview .step b{display:block;font-size:12px;color:#1d2b45}
+  .ot-preview .step span{display:block;margin-top:2px;font-size:11.5px;color:#4c5b75;line-height:1.5;overflow-wrap:anywhere}
+  .ot-preview .step .mono{word-break:break-all;font-size:10.5px;color:#5b6b86}
+  .ot-preview .body{margin:0;padding:11px 12px;border:1px solid #e6e9f0;border-radius:9px;background:#fbfcfe;font-size:12px;line-height:1.6;color:#26334d;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:320px;overflow:auto}
+  .ot-src{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .ot-src .box{border:1px solid #e6e9f0;border-radius:10px;padding:10px 11px;background:#fbfcfe;min-width:0}
+  .ot-src .box b{display:block;font-size:12.3px;color:#1d2b45}
+  .ot-src .box span{display:block;margin-top:3px;font-size:11px;color:#7a88a0;line-height:1.45}
+  @media (max-width:900px){ .ot-modes{grid-template-columns:1fr} .ot-src{grid-template-columns:1fr} .ot-row-draft{max-width:none} }
+
   /* ── 🗺️ 에이전트 지도 ───────────────────────────────── */
   .am-updated{margin:-6px 0 14px;display:flex;gap:7px 9px;flex-wrap:wrap;align-items:center;line-height:1.5}
   .am-updated b{color:#41506b;font-weight:750}
@@ -820,6 +855,7 @@
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
       <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
       <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
+      <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영업 실행 에이전트</span><span class="count zero" id="navOutreach">0</span></button>
       <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
       <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
       <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
@@ -1597,6 +1633,98 @@
 
       <!-- 5. 생태계 -->
       <!-- 5. 회원 · 매출 -->
+      <section id="view-outreach" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>🎯 영업 실행 에이전트</h2>
+            <p>통합 DB(<b>국내 기업 · 해외 중소기업</b>)와 24시 발굴 리드에서 <b>검증된 이메일</b>만 골라 <b>AIDODO 글로벌 비즈니스 그룹</b> 명의의 4단계 안내 초안을 만듭니다. 기본은 <b>승인 후 발송</b> — 확인한 건만 실제로 나가고, 같은 주소로는 두 번 보내지 않습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <span class="mg-badge" id="otBadge"><span class="dot"></span><span id="otBadgeText">확인 중…</span></span>
+            <button class="btn btn-ghost btn-sm" id="otTest" type="button">내 메일로 테스트</button>
+            <button class="btn btn-ghost btn-sm" id="otRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats mg-stats" id="otCards">
+          <div class="stat blue"><div class="k">대기 초안</div><div class="v" id="otQueued">—</div><div class="s">승인 전 — 발송 안 됨</div></div>
+          <div class="stat"><div class="k">승인</div><div class="v" id="otApproved">—</div><div class="s">발송 실행 대기</div></div>
+          <div class="stat green"><div class="k">발송 완료</div><div class="v" id="otSent">—</div><div class="s" id="otSentSub">누적</div></div>
+          <div class="stat hot"><div class="k">실패</div><div class="v" id="otFailed">—</div><div class="s" id="otFailedSub">사유 기록</div></div>
+          <div class="stat"><div class="k">오늘 발송</div><div class="v" id="otToday">—</div><div class="s" id="otTodaySub">KST 기준</div></div>
+          <div class="stat"><div class="k">제외</div><div class="v" id="otRejected">—</div><div class="s">다시 보내지 않음</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>발송 정책</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="otProvider">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="ot-policy">
+              <div class="ot-modes" id="otModes" role="group" aria-label="발송 모드">
+                <button class="ot-mode on" type="button" data-otmode="approval_required">✅ 승인 후 발송<small>기본값 — 초안을 보고 [승인·발송]한 건만 나갑니다.</small></button>
+                <button class="ot-mode auto" type="button" data-otmode="auto">🚀 완전 자동 발송<small>승인 없이 검증된 후보로 실제 메일이 나갑니다.</small></button>
+              </div>
+              <div class="ot-fields">
+                <label>일일 발송 상한<input class="input" id="otCap" type="number" min="0" max="500" step="1" value="50"></label>
+                <label>1회 발송<input class="input" id="otPerRun" type="number" min="1" max="100" step="1" value="10"></label>
+                <label>초안 생성 수<input class="input" id="otBatch" type="number" min="1" max="100" step="1" value="20"></label>
+                <button class="btn btn-ghost btn-sm" id="otSavePolicy" type="button">정책 저장</button>
+              </div>
+            </div>
+            <p class="mg-note" id="otPolicyNote">—</p>
+            <div class="ot-actions">
+              <button class="btn btn-primary btn-sm" id="otGenerate" type="button">✨ 신규 초안 일괄 생성</button>
+              <button class="btn btn-dark btn-sm" id="otRun" type="button">▶ 승인 건 발송 실행</button>
+              <span class="tiny muted" id="otLastRun">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>영업 실행 큐</h3>
+            <div class="spacer"></div>
+            <div class="chips" id="otStatusChips">
+              <button class="chip on" data-otstatus="" type="button">전체</button>
+              <button class="chip" data-otstatus="queued" type="button">대기</button>
+              <button class="chip" data-otstatus="approved" type="button">승인</button>
+              <button class="chip" data-otstatus="sent" type="button">발송</button>
+              <button class="chip" data-otstatus="failed" type="button">실패</button>
+              <button class="chip" data-otstatus="rejected" type="button">제외</button>
+            </div>
+            <select class="input select-sm" id="otChannel" aria-label="채널">
+              <option value="">전 채널</option>
+              <option value="email">이메일</option>
+              <option value="sns">SNS</option>
+            </select>
+            <input class="input" id="otQ" type="search" placeholder="업체 · 이메일 검색" style="max-width:200px">
+            <span class="tiny muted" id="otQueueMeta">—</span>
+          </div>
+          <div class="panel-body tight" id="otQueue"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/outreach/queue</span></div></div>
+          <div class="panel-body db-pager" style="border-top:1px solid var(--line)">
+            <span class="tiny muted" id="otPage">—</span>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" id="otPrev" type="button">← 이전</button>
+            <button class="btn btn-ghost btn-sm" id="otNext" type="button">다음 →</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>후보 출처 · 발송 원칙</h3><div class="spacer"></div><span class="tiny muted" id="otSrcMeta">—</span></div>
+          <div class="panel-body">
+            <div class="ot-src" id="otSources"></div>
+            <p class="mg-note" style="margin-top:12px">
+              초안은 <b>4단계 고정 구조</b>(① GEO 검수 샘플 → ② AI 고객센터 테스트 → ③ 무료 가입 → ④ 맞춤 제안)이고, AI(Gemini)는 <b>제목과 인사 한 줄</b>만 씁니다 — 가격·실적 같은 사실은 만들지 않습니다.
+              실제 발송은 Resend 응답의 메시지 id 로만 확인하고, 실패하면 사유를 그대로 남깁니다(성공으로 꾸미지 않습니다). 수신 거부 회신이 오면 그 행을 [제외]하면 같은 주소로 다시 나가지 않습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="view-members" class="hidden">
         <div class="page-head">
           <div>
@@ -1915,6 +2043,7 @@
       targets: { loaded: false, rows: [], total: 0, limit: 30, offset: 0, entityType: "", country: "", q: "" },
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
+    outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false },
     memberOptions: null,
     busy: false,
   };
@@ -5200,15 +5329,17 @@
     wrap.innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
       '<th>전문가</th><th>분야 · 요금</th><th class="hide-sm">활동 유형</th><th class="hide-sm">수취인(정산)</th><th>상태</th><th>신청</th><th></th>' +
       '</tr></thead><tbody>' + rows.map((e) => {
-        const act = e.status === "pending"
+        const act = (e.status === "pending"
           ? '<button class="btn btn-primary btn-sm" data-proapprove="' + esc(e.id) + '" type="button">승인 · 마켓 게시</button>'
           : e.status === "suspended"
             ? '<button class="btn btn-primary btn-sm" data-proapprove="' + esc(e.id) + '" type="button">다시 게시</button>'
-            : '<button class="btn btn-ghost btn-sm" data-prosuspend="' + esc(e.id) + '" type="button">일시정지</button>';
+            : '<button class="btn btn-ghost btn-sm" data-prosuspend="' + esc(e.id) + '" type="button">일시정지</button>') +
+          (e.certSummary || e.certFileCount ? '<button class="btn btn-ghost btn-sm" data-prodocs="' + esc(e.id) + '" type="button">서류 보기</button>' : '');
         return '<tr>' +
           '<td><b>' + esc(e.displayName) + '</b><div class="tiny muted">' + esc(e.roleTitle || e.categoryLabel) + ' · <span class="mono">' + esc(e.slug) + '</span></div></td>' +
           '<td>' + esc(e.categoryLabel) + '<div class="tiny muted">' + esc(e.rateModeLabel + " · " + e.rateText) + '</div></td>' +
-          '<td class="hide-sm">' + esc(PRO_VERIFY_LABEL[e.verifyType] || e.verifyType) + '</td>' +
+          '<td class="hide-sm">' + esc(PRO_VERIFY_LABEL[e.verifyType] || e.verifyType) +
+            (e.certSummary ? '<div class="tiny muted" style="margin-top:3px">' + esc(e.certSummary) + '</div>' : '') + '</td>' +
           '<td class="hide-sm mono tiny">' + (e.memberId ? esc(String(e.memberId).slice(0, 8) + "…") : '<span class="tiny" style="color:#B42318">미연결 — 과금 생략</span>') + '<div class="tiny muted">' + esc(e.contactEmail || "") + '</div></td>' +
           '<td>' + badge(e.status === "approved" ? "executed" : e.status === "pending" ? "awaiting_approval" : "blocked", PRO_STATUS_LABEL[e.status] || e.status) + '</td>' +
           '<td class="tiny muted">' + esc(fmtDay(e.createdAt)) + '<div>' + esc(e.source === "self_apply" ? "회원 신청" : "관리자 등록") + '</div></td>' +
@@ -5277,7 +5408,55 @@
       if (a) return approveProExpert(a.getAttribute("data-proapprove"));
       const s = e.target.closest("[data-prosuspend]");
       if (s) return suspendProExpert(s.getAttribute("data-prosuspend"));
+      const d = e.target.closest("[data-prodocs]");
+      if (d) return openProDocs(d.getAttribute("data-prodocs"));
     });
+  }
+
+  // ── 입점 서류 보기 — 자격증·면허·사업자등록증(관리자만) ──
+  async function openProDocs(id) {
+    try {
+      const res = await api("/v1/platform/pro/experts/" + encodeURIComponent(id));
+      const x = res.expert || {};
+      const files = x.certFiles || [];
+      const fileHtml = files.length
+        ? files.map((f) => {
+            const isImg = String(f.type || "").startsWith("image/");
+            const safeName = esc(f.name || ("증명서 " + (f.index + 1)));
+            const kb = f.size ? Math.round(f.size / 1024) + "KB" : "";
+            if (isImg && f.dataUrl) {
+              return '<div class="field" style="grid-column:1/-1"><label>' + safeName + ' <span class="tiny muted">' + esc(kb) + '</span></label>' +
+                '<a href="' + esc(f.dataUrl) + '" target="_blank" rel="noopener"><img src="' + esc(f.dataUrl) + '" alt="' + safeName + '" style="max-width:100%;border:1px solid var(--line);border-radius:10px"></a></div>';
+            }
+            return '<div class="field" style="grid-column:1/-1"><label>' + safeName + ' <span class="tiny muted">' + esc(kb) + '</span></label>' +
+              (f.dataUrl
+                ? '<a class="btn btn-ghost btn-sm" href="' + esc(f.dataUrl) + '" download="' + safeName + '" target="_blank" rel="noopener">PDF · 파일 열기 ↓</a>'
+                : '<span class="tiny muted">원본이 저장되어 있지 않습니다.</span>') + '</div>';
+          }).join("")
+        : '<p class="tiny muted" style="margin:0">첨부된 증명서류가 없습니다.</p>';
+      openModal({
+        title: "입점 서류 — " + (x.displayName || "전문가"),
+        body:
+          '<p class="hint" style="margin:0 0 12px">이 화면은 관리자 심사용입니다. 서류 원본은 공개 마켓에 노출되지 않습니다.</p>' +
+          '<div class="form-grid">' +
+          '<div class="field" style="grid-column:1/-1"><label>활동 유형 · 상태</label><div>' + esc((PRO_VERIFY_LABEL[x.verifyType] || x.verifyType || "") + " · " + (PRO_STATUS_LABEL[x.status] || x.status || "")) + '</div></div>' +
+          '<div class="field" style="grid-column:1/-1"><label>자격증·면허·사업자 정보</label><div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(x.certInfo || "—") + '</div></div>' +
+          (x.applyNote ? '<div class="field" style="grid-column:1/-1"><label>신청 메모</label><div style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(x.applyNote) + '</div></div>' : '') +
+          '<div class="field" style="grid-column:1/-1"><label>증명서류 ' + files.length + '장</label>' + fileHtml + '</div>' +
+          '<div class="field" style="grid-column:1/-1"><label>연락</label><div class="tiny muted">' + esc(x.contactEmail || "—") + '</div></div>' +
+          '</div>',
+        foot: '<button class="btn btn-ghost" data-close type="button">닫기</button>' +
+          (x.status === "approved"
+            ? '<button class="btn btn-ghost" type="button" id="proDocSuspend">일시정지</button>'
+            : '<button class="btn btn-primary" type="button" id="proDocApprove">승인 · 마켓 게시</button>'),
+        onMount: () => {
+          const ap = $("#proDocApprove");
+          if (ap) ap.addEventListener("click", async () => { closeModal(); await approveProExpert(x.id); });
+          const sp = $("#proDocSuspend");
+          if (sp) sp.addEventListener("click", async () => { closeModal(); await suspendProExpert(x.id); });
+        },
+      });
+    } catch (err) { handleErr(err); }
   }
 
   function openProSeedModal() {
@@ -6708,6 +6887,357 @@
     await Promise.all(jobs);
   }
 
+  // ── 🎯 영업 실행 에이전트 ─────────────────────────────
+  const OT_STATUS_LABEL = { queued: "대기", approved: "승인", ready: "게시 준비", sending: "발송 중", sent: "발송 완료", failed: "실패", rejected: "제외" };
+  const OT_STATUS_BADGE = { queued: "awaiting_approval", approved: "executed", ready: "new", sending: "awaiting_approval", sent: "executed", failed: "blocked", rejected: "rejected2" };
+  const OT_TYPE_LABEL = { smb: "소상공인", sme: "중소기업", public: "공공기관" };
+  const OT_CHANNEL_LABEL = { email: "이메일", sns: "SNS" };
+
+  function otModeLabel(mode) {
+    return mode === "auto" ? "완전 자동 발송" : "승인 후 발송";
+  }
+
+  async function loadOutreach() {
+    if (!$("#view-outreach")) return;
+    const s = state.outreach;
+    const qs = new URLSearchParams({ limit: String(s.limit), offset: String(s.offset) });
+    if (s.status) qs.set("status", s.status);
+    if (s.channel) qs.set("channel", s.channel);
+    if (s.q) qs.set("q", s.q);
+    const [status, queue] = await Promise.all([
+      api("/v1/platform/outreach/status"),
+      api("/v1/platform/outreach/queue?" + qs.toString()),
+    ]);
+    s.statusData = status;
+    s.rows = queue.rows || [];
+    s.total = queue.total || 0;
+    renderOutreach();
+  }
+
+  function renderOutreach() {
+    const s = state.outreach;
+    const d = s.statusData || {};
+    const cfg = d.config || {};
+    const cnt = (d.counts && d.counts.by_status) || {};
+    const auto = cfg.mode === "auto";
+
+    $("#otQueued").textContent = num(cnt.queued || 0);
+    $("#otApproved").textContent = num(cnt.approved || 0);
+    $("#otSent").textContent = num(cnt.sent || 0);
+    $("#otSentSub").textContent = "누적 · SNS 직접 게시 " + num(cnt.ready || 0) + "건 대기";
+    $("#otFailed").textContent = num(cnt.failed || 0);
+    $("#otFailedSub").textContent = (cnt.sending ? "발송 중 " + num(cnt.sending) + "건" : "사유 기록");
+    $("#otToday").textContent = num((d.today && d.today.sent) || 0);
+    $("#otTodaySub").textContent = "상한 " + num((d.today && d.today.cap) || 0) + "건 (KST)";
+    $("#otRejected").textContent = num(cnt.rejected || 0);
+
+    const badge = $("#otBadge");
+    if (badge) {
+      badge.className = "mg-badge " + (auto ? "off" : "on");
+      $("#otBadgeText").textContent = otModeLabel(cfg.mode) + (cfg.enabled === false ? " · 일시정지" : "");
+    }
+    $$("#otModes .ot-mode").forEach((b) => b.classList.toggle("on", b.dataset.otmode === cfg.mode));
+
+    if (!$("#otCap").matches(":focus")) $("#otCap").value = cfg.daily_cap ?? 50;
+    if (!$("#otPerRun").matches(":focus")) $("#otPerRun").value = cfg.per_run ?? 10;
+    if (!$("#otBatch").matches(":focus")) $("#otBatch").value = cfg.batch_size ?? 20;
+
+    const prov = d.provider || {};
+    $("#otProvider").textContent = "발신 " + (prov.from || "—") + " · Resend " + (prov.resend ? "연결" : "미설정 — 발송 불가") + " · AI 문구 " + (cfg.ai_enabled === false ? "끔" : "켬") + " · 회신 " + (prov.reply_to || "—");
+    $("#otPolicyNote").innerHTML = auto
+      ? '<b>완전 자동 발송</b> 중입니다. 대기 초안이 승인 없이 나가므로, 문구·대상을 주기적으로 확인해 주세요. 하루 상한을 넘으면 다음 날 이어집니다.'
+      : '<b>승인 후 발송</b>입니다. 초안은 자동으로 쌓여도, 실제 메일은 [승인·발송] 또는 [▶ 승인 건 발송 실행]을 눌렀을 때만 나갑니다.';
+    $("#otLastRun").textContent = (cfg.last_generate_at ? "초안 " + fmtTime(cfg.last_generate_at) : "초안 —") + " · " + (cfg.last_send_at ? "발송 " + fmtTime(cfg.last_send_at) : "발송 —") + (cfg.last_status ? " · " + cfg.last_status : "");
+
+    if ($("#navOutreach")) {
+      const n = Number(cnt.queued || 0);
+      $("#navOutreach").textContent = String(n);
+      $("#navOutreach").className = "count" + (n ? "" : " zero");
+    }
+
+    const srcWrap = $("#otSources");
+    if (srcWrap) {
+      const desc = {
+        kr_companies: "국내 기업 공개 목록 중 이메일이 있는 행만. 홈페이지에서 확인된 주소를 우선합니다.",
+        global_sme: "전 세계 중소기업 공개 목록 중 이메일이 있는 행만. 국가·업종을 그대로 씁니다.",
+        mined_leads: "⛏️ 발굴 에이전트가 홈페이지에서 직접 확인한 리드 중 도메인 일치 검증 이메일만.",
+      };
+      srcWrap.innerHTML = (d.sources || []).map((x) =>
+        '<div class="box"><b>' + esc(x.label) + '</b><span>' + esc(desc[x.id] || "") + '</span><span class="mono">' + esc(x.id) + '</span></div>').join("");
+      $("#otSrcMeta").textContent = "큐 " + num(s.total) + "건 · 제외한 주소는 다시 만들지 않습니다";
+    }
+
+    renderOutreachQueue();
+  }
+
+  function otActions(r) {
+    const view = '<button class="btn btn-ghost btn-sm" type="button" data-otview="' + esc(r.id) + '">원문</button>';
+    const reject = '<button class="btn btn-ghost btn-sm" type="button" data-otreject="' + esc(r.id) + '">제외</button>';
+    const approve = '<button class="btn btn-primary btn-sm" type="button" data-otapprove="' + esc(r.id) + '">' + (r.status === "failed" ? "다시 발송" : "승인·발송") + '</button>';
+    if (r.status === "queued") return '<div class="ot-acts">' + approve + view + reject + '</div>';
+    if (r.status === "approved") return '<div class="ot-acts">' + approve + view + reject + '</div>';
+    if (r.status === "failed") return '<div class="ot-acts">' + approve + view + reject + '</div>';
+    if (r.status === "ready") return '<div class="ot-acts"><button class="btn btn-primary btn-sm" type="button" data-otmarksent="' + esc(r.id) + '">게시 완료</button>' + view + reject + '</div>';
+    if (r.status === "sent") {
+      const promote = r.opportunity_id
+        ? '<span class="tiny muted">기회 연결됨</span>'
+        : '<button class="btn btn-ghost btn-sm" type="button" data-otpromote="' + esc(r.id) + '">+ 영업기회</button>';
+      return '<div class="ot-acts">' + view + promote + '</div>';
+    }
+    return '<div class="ot-acts">' + view + '</div>';
+  }
+
+  function renderOutreachQueue() {
+    const s = state.outreach;
+    const wrap = $("#otQueue");
+    if (!wrap) return;
+    const rows = s.rows || [];
+    $("#otQueueMeta").textContent = rows.length ? num(s.total) + "건 중 " + (s.offset + 1) + "~" + (s.offset + rows.length) : "0건";
+    $("#otPage").textContent = rows.length ? (s.offset + 1) + "–" + (s.offset + rows.length) + " / " + num(s.total) : "—";
+    $("#otPrev").disabled = s.offset <= 0;
+    $("#otNext").disabled = s.offset + rows.length >= s.total;
+    if (!rows.length) {
+      wrap.innerHTML = '<div class="empty"><b>조건에 맞는 건이 없습니다</b><span>[✨ 신규 초안 일괄 생성]을 누르면 통합 DB·발굴 리드에서 초안이 만들어집니다.</span></div>';
+      return;
+    }
+    wrap.innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
+      '<th>업체</th><th>유형</th><th class="hide-sm">채널</th><th>수신 주소</th><th>초안</th><th>상태</th><th></th>' +
+      '</tr></thead><tbody>' + rows.map((r) => {
+        const [local, domain] = String(r.email || "").split("@");
+        const mail = r.email
+          ? '<span class="ot-mail">' + esc(local) + '<span class="dom">@' + esc(domain || "") + '</span></span>'
+          : '<span class="tiny muted">SNS 전용</span>';
+        return '<tr>' +
+          '<td data-label="업체"><b>' + esc(r.company_name) + '</b><div class="tiny muted">' + esc([r.city, r.country_name || r.country].filter(Boolean).join(" · ") || "—") + ' · ' + esc(r.sector || "—") + '</div></td>' +
+          '<td data-label="유형"><span class="mg-type ' + esc(r.entity_type) + '">' + esc(OT_TYPE_LABEL[r.entity_type] || r.entity_type) + '</span></td>' +
+          '<td data-label="채널" class="hide-sm">' + esc(OT_CHANNEL_LABEL[r.channel] || r.channel) + '<div class="tiny muted">' + esc(r.source || "") + '</div></td>' +
+          '<td data-label="수신 주소">' + mail + (r.send_error ? '<span class="ot-err">' + esc(String(r.send_error).slice(0, 120)) + '</span>' : '') + '</td>' +
+          '<td data-label="초안"><div class="ot-row-draft"><b>' + esc(r.subject || "—") + '</b><span class="snip">' + esc("4단계 고정 구조 · " + (r.raw_meta && r.raw_meta.ai ? "AI 문구" : "템플릿") + (r.channel === "sns" ? " · SNS 직접 게시" : "")) + '</span></div></td>' +
+          '<td data-label="상태">' + badge(OT_STATUS_BADGE[r.status] || "new", OT_STATUS_LABEL[r.status] || r.status) + '<div class="tiny muted">' + esc(fmtTime(r.sent_at || r.created_at)) + '</div></td>' +
+          '<td class="act">' + otActions(r) + '</td></tr>';
+      }).join("") + '</tbody></table></div>';
+  }
+
+  async function otSavePolicy() {
+    if (state.outreach.busy) return;
+    state.outreach.busy = true;
+    try {
+      const res = await api("/v1/platform/outreach/config", {
+        method: "POST",
+        body: {
+          daily_cap: Number($("#otCap").value),
+          per_run: Number($("#otPerRun").value),
+          batch_size: Number($("#otBatch").value),
+        },
+      });
+      toast("발송 정책을 저장했습니다.", "ok");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+    finally { state.outreach.busy = false; }
+  }
+
+  async function otSetMode(mode) {
+    if (state.outreach.busy) return;
+    const cur = (state.outreach.statusData && state.outreach.statusData.config && state.outreach.statusData.config.mode) || "approval_required";
+    if (mode === cur) return;
+    if (mode === "auto" && !confirm("완전 자동 발송으로 바꿉니다.\n\n승인 없이 실제 메일이 나갑니다(하루 상한 적용). 계속할까요?")) return;
+    state.outreach.busy = true;
+    try {
+      const res = await api("/v1/platform/outreach/config", { method: "POST", body: { mode } });
+      toast(res.notice || (otModeLabel(mode) + "로 바꿨습니다."), mode === "auto" ? "warn" : "ok");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+    finally { state.outreach.busy = false; }
+  }
+
+  async function otGenerate() {
+    if (state.outreach.busy) return;
+    const btn = $("#otGenerate");
+    state.outreach.busy = true;
+    btn.disabled = true;
+    btn.textContent = "생성 중…";
+    try {
+      const res = await api("/v1/platform/outreach/generate", { method: "POST", body: { limit: Number($("#otBatch").value) || 20 } });
+      toast(res.summary || (res.inserted + "건 생성"), "ok");
+      state.outreach.offset = 0;
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+    finally {
+      state.outreach.busy = false;
+      btn.disabled = false;
+      btn.textContent = "✨ 신규 초안 일괄 생성";
+    }
+  }
+
+  async function otRunOnce() {
+    if (state.outreach.busy) return;
+    const d = state.outreach.statusData || {};
+    const cfg = d.config || {};
+    const cnt = (d.counts && d.counts.by_status) || {};
+    const n = cfg.mode === "auto" ? (cnt.approved || 0) + (cnt.queued || 0) : (cnt.approved || 0);
+    if (!n) { toast(cfg.mode === "auto" ? "발송할 대기 건이 없습니다." : "승인된 건이 없습니다. 초안을 승인해 주세요.", "warn"); return; }
+    if (!confirm((cfg.mode === "auto" ? "대기·승인 " : "승인 ") + n + "건을 실제로 발송합니다.\n수신 업체의 주소로 메일이 나갑니다. 계속할까요?")) return;
+    const btn = $("#otRun");
+    state.outreach.busy = true;
+    btn.disabled = true;
+    btn.textContent = "발송 중…";
+    try {
+      const res = await api("/v1/platform/outreach/run-once", { method: "POST", body: {} });
+      toast(res.detail || ("발송 " + res.sent + "건" + (res.failed ? " · 실패 " + res.failed + "건" : "")), res.failed ? "warn" : "ok");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+    finally {
+      state.outreach.busy = false;
+      btn.disabled = false;
+      btn.textContent = "▶ 승인 건 발송 실행";
+    }
+  }
+
+  async function otApprove(id) {
+    const row = (state.outreach.rows || []).find((r) => r.id === id);
+    const sns = row && row.channel === "sns";
+    const msg = sns
+      ? "이 SNS 초안을 게시 준비 상태로 두었습니다(자동 게시 아님). 계속할까요?"
+      : (row && row.email ? row.email + " 로 지금 실제 메일을 보냅니다. 계속할까요?" : "지금 실제 메일을 보냅니다. 계속할까요?");
+    if (!confirm(msg)) return;
+    try {
+      const res = await api("/v1/platform/outreach/queue/" + encodeURIComponent(id) + "/approve", { method: "POST", body: { send: true } });
+      if (res.sent) toast("발송했습니다 · " + (res.provider_id || "provider id 없음"), "ok");
+      else if (res.ok) toast(res.notice || "승인했습니다.", "ok");
+      else toast("발송하지 못했습니다: " + (res.detail || res.error || "사유 없음"), "warn");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+  }
+
+  async function otReject(id) {
+    const reason = window.prompt("제외 사유를 적어 주세요. 이 주소로는 다시 초안을 만들지 않습니다.", "수신 거부");
+    if (reason === null) return;
+    try {
+      await api("/v1/platform/outreach/queue/" + encodeURIComponent(id) + "/reject", { method: "POST", body: { reason } });
+      toast("제외했습니다.", "ok");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+  }
+
+  async function otMarkSent(id) {
+    if (!confirm("이 SNS 초안을 직접 게시했습니까? 게시 완료로 기록합니다.")) return;
+    try {
+      await api("/v1/platform/outreach/queue/" + encodeURIComponent(id) + "/mark-sent", { method: "POST", body: {} });
+      toast("게시 완료로 기록했습니다.", "ok");
+      await loadOutreach();
+    } catch (err) { handleErr(err); }
+  }
+
+  async function otPromote(id) {
+    if (!confirm("이 건을 영업 5단계 기회로 등록할까요?")) return;
+    try {
+      const res = await api("/v1/platform/outreach/queue/" + encodeURIComponent(id) + "/promote", { method: "POST", body: {} });
+      toast("영업기회 " + (res.opportunity_code || "") + "를 만들었습니다.", "ok");
+      await loadOutreach();
+    } catch (err) {
+      if (err.status === 409) toast("이미 영업기회가 있습니다.", "warn");
+      else handleErr(err);
+    }
+  }
+
+  async function openOutreachPreview(id) {
+    const d = await api("/v1/platform/outreach/queue/" + encodeURIComponent(id));
+    const r = d.row || {};
+    const steps = (r.steps || []).map((s) => '<div class="step"><b>' + esc(s.n) + '. ' + esc(s.title) + '</b><span>' + esc(s.body) + '</span>' + (s.n === 1 && r.sample_url ? '<span class="mono tiny">' + esc(r.sample_url) + '</span>' : '') + '</div>').join("");
+    const meta = [
+      OT_TYPE_LABEL[r.entity_type] || r.entity_type,
+      OT_CHANNEL_LABEL[r.channel] || r.channel,
+      r.email || "SNS",
+      [r.city, r.country_name || r.country].filter(Boolean).join(" · "),
+      OT_STATUS_LABEL[r.status] || r.status,
+    ].filter(Boolean).map((v) => '<span>' + esc(v) + '</span>').join('<span>·</span>');
+    openModal({
+      title: "초안 미리보기",
+      body:
+        '<div class="ot-preview">' +
+        '<div class="subj">' + esc(r.subject || "") + '</div>' +
+        '<div class="meta">' + meta + '</div>' +
+        (r.raw_meta && r.raw_meta.ai ? '<div class="tiny muted">제목·인사 한 줄은 Gemini가 썼습니다. 4단계는 고정 템플릿입니다.</div>' : '<div class="tiny muted">템플릿 초안입니다.</div>') +
+        '<div class="steps">' + steps + '</div>' +
+        '<pre class="body" id="otBodyText">' + esc(r.body_text || "") + '</pre>' +
+        (r.send_error ? '<div class="ot-err">발송 실패 사유 — ' + esc(r.send_error) + '</div>' : '') +
+        '</div>',
+      foot: '<button class="btn btn-ghost" data-close type="button">닫기</button><button class="btn btn-primary" id="otCopy" type="button">본문 복사</button>',
+      onMount: () => {
+        $("#otCopy").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(r.body_text || "");
+            toast("본문을 복사했습니다.", "ok");
+          } catch (e) { toast("복사하지 못했습니다. 본문을 직접 선택해 주세요.", "warn"); }
+        });
+      },
+    });
+  }
+
+  async function otTestSend() {
+    if (!confirm("대표 메일함으로 실제 테스트 메일 1통을 보냅니다.\n(제3자 주소로는 보낼 수 없습니다) 계속할까요?")) return;
+    try {
+      const res = await api("/v1/platform/outreach/test-send", { method: "POST", body: {} });
+      toast(res.notice || (res.to + " 로 보냈습니다."), "ok");
+    } catch (err) { handleErr(err); }
+  }
+
+  function bindOutreach() {
+    if (!$("#view-outreach")) return;
+    $("#otRefresh").addEventListener("click", () => loadOutreach().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
+    $("#otSavePolicy").addEventListener("click", () => otSavePolicy().catch(handleErr));
+    $("#otGenerate").addEventListener("click", () => otGenerate().catch(handleErr));
+    $("#otRun").addEventListener("click", () => otRunOnce().catch(handleErr));
+    $("#otTest").addEventListener("click", () => otTestSend().catch(handleErr));
+    $("#otModes").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-otmode]");
+      if (b) otSetMode(b.dataset.otmode).catch(handleErr);
+    });
+    $("#otStatusChips").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-otstatus]");
+      if (!c) return;
+      $$("#otStatusChips .chip").forEach((x) => x.classList.toggle("on", x === c));
+      state.outreach.status = c.dataset.otstatus || "";
+      state.outreach.offset = 0;
+      loadOutreach().catch(handleErr);
+    });
+    $("#otChannel").addEventListener("change", () => {
+      state.outreach.channel = $("#otChannel").value;
+      state.outreach.offset = 0;
+      loadOutreach().catch(handleErr);
+    });
+    $("#otQ").addEventListener("change", () => {
+      state.outreach.q = ($("#otQ").value || "").trim();
+      state.outreach.offset = 0;
+      loadOutreach().catch(handleErr);
+    });
+    $("#otQ").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); $("#otQ").dispatchEvent(new Event("change")); }
+    });
+    $("#otPrev").addEventListener("click", () => {
+      state.outreach.offset = Math.max(0, state.outreach.offset - state.outreach.limit);
+      loadOutreach().catch(handleErr);
+    });
+    $("#otNext").addEventListener("click", () => {
+      if (!$("#otNext").disabled) {
+        state.outreach.offset += state.outreach.limit;
+        loadOutreach().catch(handleErr);
+      }
+    });
+    $("#otQueue").addEventListener("click", (e) => {
+      const view = e.target.closest("[data-otview]");
+      if (view) return openOutreachPreview(view.dataset.otview).catch(handleErr);
+      const ap = e.target.closest("[data-otapprove]");
+      if (ap) return otApprove(ap.dataset.otapprove).catch(handleErr);
+      const rj = e.target.closest("[data-otreject]");
+      if (rj) return otReject(rj.dataset.otreject).catch(handleErr);
+      const ms = e.target.closest("[data-otmarksent]");
+      if (ms) return otMarkSent(ms.dataset.otmarksent).catch(handleErr);
+      const pr = e.target.closest("[data-otpromote]");
+      if (pr) return otPromote(pr.dataset.otpromote).catch(handleErr);
+    });
+  }
+
   // ── 🗺️ 에이전트 지도 ────────────────────────────────
   // 10개 엔드포인트를 병렬로 읽는다. 한 영역이 실패해도 다른 노드는 그대로 살리고,
   // 실패한 노드만 '확인 불가'로 표시한다(전체 화면을 깨지 않는다).
@@ -6717,7 +7247,7 @@
   };
   const AM_VIEW_LABEL = {
     overview: "통합 대시보드", agentmap: "에이전트 지도", inquiries: "문의 접수", tenants: "고객사 · 작업",
-    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", members: "회원 · 매출",
+    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영업 실행 에이전트", members: "회원 · 매출",
     settlements: "정산 · 배분", pro: "전문가 마켓", trace: "TRACE 감사 로그", geo: "TRACE · GEO 경영관리",
     cs: "고객센터 · 예외 승인", eco: "플랫폼 생태계", role: "역할 전환 미리보기",
   };
@@ -6751,7 +7281,7 @@
     const btn = $("#amRefresh");
     if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
     try {
-      const [catalog, mining, sales, pipeline, pro, cs, pay, ov, tg] = await Promise.all([
+      const [catalog, mining, sales, pipeline, pro, cs, pay, ov, tg, ot] = await Promise.all([
         amTry("/v1/cs/catalog"),
         amTry("/v1/platform/mining/status"),
         amTry("/v1/platform/sales/overview"),
@@ -6761,13 +7291,14 @@
         amTry("/v1/platform/trace/pay/summary"),
         amTry("/v1/platform/overview"),
         amTry("/v1/admin/trace/geo"),
+        amTry("/v1/platform/outreach/status"),
       ]);
       const mcpTools = await amMcpTools();
       const failed = [];
       const note = (r, label) => { if (!r.ok) failed.push(label + (r.e && r.e.status ? " " + r.e.status : "")); };
       note(catalog, "CS 카탈로그"); note(mining, "발굴 현황"); note(sales, "영업 현황");
       note(pipeline, "영업 파이프라인"); note(pro, "PRO 심사"); note(cs, "CS 원장");
-      note(pay, "TRACE × PAY"); note(ov, "플랫폼 개요"); note(tg, "TRACE · GEO");
+      note(pay, "TRACE × PAY"); note(ov, "플랫폼 개요"); note(tg, "TRACE · GEO"); note(ot, "영업 실행");
       state.am.data = {
         catalog: catalog.ok ? catalog.d : null,
         mining: mining.ok ? mining.d : null,
@@ -6778,6 +7309,7 @@
         pay: pay.ok ? pay.d : null,
         overview: ov.ok ? ov.d : null,
         tracegeo: tg.ok ? tg.d : null,
+        outreach: ot.ok ? ot.d : null,
         mcpTools,
       };
       state.am.failed = failed;
@@ -6814,6 +7346,9 @@
     const payState = {};
     ((paySum && paySum.byState) || []).forEach((s) => { payState[s.state] = Number(s.count) || 0; });
     const tg = d.tracegeo || null;
+    const ot = d.outreach || null;
+    const otCfg = (ot && ot.config) || {};
+    const otCnt = (ot && ot.counts && ot.counts.by_status) || {};
     const audits = (tg && tg.audits) || null;
     const mcpUse = (tg && tg.mcp) || null;
     const toolCount = d.mcpTools || 17;
@@ -6940,6 +7475,23 @@
       output: "견적 · 승인선 · 수주 → 정산",
       stats: [["영업기회", num(opp.total)], ["견적", num(quo.total)], ["지원 대기", num(sup.open)], ["정체(막힘)", d.sales ? num((d.sales.statuses || {}).blocked || 0) + "건" : "—"]],
       view: "sales",
+    });
+
+    L[3].push({
+      k: "outreach", big: true, icon: "🎯", title: "영업 실행 에이전트",
+      sub: !ot ? "현황을 읽지 못했습니다" : (otCfg.mode === "auto"
+        ? "완전 자동 발송 중 · 대기 " + num(otCnt.queued || 0) + "건"
+        : "승인 후 발송 · 대기 " + num(otCnt.queued || 0) + "건 · 승인 " + num(otCnt.approved || 0) + "건"),
+      dom: "GET /v1/platform/outreach/status",
+      st: !ot ? "warn" : (otCfg.mode === "auto" ? "live" : (otCnt.queued ? "idle" : "off")),
+      stLabel: !ot ? "확인 불가" : (otCfg.mode === "auto" ? "자동 발송" : "승인 대기"),
+      badge: ot ? "발송 " + num(otCnt.sent || 0) + "건" : "",
+      kpis: [["대기", num(otCnt.queued || 0)], ["승인", num(otCnt.approved || 0)], ["발송", num(otCnt.sent || 0)], ["실패", num(otCnt.failed || 0)], ["오늘", num(ot.today && ot.today.sent)], ["상한", num(otCfg.daily_cap)]],
+      job: "통합 DB·발굴 리드에서 검증된 이메일만 골라 AIDODO 글로벌 비즈니스 그룹 명의의 4단계 안내 초안을 만들고, 승인된 건을 실제로 발송합니다. 회신이 온 건은 영업 5축 기회로 넘길 수 있습니다.",
+      input: "통합 DB 12,800여 건 · 24시 발굴 리드 · 어드민 승인",
+      output: "메일·SNS 초안 → 발송 → 영업 5축 기회",
+      stats: [["대기", num(otCnt.queued || 0)], ["승인 대기", num(otCnt.approved || 0)], ["오늘 발송", (ot ? num(ot.today && ot.today.sent) : "—") + " / " + num(otCfg.daily_cap)], ["제외", num(otCnt.rejected || 0)]],
+      view: "outreach",
     });
 
     // ④ 심사 · 감사 · 정산
@@ -7146,7 +7698,7 @@
     if (side && onBtn && side.scrollWidth > side.clientWidth) {
       side.scrollLeft = Math.max(0, onBtn.offsetLeft - 14);
     }
-    ["overview", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -7160,6 +7712,7 @@
     if (v === "sales") { loadSales().catch(handleErr); loadSaleAx().catch(handleErr); }
     if (v === "db") loadDbView().catch(handleErr);
     if (v === "mining") loadMining().catch(handleErr);
+    if (v === "outreach") loadOutreach().catch(handleErr);
     if (v === "agentmap") loadAgentMap().catch(handleErr);
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
@@ -7171,6 +7724,7 @@
   function bind() {
     bindSaleAx();    bindDb();
     bindMining();
+    bindOutreach();
     bindDbSample();
     bindPro();
     // 🗺️ 에이전트 지도 — 노드 클릭 · 상세 이동 · 새로고침
