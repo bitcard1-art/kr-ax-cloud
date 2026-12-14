@@ -4520,12 +4520,21 @@
     }
     const counts = tpStateCounts(d);
     const s = d.summary || {};
+    // 상태별 합계 — 카드마다 그 상태의 금액만 보여 준다(전체 합계를 섞지 않는다).
+    const sums = {};
+    (d.rows || []).forEach((r) => {
+      const k = r.pay.state;
+      sums[k] = sums[k] || { gross: 0, fee: 0, settle: 0 };
+      sums[k].gross += Number(r.pay.gross) || 0;
+      sums[k].fee += Number(r.pay.feeAmount) || 0;
+      sums[k].settle += Number(r.pay.settlementAmount) || 0;
+    });
     $("#tpAwait").textContent = num(counts.awaiting_approval || 0);
     $("#tpAwaitSub").textContent = "AI 실행이 사람 승인 앞에서 멈춘 건";
     $("#tpEscrow").textContent = num(counts.escrow || 0);
-    $("#tpEscrowSub").textContent = "공급가 " + money(s.gross) + " · 결제·정산 전";
+    $("#tpEscrowSub").textContent = "공급가 " + money((sums.escrow || {}).gross || 0) + " · 결제·정산 전";
     $("#tpSettled").textContent = num(counts.settled || 0);
-    $("#tpSettledSub").textContent = "취소 " + num(counts.void || 0) + "건 · 정산 예정 " + money(s.settlement);
+    $("#tpSettledSub").textContent = "정산 예정 " + money((sums.settled || {}).settle || 0) + " · 취소 " + num(counts.void || 0) + "건";
     $("#tpFee").textContent = money(s.fee);
     $("#tpFeeSub").textContent = "국내 0.5% · B2B 6% · PRO 15% · 예상 " + num(s.estimated) + "건";
     $("#tpNote").textContent =
