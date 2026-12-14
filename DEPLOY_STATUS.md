@@ -6,8 +6,9 @@
 | API | `GET /v1/db/stats`(공개) · `GET /v1/db/facets?source=` · `GET /v1/db/search` · `GET /v1/db/export.csv` — 검색·내보내기는 관리자 키/SSO 쿠키. CSV는 `Content-Disposition` 파일명·`X-Db-Export-Rows` 행 수를 CORS expose 로 읽는다 |
 | 소스 | `global_sme`(전 세계 중소기업) · `kr_companies`(국내 기업, 지역=시/도) · `kotra_buyers` · `kotra_inquiries` — 이메일이 없는 KOTRA 소스는 체크박스를 숨기고 안내 문구로 바꾼다 |
 | 기존 화면 | 탭·인증·언어 드롭다운·CS 위젯·해시 라우팅(`#db`) 그대로. 필터는 입력칸 값을 진실로 삼아(`dbSyncFromForm`) 소스를 바꿔도 이전 키워드가 남지 않는다 |
-| 검증 | (라이브 실측 결과를 아래 표에 기록) |
-| 스크린샷 | `screenshots/db/` |
+| 검증 | 라이브(`cloud.aidodo.kr/admin/#db`, API v1.23.0 배포 후) — 1440×950·390×844 **콘솔 오류 0 · 페이지 오류 0 · 실패 요청 0 · 가로 넘침 0px**. `/v1/db/stats`·`facets`·`search`·`export.csv` 모두 200. 카드 5장 = 3,184,227 / 60,051(이메일 8,637) / 108,295(검증 1,751) / 32,379 / 40,230, "검색 가능 240,955건 · 이메일 보유 11,043". 국가=독일 전환 7,367건, 다음 페이지 26–50, 국내 기업+`화장품`+이메일 1,206건(1위 (주)가인화장품 · 검증 태그), KOTRA 바이어에서 이메일 체크박스 숨김, CSV 2,386행(290KB) 파일명 `aidodo-db-global_sme-20261214.csv` · 토스트 "CSV 2,386행 내려받음" |
+| 고친 것 | ① CORS `Access-Control-Expose-Headers` — CSV 파일명·행 수가 브라우저 JS 에 안 보여 "0행"으로 표시되던 것 ② `dbSyncFromForm` — 입력칸과 상태가 어긋나 소스를 바꾼 뒤 이전 키워드가 남던 것 ③ 검색 요청 경합 — 소스 변경 중 검색하면 늦게 온 응답이 결과를 덮던 것(요청 번호로 마지막 응답만 반영) |
+| 스크린샷 | `screenshots/db/live-1440-{1-default,2-country-de,3-kr-keyword,4-kotra}.png` · `live-390-…` (같은 이름, `-top` 은 뷰포트 캡처). `screenshots/` 는 .gitignore 로 저장소·배포에 올라가지 않는다 |
 
 ## 2026-12-13 — 고객센터 · 예외 승인 (CS) 뷰 + KAMF 사장님 진입점 + AI 챗봇 위젯 (관리자·계정·cloud 홈)
 
