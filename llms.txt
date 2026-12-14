@@ -30,6 +30,7 @@
 
 - [AX Cloud 홈](https://cloud.aidodo.kr/): 상품 소개, 3계층 구조, 1호 자사 실증, 실증 범위, 도입 패키지 4종, 도입 문의 폼
 - [통합 회원 · 마이페이지](https://cloud.aidodo.kr/account/): AIDODO 10대 플랫폼 통합 회원(SSO) 로그인·가입, 내 접수 내역, 프로필 수정, 포인트 지갑·정산 센터
+- [계정 삭제 요청](https://cloud.aidodo.kr/account/delete/): 통합 계정 삭제 — 삭제되는 정보·법령상 보관되는 정보·처리 절차(본인 확인 후 최대 30일)·온라인 요청서(접수번호 즉시 발급)·이메일·AI 고객센터 경로. 5개국어(KO·EN·JA·VI·ZH)
 - [요금 계산기·CEO 관제 미리보기](https://cloud.aidodo.kr/#calc): 월 처리량·담당자 수로 Starter·Pro 월 비용과 인건비 대비 연간 효율 여력을 비교하고, 대표이사 데일리 관제 예시(화면 설계용 예시 수치)와 경영자 질문 버튼을 체험합니다.
 - [라인업·확장 경로](https://cloud.aidodo.kr/#lineup): 케이알시스 엔터프라이즈 5개 제품(KR OFFICE · PANC · KAMF · TRACE · AI DODO)과 파일럿 → 월 구독 → 사내 구축 확장 경로
 

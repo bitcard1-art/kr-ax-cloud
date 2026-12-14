@@ -793,6 +793,7 @@
           <div class="space-panel" data-space-panel="sessions" hidden>
             <div class="rows" id="sessionRows"></div>
             <p class="space-note" data-i18n="sessionsNote">통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.</p>
+            <p class="space-note" data-i18n="delAccountNote">계정을 더 쓰지 않으시면 <a href="/account/delete/">계정 삭제 요청</a>에서 접수할 수 있습니다. 삭제되는 정보와 남겨야 하는 정보, 처리 기간을 그 페이지에서 안내합니다.</p>
           </div>
         </div>
 
@@ -839,7 +840,7 @@
       <p class="biz-line" data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
       <p class="biz-line" data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
       <p class="biz-line"><span data-i18n="bizContact">대표전화 02-1544-7668 · 이메일 ydlee@krsys.net</span> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
-      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
+      <p class="biz-links"><a href="/terms.html" data-i18n="bizTerms">이용약관</a><span class="sep" aria-hidden="true">·</span><a href="/privacy.html" data-i18n="bizPrivacy">개인정보처리방침</a><span class="sep" aria-hidden="true">·</span><a href="/account/delete/" data-i18n="bizDelete">계정 삭제</a><span class="sep" aria-hidden="true">·</span><a href="#biz-info" data-i18n="bizInfo">사업자 정보</a></p>
     </div>
   </div>
 </footer>
@@ -1204,6 +1205,7 @@
       sessEmptyT: "활성 세션이 없습니다",
       sessEmptyB: "로그인하면 기기별 세션이 여기에 쌓입니다.",
       sessionsNote: "통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.",
+      delAccountNote: "계정을 더 쓰지 않으시면 <a href=\"/account/delete/\">계정 삭제 요청</a>에서 접수할 수 있습니다. 삭제되는 정보와 남겨야 하는 정보, 처리 기간을 그 페이지에서 안내합니다.",
     
       bizName: "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
       bizReg: "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
@@ -1212,6 +1214,7 @@
       bizTerms: "이용약관",
       bizPrivacy: "개인정보처리방침",
       bizInfo: "사업자 정보",
+      bizDelete: "계정 삭제",
 },
     en: {
       brandSub: "Unified account · My page",
@@ -1481,6 +1484,7 @@
       sessEmptyT: "No active sessions",
       sessEmptyB: "Sessions appear here per device once you sign in.",
       sessionsNote: "Single sign-on sessions last 30 days. If a device looks unfamiliar, change your password, sign out here and sign in again.",
+      delAccountNote: "If you no longer use the account, you can request deletion at <a href=\"/account/delete/\">Account deletion</a>. That page explains what is deleted, what must be kept and how long it takes.",
     
   bizName: "KRSYS Inc. · CEO Youngdo Lee",
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
@@ -1489,6 +1493,7 @@
   bizTerms: "Terms of Service",
   bizPrivacy: "Privacy Policy",
   bizInfo: "Business information",
+  bizDelete: "Delete account",
 },
   };
 

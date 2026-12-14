@@ -1,3 +1,16 @@
+## 2026-12-14 — 계정 삭제 안내·요청 페이지 `/account/delete/` (스토어 심사 요건)
+
+| 항목 | 내용 |
+|---|---|
+| 페이지 | `account/delete/index.html` — 통합 계정 삭제 안내 + 온라인 요청서. `cloud.aidodo.kr/account/delete/` |
+| 언어 | KO · EN · JA · VI · ZH 드롭다운(`#langSelect`, `?lang=`, localStorage `aidodo-legal-lang`) — 문구·표·오류 메시지·메일 본문까지 전환 |
+| 내용 | 처리 절차 3단계(요청 → 본인 확인 → 삭제·회신, 최대 30일) · 삭제되는 정보/법령상 보관/통계·익명 3행 표 · 브라우저에만 남은 기록 안내 · 요청서(이름·연락 이메일·가입 이메일·사유 + 확인 2개) · 대체 경로(이메일 `ydlee@krsys.net` mailto·AI 고객센터·전화) · 사업자 정보 푸터 |
+| 요청서 동작 | `POST https://api.aidodo.kr/v1/cs/consultations` — `site:cloud` · `category:해지 요청` · `agent_id:member`(회원관리 AI). 201 이면 접수번호 표시, 429·실패·오프라인이면 이메일 경로 안내. 대표 승인 큐(`needs_owner_approval`)로 들어간다 |
+| 위젯 | `cs.aidodo.kr/widget.js` `data-site="cloud"` — 페이지 우 하단 AI 상담 버튼 |
+| 연결 | `/account/` 「로그인 기기」 패널에 삭제 안내 줄 + 푸터 `계정 삭제` 링크 · `sitemap.xml` · `llms.txt` |
+| 검증 | 1440×900 · 390×844 × 5개국어 모두 **가로 넘침 0px · 페이지 오류 0 · 콘솔 오류 0**(삭제 페이지 자체) · 응답 **200**. 요청서는 모의 201 로 접수번호 표시까지 확인했고, 실제 상담 원장에는 행을 만들지 않았다 |
+| 스크린샷 | `screenshots/delete/` (저장소 `.gitignore` — 배포 대상 아님) |
+
 ## 2026-12-14 — 「📊 통합 DB 활용」 탭 (수집 4대 DB 검색·필터·CSV, API v1.23.0 `/v1/db`)
 
 | 항목 | 내용 |
