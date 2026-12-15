@@ -1,3 +1,19 @@
+## 2026-12-15 — 🧪 AIDODO AI 실증관 `cloud.aidodo.kr/lab/` 라이브 (커밋 `83bfc54` · API `16ea0d5`)
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | `https://cloud.aidodo.kr/lab/` — 3단계 실증관. 상단 nav 「AI 실증관」·홈 히어로 `[AI 실증관에서 직접 테스트 ↗]`·푸터, `/portal/` 사이드 nav 에 링크 |
+| Step 1 | 프리셋 4종(케이알시스 공공·지자체 / 케이알시스 EDC 콜센터 = 자사 기준, 일반 B2B SaaS / 공공 납품 = 고객 실증) + 회사·업종·부서·통화·결재선·PPR·상품·단가표(12줄)·그룹웨어 모드(mock/external_webhook). `[테넌트 만들기]` → `LT-XXXXXXXX` + `tenant_key` 1회 표시(복사·만료 안내) |
+| Step 2 | **영업 5축**: 적합도·공급가·할인·부가세·합계·이익률·결재선(한도/할인/약정/이익률 초과 시 최종 결재 잠금) + 탭 4개(실행 타임라인·견적서·사업계획서·내부결재서). **콜센터 병렬**: 상담원 배치·병렬 실행 바·스크립트 분기 8노드·카드사 취합 리포트(결과코드·상담원별·분기별·준수·다음 액션) |
+| Step 3 | 어댑터 규격 6칸·이벤트 3종·샘플 페이로드 → **연결 테스트**(Ping/approval/report): 보안 체크리스트·고정 접속 IP·응답 코드·지연·본문 → **ZIP/JSON 패키지**(`tenant.config.json`·`ADAPTER_SPEC.md`·`schema.sql`·`BUILD_GUIDE.md`·의존성 0 `starter/`·샘플·`MANIFEST.json` SHA-256) |
+| API | `api.aidodo.kr/v1/lab` — `GET /health·/catalog·/adapter-spec`, `POST /tenants·/run·/export·/webhook-test`, `GET /export`. 테넌트 키 `X-Lab-Tenant-Key`(SHA-256 해시만 저장) · 인메모리 24h TTL · CORS 허용 헤더 추가. VERSION `1.35.0` |
+| SSRF 차단 | HTTPS 443만 · 사설/루프백/링크로컬·메타데이터(169.254/16)/IPv6 사설·NAT64·6to4 차단 · DNS 해석 결과 전수 검증 후 **접속 IP 고정**(리바인딩 방지) · 리다이렉트 매 홉 재검증 · 8초 타임아웃 · IP당 시간당 20회 |
+| 검증(라이브) | `qa_lab.py --base https://cloud.aidodo.kr --api https://api.aidodo.kr` → 테넌트 생성 201 → 영업 실행(견적 81,600,000원·할인 5%·부가세 8,160,000원·합계 85,272,000원·최종 결재) → 콜센터 12건/4명(전환 50%·병렬 3.3×·위반 0) → 웹훅 차단 400(`ip_blocked`, 169.254.169.254) → 공개 엔드포인트 200(665ms) → ZIP 15,212B 다운로드·압축해제 14파일 확인. **1440·390 콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0px**(전 단계) · KO/EN 전환 정상 |
+| 스크린샷 | `downloads/aidodo-lab-1440.png`·`downloads/aidodo-lab-390.png`(라이브), 상세 `screenshots/lab/live/`(저장소 .gitignore) |
+| QA | `qa_lab.py` (`--base --api --out --downloads --hook`) — 생성→실행→계획 탭→3단계→차단/성공 웹훅→ZIP→390 모바일 |
+| 서버 | `b2b-aidodo-api` `test/lab.test.js` 18건(격리 401/403/404·산식·결정론·병렬·마스킹·SSRF 13케이스·리다이렉트·ZIP·**app.js 마운트 순서 회귀**), 전체 879 pass. 문서 `docs/LAB.md` |
+| 남은 것 | 테넌트는 인메모리(재시작·24h 후 소멸 — 화면·`/health` 에 표기). 실증 실행은 결정론 규칙 엔진(Gemini 미사용) · 웹훅 테스트는 서명 미포함(비밀값 미수신) · 정식 도입 시 SSO·RLS 테넌트로 이관 |
+
 ## 2026-12-15 — 운영 담당·문의 창구를 차수빈 본부장으로 (커밋 `42b10d5`)
 
 - **담당**: 차수빈 · **AX 경영진단·클라우드 본부장 (24년 차)** · 판크 명함 https://panc.krsys.net/c/cmxof678i00azds6zze3tceve · godori@aidodo.kr
