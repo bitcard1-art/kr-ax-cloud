@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDODO AI Lab — 3단계 AI 실증관 | AX Cloud</title>
+<meta name="description" content="AIDODO AI 실증관. 우리 회사 상품·단가표와 결재선을 넣으면 AI 영업 5축(견적서·사업계획서·내부결재서)과 콜센터 병렬 상담을 실제로 돌려 보고, 사내 시스템에 붙일 설정·어댑터 규격·DB 스키마가 담긴 납품 패키지를 그대로 내려받습니다. 3단계, 로그인 없이.">
+<meta name="author" content="KRSYS Inc. · 이영도 (Founder &amp; Chairman)">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cloud.aidodo.kr/lab/">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AX Cloud · AIDODO AI Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="AIDODO AI Lab — 3단계 AI 실증관">
+<meta property="og:description" content="우리 회사 데이터로 실증하고, 그대로 가져갑니다. 영업 5축 견적·계획·결재서, 콜센터 병렬 상담, 사내 그룹웨어 웹훅 연결 테스트, 설정 포함 납품 ZIP.">
+<meta property="og:url" content="https://cloud.aidodo.kr/lab/">
+<meta property="og:image" content="https://cloud.aidodo.kr/assets/og-ax.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIDODO AI Lab — 3단계 AI 실증관">
+<meta name="twitter:description" content="AI가 실행하고 사람이 승인합니다. 우리 회사 설정으로 실증하고 납품 패키지로 가져가세요.">
+<meta name="twitter:image" content="https://cloud.aidodo.kr/assets/og-ax.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/ax.css?v=20261215a">
+<link rel="stylesheet" href="/lab/lab.css?v=20261215a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AIDODO AI Lab",
+  "alternateName": "AIDODO AI 실증관",
+  "url": "https://cloud.aidodo.kr/lab/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": ["ko", "en"],
+  "description": "기업이 자기 상품·단가표·결재선으로 AI 영업 5축과 콜센터 병렬 상담을 실증하고, 사내 시스템 연동 규격과 설정이 담긴 납품 패키지를 내려받는 실증관.",
+  "provider": {
+    "@type": "Organization",
+    "name": "KRSYS Inc.",
+    "alternateName": "케이알시스",
+    "url": "https://www.krsys.net",
+    "email": "godori@aidodo.kr",
+    "telephone": "+82-2-1544-7668"
+  },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW", "description": "실증(테스트) 무료 — 실제 발신·과금 없음" }
+}
+</script>
+</head>
+<body class="lab-page">
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="AX Cloud">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">AX CLOUD</span>
+        <span class="brand-sub">AIDODO AI Lab · KRSYS Inc.</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#catalog" data-i18n="navCatalog">솔루션</a>
+      <a href="#lab" data-i18n="navFlow">3단계 실증</a>
+      <a href="#security" data-i18n="navSecurity">보안·격리</a>
+      <a href="#inquiry" data-i18n="navInquiry">도입 문의</a>
+    </nav>
+    <div class="lang-dd">
+      <label class="sr-only" for="langSelect" data-i18n="langLabel">언어</label>
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="ko">KO · 한국어</option>
+        <option value="en">EN · English</option>
+      </select>
+    </div>
+    <a class="nav-account nav-login-static" href="/account/" data-aidodo-fallback data-i18n="navLogin">로그인</a>
+    <div id="aidodoAccount" data-aidodo-account data-site="cloud" data-theme="light"></div>
+    <a class="btn btn-primary btn-sm nav-cta" href="#lab"><span class="cta-full" data-i18n="navCta">실증 시작</span><span class="cta-short" data-i18n="navCtaShort">실증</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ======================= HERO ======================= -->
+<section class="lab-hero">
+  <div class="container lab-hero-grid">
+    <div>
+      <span class="lab-eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">AIDODO AI Lab · 기업용 AI 실증관 — 로그인 없이 3단계</span></span>
+      <h1 data-i18n="heroH">우리 회사 데이터로<br><em>실증</em>하고,<br>그대로 가져갑니다</h1>
+      <p class="lab-lead" data-i18n="heroLead">AIDODO가 납품하는 AI는 <strong>회사마다 다른 상품·단가·결재선</strong> 위에서 돌아갑니다. 이 실증관에서 우리 회사 설정을 넣으면 <strong>영업 5축 견적서·사업계획서·내부결재서</strong>와 <strong>콜센터 병렬 상담 리포트</strong>를 실제로 만들고, 사내 그룹웨어 연결까지 시험한 뒤 <strong>설정이 들어간 빌드업 패키지</strong>를 내려받습니다. AI가 실행하고, 사람이 승인합니다.</p>
+      <div class="lab-hero-actions">
+        <a class="btn btn-primary" href="#lab" data-i18n="heroCta">3단계 실증 시작</a>
+        <a class="btn btn-ghost-dark" href="#catalog" data-i18n="heroCta2">솔루션 먼저 보기</a>
+      </div>
+    </div>
+    <aside class="lab-status-card" aria-labelledby="labStatusTitle">
+      <h2 id="labStatusTitle" data-i18n="statusTitle">실증관 상태</h2>
+      <div class="lab-status-row"><span class="lab-dot" id="apiDot"></span><span data-i18n="statusApi">api.aidodo.kr</span><b id="apiState">확인 중…</b></div>
+      <div class="lab-status-row"><span data-i18n="statusSolutions">솔루션</span><b id="statusSolutions">2종</b></div>
+      <div class="lab-status-row"><span data-i18n="statusDocs">산출 문서</span><b data-i18n="statusDocsValue">견적·계획·결재·취합</b></div>
+      <div class="lab-status-row"><span data-i18n="statusGuard">웹훅 보안</span><b data-i18n="statusGuardValue">SSRF 차단 · HTTPS 443</b></div>
+      <div class="lab-status-row"><span data-i18n="statusKeep">테넌트 보관</span><b data-i18n="statusKeepValue">24시간 뒤 자동 삭제</b></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= CATALOG ======================= -->
+<section class="lab-sec" id="catalog">
+  <div class="container">
+    <div class="lab-sec-head">
+      <p class="lab-kicker" data-i18n="catKicker">Solution catalog</p>
+      <h2 data-i18n="catH">실증할 수 있는 두 가지 — 영업과 콜센터</h2>
+      <p data-i18n="catLead">같은 엔진(판크·PPR·TRACE)을 쓰지만 입력과 산출물이 다릅니다. 지금 우리 회사에 필요한 쪽을 고르세요. 두 솔루션 모두 <b>실제 발신·과금은 없습니다</b>.</p>
+    </div>
+    <div class="lab-solutions" id="solutionCards"></div>
+  </div>
+</section>
+
+<!-- ======================= 3 STEPS ======================= -->
+<section class="lab-sec" id="lab">
+  <div class="container">
+    <div class="lab-sec-head">
+      <p class="lab-kicker" data-i18n="flowKicker">Testbed · 3 steps</p>
+      <h2 data-i18n="flowH">3단계 — 설정, 실행, 그리고 가져가기</h2>
+      <p data-i18n="flowLead">1단계에서 만든 테넌트는 <b>테넌트 키</b>로만 열립니다. 다른 회사 설정과 섞이지 않고, 24시간이 지나면 자동 삭제됩니다. 단가는 영업비밀이므로 서버 DB에도 남기지 않습니다.</p>
+    </div>
+
+    <div class="lab-stepper" role="tablist" aria-label="실증 단계">
+      <button class="lab-stepbtn" type="button" id="stepBtn1" aria-current="step" data-step="1">
+        <span class="n">1</span>
+        <span class="t"><b data-i18n="step1Title">기업 환경 &amp; 프리셋</b><span data-i18n="step1Sub">회사·결재선·단가표</span></span>
+      </button>
+      <button class="lab-stepbtn" type="button" id="stepBtn2" data-step="2">
+        <span class="n">2</span>
+        <span class="t"><b data-i18n="step2Title">라이브 AI 실증 실행</b><span data-i18n="step2Sub">견적·계획·결재 / 콜 병렬</span></span>
+      </button>
+      <button class="lab-stepbtn" type="button" id="stepBtn3" data-step="3">
+        <span class="n">3</span>
+        <span class="t"><b data-i18n="step3Title">연동 &amp; 납품 패키지</b><span data-i18n="step3Sub">웹훅 테스트 · ZIP</span></span>
+      </button>
+    </div>
+
+    <!-- ---------- STEP 1 ---------- -->
+    <section class="lab-panel" id="panel1" aria-labelledby="step1Head">
+      <h3 id="step1Head" data-i18n="p1H">1단계 · 기업 환경과 프리셋</h3>
+      <p class="hint" data-i18n="p1Hint">프리셋으로 시작해 우리 회사 값으로 바꾸세요. 상품·단가표는 실증에만 쓰이고, 내려받는 패키지에만 담깁니다.</p>
+
+      <div class="lab-block">
+        <h4><span data-i18n="p1Preset">프리셋</span> <span class="badge" data-i18n="p1PresetBadge">자사 기준 2 · 고객 실증 2</span></h4>
+        <div class="lab-presets" id="presetChips"></div>
+        <p class="lab-note" id="presetNote" data-i18n="p1PresetNote">프리셋을 고르면 아래 값이 채워집니다. 그대로 실행해도 되고, 회사명·단가만 바꿔도 됩니다.</p>
+      </div>
+
+      <div class="lab-block">
+        <h4 data-i18n="p1Company">회사 정보</h4>
+        <div class="lab-grid">
+          <div class="lab-field">
+            <label for="f_company"><span data-i18n="fCompany">회사명</span> <span class="req">*</span></label>
+            <input id="f_company" type="text" maxlength="120" placeholder="예: ○○소프트 주식회사" autocomplete="organization">
+          </div>
+          <div class="lab-field">
+            <label for="f_industry" data-i18n="fIndustry">업종</label>
+            <input id="f_industry" type="text" maxlength="80" placeholder="예: B2B SaaS · 데이터 플랫폼">
+          </div>
+          <div class="lab-field">
+            <label for="f_department" data-i18n="fDept">담당 부서</label>
+            <input id="f_department" type="text" maxlength="80" placeholder="예: 엔터프라이즈 영업팀">
+          </div>
+          <div class="lab-field">
+            <label for="f_email"><span data-i18n="fEmail">담당자 이메일</span> <span class="lab-pill" data-i18n="optional">선택</span></label>
+            <input id="f_email" type="email" maxlength="120" placeholder="name@company.com" autocomplete="email">
+          </div>
+          <div class="lab-field">
+            <label for="f_currency" data-i18n="fCurrency">통화</label>
+            <select id="f_currency">
+              <option value="KRW">KRW · 원 (부가세 10%)</option>
+              <option value="USD">USD · 달러 (수출·부가세 없음)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h4 data-i18n="p1Approval">결재선 · PPR 기준</h4>
+        <div class="lab-grid">
+          <div class="lab-field">
+            <label for="f_first" data-i18n="fFirst">1차 승인자</label>
+            <input id="f_first" type="text" maxlength="60" placeholder="예: 영업팀장">
+          </div>
+          <div class="lab-field">
+            <label for="f_final" data-i18n="fFinal">최종 승인자</label>
+            <input id="f_final" type="text" maxlength="60" placeholder="예: 대표이사">
+          </div>
+          <div class="lab-field">
+            <label for="f_threshold" data-i18n="fThreshold">승인 한도 (이 금액 이상은 최종 결재)</label>
+            <input id="f_threshold" type="number" min="0" step="1000" inputmode="numeric" placeholder="50000000">
+          </div>
+          <div class="lab-field">
+            <label for="f_discount_limit" data-i18n="fDiscountLimit">할인 한도 (%)</label>
+            <input id="f_discount_limit" type="number" min="0" max="50" step="0.5" inputmode="decimal" placeholder="10">
+          </div>
+          <div class="lab-field wide">
+            <label for="f_ppr_basis" data-i18n="fPprBasis">PPR 기준 (한 줄 설명)</label>
+            <input id="f_ppr_basis" type="text" maxlength="400" placeholder="표준 단가 범위는 1차 승인, 계약 조건·한도 초과는 최종 승인">
+          </div>
+          <div class="lab-field wide">
+            <label for="f_ppr_rules" data-i18n="fPprRules">최종 결재 사유 (쉼표로 구분)</label>
+            <input id="f_ppr_rules" type="text" maxlength="400" placeholder="입찰 참여·계약 조건 변경, 10% 초과 할인, 5천만 원 초과 견적">
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h4><span data-i18n="p1Products">상품·단가표</span> <span class="badge" id="productCount">3줄</span></h4>
+        <div class="lab-table-wrap">
+          <table class="lab-table" id="productTable">
+            <thead>
+              <tr>
+                <th data-i18n="thCode">코드</th>
+                <th data-i18n="thName">상품명</th>
+                <th data-i18n="thUnit">단위</th>
+                <th data-i18n="thQty">수량</th>
+                <th data-i18n="thPrice">단가</th>
+                <th data-i18n="thAmount">금액</th>
+                <th><span class="sr-only" data-i18n="thDelete">삭제</span></th>
+              </tr>
+            </thead>
+            <tbody id="productRows"></tbody>
+          </table>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-ghost-dark btn-sm" type="button" id="addProduct" data-i18n="addRow">+ 행 추가</button>
+          <span class="lab-note" data-i18n="productNote">최대 12줄 · 금액은 수량 × 단가로 자동 계산됩니다.</span>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h4 data-i18n="p1Adapter">사내 그룹웨어 어댑터</h4>
+        <div class="lab-grid">
+          <div class="lab-field wide">
+            <span class="lab-radio-row">
+              <label class="lab-radio"><input type="radio" name="adapterMode" value="mock" checked> <span data-i18n="modeMock">모의(mock) — 실증관 안에서만 확인</span></label>
+              <label class="lab-radio"><input type="radio" name="adapterMode" value="external_webhook"> <span data-i18n="modeExternal">사내 웹훅(external) — 실제 주소로 연결 테스트</span></label>
+            </span>
+          </div>
+          <div class="lab-field">
+            <label for="f_groupware" data-i18n="fGroupware">그룹웨어 이름</label>
+            <input id="f_groupware" type="text" maxlength="60" placeholder="예: KR OFFICE · 사내 그룹웨어">
+          </div>
+          <div class="lab-field" id="endpointField" hidden>
+            <label for="f_endpoint" data-i18n="fEndpoint">웹훅 엔드포인트 (HTTPS)</label>
+            <input id="f_endpoint" type="url" maxlength="300" placeholder="https://groupware.example.com/aidodo/webhook" inputmode="url">
+            <small data-i18n="endpointHelp">3단계에서 Ping·샘플 전송으로 실제 연결을 확인합니다. 사설 IP·메타데이터 대역은 차단됩니다.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <button class="btn btn-primary" type="button" id="createTenant"><span data-i18n="btnCreate">테넌트 만들기</span></button>
+        <span class="lab-note" data-i18n="createNote">로그인 없이 익명 테넌트가 만들어지고, 키는 한 번만 보입니다.</span>
+      </div>
+      <p class="lab-msg" id="createMsg" role="status"></p>
+
+      <div class="lab-tenant hidden" id="tenantCard">
+        <div class="lab-tenant-top">
+          <span class="id" id="tenantId">LT-</span>
+          <span class="lab-pill demo" id="tenantKind">demo</span>
+          <span class="lab-note" id="tenantExpiry"></span>
+        </div>
+        <div class="lab-key">
+          <code id="tenantKey">lkey_</code>
+          <button class="btn btn-ghost-dark btn-sm" type="button" id="copyKey" data-i18n="btnCopyKey">키 복사</button>
+        </div>
+        <p class="lab-note" data-i18n="tenantNote"><b>이 키는 지금만 보입니다.</b> 브라우저가 보관하므로 새로고침해도 이어서 쓸 수 있지만, 키를 잃으면 테넌트를 다시 만들어야 합니다. 24시간 뒤 자동 삭제됩니다.</p>
+        <div class="lab-actions">
+          <button class="btn btn-primary" type="button" id="goStep2" data-i18n="btnNext2">2단계 · 실증 실행으로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- STEP 2 ---------- -->
+    <section class="lab-panel hidden" id="panel2" aria-labelledby="step2Head">
+      <h3 id="step2Head" data-i18n="p2H">2단계 · 라이브 AI 실증 실행</h3>
+      <p class="hint" data-i18n="p2Hint">테넌트 설정 그대로 실행합니다. 결과는 초안이며 발송·과금은 없습니다.</p>
+
+      <div class="lab-block">
+        <h4 data-i18n="p2Solution">실행할 솔루션</h4>
+        <div class="lab-solutions" id="solutionPicker"></div>
+      </div>
+
+      <div class="lab-block" id="salesOptions">
+        <h4 data-i18n="p2SalesInput">영업 5축 입력</h4>
+        <div class="lab-grid">
+          <div class="lab-field">
+            <label for="f_deal" data-i18n="fDeal">건명</label>
+            <input id="f_deal" type="text" maxlength="120" placeholder="예: 2027년 AI 상담 고도화">
+          </div>
+          <div class="lab-field">
+            <label for="f_buyer" data-i18n="fBuyer">고객사</label>
+            <input id="f_buyer" type="text" maxlength="120" placeholder="예: ○○시청 디지털정책과">
+          </div>
+          <div class="lab-field">
+            <label for="f_discount" data-i18n="fDiscount">할인율 (%)</label>
+            <input id="f_discount" type="number" min="0" max="30" step="0.5" value="5" inputmode="decimal">
+          </div>
+          <div class="lab-field">
+            <label for="f_term" data-i18n="fTerm">약정 기간 (개월)</label>
+            <input id="f_term" type="number" min="1" max="36" step="1" value="12" inputmode="numeric">
+          </div>
+          <div class="lab-field">
+            <label for="f_market" data-i18n="fMarket">시장</label>
+            <select id="f_market">
+              <option value="KR">국내 (KR)</option>
+              <option value="GLOBAL">해외 (GLOBAL)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-block hidden" id="ccOptions">
+        <h4 data-i18n="p2CcInput">콜센터 캠페인 입력</h4>
+        <div class="lab-grid">
+          <div class="lab-field">
+            <label for="f_campaign" data-i18n="fCampaign">캠페인명</label>
+            <input id="f_campaign" type="text" maxlength="120" placeholder="예: 카드사 회원 리텐션 12월">
+          </div>
+          <div class="lab-field">
+            <label for="f_purpose" data-i18n="fPurpose">목적</label>
+            <select id="f_purpose">
+              <option value="retention">리텐션 · 재계약</option>
+              <option value="reservation">예약·방문 확인</option>
+              <option value="survey">만족도 설문</option>
+              <option value="revisit">재방문·재구매</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <label for="f_targets" data-i18n="fTargets">대상 건수 (1~60)</label>
+            <input id="f_targets" type="number" min="1" max="60" step="1" value="12" inputmode="numeric">
+          </div>
+          <div class="lab-field">
+            <label for="f_agents" data-i18n="fAgents">상담원 수 (1~12)</label>
+            <input id="f_agents" type="number" min="1" max="12" step="1" value="4" inputmode="numeric">
+          </div>
+          <div class="lab-field">
+            <label for="f_tone" data-i18n="fTone">말투</label>
+            <select id="f_tone">
+              <option value="polite">정중하게</option>
+              <option value="concise">간결하게</option>
+              <option value="friendly">친근하게</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <button class="btn btn-primary" type="button" id="runBtn" data-i18n="btnRun">실증 실행</button>
+        <button class="btn btn-ghost-dark" type="button" id="backStep1" data-i18n="btnBack1">1단계로</button>
+      </div>
+      <p class="lab-msg" id="runMsg" role="status"></p>
+      <div class="lab-actions hidden" id="step2NextRow">
+        <button class="btn btn-primary" type="button" id="goStep3" data-i18n="btnNext3">3단계 · 연동 &amp; 패키지로</button>
+      </div>
+      <div class="lab-metrics" id="runMetrics"></div>
+      <div class="lab-tabs" id="runTabs" role="tablist" aria-label="실행 결과"></div>
+      <div class="lab-tabbody" id="runBody"></div>
+    </section>
+
+    <!-- ---------- STEP 3 ---------- -->
+    <section class="lab-panel hidden" id="panel3" aria-labelledby="step3Head">
+      <h3 id="step3Head" data-i18n="p3H">3단계 · 사내 시스템 연동과 납품 패키지</h3>
+      <p class="hint" data-i18n="p3Hint">먼저 우리 그룹웨어로 요청이 실제로 도착하는지 확인하고, 통과하면 설정이 들어간 패키지를 내려받으세요.</p>
+
+      <div class="lab-block">
+        <h4><span data-i18n="p3Adapter">어댑터 규격</span> <span class="badge" data-i18n="p3AdapterBadge">AIDODO → 고객사</span></h4>
+        <div class="lab-adapter" id="adapterSummary"></div>
+        <pre class="lab-code" id="samplePayload" aria-label="샘플 페이로드"></pre>
+        <p class="lab-note" data-i18n="p3AdapterNote">이벤트 3종(approval.request · quote.published · callcampaign.report)을 POST 로 보냅니다. 서명은 <code>X-AIDODO-Signature: sha256=HMAC(timestamp.body, secret)</code> 이고, 비밀값은 실증관 서버에 저장하지 않습니다.</p>
+      </div>
+
+      <div class="lab-block">
+        <h4><span data-i18n="p3Hook">연결 테스트</span> <span class="badge" data-i18n="p3HookBadge">Ping · 샘플 페이로드 · 응답 로그</span></h4>
+        <div class="lab-grid">
+          <div class="lab-field wide">
+            <label for="f_hook_url" data-i18n="fHookUrl">테스트할 HTTPS 엔드포인트</label>
+            <input id="f_hook_url" type="url" maxlength="300" placeholder="https://groupware.example.com/aidodo/webhook" inputmode="url">
+            <small data-i18n="hookHelp">공개 HTTPS(443)만 허용합니다. 사설 IP·루프백·클라우드 메타데이터 대역은 서버가 차단합니다(SSRF).</small>
+          </div>
+          <div class="lab-field">
+            <label for="f_sample_type" data-i18n="fSample">보낼 샘플</label>
+            <select id="f_sample_type">
+              <option value="ping">Ping (연결 확인)</option>
+              <option value="approval">approval.request (결재 요청)</option>
+              <option value="report">callcampaign.report (취합 리포트)</option>
+            </select>
+          </div>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-primary" type="button" id="hookBtn" data-i18n="btnHook">연결 테스트 실행</button>
+          <button class="btn btn-ghost-dark" type="button" id="hookSave" data-i18n="btnHookSave">이 주소를 테넌트에 저장</button>
+        </div>
+        <p class="lab-msg" id="hookMsg" role="status"></p>
+        <div class="hook-log" id="hookLog">
+          <h4><span data-i18n="hookGuard">보안 점검</span> <span class="badge" data-i18n="hookGuardBadge">서버가 실제로 확인한 항목</span></h4>
+          <div class="hook-checks" id="hookChecks"></div>
+          <div id="hookResult"></div>
+        </div>
+      </div>
+
+      <div class="lab-block">
+        <h4><span data-i18n="p3Pkg">납품 패키지</span> <span class="badge" data-i18n="p3PkgBadge">설정 포함 · SHA-256</span></h4>
+        <div class="pkg-cta">
+          <button class="btn btn-primary" type="button" id="pkgZip" data-i18n="btnZip">ZIP 내려받기</button>
+          <button class="btn btn-ghost-dark" type="button" id="pkgJson" data-i18n="btnJson">JSON 번들 보기</button>
+        </div>
+        <p class="lab-msg" id="pkgMsg" role="status"></p>
+        <div class="pkg-list" id="pkgFiles"></div>
+        <p class="lab-note" data-i18n="pkgNote"><b>풀면 바로 돌아갑니다.</b> <code>starter/server.js</code> 는 의존성 0개(Node 20+)이고, <code>schema.sql</code> 은 테넌트 격리(RLS)까지 들어 있습니다. 빌드업 순서는 <code>BUILD_GUIDE.md</code> 에 있습니다.</p>
+      </div>
+
+      <div class="lab-block">
+        <h4 data-i18n="p3Krsys">케이알시스 완성 패키지와 연결</h4>
+        <p class="lab-note" data-i18n="krsysNote">이 패키지는 우리 회사 설정이 들어간 빌드업 키트입니다. 케이알시스가 운영 중인 완성형(고객 포털·판크·PPR·TRACE)과 같은 엔진을 쓰므로, 정식 도입 시 그대로 이어집니다.</p>
+        <div class="lab-actions">
+          <a class="btn btn-ghost-dark btn-sm" href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">고객 포털 ↗</a>
+          <a class="btn btn-ghost-dark btn-sm" href="https://panc.krsys.net" target="_blank" rel="noopener">판크 명함 ↗</a>
+          <a class="btn btn-ghost-dark btn-sm" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">통합 계정 ↗</a>
+          <a class="btn btn-ghost-dark btn-sm" href="#inquiry">정식 도입 문의</a>
+        </div>
+      </div>
+
+      <div class="lab-actions">
+        <button class="btn btn-ghost-dark" type="button" id="backStep2" data-i18n="btnBack2">2단계로</button>
+        <button class="btn btn-ghost-dark" type="button" id="resetLab" data-i18n="btnReset">새 테넌트로 처음부터</button>
+        <a class="btn btn-ghost-dark" href="/" data-i18n="btnHome">AX Cloud 홈</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ======================= SECURITY ======================= -->
+<section class="lab-sec" id="security">
+  <div class="container">
+    <div class="lab-sec-head">
+      <p class="lab-kicker" data-i18n="secKicker">Isolation &amp; guard</p>
+      <h2 data-i18n="secH">실증관이 지키는 선</h2>
+      <p data-i18n="secLead">실증은 "우리 데이터를 넣어 봐도 되는가"가 먼저입니다. 아래는 화면 설명이 아니라 서버 코드가 실제로 하는 일입니다.</p>
+    </div>
+    <div class="lab-solutions">
+      <article class="lab-solution">
+        <h3 data-i18n="sec1H">테넌트 격리</h3>
+        <p data-i18n="sec1P">테넌트마다 키를 따로 발급하고 해시로만 저장합니다. 다른 키로는 조회·실행·패키지 내려받기가 모두 403 입니다. 상품·단가표는 인메모리에만 두고 24시간 뒤 지웁니다.</p>
+      </article>
+      <article class="lab-solution">
+        <h3 data-i18n="sec2H">SSRF 차단</h3>
+        <p data-i18n="sec2P">웹훅 테스트는 HTTPS 443·공개 IP만 호출합니다. 사설 IP(10/8·172.16/12·192.168/16), 루프백, 링크로컬·메타데이터(169.254/16), IPv6 사설 대역을 막고, DNS 해석 결과를 검증한 IP로 접속을 고정해 리바인딩을 막습니다. 리다이렉트도 매번 다시 검증합니다.</p>
+      </article>
+      <article class="lab-solution">
+        <h3 data-i18n="sec3H">개인정보 최소화</h3>
+        <p data-i18n="sec3P">콜센터 실증은 실제 명단을 받지 않습니다. 이름·전화번호는 처음부터 마스킹된 가상 값(김민○ / 010-****-1234)만 만들고, 취합 리포트에도 원본이 남지 않습니다.</p>
+      </article>
+      <article class="lab-solution">
+        <h3 data-i18n="sec4H">발신·과금 없음</h3>
+        <p data-i18n="sec4P">실증관은 견적서·계획서·결재서·리포트의 초안만 만듭니다. 메일·문자·콜 발신과 결제는 하지 않으며, 실제 업무는 정식 도입 뒤 사내 승인선에서 실행됩니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= INQUIRY ======================= -->
+<section class="lab-sec" id="inquiry">
+  <div class="container">
+    <div class="lab-sec-head">
+      <p class="lab-kicker" data-i18n="inqKicker">Next step</p>
+      <h2 data-i18n="inqH">실증 결과를 가지고 정식 도입을 상의하세요</h2>
+      <p data-i18n="inqLead">내려받은 패키지와 실행 결과(테넌트 ID·실행 번호)를 보내 주시면, 같은 설정으로 사내 구축·그룹웨어 연동·운영 이관까지 진행합니다. 상담은 무료이고, 도입 범위는 확인 후 정합니다.</p>
+    </div>
+    <div class="lab-actions">
+      <a class="btn btn-primary" href="mailto:godori@aidodo.kr?subject=AIDODO%20AI%20Lab%20%EC%8B%A4%EC%A6%9D%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">godori@aidodo.kr</a>
+      <a class="btn btn-ghost-dark" href="tel:+82215447668">02-1544-7668</a>
+      <a class="btn btn-ghost-dark" href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener">차수빈 본부장 판크 명함 ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="lab-foot">
+  <div class="container lab-foot-grid">
+    <div>
+      <p><b>AX CLOUD · AIDODO AI Lab</b><br><span data-i18n="footOps">운영 책임 <b>차수빈</b> — AX 경영진단·클라우드 본부장 · <a href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener">판크 명함 ↗</a></span></p>
+      <p data-i18n="footNote">AIDODO AI 실증관은 케이알시스(KRSYS Inc.)의 기업용 AI 클라우드 SaaS(KR OFFICE · PANC · KAMF · TRACE · AI DODO)와 같은 인프라 위에서 동작합니다. 실증 데이터는 24시간 뒤 삭제되며, 실제 발신·과금은 없습니다.</p>
+    </div>
+    <div class="lab-foot-links">
+      <a href="/" data-i18n="linkHome">AX Cloud 홈</a>
+      <a href="/portal/" data-i18n="linkPortal">고객 포털</a>
+      <a href="/account/" data-i18n="linkAccount">통합 계정</a>
+      <a href="/terms.html" data-i18n="linkTerms">이용약관</a>
+      <a href="/privacy.html" data-i18n="linkPrivacy">개인정보처리방침</a>
+      <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net ↗</a>
+    </div>
+  </div>
+  <div class="container lab-biz">
+    <p data-i18n="bizName">주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>
+    <p data-i18n="bizReg">사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>
+    <p data-i18n="bizAddr">경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>
+    <p>대표전화 02-1544-7668 · godori@aidodo.kr · © 2026 KRSYS Inc.</p>
+  </div>
+</footer>
+
+<noscript><p style="padding:16px;text-align:center;font-size:13px">실증관은 JavaScript 가 필요합니다. 도입 문의는 godori@aidodo.kr 로 보내 주세요.</p></noscript>
+<script src="/lab/lab.js?v=20261215a" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213b" defer></script>
+<script src="https://cs.aidodo.kr/widget.js" data-site="cloud" defer></script>
+</body>
+</html>
