@@ -8330,8 +8330,6 @@
     const live = (dv && dv.live_workers) || {};
     const ws = ((dv && dv.workers && dv.workers.workers) || []).reduce((a, w) => { a[w.key] = w; return a; }, {});
     const mw = d.mining || null;
-    const mgOn = Boolean(mw && mw.enabled);
-    const mwCount = mw ? ((mw.workers || []).length || mw.worker_count || 0) : 0;
     const ot2 = d.outreach || null;
     const otCfg = (ot2 && ot2.config) || {};
     const card = (o) =>
@@ -8345,12 +8343,28 @@
       box.innerHTML = '<div class="wk-card"><div class="nm">워커 상태를 읽지 못했습니다</div><div class="sub">GET /v1/admin/divisions/status — 관리자 키 또는 SSO 세션을 확인하세요.</div></div>';
       return;
     }
+    const text = (r) => {
+      if (!r) return "";
+      if (typeof r.summary === "string") return r.summary;
+      const sm = r.summary || {};
+      if (sm && typeof sm === "object" && sm.total != null) return num(sm.total) + "곳 실측" + (sm.avg_score != null ? " · 평균 " + sm.avg_score + "점" : "");
+      if (r.drafted != null) return "후보 초안 " + num(r.drafted) + "건";
+      if (r.events != null) return "이벤트 " + num(r.events) + "건 대조";
+      return "";
+    };
     const cards = defs.map((w) => {
       if (w.key === "kami") {
         const l = live.mining || {};
-        const st = mgOn ? "가동 중 · " + num(mwCount) + "기 병렬" : (mw ? "일시정지" : (l.error ? "확인 불가" : "대기"));
-        const sub = mw ? "12권역 · 오늘 적재 " + num(mw.day && mw.day.stored) + "건 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분" : (w.detail || "");
-        return card({ name: w.name, code: w.code, role: w.role, on: mgOn, state: st, sub });
+        const cfg = (mw && mw.config) || {};
+        const wk = (mw && mw.worker) || {};
+        const on = typeof cfg.enabled === "boolean" ? cfg.enabled : (typeof wk.enabled === "boolean" ? wk.enabled : Boolean(l.enabled));
+        const count = wk.worker_count || cfg.worker_count || l.workers || ((mw && (mw.workers || []).length) || 0);
+        const dayStored = (wk.day && wk.day.stored) != null ? wk.day.stored : (l.day && l.day.stored);
+        const interval = cfg.interval_sec || l.interval_sec || 0;
+        const known = Boolean(mw || l.name);
+        const st = on ? "가동 중 · " + num(count) + "기 병렬" : (known ? "일시정지" : "확인 불가");
+        const sub = "12권역 · 오늘 적재 " + num(dayStored) + "건" + (interval ? " · 주기 " + Math.round(interval / 60) + "분" : "");
+        return card({ name: w.name, code: w.code, role: w.role, on, state: st, sub });
       }
       if (w.key === "bonaemi") {
         const l = live.outreach || {};
@@ -8363,7 +8377,7 @@
       const sched = (x && x.schedule && x.schedule.label) || "";
       const res = x && x.last_result;
       const st = !x ? "확인 불가" : (!x.enabled ? "꺼짐" : (x.running ? "실행 중" : (x.started ? "대기 · " + (sched || "주기 실행") : "정지")));
-      const last = res ? (res.summary || (res.drafted != null ? "후보 초안 " + num(res.drafted) + "건" : (res.events != null ? "이벤트 " + num(res.events) + "건 대조" : ""))) : "";
+      const last = text(res);
       const sub = [sched, last].filter(Boolean).join(" · ") || (w.detail || "");
       return card({ name: w.name, code: w.code, role: w.role, on: Boolean(x && x.enabled && x.started), state: st, sub });
     });
