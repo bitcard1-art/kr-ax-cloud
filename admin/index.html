@@ -771,6 +771,28 @@
     .am-flow span{font-size:10px}
   }
 
+  /* ── 🛰️ 24시 자동화 워커 16기 (판크 인격과 층 분리) ──────────── */
+  .wk-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b6b60;background:#e4faf6;border:1px solid #b7ece4;border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap;vertical-align:middle}
+  .wk-band{margin-top:16px;border-radius:var(--radius);background:linear-gradient(135deg,#0f2038,#17324f 60%,#123a48);color:#e7eefb;padding:14px 16px 15px;box-shadow:var(--shadow);min-width:0}
+  .wk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:11px;min-width:0}
+  .wk-kicker{font-size:10.4px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#34d3c0}
+  .wk-head b{font-size:13.4px;letter-spacing:-.01em;line-height:1.35}
+  .wk-note{flex:1 1 100%;font-size:11.4px;color:#a9bcd8;line-height:1.55}
+  .wk-note b{color:#e7eefb}
+  .wk-api{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.2px;color:#8ba3c2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:1px 9px;white-space:nowrap}
+  .wk-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;min-width:0}
+  .wk-card{border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.05);padding:9px 10px;min-width:0}
+  .wk-card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.4px;font-weight:800;color:#f2f7ff}
+  .wk-card .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.4px;font-weight:700;color:#34d3c0;background:rgba(52,211,192,.12);border:1px solid rgba(52,211,192,.32);border-radius:5px;padding:0 5px;letter-spacing:.02em}
+  .wk-card .ro{font-size:10.2px;font-weight:800;color:#a9bcd8;margin-left:auto}
+  .wk-card .st{font-size:10.8px;line-height:1.5;color:#c8d7ee;margin-top:4px;overflow-wrap:anywhere}
+  .wk-card .sub{font-size:10.1px;color:#8fa5c4;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+  .wk-card .dot{width:6px;height:6px;border-radius:50%;background:#7f97b8;display:inline-block;margin-right:4px}
+  .wk-card.on .dot{background:#12e08a;box-shadow:0 0 0 3px rgba(18,224,138,.18)}
+  .wk-loading{font-size:11.4px;color:#a9bcd8}
+  @media (max-width:1180px){.wk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:760px){.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-api{display:none}.wk-tag{margin-left:0;margin-top:6px}}
+
   /* ── 💬 9대 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
   .br-badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
   .br-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3b4a66;white-space:nowrap}
@@ -778,7 +800,15 @@
   .br-chip.meet{background:var(--accent-soft);border-color:#cfdffb;color:#1e4ba8}
   .br-chip.ok{background:var(--ok-soft);border-color:#c8e9d9;color:#0a6a48}
   .br-chip.warn{background:var(--warn-soft);border-color:#f2dcc2;color:#8a3f08}
-  .br-wrap{display:grid;grid-template-columns:242px minmax(0,1fr) 292px;gap:14px;align-items:start}
+  #view-boardroom .page-head{margin-bottom:12px}
+  #view-boardroom .br-badges{margin:0 0 10px}
+  .br-wrap{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:14px;align-items:start;min-width:0}
+  .br-side,.br-right,.br-chat{min-width:0}
+  /* ⤢ 크게 보기 — 좌우 패널을 접고 단톡방만 전폭 */
+  .br-wrap.wide{grid-template-columns:minmax(0,1fr)}
+  .br-wrap.wide .br-side,.br-wrap.wide .br-right{display:none}
+  .br-wrap.wide .br-body{height:clamp(560px,calc(100vh - 220px),1000px)}
+  .br-wrap.wide .br-chat-title{font-size:15.5px}
   .br-wrap>.panel,.br-side .panel{margin:0}
   .br-room-list{display:flex;flex-direction:column;gap:4px}
   .br-room{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px}
@@ -787,16 +817,19 @@
   .br-room .t{font-size:12.7px;font-weight:700;line-height:1.4;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
   .br-room .m{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;font-size:10.8px;color:var(--muted)}
   .br-room .m .pend{font-weight:800;color:var(--warn)}
-  .br-chat{display:flex;flex-direction:column;background:#f5f8fd;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0;height:clamp(520px,calc(100vh - 296px),860px)}
-  .br-chat-head{padding:11px 14px 10px;background:#fff;border-bottom:1px solid var(--line-2)}
+  .br-chat{display:flex;flex-direction:column;background:#f5f8fd;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0;height:auto}
+  .br-chat-head{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;background:#fff;border-bottom:1px solid var(--line-2)}
+  .br-head-txt{flex:1;min-width:0}
+  .br-wide-btn{flex:none;white-space:nowrap}
   .br-chat-title{font-size:14.5px;font-weight:750;letter-spacing:-.01em;color:var(--navy);line-height:1.4;overflow-wrap:anywhere}
   .br-chat-sub{font-size:11.4px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .br-people{display:flex;align-items:center;gap:5px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line-2);overflow-x:auto;flex-wrap:wrap}
-  .br-people .who{display:inline-flex;align-items:center;gap:5px;background:#f3f6fb;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px 2px 2px;flex:none;font-size:11px;font-weight:700;color:#33415c}
-  .br-people .who img,.br-people .who .ini{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:9.5px;font-weight:800;background:var(--navy);color:#fff}
+  .br-people{display:flex;align-items:center;gap:4px;padding:5px 12px;background:#fff;border-bottom:1px solid var(--line-2);overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:thin}
+  .br-people::-webkit-scrollbar{height:3px}
+  .br-people .who{display:inline-flex;align-items:center;gap:4px;background:#f3f6fb;border:1px solid var(--line-2);border-radius:999px;padding:1px 7px 1px 1px;flex:none;font-size:10.6px;font-weight:700;color:#33415c;line-height:1.5}
+  .br-people .who img,.br-people .who .ini{width:18px;height:18px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:9px;font-weight:800;background:var(--navy);color:#fff}
   .br-people .who.chair{background:var(--navy);border-color:var(--navy);color:#fff}
   .br-people .who.chair .ini{background:#fff;color:var(--navy)}
-  .br-body{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+  .br-body{flex:1 1 auto;min-height:0;height:clamp(460px,calc(100vh - 300px),860px);overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
   .br-day{align-self:center;font-size:10.6px;font-weight:800;color:#7a88a0;background:#e8eef8;border-radius:999px;padding:3px 10px}
   .br-msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
   .br-msg .av{width:30px;height:30px;border-radius:9px;object-fit:cover;flex:none;background:#dbe4f5}
@@ -825,9 +858,9 @@
   .br-typing .d i:nth-child(2){animation-delay:.18s}
   .br-typing .d i:nth-child(3){animation-delay:.36s}
   @keyframes brblink{0%,70%,100%{opacity:.25}35%{opacity:1}}
-  .br-composer{background:#fff;border-top:1px solid var(--line);padding:10px 12px 12px}
-  .br-composer textarea{width:100%;resize:vertical;min-height:44px;max-height:150px;line-height:1.5;font-size:13px}
-  .br-composer-foot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .br-composer{background:#fff;border-top:1px solid var(--line);padding:8px 12px 10px}
+  .br-composer textarea{width:100%;resize:vertical;min-height:52px;max-height:120px;line-height:1.45;font-size:13px;padding:8px 10px}
+  .br-composer-foot{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
   .br-composer-foot .br-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
   .br-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:12.6px;line-height:1.7}
   .br-empty b{display:block;color:#33415c;font-size:13.4px;margin-bottom:5px}
@@ -848,18 +881,19 @@
   .br-sum .act{display:flex;gap:6px;font-size:11.8px;line-height:1.5;margin:4px 0}
   .br-sum .act .ow{flex:none;font-weight:800;color:var(--navy)}
   @media (max-width:1180px){
-    .br-wrap{grid-template-columns:216px minmax(0,1fr)}
-    .br-right{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .br-wrap{grid-template-columns:200px minmax(0,1fr)}
+    .br-right{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
   }
   @media (max-width:900px){
-    .br-wrap{grid-template-columns:1fr;gap:12px}
+    .br-wrap{grid-template-columns:minmax(0,1fr);gap:12px}
     .br-side .panel-body{padding:4px}
     .br-room-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
     .br-room{min-width:186px;max-width:230px}
     .br-chat{height:auto}
-    .br-body{min-height:320px;max-height:56vh}
+    .br-body{height:auto;min-height:420px;max-height:62vh}
+    .br-wrap.wide .br-body{height:auto;min-height:440px}
     .br-people{flex-wrap:nowrap}
-    .br-right{grid-template-columns:1fr}
+    .br-right{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:640px){
     .br-badges{gap:6px}
@@ -868,7 +902,8 @@
     .br-bubble{font-size:12.5px;padding:8px 10px}
     .br-msg .av,.br-msg .ini{width:26px;height:26px}
     .br-msg{gap:6px}
-    .br-composer{padding:9px 10px 11px}
+    .br-composer{padding:8px 10px 10px}
+    .br-composer textarea{min-height:48px}
     .br-composer-foot .br-actions{width:100%;margin-left:0}
     .br-composer-foot .br-actions .btn{flex:1}
   }
@@ -1123,6 +1158,17 @@
             </div>
           </div>
           <aside class="am-detail hidden" id="amDetail" aria-live="polite"></aside>
+        </div>
+
+        <!-- 🛰️ 24시 자동화 워커 16기 — 판크 인격(44석)과 층 분리 -->
+        <div class="wk-band" id="amWorkers">
+          <div class="wk-head">
+            <span class="wk-kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span>
+            <b>판단은 본부가, 24시간 실행은 워커가 맡습니다</b>
+            <span class="wk-api">GET /v1/admin/divisions/status</span>
+            <span class="wk-note">위 9대 본부 42명은 판크(PPR) 판단 인격이고, 이 다섯 무리 <b>16기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계를 반복하는 <b>실행 엔진</b>입니다 — 좌석(44석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
+          </div>
+          <div class="wk-cards" id="amWkCards"><div class="wk-loading">워커 상태를 불러오는 중…</div></div>
         </div>
       </section>
 
@@ -1613,7 +1659,7 @@
       <section id="view-mining" class="hidden">
         <div class="page-head">
           <div>
-            <h2>⛏️ 24시 데이터 발굴 에이전트</h2>
+            <h2>⛏️ 24시 데이터 발굴 에이전트<span class="wk-tag">캐미 · KAMI 12</span></h2>
             <p>서버 안의 Gemini 에이전트가 24시간 쉬지 않고 전 세계 <b>소상공인 · 중소기업 · 공공기관</b> 리드를 발굴합니다. 상호·이메일·SNS 는 <b>실제로 열어 본 홈페이지·Google Places</b> 에서만 가져오고, 모델이 만들어 낸 값은 넣지 않습니다. 아래 수치는 전부 실서버 원장(<code class="mono">mined_leads</code> · <code class="mono">mining_runs</code>)에서 온 값입니다.</p>
           </div>
           <div class="spacer"></div>
@@ -1645,7 +1691,7 @@
             <span class="tiny muted" id="mgWorkerMeta">—</span>
           </div>
           <div class="panel-body">
-            <p class="mg-note">소상공인 · 중소기업 · 공공기관 3트랙에 워커를 고르게 나눠 동시에 돌립니다(12개면 트랙별 4개). 각 워커는 서로 다른 국가·도시·업종을 겹치지 않게 집어 발굴합니다.</p>
+            <p class="mg-note">발굴 워커 <b>캐미 12기</b>가 소상공인 · 중소기업 · 공공기관 3트랙에 4기씩 나눠 동시에 돕니다(워커 수 조절 가능). 각 워커는 서로 다른 국가·도시·업종을 겹치지 않게 집어 발굴합니다.</p>
             <div class="mg-workers" id="mgWorkers"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/status</span></div></div>
           </div>
         </div>
@@ -1739,7 +1785,7 @@
       <section id="view-outreach" class="hidden">
         <div class="page-head">
           <div>
-            <h2>🎯 영업 실행 에이전트</h2>
+            <h2>🎯 영업 실행 에이전트<span class="wk-tag">보내미 · BONAEMI 1</span></h2>
             <p>통합 DB(<b>국내 기업 · 해외 중소기업</b>)와 24시 발굴 리드에서 <b>검증된 이메일</b>만 골라 <b>AIDODO 글로벌 비즈니스 그룹</b> 명의의 4단계 안내 초안을 만듭니다. 기본은 <b>승인 후 발송</b> — 확인한 건만 실제로 나가고, 같은 주소로는 두 번 보내지 않습니다.</p>
           </div>
           <div class="spacer"></div>
@@ -2072,8 +2118,11 @@
 
           <div class="br-chat" id="brChat">
             <div class="br-chat-head">
-              <div class="br-chat-title" id="brChatTitle">회의를 선택하세요</div>
-              <div class="br-chat-sub" id="brChatSub"></div>
+              <div class="br-head-txt">
+                <div class="br-chat-title" id="brChatTitle">회의를 선택하세요</div>
+                <div class="br-chat-sub" id="brChatSub"></div>
+              </div>
+              <button class="btn btn-ghost btn-sm br-wide-btn" id="brWide" type="button" aria-pressed="false" title="좌우 패널을 접고 단톡방을 전체 폭으로 봅니다">⤢ 크게 보기</button>
             </div>
             <div class="br-people" id="brPeople"></div>
             <div class="br-body" id="brBody"><div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
@@ -6548,7 +6597,36 @@
     });
   }
 
+  function brSetWide(on, { remember = true } = {}) {
+    const wrap = document.querySelector(".br-wrap");
+    const btn = $("#brWide");
+    if (!wrap) return;
+    wrap.classList.toggle("wide", Boolean(on));
+    if (btn) {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = on ? "⤡ 기본 보기" : "⤢ 크게 보기";
+      btn.title = on
+        ? "좌우 패널을 다시 펴고 기본 3단 보기로 돌아갑니다"
+        : "좌우 패널을 접고 단톡방을 전체 폭으로 봅니다";
+    }
+    if (remember) {
+      try { localStorage.setItem("aidodo.admin.brWide", on ? "1" : "0"); } catch { /* 저장 실패는 화면을 막지 않는다 */ }
+    }
+    const body = $("#brBody");
+    if (on && body) body.scrollTop = body.scrollHeight;
+  }
+
+  function brInitWide() {    let saved = "0";
+    try { saved = localStorage.getItem("aidodo.admin.brWide") || "0"; } catch { /* 무시 */ }
+    brSetWide(saved === "1", { remember: false });
+  }
+
   function bindBoardroom() {
+    brInitWide();
+    if ($("#brWide")) $("#brWide").addEventListener("click", () => {
+      const wrap = document.querySelector(".br-wrap");
+      brSetWide(!(wrap && wrap.classList.contains("wide")));
+    });
     if ($("#brRefresh")) $("#brRefresh").addEventListener("click", () => loadBoardroom().then(() => toast("회의방을 새로 읽었습니다.", "ok")).catch(handleErr));
     if ($("#brNew")) $("#brNew").addEventListener("click", brNewMeeting);
     if ($("#brSend")) $("#brSend").addEventListener("click", () => brSend());
@@ -7118,7 +7196,7 @@
     const badge = $("#mgBadge");
     badge.className = "mg-badge " + (on ? "on" : "off");
     $("#mgBadgeText").textContent = on
-      ? "가동 중 · " + (w.workers || []).length + "개 워커"
+      ? "가동 중 · 캐미 " + (w.workers || []).length + "기"
       : "일시중지";
     $("#mgToggle").textContent = on ? "일시중지" : "가동 시작";
     $("#mgToggle").classList.toggle("btn-dark", on);
@@ -7129,7 +7207,7 @@
     }
 
     const list = w.workers || [];
-    $("#mgWorkerBadge").textContent = list.length + "개 워커 동시 가동";
+    $("#mgWorkerBadge").textContent = "캐미 " + list.length + "기 동시 가동";
     $("#mgWorkerMeta").textContent = on
       ? "주기 " + Math.round((w.interval_sec || 0) / 60) + "분 · 워커당 " + num(w.per_worker_batch) + "건 · 오늘 적재 " + num(w.day && w.day.stored)
       : "일시중지 상태 — 지금 1회 발굴만 가능";
@@ -7140,7 +7218,7 @@
           const target = t ? [t.country, t.city, t.category].filter(Boolean).join(" · ") : (x.note || "다음 타깃 배정 대기");
           const stateCls = x.state === "running" ? "run" : x.state === "backoff" ? "err" : "";
           return '<div class="mg-w ' + stateCls + '">' +
-            '<div class="mg-w-top"><span>' + esc(x.worker_id) + '</span><span class="mg-w-role ' + esc(x.role) + '">' + esc(MG_TYPE_LABEL[x.role] || x.role) + '</span>' +
+            '<div class="mg-w-top"><span>' + esc((x.name || "캐미") + " " + x.worker_id) + '</span><span class="mg-w-role ' + esc(x.role) + '">' + esc(MG_TYPE_LABEL[x.role] || x.role) + '</span>' +
             '<span class="mg-w-state">' + esc(MG_STATE_LABEL[x.state] || x.state) + '</span></div>' +
             '<div class="mg-w-target">' + esc(target) + '</div>' +
             '<div class="mg-w-sub">적재 <b>' + num(x.processed_count) + '</b>건 · 배치 ' + num(x.batches) + '회' +
@@ -7879,7 +7957,7 @@
     const btn = $("#amRefresh");
     if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
     try {
-      const [catalog, mining, sales, pipeline, pro, cs, pay, ov, tg, ot] = await Promise.all([
+      const [catalog, mining, sales, pipeline, pro, cs, pay, ov, tg, ot, dv] = await Promise.all([
         amTry("/v1/cs/catalog"),
         amTry("/v1/platform/mining/status"),
         amTry("/v1/platform/sales/overview"),
@@ -7890,13 +7968,14 @@
         amTry("/v1/platform/overview"),
         amTry("/v1/admin/trace/geo"),
         amTry("/v1/platform/outreach/status"),
+        amTry("/v1/admin/divisions/status"),
       ]);
       const mcpTools = await amMcpTools();
       const failed = [];
       const note = (r, label) => { if (!r.ok) failed.push(label + (r.e && r.e.status ? " " + r.e.status : "")); };
       note(catalog, "CS 카탈로그"); note(mining, "발굴 현황"); note(sales, "영업 현황");
       note(pipeline, "영업 파이프라인"); note(pro, "PRO 심사"); note(cs, "CS 원장");
-      note(pay, "TRACE × PAY"); note(ov, "플랫폼 개요"); note(tg, "TRACE · GEO"); note(ot, "영업 실행");
+      note(pay, "TRACE × PAY"); note(ov, "플랫폼 개요"); note(tg, "TRACE · GEO"); note(ot, "영업 실행"); note(dv, "본부 · 워커");
       state.am.data = {
         catalog: catalog.ok ? catalog.d : null,
         mining: mining.ok ? mining.d : null,
@@ -7908,6 +7987,7 @@
         overview: ov.ok ? ov.d : null,
         tracegeo: tg.ok ? tg.d : null,
         outreach: ot.ok ? ot.d : null,
+        divisions: dv.ok ? dv.d : null,
         mcpTools,
       };
       state.am.failed = failed;
@@ -8233,10 +8313,61 @@
     const failed = state.am.failed || [];
     if ($("#amUpdated")) {
       $("#amUpdated").innerHTML = '<span>마지막 갱신 <b>' + esc(at) + '</b> ' + esc(TZ) + '</span>' +
-        '<span>실시간 조회 ' + num(9 + (d.mcpTools ? 1 : 0) - failed.length) + ' / ' + num(9 + (d.mcpTools ? 1 : 0)) + ' 성공</span>' +
+        '<span>실시간 조회 ' + num(10 + (d.mcpTools ? 1 : 0) - failed.length) + ' / ' + num(10 + (d.mcpTools ? 1 : 0)) + ' 성공</span>' +
         (failed.length ? failed.map((f) => '<span class="am-chip-err">' + esc(f) + ' 응답 없음</span>').join("") : '<span>모든 영역 실시간 연결</span>');
     }
     renderAmDetail(all);
+    renderWorkerBand();
+  }
+
+  /* 🛰️ 24시 자동화 워커 16기 — 캐미 12권역 · 보내미 · 비추미 · 이어미 · 셈이 (좌석 아님) */
+  function renderWorkerBand() {
+    const box = $("#amWkCards");
+    if (!box) return;
+    const d = state.am.data || {};
+    const dv = d.divisions || null;
+    const defs = (dv && dv.registry) || [];
+    const live = (dv && dv.live_workers) || {};
+    const ws = ((dv && dv.workers && dv.workers.workers) || []).reduce((a, w) => { a[w.key] = w; return a; }, {});
+    const mw = d.mining || null;
+    const mgOn = Boolean(mw && mw.enabled);
+    const mwCount = mw ? ((mw.workers || []).length || mw.worker_count || 0) : 0;
+    const ot2 = d.outreach || null;
+    const otCfg = (ot2 && ot2.config) || {};
+    const card = (o) =>
+      '<div class="wk-card' + (o.on ? " on" : "") + '">' +
+      '<div class="nm">' + esc(o.name) + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : "") +
+      (o.role ? '<span class="ro">' + esc(o.role) + '</span>' : "") + "</div>" +
+      '<div class="st"><span class="dot"></span>' + esc(o.state) + "</div>" +
+      (o.sub ? '<div class="sub">' + esc(o.sub) + "</div>" : "") +
+      "</div>";
+    if (!defs.length) {
+      box.innerHTML = '<div class="wk-card"><div class="nm">워커 상태를 읽지 못했습니다</div><div class="sub">GET /v1/admin/divisions/status — 관리자 키 또는 SSO 세션을 확인하세요.</div></div>';
+      return;
+    }
+    const cards = defs.map((w) => {
+      if (w.key === "kami") {
+        const l = live.mining || {};
+        const st = mgOn ? "가동 중 · " + num(mwCount) + "기 병렬" : (mw ? "일시정지" : (l.error ? "확인 불가" : "대기"));
+        const sub = mw ? "12권역 · 오늘 적재 " + num(mw.day && mw.day.stored) + "건 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분" : (w.detail || "");
+        return card({ name: w.name, code: w.code, role: w.role, on: mgOn, state: st, sub });
+      }
+      if (w.key === "bonaemi") {
+        const l = live.outreach || {};
+        const auto = otCfg.mode === "auto";
+        const st = !ot2 ? "확인 불가" : (auto ? "자동 발송 중" : "승인 후 발송 · 대기 " + num(((ot2.counts || {}).by_status || {}).queued || 0) + "건");
+        const sub = ot2 ? "오늘 발송 " + num(ot2.today && ot2.today.sent) + " / " + num(otCfg.daily_cap) + (l.error ? " · " + l.error : "") : (w.detail || "");
+        return card({ name: w.name, code: w.code, role: w.role, on: Boolean(ot2 && auto), state: st, sub });
+      }
+      const x = ws[w.key] || null;
+      const sched = (x && x.schedule && x.schedule.label) || "";
+      const res = x && x.last_result;
+      const st = !x ? "확인 불가" : (!x.enabled ? "꺼짐" : (x.running ? "실행 중" : (x.started ? "대기 · " + (sched || "주기 실행") : "정지")));
+      const last = res ? (res.summary || (res.drafted != null ? "후보 초안 " + num(res.drafted) + "건" : (res.events != null ? "이벤트 " + num(res.events) + "건 대조" : ""))) : "";
+      const sub = [sched, last].filter(Boolean).join(" · ") || (w.detail || "");
+      return card({ name: w.name, code: w.code, role: w.role, on: Boolean(x && x.enabled && x.started), state: st, sub });
+    });
+    box.innerHTML = cards.join("");
   }
 
   function renderAmDetail(all) {
