@@ -1,3 +1,17 @@
+## 2026-12-15 — 💬 9대 본부장 회의 단톡방 `cloud.aidodo.kr/admin/#boardroom` 라이브 (커밋 `0315eef` · API `174a7b1`)
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | `https://cloud.aidodo.kr/admin/#boardroom` — 좌측 nav 「💬 본부장 회의 단톡방」(안건 수 배지). 왼쪽 안건 목록 + `+ 새 안건 회의 소집`, 가운데 단톡방, 오른쪽 합의안·의장 승인 카드 3단(모바일 1단) |
+| 참석자 | **의장 이영도(대표) + 고도희 총괄 + 8본부장 = 10인**. 사진은 `aidodo.kr/assets/org/*.webp`, 직책은 짧은 배지(총괄·B2B·AXC·Cloud·KAMF·GEO·CS·Pay·PRO·Showcase) |
+| 예약 회의 | 상단 배지 **「예약 회의 · 13:00 (Asia/Ho_Chi_Minh)」** + 다음 회차(현재 12/16(수) 13:00 — 오늘 13:00이 지난 시각이라 서버가 다음 회차로 계산) · 의장 포함 10인 · Gemini 연결 상태 · 의장 승인 대기 건수 |
+| 동작 | 의장이 입력창에 쓰고 [보내기] → `POST /threads/:id/messages` → 본부장 3~4명이 **즉시 이어서 응답**(대기 중 타이핑 표시) · [고도희 총괄 결론 정리] → 합의 요약·확정 결정·본부별 액션·의장 승인 안건 생성 · 승인/보류는 기록만(외부 실행 없음) |
+| 1번 회의방(시드) | 「판크(PPR) × 제미니 실행 AI 결합 아키텍처 및 본부별 실행안」 — 의장 안건 + 9대 본부장 발언 9 + 고도희 합의 1 = 11발언, 승인 대기 3건(B2B 외부 메일 최종 발송 / 결제·환불 집행 레일 / CS 환불·해지·계약 게이트), 전부 `engine=gemini`. thread `f7037310-3c1e-48f2-90db-b034e4476d71` |
+| API | `api.aidodo.kr/v1/admin/boardroom` — `GET /health·/meta·/threads·/threads/:id`, `POST /threads·/threads/:id/messages·/conclude·/threads/:id/approvals/:aid/decision`. 관리자 키 또는 관리자 SSO 쿠키. 저장은 Supabase `boardroom_threads`·`boardroom_messages`·`boardroom_approvals`(service_role 전용, anon 401) |
+| 검증(라이브) | Playwright 1440×900·390×844: 1번 방 11발언·승인 3건 표시, **콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0px**(두 폭). E2E — 새 안건 소집(9본부장 10발언) → 의장 발언 `POST 201 engine=gemini` 응답 3명(배은영·송채원·고도희) → 결론 정리 `200 gemini` 승인 2건 → [승인] 클릭 `200`, 카드 `대기 → 승인` 확인 후 임시 회의방 삭제 |
+| 스크린샷 | `downloads/aidodo-admin-boardroom-1440.png`·`downloads/aidodo-admin-boardroom-390.png` · E2E `-1440-e2e.png`·`-1440-conclude.png` |
+| QA | `work/br-qa/qa.py`(라이브 1440·390 + E2E + 임시방 자동 삭제) · API `test/boardroom.test.js` 8건, 전체 887 pass |
+
 ## 2026-12-15 — 🧪 AIDODO AI 실증관 `cloud.aidodo.kr/lab/` 라이브 (커밋 `83bfc54` · API `16ea0d5`)
 
 | 항목 | 내용 |

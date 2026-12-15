@@ -6418,6 +6418,11 @@
     renderBrApprovals();
     renderBrConsensus();
     brSetBusy(false);
+    // 모바일 — 안건을 고르면 단톡방이 화면에 들어오게 민다.
+    if (!silent && window.matchMedia && window.matchMedia("(max-width:900px)").matches) {
+      const chat = $("#brChat");
+      if (chat) chat.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   async function brRefreshThreads() {
