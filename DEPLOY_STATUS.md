@@ -1,3 +1,10 @@
+## 2026-12-15 — 운영 담당·문의 창구를 차수빈 본부장으로 (커밋 `42b10d5`)
+
+- **담당**: 차수빈 · **AX 경영진단·클라우드 본부장 (24년 차)** · 판크 명함 https://panc.krsys.net/c/cmxof678i00azds6zze3tceve · godori@aidodo.kr
+- **교체 범위**: 문의 메일 `ydlee@krsys.net` → `godori@aidodo.kr` 11개 파일(index·portal·account·account/delete·admin·terms·privacy·404·assets/ax.js·assets/ax-en.js·llms.txt — 계정 삭제 화면의 5개국어 오류 문구 포함), 판크 카드 3곳(사진 `assets/chasubin-panc.jpg`·이름 차수빈·직함 「AX 경영진단·클라우드 본부장 · 24년 차」), 「바로 연결」 판크 라벨, 푸터 「운영 책임 차수빈 … 판크 명함」, 개인정보 보호책임자(privacy·terms), llms.txt 제공 주체.
+- **유지**: 신뢰 블록의 「창업자 · 의장 이영도 / 30년+ IT 솔루션 아키텍트」 표기, 법적 사업자 정보(주식회사 케이알시스 · 대표이사 이영도).
+- **라이브 검증(2026-12-15)**: `/`·`/portal/`·`/account/`·`/account/delete/`·`/privacy.html`·`/terms.html` × 1440×900·390×844 = **12회 로드 전부 200 · 콘솔 에러 0 · 페이지 가로 넘침 0px**(390에서 수수료 표는 표 내부 가로 스크롤, 문서 넘침 0). 홈에서 차수빈 이름·판크 링크 정상, `ydlee@krsys.net` 잔존 0건.
+
 ## 2026-12-14 — 🎯 2단계 영업 실행 에이전트 + 전문가 마켓 [서류 보기] (커밋 09adec4)
 
 | 항목 | 내용 |
