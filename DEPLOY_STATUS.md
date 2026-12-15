@@ -1,4 +1,4 @@
-## 2026-12-15 (3) — 🧭 `cloud.aidodo.kr/sales/` AIDODO 영업 AI 콘솔 (커밋 `8619b41` → `4609550`, 6개)
+## 2026-12-15 (3) — 🧭 `cloud.aidodo.kr/sales/` AIDODO 영업 AI 콘솔 (커밋 `8619b41` → `d204d5f`)
 
 | 항목 | 내용 |
 |---|---|
