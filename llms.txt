@@ -9,7 +9,7 @@
 
 - 상품명: AX Cloud (국내·해외 중소기업용 클라우드 AX SaaS)
 - 대상·권역: 전 세계 중소기업(Global & Korean SMEs, Worldwide). 영문·국문 24시간 접수, 해외 고객사 원격(화상) 온보딩, 통화: KRW·USD
-- 제공: KRSYS Inc. (케이알시스, https://www.krsys.net) · 창업자·의장 이영도 (Youngdo Lee, 30년+ IT 솔루션 아키텍트)
+- 제공: KRSYS Inc. (케이알시스, https://www.krsys.net) · 운영: AX 경영진단·클라우드 본부 (본부장 차수빈, 24년 차) · godori@aidodo.kr · 판크 명함 https://panc.krsys.net/c/cmxof678i00azds6zze3tceve — 창업자·의장은 이영도 (Youngdo Lee, 30년+ IT 솔루션 아키텍트)
 - 출원특허: 10-2026-0142305 (디지털 페르소나 에이전트 시스템 및 그 동작 방법), 10-2026-0142332 (디지털 페르소나 패키지를 머신 런타임에 이식하는 시스템 및 방법) — 2026-07-31 출원
 - 3계층: ① 도메인 지식 베이스(고객사 규정·가드레일) ② 중앙 통제·판단(PANC 명함 + Multi-PPR 승인선 + TRACE 감사 로그) ③ 24시간 병렬 실행(AI 에이전트·피클·음성 파이프라인)
 - 1호 자사 실증: https://b2b.aidodo.kr — 전 세계 중소기업을 위한 글로벌 크로스보더 B2B AI 소싱 데스크, 7대 업종, 24시간 접수, 한국 영업시간 30분 내 1차 회신 (2026-12-11 가동 중)

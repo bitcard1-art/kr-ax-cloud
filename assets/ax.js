@@ -215,17 +215,17 @@
           /* 200 은 허니팟(dropped) 이거나 저장 실패 경고일 수 있으므로 id 유무로만 표기한다 */
           showResult(r.body && r.body.id ? r.body.id : null);
         } else if (r.status === 429) {
-          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          showErr(tr("errRate", "접수가 많아 잠시 제한되었습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
         } else if (r.status === 400) {
           var fields = (r.body && r.body.fields) || {};
           if (fields.email) showErr(tr("errEmail", "이메일 주소를 확인해 주세요."));
           else if (fields.company) showErr(tr("errRequired", "회사명과 이메일을 입력해 주세요."));
-          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          else showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
         } else {
-          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+          showErr(tr("formErr", "접수에 실패했습니다. 잠시 후 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
         }
       }).catch(function () {
-        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 ydlee@krsys.net 으로 보내 주세요."));
+        showErr(tr("errNetwork", "네트워크 응답이 없습니다. 다시 시도하시거나 godori@aidodo.kr 으로 보내 주세요."));
       }).then(function () {
         submitting = false;
         if (submitBtn) {
