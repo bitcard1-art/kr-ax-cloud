@@ -771,6 +771,105 @@
     .am-flow span{font-size:10px}
   }
 
+  /* ── 💬 9대 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
+  .br-badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+  .br-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3b4a66;white-space:nowrap}
+  .br-chip .dot{width:6px;height:6px;flex:none}
+  .br-chip.meet{background:var(--accent-soft);border-color:#cfdffb;color:#1e4ba8}
+  .br-chip.ok{background:var(--ok-soft);border-color:#c8e9d9;color:#0a6a48}
+  .br-chip.warn{background:var(--warn-soft);border-color:#f2dcc2;color:#8a3f08}
+  .br-wrap{display:grid;grid-template-columns:242px minmax(0,1fr) 292px;gap:14px;align-items:start}
+  .br-wrap>.panel,.br-side .panel{margin:0}
+  .br-room-list{display:flex;flex-direction:column;gap:4px}
+  .br-room{display:block;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:10px;padding:9px 10px}
+  .br-room:hover{background:#f2f6fc}
+  .br-room.on{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}
+  .br-room .t{font-size:12.7px;font-weight:700;line-height:1.4;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .br-room .m{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;font-size:10.8px;color:var(--muted)}
+  .br-room .m .pend{font-weight:800;color:var(--warn)}
+  .br-chat{display:flex;flex-direction:column;background:#f5f8fd;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;min-width:0}
+  .br-chat-head{padding:11px 14px 10px;background:#fff;border-bottom:1px solid var(--line-2)}
+  .br-chat-title{font-size:14.5px;font-weight:750;letter-spacing:-.01em;color:var(--navy);line-height:1.4;overflow-wrap:anywhere}
+  .br-chat-sub{font-size:11.4px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .br-people{display:flex;align-items:center;gap:5px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line-2);overflow-x:auto}
+  .br-people .who{display:inline-flex;align-items:center;gap:5px;background:#f3f6fb;border:1px solid var(--line-2);border-radius:999px;padding:2px 8px 2px 2px;flex:none;font-size:11px;font-weight:700;color:#33415c}
+  .br-people .who img,.br-people .who .ini{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;font-size:9.5px;font-weight:800;background:var(--navy);color:#fff}
+  .br-people .who.chair{background:var(--navy);border-color:var(--navy);color:#fff}
+  .br-people .who.chair .ini{background:#fff;color:var(--navy)}
+  .br-body{flex:1;min-height:420px;max-height:600px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+  .br-day{align-self:center;font-size:10.6px;font-weight:800;color:#7a88a0;background:#e8eef8;border-radius:999px;padding:3px 10px}
+  .br-msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+  .br-msg .av{width:30px;height:30px;border-radius:9px;object-fit:cover;flex:none;background:#dbe4f5}
+  .br-msg .ini{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--navy);color:#fff}
+  .br-msg .col{min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+  .br-msg .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11.3px;color:#4a5a78}
+  .br-msg .nm b{font-size:11.6px;color:#243352}
+  .br-msg .nm .role{font-size:10.2px;font-weight:700;color:#5b3fb0;background:var(--violet-soft);border-radius:999px;padding:1px 6px}
+  .br-bubble{background:#fff;border:1px solid var(--line);border-radius:13px;border-top-left-radius:4px;padding:9px 12px;font-size:13px;line-height:1.6;color:#1e2b45;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(16,30,56,.04)}
+  .br-msg .tm{font-size:10.3px;color:#8c99ae}
+  .br-msg.right{flex-direction:row-reverse}
+  .br-msg.right .col{align-items:flex-end}
+  .br-msg.right .br-bubble{background:var(--navy);border-color:var(--navy);color:#eaf0fb;border-radius:13px;border-top-right-radius:4px}
+  .br-msg.right .nm b{color:var(--navy)}
+  .br-msg.agenda .br-bubble{background:#fff8e8;border-color:#f2dcc2}
+  .br-msg.consensus .br-bubble{background:#f2f9f5;border-color:#c8e9d9}
+  .br-msg .sys{font-size:11px;color:var(--muted);background:#eef2f9;border-radius:9px;padding:6px 10px}
+  .br-kv{margin:8px 0 0;padding:8px 10px;background:#fff;border:1px dashed #cfd8e6;border-radius:9px;font-size:12px;line-height:1.6}
+  .br-kv .h{font-size:10.4px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a88a0;margin-bottom:3px}
+  .br-kv ul{margin:0;padding-left:16px}
+  .br-kv li{margin:2px 0;overflow-wrap:anywhere}
+  .br-typing{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11.6px;padding-left:38px}
+  .br-typing .d{display:inline-flex;gap:3px}
+  .br-typing .d i{width:5px;height:5px;border-radius:50%;background:#9fb0cd;animation:brblink 1.1s infinite}
+  .br-typing .d i:nth-child(2){animation-delay:.18s}
+  .br-typing .d i:nth-child(3){animation-delay:.36s}
+  @keyframes brblink{0%,70%,100%{opacity:.25}35%{opacity:1}}
+  .br-composer{background:#fff;border-top:1px solid var(--line);padding:10px 12px 12px}
+  .br-composer textarea{width:100%;resize:vertical;min-height:44px;max-height:150px;line-height:1.5;font-size:13px}
+  .br-composer-foot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .br-composer-foot .br-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .br-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:12.6px;line-height:1.7}
+  .br-empty b{display:block;color:#33415c;font-size:13.4px;margin-bottom:5px}
+  .br-appr{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;margin-bottom:8px}
+  .br-appr:last-child{margin-bottom:0}
+  .br-appr .tt{font-size:12.6px;font-weight:750;color:var(--navy);line-height:1.4;overflow-wrap:anywhere}
+  .br-appr .dd{font-size:11.6px;color:#44536e;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+  .br-appr .ft{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .br-appr .lv{font-size:10.4px;font-weight:800;color:#8a3f08;background:var(--warn-soft);border-radius:999px;padding:1px 7px}
+  .br-appr .st{font-size:10.4px;font-weight:800;border-radius:999px;padding:1px 7px;margin-left:auto}
+  .br-appr .st.pending{background:var(--warn-soft);color:var(--warn)}
+  .br-appr .st.approved{background:var(--ok-soft);color:var(--ok)}
+  .br-appr .st.hold,.br-appr .st.superseded{background:var(--grey-soft);color:var(--grey)}
+  .br-sum{font-size:12.5px;line-height:1.65;color:#22304c;white-space:pre-wrap;overflow-wrap:anywhere}
+  .br-sum .lbl{font-size:10.4px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a88a0;margin:11px 0 4px}
+  .br-sum ul{margin:0;padding-left:16px}
+  .br-sum li{margin:2px 0;overflow-wrap:anywhere}
+  .br-sum .act{display:flex;gap:6px;font-size:11.8px;line-height:1.5;margin:4px 0}
+  .br-sum .act .ow{flex:none;font-weight:800;color:var(--navy)}
+  @media (max-width:1180px){
+    .br-wrap{grid-template-columns:216px minmax(0,1fr)}
+    .br-right{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  }
+  @media (max-width:900px){
+    .br-wrap{grid-template-columns:1fr;gap:12px}
+    .br-side .panel-body{padding:4px}
+    .br-room-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:2px}
+    .br-room{min-width:186px;max-width:230px}
+    .br-body{min-height:340px;max-height:none}
+    .br-right{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .br-badges{gap:6px}
+    .br-chip{font-size:10.8px;padding:4px 8px}
+    .br-body{padding:11px;gap:10px}
+    .br-bubble{font-size:12.5px;padding:8px 10px}
+    .br-msg .av,.br-msg .ini{width:26px;height:26px}
+    .br-msg{gap:6px}
+    .br-composer{padding:9px 10px 11px}
+    .br-composer-foot .br-actions{width:100%;margin-left:0}
+    .br-composer-foot .br-actions .btn{flex:1}
+  }
+
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -849,6 +948,7 @@
       <button class="nav-btn on" data-view="overview" type="button">
         <span>통합 대시보드</span><span class="count zero" id="navAwaiting">0</span>
       </button>
+      <button class="nav-btn" data-view="boardroom" type="button"><span>💬 본부장 회의 단톡방</span><span class="count zero" id="navBoardroom">0</span></button>
       <button class="nav-btn" data-view="agentmap" type="button"><span>🗺️ 에이전트 지도</span><span class="count zero" id="navAgentMap">0</span></button>
       <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
@@ -1943,8 +2043,63 @@
       </section>
 
       <!-- 8. 역할 전환 미리보기 — 대표님 전용(테스트) -->
-      <section id="view-role" class="hidden">
+      <!-- 💬 9대 본부장 회의 단톡방 -->
+      <section id="view-boardroom" class="hidden">
         <div class="page-head">
+          <div>
+            <h2>💬 9대 본부장 회의 단톡방</h2>
+            <p>의장(이영도 대표) · 고도희 총괄 · 8본부장 <b>10인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn btn-dark btn-sm" id="brNew" type="button">+ 새 안건 회의 소집</button>
+            <button class="btn btn-ghost btn-sm" id="brRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="br-badges" id="brBadges"></div>
+
+        <div class="br-wrap">
+          <aside class="br-side">
+            <div class="panel">
+              <div class="panel-head"><h3>회의 안건</h3><div class="spacer"></div><span class="tiny muted" id="brRoomCount">—</span></div>
+              <div class="panel-body" id="brRooms"><div class="br-empty">불러오는 중…</div></div>
+            </div>
+          </aside>
+
+          <div class="br-chat" id="brChat">
+            <div class="br-chat-head">
+              <div class="br-chat-title" id="brChatTitle">회의를 선택하세요</div>
+              <div class="br-chat-sub" id="brChatSub"></div>
+            </div>
+            <div class="br-people" id="brPeople"></div>
+            <div class="br-body" id="brBody"><div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
+            <div class="br-composer">
+              <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다."></textarea>
+              <div class="br-composer-foot">
+                <span class="tiny muted" id="brHint">회의를 선택하면 입력할 수 있습니다.</span>
+                <div class="br-actions">
+                  <button class="btn btn-ghost btn-sm" id="brConclude" type="button" disabled>고도희 총괄 결론 정리</button>
+                  <button class="btn btn-primary btn-sm" id="brSend" type="button" disabled>보내기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="br-right">
+            <div class="panel">
+              <div class="panel-head"><h3>합의안 &amp; 의장 승인</h3><div class="spacer"></div><span class="tiny muted" id="brApprCount">—</span></div>
+              <div class="panel-body" id="brApprovals"><div class="br-empty">결론을 정리하면 승인 안건이 여기에 쌓입니다.</div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>합의 요약</h3><div class="spacer"></div><span class="tiny muted" id="brSumWho">—</span></div>
+              <div class="panel-body" id="brConsensus"><div class="br-empty">고도희 총괄 결론 정리 결과가 여기에 보입니다.</div></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-role" class="hidden">        <div class="page-head">
           <div>
             <h2>역할 전환 미리보기 <span class="badge b-new">6역할 + 관리자</span></h2>
             <p>대표님 계정으로 <b>6역할 각각의 화면</b>을 그대로 열어 확인합니다(테스트용). 역할마다 보이는 데이터가 다르고, 다른 역할의 비공개 데이터는 API 단에서 차단됩니다.</p>
@@ -2033,6 +2188,7 @@
     traceLimit: 30,
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
+    br: { meta: null, threads: [], sel: null, detail: null, loading: false, busy: false, creating: false },
     stl: { overview: null, events: null, list: null, trace: null, status: "", limit: 50, touchedRate: false },
     tp: { data: null, status: "", loading: false },
     pro: { status: "", experts: [], consults: null },
@@ -5967,8 +6123,441 @@
   };
   const ROLE_ORDER_ALL = ["supplier", "buyer", "client", "owner", "expert", "customer", "admin"];
   const ROLE_ICON = { supplier: "SU", buyer: "BU", client: "CL", owner: "OW", expert: "EX", customer: "ME", admin: "AD" };
-  const ROLE_SCOPE_FALLBACK = {
-    supplier: "내 제품·MOQ·내부 하한가와 내 업종의 바이어 RFQ 응답만",
+  // ── 💬 9대 본부장 회의 단톡방 (Executive Boardroom) ──────────────
+  // 의장 포함 10인 · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
+  // · 고도희 총괄 결론 정리 → 합의안 · 의장 승인 대기 카드.
+  const BR_SCHEDULE_FALLBACK = "예약 회의 · 13:00 (Asia/Ho_Chi_Minh)";
+
+  function brWho() {
+    const list = (state.br.meta && state.br.meta.participants) || (state.br.detail && state.br.detail.participants) || [];
+    return Object.fromEntries(list.map((p) => [p.key, p]));
+  }
+  function brTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function brDayLabel(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return d.toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit" }).replace(/\.\s?/g, "/").replace(/\/$/, "") + " (" + w + ")";
+  }
+  function brNl(text) {
+    return esc(text).replace(/\n/g, "<br>");
+  }
+  function brAvatars(p) {
+    if (!p) return '<span class="ini">?</span>';
+    if (p.photo) return '<img class="av" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" width="30" height="30">';
+    return '<span class="ini" aria-hidden="true">' + esc(String(p.name || "?").slice(0, 1)) + "</span>";
+  }
+
+  function renderBrBadges() {
+    const el = $("#brBadges");
+    if (!el) return;
+    const meta = state.br.meta || {};
+    const sched = meta.schedule || {};
+    const eng = meta.engine || {};
+    const pending = state.br.threads.reduce((n, t) => n + (Number(t.approvals_pending) || 0), 0);
+    const parts = (meta.participants || []).length || 10;
+    const chips = [
+      '<span class="br-chip meet">🗓 ' + esc(sched.label || BR_SCHEDULE_FALLBACK) + (sched.next_label ? " · 다음 " + esc(sched.next_label) : "") + "</span>",
+      '<span class="br-chip">👥 의장 포함 ' + esc(String(parts)) + "인 · 의장 " + esc(meta.chair ? meta.chair.name : "이영도") + " + 총괄 1 + 본부장 8</span>",
+      eng.configured
+        ? '<span class="br-chip ok"><span class="dot ok"></span>Gemini 연결 · ' + esc(eng.model || "gemini-2.5-flash") + "</span>"
+        : '<span class="br-chip warn"><span class="dot warn"></span>규칙 폴백 모드</span>',
+      pending
+        ? '<span class="br-chip warn">의장 승인 대기 ' + pending + "건</span>"
+        : '<span class="br-chip ok">의장 승인 대기 0건</span>',
+    ];
+    el.innerHTML = chips.join("");
+  }
+
+  function renderBrRooms() {
+    const box = $("#brRooms");
+    if (!box) return;
+    const list = state.br.threads || [];
+    if ($("#brRoomCount")) $("#brRoomCount").textContent = list.length ? list.length + "건" : "0건";
+    const nav = $("#navBoardroom");
+    if (nav) {
+      nav.textContent = String(list.length);
+      nav.className = "count" + (list.length ? "" : " zero");
+    }
+    if (!list.length) {
+      box.innerHTML = '<div class="br-empty"><b>아직 안건이 없습니다</b>+ 새 안건 회의 소집으로 첫 회의를 엽시오.</div>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="br-room-list">' +
+      list
+        .map((t) => {
+          const on = state.br.sel === t.id ? " on" : "";
+          const pend = Number(t.approvals_pending) || 0;
+          return (
+            '<button class="br-room' + on + '" data-brroom="' + esc(t.id) + '" type="button">' +
+            '<span class="t">' + esc(t.title) + "</span>" +
+            '<span class="m"><span>' + (t.status === "concluded" ? "합의 완료" : "진행 중") + "</span>" +
+            '<span>·</span><span>' + ((Number(t.message_count) || 0) + "발언") + "</span>" +
+            (pend ? '<span>·</span><span class="pend">승인 대기 ' + pend + "</span>" : "") +
+            (t.last_message_at ? "<span>·</span><span>" + esc(brTime(t.last_message_at)) + "</span>" : "") +
+            "</span></button>"
+          );
+        })
+        .join("") +
+      "</div>";
+  }
+
+  function renderBrPeople() {
+    const box = $("#brPeople");
+    if (!box) return;
+    const who = brWho();
+    const order = ["chair", "godohui", "yujinseo", "chasubin", "baeeunyeong", "munseoa", "songchaewon", "choeyujin", "jeonghayeong", "gangsuyeon"];
+    const list = order.map((k) => who[k]).filter(Boolean);
+    if (!list.length) { box.innerHTML = ""; return; }
+    box.innerHTML = list
+      .map((p) => {
+        const cls = p.key === "chair" ? "who chair" : "who";
+        const av = p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" width="20" height="20">' : '<span class="ini">' + esc(String(p.name).slice(0, 1)) + "</span>";
+        return '<span class="' + cls + '" title="' + esc(p.title) + '">' + av + esc(p.name) + (p.key === "chair" ? " 의장" : "") + "</span>";
+      })
+      .join("");
+  }
+
+  function brMessageHtml(m, who) {
+    const p = who[m.speaker_key] || null;
+    const side = m.side === "right" || m.speaker_key === "chair" ? " right" : "";
+    const kind = m.kind === "agenda" ? " agenda" : m.kind === "consensus" ? " consensus" : "";
+    const role = m.speaker_role || (p && p.title) || "";
+    const meta = m.meta || {};
+    let extra = "";
+    if (m.kind === "consensus" && (meta.decisions || meta.actions || meta.approvals)) {
+      const dec = (meta.decisions || []).map((d) => "<li>" + esc(d) + "</li>").join("");
+      const act = (meta.actions || [])
+        .map((a) => '<div class="act"><span class="ow">' + esc(a.owner_name || a.dept || a.owner || "") + "</span><span>" + esc(a.action || "") + (a.due ? " · " + esc(a.due) : "") + "</span></div>")
+        .join("");
+      extra =
+        (dec ? '<div class="br-kv"><div class="h">확정 결정</div><ul>' + dec + "</ul></div>" : "") +
+        (act ? '<div class="br-kv"><div class="h">본부별 액션</div>' + act + "</div>" : "");
+    }
+    return (
+      '<div class="br-msg' + side + kind + '" data-msg="' + esc(m.id) + '">' +
+      brAvatars(p || { name: m.speaker_name, photo: null }) +
+      '<div class="col"><div class="nm"><b>' + esc(m.speaker_name) + "</b>" + (role ? '<span class="role">' + esc(role) + "</span>" : "") + "</div>" +
+      '<div class="br-bubble">' + brNl(m.body) + extra + "</div>" +
+      '<div class="tm">' + esc(brTime(m.created_at)) + (m.engine === "fallback" ? " · 규칙 폴백" : "") + "</div></div></div>"
+    );
+  }
+
+  function renderBrMessages({ keepScroll = false } = {}) {
+    const box = $("#brBody");
+    if (!box) return;
+    const d = state.br.detail;
+    if (!d) {
+      box.innerHTML = '<div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
+      return;
+    }
+    const who = brWho();
+    const msgs = d.messages || [];
+    let lastDay = "";
+    const html = msgs
+      .map((m) => {
+        const day = brDayLabel(m.created_at);
+        const divider = day && day !== lastDay ? '<div class="br-day">' + esc(day) + "</div>" : "";
+        lastDay = day || lastDay;
+        return divider + brMessageHtml(m, who);
+      })
+      .join("");
+    box.innerHTML =
+      html ||
+      '<div class="br-empty"><b>아직 발언이 없습니다</b>아래에 의장 발언을 남기면 본부장들이 바로 답합니다.</div>';
+    if (!keepScroll) box.scrollTop = box.scrollHeight;
+  }
+
+  function brTypingHtml(label) {
+    return (
+      '<div class="br-typing" id="brTyping"><span class="d"><i></i><i></i><i></i></span><span>' +
+      esc(label || "본부장들이 답을 준비하는 중…") +
+      "</span></div>"
+    );
+  }
+  function showBrTyping(label) {
+    const box = $("#brBody");
+    if (!box) return;
+    let el = $("#brTyping");
+    if (!el) {
+      box.insertAdjacentHTML("beforeend", brTypingHtml(label));
+    } else if (label) {
+      el.querySelector("span:last-child").textContent = label;
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+  function hideBrTyping() {
+    const el = $("#brTyping");
+    if (el) el.remove();
+  }
+
+  function renderBrApprovals() {
+    const box = $("#brApprovals");
+    if (!box) return;
+    const list = (state.br.detail && state.br.detail.approvals) || [];
+    if ($("#brApprCount")) $("#brApprCount").textContent = list.length ? list.filter((a) => a.status === "pending").length + " / " + list.length + "건" : "—";
+    if (!list.length) {
+      box.innerHTML = '<div class="br-empty">결론을 정리하면 승인 안건이 여기에 쌓입니다.</div>';
+      return;
+    }
+    const label = { pending: "대기", approved: "승인", hold: "보류", superseded: "취소" };
+    box.innerHTML = list
+      .map((a) => {
+        const st = a.status || "pending";
+        const canAct = st === "pending";
+        return (
+          '<div class="br-appr" data-appr="' + esc(a.id) + '">' +
+          '<div class="tt">' + esc(a.title) + "</div>" +
+          (a.detail ? '<div class="dd">' + esc(a.detail) + "</div>" : "") +
+          '<div class="ft"><span class="lv">' + esc(a.level || "의장 승인") + "</span>" +
+          '<span class="st ' + esc(st) + '">' + esc(label[st] || st) + "</span>" +
+          (canAct
+            ? '<button class="btn btn-ok btn-sm" data-brdecide="approve" data-brid="' + esc(a.id) + '" type="button">승인</button>' +
+              '<button class="btn btn-ghost btn-sm" data-brdecide="hold" data-brid="' + esc(a.id) + '" type="button">보류</button>'
+            : a.decided_at
+              ? '<span class="tiny muted">' + esc(brTime(a.decided_at)) + "</span>"
+              : "") +
+          "</div></div>"
+        );
+      })
+      .join("");
+  }
+
+  function renderBrConsensus() {
+    const box = $("#brConsensus");
+    if (!box) return;
+    const c = state.br.detail && state.br.detail.consensus;
+    if ($("#brSumWho")) $("#brSumWho").textContent = c ? "고도희 총괄" : "—";
+    if (!c) {
+      box.innerHTML = '<div class="br-empty">고도희 총괄 결론 정리 결과가 여기에 보입니다.</div>';
+      return;
+    }
+    const dec = (c.decisions || []).map((d) => "<li>" + esc(d) + "</li>").join("");
+    const act = (c.actions || [])
+      .map((a) => '<div class="act"><span class="ow">' + esc(a.owner_name || a.dept || a.owner || "") + "</span><span>" + esc(a.action || "") + (a.due ? " · " + esc(a.due) : "") + "</span></div>")
+      .join("");
+    box.innerHTML =
+      '<div class="br-sum">' + brNl(c.summary || "") +
+      (dec ? '<div class="lbl">확정 결정</div><ul>' + dec + "</ul>" : "") +
+      (act ? '<div class="lbl">본부별 액션</div>' + act : "") +
+      "</div>";
+  }
+
+  function brSetBusy(busy, label) {
+    state.br.busy = busy;
+    const has = Boolean(state.br.detail);
+    if ($("#brSend")) $("#brSend").disabled = busy || !has;
+    if ($("#brConclude")) $("#brConclude").disabled = busy || !has;
+    if ($("#brInput")) $("#brInput").disabled = busy || !has;
+    if ($("#brHint")) $("#brHint").textContent = busy ? label || "처리 중…" : has ? "Enter는 줄바꿈 · 보내기를 누르면 본부장들이 이어서 답합니다." : "회의를 선택하면 입력할 수 있습니다.";
+  }
+
+  function renderBrChatHead() {
+    const d = state.br.detail;
+    if (!d) return;
+    if ($("#brChatTitle")) $("#brChatTitle").textContent = d.thread.title;
+    const sched = (state.br.meta && state.br.meta.schedule) || {};
+    const sub = [
+      '<span class="badge ' + (d.thread.status === "concluded" ? "b-won" : "b-new") + '">' + (d.thread.status === "concluded" ? "합의 완료" : "진행 중") + "</span>",
+      "<span>의장 + 본부장 9인 · " + ((d.messages || []).length) + "발언</span>",
+      sched.label ? "<span>· " + esc(sched.label) + "</span>" : "",
+    ].join("");
+    if ($("#brChatSub")) $("#brChatSub").innerHTML = sub;
+  }
+
+  async function loadBoardroom({ keepSel = true } = {}) {
+    if (state.br.loading) return;
+    state.br.loading = true;
+    try {
+      const [meta, list] = await Promise.all([
+        api("/v1/admin/boardroom/meta"),
+        api("/v1/admin/boardroom/threads?limit=30"),
+      ]);
+      state.br.meta = meta;
+      state.br.threads = list.threads || [];
+      renderBrBadges();
+      renderBrRooms();
+      renderBrPeople();
+      const stillThere = keepSel && state.br.sel && state.br.threads.some((t) => t.id === state.br.sel);
+      const target = stillThere ? state.br.sel : state.br.threads[0] && state.br.threads[0].id;
+      if (target) await openBoardroomRoom(target, { silent: true });
+      else {
+        state.br.detail = null;
+        renderBrMessages();
+        renderBrApprovals();
+        renderBrConsensus();
+        brSetBusy(false);
+      }
+    } finally {
+      state.br.loading = false;
+    }
+  }
+
+  async function openBoardroomRoom(id, { silent = false } = {}) {
+    if (!id) return;
+    state.br.sel = id;
+    renderBrRooms();
+    if (!silent) {
+      const box = $("#brBody");
+      if (box) box.innerHTML = '<div class="br-empty">회의방을 여는 중…</div>';
+    }
+    const d = await api("/v1/admin/boardroom/threads/" + encodeURIComponent(id));
+    state.br.detail = d;
+    renderBrChatHead();
+    renderBrPeople();
+    renderBrMessages();
+    renderBrApprovals();
+    renderBrConsensus();
+    brSetBusy(false);
+  }
+
+  async function brRefreshThreads() {
+    try {
+      const list = await api("/v1/admin/boardroom/threads?limit=30");
+      state.br.threads = list.threads || [];
+      renderBrRooms();
+      renderBrBadges();
+    } catch { /* 목록 갱신 실패는 화면을 막지 않는다 */ }
+  }
+
+  async function brSend() {
+    const d = state.br.detail;
+    if (!d || state.br.busy) return;
+    const input = $("#brInput");
+    const text = (input && input.value ? input.value : "").trim();
+    if (!text) { toast("의장 발언을 입력하세요.", "err"); return; }
+    if (text.length > 2000) { toast("발언은 2000자까지입니다.", "err"); return; }
+    const tmpId = "tmp-" + Date.now();
+    d.messages.push({
+      id: tmpId, speaker_key: "chair", speaker_name: "이영도", speaker_role: "의장 · 대표",
+      side: "right", kind: "chat", body: text, created_at: new Date().toISOString(), engine: null,
+    });
+    input.value = "";
+    renderBrMessages();
+    showBrTyping("본부장들이 의장 발언을 듣고 답하는 중…");
+    brSetBusy(true, "본부장들이 답을 만들고 있습니다…");
+    try {
+      const res = await api("/v1/admin/boardroom/threads/" + encodeURIComponent(d.thread.id) + "/messages", {
+        method: "POST",
+        body: { body: text },
+      });
+      d.messages = d.messages.filter((m) => m.id !== tmpId);
+      if (res.message) d.messages.push(res.message);
+      (res.replies || []).forEach((r) => d.messages.push(r));
+      hideBrTyping();
+      renderBrMessages();
+      renderBrChatHead();
+      if (d.thread.status === "concluded") d.thread.status = "open";
+      if (res.engine === "fallback") toast("Gemini 대신 규칙 발언으로 이어졌습니다(engine=fallback).", "warn");
+      else toast("본부장 " + (res.replies || []).length + "명이 이어서 답했습니다.", "ok");
+      await brRefreshThreads();
+    } catch (err) {
+      hideBrTyping();
+      d.messages = d.messages.filter((m) => m.id !== tmpId);
+      renderBrMessages();
+      handleErr(err);
+    } finally {
+      brSetBusy(false);
+    }
+  }
+
+  async function brConclude() {
+    const d = state.br.detail;
+    if (!d || state.br.busy) return;
+    showBrTyping("고도희 총괄이 합의안을 정리하는 중…");
+    brSetBusy(true, "고도희 총괄이 결론을 정리하고 있습니다…");
+    try {
+      const res = await api("/v1/admin/boardroom/threads/" + encodeURIComponent(d.thread.id) + "/conclude", { method: "POST", body: {} });
+      hideBrTyping();
+      await openBoardroomRoom(d.thread.id, { silent: true });
+      if (res.engine === "fallback") toast("Gemini 대신 규칙 합의안으로 정리했습니다.", "warn");
+      else toast("고도희 총괄이 합의안과 의장 승인 안건을 정리했습니다.", "ok");
+      await brRefreshThreads();
+    } catch (err) {
+      hideBrTyping();
+      handleErr(err);
+    } finally {
+      brSetBusy(false);
+    }
+  }
+
+  async function brDecide(approvalId, decision) {
+    const d = state.br.detail;
+    if (!d) return;
+    try {
+      const res = await api(
+        "/v1/admin/boardroom/threads/" + encodeURIComponent(d.thread.id) + "/approvals/" + encodeURIComponent(approvalId) + "/decision",
+        { method: "POST", body: { decision } },
+      );
+      d.approvals = res.approvals || d.approvals;
+      renderBrApprovals();
+      const detail = await api("/v1/admin/boardroom/threads/" + encodeURIComponent(d.thread.id));
+      state.br.detail = detail;
+      renderBrMessages();
+      toast(decision === "approve" ? "승인했습니다." : "보류했습니다.", decision === "approve" ? "ok" : "warn");
+      await brRefreshThreads();
+    } catch (err) { handleErr(err); }
+  }
+
+  function brNewMeeting() {
+    openModal({
+      title: "새 안건 회의 소집 — 9대 본부장 단톡방",
+      body:
+        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 10인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 8본부장이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
+        '<div class="field"><label for="brNewTitle">안건 제목</label><input id="brNewTitle" class="input" maxlength="120" placeholder="예: KAMF 매장 예약 자동화 범위"></div>' +
+        '<div class="field"><label for="brNewAgenda">안건 내용 (의장 발언)</label><textarea id="brNewAgenda" class="input" rows="5" maxlength="2000" placeholder="무엇을 정할지, 어떤 선을 지킬지 적어 주세요."></textarea></div>' +
+        '<label class="tiny" style="display:flex;gap:7px;align-items:flex-start;color:#44536e"><input type="checkbox" id="brNewConclude" style="margin-top:2px"><span>발언 뒤 <b>고도희 총괄 결론 정리</b>까지 한 번에 실행</span></label>',
+      foot: '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button><button class="btn btn-primary btn-sm" id="brNewGo" type="button">회의 소집</button>',
+      onMount: () => {
+        $("#brNewGo").addEventListener("click", async () => {
+          const title = ($("#brNewTitle").value || "").trim();
+          const agenda = ($("#brNewAgenda").value || "").trim() || title;
+          if (!title) { toast("안건 제목을 입력하세요.", "err"); return; }
+          const conclude = $("#brNewConclude").checked;
+          const btn = $("#brNewGo");
+          btn.disabled = true;
+          btn.textContent = "소집 중…";
+          try {
+            const res = await api("/v1/admin/boardroom/threads", { method: "POST", body: { title, agenda, conclude } });
+            closeModal();
+            toast("회의를 열었습니다 — 본부장 " + (res.messages || []).filter((m) => m.side === "left").length + "명이 발언했습니다.", "ok");
+            state.br.sel = res.thread.id;
+            await loadBoardroom({ keepSel: true });
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = "회의 소집";
+            handleErr(err);
+          }
+        });
+      },
+    });
+  }
+
+  function bindBoardroom() {
+    if ($("#brRefresh")) $("#brRefresh").addEventListener("click", () => loadBoardroom().then(() => toast("회의방을 새로 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#brNew")) $("#brNew").addEventListener("click", brNewMeeting);
+    if ($("#brSend")) $("#brSend").addEventListener("click", () => brSend());
+    if ($("#brConclude")) $("#brConclude").addEventListener("click", () => brConclude());
+    if ($("#brInput")) $("#brInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); brSend(); }
+    });
+    if ($("#brRooms")) $("#brRooms").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-brroom]");
+      if (b) openBoardroomRoom(b.getAttribute("data-brroom")).catch(handleErr);
+    });
+    if ($("#brApprovals")) $("#brApprovals").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-brdecide]");
+      if (b) brDecide(b.getAttribute("data-brid"), b.getAttribute("data-brdecide"));
+    });
+  }
+
+  const ROLE_SCOPE_FALLBACK = {    supplier: "내 제품·MOQ·내부 하한가와 내 업종의 바이어 RFQ 응답만",
     buyer: "내 견적 요청·샘플·선적 추적만 (공급사 내부 하한가는 표시되지 않습니다)",
     client: "우리 회사 포털(처리량·승인 대기·월간 리포트)만",
     owner: "내 매장 AI 동의·예약·리뷰만",
@@ -7698,7 +8287,7 @@
     if (side && onBtn && side.scrollWidth > side.clientWidth) {
       side.scrollLeft = Math.max(0, onBtn.offsetLeft - 14);
     }
-    ["overview", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -7706,6 +8295,7 @@
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); }
+    if (v === "boardroom") loadBoardroom().catch(handleErr);
     if (v === "geo") loadGeo().catch(handleErr);
     if (v === "cs") loadCs().catch(handleErr);
     if (v === "inquiries") loadInquiries().catch(handleErr);
@@ -7723,6 +8313,7 @@
   // ── 이벤트 ──────────────────────────────────────
   function bind() {
     bindSaleAx();    bindDb();
+    bindBoardroom();
     bindMining();
     bindOutreach();
     bindDbSample();
