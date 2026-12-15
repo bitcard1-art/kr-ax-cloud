@@ -17,6 +17,7 @@ window.AX_EN = {
   navProcess: "Process",
   navFaq: "FAQ",
   navLab: "AI Lab",
+  navSales: "Sales AI console",
   navCtaShort: "Contact",
   navLogin: "Log in",
   navGuide: "Adoption guide",
@@ -34,6 +35,9 @@ window.AX_EN = {
   btnPanc: "Ask through the PANC card ↗",
   btnPilot: "See the 4-week pilot",
   btnLab: "Try it in the AI Lab ↗",
+  btnSales: "Open the Sales AI console ↗",
+  salesCallout:
+    "<b>Sales AI console — see it on screen now.</b> The five sales axes, cost table, contracts, orchestration and the PPR approval gate, on KRSYS's first live case. Switch the company tenant at the top to see another company's data, or create a new company tenant to demo or resell it right away. <a href=\"/sales/\">Open the Sales AI console →</a>",
   heroNote: "The PANC card is open 24/7 · email <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
   heroBanner: "<b>If a company of 30 is to carry the competitiveness of 300</b><span>— prove it on one workstream, for four weeks.</span>",
   tb1k: "Dedicated tenant",
