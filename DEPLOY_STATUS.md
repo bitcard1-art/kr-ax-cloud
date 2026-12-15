@@ -1,3 +1,19 @@
+## 2026-12-15 (3) — 🧭 `cloud.aidodo.kr/sales/` AIDODO 영업 AI 콘솔 (커밋 `8619b41` · `93e48da` · `90b7396` · `0395be8`)
+
+| 항목 | 내용 |
+|---|---|
+| 화면 | `https://cloud.aidodo.kr/sales/` — 케이알시스 1호 실증(krsys) 데이터로 도는 **AIDODO 영업 AI 콘솔**. 상단 nav 「영업 AI 콘솔」·히어로 버튼·라인업 콜아웃·푸터 4곳에서 진입(EN 사전·llms.txt 반영) |
+| 구성 | `work/kr-ai-sales/web/`(React 18·Vite·antd·ag-grid v6 UI)를 `base=/sales/`로 빌드해 정적 배포. API Base `https://api.aidodo.kr/v1/sales-suite`(meta `sales-api-base`·`window.__SALES_API_BASE__`·localStorage 로 교체 가능) |
+| 화면 범위 | 영업 홈 · 에이전트 자동흐름(오케스트레이션+PPR 게이트) · **1축 거래처·유지보수(계약 60건·기관 43곳)** · **2축 견적·원가(원가표 STEP 1~6, 57행)** · 3축 영업지원 · 4축 영업기회·수주 · 5축 영업기획·KPI · 리드 · 영업기회 · 견적·제안 · 승인함 · KR-OFFICE 연동 · 감사로그 — 13개 화면 |
+| 기업 테넌트 | 상단 **[기업 테넌트]** 셀렉트(`?tenant=<slug>` 쿼리로 호출, 커스텀 헤더 미사용 → CORS 프리플라이트 부담 없음) + **[＋ 신규 기업]** 모달(회사명·slug·업종·담당자 이메일 → `POST /api/v1/tenants` 템플릿 복제). 390px 에서는 상단 버튼을 숨기고 사이드바(☰) 안 「＋ 신규 기업 테넌트」로 |
+| 세션 | `POST /api/v1/auth/demo-login {tenant}` 시연 세션 자동 발급(첫 진입 시). 역할별 계정(owner·manager·rep·auditor@`<slug>`.suite.aidodo.kr)과 세션 토큰 붙여넣기 지원. 토큰은 **테넌트별 키**(`aidodo.sales.token.<slug>`)로 분리해 테넌트 전환 시 403 없이 새 테넌트 시연 세션으로 재진입 |
+| 안전장치 | 세션·테넌트가 어긋나면(401/403) 토큰을 버리고 한 번만 재발급. 테넌트 생성 API 가 429/409 를 주면 그 문구를 그대로 표시. 실패 시 가짜 데이터로 채우지 않고 로그인 화면 + 사유 표시 |
+| 모바일 | 390px 가로 넘침 **0px**(전 13화면): Segmented 칩 내부 가로 스크롤, `.ant-space`·버튼 줄바꿈, 일반 HTML 표 `display:block` 내부 스크롤, 상단 테넌트 셀렉트 폭 축소 |
+| 검증(라이브 2026-12-15) | `api.aidodo.kr/v1/sales-suite/health` **200**(`seed.real=true` · contracts 60 · orgs 43 · products 12 · costItems 57 · tenants 2). Playwright **1440×900·390×844**: 13화면 전부 **콘솔 에러 0 · 페이지 에러 0 · 가로 넘침 0px**, 1축 `60건·43개 기관`, 2축 `STEP 1~6` 확인. 테넌트 전환(krsys→aidodo-ops→krsys) 라이브 정상. 신규 기업 모달은 **중복 slug(krsys) 409**로만 확인 — 라이브 DB 에 테넌트를 만들지 않았다(생성 자체는 로컬 스텁으로 전 구간 검증) |
+| 스크린샷 | `downloads/cloud-sales-1440.png`·`downloads/cloud-sales-390.png`(라이브) · 상세 `screenshots/sales-console/live-{1440,390}-*.png`(저장소 .gitignore) |
+| QA | `work/_salqa/qa_live_sales.py`(라이브 1440·390·전환·409) · `work/_salqa/qa_console.py` + `run_qa.sh`(로컬 kr-ai-sales 신선 DB + 정적/프록시 8898, 전환·신규 생성 전 구간) · `work/_salqa/check_home.py`(홈 진입 4곳·국/영 전환·넘침) |
+| 남은 것 | ① 테넌트 DB 가 Render 휘발성 `/tmp/aidodo-suite` 라 재배포 시 신규 테넌트·이력이 초기화된다(백엔드 과제). ② `POST /api/v1/tenants` 는 공개(IP 5회/분) — 아무나 테넌트를 만들 수 있으니 분양 링크 공개 범위는 별도 판단 필요. ③ 백엔드 E2E 가 만든 테넌트 `e2e-sales-…` 가 목록에 남아 있다(삭제 API 없음) |
+
 ## 2026-12-15 (2) — 단톡방 화면 대폭 확대 · 「크게 보기」 토글 + 24시 자동화 워커 이름표 (커밋 `eea6763`)
 
 | 항목 | 내용 |
