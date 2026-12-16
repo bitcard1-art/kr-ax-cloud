@@ -471,3 +471,11 @@ Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남�
   - 항목마다 `route` 를 두어 한 그룹의 두 항목이 서로 다른 화면을 연다 — 접수 목록 오른쪽에 겹쳐 있던 「AI 상담 테스트」 패널은 별도 화면 `#/chat`(「AI 응대 체험」)으로 옮겨 접수 상세를 한 폭으로 넓혔다(`.inbox-single`).
 - **검증(라이브, Playwright)**: `/krsys/sales` — 메뉴 그룹 3개·항목 13개(`1축` 없음), `Q-20261216-0001` 상세에서 「발송 문서」 + 견적서 `KR26-1216-01`·사업추진계획서 `PL-26-1216-01` 버튼, 실제 내려받기 10,727B `.hwpx`, `26,975,000원 (VAT 포함 29,672,500원)`, PPR 3단계. 승인함(전체) 3행 — 금액 병기·`본부장(이동수) 승인`·상세 진행 `1. 이동수 본부장(전략영업본부)`. 1440·390 페이지 에러 0, 10개 화면 가로 넘침 0px. `/krsys/cs` — 메뉴 그룹 4개·항목 9개, 접수 화면에 AI 상담 패널 없음, `#/chat` 정상, 390 넘침 0.
 - **스크린샷**: `downloads/sales-quote-detail-docs.png` · `downloads/cs-menu-clean.png`
+
+## 2026-12-16 — 📱 KAMF v1.0.9 — 라이브 URL 방식 전환(웹 실시간 연동 · 오프라인 폴백)
+
+- **다운로드 센터 `/apps/`** (커밋 `e68be93`): KAMF 카드 **v1.0.9** · 11.4MB · 「실시간 웹 연동」 배지. 업데이트 내역에 **「웹과 실시간 연동되는 라이브 URL 방식으로 전환 — 앞으로 앱 재빌드 없이 최신 기능 즉시 반영」** · 오프라인 안내 화면 · 현위치/외부링크 유지 명시. APK 링크 `/apps/aidodo-kamf-v1.0.9.apk` · 공유 버튼 갱신. 설치 안내에 KAMF 는 v1.0.9부터 재설치 없이 최신 웹 반영(PRO·Showcase 는 번들 방식 유지)을 추가.
+- **APK**: `apps/aidodo-kamf-v1.0.9.apk` **11,926,158B** · SHA-256 `9ce77f157deb632cc24f429b20da82af76d3795b024ad0190b7b9c158bed4d46` (Actions run `49727425697` · `versionCode=9` · `versionName=1.0.9` · `webCommit 9867ef1`). APK 내 `assets/capacitor.config.json` = `server.url https://kamf.aidodo.kr` · `errorPath offline.html` · `assets/public/offline.html`. v1.0.8·v1.0.7 APK 파일은 롤백용으로 유지(링크 내림).
+- **구조**: 앱 첫 문서를 `https://kamf.aidodo.kr` 에서 실시간 로드(Capacitor live URL). 첫 로드 실패 시 앱에 내장된 `offline.html`(다시 시도·자동 재연결). 라이브 사이트에 `assets/native-bridge.js`(9867ef1)를 둬네이티브 셸 동작(상태바·키보드·뒤로가기·외부링크 Custom Tab·푸시) 유지.
+- **검증(라이브)**: `/apps/` 200 · 1440·390 넘침 0 · 콘솔 에러 0 · 카드 v1.0.9 · APK href/download · 공유 data-share-app 일치. APK HEAD 200 + 내려받아 SHA-256 일치. 라이브 사이트 네이티브 시뮬레이션(Playwright)에서 bridge 동작·GPS 호출 1회·외부링크 Custom Tab 호출·에러 0, `offline.html` 오프라인 메시지→연결 복구 자동 이동 확인.
+- **스크린샷**: `downloads/cloud-apps-v109.png`(1440) · `downloads/cloud-apps-v109-390.png`(390) · `screenshots/consoles/apps-v109/`.
