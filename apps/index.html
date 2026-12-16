@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AIDODO 앱 다운로드 센터 — 안드로이드 APK · 웹 바로 열기 | AX Cloud</title>
-<meta name="description" content="지인에게 링크 하나만 보내면 바로 설치되는 AIDODO 앱 다운로드 센터. KAMF v1.0.7 · PRO v1.0.7 · Showcase v1.0.6 — 안드로이드 APK 설치 또는 웹(PWA)으로 바로 열기.">
+<meta name="description" content="지인에게 링크 하나만 보내면 바로 설치되는 AIDODO 앱 다운로드 센터. KAMF v1.0.8 · PRO v1.0.7 · Showcase v1.0.6 — 안드로이드 APK 설치 또는 웹(PWA)으로 바로 열기.">
 <meta name="author" content="KRSYS Inc. · 이영도 (Founder &amp; Chairman)">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0F172A">
@@ -126,6 +126,11 @@
   }
   .tag.grey { background: var(--soft); color: var(--muted); border-color: var(--line); }
   .app-desc { margin: 0; font-size: 13.5px; color: var(--slate); }
+  /* 최근 업데이트 내용 — 카드에서 바로 보이게 (2026-12-16) */
+  .app-upd { border-top: 1px dashed var(--line); padding-top: 10px; }
+  .app-upd-h { display: block; font-size: 11px; font-weight: 800; letter-spacing: .03em; color: var(--muted); margin-bottom: 6px; }
+  .app-upd ul { margin: 0; padding-left: 15px; display: grid; gap: 3px; }
+  .app-upd li { font-size: 12.3px; line-height: 1.55; color: var(--slate); }
   .app-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
   .app-meta { font-size: 11.5px; color: var(--muted-2); display: flex; flex-wrap: wrap; gap: 4px 10px; }
 
@@ -235,16 +240,24 @@
             </div>
           </div>
           <div class="badges">
-            <span class="tag">v1.0.7</span>
-            <span class="tag grey" data-size="aidodo-kamf-v1.0.7.apk">12.1MB</span>
+            <span class="tag">v1.0.8</span>
+            <span class="tag grey" data-size="aidodo-kamf-v1.0.8.apk">11.4MB</span>
             <span class="tag grey">Android · Web</span>
           </div>
           <p class="app-desc">사장님 폰에서 오늘 예약·방문·만족도를 확인하고, AI가 만든 안부 문자 초안을 승인해 발송합니다.</p>
+          <div class="app-upd">
+            <span class="app-upd-h">최근 업데이트 · v1.0.8 · 2026-12-16</span>
+            <ul>
+            <li>지도 기본 위치를 내 위치로 — 위치를 허용하지 않으면 서울시청(37.5665, 126.9780) 중심</li>
+            <li>익산(52140) 기본 지역·테스트 매장 데이터 완전 제거</li>
+            <li>기업 탭 도입 신청란 정리 — 담당자 연락을 맨 아래 한 줄로</li>
+            </ul>
+          </div>
           <div class="app-actions">
-            <a class="btn btn-primary btn-block" href="/apps/aidodo-kamf-v1.0.7.apk" download>⬇ 안드로이드 APK 다운로드</a>
+            <a class="btn btn-primary btn-block" href="/apps/aidodo-kamf-v1.0.8.apk" download>⬇ 안드로이드 APK 다운로드</a>
             <a class="btn btn-ghost btn-block" href="https://kamf.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
           </div>
-          <div class="app-meta"><span>파일 aidodo-kamf-v1.0.7.apk</span><span>업데이트 2026-12-15</span></div>
+          <div class="app-meta"><span>파일 aidodo-kamf-v1.0.8.apk</span><span>업데이트 2026-12-16</span></div>
         </article>
 
         <!-- PRO -->
@@ -262,6 +275,14 @@
             <span class="tag grey">Android · Web</span>
           </div>
           <p class="app-desc">현장에서 접수한 일을 AI가 정리하고, 견적·정산·고객 응대를 한 화면에서 처리합니다.</p>
+          <div class="app-upd">
+            <span class="app-upd-h">최근 업데이트 · v1.0.7 · 2026-12-15</span>
+            <ul>
+            <li>가족·반려동물 모델을 서버에 영구 저장</li>
+            <li>입점 자격 신청이 멈추던 문제(mailto) 수정</li>
+            <li>자격증·증명서를 첨부해 제출</li>
+            </ul>
+          </div>
           <div class="app-actions">
             <a class="btn btn-primary btn-block" href="/apps/aidodo-pro-v1.0.7.apk" download>⬇ 안드로이드 APK 다운로드</a>
             <a class="btn btn-ghost btn-block" href="https://pro.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
@@ -284,6 +305,14 @@
             <span class="tag grey">Android · Web</span>
           </div>
           <p class="app-desc">AIDODO 제품군과 실제 사례를 앱으로 보여 줍니다. 상담 자리에서 바로 띄워 설명할 때 씁니다.</p>
+          <div class="app-upd">
+            <span class="app-upd-h">최근 업데이트 · v1.0.6 · 2026-12-15</span>
+            <ul>
+            <li>💎 나의 미래자산(#future) — 메모 한 줄로 시작하는 생애·판단 기록</li>
+            <li>판단 사례가 시장조사·채용 매칭으로 이어지는 화면</li>
+            <li>운영 담당·문의 창구 정리</li>
+            </ul>
+          </div>
           <div class="app-actions">
             <a class="btn btn-primary btn-block" href="/apps/aidodo-showcase-v1.0.6.apk" download>⬇ 안드로이드 APK 다운로드</a>
             <a class="btn btn-ghost btn-block" href="https://showcase.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
@@ -294,7 +323,7 @@
 
       <div class="hint" style="margin-top:16px">
         <span aria-hidden="true">🛡️</span>
-        <span><b>안드로이드 설치 안내 —</b> 내려받은 APK를 누르면 “출처를 알 수 없는 앱” 경고가 한 번 뜹니다. <b>[설정] → [허용]</b>을 누르면 설치가 이어집니다. 이 파일은 Google Play를 거치지 않는 사내 배포본입니다.</span>
+        <span><b>안드로이드 설치 안내 —</b> 내려받은 APK를 누르면 “출처를 알 수 없는 앱” 경고가 한 번 뜹니다. <b>[설정] → [허용]</b>을 누르면 설치가 이어집니다. 이 파일은 Google Play를 거치지 않는 사내 배포본입니다.<br><b>이미 앱을 쓰고 있다면</b> 새 APK를 다시 설치해 주세요 — 앱은 설치 시점의 화면을 들고 있어, 새로 받아야 바뀐 내용이 반영됩니다.</span>
       </div>
 
       <div class="share-box">
@@ -303,7 +332,7 @@
         <div class="share-row">
           <div class="share-text" id="shareText">https://cloud.aidodo.kr/apps/</div>
           <button class="btn btn-primary" type="button" data-share-link>링크 복사</button>
-          <button class="btn btn-gold" type="button" data-share-app="aidodo-kamf-v1.0.7.apk">KAMF 설치 링크</button>
+          <button class="btn btn-gold" type="button" data-share-app="aidodo-kamf-v1.0.8.apk">KAMF 설치 링크</button>
           <button class="btn btn-gold" type="button" data-share-app="aidodo-pro-v1.0.7.apk">PRO 설치 링크</button>
           <button class="btn btn-gold" type="button" data-share-app="aidodo-showcase-v1.0.6.apk">Showcase 설치 링크</button>
         </div>
