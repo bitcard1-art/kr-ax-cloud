@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="AIDODO AI 인바운드 콜센터 운영 콘솔(cloud.aidodo.kr/in_call) — 수신 즉시 의도를 분류하는 IVR 라우팅, RAG 지식팩 답변·Barge-in, Warm Handoff·PPR 예외 이관, 통화 후 구조화 요약(FCR·감정·긴급도·후속조치)을 실시간 시뮬레이터로 확인합니다. 테넌트 쿼리 ?tenant=krsys 지원."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="preconnect" href="https://api.aidodo.kr" crossorigin />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E"
+    />
+    <title>AI 인바운드 콜센터 · cloud.aidodo.kr/in_call</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="./in_call.css?v=20261216a" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ─────────── Sidebar ─────────── -->
+      <aside class="sidebar" aria-label="인바운드 콜센터 메뉴">
+        <a class="brand" href="/" aria-label="AIDODO AI 콜센터">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="13" fill="#0F172A" />
+            <path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="square" />
+            <rect x="42" y="43" width="8" height="8" fill="#B08344" />
+          </svg>
+          <span class="brand-txt">
+            <span class="brand-name">AIDODO AI 콜센터</span>
+            <span class="brand-sub">INBOUND · 인바운드 콘솔</span>
+          </span>
+        </a>
+
+        <p class="nav-label">인바운드 운영</p>
+        <nav class="nav" id="sideNav">
+          <a href="#dashboard" class="active" data-nav="dashboard"><span class="dot-ico">◉</span> 인바운드 현황</a>
+          <a href="#calls" data-nav="calls"><span class="dot-ico">☰</span> 수신 통화 내역</a>
+          <a href="#routing" data-nav="routing"><span class="dot-ico">⇄</span> 의도분류 · IVR 라우팅</a>
+          <a href="#rag" data-nav="rag"><span class="dot-ico">◫</span> 지식팩(RAG) · Barge-in</a>
+          <a href="#sim" data-nav="sim"><span class="dot-ico">☎</span> AI 응대 시뮬레이터</a>
+        </nav>
+
+        <p class="nav-label">연결 콘솔</p>
+        <nav class="nav" aria-label="연결 콘솔">
+          <a href="/out_call/" data-nav="out_call"><span class="dot-ico">↗</span> 아웃바운드 콜센터</a>
+          <a href="/cs/" data-nav="cs" target="_blank" rel="noopener"><span class="dot-ico">↗</span> 고객센터 CS</a>
+          <a href="/sales/" data-nav="sales" target="_blank" rel="noopener"><span class="dot-ico">↗</span> 영업 AI 콘솔</a>
+          <a href="/bpo/" data-nav="bpo" target="_blank" rel="noopener"><span class="dot-ico">↗</span> AI BPO 관제</a>
+        </nav>
+
+        <div class="side-foot">
+          <p><b>cloud.aidodo.kr/in_call</b></p>
+          <p>인바운드 수신 전담 — 시민·고객·지자체 민원, 장애 접수, 상하수도 ARS</p>
+        </div>
+      </aside>
+
+      <!-- ─────────── Main ─────────── -->
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="tb-title">AI 인바운드 콜센터</span>
+            <span class="tb-crumb" id="tenantCrumb">테넌트 krsys · 주식회사 케이알시스</span>
+          </div>
+          <div class="topbar-right">
+            <span class="pill" id="pillApi"><b>API</b> 확인 중…</span>
+            <label class="tenant-fld" for="tenantSelect">
+              <span>테넌트</span>
+              <select id="tenantSelect" aria-label="테넌트 선택"></select>
+            </label>
+            <a class="btn btn-outline btn-sm" href="/out_call/">아웃바운드 콘솔 →</a>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ══════════════ 1. 인바운드 현황 ══════════════ -->
+          <section id="dashboard" class="sec">
+            <div class="hero-strip">
+              <p class="eyebrow"><span class="dot"></span>운영 콘솔 · cloud.aidodo.kr/in_call · INBOUND</p>
+              <h1 class="hero-h">전화가 걸려오면, <em>AI가 먼저 받고</em><br />의도대로 라우팅합니다</h1>
+              <p class="hero-lead">
+                수신 즉시 <b>실시간 의도 분류 · IVR 라우팅</b>으로 전담 AI 에이전트에 연결하고, 지식팩(RAG) 근거로 답합니다.
+                해결하지 못하거나 민원·환불이면 <b>Warm Handoff</b>·<b>PPR 예외 이관</b>으로 사람에게 넘기고, 통화 후 <b>구조화 요약</b>을 자동 기록합니다.
+                <span class="hero-scope">※ <b>인바운드 수신 전담</b> — 시민·고객·지자체 민원, 장애·AS 접수, 상하수도 ARS. 아웃바운드 발신은 <a href="/out_call/">/out_call/</a>에서 다룹니다.</span>
+              </p>
+              <div class="pattern-badges" aria-label="참고 오픈소스 인바운드 패턴">
+                <span class="pat"><b>오픈소스 패턴</b></span>
+                <span class="pat">LiveKit Agents · TriageAgent 라우팅 + 공유 CallState</span>
+                <span class="pat">LiveKit WarmTransferTask — 요약 브리핑 후 사람 연결</span>
+                <span class="pat">Pipecat InterruptionFrame — Barge-in(끼어들기) 즉시 중단</span>
+                <span class="pat">LiveKit RAG on_user_turn_completed</span>
+                <a class="pat pat-link" href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents ↗</a>
+                <a class="pat pat-link" href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat ↗</a>
+              </div>
+            </div>
+
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">인바운드 현황판</h2>
+                <p class="sec-sub" id="kpiBasis">오늘 2026-12-16 수신 기준 · 시연 데이터(가상 시민·기관)</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="btnResetSim">↻ 시뮬레이션 기록 초기화</button>
+            </div>
+
+            <div class="kpi-grid" id="kpiGrid">
+              <article class="kpi">
+                <p class="kpi-lab">총 수신 콜</p>
+                <p class="kpi-val" id="kpiTotal">–</p>
+                <p class="kpi-sub" id="kpiTotalSub">오늘 수신 — AI가 먼저 받은 콜</p>
+              </article>
+              <article class="kpi kpi-ok">
+                <p class="kpi-lab">AI 자동 해결률 (FCR)</p>
+                <p class="kpi-val" id="kpiFcr">–</p>
+                <p class="kpi-sub" id="kpiFcrSub">AI 자동 해결 — / –</p>
+              </article>
+              <article class="kpi">
+                <p class="kpi-lab">평균 응대 시간</p>
+                <p class="kpi-val" id="kpiAht">–</p>
+                <p class="kpi-sub" id="kpiAhtSub">통화 종료까지 평균</p>
+              </article>
+              <article class="kpi kpi-warn">
+                <p class="kpi-lab">PPR 예외 이관 건수</p>
+                <p class="kpi-val" id="kpiPpr">–</p>
+                <p class="kpi-sub" id="kpiPprSub">담당자 승인 대기</p>
+              </article>
+            </div>
+
+            <div class="mini-stats" id="miniStats" aria-label="상담 결과별 집계"></div>
+
+            <div class="dash-2col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>의도 분포</h3>
+                  <span class="card-side">오늘 수신 콜 · 실시간 집계</span>
+                </div>
+                <div class="bars" id="intentBars"></div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3>유입 경로별 수신</h3>
+                  <span class="card-side">IVR 라우팅 전 경로</span>
+                </div>
+                <div class="bars" id="sourceBars"></div>
+              </div>
+            </div>
+
+            <div class="callout">
+              <b>인바운드 표준 4요소</b> — ① 의도 분류·IVR 라우팅 ② 지식팩(RAG)·Barge-in ③ Warm Handoff·자동 티켓/영업 연계 ④ 통화 후 구조화 요약(FCR·감정·긴급도·후속조치).
+              아래 「수신 통화 내역」에서 통화별 AI 요약·녹취 스크립트를 보고, 「AI 응대 시뮬레이터」에서 전화가 걸려온 상황을 직접 테스트할 수 있습니다.
+            </div>
+          </section>
+
+          <!-- ══════════════ 2. 수신 통화 내역 ══════════════ -->
+          <section id="calls" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">수신 통화 내역 · AI 요약 / 녹취(스크립트)</h2>
+                <p class="sec-sub">행을 누르면 AI 요약, 녹취 스크립트, RAG 근거, 구조화 요약(JSON)이 열립니다.</p>
+              </div>
+              <span class="count-chip" id="callCount">–</span>
+            </div>
+
+            <div class="filters card">
+              <label class="fld">
+                <span>유입 경로</span>
+                <select id="fSource"></select>
+              </label>
+              <label class="fld">
+                <span>상담 결과</span>
+                <select id="fResult"></select>
+              </label>
+              <label class="fld fld-grow">
+                <span>번호 · 고객 · 요약 검색</span>
+                <input id="fQuery" type="search" placeholder="예: 031-***-4821, 수원시청, 누수" autocomplete="off" />
+              </label>
+              <button class="btn btn-outline btn-sm" type="button" id="btnFilterClear">필터 초기화</button>
+            </div>
+
+            <div class="card tbl-card">
+              <div class="tbl-wrap">
+                <table class="tbl" id="callTable">
+                  <thead>
+                    <tr>
+                      <th>시각</th>
+                      <th class="hide-sm">유입 경로</th>
+                      <th class="hide-sm">번호</th>
+                      <th>의도</th>
+                      <th>상담 결과</th>
+                      <th class="hide-sm">감정 · 긴급도</th>
+                      <th>AI 요약</th>
+                      <th class="ta-r">보기</th>
+                    </tr>
+                  </thead>
+                  <tbody id="callTbody"></tbody>
+                </table>
+              </div>
+              <p class="empty" id="callEmpty" hidden>조건에 맞는 수신 통화가 없습니다.</p>
+            </div>
+          </section>
+
+          <!-- ══════════════ 3. 의도분류 · IVR 라우팅 ══════════════ -->
+          <section id="routing" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">실시간 의도 분류 · IVR 라우팅</h2>
+                <p class="sec-sub">수신 즉시 발화를 분류해 전담 AI · 사람 상담원 · PPR · CS·영업 티켓으로 라우팅합니다.</p>
+              </div>
+            </div>
+
+            <div class="pipeline" aria-label="인바운드 처리 단계">
+              <div class="pipe-step"><span class="pipe-no">1</span><b>수신</b><small>IVR · 번호 · 유입 경로</small></div>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <div class="pipe-step"><span class="pipe-no">2</span><b>의도 분류</b><small>키워드 + 발화 문맥 · 신뢰도</small></div>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <div class="pipe-step"><span class="pipe-no">3</span><b>라우팅</b><small>전담 AI / 사람 / PPR / 티켓</small></div>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <div class="pipe-step"><span class="pipe-no">4</span><b>AI 응대</b><small>RAG 지식팩 · Barge-in</small></div>
+              <span class="pipe-arrow" aria-hidden="true">→</span>
+              <div class="pipe-step"><span class="pipe-no">5</span><b>판정·기록</b><small>FCR / Warm Handoff / PPR</small></div>
+            </div>
+
+            <div class="card tbl-card">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>의도</th>
+                      <th>대표 발화</th>
+                      <th>라우팅 대상</th>
+                      <th>처리 규칙</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intentRouteBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="dash-2col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>문장으로 의도 분류 테스트</h3>
+                  <span class="card-side">IVR 라우터 · 즉시 분류</span>
+                </div>
+                <div class="classifier">
+                  <input id="intentInput" type="text" placeholder="예: 지방세 무인수납기에서 카드결제가 계속 오류가 나요" autocomplete="off" />
+                  <button class="btn btn-primary btn-sm" type="button" id="intentBtn">의도 분류</button>
+                </div>
+                <div class="intent-result" id="intentOut" aria-live="polite">
+                  <p class="muted">문장을 입력하고 [의도 분류]를 누르면 의도·신뢰도·라우팅 대상이 표시됩니다.</p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-head">
+                  <h3>Warm Handoff · 자동 티켓 / 영업 연계</h3>
+                  <span class="card-side">사람에게 넘길 때 문맥을 끊지 않습니다</span>
+                </div>
+                <ul class="kv-list">
+                  <li><b>Warm Handoff</b><span>고객을 잠시 보류(hold) → 담당자에게 통화 요약 브리핑 → 연결. 대화 문맥(CallState)을 그대로 넘깁니다.</span></li>
+                  <li><b>PPR 예외 이관</b><span>민원·환불·요금 감면·긴급 출동처럼 승인이 필요한 건은 담당자 승인 대기로 멈춥니다.</span></li>
+                  <li><b>CS 티켓 자동</b><span>장애·AS 접수는 요약과 함께 CS 콘솔 티켓(<code>/cs/</code>)으로 생성됩니다.</span></li>
+                  <li><b>CS·영업 5축 티켓</b><span>도입·견적 문의는 CS 접수 + 영업 콘솔(<code>/sales/</code>) 견적 초안으로 이어집니다.</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ 4. 지식팩(RAG) · Barge-in ══════════════ -->
+          <section id="rag" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">지식팩(RAG) 실시간 답변 · Barge-in</h2>
+                <p class="sec-sub">답하기 전에 지식팩을 조회해 근거를 붙이고, 고객이 끼어들면 AI 발화를 즉시 멈춥니다.</p>
+              </div>
+            </div>
+            <div class="rag-grid" id="ragGrid"></div>
+            <div class="card barge-card">
+              <div class="card-head">
+                <h3>Barge-in(끼어들기) 처리 규칙</h3>
+                <span class="card-side">Pipecat InterruptionFrame · LiveKit adaptive interruption 패턴</span>
+              </div>
+              <div class="barge-cols">
+                <div><b>1. 발화 즉시 중단</b><p>고객이 말을 시작하면 AI의 생성·합성·재생을 즉시 취소하고 남은 오디오 큐를 비웁니다.</p></div>
+                <div><b>2. 실제 발화까지만 커밋</b><p>재생되지 않은 문장은 대화 문맥에 넣지 않고, 실제로 들린 부분까지를 AI 발화로 기록합니다.</p></div>
+                <div><b>3. 명확화 질문으로 전환</b><p>인식이 비어 있으면 “다시 말씀해 주시겠어요?”로 되묻고, 방금 요청에 맞춰 다시 안내합니다.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ 5. AI 응대 시뮬레이터 ══════════════ -->
+          <section id="sim" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">실시간 인바운드 AI 응대 시뮬레이터</h2>
+                <p class="sec-sub">전화가 걸려온 상황을 선택하거나 직접 입력해, AI 응대 → 판정(FCR / 이관 / PPR) → 구조화 요약까지 한 번에 봅니다.</p>
+              </div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="card sim-form">
+                <div class="card-head">
+                  <h3>수신 상황 설정</h3>
+                  <span class="card-side">시나리오 6종 + 직접 입력</span>
+                </div>
+                <label class="fld">
+                  <span>시나리오</span>
+                  <select id="simScenario"></select>
+                </label>
+                <div class="sim-row">
+                  <label class="fld">
+                    <span>유입 경로</span>
+                    <select id="simSource"></select>
+                  </label>
+                  <label class="fld">
+                    <span>발신번호 (가장)</span>
+                    <input id="simNumber" type="text" placeholder="010-****-0000" autocomplete="off" />
+                  </label>
+                </div>
+                <label class="fld">
+                  <span>고객 상황 직접 입력 (선택 — 비우면 시나리오대로 진행)</span>
+                  <input id="simCustom" type="text" placeholder="예: 상수도 요금 자동이체를 신청하고 싶어요" autocomplete="off" />
+                </label>
+                <label class="check">
+                  <input id="simBarge" type="checkbox" checked />
+                  <span>Barge-in(고객 끼어들기) 시뮬레이션 포함</span>
+                </label>
+                <div class="sim-actions">
+                  <button class="btn btn-primary" type="button" id="simRun">☎ 전화 받기 시뮬레이션</button>
+                  <button class="btn btn-outline" type="button" id="simClear">지우기</button>
+                </div>
+                <p class="sim-note">시뮬레이션 결과는 위 「수신 통화 내역」과 현황판 지표에 자동으로 기록됩니다.</p>
+              </div>
+
+              <div class="card sim-stage" id="simStage" data-state="idle" aria-live="polite">
+                <div class="phone-bar" id="simPhoneBar">
+                  <span class="phone-ico" aria-hidden="true">☎</span>
+                  <div>
+                    <p class="phone-title" id="simStatusTitle">대기 중 — 전화를 받을 시나리오를 고르세요</p>
+                    <p class="phone-sub" id="simStatusSub">수신 → 의도 분류 → 라우팅 → AI 응대 → 판정 → 구조화 요약</p>
+                  </div>
+                </div>
+                <ol class="turns" id="simTurns"></ol>
+                <div class="verdict" id="simVerdict" hidden>
+                  <div class="verdict-head">
+                    <span class="badge" id="simVerdictBadge">–</span>
+                    <span class="verdict-route" id="simVerdictRoute">–</span>
+                  </div>
+                  <div class="verdict-grid">
+                    <div><span>의도</span><b id="simVerdictIntent">–</b></div>
+                    <div><span>감정</span><b id="simVerdictSentiment">–</b></div>
+                    <div><span>긴급도</span><b id="simVerdictUrgency">–</b></div>
+                    <div><span>후속 조치</span><b id="simVerdictFollow">–</b></div>
+                  </div>
+                  <div class="json-head">통화 후 구조화 요약 (Post-call Summary JSON)</div>
+                  <pre class="json-card" id="simJson"></pre>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ 6. 연결 콘솔 ══════════════ -->
+          <section id="links" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">연결 콘솔</h2>
+                <p class="sec-sub">인바운드에서 넘긴 일이 이어지는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="link-grid">
+              <a class="link-card" href="/out_call/">
+                <span class="lc-k">OUTBOUND</span>
+                <b>아웃바운드 콜센터</b>
+                <span>EDC 가맹점 재확인 · 유지보수 갱신 · 정기점검 · 해피콜</span>
+              </a>
+              <a class="link-card" href="/cs/" target="_blank" rel="noopener">
+                <span class="lc-k">CS</span>
+                <b>고객센터 CS 콘솔</b>
+                <span>장애·AS 티켓, PPR 예외 승인</span>
+              </a>
+              <a class="link-card" href="/sales/" target="_blank" rel="noopener">
+                <span class="lc-k">SALES</span>
+                <b>영업 AI 콘솔</b>
+                <span>도입·견적 5축 티켓과 견적 초안</span>
+              </a>
+              <a class="link-card" href="/bpo/" target="_blank" rel="noopener">
+                <span class="lc-k">BPO</span>
+                <b>AI BPO 관제</b>
+                <span>위탁 프로젝트 · 작업 큐 · 정산</span>
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">
+          <p>© 2026 KRSYS Inc. · AIDODO AI 콜센터 — 인바운드 운영 콘솔 <code>cloud.aidodo.kr/in_call</code></p>
+          <p class="foot-sub">참고 오픈소스 인바운드 패턴: <a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a> (TriageAgent 라우팅·WarmTransferTask·RAG) · <a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a> (Interruptions/Barge-in) · 시연 데이터(가상). 실제 발신·과금 없음.</p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ─────────── 통화 상세 드로어 ─────────── -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="callDrawer" aria-hidden="true" aria-label="통화 상세">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker" id="dKicker">통화 상세</p>
+          <h3 id="dTitle">–</h3>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" id="drawerClose" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+
+    <script src="./in_call.js?v=20261216a"></script>
+  </body>
+</html>

@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="AIDODO AI 아웃바운드 콜센터 운영 콘솔(cloud.aidodo.kr/out_call) — EDC 결제 단말기 가맹점 재확인(정보 불일치·결제 반려·중복거래) 1호 실전 사례, 캠페인·발신 큐·재시도 정책(30/60/120분), 발신 허용 시간대, DNC, 통화 후 구조화 추출(JSON), PPR 안전 가드레일을 라이브 EDC API와 시뮬레이터로 확인합니다. ?tenant=krsys 지원."
+    />
+    <meta name="theme-color" content="#0F172A" />
+    <link rel="preconnect" href="https://api.aidodo.kr" crossorigin />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E"
+    />
+    <title>AI 아웃바운드 콜센터 · cloud.aidodo.kr/out_call</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="./out_call.css?v=20261216a" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ─────────── Sidebar ─────────── -->
+      <aside class="sidebar" aria-label="아웃바운드 콜센터 메뉴">
+        <a class="brand" href="/" aria-label="AIDODO AI 콜센터">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="13" fill="#0F172A" />
+            <path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="square" />
+            <rect x="42" y="43" width="8" height="8" fill="#B08344" />
+          </svg>
+          <span class="brand-txt">
+            <span class="brand-name">AIDODO AI 콜센터</span>
+            <span class="brand-sub">OUTBOUND · 아웃바운드 콘솔</span>
+          </span>
+        </a>
+
+        <p class="nav-label">아웃바운드 운영</p>
+        <nav class="nav" id="sideNav">
+          <a href="#dashboard" class="active" data-nav="dashboard"><span class="dot-ico">◉</span> 캠페인 현황</a>
+          <a href="#campaigns" data-nav="campaigns"><span class="dot-ico">☰</span> 캠페인 · 발신 큐</a>
+          <a href="#sim" data-nav="sim"><span class="dot-ico">☎</span> 스크립트 · 발신 시뮬레이터</a>
+          <a href="#guard" data-nav="guard"><span class="dot-ico">⚑</span> PPR 안전 가드레일</a>
+          <a href="#patterns" data-nav="patterns"><span class="dot-ico">◫</span> 오픈소스 표준 패턴</a>
+        </nav>
+
+        <p class="nav-label">연결 콘솔</p>
+        <nav class="nav" aria-label="연결 콘솔">
+          <a href="/in_call/" data-nav="in_call"><span class="dot-ico">↗</span> 인바운드 콜센터</a>
+          <a href="/cs/" data-nav="cs" target="_blank" rel="noopener"><span class="dot-ico">↗</span> 고객센터 CS</a>
+          <a href="/sales/" data-nav="sales" target="_blank" rel="noopener"><span class="dot-ico">↗</span> 영업 AI 콘솔</a>
+          <a href="/bpo/" data-nav="bpo" target="_blank" rel="noopener"><span class="dot-ico">↗</span> AI BPO 관제</a>
+        </nav>
+
+        <div class="side-foot">
+          <p><b>cloud.aidodo.kr/out_call</b></p>
+          <p>아웃바운드 발신 전담 — EDC 가맹점 재확인 · 유지보수 갱신 · 정기점검 · 해피콜 · KAMF·B2B</p>
+        </div>
+      </aside>
+
+      <!-- ─────────── Main ─────────── -->
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="tb-title">AI 아웃바운드 콜센터</span>
+            <span class="tb-crumb" id="tenantCrumb">테넌트 krsys · 주식회사 케이알시스</span>
+          </div>
+          <div class="topbar-right">
+            <span class="pill" id="pillEdc"><b>EDC API</b> 확인 중…</span>
+            <label class="tenant-fld" for="tenantSelect">
+              <span>테넌트</span>
+              <select id="tenantSelect" aria-label="테넌트 선택"></select>
+            </label>
+            <a class="btn btn-outline btn-sm" href="/in_call/">인바운드 콘솔 →</a>
+          </div>
+        </header>
+
+        <main class="content">
+          <!-- ══════════════ 1. 캠페인 현황 ══════════════ -->
+          <section id="dashboard" class="sec">
+            <div class="hero-strip">
+              <p class="eyebrow"><span class="dot"></span>운영 콘솔 · cloud.aidodo.kr/out_call · OUTBOUND</p>
+              <h1 class="hero-h">먼저 거는 전화도, <em>AI가 기준대로</em> 겁니다</h1>
+              <p class="hero-lead">
+                <b>EDC 결제 단말기 가맹점 재확인</b> 아웃바운드(정보 불일치 · 결제 반려 · 중복거래 가맹점 확인 콜)를 1호 실전 사례로,
+                <b>캠페인 · 발신 큐 · 재시도 정책 · 발신 허용 시간대 · DNC · 통화 후 구조화 추출 · PPR 안전 가드레일</b>을 한 화면에서 운영합니다.
+                EDC 가맹점 발신 큐는 <code>api.aidodo.kr/v1/edc</code> 라이브 데이터와 연결됩니다.
+              </p>
+              <div class="pattern-badges" aria-label="참고 오픈소스 아웃바운드 패턴">
+                <span class="pat"><b>오픈소스 패턴</b></span>
+                <span class="pat">Bolna 상태머신 queued → initiated → ringing → in-progress → call-disconnected → completed</span>
+                <span class="pat">Bolna retry_config — no-answer/busy → 30·60·120분 widening</span>
+                <span class="pat">Calling hours guardrail · DNC</span>
+                <span class="pat">Post-call Extraction (JSON)</span>
+                <a class="pat pat-link" href="https://github.com/bolna-ai/bolna" target="_blank" rel="noopener">bolna-ai/bolna ↗</a>
+                <a class="pat pat-link" href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat ↗</a>
+                <a class="pat pat-link" href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents ↗</a>
+                <a class="pat pat-link" href="https://github.com/vocodedev/vocode-core" target="_blank" rel="noopener">vocodedev/vocode-core ↗</a>
+              </div>
+            </div>
+
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">아웃바운드 캠페인 현황</h2>
+                <p class="sec-sub" id="kpiBasis">오늘 2026-12-16 기준 · EDC 라이브 큐 + 시연 캠페인</p>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="btnRefreshEdc">↻ EDC 라이브 새로고침</button>
+            </div>
+
+            <div class="kpi-grid">
+              <article class="kpi">
+                <p class="kpi-lab">예정 발신</p>
+                <p class="kpi-val" id="kpiScheduled">–</p>
+                <p class="kpi-sub" id="kpiScheduledSub">발신 대기 큐 · 허용 시간대 내</p>
+              </article>
+              <article class="kpi kpi-info">
+                <p class="kpi-lab">연결 성공</p>
+                <p class="kpi-val" id="kpiConnected">–</p>
+                <p class="kpi-sub" id="kpiConnectedSub">통화가 연결된 건</p>
+              </article>
+              <article class="kpi kpi-warn">
+                <p class="kpi-lab">부재중 / 재발신 대기</p>
+                <p class="kpi-val" id="kpiRetry">–</p>
+                <p class="kpi-sub" id="kpiRetrySub">재시도 정책 30·60·120분</p>
+              </article>
+              <article class="kpi kpi-ok">
+                <p class="kpi-lab">목표 달성 (합의·예약·해피콜)</p>
+                <p class="kpi-val" id="kpiGoal">–</p>
+                <p class="kpi-sub" id="kpiGoalSub">합의 · 예약 · 해피콜 완료</p>
+              </article>
+            </div>
+
+            <div class="mini-stats" id="miniStats" aria-label="상태별 집계"></div>
+
+            <div class="camp-grid" id="campCards" aria-label="캠페인 유형별 요약"></div>
+
+            <div class="callout">
+              <b>발신 표준 4요소</b> — ① 캠페인·발신 큐 &amp; 재시도 정책(간격·최대 시도·발신 허용 시간대·DNC) ② 실전 아웃바운드 시나리오 4종+ (EDC 가맹점 재확인 1호) ③ 통화 후 구조화 추출(통화 결과·요약·다음 액션) ④ PPR 안전 가드레일(대규모 일괄 발신·약정 안내는 담당자 승인 대기).
+            </div>
+          </section>
+
+          <!-- ══════════════ 2. 캠페인 · 발신 큐 ══════════════ -->
+          <section id="campaigns" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">캠페인 유형별 발신 리스트</h2>
+                <p class="sec-sub">행을 누르면 대상 상세 · 상태머신 이력 · 발신 스크립트 · 구조화 추출이 열립니다.</p>
+              </div>
+              <span class="count-chip" id="itemCount">–</span>
+            </div>
+
+            <div class="filters card">
+              <label class="fld">
+                <span>캠페인 유형</span>
+                <select id="fCampaign"></select>
+              </label>
+              <label class="fld">
+                <span>상태</span>
+                <select id="fStatus"></select>
+              </label>
+              <label class="fld fld-grow">
+                <span>대상 · 번호 · 사유 검색</span>
+                <input id="fQuery" type="search" placeholder="예: 가맹점-101, 수원시청, 중복거래" autocomplete="off" />
+              </label>
+              <button class="btn btn-outline btn-sm" type="button" id="btnFilterClear">필터 초기화</button>
+            </div>
+
+            <div class="card tbl-card">
+              <div class="tbl-wrap">
+                <table class="tbl" id="itemTable">
+                  <thead>
+                    <tr>
+                      <th>대상</th>
+                      <th class="hide-sm">연락처</th>
+                      <th>캠페인</th>
+                      <th>유형 / 사유</th>
+                      <th>상태</th>
+                      <th>시도</th>
+                      <th class="hide-sm">다음 재발신</th>
+                      <th>결과 · 요약</th>
+                      <th class="ta-r">보기</th>
+                    </tr>
+                  </thead>
+                  <tbody id="itemTbody"></tbody>
+                </table>
+              </div>
+              <p class="empty" id="itemEmpty" hidden>조건에 맞는 발신 대상이 없습니다.</p>
+            </div>
+          </section>
+
+          <!-- ══════════════ 3. 스크립트 · 시뮬레이터 ══════════════ -->
+          <section id="sim" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">발신 스크립트 &amp; AI 아웃바운드 콜 시뮬레이터</h2>
+                <p class="sec-sub">대상 선택 → 발신 시뮬레이션(상태머신) → 통화 결과·요약 자동 추출 → 발신 기록까지 한 번에.</p>
+              </div>
+            </div>
+
+            <div class="card script-card">
+              <div class="card-head">
+                <h3>발신 스크립트 — <span id="scriptTitle">–</span></h3>
+                <span class="card-side" id="scriptMeta">–</span>
+              </div>
+              <p class="script-notice" id="scriptNotice"></p>
+              <ol class="script-steps" id="scriptSteps"></ol>
+              <div class="script-branches" id="scriptBranches"></div>
+            </div>
+
+            <div class="sim-grid">
+              <div class="card sim-form">
+                <div class="card-head">
+                  <h3>발신 대상 · 시뮬레이션 설정</h3>
+                  <span class="card-side">실제 발신 없음 · 시뮬레이션</span>
+                </div>
+                <label class="fld">
+                  <span>캠페인</span>
+                  <select id="simCampaign"></select>
+                </label>
+                <label class="fld">
+                  <span>발신 대상</span>
+                  <select id="simTarget"></select>
+                </label>
+                <label class="fld">
+                  <span>통화 결과 가정 (시뮬레이션)</span>
+                  <select id="simOutcome">
+                    <option value="auto">자동 — 캠페인 기본 시나리오</option>
+                    <option value="agreed">합의 · 정상 확인</option>
+                    <option value="reserved">예약 · 일정 확정</option>
+                    <option value="happycall">해피콜 완료</option>
+                    <option value="no_answer">부재중 → 재발신 예약</option>
+                    <option value="refused">거부 → DNC 등록</option>
+                    <option value="transfer">담당자 이관 · PPR 승인 대기</option>
+                  </select>
+                </label>
+                <div class="guard-mini" id="simGuardMini"></div>
+                <div class="sim-actions">
+                  <button class="btn btn-primary" type="button" id="simRun">☎ AI 발신 시뮬레이션</button>
+                  <button class="btn btn-outline" type="button" id="simClear">지우기</button>
+                </div>
+                <p class="sim-note">발신 시뮬레이션 결과는 위 리스트의 상태와 현황판 지표, 발신 기록에 자동 반영됩니다.</p>
+              </div>
+
+              <div class="card sim-stage" id="simStage" data-state="idle" aria-live="polite">
+                <div class="state-row" id="simStates" aria-label="발신 상태머신"></div>
+                <div class="phone-bar">
+                  <span class="phone-ico" aria-hidden="true">☎</span>
+                  <div>
+                    <p class="phone-title" id="simStatusTitle">대기 중 — 발신 대상과 결과 가정을 고르세요</p>
+                    <p class="phone-sub" id="simStatusSub">queued → initiated → ringing → in-progress → call-disconnected → post-call → completed</p>
+                  </div>
+                </div>
+                <ol class="turns" id="simTurns"></ol>
+                <div class="verdict" id="simVerdict" hidden>
+                  <div class="verdict-head">
+                    <span class="badge" id="simVerdictBadge">–</span>
+                    <span class="verdict-route" id="simVerdictRoute">–</span>
+                  </div>
+                  <div class="verdict-grid">
+                    <div><span>통화 결과</span><b id="simResult">–</b></div>
+                    <div><span>핵심 요약</span><b id="simSummary">–</b></div>
+                    <div><span>다음 액션</span><b id="simNext">–</b></div>
+                    <div><span>재시도</span><b id="simRetry">–</b></div>
+                  </div>
+                  <div class="json-head">통화 후 구조화 추출 (Post-call Structured Extraction JSON)</div>
+                  <pre class="json-card" id="simJson"></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="card tbl-card simlog-card">
+              <div class="card-head" style="padding: 14px 16px 0">
+                <h3>발신 기록 (시뮬레이션 로그 · 구조화 추출)</h3>
+                <span class="card-side" id="simLogCount">0건</span>
+              </div>
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>시각</th>
+                      <th>캠페인</th>
+                      <th>대상</th>
+                      <th>통화 결과</th>
+                      <th>핵심 요약</th>
+                      <th class="hide-sm">다음 액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simLogBody"></tbody>
+                </table>
+              </div>
+              <p class="empty" id="simLogEmpty">아직 시뮬레이션 기록이 없습니다. 위 [☎ AI 발신 시뮬레이션]을 실행해 보세요.</p>
+            </div>
+          </section>
+
+          <!-- ══════════════ 4. PPR 안전 가드레일 ══════════════ -->
+          <section id="guard" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">PPR 안전 가드레일</h2>
+                <p class="sec-sub">대규모 일괄 발신 · 약정 안내 · 야간 · DNC — 담당자 승인 전에는 발신되지 않습니다.</p>
+              </div>
+            </div>
+
+            <div class="guard-grid" id="guardGrid"></div>
+
+            <div class="dash-2col">
+              <div class="card">
+                <div class="card-head">
+                  <h3>일괄 발신 승인 요청 (데모)</h3>
+                  <span class="card-side">기준 초과 시 PPR 담당자 승인 대기</span>
+                </div>
+                <div class="bulk-form">
+                  <label class="fld">
+                    <span>일괄 발신 건수</span>
+                    <input id="bulkCount" type="number" min="1" step="1" value="1200" />
+                  </label>
+                  <label class="check">
+                    <input id="bulkAgreement" type="checkbox" />
+                    <span>약정·갱신 안내 문구 포함</span>
+                  </label>
+                  <button class="btn btn-primary" type="button" id="bulkRequest">일괄 발신 승인 요청</button>
+                </div>
+                <p class="bulk-msg" id="bulkMsg" role="status">기준: 100건 초과 또는 약정 안내 포함 시 담당자 승인(PPR) 후 발신.</p>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <h3>PPR 승인 대기</h3>
+                  <span class="card-side" id="pprCount">–</span>
+                </div>
+                <ul class="ppr-list" id="pprList"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ 5. 오픈소스 표준 패턴 ══════════════ -->
+          <section id="patterns" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">오픈소스 아웃바운드 표준 패턴 → 이 콘솔</h2>
+                <p class="sec-sub">bolna-ai/bolna · pipecat-ai/pipecat · livekit/agents · vocodedev/vocode-core의 패턴을 그대로 옮겼습니다.</p>
+              </div>
+            </div>
+            <div class="card tbl-card">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>오픈소스 패턴</th>
+                      <th>원천</th>
+                      <th>이 콘솔에서의 구현</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="cursor: default">
+                      <td class="td-intent">캠페인 상태머신</td>
+                      <td class="td-src">Bolna call flow — queued → initiated → ringing → in-progress → call-disconnected → completed (post-call processing 후 completed)</td>
+                      <td class="td-src">시뮬레이터 상태 칩 7단계 · 종료 후 추출 실행 · 발신 기록 저장</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">재시도 정책 (retry_config)</td>
+                      <td class="td-src">Bolna retry_config — retry_on_statuses [no-answer, busy, failed], retry_intervals_minutes [30, 60, 120] widening</td>
+                      <td class="td-src">부재중 → 시도 1/3 · 다음 재발신 +30분 → +60분 → +120분 · 소진 시 종결. EDC는 3영업일·6회(10:30·15:30)</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">발신 허용 시간대 (calling hours)</td>
+                      <td class="td-src">Bolna calling hours guardrail — 수신자 현지 시각 기준 평가 · 창 밖은 rescheduled</td>
+                      <td class="td-src">공공기관 09:00–18:00 KST · EDC 업종별 창(음식점 09–11/15–20 등) · 야간 21:00–08:00 차단</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">DNC 체크</td>
+                      <td class="td-src">아웃바운드 표준 — 발신 전 수신거부 목록 대조</td>
+                      <td class="td-src">거부·수신거부 결과 → DNC 등록 · 재발신 차단 (상태 배지 «거부 · DNC»)</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">구조화 추출 (Post-call Extraction)</td>
+                      <td class="td-src">Bolna Extractions — call-disconnected 후 transcript로 JSON 추출 · completed 확인 후 사용</td>
+                      <td class="td-src">통화 결과 · 핵심 요약 · 다음 액션 · 재시도/PPR 여부를 JSON 카드와 발신 기록에 자동 기록</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">캠페인 · 워크플로 분리</td>
+                      <td class="td-src">Bolna workflows/campaigns — 게시된 버전 위에서 연락처 배치 실행</td>
+                      <td class="td-src">캠페인 유형 5종(EDC 재확인 1호 · 유지보수 갱신 · 정기점검 · 해피콜 · KAMF·B2B)과 발신 큐 분리</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">파이프라인 Barge-in · Function calling</td>
+                      <td class="td-src">Pipecat Interruptions / Function Calling · LiveKit Agents tools</td>
+                      <td class="td-src">AI 고지·가맹점 확인 등 필수 응답 단계, 응답 분기(16분기 EDC 스크립트) 처리</td>
+                    </tr>
+                    <tr style="cursor: default">
+                      <td class="td-intent">PPR 안전 가드레일</td>
+                      <td class="td-src">AIDODO PPR — 사람 승인 경계</td>
+                      <td class="td-src">100건 초과 일괄 발신 · 약정 안내 → 담당자 승인 대기(승인 전 발신 0건)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ══════════════ 6. 연결 콘솔 ══════════════ -->
+          <section id="links" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">연결 콘솔</h2>
+                <p class="sec-sub">아웃바운드 결과가 이어지는 화면입니다.</p>
+              </div>
+            </div>
+            <div class="link-grid">
+              <a class="link-card" href="/in_call/">
+                <span class="lc-k">INBOUND</span>
+                <b>인바운드 콜센터</b>
+                <span>수신 · IVR 라우팅 · RAG · Warm Handoff · PPR</span>
+              </a>
+              <a class="link-card" href="https://bpo.aidodo.kr/edc/" target="_blank" rel="noopener">
+                <span class="lc-k">EDC LIVE</span>
+                <b>EDC AI 콜센터 콘솔</b>
+                <span>bpo.aidodo.kr/edc — 중복거래 확인 라이브 콘솔</span>
+              </a>
+              <a class="link-card" href="/cs/" target="_blank" rel="noopener">
+                <span class="lc-k">CS</span>
+                <b>고객센터 CS 콘솔</b>
+                <span>티켓 · PPR 예외 승인</span>
+              </a>
+              <a class="link-card" href="/sales/" target="_blank" rel="noopener">
+                <span class="lc-k">SALES</span>
+                <b>영업 AI 콘솔</b>
+                <span>갱신 견적 · 5축 영업기회</span>
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <footer class="foot">
+          <p>© 2026 KRSYS Inc. · AIDODO AI 콜센터 — 아웃바운드 운영 콘솔 <code>cloud.aidodo.kr/out_call</code></p>
+          <p class="foot-sub">
+            오픈소스 참고: <a href="https://github.com/bolna-ai/bolna" target="_blank" rel="noopener">bolna-ai/bolna</a> ·
+            <a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a> ·
+            <a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a> ·
+            <a href="https://github.com/vocodedev/vocode-core" target="_blank" rel="noopener">vocodedev/vocode-core</a>
+            · EDC 라이브 큐: <code>api.aidodo.kr/v1/edc</code> (테넌트 krsys-edc) · 시연 데이터(가상). 실제 발신 없음.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ─────────── 대상 상세 드로어 ─────────── -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="drawer" id="itemDrawer" aria-hidden="true" aria-label="발신 대상 상세">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-kicker" id="dKicker">발신 대상 상세</p>
+          <h3 id="dTitle">–</h3>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" id="drawerClose" aria-label="닫기">✕ 닫기</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+
+    <script src="./out_call.js?v=20261216a"></script>
+  </body>
+</html>
