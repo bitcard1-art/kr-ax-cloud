@@ -7203,7 +7203,7 @@
     await dbSearch();
   }
 
-  async function dbSearch({ quiet = false } = {}) {
+  async function dbSearch({ quiet = false, retry = true } = {}) {
     dbSyncFromForm();
     const d = state.db;
     // 소스를 바꾸는 중에 검색을 누르면 먼저 보낸 요청이 늦게 도착해 결과를 덮는다 —
@@ -7214,6 +7214,13 @@
     try {
       const r = await api("/v1/db/search?" + dbQuery());
       if (seq !== d.seq) return;
+      // 170만 행 실시간 원장이 잠시 바쁘면(전 후보 타임아웃) 한 번은 스스로 다시 시도한다.
+      if (r.timeout && retry) {
+        d.busy = false;
+        if (!quiet) $("#dbResults").innerHTML = '<div class="empty"><b>다시 시도 중…</b><span>실시간 원장이 바빠 한 번 더 조회합니다.</span></div>';
+        await new Promise((res) => setTimeout(res, 1200));
+        return dbSearch({ quiet, retry: false });
+      }
       d.total = r.total;
       d.offset = r.offset;
       dbRender(r);
