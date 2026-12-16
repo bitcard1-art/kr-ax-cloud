@@ -7098,13 +7098,17 @@
     // 소상공인 DB 카드 — KAMF 매장 디렉토리 스냅샷(정적)에 실시간 수집 매장(kamf_place_scores)을 더해 보인다.
     //   스냅샷 값만 띄우면 실시간 수집이 늘어도 숫자가 멈춘다 → 20초 자동 갱신(dbLoadStats(true))마다 두 수를 다시 더해 함께 올린다.
     const n0 = (v) => (v == null || v === "" ? null : Number(v) || 0);
-    const smbBase = n0(smb.total), smbLive = n0(stores.total);
+    const smbBase = n0(smb.total), smbLiveRaw = n0(stores.total);
+    // 수집이 몰릴 때 서버가 stores.total 을 null 로 내려줄 때가 있다 — 그때 카드가 정적 값으로 주저앉지 않고 최근 확인값을 유지한다.
+    if (smbLiveRaw != null) state.db.lastStores = smbLiveRaw;
+    const smbLive = smbLiveRaw != null ? smbLiveRaw : (state.db.lastStores != null ? state.db.lastStores : null);
+    const liveStale = smbLiveRaw == null && smbLive != null;
     const smbSum = smbBase == null ? null : smbBase + (smbLive || 0);
     if ($("#dbSmbTotal")) $("#dbSmbTotal").textContent = smbSum == null ? "—" : num(smbSum);
     if ($("#dbSmbSub")) {
       const sub = $("#dbSmbSub");
       const wan = (v) => (v == null ? "—" : num(Math.round(Number(v) / 10000)) + "만");
-      sub.innerHTML = "기존 " + num(smbBase) + " + " + (smbLive == null ? "실시간 수집 확인 중" : "실시간 수집 " + num(smbLive)) +
+      sub.innerHTML = "기존 " + num(smbBase) + " + " + (smbLive == null ? "실시간 수집 확인 중" : "실시간 수집 " + num(smbLive) + (liveStale ? " (최근)" : "")) +
         "<br>국내 " + wan(smb.domestic) + " · 해외 " + wan(smb.overseas);
       sub.title = "KAMF 매장 디렉토리 " + num(smbBase) + " (국내 " + num(smb.domestic) + " · 해외 " + num(smb.overseas) +
         " · " + num(smb.overseas_cities) + "개 도시) + 실시간 수집 매장 " + num(smbLive) + " (kamf_place_scores)";
@@ -7120,10 +7124,11 @@
     // 실시간 합산 카드 — mined_leads + kamf_place_scores 를 서버가 실시간으로 세어 내려준다.
     if ($("#dbMinedTotal")) $("#dbMinedTotal").textContent = mined.total == null ? "—" : num(mined.total);
     if ($("#dbMinedSub")) $("#dbMinedSub").textContent = "오늘 +" + num(mined.today) + " · 이메일 " + num(mined.with_email) + " · SNS " + num(mined.with_sns);
-    if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = stores.total == null ? "—" : num(stores.total);
+    if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = smbLive == null ? "—" : num(smbLive);
     if ($("#dbStoresSub")) {
       // 위 소상공인 DB 카드에 이미 더한 수치다 — 총계에서 두 번 세지 않는다는 것을 보조 문구로 밝힌다.
       const sp = ["소상공인 DB 카드에 합산"];
+      if (liveStale) sp.push("최근 확인값");
       if (stores.overture != null) sp.push("Overture " + num(stores.overture));
       if (stores.google_places != null) sp.push("Google " + num(stores.google_places));
       if (stores.email != null) sp.push("이메일 " + num(stores.email));
