@@ -1,3 +1,16 @@
+## 2026-12-16 (3) — 📊 해외 매장 수집 DB(캐미-매장 1~5) 카드 — 통합 대시보드·#mining 실시간 (커밋 `820f082` · API `4cc7a0e`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | 의장 지시(2026-12-16 13:45) *"Aidodo.kr 상황판에 숫자를 실시간 적용해"* — `cloud.aidodo.kr/admin/#mining` 및 대시보드에 기존 `mined_leads` 외 해외 매장 캐미 현황 |
+| 데이터 | `GET /v1/admin/kamf-collect/status` 의 `store`(확장: count·google_places·overture·other·email·sns) · `workers`(캐미-매장-1~5) — 서버 30초 캐시 |
+| `#mining` | 발굴 통계 아래 `#kfPanel` 신설 — 수집 매장 총 적재 186,781 / Overture 181,424 / Google Places 4,461 / 이메일 175,808 / SNS 180,551 / 오늘 호출 0(한도 240) / 수집 도시·키워드 98·12(집중 27·전체 52) / 수집 상태, 아래 5기 워커 카드(권역·최근 실행·카탈로그 도시) + 새로고침 |
+| 통합 대시보드 | 상단 통계 아래 `#ovKfPanel` — 총 적재·Overture·Google Places·이메일/SNS 카드 + 워커 5기 요약, 「발굴 화면 →」 링크 |
+| 자동 갱신 | 대시보드 진입·`#mining` 진입 시 실시간 조회, 보고 있는 동안 30초마다 조용히 갱신(탭 숨김 시 멈춤) |
+| 사이드바 | `해외 매장 DB 186,781 · 이메일 175,808` (`/v1/public/stats` 공개 통계) |
+| 검증(라이브) | `cloud.aidodo.kr/admin/` 1440×900·390×844 — 대시보드·`#mining` 모두 `186,781 / 181,424 / 4,461 / 175,808 / 180,551`, 워커 5기, **가로 넘침 0px · 콘솔/페이지 에러 0** |
+| 스크린샷 | `downloads/aidodo-admin-kf-overview-1440.png` · `-390.png` · `downloads/aidodo-admin-kf-mining-1440.png` · `-390.png` · JSON `work/_liveassets/live_admin_qa.json` |
+
 ## 2026-12-16 (2) — 👨‍💻 어드민 회의 단톡방에 d10 오태훈 기술·인프라(개발) 본부장 좌석 추가 (커밋 `02d4ef9` · API `6409fb4`)
 
 | 항목 | 내용 |
