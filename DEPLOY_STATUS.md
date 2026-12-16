@@ -435,3 +435,16 @@ Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남�
 - 발굴 리드 — 구분 칩 · 이메일/SNS 필터 · 검색 · 행마다 CS 샘플 보기 · 영업 5축 등록 · 민원/부서 안내 링크 · SNS 아이콘.
 - 최근 실행 로그 20건(워커·트랙·타깃·시도/적재/중복/실패·소요·결과).
 - 검증(Playwright, 2026-12-14 12:40 UTC): 1440·390 — API 200, 콘솔 에러 0, 가로 넘침 0, 「지금 1회 발굴」 클릭 → "워커 12개 병렬 실행 — 시도 21 · 적재 17 · 중복 0 · 실패 4", 타겟 편집 모달 열림. 스크린샷 `screenshots/mining/`.
+
+## 2026-12-16 — 🧪 /lab/ 4대 패키지 테스트 공간 + /cs/ · /bpo/ 납품 콘솔 라이브
+
+- **`/lab/` 첫 화면 「🧪 제품별 실증 · 테스트 공간 (4대 패키지)」** (커밋 `a37f04b`): 히어로 바로 아래 4장 카드 — ① 영업 AI `PRD-SALES-01` → `/sales/` ② 콜센터 EDC `PRD-EDC-01` → `bpo.aidodo.kr/edc/` ③ 고객센터 CS `PRD-CS-01` → `/cs/`(신규 배지) ④ AI BPO 관제 `PRD-BPO-01` → `/bpo/`(신규 배지). 카드는 `target="_blank"`(새 창, 허브 유지) · 데스크톱 4열 / 980px 이하 2열 / 420px 이하 2열(172px 폭, 전부 첫 화면 안). 상단 메뉴에 「테스트 공간」(`#testspace`) 추가, KO/EN 토글에 20개 키 추가(누락 0).
+- **폰 순서**: `max-width:760px` 에서 `main` 을 flex 로 바꿔 테스트 공간을 `order:-1` — 390×844 에서 **4장 전부 첫 화면**에 들어온다(카드 하단 592px). 데스크톱은 히어로 스토리 다음.
+- **`/cs/` 고객센터 CS 콘솔**: `work/kr-ai-cs/web` 를 소스 무수정으로 `vite build --base=/cs/` → `cs/` 배치. API는 `cs/boot.js` 가 `/api/...` 만 `https://api.aidodo.kr/v1/cs-suite` 로 넘긴다(`window.__CS_API_BASE__` → `localStorage[aidodo.cs.apiBase]` → `meta[cs-api-base]` → 기본값, `/sales/` 와 같은 순서). 테넌트는 `?tenant=<slug>` → `localStorage[kr-ai-cs.tenant]`, 없으면 `krsys-demo`. 스위트 `/health` 가 응답하지 않을 때만 상단에 한 줄 안내(응답하면 자동 제거).
+- **`/bpo/` AI BPO 관제 콘솔**: `work/kr-ai-bpo/web` → `vite build --base=/bpo/` → `bpo/`, 같은 방식의 `bpo/boot.js`(`https://api.aidodo.kr/v1/bpo-suite`, 테넌트 기본 `krsys-demo`). 빌드 산출물에서 기본 테넌트 문자열 `krsys-bpo` → `krsys-demo` 5곳 치환(로그인 폼 기본값·이메일·placeholder) — 실증 계약 `?tenant=` 기본값과 맞춤.
+- **390px 보정(`cs/fixes.css`)**: 시연 로그인 컨테이너가 `display:grid; place-items:center` 라 단일 트랙이 카드 max-content(420px)로 커져 **가로 넘침 46px**. 트랙을 `minmax(0,1fr)` 로 고정해 카드 358px·넘침 0px(셀렉트 값은 antd 말줄임). 원본 소스는 그대로.
+- **`/widget.js`**: CS 위젯 탭 「실제 위젯 열기」용 임베드 사본(기본 API `https://api.aidodo.kr`, 전체 페이지 링크 `/cs/`).
+- **검증(로컬, API 목)**: `qa_consoles.py` — `/lab/`·`/cs/`·`/bpo/` 1440·390 콘솔 에러 0 · pageerror 0 · 가로 넘침 0px, 카드 4장 href/target 일치, 요청이 `…/v1/cs-suite/api/v1/cs/meta`, `…/v1/bpo-suite/api/v1/bpo/auth/me?tenant=krsys-demo` 로 나가는지 확인.
+- **검증(라이브 E2E, 백엔드 배포 후)**: `qa_live_e2e.py` — `cs-suite` v1.0.0(`/v1/cs-suite`, 테넌트 `krsys`·`demo-clinic`·별칭 `krsys-demo`)·`bpo-suite` v1.0.0(`/v1/bpo-suite`, 기본 `krsys-bpo`·별칭 `krsys-demo`). CS: 시연 로그인 → 셸, 6개 화면(대시보드·인박스·PPR 승인·위젯·테넌트·보안) 실데이터(접수 11 · 자동 안내율 45.5% · 첫 응답 9.6분 · 승인 대기 3), 1440·390 넘침 0 · 에러 0. BPO: 9개 화면(관제·프로젝트·배정·정산·PPR·KAMF 매장·KAMF 고객·감사·테넌트) 실데이터(프로젝트 6 · AI 배정 67% · 이번 달 정산 12,240원 · 매장 5 · 감사 12행), 넘침 0 · 에러 0. 두 콘솔 모두 백엔드 상태 안내는 자동으로 사라짐.
+- **참고**: `bpo-suite` 는 `principalFallback: true` 라 세션 없이도 관제 화면이 바로 열린다(로그인 화면 생략). 꺼지면 `/bpo/` 시연 로그인이 그대로 쓰인다(테넌트 기본 `krsys-demo` → 별칭 `krsys-bpo`).
+- **스크린샷**: `screenshots/consoles/live/`(정적), `screenshots/consoles/e2e/`(실연동 1440·390 전 화면), `screenshots/consoles/mock/`(라우팅 하네스). 전달본 `downloads/lab-hub-390.png` · `downloads/cloud-cs-390.png` · `downloads/cloud-bpo-390.png`.

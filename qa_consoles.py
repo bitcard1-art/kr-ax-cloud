@@ -147,8 +147,11 @@ def check_console(page, tag, sink, suite_base, out_dir, name):
     state["body_text"] = page.inner_text("body")[:600]
     state["root_children"] = page.eval_on_selector("#root", "el => el.children.length", strict=False)
     state["overflow"] = overflow(page)
-    state["notice"] = page.eval_on_selector(
-        "#csApiNotice, #bpoApiNotice", "el => el.textContent.trim().slice(0,200)", strict=False
+    state["notice"] = page.evaluate(
+        """() => {
+            const el = document.querySelector('#csApiNotice, #bpoApiNotice');
+            return el ? el.textContent.trim().slice(0, 200) : null;
+        }"""
     )
     api_hits = [r for r in sink["requests"] if suite_base in r["url"]]
     state["api_hits"] = api_hits[:8]
