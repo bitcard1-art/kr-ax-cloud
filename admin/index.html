@@ -7253,6 +7253,11 @@
 
     const rows = r.rows || [];
     d.rows = rows;
+    if (!rows.length && r.timeout) {
+      // 170만 행 실시간 원장이 바쁠 때 = '결과 없음'이 아니라 '잠시 지연'
+      $("#dbResults").innerHTML = '<div class="empty"><b>조회가 잠시 지연됐습니다</b><span>실시간 원장(발굴 리드)이 지금 적재·집계로 바쁩니다 — 잠시 후 [검색]을 다시 눌러 주세요.</span></div>';
+      return;
+    }
     if (!rows.length) {
       $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요. 실시간 원장은 170만 건이라 조건이 넓으면 조회가 늦어질 수 있습니다.</span></div>';
       return;
