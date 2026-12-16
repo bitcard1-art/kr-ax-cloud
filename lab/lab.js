@@ -17,6 +17,7 @@
 
   /* ───────────────────────── i18n ───────────────────────── */
   var EN = {
+    navTest: "Test spaces",
     navCatalog: "Solutions",
     navFlow: "3 steps",
     navSecurity: "Security",
@@ -44,6 +45,22 @@
     catH: "Two things you can prove here — sales and call center",
     catLead:
       "Same engine (PANC · PPR · TRACE), different inputs and outputs. Pick the side your company needs now. Neither solution sends anything or charges anything.",
+    tsKicker: "Package test spaces",
+    tsH: "🧪 Package test spaces (4 delivery packages)",
+    tsLead:
+      "The real consoles of the four delivery packages. A card opens it in a new window, and the screen talks to the suites on <b>api.aidodo.kr</b>. No install, no sign-in setup — demo accounts are inside each console.",
+    ts1H: "Sales AI",
+    ts1P: "5-axis sales · cost sheet · quote/contract · PPR approval gate",
+    ts2H: "Call center EDC",
+    ts2P: "Parallel survey and call collection · verified report · nothing is sent",
+    ts3H: "Customer service (CS)",
+    ts3P: "Ticket inbox · PPR exception approval · chat widget install",
+    ts4H: "AI BPO control",
+    ts4P: "Outsourced operations · AI+human dispatch · settlement · KAMF stores",
+    tsGo: "Open console →",
+    tsNew: "New",
+    tsNote:
+      "Sign-in for the CS and BPO consoles opens in the same screen as soon as their backends (<code>api.aidodo.kr/v1/cs-suite</code> · <code>/v1/bpo-suite</code>) are deployed. While a backend does not answer, the console only shows that state at the top.",
     flowKicker: "Testbed · 3 steps",
     flowH: "Three steps — configure, run, take it away",
     flowLead:

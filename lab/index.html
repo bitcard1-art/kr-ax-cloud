@@ -63,6 +63,7 @@
       </span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#testspace" data-i18n="navTest">테스트 공간</a>
       <a href="#catalog" data-i18n="navCatalog">솔루션</a>
       <a href="#lab" data-i18n="navFlow">3단계 실증</a>
       <a href="#security" data-i18n="navSecurity">보안·격리</a>
@@ -103,6 +104,44 @@
       <div class="lab-status-row"><span data-i18n="statusGuard">웹훅 보안</span><b data-i18n="statusGuardValue">SSRF 차단 · HTTPS 443</b></div>
       <div class="lab-status-row"><span data-i18n="statusKeep">테넌트 보관</span><b data-i18n="statusKeepValue">24시간 뒤 자동 삭제</b></div>
     </aside>
+  </div>
+</section>
+
+<!-- ============ 제품별 실증 · 테스트 공간 (4대 패키지) ============ -->
+<section class="lab-sec lab-testspace" id="testspace" aria-labelledby="testspaceTitle">
+  <div class="container">
+    <div class="lab-sec-head">
+      <p class="lab-kicker" data-i18n="tsKicker">Package test spaces</p>
+      <h2 id="testspaceTitle" data-i18n="tsH">🧪 제품별 실증 · 테스트 공간 (4대 패키지)</h2>
+      <p data-i18n="tsLead">납품 패키지 4종의 실제 콘솔입니다. 카드를 누르면 새 창에서 열리고, 화면은 <b>api.aidodo.kr</b> 의 스위트에 그대로 붙습니다. 설치도 로그인 준비도 필요 없습니다 — 시연 계정은 각 콘솔 안에 있습니다.</p>
+    </div>
+    <div class="ts-grid" id="testspaceGrid">
+      <a class="ts-card" href="https://cloud.aidodo.kr/sales/" target="_blank" rel="noopener">
+        <span class="ts-badges"><span class="ts-code">PRD-SALES-01</span></span>
+        <h3 data-i18n="ts1H">영업 AI</h3>
+        <p data-i18n="ts1P">영업 5축 · 원가표 · 견적/계약 · PPR 승인 게이트</p>
+        <span class="ts-go" data-i18n="tsGo">콘솔 열기 →</span>
+      </a>
+      <a class="ts-card" href="https://bpo.aidodo.kr/edc/" target="_blank" rel="noopener">
+        <span class="ts-badges"><span class="ts-code">PRD-EDC-01</span></span>
+        <h3 data-i18n="ts2H">콜센터 EDC</h3>
+        <p data-i18n="ts2P">설문·상담 병렬 수집 · 검증 리포트 · 실제 발신 없음</p>
+        <span class="ts-go" data-i18n="tsGo">콘솔 열기 →</span>
+      </a>
+      <a class="ts-card" href="https://cloud.aidodo.kr/cs/" target="_blank" rel="noopener">
+        <span class="ts-badges"><span class="ts-code">PRD-CS-01</span><span class="ts-new" data-i18n="tsNew">신규</span></span>
+        <h3 data-i18n="ts3H">고객센터 CS</h3>
+        <p data-i18n="ts3P">티켓 인박스 · PPR 예외 승인 · 상담 위젯 설치</p>
+        <span class="ts-go" data-i18n="tsGo">콘솔 열기 →</span>
+      </a>
+      <a class="ts-card" href="https://cloud.aidodo.kr/bpo/" target="_blank" rel="noopener">
+        <span class="ts-badges"><span class="ts-code">PRD-BPO-01</span><span class="ts-new" data-i18n="tsNew">신규</span></span>
+        <h3 data-i18n="ts4H">AI BPO 관제</h3>
+        <p data-i18n="ts4P">위탁 관제 · AI+사람 배정 · 정산 · KAMF 매장</p>
+        <span class="ts-go" data-i18n="tsGo">콘솔 열기 →</span>
+      </a>
+    </div>
+    <p class="ts-note" data-i18n="tsNote">CS · BPO 콘솔은 백엔드(<code>api.aidodo.kr/v1/cs-suite</code> · <code>/v1/bpo-suite</code>)가 배포되는 즉시 같은 화면에서 시연 로그인이 열립니다. 백엔드가 아직 응답하지 않으면 콘솔 상단에 그 상태만 표시됩니다.</p>
   </div>
 </section>
 
