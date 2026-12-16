@@ -19,7 +19,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
-    <link rel="stylesheet" href="./in_call.css?v=20261216a" />
+    <link rel="stylesheet" href="./in_call.css?v=20261216b" />
   </head>
   <body>
     <div class="app">
@@ -43,7 +43,7 @@
           <a href="#calls" data-nav="calls"><span class="dot-ico">☰</span> 수신 통화 내역</a>
           <a href="#routing" data-nav="routing"><span class="dot-ico">⇄</span> 의도분류 · IVR 라우팅</a>
           <a href="#rag" data-nav="rag"><span class="dot-ico">◫</span> 지식팩(RAG) · Barge-in</a>
-          <a href="#sim" data-nav="sim"><span class="dot-ico">☎</span> AI 응대 시뮬레이터</a>
+          <a href="#sim" data-nav="sim"><span class="dot-ico">🎙️</span> AI 음성 통화 · 시뮬레이터</a>
         </nav>
 
         <p class="nav-label">연결 콘솔</p>
@@ -86,7 +86,7 @@
               <p class="hero-lead">
                 수신 즉시 <b>실시간 의도 분류 · IVR 라우팅</b>으로 전담 AI 에이전트에 연결하고, 지식팩(RAG) 근거로 답합니다.
                 해결하지 못하거나 민원·환불이면 <b>Warm Handoff</b>·<b>PPR 예외 이관</b>으로 사람에게 넘기고, 통화 후 <b>구조화 요약</b>을 자동 기록합니다.
-                <span class="hero-scope">※ <b>인바운드 수신 전담</b> — 시민·고객·지자체 민원, 장애·AS 접수, 상하수도 ARS. 아웃바운드 발신은 <a href="/out_call/">/out_call/</a>에서 다룹니다.</span>
+                <span class="hero-scope">🎙️ <b>실제 마이크로 말하는 웹 AI 음성 통화</b>는 아래 <a href="#sim">AI 음성 통화</a>에서 바로 시작할 수 있습니다. ※ <b>인바운드 수신 전담</b> — 시민·고객·지자체 민원, 장애·AS 접수, 상하수도 ARS. 아웃바운드 발신은 <a href="/out_call/">/out_call/</a>에서 다룹니다.</span>
               </p>
               <div class="pattern-badges" aria-label="참고 오픈소스 인바운드 패턴">
                 <span class="pat"><b>오픈소스 패턴</b></span>
@@ -151,7 +151,7 @@
 
             <div class="callout">
               <b>인바운드 표준 4요소</b> — ① 의도 분류·IVR 라우팅 ② 지식팩(RAG)·Barge-in ③ Warm Handoff·자동 티켓/영업 연계 ④ 통화 후 구조화 요약(FCR·감정·긴급도·후속조치).
-              아래 「수신 통화 내역」에서 통화별 AI 요약·녹취 스크립트를 보고, 「AI 응대 시뮬레이터」에서 전화가 걸려온 상황을 직접 테스트할 수 있습니다.
+              아래 「수신 통화 내역」에서 통화별 AI 요약·녹취 스크립트를 보고, 「AI 음성 통화」에서 <b>실제 마이크로 AI 상담원과 통화</b>하거나 「시나리오 시뮬레이터」로 수신 상황을 재생해 볼 수 있습니다.
             </div>
           </section>
 
@@ -291,15 +291,125 @@
             </div>
           </section>
 
-          <!-- ══════════════ 5. AI 응대 시뮬레이터 ══════════════ -->
+          <!-- ══════════════ 5. AI 응대 — 웹 AI 음성 통화 + 시나리오 시뮬레이터 ══════════════ -->
           <section id="sim" class="sec">
             <div class="sec-head">
               <div>
-                <h2 class="sec-h">실시간 인바운드 AI 응대 시뮬레이터</h2>
-                <p class="sec-sub">전화가 걸려온 상황을 선택하거나 직접 입력해, AI 응대 → 판정(FCR / 이관 / PPR) → 구조화 요약까지 한 번에 봅니다.</p>
+                <h2 class="sec-h">실시간 AI 응대 — <em>웹 AI 음성 통화</em></h2>
+                <p class="sec-sub">
+                  마이크로 말하면 AI가 목소리로 답하고, 끼어들면 바로 멈추고, 통화가 끝나면 요약·CS 접수까지 이어집니다.
+                  마이크가 없는 곳에서도 <b>입력창으로 말하듯 테스트</b>할 수 있습니다.
+                </p>
+              </div>
+              <span class="count-chip" id="wcStateChip">통화 전</span>
+            </div>
+
+            <div class="sim-modes" role="tablist" aria-label="AI 응대 방식">
+              <button class="sim-mode active" type="button" role="tab" aria-selected="true" data-mode="webcall">
+                <span class="sm-ico" aria-hidden="true">🎙️</span>
+                <span class="sm-txt"><b>실제 마이크 음성 통화</b><small>Web AI Call — 말하면 AI가 목소리로 답합니다</small></span>
+                <span class="sm-flag">LIVE</span>
+              </button>
+              <button class="sim-mode" type="button" role="tab" aria-selected="false" data-mode="scenario">
+                <span class="sm-ico" aria-hidden="true">🎬</span>
+                <span class="sm-txt"><b>시나리오 시뮬레이터</b><small>6종 수신 상황 재생 — 라우팅·RAG·판정·요약</small></span>
+              </button>
+            </div>
+
+            <!-- ── 5-A. 웹 AI 음성 통화 (Web AI Call) ── -->
+            <div id="panelWebcall" class="wc-grid" data-wc-state="idle">
+              <div class="card wc-side">
+                <div class="card-head">
+                  <h3>통화 설정</h3>
+                  <span class="card-side">테넌트 <b id="wcTenant">krsys</b></span>
+                </div>
+                <div class="sim-row">
+                  <label class="fld">
+                    <span>발신번호 (가장)</span>
+                    <input id="wcNumber" type="text" placeholder="010-0000-0000" autocomplete="off" />
+                  </label>
+                  <label class="fld">
+                    <span>연락처 (CS 접수용)</span>
+                    <input id="wcContact" type="text" placeholder="전화 또는 이메일" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="wc-actions">
+                  <button class="btn btn-primary" type="button" id="wcStart">📞 AI 통화 시작</button>
+                  <button class="btn btn-outline" type="button" id="wcEnd" disabled>☎ 통화 종료</button>
+                  <button class="btn btn-outline" type="button" id="wcStop" disabled>🔇 AI 말 멈춤</button>
+                </div>
+                <label class="check">
+                  <input id="wcTts" type="checkbox" checked />
+                  <span>AI 목소리로 듣기 (브라우저 음성합성 · 한국어)</span>
+                </label>
+                <label class="check">
+                  <input id="wcAuto" type="checkbox" checked />
+                  <span>연속 듣기 — AI가 말을 마치면 자동으로 다시 듣기</span>
+                </label>
+                <ul class="kv-list wc-spec">
+                  <li><b>통화 모드</b><span>OpenAI Realtime(WebRTC)이 되면 실시간 양방향, 안 되면 브라우저 한국어 음성인식 + 지식팩 RAG(<code>voice-turn</code>) + 음성합성으로 <b>자동 전환</b>합니다.</span></li>
+                  <li><b>Barge-in</b><span>AI가 말하는 중에 끼어들면 재생을 즉시 멈추고 새 말부터 듣습니다.</span></li>
+                  <li><b>통화 후</b><span>구조화 요약 JSON · 통화 내역/KPI 즉시 반영 · 필요하면 CS 콘솔 접수(<code>CS-</code>번호).</span></li>
+                </ul>
+                <p class="sim-note">※ 시연 모드 — 실제 발신·과금 없음. 접수된 티켓에는 <b>[웹 AI 통화 시연]</b> 표기가 붙습니다.</p>
+              </div>
+
+              <div class="card wc-stage" aria-live="polite">
+                <div class="wc-bar">
+                  <span class="wc-dot" aria-hidden="true"></span>
+                  <div class="wc-bar-txt">
+                    <p class="wc-title" id="wcStatusTitle">대기 — 「📞 AI 통화 시작」을 누르면 연결됩니다</p>
+                    <p class="wc-sub" id="wcStatusSub">마이크 → AI 음성 답변 → 통화 후 요약 · CS 접수</p>
+                  </div>
+                  <div class="wc-badges">
+                    <span class="badge blue" id="wcModeBadge">연결 전</span>
+                    <span class="wc-timer" id="wcTimer">00:00</span>
+                  </div>
+                </div>
+
+                <div class="wc-wave" id="wcWave" aria-hidden="true"></div>
+
+                <ul class="turns wc-turns" id="wcTurns">
+                  <li class="turn system"><span class="who">안내</span><span class="txt">「📞 AI 통화 시작」을 누르면 마이크 권한을 요청하고 AI 상담원이 받습니다. 마이크가 없으면 아래 입력창으로 말하듯 입력하세요.</span></li>
+                </ul>
+                <p class="wc-interim" id="wcInterim" hidden></p>
+
+                <div class="wc-input-row">
+                  <input id="wcInput" type="text" placeholder="통화를 시작하면 여기에 말하듯 입력할 수 있습니다 (마이크 없이도 테스트)" autocomplete="off" disabled />
+                  <button class="btn btn-primary btn-sm" type="button" id="wcSend" disabled>보내기</button>
+                </div>
+                <p class="wc-hint">입력한 말에도 <b>AI가 목소리로 답합니다</b>. AI가 말하는 중에 입력하면 <b>Barge-in</b>으로 즉시 멈춥니다.</p>
+
+                <div class="wc-live" id="wcLive" hidden>
+                  <span class="wc-chip">의도 <b id="wcIntent">–</b></span>
+                  <span class="wc-chip">근거 <b id="wcRag">–</b></span>
+                  <span class="wc-chip">응답 <b id="wcSource">–</b></span>
+                </div>
+
+                <div class="wc-summary" id="wcSummary" hidden>
+                  <div class="verdict-head">
+                    <span class="badge" id="wcSumBadge">–</span>
+                    <span class="verdict-route" id="wcSumRoute">–</span>
+                  </div>
+                  <div class="verdict-grid">
+                    <div><span>의도</span><b id="wcSumIntent">–</b></div>
+                    <div><span>감정</span><b id="wcSumSentiment">–</b></div>
+                    <div><span>긴급도</span><b id="wcSumUrgency">–</b></div>
+                    <div><span>후속 조치</span><b id="wcSumFollow">–</b></div>
+                  </div>
+                  <div class="json-head">통화 후 구조화 요약 (Post-call Summary JSON)</div>
+                  <pre class="json-card" id="wcJson">{}</pre>
+                  <div class="wc-ticket">
+                    <button class="btn btn-primary" type="button" id="wcTicketBtn">CS 콘솔로 접수 보내기</button>
+                    <button class="btn btn-outline" type="button" id="wcAgain">다시 통화</button>
+                  </div>
+                  <p class="wc-ticket-out" id="wcTicketOut" hidden></p>
+                </div>
               </div>
             </div>
 
+            <!-- ── 5-B. 시나리오 시뮬레이터 (기존) ── -->
+            <div id="panelScenario" hidden>
             <div class="sim-grid">
               <div class="card sim-form">
                 <div class="card-head">
@@ -360,6 +470,7 @@
                 </div>
               </div>
             </div>
+            </div>
           </section>
 
           <!-- ══════════════ 6. 연결 콘솔 ══════════════ -->
@@ -415,6 +526,6 @@
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
 
-    <script src="./in_call.js?v=20261216a"></script>
+    <script src="./in_call.js?v=20261216b"></script>
   </body>
 </html>

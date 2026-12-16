@@ -77,6 +77,7 @@
   }
 
   var SOURCES = [
+    '웹 AI 음성 통화',
     '지자체 상하수도 ARS',
     '지자체 민원 콜센터',
     '대표번호 1544-7668',
@@ -1087,12 +1088,782 @@
       });
   }
 
+  /* ═══════════════════════ 웹 AI 음성 통화 (Web AI Call) ═══════════════════════
+   * 마이크로 말하면 AI가 목소리로 답하는 실시간 통화.
+   *   ① OpenAI Realtime(WebRTC) — ephemeral 세션이 오면 브라우저가 직접 양방향 음성 연결
+   *   ② 폴백 — 브라우저 Web Speech(ko-KR) 인식 + /v1/in-call/voice-turn(지식팩 RAG) + 음성합성
+   *   ③ 마이크가 없어도 입력창으로 같은 통화를 한다(같은 API·같은 목소리)
+   * 통화를 끝내면 /v1/in-call/complete 로 구조화 요약을 받아 통화 내역·KPI 에 즉시 반영하고,
+   * 필요하면 CS 콘솔 접수(CS-번호)까지 보낸다. 실제 발신·과금 없음(시연).
+   */
+  var WC_API = (function () {
+    var stored = '';
+    try { stored = localStorage.getItem('aidodo.in_call.api') || ''; } catch (e) { stored = ''; }
+    var fromQuery = (urlParams.get('api') || '').trim();
+    if (fromQuery) {
+      stored = fromQuery.replace(/\/+$/, '');
+      try { localStorage.setItem('aidodo.in_call.api', stored); } catch (e) {}
+    }
+    return (stored || 'https://api.aidodo.kr').replace(/\/+$/, '');
+  })();
+
+  var WC = {
+    running: false,
+    state: 'idle',
+    mode: null,
+    session: null,
+    history: [],
+    queue: [],
+    callId: null,
+    startMs: 0,
+    timerId: null,
+    rec: null,
+    listening: false,
+    speaking: false,
+    spokenText: '',
+    speakTimer: null,
+    pc: null,
+    dc: null,
+    micStream: null,
+    audioEl: null,
+    busy: false,
+    ttsOn: true,
+    autoListen: true,
+    summary: null,
+    recordId: null,
+    ticket: null,
+  };
+
+  var WC_STATE_TEXT = {
+    idle: ['대기 — 「📞 AI 통화 시작」을 누르면 연결됩니다', '마이크 → AI 음성 답변 → 통화 후 요약 · CS 접수'],
+  };
+
+  function wcEls() {
+    return {
+      stage: $('panelWebcall'),
+      title: $('wcStatusTitle'),
+      sub: $('wcStatusSub'),
+      chip: $('wcStateChip'),
+      badge: $('wcModeBadge'),
+      timer: $('wcTimer'),
+      turns: $('wcTurns'),
+      interim: $('wcInterim'),
+      input: $('wcInput'),
+      send: $('wcSend'),
+      start: $('wcStart'),
+      end: $('wcEnd'),
+      stop: $('wcStop'),
+      live: $('wcLive'),
+      summary: $('wcSummary'),
+    };
+  }
+
+  function wcSet(state, title, sub) {
+    var e = wcEls();
+    WC.state = state;
+    if (e.stage) e.stage.setAttribute('data-wc-state', state);
+    if (e.title && title) e.title.textContent = title;
+    if (e.sub && sub) e.sub.textContent = sub;
+    if (e.chip) {
+      e.chip.textContent = state === 'idle' ? '통화 전'
+        : state === 'connecting' ? '연결 중'
+        : state === 'listening' ? '듣는 중'
+        : state === 'thinking' ? 'AI 응답 생성'
+        : state === 'speaking' ? 'AI 말하는 중'
+        : state === 'ended' ? '통화 종료'
+        : state === 'error' ? '오류' : '통화 전';
+    }
+  }
+
+  function wcTurn(who, text) {
+    var e = wcEls();
+    if (!e.turns) return;
+    var li = document.createElement('li');
+    li.className = 'turn ' + (who || 'system');
+    var label = who === 'ai' ? 'AI' : who === 'caller' ? '고객' : who === 'agent' ? '상담원' : '시스템';
+    li.innerHTML = '<span class="who">' + esc(label) + '</span><span class="txt">' + esc(text) + '</span>';
+    e.turns.appendChild(li);
+    e.turns.scrollTop = e.turns.scrollHeight;
+  }
+
+  function wcWave() {
+    var box = $('wcWave');
+    if (!box || box.childNodes.length) return;
+    var html = '';
+    for (var i = 0; i < 34; i++) html += '<i></i>';
+    box.innerHTML = html;
+  }
+
+  /* ── 음성합성(브라우저 TTS) — 마이크 없이도 "목소리로 답하는 AI"를 만드는 부분 ── */
+  function wcPickVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    var voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+    if (!voices.length) return null;
+    var ko = voices.filter(function (v) { return /ko([-_]?KR)?$/i.test(v.lang) || /Korean/i.test(v.name); });
+    var pick = ko.filter(function (v) { return /female|여성|Yuna|SunHi|Google/i.test(v.name); })[0] || ko[0];
+    return pick || null;
+  }
+
+  function wcStopSpeaking(mark) {
+    WC.spokenText = '';
+    if (WC.speakTimer) { clearTimeout(WC.speakTimer); WC.speakTimer = null; }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    if (WC.speaking) {
+      WC.speaking = false;
+      if (mark && WC.running) wcTurn('system', 'Barge-in — 고객 발화 감지 → AI 발화 즉시 중단(재생된 문장까지만 문맥에 커밋)');
+    }
+  }
+
+  function wcSpeak(text) {
+    WC.spokenText = String(text || '');
+    if (!WC.ttsOn || !text || !('speechSynthesis' in window)) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text));
+      u.lang = 'ko-KR';
+      u.rate = 1.02;
+      u.pitch = 1;
+      var v = wcPickVoice();
+      if (v) u.voice = v;
+      u.onstart = function () {
+        WC.speaking = true;
+        if (WC.running) wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(Barge-in)');
+      };
+      u.onend = u.onerror = function () {
+        if (WC.speakTimer) { clearTimeout(WC.speakTimer); WC.speakTimer = null; }
+        WC.speaking = false;
+        if (WC.running) wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+      };
+      window.speechSynthesis.speak(u);
+      WC.speaking = true;
+      wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(Barge-in)');
+      // 음성 목록이 없거나 onend 가 오지 않는 환경(헤드리스 등)에서 상태가 멈추지 않게 안전장치.
+      WC.speakTimer = setTimeout(function () {
+        WC.speaking = false;
+        if (WC.running && WC.state === 'speaking') wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+      }, Math.min(30000, 1400 + String(text).length * 95));
+      return true;
+    } catch (e) {
+      WC.speaking = false;
+      return false;
+    }
+  }
+
+  /* ── 마이크 인식(Web Speech) ── */
+  function wcStartSpeech() {
+    WC.mode = 'webspeech';
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var e = wcEls();
+    if (e.badge) { e.badge.className = 'badge blue'; e.badge.textContent = 'Web Speech + voice-turn'; }
+    if (!SR) {
+      wcTurn('system', '이 브라우저는 실시간 음성인식을 지원하지 않습니다 — 입력창으로 통화합니다(AI 답변은 목소리로 들립니다).');
+      wcSet('listening', '🎙️ 직접 입력 모드', '마이크 인식 미지원 — 아래 입력창에 말하듯 입력하세요');
+      wcGreet();
+      return;
+    }
+    var rec = new SR();
+    rec.lang = 'ko-KR';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.onstart = function () {
+      WC.listening = true;
+      if (WC.running && !WC.busy) wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+    };
+    rec.onresult = function (ev) {
+      var finalText = '';
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) finalText += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      if (e.interim) {
+        e.interim.hidden = !interim;
+        e.interim.textContent = interim ? '“' + interim + '”' : '';
+      }
+      if (finalText.trim()) {
+        if (e.interim) { e.interim.hidden = true; e.interim.textContent = ''; }
+        wcSendTurn(finalText.trim(), 'voice');
+      }
+    };
+    rec.onerror = function (ev) {
+      WC.listening = false;
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        wcTurn('system', '마이크 권한이 거부되었습니다 — 입력창으로 통화를 이어갈 수 있어요.');
+        wcSet('listening', '🎙️ 직접 입력 모드', '마이크 권한 없음 — 아래 입력창으로 대화하세요');
+      } else if (ev.error !== 'no-speech' && ev.error !== 'aborted') {
+        wcTurn('system', '음성인식 오류(' + ev.error + ') — 입력창으로 계속할 수 있습니다.');
+      }
+    };
+    rec.onend = function () {
+      WC.listening = false;
+      if (WC.running && WC.autoListen && !WC.speaking && !WC.busy) {
+        try { rec.start(); } catch (err) {}
+      }
+    };
+    WC.rec = rec;
+    try { rec.start(); } catch (err) {}
+    wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+    wcGreet();
+  }
+
+  function wcGreet() {
+    var s = WC.session || {};
+    var greeting = s.greeting || '안녕하세요, 케이알시스 AIDODO 상담 AI입니다. 어떤 문제로 연락 주셨나요?';
+    wcTurn('ai', greeting);
+    WC.history.push({ role: 'ai', text: greeting });
+    wcSpeak(greeting);
+  }
+
+  /* ── OpenAI Realtime(WebRTC) — 세션이 오면 브라우저가 직접 양방향 음성 연결 ── */
+  function wcStartRealtime(session) {
+    return new Promise(function (resolve, reject) {
+      if (!session || !session.client_secret || !session.webrtc) { reject(new Error('no_secret')); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { reject(new Error('no_mic_api')); return; }
+      var e = wcEls();
+      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })
+        .then(function (stream) {
+          WC.micStream = stream;
+          var pc = new RTCPeerConnection();
+          WC.pc = pc;
+          var audioEl = new Audio();
+          audioEl.autoplay = true;
+          audioEl.setAttribute('playsinline', '');
+          WC.audioEl = audioEl;
+          pc.ontrack = function (ev) {
+            audioEl.srcObject = ev.streams[0];
+            audioEl.play && audioEl.play().catch(function () {});
+          };
+          stream.getTracks().forEach(function (t) { pc.addTrack(t, stream); });
+          var dc = pc.createDataChannel(session.webrtc.events_channel || 'oai-events');
+          WC.dc = dc;
+          dc.onmessage = function (ev) {
+            var msg = null;
+            try { msg = JSON.parse(ev.data); } catch (err) { return; }
+            if (!msg || !msg.type) return;
+            if (msg.type === 'response.audio_transcript.delta' && msg.delta) {
+              WC.spokenText += msg.delta;
+            } else if (msg.type === 'response.audio_transcript.done' && msg.transcript) {
+              wcTurn('ai', msg.transcript);
+              WC.history.push({ role: 'ai', text: msg.transcript });
+            } else if (msg.type === 'conversation.item.input_audio_transcription.completed' && msg.transcript) {
+              wcTurn('caller', msg.transcript);
+              WC.history.push({ role: 'caller', text: msg.transcript });
+            } else if (msg.type === 'input_audio_buffer.speech_started') {
+              WC.spokenText = '';
+              wcTurn('system', 'Barge-in — 고객 발화 감지 → AI 응답 즉시 중단');
+            } else if (msg.type === 'response.created') {
+              if (e.badge) { e.badge.className = 'badge ok'; e.badge.textContent = 'Realtime WebRTC'; }
+              wcSet('speaking', '🤖 AI가 말하는 중', '끼어들면 즉시 멈춥니다(Barge-in)');
+            } else if (msg.type === 'response.done') {
+              wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+            } else if (msg.type === 'error') {
+              wcTurn('system', 'Realtime 오류: ' + ((msg.error && msg.error.message) || 'unknown'));
+            }
+          };
+          pc.onconnectionstatechange = function () {
+            if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
+              if (WC.running && WC.mode === 'realtime') {
+                wcTurn('system', 'Realtime 연결이 끊겨 브라우저 음성인식 + voice-turn 으로 자동 전환합니다.');
+                try { pc.close(); } catch (err) {}
+                wcStartSpeech();
+              }
+            }
+          };
+          return pc.createOffer()
+            .then(function (offer) {
+              return pc.setLocalDescription(offer).then(function () { return offer; });
+            })
+            .then(function (offer) {
+              return fetch(session.webrtc.sdp_endpoint, {
+                method: 'POST',
+                headers: { Authorization: 'Bearer ' + session.client_secret, 'Content-Type': 'application/sdp' },
+                body: offer.sdp,
+              }).then(function (res) {
+                if (!res.ok) throw new Error('sdp_' + res.status);
+                return res.text();
+              });
+            })
+            .then(function (answer) {
+              return pc.setRemoteDescription({ type: 'answer', sdp: answer });
+            })
+            .then(function () {
+              WC.mode = 'realtime';
+              if (e.badge) { e.badge.className = 'badge ok'; e.badge.textContent = 'Realtime WebRTC'; }
+              wcTurn('system', 'OpenAI Realtime 세션 연결 — 마이크 음성이 양방향으로 오갑니다(서버 VAD · Barge-in).');
+              wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 실시간으로 듣고 있습니다');
+              resolve();
+            });
+        })
+        .catch(function (err) { reject(err); });
+    });
+  }
+
+  /* ── 턴 전송 — 음성·입력 공통. 폴백 모드의 심장 ── */
+  function wcSendTurn(text, via) {
+    text = String(text || '').trim();
+    if (!text || !WC.running) return;
+    if (WC.busy) {
+      WC.queue.push(text);
+      wcTurn('system', '말씀 대기 — 앞 답변이 끝나면 바로 이어서 답합니다');
+      return;
+    }
+    // AI가 말하는 중에 끼어들면 즉시 멈춘다(Barge-in). 방금 AI가 한 말을 마이크가 되받은 경우는 버린다.
+    if (WC.speaking) {
+      if (WC.spokenText && wcSimilar(text, WC.spokenText) > 0.6) return;
+      wcStopSpeaking(true);
+    }
+    wcTurn('caller', text);
+    WC.history.push({ role: 'caller', text: text });
+    WC.busy = true;
+    wcSet('thinking', '… AI가 답을 만드는 중', '지식팩에서 근거를 찾고 통화할 말로 정리합니다');
+
+    var body = {
+      tenant: tenant,
+      call_id: WC.callId,
+      history: WC.history.slice(0, -1).slice(-14),
+      user_text: text,
+    };
+    fetch(WC_API + '/v1/in-call/voice-turn', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+      .then(function (res) {
+        return res.json().then(function (j) { return { status: res.status, body: j }; }).catch(function () { return { status: res.status, body: null }; });
+      })
+      .then(function (out) {
+        WC.busy = false;
+        if (!out.body || out.body.ok === false) throw new Error((out.body && out.body.error) || ('HTTP ' + out.status));
+        var b = out.body;
+        WC.history.push({ role: 'ai', text: b.reply });
+        wcTurn('ai', b.reply);
+        wcMeta(b);
+        if (via === 'voice') wcSpeak(b.reply);
+        else if (!wcSpeak(b.reply)) wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+        if (WC.queue.length) wcSendTurn(WC.queue.shift(), 'queue');
+      })
+      .catch(function (err) {
+        WC.busy = false;
+        wcTurn('system', 'AI 응답 실패(' + (err && err.message ? err.message : 'network') + ') — 다시 말씀해 주시거나 입력창으로 보내 주세요.');
+        wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+        if (WC.queue.length) wcSendTurn(WC.queue.shift(), 'queue');
+      });
+  }
+
+  function wcMeta(b) {
+    var e = wcEls();
+    if (e.live) e.live.hidden = false;
+    if ($('wcIntent')) $('wcIntent').textContent = b.intent + (b.confidence ? ' ' + Math.round(b.confidence * 100) + '%' : '');
+    if ($('wcRag')) $('wcRag').textContent = (b.rag && b.rag.length) ? b.rag[0].doc + ' ' + b.rag[0].section : '근거 없음(되묻기)';
+    if ($('wcSource')) $('wcSource').textContent = (b.source === 'gemini' ? 'Gemini' : '규칙 폴백') + (b.elapsed_ms ? ' ' + b.elapsed_ms + 'ms' : '');
+  }
+
+  function wcSimilar(a, b) {
+    var x = String(a || '').replace(/\s+/g, '');
+    var y = String(b || '').replace(/\s+/g, '');
+    if (!x || !y) return 0;
+    var grams = {};
+    for (var i = 0; i < x.length - 1; i++) {
+      var g = x.slice(i, i + 2);
+      grams[g] = (grams[g] || 0) + 1;
+    }
+    var hit = 0;
+    for (var j = 0; j < y.length - 1; j++) {
+      var h = y.slice(j, j + 2);
+      if (grams[h]) { hit++; grams[h]--; }
+    }
+    return (2 * hit) / Math.max(1, x.length + y.length - 2);
+  }
+
+  function wcTimerStart() {
+    WC.startMs = Date.now();
+    if (WC.timerId) clearInterval(WC.timerId);
+    WC.timerId = setInterval(function () {
+      var sec = Math.round((Date.now() - WC.startMs) / 1000);
+      if ($('wcTimer')) $('wcTimer').textContent = fmtDur(sec);
+      var chip = $('wcStateChip');
+      if (chip && WC.running) chip.textContent = '통화 중 ' + fmtDur(sec);
+    }, 500);
+  }
+  function wcTimerStop() {
+    if (WC.timerId) clearInterval(WC.timerId);
+    WC.timerId = null;
+  }
+
+  function wcResetStage() {
+    var e = wcEls();
+    if (e.turns) e.turns.innerHTML = '';
+    if (e.interim) { e.interim.hidden = true; e.interim.textContent = ''; }
+    if (e.summary) e.summary.hidden = true;
+    if (e.live) e.live.hidden = true;
+    if (e.timer) e.timer.textContent = '00:00';
+    var out = $('wcTicketOut');
+    if (out) { out.hidden = true; out.textContent = ''; out.className = 'wc-ticket-out'; }
+    var btn = $('wcTicketBtn');
+    if (btn) { btn.disabled = false; btn.hidden = false; }
+  }
+
+  /* ── 통화 시작 ── */
+  function wcStart() {
+    if (WC.running) return;
+    wcResetStage();
+    wcWave();
+    WC.running = true;
+    WC.busy = false;
+    WC.queue = [];
+    WC.history = [];
+    WC.summary = null;
+    WC.recordId = null;
+    WC.ticket = null;
+    WC.ttsOn = $('wcTts') ? $('wcTts').checked : true;
+    WC.autoListen = $('wcAuto') ? $('wcAuto').checked : true;
+    WC.callId = 'WC-' + Date.now().toString(36).toUpperCase();
+    WC.mode = null;
+    var number = ($('wcNumber').value || '').trim();
+    wcTimerStart();
+    $('wcStart').disabled = true;
+    $('wcEnd').disabled = false;
+    $('wcStop').disabled = false;
+    $('wcInput').disabled = false;
+    $('wcSend').disabled = false;
+    try { $('wcInput').focus(); } catch (err) {}
+    wcSet('connecting', '☎ 연결 중…', 'AI 상담 세션을 여는 중입니다(OpenAI Realtime 우선, 안 되면 자동 폴백)');
+    wcTurn('system', '수신 — 웹 AI 음성 통화 · 발신번호 ' + (number || '미입력') + ' · 통화 ID ' + WC.callId);
+
+    fetch(WC_API + '/v1/in-call/realtime-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ tenant: tenant, locale: 'ko-KR' }),
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (s) {
+        WC.session = s || {};
+        if (s && s.mode === 'realtime') {
+          return wcStartRealtime(s).catch(function (err) {
+            wcTurn('system', 'Realtime 연결 실패(' + (err && err.message) + ') → 브라우저 음성인식 + voice-turn 으로 자동 전환(Barge-in 유지)');
+            wcStartSpeech();
+          });
+        }
+        wcTurn('system', 'Realtime 세션 없음(' + ((s && s.reason) || 'fallback') + ') → 브라우저 한국어 음성인식 + 지식팩 RAG(voice-turn) + 음성합성으로 통화합니다.');
+        wcStartSpeech();
+      })
+      .catch(function (err) {
+        wcTurn('system', 'API 응답 없음(' + (err && err.message ? err.message : 'network') + ') — ' + WC_API + ' 연결을 확인해 주세요.');
+        wcSet('error', '연결 실패 — API 응답 없음', '네트워크·API 상태를 확인한 뒤 「다시 통화」로 시도해 주세요');
+        $('wcStart').disabled = false;
+        $('wcEnd').disabled = true;
+        $('wcStop').disabled = true;
+        $('wcInput').disabled = true;
+        $('wcSend').disabled = true;
+        WC.running = false;
+        wcTimerStop();
+      });
+  }
+
+  /* ── 통화 종료 → 요약 → 통화 내역 반영 ── */
+  function wcEnd() {
+    if (!WC.running) return;
+    WC.running = false;
+    var dur = Math.max(1, Math.round((Date.now() - WC.startMs) / 1000));
+    wcTimerStop();
+    wcStopSpeaking(false);
+    if (WC.rec) { try { WC.rec.onend = null; WC.rec.stop(); } catch (e) {} }
+    if (WC.dc) { try { WC.dc.close(); } catch (e) {} }
+    if (WC.pc) { try { WC.pc.close(); } catch (e) {} }
+    if (WC.micStream) { try { WC.micStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} }
+    if (WC.audioEl) { try { WC.audioEl.srcObject = null; } catch (e) {} }
+    WC.busy = false;
+    WC.queue = [];
+    $('wcStart').disabled = true;
+    $('wcEnd').disabled = true;
+    $('wcStop').disabled = true;
+    $('wcInput').disabled = true;
+    $('wcSend').disabled = true;
+    wcSet('ended', '통화 종료 — 요약을 만드는 중', '의도·근거·후속조치를 정리해 통화 내역에 기록합니다');
+    $('wcTimer').textContent = fmtDur(dur);
+
+    var startedAt = new Date(WC.startMs).toISOString();
+    var number = ($('wcNumber').value || '').trim();
+    var contact = ($('wcContact').value || '').trim();
+
+    fetch(WC_API + '/v1/in-call/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tenant: tenant,
+        call_id: WC.callId,
+        started_at: startedAt,
+        ended_at: new Date().toISOString(),
+        duration_sec: dur,
+        number: number,
+        contact: contact,
+        source: '웹 AI 음성 통화',
+        history: WC.history,
+      }),
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (payload) {
+        if (!payload || !payload.summary) throw new Error('no_summary');
+        wcApplySummary(payload.summary, payload, dur);
+      })
+      .catch(function (err) {
+        var local = wcLocalSummary(dur);
+        wcTurn('system', '요약 API 실패(' + (err && err.message ? err.message : 'network') + ') — 브라우저에서 만든 요약으로 통화 내역에 기록합니다.');
+        wcApplySummary(local, { summary: local, intake: { recommended: false }, cs: { state: 'unavailable' } }, dur);
+      });
+  }
+
+  function wcLocalSummary(dur) {
+    var callerText = WC.history.filter(function (h) { return h.role === 'caller'; }).map(function (h) { return h.text; }).join(' ');
+    var aiText = WC.history.filter(function (h) { return h.role === 'ai'; }).map(function (h) { return h.text; });
+    var cls = classifyIntent(callerText || aiText.join(' '));
+    return {
+      call_id: WC.callId,
+      received_at: new Date(WC.startMs).toISOString(),
+      duration_sec: dur,
+      source: '웹 AI 음성 통화',
+      intent: cls.intent,
+      category: '기타 문의',
+      sentiment: '중립',
+      urgency: '보통',
+      summary: (callerText ? '고객: ' + callerText.slice(0, 160) : '고객 발화 없음') + (aiText.length ? ' → AI 안내: ' + aiText[aiText.length - 1].slice(0, 120) : ''),
+      next_action: '담당자 확인 후 회신',
+      needs_ticket: false,
+      ppr: false,
+      rag: [],
+      turns: WC.history.length,
+      demo: true,
+      demo_note: 'API 응답 없이 브라우저에서 만든 요약(시연)',
+    };
+  }
+
+  function wcResultOf(summary) {
+    if (summary.ppr) return 'PPR';
+    if (summary.needs_ticket) return 'TICKET';
+    return 'FCR';
+  }
+
+  function wcApplySummary(summary, payload, dur) {
+    WC.summary = summary;
+    var result = wcResultOf(summary);
+    var meta = RESULT_META[result] || { label: result, cls: 'muted' };
+    var badge = $('wcSumBadge');
+    if (badge) { badge.className = 'badge ' + meta.cls; badge.textContent = meta.label; }
+    var route = summary.needs_ticket
+      ? (summary.ppr ? '라우팅: PPR 예외 이관 · 담당자 승인 대기' : '라우팅: CS 접수 → 담당자 처리(영업 견적 초안 연계)')
+      : '라우팅: AI 자동 해결(FCR)';
+    if ($('wcSumRoute')) $('wcSumRoute').textContent = route;
+    if ($('wcSumIntent')) $('wcSumIntent').textContent = summary.intent || '–';
+    if ($('wcSumSentiment')) $('wcSumSentiment').textContent = summary.sentiment || '–';
+    if ($('wcSumUrgency')) $('wcSumUrgency').textContent = summary.urgency || '–';
+    if ($('wcSumFollow')) $('wcSumFollow').textContent = summary.next_action || summary.followup || '–';
+    if ($('wcJson')) $('wcJson').textContent = JSON.stringify(summary, null, 2);
+    if ($('wcSummary')) $('wcSummary').hidden = false;
+
+    var cs = (payload && payload.cs) || {};
+    var intake = (payload && payload.intake) || {};
+    var btn = $('wcTicketBtn');
+    var out = $('wcTicketOut');
+    if (btn) {
+      if (!intake.recommended) {
+        btn.disabled = false;
+        btn.textContent = 'CS 콘솔로 접수 보내기(강제)';
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'CS 콘솔로 접수 보내기';
+      }
+    }
+    if (out && cs.detail) {
+      out.hidden = false;
+      out.className = 'wc-ticket-out warn';
+      out.textContent = intake.recommended
+        ? '접수가 필요한 통화입니다 — 연락처를 넣고 「CS 콘솔로 접수 보내기」를 누르면 접수번호(CS-…)가 발급됩니다.'
+        : 'AI 자동 해결로 판정된 통화입니다 — 필요하면 「강제 접수」로 CS 콘솔에 남길 수 있습니다.';
+    }
+
+    wcSet('ended', '통화 종료 — ' + meta.label, '요약이 통화 내역·KPI에 반영되었습니다. 필요하면 CS 콘솔로 접수하세요.');
+    wcAddRecord(summary, dur, result, route);
+  }
+
+  function wcAddRecord(summary, dur, result, route) {
+    var now = new Date();
+    var dateKey = '' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
+    state.seq += 1;
+    var id = 'IN-' + dateKey + '-' + String(state.seq).padStart(4, '0');
+    var number = ($('wcNumber').value || '').trim() || '웹 통화';
+    var callerFirst = (WC.history.filter(function (h) { return h.role === 'caller'; })[0] || {}).text || '';
+    var record = {
+      id: id,
+      time: nowTime(),
+      source: '웹 AI 음성 통화',
+      number: number,
+      caller: ($('wcContact').value || '').trim() || '웹 통화 고객(시연)',
+      intent: summary.intent || '일반 문의',
+      route: route.replace(/^라우팅:\s*/, ''),
+      result: result,
+      sentiment: summary.sentiment || '중립',
+      urgency: summary.urgency || '보통',
+      duration: dur,
+      callerLine: callerFirst,
+      summary: summary.summary || '',
+      followup: summary.next_action || summary.followup || '',
+      ticket: summary.ticket || '',
+      rag: summary.rag || [],
+      transcript: WC.history.map(function (h) { return { who: h.role, text: h.text }; }),
+      webcall: true,
+      summaryJson: summary,
+    };
+    state.calls.unshift(record);
+    WC.recordId = id;
+    renderKpis();
+    renderDists();
+    renderTable();
+  }
+
+  /* ── CS 콘솔 접수 ── */
+  function wcSendTicket(force) {
+    if (!WC.summary) return;
+    var btn = $('wcTicketBtn');
+    var out = $('wcTicketOut');
+    var contact = ($('wcContact').value || '').trim();
+    if (!contact) {
+      if (out) {
+        out.hidden = false;
+        out.className = 'wc-ticket-out warn';
+        out.textContent = '연락처(전화 또는 이메일)를 입력하면 CS 접수번호(CS-…)가 발급됩니다 — 왼쪽 「연락처 (CS 접수용)」 칸에 적어 주세요.';
+      }
+      try { $('wcContact').focus(); } catch (e) {}
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = '접수 중…'; }
+    fetch(WC_API + '/v1/in-call/complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tenant: tenant,
+        call_id: WC.callId,
+        duration_sec: (WC.summary && WC.summary.duration_sec) || 0,
+        number: ($('wcNumber').value || '').trim(),
+        contact: contact,
+        customer_name: contact,
+        source: '웹 AI 음성 통화',
+        history: WC.history,
+        create_ticket: true,
+        force_ticket: force === true,
+      }),
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (payload) {
+        var ticket = payload && payload.ticket;
+        var cs = (payload && payload.cs) || {};
+        if (ticket && ticket.receipt_no) {
+          WC.ticket = ticket;
+          if (btn) { btn.disabled = true; btn.textContent = '접수 완료'; }
+          if (out) {
+            out.hidden = false;
+            out.className = 'wc-ticket-out';
+            out.innerHTML = '✅ CS 콘솔에 접수되었습니다 — 접수번호 <b>' + esc(ticket.receipt_no) + '</b>' +
+              (ticket.needs_owner_approval ? ' · <b>PPR 담당자 승인 대기</b>' : '') +
+              ' · <a href="' + esc(ticket.console || ('/cs/?tenant=' + encodeURIComponent(tenant))) + '" target="_blank" rel="noopener">CS 콘솔에서 보기 ↗</a>';
+          }
+          var rec = state.calls.filter(function (c) { return c.id === WC.recordId; })[0];
+          if (rec) { rec.ticket = ticket.receipt_no; }
+          if (WC.summary) {
+            WC.summary.ticket = ticket.receipt_no;
+            if ($('wcJson')) $('wcJson').textContent = JSON.stringify(WC.summary, null, 2);
+          }
+          renderTable();
+        } else {
+          if (btn) { btn.disabled = false; btn.textContent = 'CS 콘솔로 접수 보내기'; }
+          if (out) {
+            out.hidden = false;
+            out.className = 'wc-ticket-out warn';
+            var reason = cs.detail || (cs.state === 'no_contact' ? '연락처가 필요합니다.' : cs.state === 'not_configured' ? 'CS 콘솔이 연결되지 않았습니다.' : '접수가 만들어지지 않았습니다.');
+            out.textContent = '접수되지 않음(' + (cs.state || 'unknown') + ') — ' + reason;
+          }
+        }
+      })
+      .catch(function (err) {
+        if (btn) { btn.disabled = false; btn.textContent = 'CS 콘솔로 접수 보내기'; }
+        if (out) {
+          out.hidden = false;
+          out.className = 'wc-ticket-out warn';
+          out.textContent = '접수 요청 실패(' + (err && err.message ? err.message : 'network') + ') — 잠시 후 다시 시도해 주세요.';
+        }
+      });
+  }
+
+  /* ── 모드 탭 · 부트 ── */
+  function wcSetMode(mode) {
+    var isCall = mode === 'webcall';
+    var tabs = document.querySelectorAll('.sim-mode');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-mode') === mode;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if ($('panelWebcall')) $('panelWebcall').hidden = !isCall;
+    if ($('panelScenario')) $('panelScenario').hidden = isCall;
+  }
+
+  function initWebCall() {
+    wcWave();
+    var tabs = document.querySelectorAll('.sim-mode');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function () { wcSetMode(this.getAttribute('data-mode')); });
+    }
+    $('wcStart').addEventListener('click', wcStart);
+    $('wcEnd').addEventListener('click', wcEnd);
+    $('wcStop').addEventListener('click', function () {
+      wcStopSpeaking(true);
+      if (WC.running) wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+    });
+    $('wcSend').addEventListener('click', function () {
+      var v = $('wcInput').value;
+      $('wcInput').value = '';
+      wcSendTurn(v, 'text');
+    });
+    $('wcInput').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        var v = $('wcInput').value;
+        $('wcInput').value = '';
+        wcSendTurn(v, 'text');
+      }
+    });
+    $('wcAgain').addEventListener('click', function () {
+      wcResetStage();
+      $('wcStart').disabled = false;
+      $('wcEnd').disabled = true;
+      $('wcStop').disabled = true;
+      $('wcInput').disabled = true;
+      $('wcSend').disabled = true;
+      $('wcTimer').textContent = '00:00';
+      wcSet('idle', '대기 — 「📞 AI 통화 시작」을 누르면 연결됩니다', '마이크 → AI 음성 답변 → 통화 후 요약 · CS 접수');
+      if ($('wcModeBadge')) { $('wcModeBadge').className = 'badge blue'; $('wcModeBadge').textContent = '연결 전'; }
+      wcWave();
+    });
+    $('wcTicketBtn').addEventListener('click', function () { wcSendTicket($('wcTicketBtn').textContent.indexOf('강제') >= 0); });
+    $('wcTts').addEventListener('change', function () {
+      WC.ttsOn = this.checked;
+      if (!this.checked) wcStopSpeaking(false);
+    });
+    $('wcAuto').addEventListener('change', function () { WC.autoListen = this.checked; });
+    $('wcTenant').textContent = tenant;
+    $('tenantSelect').addEventListener('change', function () { $('wcTenant').textContent = tenant; });
+    // 음성 목록은 비동기로 채워진다 — 미리 한 번 불러 둔다.
+    try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
+  }
+
   /* ───────────────────────── 부트 ───────────────────────── */
   renderTenant();
   initFilters();
   renderRag();
   renderIntentRoutes();
   initSimForm();
+  initWebCall();
   initScrollSpy();
   initApiPill();
   renderKpis();

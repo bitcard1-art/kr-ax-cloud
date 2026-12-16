@@ -379,3 +379,100 @@ p { margin: 0; }
   .td-sum { max-width: 190px; min-width: 130px; }
   .tenant-fld span { display: none; }
 }
+
+/* ═════════════ 웹 AI 음성 통화 (Web AI Call) ═════════════ */
+.sim-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.sim-mode {
+  display: flex; align-items: center; gap: 10px; text-align: left; min-width: 0;
+  padding: 11px 13px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--text-default); cursor: pointer;
+  box-shadow: var(--shadow); transition: border-color .15s, background .15s, transform .15s;
+}
+.sim-mode:hover { border-color: var(--border-strong); }
+.sim-mode .sm-ico { font-size: 18px; line-height: 1; flex: none; }
+.sim-mode .sm-txt { display: flex; flex-direction: column; min-width: 0; }
+.sim-mode .sm-txt b { font-size: 13px; font-weight: 800; color: var(--text); }
+.sim-mode .sm-txt small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.sim-mode .sm-flag {
+  margin-left: auto; flex: none; font-size: 9.5px; font-weight: 900; letter-spacing: .06em;
+  padding: 2px 7px; border-radius: 999px; background: var(--danger-bg); color: var(--danger);
+}
+.sim-mode.active { border-color: var(--primary); background: #f5f9ff; box-shadow: 0 0 0 3px var(--primary-soft); }
+.sim-mode.active .sm-txt b { color: var(--primary-ink); }
+
+.wc-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.wc-side { display: flex; flex-direction: column; gap: 10px; }
+.wc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.wc-actions .btn { flex: 1 1 auto; }
+.wc-spec { margin-top: 2px; }
+.wc-stage { display: flex; flex-direction: column; gap: 10px; min-height: 420px; }
+
+.wc-bar { display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); padding: 10px 12px; }
+.wc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; }
+.wc-bar-txt { min-width: 0; flex: 1 1 auto; }
+.wc-title { font-size: 13px; font-weight: 800; color: var(--text); }
+.wc-sub { font-size: 11.5px; color: var(--muted); }
+.wc-badges { display: flex; align-items: center; gap: 6px; flex: none; }
+.wc-timer { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+
+/* 상태별 색 — 연결/듣는 중/AI 말하는 중 */
+.wc-grid[data-wc-state='connecting'] .wc-dot { background: var(--warning); animation: wcpulse 1s ease-in-out infinite; }
+.wc-grid[data-wc-state='listening'] .wc-dot { background: var(--success); animation: wcpulse 1.4s ease-in-out infinite; }
+.wc-grid[data-wc-state='thinking'] .wc-dot { background: var(--info); animation: wcpulse .8s ease-in-out infinite; }
+.wc-grid[data-wc-state='speaking'] .wc-dot { background: var(--primary); animation: wcpulse .6s ease-in-out infinite; }
+.wc-grid[data-wc-state='ended'] .wc-dot { background: var(--muted); }
+.wc-grid[data-wc-state='error'] .wc-dot { background: var(--danger); }
+
+/* 파형 — 듣는 중(초록) / 말하는 중(파랑)에만 움직인다 */
+.wc-wave { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 46px; padding: 4px 6px; border-radius: 10px; background: var(--surface-alt); }
+.wc-wave i { display: block; width: 4px; height: 6px; border-radius: 2px; background: var(--border-strong); transition: height .12s linear; }
+.wc-grid[data-wc-state='listening'] .wc-wave i { background: #34d399; animation: wcwave 1.1s ease-in-out infinite; }
+.wc-grid[data-wc-state='speaking'] .wc-wave i { background: #60a5fa; animation: wcwave .8s ease-in-out infinite; }
+.wc-grid[data-wc-state='thinking'] .wc-wave i { background: #67e8f9; animation: wcwave 1.6s ease-in-out infinite; }
+.wc-grid[data-wc-state='listening'] .wc-wave i:nth-child(3n),
+.wc-grid[data-wc-state='speaking'] .wc-wave i:nth-child(3n) { animation-delay: -.35s; }
+.wc-grid[data-wc-state='listening'] .wc-wave i:nth-child(4n),
+.wc-grid[data-wc-state='speaking'] .wc-wave i:nth-child(4n) { animation-delay: -.7s; }
+.wc-grid[data-wc-state='listening'] .wc-wave i:nth-child(5n),
+.wc-grid[data-wc-state='speaking'] .wc-wave i:nth-child(5n) { animation-delay: -.5s; }
+
+.wc-turns { max-height: 300px; overflow-y: auto; padding-right: 2px; }
+.wc-interim { font-size: 12px; color: var(--muted); background: var(--surface-alt); border-radius: 8px; padding: 5px 10px; }
+.wc-input-row { display: flex; gap: 8px; align-items: center; }
+.wc-input-row input { flex: 1 1 auto; min-width: 0; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 9px; font-size: 13px; background: #fff; color: var(--text); }
+.wc-input-row input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.wc-input-row input:disabled { background: var(--surface-alt); color: var(--faint); }
+.wc-hint { font-size: 11.5px; color: var(--muted); }
+.wc-hint b { color: var(--text-default); }
+
+.wc-live { display: flex; flex-wrap: wrap; gap: 6px; }
+.wc-chip { font-size: 11px; color: var(--muted); background: var(--surface-alt); border-radius: 999px; padding: 3px 9px; }
+.wc-chip b { color: var(--text); font-weight: 800; }
+
+.wc-summary { border-top: 1px dashed var(--border-strong); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.wc-ticket { display: flex; flex-wrap: wrap; gap: 8px; }
+.wc-ticket-out { font-size: 12px; color: var(--text-default); background: var(--success-bg); border-radius: 8px; padding: 8px 10px; }
+.wc-ticket-out.warn { background: var(--warning-bg); }
+.wc-ticket-out a { font-weight: 800; }
+
+@keyframes wcwave { 0%, 100% { height: 7px; opacity: .75; } 50% { height: 30px; opacity: 1; } }
+@keyframes wcpulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.82); } }
+
+@media (max-width: 1100px) {
+  .wc-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .sim-modes { grid-template-columns: 1fr; }
+  .wc-turns { max-height: 260px; }
+  .wc-badges { flex-direction: column; align-items: flex-end; gap: 3px; }
+}
+@media (max-width: 520px) {
+  .wc-bar { flex-wrap: wrap; }
+  .wc-input-row { flex-direction: column; align-items: stretch; }
+  .wc-input-row .btn { width: 100%; }
+  .wc-ticket .btn { width: 100%; }
+  .wc-wave { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc-wave i, .wc-dot { animation: none !important; }
+}
