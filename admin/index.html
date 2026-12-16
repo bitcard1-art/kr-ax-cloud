@@ -444,9 +444,21 @@
   }
 
   /* ── 📊 통합 DB 활용 ────────────────────────────── */
-  .db-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .db-stats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
   .db-stats .stat .v{font-size:22px}
   .db-stats .stat .s{line-height:1.45}
+  /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
+  .live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 13px;
+    border:1px solid #d6e4fb;border-radius:11px;background:linear-gradient(180deg,#f5f9ff,#eef5ff);
+    font-size:12px;color:#34506f;line-height:1.45}
+  .live-bar .lb-dot{width:8px;height:8px;border-radius:50%;background:#18a058;flex:none;
+    box-shadow:0 0 0 3px rgba(24,160,88,.16);animation:lbPulse 2.4s ease-in-out infinite}
+  .live-bar b{color:#163a66;font-weight:800;font-size:12px}
+  .live-bar .lb-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .live-bar .lb-item strong{color:#1450a0;font-weight:750}
+  .live-bar .lb-spacer{flex:1 1 8px}
+  @keyframes lbPulse{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion:reduce){.live-bar .lb-dot{animation:none}}
   .db-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
   .db-field{display:flex;flex-direction:column;gap:4px;min-width:0}
   .db-field>span{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
@@ -1046,6 +1058,15 @@
 
     <main class="content">
       <div id="alertBox" class="alert" role="status"></div>
+      <!-- 실시간 자동 갱신 바 — 20초마다 열린 탭을 조용히 다시 읽는다 -->
+      <div id="liveBar" class="live-bar" role="status" aria-live="polite">
+        <span class="lb-dot" aria-hidden="true"></span><b>실시간 자동 갱신</b>
+        <span class="lb-item" id="liveUpdated">마지막 갱신 —</span>
+        <span class="lb-item" id="liveWorkers">가동 워커 확인 중…</span>
+        <span class="lb-item" id="liveDelta">증감 —</span>
+        <span class="lb-spacer"></span>
+        <span class="lb-item" id="liveTotals">발굴 — · 매장 —</span>
+      </div>
 
       <!-- 1. 통합 대시보드 -->
       <section id="view-overview">
@@ -1638,6 +1659,16 @@
             <div class="v" id="dbInqTotal">—</div>
             <div class="s" id="dbInqSub">유효 —</div>
           </div>
+          <div class="stat blue">
+            <div class="k">발굴 리드 <span class="tiny muted" style="font-weight:700">실시간</span></div>
+            <div class="v" id="dbMinedTotal">—</div>
+            <div class="s" id="dbMinedSub">mined_leads · 오늘 —</div>
+          </div>
+          <div class="stat green">
+            <div class="k">수집 매장 <span class="tiny muted" style="font-weight:700">실시간</span></div>
+            <div class="v" id="dbStoresTotal">—</div>
+            <div class="s" id="dbStoresSub">Overture — · Google —</div>
+          </div>
         </div>
 
         <div class="panel">
@@ -1655,6 +1686,8 @@
                   <option value="kr_companies">국내 기업</option>
                   <option value="kotra_buyers">KOTRA 바이어</option>
                   <option value="kotra_inquiries">수입 인콰이어리</option>
+                  <option value="mined_leads">발굴 리드 · 실시간 (mined_leads)</option>
+                  <option value="kamf_stores">수집 매장 · 실시간 (KAMF 해외 매장 DB)</option>
                 </select>
               </label>
               <label class="db-field">
@@ -1705,7 +1738,7 @@
       <section id="view-mining" class="hidden">
         <div class="page-head">
           <div>
-            <h2>⛏️ 24시 데이터 발굴 에이전트<span class="wk-tag">캐미 · KAMI 12</span></h2>
+            <h2>⛏️ 24시 데이터 발굴 에이전트<span class="wk-tag">캐미 · 다중 워커</span></h2>
             <p>서버 안의 Gemini 에이전트가 24시간 쉬지 않고 전 세계 <b>소상공인 · 중소기업 · 공공기관</b> 리드를 발굴합니다. 상호·이메일·SNS 는 <b>실제로 열어 본 홈페이지·Google Places</b> 에서만 가져오고, 모델이 만들어 낸 값은 넣지 않습니다. 아래 수치는 전부 실서버 원장(<code class="mono">mined_leads</code> · <code class="mono">mining_runs</code>)에서 온 값입니다.</p>
           </div>
           <div class="spacer"></div>
@@ -1761,7 +1794,7 @@
             <span class="tiny muted" id="mgWorkerMeta">—</span>
           </div>
           <div class="panel-body">
-            <p class="mg-note">발굴 워커 <b>캐미 12기</b>가 소상공인 · 중소기업 · 공공기관 3트랙에 4기씩 나눠 동시에 돕니다(워커 수 조절 가능). 각 워커는 서로 다른 국가·도시·업종을 겹치지 않게 집어 발굴합니다.</p>
+            <p class="mg-note">발굴 워커 <b>캐미 다중 워커 풀</b>이 소상공인 · 중소기업 · 공공기관 3트랙에 고르게 나눠 동시에 돕니다(기본 16기 · 워커 수 조절 가능). 각 워커는 서로 다른 국가·도시·업종을 겹치지 않게 집어 발굴합니다.</p>
             <div class="mg-workers" id="mgWorkers"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/mining/status</span></div></div>
           </div>
         </div>
@@ -2336,6 +2369,8 @@
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false },
     memberOptions: null,
     busy: false,
+    // 실시간 자동 갱신 바 — 20초 폴링, 지난 스냅샷과의 증감을 함께 보인다.
+    live: { stats: null, snap: null, lastAt: null, delta: null, busy: false },
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -2666,6 +2701,7 @@
       // #cs · #geo · #settlement · #trace-pay 같은 해시는 그 화면으로 바로 연다.
       switchView(viewFromHash() || "overview");
     }
+    startAutoPolling();
   }
 
   // 해시 별칭 — #settlement · #trace-pay · #paytrace 로 바로 들어와도 본 화면이 열리게 한다.
@@ -3723,6 +3759,15 @@
     },
   ];
   const AX_CATEGORIES = AX_CATEGORY_GROUPS.flatMap((g) => g.categories);
+  // cloud.aidodo.kr/admin 은 aidodo 본사 전용 — KRSYS 6종은 이 화면의 선택지·목록에서 뺀다.
+  const AX_AIDODO_GROUPS = AX_CATEGORY_GROUPS.filter((g) => g.id === "aidodo");
+  const AX_KRSYS_CATEGORIES = (AX_CATEGORY_GROUPS.find((g) => g.id === "krsys") || {}).categories || [];
+  function axIsKrsysOpp(o) {
+    if (!o) return false;
+    if (AX_KRSYS_CATEGORIES.includes(o.sales_category)) return true;
+    if (/대상\s*krsys/i.test(String(o.notes || ""))) return true;
+    return /^krsys\s*[—–-]/i.test(String(o.title || ""));
+  }
   const AX_MARKET_KEYS = ["KR", "VN", "TH", "JP", "TW", "SG", "CN", "GB", "FR", "ES", "AE", "US_EAST", "US_WEST", "AU"];
   const AX_STAGES = ["접수", "사업성검토", "견적산출", "제안·협상", "수주", "실주"];
   const AX_STAGE_BADGE = { 접수: "new", 사업성검토: "screening", 견적산출: "quoted", "제안·협상": "awaiting_approval", 수주: "won", 실주: "closed" };
@@ -3742,7 +3787,7 @@
 
   // ── 카탈로그 · 발송 게이트 · 승인선 도우미 ──────────────
   function axCategoryOptions(selected, groups) {
-    return (groups || AX_CATEGORY_GROUPS)
+    return (groups || AX_AIDODO_GROUPS)
       .map(
         (g) =>
           '<optgroup label="' + esc(g.label) + '">' +
@@ -4168,22 +4213,38 @@
     }
   }
 
-  async function loadSaleAx() {
+  async function loadSaleAx(opts = {}) {
     const f = state.ax.filters;
     const qs = new URLSearchParams();
     if (f.stage) qs.set("stage", f.stage);
     if (f.category) qs.set("category", f.category);
     if (f.q) qs.set("q", f.q);
+    // aidodo 본사 전용 — krsys 테넌트(지자체 ARS·무인수납기 등) 건은 조회 단계에서 뺀다.
+    qs.set("tenant", "aidodo");
     const [pipe, list, tenants, catalog, markets] = await Promise.all([
-      api("/v1/platform/sales/pipeline"),
+      api("/v1/platform/sales/pipeline?tenant=aidodo"),
       api("/v1/platform/sales/opportunities?" + qs.toString()),
       api("/v1/platform/tenants?limit=200").catch(() => ({ tenants: [] })),
       api("/v1/platform/sales/catalog").catch(() => null),
       api("/v1/platform/sales/markets").catch(() => null),
     ]);
     state.ax.pipe = pipe;
-    state.ax.opps = list.opportunities || [];
-    state.ax.tenants = tenants.tenants || [];
+    // 서버 필터 + 클라이언트 필터 이중 가드 — 구버전 API 응답이 섞여도 krsys 테넌트 건은 보이지 않는다.
+    const rawOpps = list.opportunities || [];
+    state.ax.opps = rawOpps.filter((o) => !axIsKrsysOpp(o));
+    if (pipe && pipe.tenant !== "aidodo" && pipe.axes && pipe.axes.opportunity) {
+      const openStages = ["접수", "사업성검토", "견적산출", "제안·협상"];
+      const biz = state.ax.opps.filter((o) => !/^\[(테스트|검증|test|TEST)\]/.test(String(o.company_name || "")));
+      pipe.axes.opportunity = {
+        ...pipe.axes.opportunity,
+        total: state.ax.opps.length,
+        business: biz.length,
+        test: state.ax.opps.length - biz.length,
+        open: biz.filter((o) => openStages.includes(o.stage)).length,
+        value: biz.filter((o) => openStages.includes(o.stage)).reduce((s, o) => s + (Number(o.expected_supply_price) || 0), 0),
+      };
+    }
+    state.ax.tenants = (tenants.tenants || []).filter((t) => !/krsys/i.test(String(t.slug || "")));
     if (catalog) state.ax.catalog = catalog;
     if (markets) state.ax.markets = markets;
     renderAxAxes();
@@ -4191,7 +4252,7 @@
     renderAxCatalog();
     renderAxList();
     renderHandoff();
-    if (state.ax.sel) await openOpp(state.ax.sel, true).catch(handleErr);
+    if (state.ax.sel && !opts.skipDetail) await openOpp(state.ax.sel, true).catch(handleErr);
   }
 
   // ── 24시간 백오피스 · 현지 업무시간 발송 게이트 스트립 ──
@@ -4687,7 +4748,7 @@
             const t = await api("/v1/platform/tenants?limit=200");
             const sel = $("#noTenant");
             if (!sel) return;
-            (t.tenants || []).forEach((x) => {
+            (t.tenants || []).filter((x) => !/krsys/i.test(String(x.slug || ""))).forEach((x) => {
               const op = document.createElement("option");
               op.value = x.id;
               op.textContent = x.name + " (" + x.slug + ")";
@@ -4974,7 +5035,7 @@
     const sf = $("#axStageFilter");
     const cf = $("#axCatFilter");
     if (sf) sf.innerHTML = '<option value="">전체 단계</option>' + AX_STAGES.map((x) => '<option value="' + esc(x) + '">' + esc(x) + "</option>").join("");
-    if (cf) cf.innerHTML = '<option value="">전체 구분</option>' + axCategoryOptions("");
+    if (cf) cf.innerHTML = '<option value="">전체 구분</option>' + axCategoryOptions("", AX_AIDODO_GROUPS);
     if (sf) sf.addEventListener("change", () => { state.ax.filters.stage = sf.value; loadSaleAx().catch(handleErr); });
     if (cf) cf.addEventListener("change", () => { state.ax.filters.category = cf.value; loadSaleAx().catch(handleErr); });
     let qt = null;
@@ -6966,7 +7027,7 @@
   }
 
   // ── 📊 통합 DB 활용 ─────────────────────────────
-  const DB_SOURCE_LABEL = { global_sme: "전 세계 중소기업", kr_companies: "국내 기업", kotra_buyers: "KOTRA 바이어", kotra_inquiries: "수입 인콰이어리" };
+  const DB_SOURCE_LABEL = { global_sme: "전 세계 중소기업", kr_companies: "국내 기업", kotra_buyers: "KOTRA 바이어", kotra_inquiries: "수입 인콰이어리", mined_leads: "발굴 리드 · 실시간", kamf_stores: "수집 매장 · 실시간" };
 
   function dbSyncFromForm() {
     const d = state.db;
@@ -7012,11 +7073,21 @@
     $("#dbBuyerSub").textContent = "국가 " + num(b.countries) + " · 연락처 원본 없음";
     $("#dbInqTotal").textContent = num(q.total);
     $("#dbInqSub").textContent = "국가 " + num(q.countries) + (q.latest_valid_to ? " · 최근 만료 " + esc(q.latest_valid_to) : "");
+    // 실시간 합산 카드 — mined_leads + kamf_place_scores 를 서버가 실시간으로 세어 내려준다.
+    const live = st.live || {};
+    const mined = live.mined || {}, stores = live.stores || {};
+    if ($("#dbMinedTotal")) $("#dbMinedTotal").textContent = mined.total == null ? "—" : num(mined.total);
+    if ($("#dbMinedSub")) $("#dbMinedSub").textContent = "오늘 +" + num(mined.today) + " · 이메일 " + num(mined.with_email) + " · SNS " + num(mined.with_sns);
+    if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = stores.total == null ? "—" : num(stores.total);
+    if ($("#dbStoresSub")) $("#dbStoresSub").textContent = "Overture " + num(stores.overture) + " · Google " + num(stores.google_places) + " · 이메일 " + num(stores.email);
     const tot = st.totals || {};
-    $("#dbStatsMeta").textContent = "기준 " + fmtTime(st.generated_at) + " · 검색 가능 " + num(tot.searchable) + "건 · 이메일 보유 " + num(tot.with_email);
+    const liveAt = live.fetched_at ? new Date(live.fetched_at) : new Date();
+    $("#dbStatsMeta").textContent = "실시간 기준 · " + liveAt.toLocaleTimeString("ko-KR", { hour12: false }) +
+      " · 총 " + num(tot.records_all || tot.records) + "건 (정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + ")" +
+      " · 검색 가능 " + num(tot.searchable_all || tot.searchable) + " · 이메일 " + num(tot.with_email_all || tot.with_email);
     const nav = $("#navDb");
     if (nav) {
-      const n = Number(tot.searchable || 0);
+      const n = Number(tot.searchable_all || tot.searchable || 0);
       nav.textContent = n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0);
       nav.className = "count" + (n ? "" : " zero");
     }
@@ -7056,14 +7127,14 @@
     await dbSearch();
   }
 
-  async function dbSearch() {
+  async function dbSearch({ quiet = false } = {}) {
     dbSyncFromForm();
     const d = state.db;
     // 소스를 바꾸는 중에 검색을 누르면 먼저 보낸 요청이 늦게 도착해 결과를 덮는다 —
     // 요청마다 번호를 매기고 마지막 번호의 응답만 그린다(요청을 버리지 않는다).
     const seq = (d.seq = (d.seq || 0) + 1);
     d.busy = true;
-    $("#dbResults").innerHTML = '<div class="empty"><b>검색 중…</b><span>GET /v1/db/search</span></div>';
+    if (!quiet) $("#dbResults").innerHTML = '<div class="empty"><b>검색 중…</b><span>GET /v1/db/search</span></div>';
     try {
       const r = await api("/v1/db/search?" + dbQuery());
       if (seq !== d.seq) return;
@@ -7072,12 +7143,19 @@
       dbRender(r);
     } catch (err) {
       if (seq !== d.seq) return;
+      if (quiet) return;
       $("#dbResults").innerHTML = '<div class="empty"><b>검색하지 못했습니다</b><span>' + esc(err.message || "API 오류") + '</span></div>';
       $("#dbResultMeta").textContent = "—";
       throw err;
     } finally {
       if (seq === d.seq) d.busy = false;
     }
+  }
+
+  // 자동 갱신 — 카드 수치와 현재 결과 목록만 조용히 다시 읽는다(입력·선택 상태 유지, 로딩 깜박임 없음).
+  async function dbAutoRefresh() {
+    await dbLoadStats(true);
+    if (!state.db.busy) await dbSearch({ quiet: true });
   }
 
   function dbRender(r) {
@@ -7452,7 +7530,7 @@
     $("#mgWorkerMeta").textContent = on
       ? "주기 " + Math.round((w.interval_sec || 0) / 60) + "분 · 워커당 " + num(w.per_worker_batch) + "건 · 오늘 적재 " + num(w.day && w.day.stored)
       : "일시중지 상태 — 지금 1회 발굴만 가능";
-    if (!$("#mgWorkerCount").matches(":focus")) $("#mgWorkerCount").value = w.worker_count || 12;
+    if (!$("#mgWorkerCount").matches(":focus")) $("#mgWorkerCount").value = w.worker_count || 16;
     $("#mgWorkers").innerHTML = list.length
       ? list.map((x) => {
           const t = x.current_target;
@@ -7880,6 +7958,7 @@
     if ((opts && opts.force) || !state.mining.targets.loaded) jobs.push(loadMiningTargets());
     jobs.push(loadMiningLeads());
     await Promise.all(jobs);
+    if (typeof renderLiveBar === "function") renderLiveBar();
   }
 
   // ── 🎯 영업 실행 에이전트 ─────────────────────────────
@@ -8782,6 +8861,91 @@
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
     if (v === "role") loadRolePreview().catch(handleErr);
+  }
+
+  // ── 실시간 자동 갱신 바 · 탭 자동 폴링 (20초) ─────────────
+  //   "실시간 돌아가는 상황이 어드민에서 파악할 수 있게" — 열린 탭을 20초마다 조용히 다시 읽고,
+  //   입력 중(포커스가 input/select에 있거나 모달이 열려 있거나 탭이 숨겨졌을 때)는 건드리지 않는다.
+  const AUTO_POLL_MS = 20000;
+  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales"];
+  function liveClockText(d) {
+    try { return (d || new Date()).toLocaleTimeString("ko-KR", { hour12: false }); } catch (e) { return "—"; }
+  }
+  async function refreshLiveStats() {
+    if (state.live.busy) return;
+    state.live.busy = true;
+    try {
+      const r = await fetch(state.api.replace(/\/$/, "") + "/v1/public/stats", { cache: "no-store" });
+      if (!r.ok) return;
+      const s = await r.json();
+      if (!s || !s.ok) return;
+      const snap = {
+        mined: s.mining && s.mining.total != null ? Number(s.mining.total) : null,
+        stores: s.stores && s.stores.total != null ? Number(s.stores.total) : null,
+      };
+      const prev = state.live.snap;
+      state.live.delta = prev
+        ? {
+            mined: snap.mined != null && prev.mined != null ? snap.mined - prev.mined : null,
+            stores: snap.stores != null && prev.stores != null ? snap.stores - prev.stores : null,
+          }
+        : { mined: null, stores: null };
+      state.live.snap = snap;
+      state.live.stats = s;
+      if (!state.live.lastAt) state.live.lastAt = new Date();
+      renderLiveBar();
+    } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
+    finally { state.live.busy = false; }
+  }
+  function renderLiveBar() {
+    const l = state.live;
+    const s = l.stats;
+    if ($("#liveUpdated")) $("#liveUpdated").textContent = "마지막 갱신 " + liveClockText(l.lastAt) + " · " + Math.round(AUTO_POLL_MS / 1000) + "초 자동";
+    if (!s) return;
+    const collect = s.collect || {};
+    const cw = Array.isArray(collect.workers) ? collect.workers : [];
+    const cRun = cw.filter((w) => w.status === "collecting" || w.status === "enriching").length;
+    const mw = state.mining && state.mining.data && state.mining.data.worker ? state.mining.data.worker : null;
+    const parts = [];
+    if (cw.length) parts.push("캐미-매장 " + cRun + "/" + cw.length + " 가동");
+    if (mw) parts.push("캐미-권역 " + (Number(mw.running) || 0) + "/" + (mw.workers ? mw.workers.length : Number(mw.worker_count) || 0) + " 가동");
+    if (!mw) parts.push("캐미-권역 수치는 발굴 탭에서 갱신");
+    if ($("#liveWorkers")) $("#liveWorkers").textContent = parts.join(" · ");
+    const d = l.delta || {};
+    const dp = [];
+    if (d.mined) dp.push("발굴 " + (d.mined > 0 ? "+" : "") + num(d.mined));
+    if (d.stores) dp.push("매장 " + (d.stores > 0 ? "+" : "") + num(d.stores));
+    if ($("#liveDelta")) $("#liveDelta").textContent = dp.length ? "직전 대비 " + dp.join(" · ") : "직전 대비 증감 없음";
+    const mined = s.mining || {}, stores = s.stores || {};
+    if ($("#liveTotals")) $("#liveTotals").textContent = "발굴 " + num(mined.total) + " (오늘 +" + num(mined.today) + ") · 매장 " + num(stores.total) + " (이메일 " + num(stores.email) + ")";
+  }
+  async function autoRefreshView() {
+    if (document.hidden) return;
+    const v = state.view;
+    if (!AUTO_REFRESH_VIEWS.includes(v)) return;
+    const modal = $("#modalRoot");
+    if (modal && modal.children.length) return;
+    const ae = document.activeElement;
+    if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+    if (state.busy) return;
+    try {
+      if (v === "overview") await loadOverview();
+      else if (v === "db") await dbAutoRefresh();
+      else if (v === "mining") await loadMining();
+      else if (v === "outreach") await loadOutreach();
+      else if (v === "sales") { await loadSaleAx({ skipDetail: true }); await loadSales(); }
+    } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
+    state.live.lastAt = new Date();
+    renderLiveBar();
+  }
+  function startAutoPolling() {
+    if (state.live.timer) return;
+    state.live.timer = setInterval(() => {
+      if (document.hidden) return;
+      refreshLiveStats().catch(() => {});
+      autoRefreshView().catch(() => {});
+    }, AUTO_POLL_MS);
+    refreshLiveStats().catch(() => {});
   }
 
   // ── 이벤트 ──────────────────────────────────────
