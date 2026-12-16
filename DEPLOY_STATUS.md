@@ -1,3 +1,18 @@
+## 2026-12-16 — 🎙️ 어드민 회의 단톡방 입력창 마이크(음성 입력) (커밋 `595a719`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | 이영도 님 — “회의에 입력할 때 마이크 기능 추가해줘” (12/16 13:00 본부장 회의 전 반영) |
+| 화면 | `https://cloud.aidodo.kr/admin/#boardroom` — 의장 발언 입력창 **오른쪽**에 마이크 버튼(데스크톱 58px·모바일 50px, 아이콘+「음성」) |
+| 동작 | 누르면 **빨간 버튼 + 펄스**·「듣는 중」 표시, 아래 안내줄에 "듣는 중… 말이 끝나면 다시 눌러 멈추세요(자동 전송되지 않습니다)". Web Speech API(`SpeechRecognition`/`webkitSpeechRecognition`, `lang:ko-KR`, `interimResults:true`, `continuous:true`) |
+| 받아쓰기 | 말한 내용이 **입력창에 실시간**으로 들어가고 **기존 글 뒤에 이어 붙음**. 중간(interim) 결과는 교체, 확정(final) 결과는 공백으로 이어 붙여 문장이 붙어 버리지 않음. **자동 전송 없음** — 다시 눌러 멈추거나 문장이 끝나면 내용 확인 후 [보내기] |
+| 안내 | 권한 거부(`not-allowed`)·마이크 없음(`audio-capture`)·네트워크·무음(`no-speech`)·미지원 브라우저 각각 다른 문구(미지원은 버튼 눌렀을 때 Chrome·Edge·Safari 안내). 안내줄은 ✕로 닫힘 |
+| 자동 중지 | 방 이동·전송·다른 화면 전환·탭 전환(`visibilitychange`) 시 인식 중지 |
+| 검증(로컬 fixture+모의 엔진) | 1440×900·390×844 **가로 넘침 0px·버튼/입력창 겹침 없음·콘솔 에러 0**. 버튼 클릭 → `micOn`·`aria-pressed=true`·`background rgb(229,72,77)`·`animation brMicPulse`, `lang=ko-KR`/`interimResults=true`/`continuous=true` 확인. 기존 글 "기존 문장" + 받아쓰기 → `기존 문장 오늘 오후 회의 안건부터 정리합니다. 두 번째 문장입니다.` · 발언 수 10→10(자동 전송 없음) · 멈춤 안내·권한 거부 안내·미지원 안내 모두 표시 |
+| 검증(라이브) | 위 커밋 배포 후 `cloud.aidodo.kr/admin/#boardroom` — 마이크 버튼 활성, 실제 클릭 시 「듣는 중」 전환, 1440·390 **넘침 0px·콘솔/페이지 에러 0**, 회의방 2개 로드 정상 |
+| 스크린샷 | `downloads/admin-boardroom-mic.png`(1440 라이브) · `downloads/admin-boardroom-mic-390.png`(390 라이브) · `downloads/admin-boardroom-mic-listening.png`(듣는 중·받아쓰기 상태) · 로컬 `work/_brqa/shots/mic-*.png` |
+| QA | `work/_brqa/qa_mic.py`(로컬 fixture·모의 SpeechRecognition: 상태·이어붙이기·멈춤·권한거부·미지원·넘침) · `work/_brqa/qa_live_mic.py`(라이브 1440·390) |
+
 ## 2026-12-15 (3) — 🧭 `cloud.aidodo.kr/sales/` AIDODO 영업 AI 콘솔 (커밋 `8619b41` → `d204d5f`)
 
 | 항목 | 내용 |
