@@ -17,7 +17,7 @@ import urllib.request
 from playwright.sync_api import sync_playwright
 
 APKS = [
-    ("aidodo-kamf-v1.0.7.apk", "https://kamf.aidodo.kr"),
+    ("aidodo-kamf-v1.0.9.apk", "https://kamf.aidodo.kr"),
     ("aidodo-pro-v1.0.7.apk", "https://pro.aidodo.kr"),
     ("aidodo-showcase-v1.0.6.apk", "https://showcase.aidodo.kr"),
 ]
