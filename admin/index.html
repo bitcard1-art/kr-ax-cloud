@@ -451,8 +451,8 @@
   }
 
   /* ── 📊 통합 DB 활용 ────────────────────────────── */
-  .db-stats{grid-template-columns:repeat(7,minmax(0,1fr))}
-  @media (max-width:1180px){.db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:1180px){.db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .db-stats .stat .v{font-size:22px}
   .db-stats .stat .s{line-height:1.45;word-break:keep-all}
   /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
@@ -1640,7 +1640,7 @@
         <div class="page-head">
           <div>
             <h2>📊 통합 DB 활용</h2>
-            <p>수집을 마친 4대 DB 를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
+            <p>수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 74개 도시 발굴 리드. Overture 전 세계 원천(9,000만 건대)은 적재분만 이 API 에서 실시간 검색되고, 원천 전체는 카탈로그로 함께 보여 줍니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -1679,6 +1679,11 @@
             <div class="k">발굴 리드 <span class="tiny muted" style="font-weight:700">실시간</span></div>
             <div class="v" id="dbMinedTotal">—</div>
             <div class="s" id="dbMinedSub">mined_leads · 오늘 —</div>
+          </div>
+          <div class="stat green">
+            <div class="k">글로벌 원천 <span class="tiny muted" style="font-weight:700;white-space:nowrap">Overture 전체</span></div>
+            <div class="v" id="dbOvertureTotal">—</div>
+            <div class="s" id="dbOvertureSub">전 세계 원천 · 적재분 즉시 검색</div>
           </div>
           <div class="stat green">
             <div class="k">수집 매장 <span class="tiny muted" style="font-weight:700">실시간</span></div>
@@ -7123,7 +7128,23 @@
     $("#dbInqSub").textContent = "국가 " + num(q.countries) + (q.latest_valid_to ? " · 최근 만료 " + esc(q.latest_valid_to) : "");
     // 실시간 합산 카드 — mined_leads + kamf_place_scores 를 서버가 실시간으로 세어 내려준다.
     if ($("#dbMinedTotal")) $("#dbMinedTotal").textContent = mined.total == null ? "—" : num(mined.total);
-    if ($("#dbMinedSub")) $("#dbMinedSub").textContent = "오늘 +" + num(mined.today) + " · 이메일 " + num(mined.with_email) + " · SNS " + num(mined.with_sns);
+    if ($("#dbMinedSub")) {
+      const sub = $("#dbMinedSub");
+      // 국내(전국 Overture + 국민연금 사업장) / 글로벌 74도시 — 서버가 국가 인덱스로 나눠 센 실측치
+      sub.innerHTML = "오늘 +" + num(mined.today) + " · 국내 " + num(mined.domestic) + " · 글로벌 " + num(mined.global) +
+        "<br>이메일 검증 " + num(mined.verified_email) + (mined.estimate && mined.estimate.with_email ? " · 이메일 약 " + num(mined.with_email) : "");
+      sub.title = "mined_leads 실시간 원장 — 국내(전국 Overture + 국민연금 가입 사업장) + 글로벌 74개 도시. 이메일 검증은 verified_email 인덱스 실측치.";
+    }
+    // Overture 전 세계 원천 카탈로그 — 적재분과 '원천 전체'를 분리해 보여 준다.
+    const cat = st.global_source_catalog || {};
+    if ($("#dbOvertureTotal")) $("#dbOvertureTotal").textContent = cat.rows == null ? "—" : num(cat.rows);
+    if ($("#dbOvertureSub")) {
+      const sub = $("#dbOvertureSub");
+      sub.innerHTML = "전 세계 원천 " + (cat.release ? esc(cat.release) : "—") +
+        (cat.partitions ? " · " + num(cat.partitions) + " 파티션" : "") +
+        "<br>" + (cat.cities_loaded ? num(cat.cities_loaded) + "개 도시 적재 " + num(cat.loaded_global || mined.global) + "건 즉시 검색" : "적재분 " + num(mined.total) + "건 즉시 검색");
+      sub.title = "Overture Maps " + (cat.release || "") + " places 원천 " + num(cat.rows) + "건(parquet footer 실측). 이 API 는 적재분(mined_leads)을 실시간 검색하고, 원천 전체는 /v1/db/overture-catalog 로 카탈로그를 준다.";
+    }
     if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = smbLive == null ? "—" : num(smbLive);
     if ($("#dbStoresSub")) {
       // 위 소상공인 DB 카드에 이미 더한 수치다 — 총계에서 두 번 세지 않는다는 것을 보조 문구로 밝힌다.
@@ -7154,9 +7175,9 @@
     const cSel = $("#dbCountry");
     const sSel = $("#dbSector");
     cSel.innerHTML = '<option value="">전체</option>' + (f.countries || []).map((c) =>
-      '<option value="' + esc(c.value) + '">' + esc(c.label) + ' · ' + num(c.count) + '</option>').join("");
+      '<option value="' + esc(c.value) + '">' + esc(c.label) + (c.count != null ? ' · ' + num(c.count) : '') + '</option>').join("");
     sSel.innerHTML = '<option value="">전체</option>' + (f.sectors || []).map((c) =>
-      '<option value="' + esc(c.value) + '">' + esc(c.value) + ' · ' + num(c.count) + '</option>').join("");
+      '<option value="' + esc(c.value) + '">' + esc(c.value) + (c.count != null ? ' · ' + num(c.count) : '') + '</option>').join("");
     cSel.value = state.db.country || "";
     sSel.value = state.db.sector || "";
     const wrap = $("#dbEmailWrap");
@@ -7216,11 +7237,15 @@
   function dbRender(r) {
     const d = state.db;
     const label = DB_SOURCE_LABEL[r.source] || r.source;
-    $("#dbResultTitle").textContent = label + " · " + num(r.total) + "건";
-    const from = r.total ? r.offset + 1 : 0;
-    const to = r.offset + (r.rows ? r.rows.length : 0);
-    $("#dbResultMeta").textContent = (r.took_ms != null ? r.took_ms + "ms · " : "") + (r.email_supported ? "이메일 포함 우선" : "원본에 연락처 없음");
-    $("#dbPage").textContent = r.total ? (num(from) + "–" + num(to) + " / " + num(r.total)) : "0건";
+    // 실시간 발굴 리드의 조건 검색은 총계를 세지 않는다(170만 행 count 는 statement timeout) — '건+'로 표시.
+    const known = r.total != null && r.total_exact !== false;
+    const rowsLen = (r.rows || []).length;
+    $("#dbResultTitle").textContent = label + (known ? " · " + num(r.total) + "건" : " · " + num(r.offset + rowsLen) + "건+");
+    const from = rowsLen ? r.offset + 1 : 0;
+    const to = r.offset + rowsLen;
+    $("#dbResultMeta").textContent = (r.took_ms != null ? r.took_ms + "ms · " : "") +
+      (known ? "전체 " + num(r.total) + "건" : "실시간 원장 · 조건 검색(총계 미집계)") + " · " + (r.email_supported ? "이메일 포함 우선" : "원본에 연락처 없음");
+    $("#dbPage").textContent = known ? (num(from) + "–" + num(to) + " / " + num(r.total)) : (rowsLen ? num(from) + "–" + num(to) : "0건");
     $("#dbPrev").disabled = r.offset <= 0;
     $("#dbNext").disabled = !r.has_more;
     $("#dbPrev").style.opacity = r.offset <= 0 ? ".45" : "";
@@ -7229,7 +7254,7 @@
     const rows = r.rows || [];
     d.rows = rows;
     if (!rows.length) {
-      $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요.</span></div>';
+      $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요. 실시간 원장은 170만 건이라 조건이 넓으면 조회가 늦어질 수 있습니다.</span></div>';
       return;
     }
     $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
