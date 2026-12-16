@@ -621,6 +621,9 @@
   .mg-w-target{margin-top:5px;font-size:11.5px;color:#33415c;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
   .mg-w-sub{margin-top:3px;font-size:11px;color:#7a88a0;line-height:1.4;overflow-wrap:anywhere}
   .mg-w-sub b{color:#1d2b45;font-variant-numeric:tabular-nums}
+  /* 보내미 5기 배지 — BONAEMI 1 이 발송 전담이라는 표시 */
+  .ot-wk-own{display:inline-block;font-size:10px;font-weight:800;font-style:normal;border-radius:6px;padding:1px 5px;background:#eaf3ff;color:#1e4ba8;vertical-align:1px}
+  .mg-w-note{grid-column:1/-1;font-size:11px;color:#7a88a0;line-height:1.5}
   .mg-regions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
   .mg-region{border:1px solid #e6e9f0;background:#fbfcfe;border-radius:9px;padding:6px 10px;font-size:11.5px;color:#41506b;line-height:1.4}
   .mg-region b{color:#1d2b45;font-variant-numeric:tabular-nums}
@@ -1073,7 +1076,9 @@
       <div id="liveBar" class="live-bar" role="status" aria-live="polite">
         <span class="lb-dot" aria-hidden="true"></span><b>실시간 자동 갱신</b>
         <span class="lb-item" id="liveUpdated">마지막 갱신 —</span>
-        <span class="lb-item" id="liveWorkers">가동 워커 확인 중…</span>
+        <span class="lb-item" id="liveWorkers"><strong>캐미-매장</strong> —/5 가동</span>
+        <span class="lb-item" id="liveRegion"><strong>캐미-권역</strong> —/16 가동</span>
+        <span class="lb-item" id="liveSend"><strong>보내미</strong> —/5 가동</span>
         <span class="lb-item" id="liveDelta">증감 —</span>
         <span class="lb-spacer"></span>
         <span class="lb-item" id="liveTotals">발굴 — · 매장 —</span>
@@ -1781,7 +1786,7 @@
             <button class="btn btn-ghost btn-sm" id="kfRefresh" type="button">새로고침</button>
           </div>
           <div class="panel-body">
-            <p class="mg-note">캐미 해외 매장 수집 워커 <b>캐미-매장-1~5</b>가 Overture Maps(무료)·Google Places로 해외 도시 매장을 모아 <code class="mono">kamf_place_scores</code>에 실시간 적재합니다. 아래 숫자는 DB에서 직접 집계합니다(30초 캐시).</p>
+            <p class="mg-note">캐미 해외 매장 수집 워커 <b>캐미-매장-1~5</b>가 Overture Maps(무료)·Google Places로 해외 도시 매장을 모아 <code class="mono">kamf_place_scores</code>에 적재합니다. <b>홈페이지 이메일·SNS 보강은 유료 호출이 아니라서</b> 5기가 권역을 나눠 24시간 계속 돌고(기본 3분 주기), Google Places 유료 수집은 하루 상한(240콜) 안에서만 새벽 창·남은 예산 보충으로 돕니다. 아래 숫자는 DB에서 직접 집계합니다(30초 캐시).</p>
             <div class="stats mg-stats" id="kfStats">
               <div class="stat blue"><div class="k">수집 매장 총 적재</div><div class="v" id="kfTotal">—</div><div class="s" id="kfTotalSub">kamf_place_scores</div></div>
               <div class="stat"><div class="k">Overture</div><div class="v" id="kfOverture">—</div><div class="s">무료 Places</div></div>
@@ -1899,7 +1904,7 @@
       <section id="view-outreach" class="hidden">
         <div class="page-head">
           <div>
-            <h2>🎯 영업 실행 에이전트<span class="wk-tag">보내미 · BONAEMI 1</span></h2>
+            <h2>🎯 영업 실행 에이전트<span class="wk-tag">보내미 · BONAEMI 1~5</span></h2>
             <p>통합 DB(<b>국내 기업 · 해외 중소기업</b>)와 24시 발굴 리드에서 <b>검증된 이메일</b>만 골라 <b>AIDODO 글로벌 비즈니스 그룹</b> 명의의 4단계 안내 초안을 만듭니다. 기본은 <b>승인 후 발송</b> — 확인한 건만 실제로 나가고, 같은 주소로는 두 번 보내지 않습니다.</p>
           </div>
           <div class="spacer"></div>
@@ -1917,6 +1922,20 @@
           <div class="stat hot"><div class="k">실패</div><div class="v" id="otFailed">—</div><div class="s" id="otFailedSub">사유 기록</div></div>
           <div class="stat"><div class="k">오늘 발송</div><div class="v" id="otToday">—</div><div class="s" id="otTodaySub">KST 기준</div></div>
           <div class="stat"><div class="k">제외</div><div class="v" id="otRejected">—</div><div class="s">다시 보내지 않음</div></div>
+        </div>
+
+        <!-- 보내미 5기(BONAEMI 1~5) — GET /v1/platform/outreach/status → worker/bonaemi -->
+        <div class="panel" id="otWorkersPanel">
+          <div class="panel-head">
+            <h3>보내미 5기 워커 <span class="mg-worker-badge" id="otWorkersBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="otWorkersMeta">GET /v1/platform/outreach/status</span>
+            <button class="btn btn-ghost btn-sm" id="otWorkersRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note"><b>BONAEMI 1~5</b>가 소스별로 초안을 나눠 만들고, 실제 발송은 <b>BONAEMI 1</b> 한 기가 맡습니다 — 일일 상한(50건/KST)과 중복 차단이 한 곳에서만 계산됩니다. 기본은 <b>승인 후 발송</b>이라 5기 모두 초안만 쌓습니다.</p>
+            <div class="mg-workers" id="otWorkers"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/outreach/status</span></div></div>
+          </div>
         </div>
 
         <div class="panel">
@@ -7896,14 +7915,20 @@
     const st = d.store || {};
     const workers = Array.isArray(d.workers) ? d.workers : [];
     const running = Boolean(d.running);
-    const badgeTxt = running ? "수집 중" : (workers.length ? "캐미-매장 " + workers.length + "기 대기" : "확인 불가");
+    const sum = d.worker_summary || null;
+    const free = d.free_cycle || null;
+    const active = sum && sum.active != null ? sum.active : workers.filter((w) => w.active || w.status === "collecting" || w.status === "enriching").length;
+    const total = sum && sum.total != null ? sum.total : workers.length;
+    const badgeTxt = !workers.length
+      ? "확인 불가"
+      : (running ? "유료 수집 중 " + active + "/" + total : "가동 " + active + "/" + total + " · 대기 " + Math.max(0, total - active));
     const updated = d.time ? fmtTime(d.time) : "—";
     if (st.state && st.state !== "ok") {
       if ($("#kfTotalSub")) $("#kfTotalSub").textContent = "집계 불가 (" + st.state + ")";
     }
     if ($("#kfPanel")) {
       if ($("#kfBadge")) $("#kfBadge").textContent = badgeTxt;
-      if ($("#kfMeta")) $("#kfMeta").textContent = "갱신 " + updated + " · " + (st.table || "store");
+      if ($("#kfMeta")) $("#kfMeta").textContent = "갱신 " + updated + " · " + (st.table || "store") + (free ? " · 무료 보강 " + Math.round((free.intervalSec || 0) / 60) + "분 주기 24시 순환" : "");
       if ($("#kfTotal")) $("#kfTotal").textContent = kfNum(st.count);
       if ($("#kfTotalSub") && st.state === "ok") $("#kfTotalSub").textContent = (st.table || "store") + " · 기타 " + kfNum(st.other);
       if ($("#kfOverture")) $("#kfOverture").textContent = kfNum(st.overture);
@@ -7914,16 +7939,18 @@
       if ($("#kfCallsSub")) $("#kfCallsSub").textContent = "하루 한도 " + kfNum(d.limits && d.limits.dailyCallCap);
       if ($("#kfCatalog")) $("#kfCatalog").textContent = kfNum(d.city_count) + " / " + kfNum(d.keyword_count);
       if ($("#kfCatalogSub")) $("#kfCatalogSub").textContent = "집중 도시 " + kfNum(d.focus_city_count) + " · 전체 키워드 " + kfNum(d.all_keyword_count);
-      if ($("#kfRunning")) $("#kfRunning").textContent = running ? "수집 중" : "대기";
-      if ($("#kfRunningSub")) $("#kfRunningSub").textContent = d.google_places ? "Google Places 연결" : "Google Places 미연결";
+      if ($("#kfRunning")) $("#kfRunning").textContent = running ? "유료 수집 중" : (active ? active + "/" + total + " 가동" : "대기");
+      if ($("#kfRunningSub")) $("#kfRunningSub").textContent = free && free.enabled ? (free.started ? "24시 무료 순환 (" + Math.round((free.intervalSec || 0) / 60) + "분)" : "무료 순환 꺼짐") : (d.google_places ? "Google Places 연결" : "Google Places 미연결");
       const wb = $("#kfWorkers");
       if (wb) {
         wb.innerHTML = workers.length ? workers.map((w) => {
           const lr = w.last_run || null;
+          const fr = (w.free && w.free.last_result) || null;
           const cls = (w.status === "collecting" || w.status === "enriching") ? "run" : (w.status === "error" ? "err" : "");
           const sub = [
-            lr ? ("최근 적재 " + num(lr.stored) + "건 · 호출 " + num(lr.calls)) : "최근 실행 기록 없음",
-            w.catalog_cities != null ? ("도시 " + num(w.catalog_cities) + " · 집중 " + num(w.catalog_focus_cities)) : null,
+            fr ? ("무료 보강 +" + num(fr.enriched || 0) + "건 · 연락처 " + num(fr.contacts_found || 0) + (fr.candidates ? " · 대상 " + num(fr.candidates) : "")) : "무료 보강 기록 없음",
+            lr ? ("최근 유료 적재 " + num(lr.stored) + "건 · 호출 " + num(lr.calls)) : null,
+            w.next_run_at ? ("다음 " + nextText(w.next_run_at)) : null,
           ].filter(Boolean).join(" · ");
           return '<div class="mg-w ' + cls + '">' +
             '<div class="mg-w-top"><span>' + esc(w.id || ("캐미-매장-" + (w.key || ""))) + '</span>' +
@@ -8052,7 +8079,46 @@
       $("#otSrcMeta").textContent = "큐 " + num(s.total) + "건 · 제외한 주소는 다시 만들지 않습니다";
     }
 
+    renderBonaemi(d);
     renderOutreachQueue();
+  }
+
+  // ── 보내미 5기(BONAEMI 1~5) 워커 배지 — GET /v1/platform/outreach/status ──
+  const OT_WK_LABEL = { idle: "대기", generating: "초안 생성", sending: "발송 중", error: "오류" };
+  const OT_SRC_LABEL = { kr_companies: "국내 기업 DB", global_sme: "전 세계 중소기업", mined_leads: "24시 발굴 리드" };
+  function renderBonaemi(d) {
+    const box = $("#otWorkers");
+    if (!box) return;
+    const wk = (d && d.worker) || null;
+    const list = (wk && Array.isArray(wk.workers) && wk.workers.length ? wk.workers : (d && d.bonaemi && d.bonaemi.workers) || []);
+    if ($("#otWorkersBadge")) {
+      const active = wk && wk.active != null ? wk.active : list.filter((w) => w.active || w.running).length;
+      $("#otWorkersBadge").textContent = list.length ? "BONAEMI " + list.length + "기 · 가동 " + active + " · 대기 " + Math.max(0, list.length - active) : "확인 불가";
+    }
+    if ($("#otWorkersMeta")) {
+      $("#otWorkersMeta").textContent = wk
+        ? (wk.next_run_at ? "다음 " + nextText(wk.next_run_at) + " · " : "") + num(wk.interval_sec || 0) + "초 주기 · 발송 " + (wk.send_owner || "BONAEMI 1")
+        : "GET /v1/platform/outreach/status";
+    }
+    box.innerHTML = list.length ? list.map((w) => {
+      const cls = (w.active || w.running) ? "run" : (w.last_error ? "err" : "");
+      const lr = w.last_result || null;
+      const tot = w.totals || {};
+      const sub = [
+        lr
+          ? (!lr.skipped
+              ? ("초안 +" + num(lr.generated || 0) + (lr.duplicates ? " · 중복 " + num(lr.duplicates) : "") + (lr.sent ? " · 발송 " + num(lr.sent) : ""))
+              : ("쉼 (" + ({ cooldown: "5분 대기", queued_enough: "대기 초안 충분", top_up_idle: "보충 불필요", disabled: "일시정지" }[lr.skipped] || lr.skipped) + ")"))
+          : "최근 실행 기록 없음",
+        tot.generated ? "누적 초안 " + num(tot.generated) : null,
+        w.next_run_at ? "다음 " + nextText(w.next_run_at) : null,
+      ].filter(Boolean).join(" · ");
+      return '<div class="mg-w ' + cls + '">' +
+        '<div class="mg-w-top"><span>' + esc(w.id || "BONAEMI") + (w.send_owner ? ' <em class="ot-wk-own">발송 전담</em>' : "") + '</span>' +
+        '<span class="mg-w-state">' + esc(OT_WK_LABEL[w.status] || w.status || "—") + '</span></div>' +
+        '<div class="mg-w-target">' + esc(w.lane || "—") + ' · ' + esc((w.sources || []).map((x) => OT_SRC_LABEL[x] || x).join("/")) + '</div>' +
+        '<div class="mg-w-sub">' + esc(sub) + '</div></div>';
+    }).join("") : '<div class="empty"><b>보내미 워커 상태를 읽지 못했습니다</b><span>관리자 키 또는 SSO 세션을 확인하세요.</span></div>';
   }
 
   function otActions(r) {
@@ -8270,6 +8336,7 @@
   function bindOutreach() {
     if (!$("#view-outreach")) return;
     $("#otRefresh").addEventListener("click", () => loadOutreach().then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
+    if ($("#otWorkersRefresh")) $("#otWorkersRefresh").addEventListener("click", () => loadOutreach().then(() => toast("보내미 5기 상태를 다시 읽었습니다.", "ok")).catch(handleErr));
     $("#otSavePolicy").addEventListener("click", () => otSavePolicy().catch(handleErr));
     $("#otGenerate").addEventListener("click", () => otGenerate().catch(handleErr));
     $("#otRun").addEventListener("click", () => otRunOnce().catch(handleErr));
@@ -8778,8 +8845,12 @@
       if (w.key === "bonaemi") {
         const l = live.outreach || {};
         const auto = otCfg.mode === "auto";
-        const st = !ot2 ? "확인 불가" : (auto ? "자동 발송 중" : "승인 후 발송 · 대기 " + num(((ot2.counts || {}).by_status || {}).queued || 0) + "건");
-        const sub = ot2 ? "오늘 발송 " + num(ot2.today && ot2.today.sent) + " / " + num(otCfg.daily_cap) + (l.error ? " · " + l.error : "") : (w.detail || "");
+        const total = l.workers || (ot2 && ot2.bonaemi && ot2.bonaemi.total) || 5;
+        const active = l.active != null ? l.active : (ot2 && ot2.bonaemi ? ot2.bonaemi.active : 0);
+        const st = !ot2
+          ? "확인 불가"
+          : (auto ? "자동 발송 중 · " + num(active) + "/" + num(total) : "승인 후 발송 · 대기 " + num(((ot2.counts || {}).by_status || {}).queued || 0) + "건");
+        const sub = ot2 ? "보내미 " + num(total) + "기 · 가동 " + num(active) + " · 오늘 발송 " + num(ot2.today && ot2.today.sent) + " / " + num(otCfg.daily_cap) + (l.error ? " · " + l.error : "") : (w.detail || "");
         return card({ name: w.name, code: w.code, role: w.role, on: Boolean(ot2 && auto), state: st, sub });
       }
       const x = ws[w.key] || null;
@@ -8911,17 +8982,55 @@
   function renderLiveBar() {
     const l = state.live;
     const s = l.stats;
-    if ($("#liveUpdated")) $("#liveUpdated").textContent = "마지막 갱신 " + liveClockText(l.lastAt) + " · " + Math.round(AUTO_POLL_MS / 1000) + "초 자동";
+    if ($("#liveUpdated"))
+      $("#liveUpdated").textContent = l.lastAt ? "마지막 갱신 " + liveClockText(l.lastAt) + " · " + Math.round(AUTO_POLL_MS / 1000) + "초 자동" : "가동 워커 확인 중…";
     if (!s) return;
     const collect = s.collect || {};
     const cw = Array.isArray(collect.workers) ? collect.workers : [];
-    const cRun = cw.filter((w) => w.status === "collecting" || w.status === "enriching").length;
+    const cRun = cw.filter((w) => w.active === true || w.status === "collecting" || w.status === "enriching").length;
+    const agents = s.agents || {};
     const mw = state.mining && state.mining.data && state.mining.data.worker ? state.mining.data.worker : null;
-    const parts = [];
-    if (cw.length) parts.push("캐미-매장 " + cRun + "/" + cw.length + " 가동");
-    if (mw) parts.push("캐미-권역 " + (Number(mw.running) || 0) + "/" + (mw.workers ? mw.workers.length : Number(mw.worker_count) || 0) + " 가동");
-    if (!mw) parts.push("캐미-권역 수치는 발굴 탭에서 갱신");
-    if ($("#liveWorkers")) $("#liveWorkers").textContent = parts.join(" · ");
+    // 캐미-매장 5 · 캐미-권역 16 · 보내미 5 — 총수/가동수/대기수를 항상 같은 자리에 보인다.
+    const storeA = agents.store || {
+      name: "캐미-매장",
+      total: cw.length || 5,
+      active: cRun,
+      idle: cw.length ? cw.length - cRun : null,
+      next_run_at: null,
+    };
+    const regionA = agents.region || {
+      name: "캐미-권역",
+      total: mw ? mw.worker_count || (mw.workers || []).length : 16,
+      active: mw ? Number(mw.running) || 0 : null,
+      idle: mw ? Math.max(0, (mw.worker_count || (mw.workers || []).length) - (Number(mw.running) || 0)) : null,
+      next_run_at: null,
+    };
+    const sendA = agents.send || null;
+    const wtext = (a, label, fallbackTotal) => {
+      if (!a) return { label, body: " 확인 중" };
+      const total = a.total != null ? a.total : fallbackTotal;
+      const active = a.active != null ? a.active : 0;
+      const idle = a.idle != null ? a.idle : Math.max(0, (total || 0) - active);
+      const next = a.next_run_at ? " · 다음 " + nextText(a.next_run_at) : "";
+      return { label, body: " " + active + "/" + (total != null ? total : "?") + " 가동 · 대기 " + idle + next };
+    };
+    const setLine = (sel, label, body, tip) => {
+      const el = $(sel);
+      if (!el) return;
+      el.innerHTML = "<strong>" + esc(label) + "</strong>" + esc(body);
+      if (tip) el.title = tip;
+    };
+    const storeLine = wtext(storeA, "캐미-매장", 5);
+    const regionLine = wtext(regionA, "캐미-권역", 16);
+    const sendLine = sendA ? wtext(sendA, "보내미", 5) : { label: "보내미", body: " 확인 중" };
+    setLine("#liveWorkers", storeLine.label, storeLine.body, storeA.cycling ? "무료 보강 24시 순환 중 — Google Places 유료 호출 없이 홈페이지 이메일·SNS 를 채웁니다." : "GET /v1/public/stats → agents.store");
+    setLine("#liveRegion", regionLine.label, regionLine.body, "GET /v1/public/stats → agents.region (발굴 워커)");
+    setLine(
+      "#liveSend",
+      sendLine.label,
+      sendLine.body + (sendA && sendA.mode ? (sendA.mode === "auto" ? " · 자동" : " · 승인 후") : ""),
+      "GET /v1/public/stats → agents.send (보내미 5기)",
+    );
     const d = l.delta || {};
     const dp = [];
     if (d.mined) dp.push("발굴 " + (d.mined > 0 ? "+" : "") + num(d.mined));
@@ -8929,6 +9038,16 @@
     if ($("#liveDelta")) $("#liveDelta").textContent = dp.length ? "직전 대비 " + dp.join(" · ") : "직전 대비 증감 없음";
     const mined = s.mining || {}, stores = s.stores || {};
     if ($("#liveTotals")) $("#liveTotals").textContent = "발굴 " + num(mined.total) + " (오늘 +" + num(mined.today) + ") · 매장 " + num(stores.total) + " (이메일 " + num(stores.email) + ")";
+  }
+  /** 다음 차례까지 남은 시간 — 20초 단위로 읽히게 짧게. */
+  function nextText(iso) {
+    const at = Date.parse(iso || "");
+    if (!Number.isFinite(at)) return "—";
+    const diff = at - Date.now();
+    if (diff <= 0) return "곧";
+    const m = Math.ceil(diff / 60000);
+    if (m < 60) return m + "분 후";
+    return Math.round(m / 60) + "시간 후";
   }
   async function autoRefreshView() {
     if (document.hidden) return;
