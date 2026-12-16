@@ -267,7 +267,8 @@ table.lab-table tr:last-child td { border-bottom: 0; }
 .ts-note { margin-top: 14px; font-size: 12px; line-height: 1.7; color: var(--muted-2); }
 .ts-note code { font-size: 11.5px; color: var(--slate); }
 .ts-apps { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; }
-.ts-apps .btn { min-height: 44px; }
+.ts-apps .btn { min-height: 44px; max-width: 100%; white-space: normal; text-align: center; }
+.ts-apps .btn > span { white-space: normal; }
 .ts-apps-note { font-size: 12px; color: var(--muted); }
 
 /* ---------- responsive ---------- */
@@ -311,4 +312,7 @@ table.lab-table tr:last-child td { border-bottom: 0; }
   .ts-code { font-size: 9.5px; padding: 2px 6px; letter-spacing: .03em; }
   .ts-new { font-size: 9px; padding: 2px 5px; }
   .ts-go { font-size: 11.5px; padding-top: 4px; }
+  .ts-apps { gap: 8px; }
+  .ts-apps .btn { width: 100%; padding: 8px 14px; line-height: 1.45; }
+  .ts-apps-note { font-size: 11.5px; }
 }
