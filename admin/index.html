@@ -1651,7 +1651,7 @@
 
         <div class="stats db-stats" id="dbCards">
           <div class="stat blue">
-            <div class="k">소상공인 DB <span class="tiny muted" style="font-weight:700">정적+실시간</span></div>
+            <div class="k" style="flex-wrap:wrap">소상공인 DB <span class="tiny muted" style="font-weight:700;white-space:nowrap">정적+실시간</span></div>
             <div class="v" id="dbSmbTotal">—</div>
             <div class="s" id="dbSmbSub">기존 KAMF 매장 디렉토리 + 실시간 수집</div>
           </div>
@@ -7105,7 +7105,7 @@
       const sub = $("#dbSmbSub");
       const wan = (v) => (v == null ? "—" : num(Math.round(Number(v) / 10000)) + "만");
       sub.innerHTML = "기존 " + num(smbBase) + " + " + (smbLive == null ? "실시간 수집 확인 중" : "실시간 수집 " + num(smbLive)) +
-        "<br>국내 " + wan(smb.domestic) + " · 해외 " + wan(smb.overseas) + " (" + num(smb.overseas_cities) + "개 도시)";
+        "<br>국내 " + wan(smb.domestic) + " · 해외 " + wan(smb.overseas);
       sub.title = "KAMF 매장 디렉토리 " + num(smbBase) + " (국내 " + num(smb.domestic) + " · 해외 " + num(smb.overseas) +
         " · " + num(smb.overseas_cities) + "개 도시) + 실시간 수집 매장 " + num(smbLive) + " (kamf_place_scores)";
     }
