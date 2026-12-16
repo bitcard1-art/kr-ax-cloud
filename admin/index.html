@@ -8113,10 +8113,11 @@
         tot.generated ? "누적 초안 " + num(tot.generated) : null,
         w.next_run_at ? "다음 " + nextText(w.next_run_at) : null,
       ].filter(Boolean).join(" · ");
+      const srcTxt = (w.sources || []).map((x) => OT_SRC_LABEL[x] || x).filter((t) => t !== w.lane);
       return '<div class="mg-w ' + cls + '">' +
         '<div class="mg-w-top"><span>' + esc(w.id || "BONAEMI") + (w.send_owner ? ' <em class="ot-wk-own">발송 전담</em>' : "") + '</span>' +
         '<span class="mg-w-state">' + esc(OT_WK_LABEL[w.status] || w.status || "—") + '</span></div>' +
-        '<div class="mg-w-target">' + esc(w.lane || "—") + ' · ' + esc((w.sources || []).map((x) => OT_SRC_LABEL[x] || x).join("/")) + '</div>' +
+        '<div class="mg-w-target">' + esc(w.lane || "—") + (srcTxt.length ? ' · ' + esc(srcTxt.join("/")) : "") + '</div>' +
         '<div class="mg-w-sub">' + esc(sub) + '</div></div>';
     }).join("") : '<div class="empty"><b>보내미 워커 상태를 읽지 못했습니다</b><span>관리자 키 또는 SSO 세션을 확인하세요.</span></div>';
   }
@@ -9044,7 +9045,7 @@
     const at = Date.parse(iso || "");
     if (!Number.isFinite(at)) return "—";
     const diff = at - Date.now();
-    if (diff <= 0) return "곧";
+    if (diff <= 0) return "1분 내";
     const m = Math.ceil(diff / 60000);
     if (m < 60) return m + "분 후";
     return Math.round(m / 60) + "시간 후";
