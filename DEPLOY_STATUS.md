@@ -448,3 +448,13 @@ Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남�
 - **검증(라이브 E2E, 백엔드 배포 후)**: `qa_live_e2e.py` — `cs-suite` v1.0.0(`/v1/cs-suite`, 테넌트 `krsys`·`demo-clinic`·별칭 `krsys-demo`)·`bpo-suite` v1.0.0(`/v1/bpo-suite`, 기본 `krsys-bpo`·별칭 `krsys-demo`). CS: 시연 로그인 → 셸, 6개 화면(대시보드·인박스·PPR 승인·위젯·테넌트·보안) 실데이터(접수 11 · 자동 안내율 45.5% · 첫 응답 9.6분 · 승인 대기 3), 1440·390 넘침 0 · 에러 0. BPO: 9개 화면(관제·프로젝트·배정·정산·PPR·KAMF 매장·KAMF 고객·감사·테넌트) 실데이터(프로젝트 6 · AI 배정 67% · 이번 달 정산 12,240원 · 매장 5 · 감사 12행), 넘침 0 · 에러 0. 두 콘솔 모두 백엔드 상태 안내는 자동으로 사라짐.
 - **참고**: `bpo-suite` 는 `principalFallback: true` 라 세션 없이도 관제 화면이 바로 열린다(로그인 화면 생략). 꺼지면 `/bpo/` 시연 로그인이 그대로 쓰인다(테넌트 기본 `krsys-demo` → 별칭 `krsys-bpo`).
 - **스크린샷**: `screenshots/consoles/live/`(정적), `screenshots/consoles/e2e/`(실연동 1440·390 전 화면), `screenshots/consoles/mock/`(라우팅 하네스). 전달본 `downloads/lab-hub-390.png` · `downloads/cloud-cs-390.png` · `downloads/cloud-bpo-390.png`.
+
+## 2026-12-16 — 📱 /apps/ AIDODO 앱 다운로드 센터 (지인에게 링크 하나로 APK 설치)
+
+- **`/apps/`** (커밋 `9aa736d`, 보정 `f4d0e2b`급): 지인에게 주소 하나만 보내면 바로 설치되는 다운로드 센터. 앱 3종 — **KAMF v1.0.7**(12,734,521B) · **PRO v1.0.7**(22,890,435B) · **Showcase v1.0.6**(8,175,875B). APK는 `apps/` 폴더에 원본 그대로 두고 GitHub Pages가 `application/vnd.android.package-archive` 로 서빙.
+- **앱마다 두 버튼**: [⬇ 안드로이드 APK 다운로드] = `href="/apps/aidodo-*.apk"` + `download` 속성(직접 링크) / [🌐 웹(PWA)으로 바로 열기] = `kamf.aidodo.kr` · `pro.aidodo.kr` · `showcase.aidodo.kr`. 카드에 버전·용량·업데이트 날짜, 안드로이드 “출처를 알 수 없는 앱 허용” 안내 1줄(🛡️).
+- **지인에게 보내기**: 페이지 링크·앱별 설치 링크를 복사. 모바일은 `navigator.share`(카톡·문자 공유 시트) → 실패/미지원이면 클립보드 복사 → 토스트(“링크를 복사했습니다 — 카톡·문자에 붙여 넣으세요”). 설치 막힐 때 안내 3종(안드로이드·아이폰 홈 화면 추가·PC에서 링크 전달).
+- **`/lab/` 연결**: 상단 메뉴 「앱 다운로드」(`/apps/`) + 테스트 공간 카드 아래 「📱 지인에게 보낼 앱 설치 링크 — AIDODO 앱 다운로드 센터」 버튼(KO/EN).
+- **검증(라이브)**: `qa_apps.py` — `/apps/` 1440·390 넘침 0 · 콘솔 에러 0 · 카드 3장의 APK href/`download`/웹 URL 일치 · 공유 토스트 정상. APK **HEAD 200** + `content-length`가 로컬 파일과 바이트 단위 일치(KAMF 12,734,521 / PRO 22,890,435 / Showcase 8,175,875). `qa_apps_link.py` — `/lab/` 메뉴·버튼 클릭 → `/apps/` 이동, 첫 APK 클릭 → 실제 다운로드(파일명 `aidodo-kamf-v1.0.7.apk`, 12,734,521B).
+- **390 보정**: 테스트 공간 아래 앱 버튼이 390px에서 59px 넘치던 문제 → `max-width:100%`·줄바꿈 허용·420px 이하 전폭 버튼. `/lab/` 1440·390 넘침 0 재확인.
+- **스크린샷**: `downloads/cloud-apps-390.png`(전달본) · `screenshots/consoles/apps/`·`apps-live/`.
