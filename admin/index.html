@@ -793,7 +793,7 @@
   @media (max-width:1180px){.wk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:760px){.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-api{display:none}.wk-tag{margin-left:0;margin-top:6px}}
 
-  /* ── 💬 9대 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
+  /* ── 💬 10대 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
   .br-badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
   .br-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3b4a66;white-space:nowrap}
   .br-chip .dot{width:6px;height:6px;flex:none}
@@ -2118,12 +2118,12 @@
       </section>
 
       <!-- 8. 역할 전환 미리보기 — 대표님 전용(테스트) -->
-      <!-- 💬 9대 본부장 회의 단톡방 -->
+      <!-- 💬 10대 본부장 회의 단톡방 -->
       <section id="view-boardroom" class="hidden">
         <div class="page-head">
           <div>
-            <h2>💬 9대 본부장 회의 단톡방</h2>
-            <p>의장(이영도 대표) · 고도희 총괄 · 8본부장 <b>10인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
+            <h2>💬 10대 본부장 회의 단톡방</h2>
+            <p>의장(이영도 대표) · 고도희 총괄 · 9본부장 <b>11인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 기술·인프라(개발) 데스크 오태훈 본부장도 함께 있습니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -2151,7 +2151,7 @@
               <button class="btn btn-ghost btn-sm br-wide-btn" id="brWide" type="button" aria-pressed="false" title="좌우 패널을 접고 단톡방을 전체 폭으로 봅니다">⤢ 크게 보기</button>
             </div>
             <div class="br-people" id="brPeople"></div>
-            <div class="br-body" id="brBody"><div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
+            <div class="br-body" id="brBody"><div class="br-empty"><b>10대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
             <div class="br-composer">
               <div class="br-input-row">
                 <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다. (🎙로 말해도 됩니다)"></textarea>
@@ -6212,8 +6212,8 @@
   };
   const ROLE_ORDER_ALL = ["supplier", "buyer", "client", "owner", "expert", "customer", "admin"];
   const ROLE_ICON = { supplier: "SU", buyer: "BU", client: "CL", owner: "OW", expert: "EX", customer: "ME", admin: "AD" };
-  // ── 💬 9대 본부장 회의 단톡방 (Executive Boardroom) ──────────────
-  // 의장 포함 10인 · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
+  // ── 💬 10대 본부장 회의 단톡방 (Executive Boardroom) ──────────────
+  // 의장 포함 11인(d10 오태훈 기술·인프라 개발 데스크 포함) · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
   // · 고도희 총괄 결론 정리 → 합의안 · 의장 승인 대기 카드.
   const BR_SCHEDULE_FALLBACK = "예약 회의 · 13:00 (Asia/Ho_Chi_Minh)";
 
@@ -6249,10 +6249,11 @@
     const sched = meta.schedule || {};
     const eng = meta.engine || {};
     const pending = state.br.threads.reduce((n, t) => n + (Number(t.approvals_pending) || 0), 0);
-    const parts = (meta.participants || []).length || 10;
+    const parts = (meta.participants || []).length || 11;
+    const heads = Number(meta.heads) || Math.max(parts - 1, 10);
     const chips = [
       '<span class="br-chip meet">🗓 ' + esc(sched.label || BR_SCHEDULE_FALLBACK) + (sched.next_label ? " · 다음 " + esc(sched.next_label) : "") + "</span>",
-      '<span class="br-chip">👥 의장 포함 ' + esc(String(parts)) + "인 · 의장 " + esc(meta.chair ? meta.chair.name : "이영도") + " + 총괄 1 + 본부장 8</span>",
+      '<span class="br-chip">👥 의장 포함 ' + esc(String(parts)) + "인 · 의장 " + esc(meta.chair ? meta.chair.name : "이영도") + " + 총괄 1 + 본부장 " + esc(String(Math.max(heads - 1, 1))) + "</span>",
       eng.configured
         ? '<span class="br-chip ok"><span class="dot ok"></span>Gemini 연결 · ' + esc(eng.model || "gemini-2.5-flash") + "</span>"
         : '<span class="br-chip warn"><span class="dot warn"></span>규칙 폴백 모드</span>',
@@ -6301,7 +6302,7 @@
     const box = $("#brPeople");
     if (!box) return;
     const who = brWho();
-    const order = ["chair", "godohui", "yujinseo", "chasubin", "baeeunyeong", "munseoa", "songchaewon", "choeyujin", "jeonghayeong", "gangsuyeon"];
+    const order = ["chair", "godohui", "yujinseo", "chasubin", "baeeunyeong", "munseoa", "songchaewon", "choeyujin", "jeonghayeong", "gangsuyeon", "ohth"];
     const list = order.map((k) => who[k]).filter(Boolean);
     if (!list.length) { box.innerHTML = ""; return; }
     box.innerHTML = list
@@ -6344,7 +6345,7 @@
     if (!box) return;
     const d = state.br.detail;
     if (!d) {
-      box.innerHTML = '<div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
+      box.innerHTML = '<div class="br-empty"><b>10대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
       return;
     }
     const who = brWho();
@@ -6457,7 +6458,7 @@
     const sched = (state.br.meta && state.br.meta.schedule) || {};
     const sub = [
       '<span class="badge ' + (d.thread.status === "concluded" ? "b-won" : "b-new") + '">' + (d.thread.status === "concluded" ? "합의 완료" : "진행 중") + "</span>",
-      "<span>의장 + 본부장 9인 · " + ((d.messages || []).length) + "발언</span>",
+      "<span>의장 + 본부장 " + ((state.br.meta && state.br.meta.heads) || 10) + "인 · " + ((d.messages || []).length) + "발언</span>",
       sched.label ? "<span>· " + esc(sched.label) + "</span>" : "",
     ].join("");
     if ($("#brChatSub")) $("#brChatSub").innerHTML = sub;
@@ -6606,9 +6607,9 @@
 
   function brNewMeeting() {
     openModal({
-      title: "새 안건 회의 소집 — 9대 본부장 단톡방",
+      title: "새 안건 회의 소집 — 10대 본부장 단톡방",
       body:
-        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 10인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 8본부장이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
+        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 11인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 9본부장(기술·인프라 개발 데스크 오태훈 포함)이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
         '<div class="field"><label for="brNewTitle">안건 제목</label><input id="brNewTitle" class="input" maxlength="120" placeholder="예: KAMF 매장 예약 자동화 범위"></div>' +
         '<div class="field"><label for="brNewAgenda">안건 내용 (의장 발언)</label><textarea id="brNewAgenda" class="input" rows="5" maxlength="2000" placeholder="무엇을 정할지, 어떤 선을 지킬지 적어 주세요."></textarea></div>' +
         '<label class="tiny" style="display:flex;gap:7px;align-items:flex-start;color:#44536e"><input type="checkbox" id="brNewConclude" style="margin-top:2px"><span>발언 뒤 <b>고도희 총괄 결론 정리</b>까지 한 번에 실행</span></label>',
