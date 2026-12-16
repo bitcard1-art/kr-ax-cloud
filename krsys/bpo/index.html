@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>콘솔로 이동 중 — cloud.aidodo.kr</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E"
+    />
+    <script>
+      /* 회사별 주소(/{tenant}/cs · /{tenant}/sales · /{tenant}/bpo · /{tenant}/edc) →
+         그 회사 테넌트로 여는 콘솔(/{console}/?tenant={tenant}).
+         정적 호스팅(GitHub Pages)이라 서버 라우팅이 없다. 이 정적 엔트리와 루트 404.html 이
+         같은 규칙으로 테넌트를 골라 넘긴다(신규 기업 테넌트도 폴더 생성 없이 동작). */
+      (function () {
+        var match = location.pathname
+          .replace(/\/+$/, '')
+          .match(/^\/([A-Za-z0-9][A-Za-z0-9._-]{0,39})\/(cs|sales|bpo|edc)$/i);
+        var slug = ((match ? match[1] : 'krsys') || 'krsys').toLowerCase().replace(/[^a-z0-9-]/g, '-') || 'krsys';
+        var name = ((match ? match[2] : 'cs') || 'cs').toLowerCase();
+        var target = name === 'edc' ? 'bpo' : name;
+        location.replace('/' + target + '/?tenant=' + encodeURIComponent(slug));
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0;url=/cs/?tenant=krsys" /></noscript>
+  </head>
+  <body
+    style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#e6ebf2;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif"
+  >
+    <p style="font-size:14px;line-height:1.8;text-align:center">
+      해당 회사의 콘솔을 여는 중입니다.<br />
+      잠시 후 자동으로 이동하지 않으면 <a style="color:#c8b08a" href="/cs/?tenant=krsys">여기를 눌러 주세요</a>.
+    </p>
+  </body>
+</html>

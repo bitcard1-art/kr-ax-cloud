@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>페이지를 찾을 수 없습니다 — AX Cloud</title>
+<script>
+/* 회사별 콘솔 주소 라우터 — 정적 호스팅(GitHub Pages)에는 서버 라우팅이 없어서,
+   존재하지 않는 주소는 이 404.html 로 떨어진다. 여기서 /{tenant}/cs · /{tenant}/sales ·
+   /{tenant}/bpo · /{tenant}/edc 패턴을 감지해 그 테넌트로 콘솔을 연다(?tenant=).
+   → 신규 기업 테넌트도 폴더를 만들지 않고 바로 자기 콘솔 주소를 쓸 수 있다. */
+(function () {
+  var match = location.pathname.replace(/\/+$/, '').match(/^\/([A-Za-z0-9][A-Za-z0-9._-]{0,39})\/(cs|sales|bpo|edc)$/i);
+  if (!match) return;
+  var slug = decodeURIComponent(match[1]).toLowerCase().replace(/[^a-z0-9-]/g, '-');
+  if (!slug) return;
+  var name = match[2].toLowerCase();
+  var target = name === 'edc' ? 'bpo' : name;
+  location.replace('/' + target + '/?tenant=' + encodeURIComponent(slug));
+})();
+</script>
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
