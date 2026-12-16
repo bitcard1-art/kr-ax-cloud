@@ -115,6 +115,13 @@
   .nav-btn .count{margin-left:auto;font-size:11px;font-weight:800;background:var(--warn-soft);color:var(--warn);
     border-radius:999px;padding:1px 7px}
   .nav-btn .count.zero{background:var(--grey-soft);color:var(--grey)}
+  /* 외부 콘솔 바로가기 — AI BPO 관제(/bpo/) */
+  a.nav-btn{color:#3b4a66;text-decoration:none}
+  a.nav-btn:hover{background:#eef2f9;text-decoration:none}
+  a.nav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav-btn .ext{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.01em;color:var(--grey);
+    background:var(--grey-soft);border-radius:999px;padding:1px 7px;white-space:nowrap;flex:none}
+  a.nav-btn:hover .ext{color:var(--navy);background:#e3ebf8}
   .side-foot{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
   .side-foot code{font-family:var(--mono);font-size:10.5px;background:#eef2f9;padding:1px 4px;border-radius:4px;word-break:break-all}
   .side-links{display:flex;flex-direction:column;gap:3px;margin-top:8px}
@@ -1030,6 +1037,9 @@
       <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
       <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
       <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
+      <a class="nav-btn" href="/bpo/" target="_blank" rel="noopener"
+        title="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제 (bpo.aidodo.kr · 새 탭)"
+        aria-label="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제, 새 탭으로 열기"><span>🏢 AI BPO 관제</span><span class="ext" aria-hidden="true">bpo ↗</span></a>
       <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
       <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
       <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영업 실행 에이전트</span><span class="count zero" id="navOutreach">0</span></button>
