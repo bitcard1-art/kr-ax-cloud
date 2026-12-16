@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDODO 앱 다운로드 센터 — 안드로이드 APK · 웹 바로 열기 | AX Cloud</title>
+<meta name="description" content="지인에게 링크 하나만 보내면 바로 설치되는 AIDODO 앱 다운로드 센터. KAMF v1.0.7 · PRO v1.0.7 · Showcase v1.0.6 — 안드로이드 APK 설치 또는 웹(PWA)으로 바로 열기.">
+<meta name="author" content="KRSYS Inc. · 이영도 (Founder &amp; Chairman)">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0F172A">
+<link rel="canonical" href="https://cloud.aidodo.kr/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AX Cloud · AIDODO 앱 다운로드 센터">
+<meta property="og:title" content="AIDODO 앱 다운로드 센터 — 안드로이드 APK · 웹 바로 열기">
+<meta property="og:description" content="링크 하나만 보내면 끝. KAMF · PRO · Showcase 앱을 안드로이드 APK로 설치하거나 웹(PWA)으로 바로 엽니다.">
+<meta property="og:url" content="https://cloud.aidodo.kr/apps/">
+<meta property="og:image" content="https://cloud.aidodo.kr/assets/og-ax.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-2: #1B2A44;
+    --gold: #B08344;
+    --gold-soft: #F4EBDC;
+    --bg: #F6F8FB;
+    --soft: #F1F4F9;
+    --line: #E3E8F0;
+    --slate: #334155;
+    --muted: #64748B;
+    --muted-2: #8593A6;
+    --radius: 16px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 1px 3px rgba(15, 23, 42, .04);
+    --shadow: 0 10px 28px rgba(15, 23, 42, .10);
+    --green: #12815A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--slate);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* header */
+  .site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .nav-inner { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand svg { width: 34px; height: 34px; flex: none; }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-name { font-weight: 800; letter-spacing: .06em; font-size: 14px; color: var(--navy); }
+  .brand-sub { font-size: 10.5px; letter-spacing: .04em; color: var(--muted-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-spacer { flex: 1 1 auto; }
+  .nav-link { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .nav-link:hover { color: var(--navy); }
+
+  /* hero */
+  .hero {
+    background:
+      radial-gradient(760px 380px at 12% -10%, rgba(29, 78, 216, .10), transparent 60%),
+      radial-gradient(620px 340px at 92% 0%, rgba(176, 131, 68, .16), transparent 62%),
+      linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 42px 0 34px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    font-size: 12.5px; font-weight: 700; color: var(--navy); box-shadow: var(--shadow-sm);
+  }
+  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+  .hero h1 { margin: 16px 0 12px; font-size: clamp(26px, 4.4vw, 40px); line-height: 1.22; letter-spacing: -.03em; color: var(--navy); }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { margin: 0; max-width: 62ch; font-size: 15.5px; color: var(--slate); }
+  .hero p b { color: var(--navy); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid transparent;
+    font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--navy); color: #fff; box-shadow: var(--shadow-sm); }
+  .btn-primary:hover { background: var(--navy-2); }
+  .btn-ghost { background: #fff; color: var(--navy); border-color: var(--line); box-shadow: var(--shadow-sm); }
+  .btn-ghost:hover { border-color: var(--navy); }
+  .btn-gold { background: var(--gold-soft); color: #7A5A22; border-color: #E6D4B4; }
+  .btn-gold:hover { background: #EFE1CB; }
+  .btn-block { width: 100%; }
+
+  /* apps */
+  .sec { padding: 34px 0 8px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: clamp(20px, 2.6vw, 26px); color: var(--navy); letter-spacing: -.02em; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+  .app-card {
+    display: flex; flex-direction: column; gap: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow-sm);
+  }
+  .app-top { display: flex; align-items: flex-start; gap: 12px; }
+  .app-logo {
+    width: 46px; height: 46px; flex: none; border-radius: 13px; display: grid; place-items: center;
+    font-weight: 800; font-size: 15px; color: #fff; background: var(--navy); letter-spacing: .02em;
+  }
+  .app-logo.gold { background: linear-gradient(140deg, #B08344, #8A6524); }
+  .app-logo.blue { background: linear-gradient(140deg, #1D4ED8, #1E3A8A); }
+  .app-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .app-title h3 { margin: 0; font-size: 17px; color: var(--navy); line-height: 1.3; }
+  .app-title span { font-size: 12.5px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px;
+    background: var(--gold-soft); color: #7A5A22; border: 1px solid #E6D4B4; white-space: nowrap;
+  }
+  .tag.grey { background: var(--soft); color: var(--muted); border-color: var(--line); }
+  .app-desc { margin: 0; font-size: 13.5px; color: var(--slate); }
+  .app-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .app-meta { font-size: 11.5px; color: var(--muted-2); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+
+  .hint {
+    display: flex; gap: 8px; align-items: flex-start;
+    background: var(--soft); border: 1px dashed var(--line); border-radius: 12px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.6; color: var(--muted);
+  }
+  .hint b { color: var(--navy); }
+
+  /* share */
+  .share-box {
+    margin: 26px 0 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow-sm);
+  }
+  .share-box h3 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+  .share-box p { margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .share-text {
+    flex: 1 1 320px; min-width: 0; display: flex; align-items: center;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    padding: 10px 12px; font-size: 13px; color: var(--slate);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px);
+    background: var(--navy); color: #fff; font-size: 13px; font-weight: 700;
+    padding: 11px 16px; border-radius: 12px; box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .guide { padding: 30px 0 10px; }
+  .guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .guide-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-sm); }
+  .guide-card h4 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+  .guide-card ol { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+
+  footer.foot { margin-top: 34px; padding: 26px 0 40px; background: var(--soft); border-top: 1px solid var(--line); }
+  .foot p { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; margin-bottom: 10px; }
+  .foot-links a { color: var(--slate); font-weight: 600; }
+  .foot-links a:hover { color: var(--navy); }
+
+  @media (max-width: 900px) {
+    .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .hero { padding: 30px 0 26px; }
+    .hero h1 { font-size: 25px; }
+    .hero p { font-size: 14.5px; }
+    .sec { padding: 26px 0 4px; }
+    .app-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .app-card { padding: 16px; gap: 10px; }
+    .btn { min-height: 48px; font-size: 15px; }
+    .hero-actions .btn { flex: 1 1 160px; }
+    .share-text { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="AX Cloud">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span class="brand-txt">
+        <span class="brand-name">AX CLOUD</span>
+        <span class="brand-sub">AIDODO 앱 다운로드 센터 · KRSYS Inc.</span>
+      </span>
+    </a>
+    <span class="nav-spacer"></span>
+    <a class="nav-link" href="/lab/">🧪 테스트 공간</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow"><span class="dot"></span>AIDODO 앱 다운로드 센터 — 링크 하나로 설치</span>
+      <h1>링크만 보내면,<br><em>바로 열리고 바로 설치</em>됩니다</h1>
+      <p>지인에게 이 페이지 주소 하나만 카톡·문자로 보내면 됩니다. 안드로이드폰은 <b>APK 설치</b>, 아이폰은 <b>웹(PWA)으로 바로 열기</b>를 누르면 홈 화면에 추가할 수 있습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">앱 3종 보기</a>
+        <button class="btn btn-ghost" type="button" data-share-link>이 페이지 링크 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="apps">
+    <div class="container">
+      <div class="sec-head">
+        <h2>AIDODO 앱 3종</h2>
+        <p>설치 파일은 이 페이지에서 직접 내려받습니다(외부 스토어 심사 없이 바로 설치). 웹 주소는 설치 없이 그대로 쓸 수 있습니다.</p>
+      </div>
+
+      <div class="app-grid">
+        <!-- KAMF -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-logo gold">K</div>
+            <div class="app-title">
+              <h3>KAMF</h3>
+              <span>동네 매장 운영 AI — 예약·단골·안부·쿠폰</span>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="tag">v1.0.7</span>
+            <span class="tag grey" data-size="aidodo-kamf-v1.0.7.apk">12.1MB</span>
+            <span class="tag grey">Android · Web</span>
+          </div>
+          <p class="app-desc">사장님 폰에서 오늘 예약·방문·만족도를 확인하고, AI가 만든 안부 문자 초안을 승인해 발송합니다.</p>
+          <div class="app-actions">
+            <a class="btn btn-primary btn-block" href="/apps/aidodo-kamf-v1.0.7.apk" download>⬇ 안드로이드 APK 다운로드</a>
+            <a class="btn btn-ghost btn-block" href="https://kamf.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
+          </div>
+          <div class="app-meta"><span>파일 aidodo-kamf-v1.0.7.apk</span><span>업데이트 2026-12-15</span></div>
+        </article>
+
+        <!-- PRO -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-logo blue">P</div>
+            <div class="app-title">
+              <h3>PRO</h3>
+              <span>사장님·전문가 업무 콘솔 — 현장·정산·고객</span>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="tag">v1.0.7</span>
+            <span class="tag grey" data-size="aidodo-pro-v1.0.7.apk">21.8MB</span>
+            <span class="tag grey">Android · Web</span>
+          </div>
+          <p class="app-desc">현장에서 접수한 일을 AI가 정리하고, 견적·정산·고객 응대를 한 화면에서 처리합니다.</p>
+          <div class="app-actions">
+            <a class="btn btn-primary btn-block" href="/apps/aidodo-pro-v1.0.7.apk" download>⬇ 안드로이드 APK 다운로드</a>
+            <a class="btn btn-ghost btn-block" href="https://pro.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
+          </div>
+          <div class="app-meta"><span>파일 aidodo-pro-v1.0.7.apk</span><span>업데이트 2026-12-15</span></div>
+        </article>
+
+        <!-- Showcase -->
+        <article class="app-card">
+          <div class="app-top">
+            <div class="app-logo">S</div>
+            <div class="app-title">
+              <h3>Showcase</h3>
+              <span>AIDODO 쇼케이스 — AI가 일하는 회사 소개</span>
+            </div>
+          </div>
+          <div class="badges">
+            <span class="tag">v1.0.6</span>
+            <span class="tag grey" data-size="aidodo-showcase-v1.0.6.apk">7.8MB</span>
+            <span class="tag grey">Android · Web</span>
+          </div>
+          <p class="app-desc">AIDODO 제품군과 실제 사례를 앱으로 보여 줍니다. 상담 자리에서 바로 띄워 설명할 때 씁니다.</p>
+          <div class="app-actions">
+            <a class="btn btn-primary btn-block" href="/apps/aidodo-showcase-v1.0.6.apk" download>⬇ 안드로이드 APK 다운로드</a>
+            <a class="btn btn-ghost btn-block" href="https://showcase.aidodo.kr" target="_blank" rel="noopener">🌐 웹(PWA)으로 바로 열기</a>
+          </div>
+          <div class="app-meta"><span>파일 aidodo-showcase-v1.0.6.apk</span><span>업데이트 2026-12-15</span></div>
+        </article>
+      </div>
+
+      <div class="hint" style="margin-top:16px">
+        <span aria-hidden="true">🛡️</span>
+        <span><b>안드로이드 설치 안내 —</b> 내려받은 APK를 누르면 “출처를 알 수 없는 앱” 경고가 한 번 뜹니다. <b>[설정] → [허용]</b>을 누르면 설치가 이어집니다. 이 파일은 Google Play를 거치지 않는 사내 배포본입니다.</span>
+      </div>
+
+      <div class="share-box">
+        <h3>지인에게 바로 보내기</h3>
+        <p>아래 링크를 복사해 카톡·문자에 붙여 넣으면, 받은 사람은 누르는 것만으로 설치 화면까지 옵니다.</p>
+        <div class="share-row">
+          <div class="share-text" id="shareText">https://cloud.aidodo.kr/apps/</div>
+          <button class="btn btn-primary" type="button" data-share-link>링크 복사</button>
+          <button class="btn btn-gold" type="button" data-share-app="aidodo-kamf-v1.0.7.apk">KAMF 설치 링크</button>
+          <button class="btn btn-gold" type="button" data-share-app="aidodo-pro-v1.0.7.apk">PRO 설치 링크</button>
+          <button class="btn btn-gold" type="button" data-share-app="aidodo-showcase-v1.0.6.apk">Showcase 설치 링크</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide">
+    <div class="container">
+      <div class="sec-head" style="margin-bottom:16px">
+        <h2>설치가 막힐 때</h2>
+        <p>휴대폰 기종마다 문구가 조금 다릅니다. 아래 순서대로 하면 대부분 해결됩니다.</p>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h4>안드로이드 — APK 설치</h4>
+          <ol>
+            <li>[안드로이드 APK 다운로드]를 누릅니다.</li>
+            <li>내려받기 알림 또는 [파일] 앱에서 APK를 누릅니다.</li>
+            <li>“출처를 알 수 없는 앱” 안내가 뜨면 [설정] → [이 출처 허용]을 켭니다.</li>
+            <li>[설치] → [열기]를 누릅니다.</li>
+          </ol>
+        </div>
+        <div class="guide-card">
+          <h4>아이폰 — 웹(PWA)으로 열기</h4>
+          <ol>
+            <li>APK는 안드로이드 전용입니다. [웹(PWA)으로 바로 열기]를 누릅니다.</li>
+            <li>Safari 하단 [공유] → [홈 화면에 추가]를 누릅니다.</li>
+            <li>홈 화면 아이콘으로 앱처럼 실행됩니다.</li>
+          </ol>
+        </div>
+        <div class="guide-card">
+          <h4>PC — 링크만 전달</h4>
+          <ol>
+            <li>[링크 복사]로 주소를 복사해 카톡·문자로 보냅니다.</li>
+            <li>받은 사람이 휴대폰에서 열면 위 순서대로 설치합니다.</li>
+            <li>PC에서는 [웹(PWA)으로 바로 열기]로 그대로 쓸 수 있습니다.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-links">
+      <a href="/">AX Cloud 홈</a>
+      <a href="/lab/">🧪 테스트 공간</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+    </div>
+    <p>주식회사 케이알시스 (KRSYS Inc.) · 대표 이영도 · 사업자등록번호 214-87-82859 · 통신판매업 2014-경기광명-0064</p>
+    <p>경기도 광명시 하안로 60, B-1008 · godori@aidodo.kr · +82-2-1544-7668</p>
+    <p style="margin-top:8px;color:var(--muted-2)">설치 파일은 케이알시스가 직접 배포하는 사내 빌드입니다. 서명이 다른 변조 파일이 의심되면 이 페이지에서 다시 내려받으세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var SITE = "https://cloud.aidodo.kr/apps/";
+  var toast = document.getElementById("toast");
+  var timer = null;
+
+  function notify(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.className = "toast show";
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.className = "toast"; }, 2200);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(
+        function () { return true; },
+        function () { return legacyCopy(text); }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text) {
+    try {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "-1000px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function shareText(appFile) {
+    if (!appFile) return SITE;
+    return "AIDODO 앱 설치 링크 — " + SITE + appFile + " (안드로이드는 APK 설치, 아이폰은 " + SITE + " 에서 웹으로)";
+  }
+
+  function handle(file) {
+    var text = shareText(file);
+    // 폰에서는 OS 공유 시트(카톡·문자)를 먼저 시도한다.
+    if (navigator.share) {
+      navigator.share({ title: "AIDODO 앱 다운로드", text: text, url: file ? SITE + file : SITE }).then(
+        function () { notify("공유 창을 열었습니다"); },
+        function () { copy(text).then(function (ok) { notify(ok ? "링크를 복사했습니다" : "복사가 막혔습니다 — 주소창의 링크를 길게 눌러 복사하세요"); }); }
+      );
+      return;
+    }
+    copy(text).then(function (ok) {
+      notify(ok ? "링크를 복사했습니다 — 카톡·문자에 붙여 넣으세요" : "복사가 막혔습니다 — 주소창의 링크를 길게 눌러 복사하세요");
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share-link]"), function (button) {
+    button.addEventListener("click", function () { handle(""); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share-app]"), function (button) {
+    button.addEventListener("click", function () { handle(button.getAttribute("data-share-app")); });
+  });
+})();
+</script>
+</body>
+</html>

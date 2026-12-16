@@ -18,6 +18,7 @@
   /* ───────────────────────── i18n ───────────────────────── */
   var EN = {
     navTest: "Test spaces",
+    navApps: "Apps",
     navCatalog: "Solutions",
     navFlow: "3 steps",
     navSecurity: "Security",
@@ -59,6 +60,8 @@
     ts4P: "Outsourced operations · AI+human dispatch · settlement · KAMF stores",
     tsGo: "Open console →",
     tsNew: "New",
+    tsApps: "📱 App install link to send — AIDODO app download center",
+    tsAppsNote: "KAMF v1.0.7 · PRO v1.0.7 · Showcase v1.0.6 — APK install or open in the browser (PWA)",
     tsNote:
       "Sign-in for the CS and BPO consoles opens in the same screen as soon as their backends (<code>api.aidodo.kr/v1/cs-suite</code> · <code>/v1/bpo-suite</code>) are deployed. While a backend does not answer, the console only shows that state at the top.",
     flowKicker: "Testbed · 3 steps",
