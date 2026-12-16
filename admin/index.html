@@ -444,7 +444,8 @@
   }
 
   /* ── 📊 통합 DB 활용 ────────────────────────────── */
-  .db-stats{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+  .db-stats{grid-template-columns:repeat(7,minmax(0,1fr))}
+  @media (max-width:1180px){.db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .db-stats .stat .v{font-size:22px}
   .db-stats .stat .s{line-height:1.45}
   /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
