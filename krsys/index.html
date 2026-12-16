@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="케이알시스(krsys) 전용 콘솔 — 고객센터 CS · 영업 5축 · AI BPO · EDC." />
-    <title>케이알시스 콘솔 — 고객센터 · 영업 · BPO | cloud.aidodo.kr</title>
+    <meta name="description" content="케이알시스(krsys) 전용 콘솔 — 고객센터 CS · 영업 5축 · 인바운드 AI 콜센터 · 아웃바운드 AI 콜센터." />
+    <title>케이알시스 콘솔 — 고객센터 · 영업 · AI 콜센터 | cloud.aidodo.kr</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E"
@@ -21,16 +21,20 @@
       .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: #8a6d3f; }
       h1 { margin: 12px 0 8px; font-size: clamp(24px, 4.6vw, 34px); letter-spacing: -.02em; }
       p.lead { margin: 0 0 28px; color: #55637a; font-size: 15px; line-height: 1.8; }
-      .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+      .grid { display: grid; gap: 14px; grid-template-columns: 1fr; align-items: stretch; }
+      @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       a.card {
-        display: block; padding: 20px 22px; border-radius: 14px; background: #fff;
+        display: flex; flex-direction: column; height: 100%; padding: 20px 22px; border-radius: 14px; background: #fff;
         border: 1px solid #e2e8f2; text-decoration: none; color: inherit;
         box-shadow: 0 1px 2px rgba(16, 32, 56, .04); transition: transform .12s ease, box-shadow .12s ease;
       }
       a.card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16, 32, 56, .09); }
       .card b { display: block; font-size: 16px; }
       .card span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: #66748a; }
-      .card em { display: inline-block; margin-top: 12px; font-size: 12px; font-style: normal; color: #8a6d3f; font-weight: 700; }
+      .card em {
+        display: block; margin-top: auto; padding-top: 12px; font-size: 12px; font-style: normal;
+        color: #8a6d3f; font-weight: 700; overflow-wrap: anywhere;
+      }
       footer { margin-top: 34px; font-size: 12px; color: #7b8798; line-height: 1.8; }
     </style>
   </head>
@@ -49,18 +53,24 @@
         </a>
         <a class="card" href="/krsys/sales/">
           <b>영업 5축 콘솔</b>
-          <span>파이프라인 · 견적/승인함 · 원가표 · 오케스트레이션</span>
+          <span>파이프라인 · 견적/승인함 · 원가표 · 오케스트레이션 · 영업 기획</span>
           <em>/krsys/sales → 열기</em>
         </a>
-        <a class="card" href="/krsys/bpo/">
-          <b>AI BPO 관제</b>
-          <span>위탁 관제 · AI+사람 배정 · 정산 · 승인 게이트</span>
-          <em>/krsys/bpo → 열기</em>
+        <a class="card" href="/krsys/in_call/">
+          <b>인바운드 AI 콜센터</b>
+          <span>실시간 수신 응대 · 의도 분류 · Barge-in · 상담원 이관</span>
+          <em>/krsys/in_call → /in_call/?tenant=krsys 열기</em>
+        </a>
+        <a class="card" href="/krsys/out_call/">
+          <b>아웃바운드 AI 콜센터</b>
+          <span>EDC 가맹점 재확인 · 유지보수 D-30 갱신 · 재발신·PPR 가드레일</span>
+          <em>/krsys/out_call → /out_call/?tenant=krsys 열기</em>
         </a>
       </div>
       <footer>
         신규 기업 테넌트도 같은 규칙으로 열립니다 — <code>cloud.aidodo.kr/{테넌트}/cs</code>,
-        <code>cloud.aidodo.kr/{테넌트}/sales</code>, <code>/{테넌트}/bpo</code>.<br />
+        <code>cloud.aidodo.kr/{테넌트}/sales</code>, <code>/{테넌트}/in_call</code>,
+        <code>/{테넌트}/out_call</code>.<br />
         © 2026 KRSYS Inc. · AI가 실행하고, 사람이 승인합니다.
       </footer>
     </main>

@@ -10,14 +10,14 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230F172A'/%3E%3Cpath d='M18 45 32 18l14 27' stroke='%23fff' stroke-width='4.2' fill='none' stroke-linecap='square'/%3E%3Crect x='42' y='43' width='8' height='8' fill='%23B08344'/%3E%3C/svg%3E"
     />
     <script>
-      /* 회사별 주소(/{tenant}/cs · /{tenant}/sales · /{tenant}/bpo · /{tenant}/edc) →
+      /* 회사별 주소(/{tenant}/cs · /{tenant}/sales · /{tenant}/in_call · /{tenant}/out_call · /{tenant}/bpo · /{tenant}/edc) →
          그 회사 테넌트로 여는 콘솔(/{console}/?tenant={tenant}).
          정적 호스팅(GitHub Pages)이라 서버 라우팅이 없다. 이 정적 엔트리와 루트 404.html 이
          같은 규칙으로 테넌트를 골라 넘긴다(신규 기업 테넌트도 폴더 생성 없이 동작). */
       (function () {
         var match = location.pathname
           .replace(/\/+$/, '')
-          .match(/^\/([A-Za-z0-9][A-Za-z0-9._-]{0,39})\/(cs|sales|bpo|edc)$/i);
+          .match(/^\/([A-Za-z0-9][A-Za-z0-9._-]{0,39})\/(cs|sales|bpo|edc|in_call|out_call)$/i);
         var slug = ((match ? match[1] : 'krsys') || 'krsys').toLowerCase().replace(/[^a-z0-9-]/g, '-') || 'krsys';
         var name = ((match ? match[2] : 'cs') || 'cs').toLowerCase();
         var target = name === 'edc' ? 'bpo' : name;
