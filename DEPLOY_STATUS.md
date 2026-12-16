@@ -451,7 +451,7 @@ Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남�
 
 ## 2026-12-16 — 📱 /apps/ AIDODO 앱 다운로드 센터 (지인에게 링크 하나로 APK 설치)
 
-- **`/apps/`** (커밋 `9aa736d`, 보정 `f4d0e2b`급): 지인에게 주소 하나만 보내면 바로 설치되는 다운로드 센터. 앱 3종 — **KAMF v1.0.7**(12,734,521B) · **PRO v1.0.7**(22,890,435B) · **Showcase v1.0.6**(8,175,875B). APK는 `apps/` 폴더에 원본 그대로 두고 GitHub Pages가 `application/vnd.android.package-archive` 로 서빙.
+- **`/apps/`** (커밋 `9aa736d`, 390px 보정 `88b26b2`): 지인에게 주소 하나만 보내면 바로 설치되는 다운로드 센터. 앱 3종 — **KAMF v1.0.7**(12,734,521B) · **PRO v1.0.7**(22,890,435B) · **Showcase v1.0.6**(8,175,875B). APK는 `apps/` 폴더에 원본 그대로 두고 GitHub Pages가 `application/vnd.android.package-archive` 로 서빙.
 - **앱마다 두 버튼**: [⬇ 안드로이드 APK 다운로드] = `href="/apps/aidodo-*.apk"` + `download` 속성(직접 링크) / [🌐 웹(PWA)으로 바로 열기] = `kamf.aidodo.kr` · `pro.aidodo.kr` · `showcase.aidodo.kr`. 카드에 버전·용량·업데이트 날짜, 안드로이드 “출처를 알 수 없는 앱 허용” 안내 1줄(🛡️).
 - **지인에게 보내기**: 페이지 링크·앱별 설치 링크를 복사. 모바일은 `navigator.share`(카톡·문자 공유 시트) → 실패/미지원이면 클립보드 복사 → 토스트(“링크를 복사했습니다 — 카톡·문자에 붙여 넣으세요”). 설치 막힐 때 안내 3종(안드로이드·아이폰 홈 화면 추가·PC에서 링크 전달).
 - **`/lab/` 연결**: 상단 메뉴 「앱 다운로드」(`/apps/`) + 테스트 공간 카드 아래 「📱 지인에게 보낼 앱 설치 링크 — AIDODO 앱 다운로드 센터」 버튼(KO/EN).
