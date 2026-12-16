@@ -454,7 +454,7 @@
   .db-stats{grid-template-columns:repeat(7,minmax(0,1fr))}
   @media (max-width:1180px){.db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .db-stats .stat .v{font-size:22px}
-  .db-stats .stat .s{line-height:1.45}
+  .db-stats .stat .s{line-height:1.45;word-break:keep-all}
   /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
   .live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 13px;
     border:1px solid #d6e4fb;border-radius:11px;background:linear-gradient(180deg,#f5f9ff,#eef5ff);
