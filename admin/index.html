@@ -859,9 +859,32 @@
   .br-typing .d i:nth-child(3){animation-delay:.36s}
   @keyframes brblink{0%,70%,100%{opacity:.25}35%{opacity:1}}
   .br-composer{background:#fff;border-top:1px solid var(--line);padding:8px 12px 10px}
+  .br-input-row{display:flex;align-items:stretch;gap:8px;min-width:0}
+  .br-input-row textarea{flex:1 1 auto;min-width:0}
   .br-composer textarea{width:100%;resize:vertical;min-height:52px;max-height:120px;line-height:1.45;font-size:13px;padding:8px 10px}
+  /* 🎙 음성 입력 버튼 — 입력창 오른쪽(엄지 자리), 누르면 빨간 펄스 */
+  .br-mic{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:58px;min-height:52px;padding:4px 2px;border:1px solid var(--line);border-radius:10px;background:#f4f7fc;color:#3b4a66;font:inherit;font-size:10.4px;font-weight:800;line-height:1.15;letter-spacing:-.01em;cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s}
+  .br-mic:hover:not(:disabled){background:#e9eff9;border-color:#cfdae9;color:var(--navy)}
+  .br-mic:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .br-mic:disabled{opacity:.5;cursor:not-allowed}
+  .br-mic svg{flex:none;display:block}
+  .br-mic.on,.br-mic:hover:not(:disabled).on,.br-mic.on:hover:not(:disabled),.br-mic.on:focus-visible{background:#e5484d;border-color:#cf3b40;color:#fff;animation:brMicPulse 1.5s ease-out infinite}
+  .br-mic.on svg{animation:brMicBeat .9s ease-in-out infinite alternate}
+  @keyframes brMicPulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}65%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+  @keyframes brMicBeat{from{transform:scale(1)}to{transform:scale(1.14)}}
+  .br-voice-row{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.4px;font-weight:700;line-height:1.45;color:#1e4ba8;background:var(--accent-soft);border:1px solid #cfdffb;border-radius:8px;padding:4px 8px;overflow-wrap:anywhere}
+  .br-voice-row[hidden]{display:none}
+  .br-voice-row .vt{min-width:0}
+  .br-voice-row .vdot{width:7px;height:7px;border-radius:50%;background:#e5484d;flex:none;animation:brblink 1s infinite}
+  .br-voice-row.warn{color:#8a3f08;background:var(--warn-soft);border-color:#f2dcc2}
+  .br-voice-row.warn .vdot{background:#d97316;animation:none}
+  .br-voice-row.ok{color:#0a6a48;background:var(--ok-soft);border-color:#c8e9d9}
+  .br-voice-row.ok .vdot{background:#12a870;animation:none}
+  .br-voice-row .vx{margin-left:auto;flex:none;border:0;background:transparent;color:inherit;font-size:13px;font-weight:800;line-height:1;padding:0 2px;cursor:pointer;opacity:.7}
+  .br-voice-row .vx:hover{opacity:1}
   .br-composer-foot{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
   .br-composer-foot .br-actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  @media (prefers-reduced-motion:reduce){.br-mic.on,.br-mic.on svg{animation:none}}
   .br-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:12.6px;line-height:1.7}
   .br-empty b{display:block;color:#33415c;font-size:13.4px;margin-bottom:5px}
   .br-appr{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;margin-bottom:8px}
@@ -904,6 +927,9 @@
     .br-msg{gap:6px}
     .br-composer{padding:8px 10px 10px}
     .br-composer textarea{min-height:48px}
+    .br-input-row{gap:6px}
+    .br-mic{width:50px;min-height:48px;font-size:10px}
+    .br-voice-row{font-size:11px;padding:4px 7px}
     .br-composer-foot .br-actions{width:100%;margin-left:0}
     .br-composer-foot .br-actions .btn{flex:1}
   }
@@ -2127,7 +2153,18 @@
             <div class="br-people" id="brPeople"></div>
             <div class="br-body" id="brBody"><div class="br-empty"><b>9대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
             <div class="br-composer">
-              <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다."></textarea>
+              <div class="br-input-row">
+                <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다. (🎙로 말해도 됩니다)"></textarea>
+                <button class="br-mic" id="brMic" type="button" disabled aria-pressed="false" aria-label="마이크로 말해서 입력 (한국어)" title="마이크를 누르고 말하면 입력창에 받아 씁니다 — 확인 후 보내기">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><path d="M12 18v3.5"></path></svg>
+                  <span id="brMicTxt">음성</span>
+                </button>
+              </div>
+              <div class="br-voice-row" id="brVoiceHint" hidden>
+                <span class="vdot" aria-hidden="true"></span>
+                <span class="vt" id="brVoiceMsg"></span>
+                <button class="vx" id="brVoiceClose" type="button" aria-label="안내 닫기">✕</button>
+              </div>
               <div class="br-composer-foot">
                 <span class="tiny muted" id="brHint">회의를 선택하면 입력할 수 있습니다.</span>
                 <div class="br-actions">
@@ -6408,6 +6445,8 @@
     if ($("#brSend")) $("#brSend").disabled = busy || !has;
     if ($("#brConclude")) $("#brConclude").disabled = busy || !has;
     if ($("#brInput")) $("#brInput").disabled = busy || !has;
+    if ($("#brMic")) $("#brMic").disabled = busy || !has;
+    if ((busy || !has) && brVoice.on) brVoiceStop({ note: "" });
     if ($("#brHint")) $("#brHint").textContent = busy ? label || "처리 중…" : has ? "Enter는 줄바꿈 · 보내기를 누르면 본부장들이 이어서 답합니다." : "회의를 선택하면 입력할 수 있습니다.";
   }
 
@@ -6454,6 +6493,7 @@
 
   async function openBoardroomRoom(id, { silent = false } = {}) {
     if (!id) return;
+    if (brVoice.on) brVoiceStop({ note: "" });
     state.br.sel = id;
     renderBrRooms();
     if (!silent) {
@@ -6491,6 +6531,7 @@
     const text = (input && input.value ? input.value : "").trim();
     if (!text) { toast("의장 발언을 입력하세요.", "err"); return; }
     if (text.length > 2000) { toast("발언은 2000자까지입니다.", "err"); return; }
+    if (brVoice.on) brVoiceStop({ note: "" });
     const tmpId = "tmp-" + Date.now();
     d.messages.push({
       id: tmpId, speaker_key: "chair", speaker_name: "이영도", speaker_role: "의장 · 대표",
@@ -6621,8 +6662,152 @@
     brSetWide(saved === "1", { remember: false });
   }
 
+  // ── 🎙 음성 입력 (Web Speech API · ko-KR) ──────────────────────
+  // 말한 내용은 입력창에 실시간으로 이어 붙고 자동 전송되지 않는다(확인 후 보내기).
+  const brVoice = { rec: null, on: false, base: "", finalText: "", err: "", hideTimer: 0 };
+
+  function brVoiceCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function brVoiceNotice(msg, kind) {
+    const box = $("#brVoiceHint");
+    const txt = $("#brVoiceMsg");
+    if (!box || !txt) return;
+    if (brVoice.hideTimer) { clearTimeout(brVoice.hideTimer); brVoice.hideTimer = 0; }
+    if (!msg) { box.hidden = true; txt.textContent = ""; box.className = "br-voice-row"; return; }
+    box.className = "br-voice-row" + (kind ? " " + kind : "");
+    txt.textContent = msg;
+    box.hidden = false;
+    if (kind === "ok") brVoice.hideTimer = setTimeout(() => brVoiceNotice(""), 6000);
+  }
+
+  function brVoicePaint() {
+    const btn = $("#brMic");
+    if (!btn) return;
+    btn.classList.toggle("on", Boolean(brVoice.on));
+    btn.setAttribute("aria-pressed", brVoice.on ? "true" : "false");
+    btn.setAttribute("aria-label", brVoice.on ? "음성 입력 중지" : "마이크로 말해서 입력 (한국어)");
+    btn.title = brVoice.on
+      ? "듣는 중입니다 — 다시 누르면 멈춥니다"
+      : "마이크를 누르고 말하면 입력창에 받아 씁니다 — 확인 후 보내기";
+    const t = $("#brMicTxt");
+    if (t) t.textContent = brVoice.on ? "듣는 중" : "음성";
+  }
+
+  function brVoiceStop({ note = "음성 입력을 멈췄습니다. 내용을 확인하고 보내기를 누르세요." } = {}) {
+    const rec = brVoice.rec;
+    const wasOn = brVoice.on;
+    brVoice.rec = null;
+    brVoice.on = false;
+    brVoice.err = "";
+    if (rec) {
+      rec.onresult = rec.onend = rec.onerror = rec.onstart = null;
+      try { rec.abort(); } catch { try { rec.stop(); } catch { /* 무시 */ } }
+    }
+    brVoicePaint();
+    if (wasOn) brVoiceNotice(note, note ? "ok" : "");
+    return wasOn;
+  }
+
+  function brVoiceReportEnd() {
+    const err = brVoice.err;
+    brVoice.err = "";
+    const msg = {
+      "not-allowed": "마이크 권한이 꺼져 있습니다. 주소창의 자물쇠(사이트 설정)에서 마이크를 ‘허용’으로 바꾼 뒤 다시 눌러 주세요.",
+      "service-not-allowed": "이 브라우저에서 음성 인식 서비스를 쓸 수 없습니다. Chrome·Edge·Safari 최신 버전에서 다시 시도해 주세요.",
+      "audio-capture": "마이크를 찾지 못했습니다. 기기 마이크 연결을 확인하고 다시 눌러 주세요.",
+      "network": "음성 인식 서버에 연결하지 못했습니다(네트워크). 잠시 뒤 다시 시도해 주세요.",
+      "no-speech": "말소리가 잡히지 않았습니다. 마이크를 다시 누르고 말해 주세요.",
+    }[err];
+    if (msg) { brVoiceNotice(msg, "warn"); return; }
+    if (err && err !== "aborted") { brVoiceNotice("음성 인식이 중단되었습니다(" + err + "). 마이크를 다시 눌러 주세요.", "warn"); return; }
+    brVoiceNotice("음성 입력이 끝났습니다. 내용을 확인하고 보내기를 누르세요.", "ok");
+  }
+
+  function brVoiceStart() {
+    const input = $("#brInput");
+    if (!input || input.disabled) { toast("회의를 선택하면 음성으로 입력할 수 있습니다.", "warn"); return; }
+    const Ctor = brVoiceCtor();
+    if (!Ctor) {
+      brVoiceNotice("이 브라우저는 음성 입력(Web Speech API)을 지원하지 않습니다. Chrome·Edge·Safari 최신 버전에서 열거나, 휴대폰 키보드의 마이크 버튼으로 말해 입력해 주세요.", "warn");
+      toast("이 브라우저는 음성 입력을 지원하지 않습니다.", "warn");
+      return;
+    }
+    if (brVoice.rec) brVoiceStop({ note: "" });
+    // 기존에 입력해 둔 글 뒤에 이어 붙인다.
+    brVoice.base = input.value || "";
+    if (brVoice.base && !/\s$/.test(brVoice.base)) brVoice.base += " ";
+    brVoice.finalText = "";
+    brVoice.err = "";
+    const rec = new Ctor();
+    rec.lang = "ko-KR";
+    rec.interimResults = true;
+    rec.continuous = true;
+    rec.maxAlternatives = 1;
+    rec.onstart = () => { brVoice.on = true; brVoicePaint(); };
+    rec.onresult = (e) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        const t = r && r[0] ? r[0].transcript : "";
+        if (r && r.isFinal) {
+          const add = t.trim();
+          if (!add) continue;
+          if (brVoice.finalText && !/\s$/.test(brVoice.finalText)) brVoice.finalText += " ";
+          brVoice.finalText += add;
+        } else interim += t;
+      }
+      const tail = interim.trim()
+        ? (brVoice.finalText && !/\s$/.test(brVoice.finalText) ? " " : "") + interim
+        : "";
+      input.value = (brVoice.base + brVoice.finalText + tail).slice(0, 2000);
+      input.scrollTop = input.scrollHeight;
+      const heard = (brVoice.finalText + interim).trim();
+      brVoiceNotice(heard ? '듣는 중… “' + heard.slice(-60) + '”' : "듣는 중… 말해 주세요.", "");
+    };
+    rec.onerror = (e) => { brVoice.err = (e && e.error) || "unknown"; };
+    rec.onend = () => {
+      const wasOn = brVoice.on;
+      brVoice.rec = null;
+      brVoice.on = false;
+      brVoicePaint();
+      if (wasOn) brVoiceReportEnd();
+    };
+    brVoice.rec = rec;
+    try {
+      rec.start();
+    } catch (err) {
+      brVoice.rec = null;
+      brVoice.on = false;
+      brVoicePaint();
+      brVoiceNotice("마이크를 시작하지 못했습니다. " + ((err && err.message) || "잠시 뒤 다시 시도해 주세요."), "warn");
+      return;
+    }
+    brVoice.on = true; // 권한 팝업 중에도 눌린 것이 바로 보이게
+    brVoicePaint();
+    brVoiceNotice("듣는 중… 말이 끝나면 마이크를 다시 눌러 멈추세요. (자동 전송되지 않습니다)", "");
+  }
+
+  function brVoiceToggle() {
+    if (brVoice.on) brVoiceStop();
+    else brVoiceStart();
+  }
+
+  function brVoiceBind() {
+    const btn = $("#brMic");
+    if (!btn) return;
+    if (!brVoiceCtor()) btn.title = "이 브라우저는 음성 입력을 지원하지 않습니다 — 누르면 안내가 나옵니다";
+    btn.addEventListener("click", brVoiceToggle);
+    if ($("#brVoiceClose")) $("#brVoiceClose").addEventListener("click", () => brVoiceNotice(""));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && brVoice.on) brVoiceStop({ note: "화면을 벗어나 음성 입력을 멈췄습니다." });
+    });
+  }
+
   function bindBoardroom() {
     brInitWide();
+    brVoiceBind();
     if ($("#brWide")) $("#brWide").addEventListener("click", () => {
       const wrap = document.querySelector(".br-wrap");
       brSetWide(!(wrap && wrap.classList.contains("wide")));
@@ -8434,6 +8619,7 @@
   // ── 화면 전환 ───────────────────────────────────
   function switchView(v) {
     state.view = v;
+    if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     // 모바일에서 좌측 메뉴는 가로 스크롤이다 — #db 같은 해시로 바로 들어와도 지금 탭이 보이게 민다.
     const side = $("nav.side");
