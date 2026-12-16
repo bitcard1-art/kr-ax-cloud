@@ -1038,7 +1038,8 @@
           <a href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener" title="KAMF 사장님 관리 — 내 매장 AI 연결·예약·동의">KAMF 사장님 ↗</a>
         </div>
         <div class="tiny muted" style="margin-top:8px;line-height:1.5">
-          KAMF 동의 매장 <b id="sideKamfConsent">—</b> · AI 응답 <b id="sideKamfAi">—</b>
+          KAMF 동의 매장 <b id="sideKamfConsent">—</b> · AI 응답 <b id="sideKamfAi">—</b><br>
+          해외 매장 DB <b id="sideKamfStores">—</b> · 이메일 <b id="sideKamfEmail">—</b>
         </div>
       </div>
     </nav>
@@ -1080,6 +1081,25 @@
             <div class="k">실행 완료 · 차단</div>
             <div class="v" id="stExecRej">—</div>
             <div class="s" id="stExecRejSub">—</div>
+          </div>
+        </div>
+
+        <!-- 🌏 해외 매장 수집 DB 실시간 — 캐미-매장 1~5 (GET /v1/admin/kamf-collect/status) -->
+        <div class="panel" id="ovKfPanel">
+          <div class="panel-head">
+            <h3>🌏 해외 매장 수집 DB <span class="mg-worker-badge" id="ovKfBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="ovKfMeta">—</span>
+            <button class="link-btn" data-view="mining" type="button">발굴 화면 →</button>
+          </div>
+          <div class="panel-body">
+            <div class="stats mg-stats" style="margin-bottom:10px">
+              <div class="stat blue"><div class="k">수집 매장 총 적재</div><div class="v" id="ovKfTotal">—</div><div class="s" id="ovKfTotalSub">Overture + Google Places</div></div>
+              <div class="stat"><div class="k">Overture</div><div class="v" id="ovKfOverture">—</div><div class="s">무료 Places</div></div>
+              <div class="stat"><div class="k">Google Places</div><div class="v" id="ovKfGoogle">—</div><div class="s">실시간 검색 수집</div></div>
+              <div class="stat green"><div class="k">이메일 · SNS</div><div class="v" id="ovKfContact">—</div><div class="s" id="ovKfContactSub">이메일 / SNS</div></div>
+            </div>
+            <div class="mg-workers" id="ovKfWorkers"></div>
           </div>
         </div>
 
@@ -1708,6 +1728,30 @@
           <div class="stat hot"><div class="k">의료·헬스케어</div><div class="v" id="mgMedical">—</div><div class="s">치과·안과·한의원·의료기기</div></div>
         </div>
 
+        <!-- 🌏 해외 매장 수집 DB — 캐미-매장 1~5 (GET /v1/admin/kamf-collect/status) -->
+        <div class="panel" id="kfPanel">
+          <div class="panel-head">
+            <h3>🌏 해외 매장 수집 DB <span class="mg-worker-badge" id="kfBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="kfMeta">GET /v1/admin/kamf-collect/status</span>
+            <button class="btn btn-ghost btn-sm" id="kfRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note">캐미 해외 매장 수집 워커 <b>캐미-매장-1~5</b>가 Overture Maps(무료)·Google Places로 해외 도시 매장을 모아 <code class="mono">kamf_place_scores</code>에 실시간 적재합니다. 아래 숫자는 DB에서 직접 집계합니다(30초 캐시).</p>
+            <div class="stats mg-stats" id="kfStats">
+              <div class="stat blue"><div class="k">수집 매장 총 적재</div><div class="v" id="kfTotal">—</div><div class="s" id="kfTotalSub">kamf_place_scores</div></div>
+              <div class="stat"><div class="k">Overture</div><div class="v" id="kfOverture">—</div><div class="s">무료 Places</div></div>
+              <div class="stat"><div class="k">Google Places</div><div class="v" id="kfGoogle">—</div><div class="s">실시간 검색 수집</div></div>
+              <div class="stat green"><div class="k">이메일 확보</div><div class="v" id="kfEmail">—</div><div class="s">공개 이메일</div></div>
+              <div class="stat green"><div class="k">SNS 확보</div><div class="v" id="kfSns">—</div><div class="s">공개 SNS 링크</div></div>
+              <div class="stat"><div class="k">오늘 호출</div><div class="v" id="kfCalls">—</div><div class="s" id="kfCallsSub">한도 —</div></div>
+              <div class="stat"><div class="k">수집 도시 · 키워드</div><div class="v" id="kfCatalog">—</div><div class="s" id="kfCatalogSub">—</div></div>
+              <div class="stat"><div class="k">수집 상태</div><div class="v" id="kfRunning">—</div><div class="s" id="kfRunningSub">—</div></div>
+            </div>
+            <div class="mg-workers" id="kfWorkers"><div class="empty"><b>불러오는 중…</b><span>GET /v1/admin/kamf-collect/status</span></div></div>
+          </div>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <h3>병렬 워커 <span class="mg-worker-badge" id="mgWorkerBadge">—</span></h3>
@@ -2288,6 +2332,7 @@
       targets: { loaded: false, rows: [], total: 0, limit: 30, offset: 0, entityType: "", country: "", q: "" },
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
+    kf: { data: null, loading: false },
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false },
     memberOptions: null,
     busy: false,
@@ -2643,6 +2688,7 @@
     if (Array.isArray(d.warnings) && d.warnings.length) {
       alertBox("일부 섹션을 읽지 못했습니다: " + d.warnings.map((w) => w.section + " (" + w.error + ")").join(", "), "warn");
     }
+    loadKamfCollect().catch(() => {});
   }
 
   async function loadInquiries() {
@@ -6197,6 +6243,15 @@
       if (consent) consent.textContent = num(d.consented_stores);
       if (ai) ai.textContent = num(d.ai_responses_total);
     } catch (e) { /* 사이드 표시는 실패해도 무시 */ }
+    try {
+      const r2 = await fetch(state.api.replace(/\/$/, "") + "/v1/public/stats", { cache: "no-store" });
+      if (!r2.ok) return;
+      const p = await r2.json();
+      const stores = $("#sideKamfStores");
+      const email = $("#sideKamfEmail");
+      if (stores) stores.textContent = num(p.stores && p.stores.total);
+      if (email) email.textContent = num(p.stores && p.stores.email);
+    } catch (e) { /* 사이드 표시는 실패해도 무시 */ }
   }
 
   // ── 역할 전환 미리보기 (6역할 + 관리자) ────────────────
@@ -7640,6 +7695,7 @@
   function bindMining() {
     if (!$("#mgRefresh")) return;
     $("#mgRefresh").addEventListener("click", () => loadMining({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
+    if ($("#kfRefresh")) $("#kfRefresh").addEventListener("click", () => loadKamfCollect().then(() => toast("해외 매장 DB 새로고침했습니다.", "ok")).catch(handleErr));
     $("#mgRun").addEventListener("click", () => mgRunOnce().catch(handleErr));
     $("#mgToggle").addEventListener("click", () => mgToggle().catch(handleErr));
     $("#mgWorkerSave").addEventListener("click", () => mgSaveWorkers().catch(handleErr));
@@ -7731,11 +7787,88 @@
     });
   }
 
+  // ── 🌏 해외 매장 수집 DB (캐미-매장 1~5) — GET /v1/admin/kamf-collect/status ──
+  const KF_STATUS_LABEL = { idle: "대기", collecting: "수집 중", enriching: "보강 중", done: "완료", error: "오류" };
+  function kfNum(v) { return (v === null || v === undefined || v === "") ? "—" : num(v); }
+  async function loadKamfCollect() {
+    if (!$("#kfPanel") && !$("#ovKfPanel")) return;
+    if (state.kf.loading) return;
+    state.kf.loading = true;
+    try {
+      const d = await api("/v1/admin/kamf-collect/status");
+      state.kf.data = d;
+      renderKamfCollect(d);
+    } finally {
+      state.kf.loading = false;
+    }
+  }
+  function renderKamfCollect(d) {
+    if (!d) return;
+    const st = d.store || {};
+    const workers = Array.isArray(d.workers) ? d.workers : [];
+    const running = Boolean(d.running);
+    const badgeTxt = running ? "수집 중" : (workers.length ? "캐미-매장 " + workers.length + "기 대기" : "확인 불가");
+    const updated = d.time ? fmtTime(d.time) : "—";
+    if (st.state && st.state !== "ok") {
+      if ($("#kfTotalSub")) $("#kfTotalSub").textContent = "집계 불가 (" + st.state + ")";
+    }
+    if ($("#kfPanel")) {
+      if ($("#kfBadge")) $("#kfBadge").textContent = badgeTxt;
+      if ($("#kfMeta")) $("#kfMeta").textContent = "갱신 " + updated + " · " + (st.table || "store");
+      if ($("#kfTotal")) $("#kfTotal").textContent = kfNum(st.count);
+      if ($("#kfTotalSub") && st.state === "ok") $("#kfTotalSub").textContent = (st.table || "store") + " · 기타 " + kfNum(st.other);
+      if ($("#kfOverture")) $("#kfOverture").textContent = kfNum(st.overture);
+      if ($("#kfGoogle")) $("#kfGoogle").textContent = kfNum(st.google_places);
+      if ($("#kfEmail")) $("#kfEmail").textContent = kfNum(st.email);
+      if ($("#kfSns")) $("#kfSns").textContent = kfNum(st.sns);
+      if ($("#kfCalls")) $("#kfCalls").textContent = kfNum(d.calls_today);
+      if ($("#kfCallsSub")) $("#kfCallsSub").textContent = "하루 한도 " + kfNum(d.limits && d.limits.dailyCallCap);
+      if ($("#kfCatalog")) $("#kfCatalog").textContent = kfNum(d.city_count) + " / " + kfNum(d.keyword_count);
+      if ($("#kfCatalogSub")) $("#kfCatalogSub").textContent = "집중 도시 " + kfNum(d.focus_city_count) + " · 전체 키워드 " + kfNum(d.all_keyword_count);
+      if ($("#kfRunning")) $("#kfRunning").textContent = running ? "수집 중" : "대기";
+      if ($("#kfRunningSub")) $("#kfRunningSub").textContent = d.google_places ? "Google Places 연결" : "Google Places 미연결";
+      const wb = $("#kfWorkers");
+      if (wb) {
+        wb.innerHTML = workers.length ? workers.map((w) => {
+          const lr = w.last_run || null;
+          const cls = (w.status === "collecting" || w.status === "enriching") ? "run" : (w.status === "error" ? "err" : "");
+          const sub = [
+            lr ? ("최근 적재 " + num(lr.stored) + "건 · 호출 " + num(lr.calls)) : "최근 실행 기록 없음",
+            w.catalog_cities != null ? ("도시 " + num(w.catalog_cities) + " · 집중 " + num(w.catalog_focus_cities)) : null,
+          ].filter(Boolean).join(" · ");
+          return '<div class="mg-w ' + cls + '">' +
+            '<div class="mg-w-top"><span>' + esc(w.id || ("캐미-매장-" + (w.key || ""))) + '</span>' +
+            '<span class="mg-w-state">' + esc(KF_STATUS_LABEL[w.status] || w.status || "—") + '</span></div>' +
+            '<div class="mg-w-target">' + esc(w.region || "—") + (w.current_city ? ' · <b>' + esc(w.current_city) + '</b>' : '') + '</div>' +
+            '<div class="mg-w-sub">' + esc(sub) + '</div></div>';
+        }).join("") : '<div class="empty"><b>수집 워커 상태를 읽지 못했습니다</b>관리자 키 또는 SSO 세션을 확인하세요.</div>';
+      }
+    }
+    if ($("#ovKfPanel")) {
+      if ($("#ovKfBadge")) $("#ovKfBadge").textContent = badgeTxt;
+      if ($("#ovKfMeta")) $("#ovKfMeta").textContent = "갱신 " + updated;
+      if ($("#ovKfTotal")) $("#ovKfTotal").textContent = kfNum(st.count);
+      if ($("#ovKfTotalSub")) $("#ovKfTotalSub").textContent = "Overture " + kfNum(st.overture) + " + Google " + kfNum(st.google_places);
+      if ($("#ovKfOverture")) $("#ovKfOverture").textContent = kfNum(st.overture);
+      if ($("#ovKfGoogle")) $("#ovKfGoogle").textContent = kfNum(st.google_places);
+      if ($("#ovKfContact")) $("#ovKfContact").textContent = kfNum(st.email) + " / " + kfNum(st.sns);
+      if ($("#ovKfContactSub")) $("#ovKfContactSub").textContent = "이메일 " + kfNum(st.email) + " · SNS " + kfNum(st.sns);
+      const wb = $("#ovKfWorkers");
+      if (wb) wb.innerHTML = workers.length ? workers.map((w) => {
+        const cls = (w.status === "collecting" || w.status === "enriching") ? "run" : (w.status === "error" ? "err" : "");
+        return '<div class="mg-w ' + cls + '"><div class="mg-w-top"><span>' + esc(w.id || "캐미-매장") + '</span>' +
+          '<span class="mg-w-state">' + esc(KF_STATUS_LABEL[w.status] || w.status || "—") + '</span></div>' +
+          '<div class="mg-w-target">' + esc(w.region || "—") + '</div></div>';
+      }).join("") : '<div class="empty"><b>수집 워커 상태를 읽지 못했습니다</b></div>';
+    }
+  }
+
   async function loadMining(opts) {
     if (!$("#view-mining")) return;
     const d = await api("/v1/platform/mining/status");
     state.mining.data = d;
     mgRenderStatus(d);
+    loadKamfCollect().catch(() => {});
     // 국가 필터 옵션 — 카탈로그 + 실발굴 국가를 합친다.
     const sel = $("#mgTargetCountry");
     if (sel && !sel.dataset.filled) {
@@ -8938,6 +9071,12 @@
         loadAgentMap().catch(() => {});
       }
     }, 60000);
+    // 🌏 해외 매장 수집 DB — 발굴·대시보드 화면을 보고 있는 동안 30초마다 조용히 갱신
+    setInterval(() => {
+      if (!document.hidden && state.kf.data && (state.view === "mining" || state.view === "overview")) {
+        loadKamfCollect().catch(() => {});
+      }
+    }, 30000);
     window.addEventListener("hashchange", () => {
       const hv = viewFromHash();
       if (hv && $("#app") && !$("#app").classList.contains("hidden")) switchView(hv);
