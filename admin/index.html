@@ -1586,6 +1586,14 @@
           </div>
         </div>
 
+        <div class="panel" id="traceCsPanel">
+          <div class="panel-head">
+            <h3>TRACE 집계 · CS 접수 분류</h3><div class="spacer"></div>
+            <span class="tiny muted" id="traceCsNote">—</span>
+          </div>
+          <div class="panel-body" id="traceCsCats"><div class="empty"><b>불러오는 중…</b><span>GET /v1/admin/ppr/compare</span></div></div>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <h3>기록 조회</h3><div class="spacer"></div>
@@ -2385,6 +2393,7 @@
     sales: { overview: null, accounts: [], filters: { stage: "", platform: "", status: "", q: "" }, sel: null, detail: null, timeline: [], total: 0 },
     ax: { pipe: null, opps: [], filters: { stage: "", category: "", q: "" }, sel: null, detail: null, editQuote: null, catalog: null, markets: null, catFilter: "", catQ: "", hfSel: "" },
     trace: [],
+    traceCompare: null,
     traceTenant: "",
     traceLimit: 30,
     geo: { data: null, lang: "ko", loading: false, error: null },
@@ -5633,6 +5642,34 @@
     $("#traceLimit").value = String(state.traceLimit);
   }
 
+  // TRACE 집계 — CS 접수 분류별 판단 수(규제·인증 포함). GET /v1/admin/ppr/compare
+  async function loadTraceCompare() {
+    try {
+      state.traceCompare = await api("/v1/admin/ppr/compare?limit=500");
+    } catch {
+      state.traceCompare = null;
+    }
+    renderTraceCompare();
+  }
+
+  function renderTraceCompare() {
+    const el = $("#traceCsCats");
+    if (!el) return;
+    const d = state.traceCompare;
+    const note = $("#traceCsNote");
+    if (!d) {
+      el.innerHTML = '<div class="empty"><b>TRACE 집계를 불러오지 못했습니다</b><span>GET /v1/admin/ppr/compare</span></div>';
+      if (note) note.textContent = "—";
+      return;
+    }
+    const reg = d.regulatory_certification || { total: 0, pending: 0 };
+    if (note) note.textContent = "TRACE 판단 " + num(d.total || 0) + "건 · 규제·인증 " + num(reg.total || 0) + "건 (승인 대기 " + num(reg.pending || 0) + ")";
+    const cats = d.by_cs_category || [];
+    const regRow = '<div class="geo-row" style="font-weight:750"><span><span class="badge b-awaiting_approval">' + esc(cl("regBadge")) + '</span> 규제·인증</span><span class="tiny muted">' + num(reg.total || 0) + (reg.pending ? " · " + esc(cl("regPending", { n: num(reg.pending) })) : "") + '</span></div>';
+    const rest = cats.filter((x) => x.category !== "규제·인증").map((x) => '<div class="geo-row"><span>' + esc(x.category) + '</span><span class="tiny muted">' + num(x.total) + (x.pending ? " · 대기 " + num(x.pending) : "") + '</span></div>').join("");
+    el.innerHTML = '<div class="geo-rows">' + regRow + rest + '</div>' + (cats.length ? "" : '<p class="tiny muted" style="margin:8px 0 0">CS 접수 TRACE 가 쌓이면 분류별로 집계됩니다.</p>');
+  }
+
   function renderTraceTenantOptions() {
     const sel = $("#traceTenant");
     if (!sel) return;
@@ -6145,6 +6182,8 @@
       kpiToday: "오늘 접수", kpiTodaySub: "7일 {n}건",
       kpiAuto: "AI 1차 처리율", kpiAutoSub: "자동 1차 처리 {n}건",
       kpiPending: "대표 최종 승인 대기", kpiPendingSub: "승인 {a} · 완료 {d}",
+      kpiReg: "규제·인증 접수", kpiRegSub: "공시 준비 상담 · 승인 대기 {p}건",
+      regBadge: "규제·인증", regPending: "승인 대기 {n}건",
       fAll: "전체", fApproval: "승인 대기", fProgress: "진행", fAuto: "AI 처리", fApproved: "승인됨", fDone: "완료",
       fSiteAll: "프로젝트 전체",
       pendingTitle: "대표 최종 승인 필요", pendingNote: "민원·환불·해지·계약·예외 견적만 여기 모입니다. 승인하면 처리 절차로 넘어가고, 완료하면 종결됩니다.",
@@ -6169,6 +6208,8 @@
       kpiToday: "Today", kpiTodaySub: "7 days {n}",
       kpiAuto: "AI-first rate", kpiAutoSub: "{n} handled by AI first",
       kpiPending: "Owner approval pending", kpiPendingSub: "approved {a} · done {d}",
+      kpiReg: "Regulatory & certification", kpiRegSub: "Preparation consultation · pending {p}",
+      regBadge: "Regulatory", regPending: "pending approval {n}",
       fAll: "All", fApproval: "Approval pending", fProgress: "In progress", fAuto: "AI handled", fApproved: "Approved", fDone: "Done",
       fSiteAll: "All projects",
       pendingTitle: "Awaiting owner final approval", pendingNote: "Only complaints, refunds, cancellations, contracts and exception quotes land here. Approve to move it into handling, complete to close it.",
@@ -6255,11 +6296,13 @@
     }
 
     const kpi = (k, v, sub, tone) => '<div class="stat blue"><div class="k">' + esc(k) + '</div><div class="v"' + (tone ? ' style="color:' + tone + '"' : '') + '>' + v + '</div><div class="s">' + sub + '</div></div>';
+    const reg = c.regulatory_certification || (c.by_category || []).find((x) => x.category === "규제·인증" || x.code === "regulatory_certification") || { total: 0, pending: 0 };
     const stats = '<div class="stats">'
       + kpi(cl("kpiTotal"), num(c.total), esc(cl("kpiTotalSub", { days: d.window_days || 30, total: c.total })))
       + kpi(cl("kpiToday"), num(c.today), esc(cl("kpiTodaySub", { n: c.last_7d })))
       + kpi(cl("kpiAuto"), (c.auto_resolved_rate_pct === null || c.auto_resolved_rate_pct === undefined ? "—" : c.auto_resolved_rate_pct + "%"), esc(cl("kpiAutoSub", { n: c.by_status.auto_resolved })))
       + kpi(cl("kpiPending"), '<span style="display:inline-flex;align-items:center">' + num(pendingCount) + (pendingCount ? '<span class="cs-badge-count">!</span>' : '') + '</span>', esc(cl("kpiPendingSub", { a: c.by_status.approved, d: c.by_status.done })), pendingCount ? "#a45a07" : "")
+      + kpi(cl("kpiReg"), num(reg.total || 0), esc(cl("kpiRegSub", { p: num(reg.pending || 0) })), reg.pending ? "#a45a07" : "")
       + '</div>';
 
     // 필터
@@ -6276,6 +6319,7 @@
           const reason = (r.owner_note || "").replace(/^\[자동 분류\]\s*/, "");
           return '<div class="cs-card" data-cs-card="' + esc(r.id) + '">'
             + '<div class="cs-card-head"><b class="mono">' + esc(r.receipt_no) + '</b>' + csStatusBadge(r.status)
+            + ((r.category_code === "regulatory_certification" || r.category === "규제·인증") ? '<span class="badge b-awaiting_approval">' + esc(cl("regBadge")) + '</span>' : '')
             + '<span class="meta">' + esc(r.site_label || CS_SITE_NAME[r.site] || r.site) + ' · ' + esc(r.category) + ' · ' + esc(r.agent_name) + ' · ' + esc(csTime(r.created_at)) + '</span></div>'
             + '<p>' + esc(r.summary) + '</p>'
             + '<div class="meta">' + esc(cl("thCustomer")) + ': <b>' + esc(r.customer_name) + '</b> · ' + esc(r.customer_contact || "—") + (reason ? ' · ' + esc(cl("approvalReason")) + ': ' + esc(reason) : '') + '</div>'
@@ -6289,7 +6333,13 @@
 
     // 프로젝트별
     const siteRows = (c.by_site || []).map((s) => '<tr><td><b>' + esc(s.label || CS_SITE_NAME[s.code] || s.code) + '</b></td><td class="num">' + num(s.total) + '</td><td class="num">' + num(s.auto_resolved) + '</td><td class="num">' + (s.pending ? '<b style="color:#a45a07">' + num(s.pending) + '</b>' : num(0)) + '</td></tr>').join("");
-    const catRows = (c.by_category || []).map((x) => '<div class="geo-row"><span>' + esc(x.category) + '</span><span class="tiny muted">' + num(x.total) + '</span></div>').join("");
+    const catRows = (c.by_category || []).map((x) => {
+      const isReg = x.category === "규제·인증" || x.code === "regulatory_certification";
+      const pendingPart = x.pending ? ' <span class="tiny" style="color:#a45a07">· ' + esc(cl("regPending", { n: num(x.pending) })) + '</span>' : '';
+      return '<div class="geo-row"' + (isReg ? ' style="font-weight:750"' : '') + '><span>'
+        + (isReg ? '<span class="badge b-awaiting_approval">' + esc(cl("regBadge")) + '</span> ' : '')
+        + esc(x.category) + pendingPart + '</span><span class="tiny muted">' + num(x.total) + '</span></div>';
+    }).join("");
     const agentRows = (c.by_agent || []).slice().sort((a, b) => b.total - a.total).map((x) => '<div class="geo-row"><span>' + esc(x.name) + '</span><span class="tiny muted">' + num(x.total) + '</span></div>').join("");
 
     // 최근
@@ -8992,7 +9042,7 @@
     const langWrap = $("#adminLangWrap");
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs";
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); }
+    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); }
     if (v === "boardroom") loadBoardroom().catch(handleErr);
     if (v === "geo") loadGeo().catch(handleErr);
     if (v === "cs") loadCs().catch(handleErr);
@@ -9389,7 +9439,7 @@
         if (tr && tr.dataset.trace) openTrace(tr.dataset.trace);
       });
     });
-    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); toast("새로고침했습니다.", "ok"); });
+    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); await loadTraceCompare(); toast("새로고침했습니다.", "ok"); });
     // TRACE × PAY
     if ($("#tpRefresh")) $("#tpRefresh").addEventListener("click", () => loadTracePay().then(() => toast("TRACE × PAY 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
     if ($("#tpCsv")) $("#tpCsv").addEventListener("click", () => downloadTracePayCsv());
