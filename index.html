@@ -55,7 +55,7 @@
   }
 }
 </script>
-<link rel="stylesheet" href="assets/ax.css?v=20261213c">
+<link rel="stylesheet" href="assets/ax.css?v=20261217rail1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,10 +74,75 @@
 </script>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
-<body>
+<body class="has-rail">
+
+<!-- 좌측 테마 레일 — 개요 · AI 직원·도입 · 피클·판크 · 콘솔 · 플랫폼을 한 곳에 모은다. 모바일에서는 ☰ 서랍 -->
+<aside class="ax-rail" id="axRail" aria-label="AX Cloud 메뉴 · AX Cloud menu">
+  <div class="rail-top">
+    <a class="rail-brand" href="#top" aria-label="AX Cloud — 홈 · home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
+      <span><b>AX CLOUD</b><i>KRSYS · Cloud AX SaaS</i></span>
+    </a>
+    <button class="rail-x" type="button" data-rail-close aria-label="닫기 · Close">✕</button>
+  </div>
+  <nav class="rail-nav">
+    <div class="rail-grp">
+      <p class="rail-h">클라우드 개요<i>Overview</i></p>
+      <a class="rail-a" href="#why"><span>왜 필요한가</span><i>Why</i></a>
+      <a class="rail-a" href="#arch"><span>3계층 구조</span><i>Architecture</i></a>
+      <a class="rail-a" href="#data"><span>보유 데이터</span><i>Data</i></a>
+      <a class="rail-a" href="#proof"><span>1호 자사 실증</span><i>First proof</i></a>
+      <a class="rail-a" href="#cases"><span>실증 범위</span><i>Proof scope</i></a>
+      <a class="rail-a" href="#trust"><span>신뢰 · 기반</span><i>Trust</i></a>
+      <a class="rail-a" href="#lineup"><span>라인업 · 확장</span><i>Lineup</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AI 직원 · 도입<i>AI staff &amp; adoption</i></p>
+      <a class="rail-a" href="#use"><span>업무별 적용</span><i>By department</i></a>
+      <a class="rail-a" href="#models"><span>즉시 도입 모듈</span><i>Ready modules</i></a>
+      <a class="rail-a" href="#ceo"><span>대표 데일리 관제</span><i>CEO view</i></a>
+      <a class="rail-a" href="#overseas"><span>해외 진출 원스톱</span><i>Overseas</i></a>
+      <a class="rail-a" href="#packages"><span>가격 · 패키지</span><i>Pricing</i></a>
+      <a class="rail-a" href="#calc"><span>요금 계산기</span><i>Calculator</i></a>
+      <a class="rail-a" href="#enterprise"><span>엔터프라이즈 10대 영역</span><i>Enterprise</i></a>
+      <a class="rail-a" href="#guide"><span>도입 절차</span><i>Process</i></a>
+      <a class="rail-a" href="#faq"><span>자주 묻는 질문</span><i>FAQ</i></a>
+      <a class="rail-a" href="#inquiry"><span>도입 문의</span><i>Inquiry</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">피클 · 판크 연동<i>Assistant</i></p>
+      <a class="rail-a rail-a--pickle" href="#pickle" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"><span>🥒 피클 연동</span><i>Pickle link</i></a>
+      <a class="rail-a" href="#pickle"><span>판크 × 피클 3줄 가이드</span><i>3-line guide</i></a>
+      <a class="rail-a" href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener"><span>판크 AI 명함 상담</span><i>PANC card ↗</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">운영 · 콘솔<i>Consoles</i></p>
+      <a class="rail-a" href="/lab/"><span>AI 실증관</span><i>Lab</i></a>
+      <a class="rail-a" href="/sales/"><span>영업 AI 콘솔</span><i>Sales</i></a>
+      <a class="rail-a" href="/portal/"><span>고객 포털</span><i>Portal</i></a>
+      <a class="rail-a" href="/admin/"><span>어드민 콘솔</span><i>Admin</i></a>
+    </div>
+    <div class="rail-grp">
+      <p class="rail-h">AIDODO 플랫폼<i>Platforms</i></p>
+      <div class="rail-plat">
+        <span class="rail-plat-k">AI 운영·거래<i>Ops &amp; trade</i></span>
+        <span class="rail-plat-l"><a href="https://cloud.aidodo.kr/" aria-current="page">Cloud</a><a href="https://b2b.aidodo.kr/">B2B</a><a href="https://pay.aidodo.kr/">Pay</a><a href="https://cs.aidodo.kr/">CS</a></span>
+      </div>
+      <div class="rail-plat">
+        <span class="rail-plat-k">매장·검색·기록<i>Places · records</i></span>
+        <span class="rail-plat-l"><a href="https://kamf.aidodo.kr/">KAMF</a><a href="https://geo.aidodo.kr/">GEO</a><a href="https://pro.aidodo.kr/">PRO</a><a href="https://showcase.aidodo.kr/">Showcase</a><a href="https://axc.aidodo.kr/">AXC</a><a href="https://bpo.aidodo.kr/">BPO</a></span>
+      </div>
+    </div>
+    <a class="rail-cta" href="#inquiry"><span>도입 문의<i>Send an inquiry</i></span><b aria-hidden="true">→</b></a>
+  </nav>
+</aside>
+<div class="rail-veil" data-rail-close hidden></div>
 
 <header class="site-header">
   <div class="nav-inner">
+    <button class="rail-toggle" type="button" data-rail-open aria-controls="axRail" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#top" aria-label="AX Cloud">
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0F172A"/><path d="M18 45 32 18l14 27" stroke="#fff" stroke-width="4.2" fill="none"/><rect x="42" y="43" width="8" height="8" fill="#B08344"/></svg>
       <span class="brand-txt">
@@ -85,27 +150,42 @@
         <span class="brand-sub">KRSYS Inc. · Cloud AX SaaS</span>
       </span>
     </a>
-    <nav class="nav-links" aria-label="주요 메뉴">
-      <a href="#use" data-i18n="navFeatures">기능</a>
-      <a href="#packages" data-i18n="navPack">가격·패키지</a>
-      <a href="#guide" data-i18n="navProcess">도입 절차</a>
-      <a href="#faq" data-i18n="navFaq">자주 묻는 질문</a>
-      <a href="/lab/" data-i18n="navLab">AI 실증관</a>
-      <a href="/sales/" data-i18n="navSales">영업 AI 콘솔</a>
-    </nav>
-    <div class="lang-dd">
-      <label class="sr-only" for="langSelect" data-i18n="langLabel">언어</label>
-      <select id="langSelect" class="lang-select" aria-label="Language">
-        <option value="ko">KO · 한국어</option>
-        <option value="en">EN · English</option>
-      </select>
-    </div>
+    <div class="nav-right">
+      <button class="pickle-btn" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"
+              aria-label="피클 연동 · 내 AI 비서 연결" title="피클 연동 · 내 AI 비서 연결">
+        <span class="pickle-e" aria-hidden="true">🥒</span><span class="pickle-l" data-pickle-label>피클 연동<i>Pickle</i></span>
+      </button>
+      <div class="lang-dd">
+        <label class="sr-only" for="langSelect" data-i18n="langLabel">언어</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="ko">KO · 한국어</option>
+          <option value="en">EN · English</option>
+        </select>
+      </div>
       <!-- 정적 로그인 링크: 위젯 스크립트가 뜨기 전(캐시를 비운 첫 로딩)에도 /account/ 로 바로 이동한다. 위젯이 뜨면 스크립트가 이 링크를 걷어낸다. -->
       <a class="nav-account nav-login-static" href="/account/" data-aidodo-fallback data-i18n="navLogin">로그인</a>
       <div id="aidodoAccount" data-aidodo-account data-site="cloud" data-theme="light"></div>
-    <a class="btn btn-primary btn-sm nav-cta" href="#inquiry"><span class="cta-full" data-i18n="navCta">도입 문의하기</span><span class="cta-short" data-i18n="navCtaShort">문의</span></a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#inquiry"><span class="cta-full" data-i18n="navCta">도입 문의하기</span><span class="cta-short" data-i18n="navCtaShort">문의</span></a>
+    </div>
   </div>
 </header>
+
+<!-- 🥒 피클 연동 시트 — b2b.aidodo.kr · bpo.aidodo.kr 과 같은 문법(위임 토큰 · 도도 MCP) -->
+<div class="pk-modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
+  <div class="pk-veil" data-pickle-close></div>
+  <div class="pk-card" role="document">
+    <div class="pk-head">
+      <div>
+        <h3 id="pickleTitle">피클 연동 · 내 AI 비서 연결</h3>
+        <p id="pickleLead">내 피클(또는 다른 AI 비서)이 AX Cloud 도입 상담을 내 계정으로 처리합니다 — 도입 문의 접수, 진행 확인, 견적·구축 승인 요청.</p>
+      </div>
+      <button class="pk-x" type="button" data-pickle-close aria-label="닫기 · Close">✕</button>
+    </div>
+    <div class="pk-body" id="pickleBody">
+      <p class="pk-loading">연결 상태를 확인하는 중… · Checking the link…</p>
+    </div>
+  </div>
+</div>
 
 <main id="top">
 
@@ -926,6 +1006,50 @@
   </div>
 </section>
 
+<!-- ======================= PANC × PICKLE ======================= -->
+<section class="sec soft" id="pickle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker" data-i18n="pnpKicker">판크 × 피클 연동</span>
+      <h2 class="sec-h" data-i18n="pnpH">도입 상담은,<br>담당 판크와 내 AI 비서가 먼저 맞춥니다</h2>
+      <p class="sec-lead" data-i18n="pnpLead">업무·규모·인프라 조건을 사람끼리 전화로 맞추기 전에, <b>담당 판크 AI 명함</b>이 먼저 조건을 받고 <b>내 피클</b>이 도입 문의를 접수합니다. 견적·구축 계약처럼 되돌리기 어려운 최종 확정만 내 승인으로 남깁니다. 두 방법 모두 일반 웹 폼과 같은 접수 창구로 들어옵니다.</p>
+    </div>
+
+    <!-- 3줄 이용 가이드 -->
+    <div class="pn3 reveal" id="pickle-guide">
+      <p class="pn3-k" data-i18n="pnpGuideK">🥒 판크 × 피클 3줄 이용 가이드</p>
+      <ol class="pn3-l">
+        <li><span class="pn3-n">1</span><b data-i18n="pnpG1T">담당 판크에게 먼저 묻기</b><span class="pn3-d" data-i18n="pnpG1D">도입·인프라 조건이 궁금하면 <a href="https://panc.krsys.net" target="_blank" rel="noopener noreferrer">담당 판크 AI 명함(panc.krsys.net)</a>에게 먼저 질문 — 24시간 접수, 사람은 확정만</span></li>
+        <li><span class="pn3-n">2</span><b data-i18n="pnpG2T">내 피클에 연결하기</b><span class="pn3-d" data-i18n="pnpG2D">위임 토큰(<code>dt_</code>) 또는 도도 MCP(<code>https://api.aidodo.kr/mcp</code>)를 내 피클에 붙이면 도입 문의와 접수를 피클이 대신 처리</span></li>
+        <li><span class="pn3-n">3</span><b data-i18n="pnpG3T">중요한 결정만 내 승인</b><span class="pn3-d" data-i18n="pnpG3D">견적·구축 계약처럼 중요한 최종 결정만 내 승인으로 확정 — 나머지는 AI가 접수·정리하고 기록으로 남깁니다</span></li>
+      </ol>
+      <p class="pn3-f" data-i18n="pnpGuideF">피클이 없어도 아래 일반 도입 문의 폼으로 바로 신청할 수 있습니다.</p>
+    </div>
+
+    <div class="grid g2 reveal pnp-grid">
+      <article class="card pnp-card">
+        <span class="num" data-i18n="pnpPancN">01 · 판크</span>
+        <h3 data-i18n="pnpPancT">판크 AI 명함 상담</h3>
+        <p data-i18n="pnpPancD">AX Cloud 담당 판크(차수빈 · AX 경영진단·클라우드 본부장)의 AI 명함이 24시간 도입·인프라 조건을 먼저 받습니다. 승인선 안에서 1차 응대하고, 사람이 확인해야 할 건만 담당자에게 넘깁니다.</p>
+        <div class="pnp-act">
+          <a class="btn btn-primary btn-sm" href="https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" target="_blank" rel="noopener" data-i18n="pnpPancCta">판크 명함으로 도입 상담 ↗</a>
+        </div>
+        <div class="who"><span data-i18n="pnpPancW">담당</span><b data-i18n="pnpPancB">차수빈 · AX 경영진단·클라우드 본부장</b></div>
+      </article>
+      <article class="card pnp-card">
+        <span class="num" data-i18n="pnpPickleN">02 · 피클</span>
+        <h3 data-i18n="pnpPickleT">내 AI 비서(피클) 연동</h3>
+        <p data-i18n="pnpPickleD">위임 토큰(<code>dt_</code>) 또는 도도 MCP(<code>https://api.aidodo.kr/mcp</code>)로 내 피클을 연결하면, 피클이 내 계정으로 도입 문의를 접수하고 진행 상태를 확인합니다. 결제·계약은 이 연결로도 넘지 않습니다.</p>
+        <div class="pnp-act">
+          <button class="btn btn-primary btn-sm" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal" data-i18n="pnpPickleCta">🥒 피클 연동 열기</button>
+        </div>
+        <div class="who"><span data-i18n="pnpPickleW">연결</span><b data-i18n="pnpPickleB">위임 토큰 dt_… · MCP api.aidodo.kr/mcp</b></div>
+      </article>
+    </div>
+    <div class="callout reveal" style="margin-top:18px" data-i18n="pnpNote"><b>일반 웹 폼도 그대로.</b> 피클·판크 없이 <a href="#inquiry">도입 문의 폼</a>이나 이메일 <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a>로 신청해도 같은 접수 창구로 들어옵니다. 세 경로 모두 영업일 기준 24시간 이내에 회신드립니다.</div>
+  </div>
+</section>
+
 <!-- ======================= INQUIRY ======================= -->
 <section class="sec" id="inquiry">
   <div class="container">
@@ -1104,8 +1228,10 @@
   </div>
 </footer>
 
-<script src="assets/ax-en.js?v=20261213d"></script>
-<script src="assets/ax.js?v=20261213c"></script>
+<script src="assets/ax-en.js?v=20261217rail1"></script>
+<script src="assets/ax.js?v=20261217rail1"></script>
+<script src="assets/cloud-rail.js?v=20261217rail1"></script>
+<script src="assets/cloud-pickle.js?v=20261217rail1"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213b" defer></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="cloud" defer></script>

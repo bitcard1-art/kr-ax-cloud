@@ -699,3 +699,265 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
   .reveal{opacity:1;transform:none;}
   body{font-size:11pt;}
 }
+
+/* ============================================================
+   2026-12-17 통합 개편 — 좌측 테마 레일 · 단순 헤더 · 🥒 피클 연동 · 판크×피클 3줄 가이드
+   상단 메뉴를 264px 고정 레일로 옮기고, 헤더에는 ☰(모바일) · 로고 · 🥒 피클 · 🌐 KO/EN · 계정 · 도입문의만 남긴다.
+   b2b.aidodo.kr · bpo.aidodo.kr 과 같은 문법.
+   ============================================================ */
+/* ---------- left rail ---------- */
+.ax-rail{
+  position:fixed;top:0;left:0;bottom:0;width:264px;z-index:80;
+  background:#fff;border-right:1px solid var(--line);
+  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.rail-top{
+  flex:0 0 auto;height:68px;display:flex;align-items:center;gap:10px;
+  padding:0 16px 0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;
+}
+.rail-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;}
+.rail-brand .brand-mark{width:26px;height:26px;flex:0 0 auto;}
+.rail-brand span{display:flex;flex-direction:column;line-height:1.16;min-width:0;}
+.rail-brand b{font-size:14.5px;font-weight:800;letter-spacing:.13em;color:var(--navy);}
+.rail-brand i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.045em;color:var(--muted);text-transform:uppercase;white-space:nowrap;}
+.rail-x{
+  margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:30px;height:30px;border-radius:9px;font-size:14px;line-height:1;cursor:pointer;display:none;
+}
+.rail-nav{padding:14px 12px 20px;display:flex;flex-direction:column;gap:16px;flex:1 1 auto;}
+.rail-grp{display:flex;flex-direction:column;gap:2px;}
+.rail-h{
+  margin:0 0 5px;padding:0 8px;font-size:10.4px;font-weight:800;letter-spacing:.11em;
+  text-transform:uppercase;color:#8A97AB;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
+}
+.rail-h i{font-style:normal;font-size:9.6px;font-weight:700;letter-spacing:.06em;color:#AAB5C4;text-transform:none;}
+.rail-a{
+  display:flex;align-items:baseline;gap:8px;padding:8px 9px;border-radius:9px;
+  text-decoration:none;color:var(--slate);font-size:13.6px;font-weight:640;line-height:1.35;
+  transition:background .14s,color .14s;
+}
+.rail-a > span{flex:0 0 auto;}
+.rail-a > i{font-style:normal;font-size:10.6px;font-weight:600;color:#A3AFBD;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rail-a:hover{background:var(--soft);color:var(--navy);}
+.rail-a:hover > i{color:var(--muted-2);}
+.rail-a[aria-current="page"]{background:#EEF3FB;color:var(--navy);font-weight:800;}
+.rail-a[aria-current="page"] > i{color:var(--accent);}
+.rail-a--pickle{background:#F2F9F2;color:#14532D;font-weight:800;border:1px solid #CFE3D0;}
+.rail-a--pickle > i{color:#4B7A57;}
+.rail-a--pickle:hover{background:#E9F6EA;color:#14532D;}
+.rail-plat{display:flex;flex-direction:column;gap:3px;padding:7px 9px 8px;border-radius:9px;}
+.rail-plat:hover{background:var(--soft);}
+.rail-plat-k{display:flex;align-items:baseline;gap:7px;font-size:12.8px;font-weight:700;color:var(--navy);flex-wrap:wrap;}
+.rail-plat-k i{font-style:normal;font-size:10px;font-weight:600;color:#A3AFBD;}
+.rail-plat-l{display:flex;flex-wrap:wrap;gap:4px;}
+.rail-plat-l a{
+  text-decoration:none;font-size:10.8px;font-weight:700;letter-spacing:.02em;color:var(--slate);
+  padding:2px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;
+}
+.rail-plat-l a:hover{border-color:var(--navy);color:var(--navy);background:var(--soft-2);}
+.rail-plat-l a[aria-current="page"]{border-color:var(--gold);color:var(--navy);background:var(--gold-soft);}
+.rail-cta{
+  margin-top:auto;display:flex;align-items:center;gap:8px;justify-content:space-between;
+  padding:11px 13px;border-radius:11px;background:var(--navy);color:#fff;text-decoration:none;
+}
+.rail-cta span{display:flex;flex-direction:column;line-height:1.3;font-size:13.4px;font-weight:750;}
+.rail-cta i{font-style:normal;font-size:10.2px;font-weight:600;color:#AEBBD0;letter-spacing:.02em;}
+.rail-cta b{font-weight:700;color:#D9BE93;}
+.rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:79;}
+.rail-toggle{
+  display:none;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);
+  border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0;
+}
+.rail-toggle svg{width:19px;height:19px;}
+/* 데스크톱 — 레일은 고정, 본문은 그만큼 오른쪽에서 시작한다 */
+@media (min-width:1120px){
+  body.has-rail{padding-left:264px;}
+  body.has-rail .site-header .brand{display:none;}
+  body.has-rail .nav-inner{justify-content:flex-end;gap:12px;}
+}
+/* 모바일·태블릿 — 레일은 ☰ 서랍 */
+@media (max-width:1119px){
+  .ax-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden;}
+  body.rail-open .ax-rail{left:0;visibility:visible;}
+  body.rail-open{overflow:hidden;}
+  .rail-x{display:inline-flex;align-items:center;justify-content:center;}
+  .rail-toggle{display:inline-flex;}
+  body.rail-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
+  body.rail-open #aidodoAccount{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ax-rail{transition:none;}
+}
+
+/* ---------- slim header ---------- */
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:nowrap;min-width:0;}
+.pickle-btn{
+  appearance:none;display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;white-space:nowrap;cursor:pointer;
+  padding:8px 12px;border-radius:999px;border:1px solid #CFE3D0;background:#F2F9F2;color:#14532D;
+  font-family:inherit;font-size:12.6px;font-weight:800;line-height:1;letter-spacing:-0.01em;
+  transition:border-color .15s,background .15s,box-shadow .15s;box-shadow:var(--shadow-sm);
+}
+.pickle-btn:hover{border-color:#22A447;background:#E9F6EA;}
+.pickle-btn .pickle-e{font-size:14px;line-height:1;}
+.pickle-btn .pickle-l{display:inline-flex;align-items:baseline;gap:4px;}
+.pickle-btn .pickle-l i{font-style:normal;font-size:9.6px;font-weight:700;color:#4B7A57;letter-spacing:.04em;text-transform:uppercase;}
+body.has-rail .site-header .nav-inner{height:68px;}
+@media (max-width:1119px){
+  body.has-rail .nav-cta{display:none;}
+  .pickle-btn .pickle-l{display:none;}
+  .pickle-btn{padding:9px 10px;}
+}
+@media (max-width:640px){
+  .nav-right{gap:6px;}
+  .pickle-btn{padding:8px 9px;}
+}
+@media (max-width:430px){
+  .rail-toggle{width:34px;height:34px;}
+  body.has-rail .site-header .brand-txt{display:none;}
+  body.has-rail .site-header .brand{padding:0;}
+}
+
+/* ---------- 🥒 피클 연동 sheet ---------- */
+.pk-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;}
+.pk-modal[hidden]{display:none;}
+.pk-veil{position:absolute;inset:0;background:rgba(11,18,32,.5);}
+.pk-card{
+  position:relative;width:min(560px,100%);max-height:min(90vh,780px);overflow:auto;background:#fff;
+  border-radius:18px;box-shadow:0 30px 80px -30px rgba(15,23,42,.55);padding:22px 22px 20px;
+}
+.pk-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;}
+.pk-head h3{margin:0;font-size:18px;color:var(--navy);letter-spacing:-0.02em;}
+.pk-head p{margin:6px 0 0;font-size:12.8px;line-height:1.6;color:var(--muted);}
+.pk-x{
+  margin-left:auto;appearance:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+  width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1;flex:0 0 auto;
+}
+.pk-loading{font-size:13px;color:var(--muted);}
+.pk-hero{display:grid;gap:14px;}
+.pk-top{display:flex;align-items:center;gap:11px;}
+.pk-av{font-size:19px;line-height:1;flex:0 0 auto;}
+.pk-name{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.pk-name b{font-size:14.5px;color:var(--navy);}
+.pk-name b span{font-size:10.5px;font-weight:700;color:#9AA6B6;letter-spacing:.06em;text-transform:uppercase;}
+.pk-name > span{font-size:12.4px;line-height:1.55;color:var(--muted);}
+.pk-badge{margin-left:auto;flex:0 0 auto;font-size:10.4px;font-weight:800;letter-spacing:.06em;color:#14532D;background:#E9F6EA;border:1px solid #CFE3D0;border-radius:999px;padding:4px 9px;}
+.pk-connect{display:grid;gap:9px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft);}
+.pk-state{display:flex;align-items:center;gap:7px;margin:0;font-size:12.4px;font-weight:700;color:var(--slate);}
+.pk-state .pk-dot{width:8px;height:8px;border-radius:50%;background:#9AA6B6;flex:0 0 auto;}
+.pk-state[data-state="on"] .pk-dot{background:#22A447;box-shadow:0 0 0 3px rgba(34,164,71,.16);}
+.pk-state[data-state="busy"] .pk-dot{background:#D9A62E;}
+.pk-state[data-state="fail"] .pk-dot{background:#C0392B;}
+.pk-acct{margin:0;font-size:11.8px;color:var(--muted);word-break:break-all;}
+.pk-big{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;cursor:pointer;
+  padding:14px 16px;border-radius:12px;border:0;background:var(--navy);color:#fff;
+  font-family:inherit;font-size:14.4px;font-weight:800;line-height:1.3;text-align:center;
+}
+.pk-big:hover{background:#1a2742;}
+.pk-big:disabled{opacity:.62;cursor:default;}
+.pk-big.is-copied{background:#14532D;}
+.pk-big.is-copyfail{background:#7A3B12;}
+.pk-big-ic{font-size:14px;}
+.pk-hint{margin:0;font-size:11.6px;line-height:1.55;color:var(--muted-2);}
+.pk-btn2{
+  appearance:none;width:100%;cursor:pointer;padding:11px 14px;border-radius:10px;border:1px solid var(--line);
+  background:#fff;color:var(--navy);font-family:inherit;font-size:12.8px;font-weight:700;
+}
+.pk-btn2:hover{border-color:var(--navy);}
+.pk-more{margin-top:12px;border-top:1px solid var(--line-2);padding-top:11px;}
+.pk-more > summary{cursor:pointer;font-size:12.4px;font-weight:750;color:var(--slate);}
+.pk-more > summary:hover{color:var(--navy);}
+.pk-token{margin-top:11px;display:grid;gap:8px;}
+.pk-token-h{margin:0;font-size:11.6px;font-weight:750;color:var(--slate);}
+.pk-token-v{
+  display:block;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--soft);
+  font-family:ui-monospace,SFMono-Regular,Menlo,consolas,monospace;font-size:11px;line-height:1.6;color:var(--navy);
+  word-break:break-all;-webkit-user-select:all;user-select:all;
+}
+.pk-token-acts{display:flex;flex-wrap:wrap;gap:7px;}
+.pk-copy,.pk-ghost{
+  appearance:none;cursor:pointer;padding:8px 11px;border-radius:8px;font-family:inherit;font-size:11.8px;font-weight:700;
+}
+.pk-copy{background:var(--navy);color:#fff;border:1px solid var(--navy);}
+.pk-ghost{background:#fff;color:var(--slate);border:1px solid var(--line);}
+.pk-ghost:hover{border-color:var(--navy);color:var(--navy);}
+.pk-ghost:disabled{opacity:.55;cursor:default;}
+.pk-res{margin-top:10px;padding:11px 12px;border-radius:10px;border:1px solid #CFE3D0;background:#F5FBF5;}
+.pk-res[data-state="err"]{border-color:#E8C4B8;background:#FDF3F0;}
+.pk-res-h{display:flex;align-items:center;gap:7px;font-size:12.4px;font-weight:800;color:var(--navy);}
+.pk-res-h time{margin-left:auto;font-size:10.6px;font-weight:600;color:var(--muted-2);}
+.pk-res-list{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px;}
+.pk-res-list li{display:flex;gap:6px;font-size:11.8px;line-height:1.55;color:var(--slate);}
+.pk-res-n{margin:7px 0 0;font-size:11.2px;line-height:1.55;color:var(--muted-2);}
+.pk-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;}
+.pk-chip{
+  appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--slate);font-family:inherit;font-size:11.4px;font-weight:600;text-align:left;
+}
+.pk-chip:hover{border-color:var(--navy);color:var(--navy);}
+.pk-others{margin-top:13px;padding-top:11px;border-top:1px solid var(--line-2);}
+.pk-others-h{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin:0;font-size:11.6px;color:var(--muted);}
+.pk-others-h b{color:var(--slate);font-size:11.8px;}
+.pk-others-note{margin:5px 0 0;font-size:11px;color:var(--muted-2);}
+.pk-toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:130;max-width:min(92vw,520px);
+  background:var(--navy);color:#fff;padding:11px 15px;border-radius:11px;font-size:12.4px;line-height:1.5;
+  box-shadow:0 18px 40px -18px rgba(15,23,42,.6);
+}
+.pk-toast[hidden]{display:none;}
+
+/* ---------- 판크 × 피클 3줄 이용 가이드 ---------- */
+.pn3{
+  border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;
+  background:#fff;padding:14px 18px 13px;margin:0 0 26px;box-shadow:var(--shadow-sm);
+}
+.pn3-k{margin:0 0 9px;font-size:11.4px;font-weight:800;letter-spacing:.06em;color:var(--gold);}
+.pn3-l{display:grid;gap:6px;margin:0;padding:0;list-style:none;counter-reset:none;}
+.pn3-l li{display:grid;grid-template-columns:18px 158px minmax(0,1fr);align-items:baseline;gap:10px;}
+.pn3-n{
+  grid-column:1;align-self:center;width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--gold-soft);color:var(--gold);font-size:10.6px;font-weight:800;line-height:1;
+}
+.pn3-l b{font-size:13.2px;font-weight:750;color:var(--navy);letter-spacing:-.01em;white-space:nowrap;}
+.pn3-d{font-size:12.8px;line-height:1.55;color:var(--muted);}
+.pn3-d a{
+  color:var(--navy);font-weight:700;text-decoration:underline;
+  text-decoration-color:rgba(176,131,68,.6);text-decoration-thickness:1px;text-underline-offset:2.5px;
+}
+.pn3-d a:hover{color:#8A6430;text-decoration-color:#8A6430;}
+.pn3-f{margin:9px 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:12.2px;line-height:1.55;color:var(--muted-2);}
+@media (max-width:760px){
+  .pn3{padding:13px 15px 12px;margin-bottom:22px;}
+  .pn3-l li{grid-template-columns:16px minmax(0,1fr);row-gap:1px;gap:7px;}
+  .pn3-n{width:16px;height:16px;font-size:10px;}
+  .pn3-l b{grid-column:2;font-size:12.8px;white-space:normal;}
+  .pn3-d{grid-column:2;font-size:12.2px;}
+}
+
+/* ---------- 판크·피클 연동 카드 ---------- */
+.pnp-grid{margin-top:0;}
+.pnp-card .num{align-self:flex-start;}
+.pnp-card .pnp-act{margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap;}
+.pnp-card .pnp-act .btn{white-space:normal;text-align:center;line-height:1.4;}
+.pnp-card .who{margin-top:auto;padding-top:16px;}
+/* 레일 안 도입 문의 — 레일 내용이 길면 레일 안 스크롤로 닿는다(헤더의 도입 문의 버튼은 항상 보인다) */
+.ax-rail .rail-cta{padding-bottom:11px;}
+/* 앵커로 들어올 때 제목이 붙은 머리에 가리지 않게 */
+#faq,#pickle-guide,#models,#ceo,#calc,#enterprise,#overseas{scroll-margin-top:86px;}
+#pickle.sec{border-top:1px solid var(--line);}
+.pnp-card code,.pn3-d code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,consolas,monospace;font-size:12px;
+  background:var(--soft-2);color:var(--navy);border-radius:5px;padding:1px 5px;word-break:break-all;
+}
+/* EN — 3줄 가이드의 영문 단계 라벨이 길어 라벨 칸을 넓히고 줄바꿈을 허용한다 */
+html[lang="en"] .pn3-l li{grid-template-columns:18px minmax(148px,210px) minmax(0,1fr);}
+html[lang="en"] .pn3-l b{white-space:normal;line-height:1.4;}
+@media (max-width:760px){
+  html[lang="en"] .pn3-l li{grid-template-columns:16px minmax(0,1fr);}
+}
+@media print{
+  .ax-rail,.rail-veil,.rail-toggle,.pickle-btn,.pk-modal{display:none;}
+  body.has-rail{padding-left:0;}
+}
