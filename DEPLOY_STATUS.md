@@ -1,3 +1,18 @@
+## 2026-12-17 (7) — 🎨 `/admin/` 좌측 메뉴 ☰ 접힘형 서랍 (커밋 `abe0f8c`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | 의장 지시(2026-12-17) — 어드민 좌측 사이드메뉴를 데스크톱에서도 기본 접힘으로 두고, 좌측 상단 `☰` 클릭 때 서랍으로 열리게. 레퍼런스는 같은 저장소 `work/kr-ax-cloud/index.html`(메인)의 ☰ 서랍 패턴 |
+| 접힘 기본 | `nav.side` 를 sticky 216px 컬럼에서 **fixed 드로어**로 바꿨다 — 기본 `transform:translateX(-102%)`·`visibility:hidden`·폭 `min(300px,86vw)`·`z-index:90`. `.shell` 의 2단 그리드(`216px + 1fr`)를 1단으로 바꿔 대시보드·카드가 전체 폭(1440에서 1320px)을 쓴다 |
+| ☰ 열기 | 헤더 `.top-inner` 맨 왼쪽 `#navToggle`(38px, ≤640px 34px). 열면 `body.nav-open` → 서랍 `x=0` 슬라이드(0.22s)·베일(`#sideVeil`, `rgba(11,23,48,.48)`)·배경 스크롤 잠금. 접힌 동안 `aria-hidden="true"`·`aria-expanded="false"`, 열면 현재 뷰 버튼으로 포커스 |
+| 닫기 | 4경로 — ① 베일 클릭 ② 서랍 안 `✕`(`#navClose`) ③ `ESC` ④ 메뉴 클릭(뷰 전환·`/bpo/` 링크). 닫을 때 `☰` 로 포커스 복귀 |
+| 서랍 구성 | 5개 테마 그룹 그대로 — **관제 · 회의**(3) / **영업 · 고객 · BPO**(5) / **DB · 자동 실행**(3) / **회원 · 정산 · 마켓**(3) / **감사 · 생태계**(4). 위에 「관리자 메뉴」 머리(`.side-head`)를 붙이고 아래 `.side-foot`(관리자 키·API·KAMF 통계) 유지 |
+| 보존 | `data-view` 17개·배지 `id` 13개(`navAwaiting`·`navBoardroom`·`navAgentMap`·`navInq`·`navTenants`·`navSales`·`navDb`·`navMining`·`navOutreach`·`navMembers`·`navStl`·`navPro`·`navCs`)·`/bpo/` 외부 링크(`target=_blank rel=noopener`)·위임 클릭 핸들러·`switchView`·카드별 독립 로딩(`loadAgentMap` 부분 렌더) **전부 그대로**. 여닫기 코드만 `bindSideDrawer()` 로 추가 |
+| 정리 | 모바일(≤1100px) 가로 스트립 CSS(`nav.side` `flex-direction:row`·`.side-grp` 가로·`.side-foot` 숨김)와 `switchView` 의 가로 스크롤 보정은 서랍에서는 쓰지 않으므로 삭제/무해화. `/admin/` 외 파일(`index.html`·`assets/*`)은 손대지 않음 |
+| 검증(로컬) | `qa_admin_drawer.py` — fixture 응답으로 1440×900·390×844. 기본 접힘(`navX -306`·`visibility hidden`·본문 1320/362px·헤더 = 뷰포트) · `☰` 열림(`x=0`·`w=300`·베일) · 닫기 3경로 · **17화면 전환 이상 0**(서랍은 매번 닫힘) · 그룹 5 · nav-btn 18 · 배지 id 누락 0 · **가로 넘침 0** · 콘솔/페이지 에러 0 |
+| 검증(라이브) | `verify_admin_drawer_live.py` — `cloud.aidodo.kr/admin/` 관리자 키 로그인. 1440×900·390×844 모두 기본 접힘 → ☰ 열림(`x=0`·`w=300`) → 베일/✕/ESC 닫힘, 17화면 클릭 전환 이상 0, 배지 실값(문의 105·승인 대기 22·고객사 2) 표시, **가로 넘침 0px**(문서 폭 = 뷰포트 1440/390)·페이지 예외 0. 남는 콘솔 1건은 역할 전환 미리보기의 `GET /v1/account/session` **401**(SSO 쿠키 없는 관리자 키 세션이라 원래 401, 이전 배포 기록과 동일·이번 변경과 무관) |
+| 스크린샷 | `downloads/cloud-admin-drawer-1440-default.png`(기본·본문 전체 폭) · `cloud-admin-drawer-1440-open.png`(☰ 열림) · `cloud-admin-drawer-1440-view.png`(메뉴 클릭 후 영업 화면) · `cloud-admin-drawer-390-default.png` · `cloud-admin-drawer-390-open.png` · `cloud-admin-drawer-390-view.png` |
+
 ## 2026-12-17 (6) — 🎨 메인 좌측 테마 메뉴(☰ 서랍) + 판크·피클 연동 시트·3줄 가이드 (커밋 `528ad04` · `b87db95`)
 
 | 항목 | 내용 |

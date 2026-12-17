@@ -43,6 +43,17 @@
 - 헤더에는 `☰` · 로고 · 🥒 피클 연동 · KO/EN · 계정 · 도입 문의만 남습니다.
 - 구현: `index.html`(`<aside class="ax-rail" id="axRail">`) · `assets/cloud-rail.js`(열기/닫기) · `assets/ax.css`(`.ax-rail` 절)
 
+## 어드민 `/admin/` 좌측 메뉴(☰ 서랍)
+
+메인과 같은 문법입니다 — 모든 화면 폭에서 **접힘이 기본**이고, 헤더 맨 왼쪽 `☰` 를 누르면
+왼쪽에서 300px(`min(300px,86vw)`) 서랍이 열립니다. 바깥(베일)·`✕`·`ESC`·메뉴 클릭에서 닫힙니다.
+
+- 서랍 안 5개 테마 그룹 — **관제 · 회의**(3) / **영업 · 고객 · BPO**(5, `/bpo/` 외부 링크 포함) / **DB · 자동 실행**(3) / **회원 · 정산 · 마켓**(3) / **감사 · 생태계**(4). 그 아래 관리자 키·API·KAMF 통계(`.side-foot`).
+- 17개 `data-view`·배지 `id` 13개·위임 클릭 핸들러·카드별 독립 로딩은 그대로입니다(여닫기만 추가).
+- 접힌 동안 `aria-hidden="true"`, 열면 현재 뷰 버튼으로 포커스, 닫으면 `☰` 로 복귀.
+- 구현: `admin/index.html`(`<nav class="side" id="sideNav">` + `#navToggle`·`#sideVeil`·`#navClose`)
+- 검증: `qa_admin_drawer.py`(로컬 fixture) · `verify_admin_drawer_live.py`(라이브, `PLATFORM_ADMIN_KEY`)
+
 ## 피클 연동 시트
 
 `assets/cloud-pickle.js` — b2b.aidodo.kr·bpo.aidodo.kr 과 같은 문법입니다.
