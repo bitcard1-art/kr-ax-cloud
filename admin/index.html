@@ -7461,13 +7461,35 @@
     } else if (worldList) {
       minedTotal = liveMined.global == null ? null : Number(liveMined.global);
     }
-    const worldCountries = worldList
-      ? ((minedFacets && minedFacets.countries) || [])
-        .filter((c) => c && String(c.value).toUpperCase() !== "KR" && Number(c.count) > 0)
-        .slice(0, 12)
-      : null;
+    const worldCountries = worldList ? await dbWorldCountries(spec, minedFacets) : null;
+    if (seq !== d.seq) return;
     const minedHasMore = worldList ? false : !!mined.has_more;
     dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore, worldCountries });
+  }
+
+  /** 통합 조회 팔레트(국가) — facets 가 일부 시간 초과로 빠지므로 기존 DB 국가 중 빠진 나라는 직접 센다(최대 4곳). */
+  async function dbWorldCountries(spec, minedFacets) {
+    const mined = ((minedFacets && minedFacets.countries) || [])
+      .filter((c) => c && String(c.value).toUpperCase() !== "KR" && Number(c.count) > 0)
+      .slice(0, 12);
+    const seen = new Set(mined.map((c) => String(c.value).toUpperCase()));
+    const missing = (((state.db.facets[spec.staticSource] || {}).countries) || [])
+      .filter((c) => c && String(c.value).toUpperCase() !== "KR" && !seen.has(String(c.value).toUpperCase()))
+      .slice(0, 4);
+    const filled = await Promise.all(missing.map(async (c) => {
+      const key = String(c.value).toUpperCase();
+      const cache = (state.db.worldCounts = state.db.worldCounts || {});
+      if (cache[key] != null) return { value: c.value, label: c.label, count: cache[key] };
+      try {
+        const r = await api("/v1/db/search?source=mined_leads&country=" + encodeURIComponent(c.value) + "&limit=1");
+        const n = r.total == null ? null : Number(r.total);
+        if (n != null) cache[key] = n;
+        return { value: c.value, label: c.label, count: n };
+      } catch { return { value: c.value, label: c.label, count: null }; }
+    }));
+    return [...mined, ...filled.filter((c) => c.count == null || Number(c.count) > 0)]
+      .sort((a, b) => (b.count || 0) - (a.count || 0))
+      .slice(0, 14);
   }
 
   /** 한 행 → 표 HTML. 통합 조회는 앞 구간(기존)과 뒤 구간(발굴)의 행 번호를 이어서 넘긴다(샘플 버튼이 d.rows 를 찾는다). */
@@ -7542,7 +7564,7 @@
       body += '<tr class="db-world"><td colspan="7">' +
         (worldCountries.length
           ? worldCountries.map((c) => '<button type="button" class="db-wchip" data-db-country="' + esc(c.value) + '">' +
-              esc(String(c.label || c.value).replace(/\s*\([A-Z]{2}\)\s*$/, "")) + ' <b>' + num(c.count) + '</b></button>').join("")
+              esc(String(c.label || c.value).replace(/\s*\([A-Z]{2}\)\s*$/, "")) + (c.count != null ? ' <b>' + num(c.count) + '</b>' : "") + '</button>').join("")
           : '<span class="tiny muted">나라별 보유량을 불러오지 못했습니다.</span>') +
         '<span class="db-wnote">국가를 고르면 그 나라 <b>기존 DB + 발굴 리드</b>가 위·아래 구간에 함께 나옵니다.</span></td></tr>';
     } else if (!minedRows.length) body += '<tr><td colspan="7" class="tiny muted" style="padding:12px 14px">' +
