@@ -2668,7 +2668,8 @@
     rows.innerHTML = list.map((g) => {
       const st = ACT_KEY_STATUS[g.status] || ACT_KEY_STATUS.active;
       const agent = (g.agent && (g.agent.name || g.agent.id)) || "—";
-      const scopes = Array.isArray(g.scopes_plain_ko) && g.scopes_plain_ko.length ? g.scopes_plain_ko.join(" · ") : (g.scopes || []).join(", ");
+      const scopeList = Array.isArray(g.scopes_plain_ko) && g.scopes_plain_ko.length ? g.scopes_plain_ko : (g.scopes || []);
+      const scopes = scopeList.slice(0, 2).join(" · ") + (scopeList.length > 2 ? ` +${scopeList.length - 2}` : "");
       const when = g.unlimited ? t("actNoExpiry") : t("actExpires", { at: fmtDay(g.expires_at) });
       const uses = Number(g.max_uses) ? `${Number(g.uses) || 0}/${Number(g.max_uses)}` : (Number(g.uses) ? t("actUsesN", { n: g.uses }) : "");
       const meta = [scopes, when, uses].filter(Boolean).map(esc).join(" · ");
@@ -2677,7 +2678,7 @@
         <span class="badge b-cloud">dt_</span>
         <div class="row-main">
           <div class="row-t">${esc(agent)} <span class="act-jti">…${esc(tail)}</span></div>
-          <div class="row-m">${meta}</div>
+          <div class="row-m" title="${esc(scopeList.join(" · "))}">${meta}</div>
         </div>
         <span class="pstat ${st.cls}">${esc(t(st.key))}</span>
         ${g.status === "active" ? `<button type="button" class="act-revoke" data-act-revoke="${esc(g.jti)}" data-act-label="…${esc(tail)}">${esc(t("actRevoke"))}</button>` : ""}
