@@ -1,3 +1,19 @@
+## 2026-12-17 (4) — 🗺️ `/admin/#agentmap` 워커 밴드에 6번째 엔진 **가르미(GAREUMI)** + 본부 인원 50명·52석 최신화 (커밋 `9d55bbb`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | 의장 지시(2026-12-17) — 에이전트 지도의 「24시 자동화 워커 · 발굴 · 실행 엔진」 밴드에 가르미 카드를 넣고, 옛 `42명`·`44석` 표기를 오늘 확장된 `50명`·`52석`으로 맞춘다 |
+| 가르미 카드 | 캐미·보내미·비추미·이어미·셈이 옆에 **가르미 `GAREUMI · 1` · 교육** 추가 — 표기 「판크 명함 7장 교육 · KO/EN 시험 · CS/실대화 자동 재학습」. 근거는 `work/gareumi/`(README·`curriculum_b2b.json` 7개 명함·`state/loop-*.json` 시험 결과). 상태는 **「수동 실행 · 상시 워커 아님」**(명령으로 도는 CLI 루프이고 아직 24시 상시 워커가 아니므로 '가동 중'으로 쓰지 않음) |
+| 데이터 소스 | 카드는 API `GET /v1/admin/divisions/status` 의 `registry` 로 그린다. registry 에는 아직 5개(`kami`·`bonaemi`·`bichumi`·`ieomi`·`semi`)만 있어, 지도에서 한 장을 붙이고 **registry 에 `gareumi` 가 들어오면 그때는 붙이지 않게** 가드를 넣었다(두 장 중복 방지). 서버 쪽 등재는 `b2b-aidodo-api`(`src/boardroom/participants.js` `WORKERS`·`src/divisions/registry.js` `WORKER_NAMES`) 작업 — 이번 범위 밖 |
+| 인원 문구 | `위 9대 본부 42명 … 좌석(44석)` → `위 9대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) 50명 … 좌석(52석)`, `이 다섯 무리 16기` → `이 여섯 무리 17기`, 실행 목록에 `교육` 추가 |
+| 그리드 | `.wk-cards` 5열 → 6열(넓은 화면), 1180px 이하 3열 · 760px 이하 2열 유지 — 1440px 에서 카드 6장 한 줄(167.5px), 390px 에서 2열 |
+| llms.txt | 조직 절을 `9대 본부 + 2 전문 데스크 50명 · 52석 + 워커 17기(발굴 12 + 실행 4 + 교육 1)` 로 갱신, 전문 데스크 2행·가르미 행 추가, 영문 문단도 같은 수치로 |
+| 다국어 | `admin/index.html` 의 언어 선택(`#adminLang`)은 TRACE·GEO·CS 화면 전용이라 에이전트 지도 밴드에는 KO/EN 키가 없다(국문 단일). 대신 AI·검색이 읽는 `llms.txt` 영문 문단을 함께 고쳤다 |
+| API presets 확인 | `work/kr-ax-cloud` 안에는 API `presets` 를 정의하는 파일이 없다(지도·실증관 모두 API 응답을 그대로 그림). 라이브 `GET /v1/lab/catalog` presets 4개에 옛 이름 `kr-ax-cloud`·`KR AX Cloud` **0건** — 고칠 잔재 없음. `b2bPreNegotiation.js`(b2b-aidodo-api)는 손대지 않았다 |
+| 검증(라이브) | `cloud.aidodo.kr/admin/#agentmap` 1440×900·390×844 — 카드 **6장**(캐미·보내미·비추미·이어미·셈이·가르미) 렌더, 가르미 표기·상태 문구 일치, **가로 넘침 0px · 카드 겹침 0 · 콘솔/페이지 에러 0** |
+| 스크린샷 | `downloads/aidodo-agentmap-gareumi-1440.png` · `-1440-band.png` · `-390.png` · `-390-band.png` |
+| QA | `qa_agentmap_gareumi.py`(fixture 로컬 1440·390 — 카드 6장·겹침 0·넘침 0) · `verify_gareumi_live.py`(라이브 1440·390) |
+
 ## 2026-12-17 — 🎧 `/cs/` 케이알시스 CS 콘솔 P0·P1 일괄 수정 (의장 승인 수정 지시서 2026-12-17) (커밋 `3145b7a` · API `6d288da`)
 
 | 항목 | 내용 |
