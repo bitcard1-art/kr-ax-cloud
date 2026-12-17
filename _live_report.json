@@ -1,0 +1,99 @@
+{
+ "1440": {
+  "base": {
+   "railX": 0,
+   "railW": 264,
+   "railPos": "fixed",
+   "padLeft": "264px",
+   "hdrX": 264,
+   "hdrH": 69,
+   "overflow": 0,
+   "groups": [
+    "클라우드 개요 Overview",
+    "AI 직원 · 도입 AI staff & adoption",
+    "피클 · 판크 연동 Assistant",
+    "운영 · 콘솔 Consoles",
+    "AIDODO 플랫폼 Platforms"
+   ],
+   "links": 24,
+   "guide": true,
+   "section": true
+  },
+  "clicks": [
+   {
+    "link": "pricing",
+    "top": 80,
+    "y": 7472
+   },
+   {
+    "link": "faq",
+    "top": 76,
+    "y": 10529
+   },
+   {
+    "link": "pickle-guide",
+    "top": 80,
+    "y": 14434
+   }
+  ],
+  "pickle": {
+   "open": true,
+   "cardW": 560,
+   "lead": "내 피클(또는 다른 AI 비서)이 AX Cloud 도입 상담을 내 계정으로 처리합니다 — 도입 문의 접수, 진행 확인, 견적·구축 승인 요청.",
+   "overflow": 0
+  },
+  "en": {
+   "lang": "en",
+   "h2": "Before a call, the lead's PANC card and my own assistant line up the terms.",
+   "guide": "🥒 PANC × Pickle — a three-line guide\n\n1\nAsk the lead's PANC first\nWon",
+   "overflow": 0
+  },
+  "drawer": null,
+  "console_errors": [],
+  "page_errors": [],
+  "request_failed": []
+ },
+ "390": {
+  "base": {
+   "railX": -320,
+   "railW": 300,
+   "railPos": "fixed",
+   "padLeft": "0px",
+   "hdrX": 0,
+   "hdrH": 69,
+   "overflow": 0,
+   "groups": [
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "links": 24,
+   "guide": true,
+   "section": true
+  },
+  "clicks": [],
+  "pickle": {
+   "open": true,
+   "cardW": 350,
+   "lead": "내 피클(또는 다른 AI 비서)이 AX Cloud 도입 상담을 내 계정으로 처리합니다 — 도입 문의 접수, 진행 확인, 견적·구축 승인 요청.",
+   "overflow": 0
+  },
+  "en": {
+   "lang": "en",
+   "h2": "Before a call, the lead's PANC card and my own assistant line up the terms.",
+   "guide": "🥒 PANC × Pickle — a three-line guide\n\n1\nAsk the lead's PANC first\nWon",
+   "overflow": 0
+  },
+  "drawer": {
+   "open": true,
+   "x": 0,
+   "w": 300,
+   "overflow": 0
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "request_failed": []
+ }
+}

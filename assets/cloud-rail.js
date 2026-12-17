@@ -1,6 +1,6 @@
-/* AX Cloud — 좌측 테마 레일(모바일 ☰ 서랍) 토글. 2026-12-17.
-   b2b.aidodo.kr · bpo.aidodo.kr 과 같은 문법. 데스크톱(1120px+)에서는 레일이 고정이므로
-   이 스크립트가 하는 일은 없다. */
+/* AX Cloud — 좌측 테마 메뉴 ☰ 서랍 토글. 2026-12-17.
+   b2b.aidodo.kr · bpo.aidodo.kr 과 같은 문법이되, 이 사이트는 **모든 화면 폭에서 접힘이 기본**이다
+   (의장 지시 2026-12-17). ☰ 를 누르면 왼쪽에서 서랍이 열리고, 바깥(베일)·✕·ESC·메뉴 클릭에서 닫힌다. */
 (function () {
   "use strict";
 
@@ -22,11 +22,16 @@
     body.classList.add("rail-open");
     sync();
     var first = rail.querySelector(".rail-a[aria-current='page']") || rail.querySelector(".rail-a");
-    if (first && window.innerWidth < 1120) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
   }
   function close() {
     body.classList.remove("rail-open");
     sync();
+    var last = document.activeElement;
+    if (last && rail.contains(last)) {
+      var t = toggles[0];
+      if (t) { try { t.focus({ preventScroll: true }); } catch (e) {} }
+    }
   }
   function toggle() { isOpen() ? close() : open(); }
 
@@ -35,15 +40,10 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && isOpen()) close();
   });
-  /* 서랍에서 메뉴를 누르면 닫는다 — 같은 페이지 안 앵커(#packages)도 포함. */
+  /* 서랍 안에서 메뉴를 누르면 닫는다 — 같은 페이지 안 앵커(#packages)도 포함. */
   rail.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a") : null;
-    if (a && window.innerWidth < 1120) close();
+    if (a) close();
   });
-  /* 화면이 넓어지면 서랍 상태를 지운다. */
-  var mq = window.matchMedia("(min-width:1120px)");
-  var onChange = function () { if (mq.matches) close(); };
-  if (mq.addEventListener) mq.addEventListener("change", onChange);
-  else if (mq.addListener) mq.addListener(onChange);
   sync();
 })();

@@ -420,8 +420,8 @@
       '</div>';
 
     if (!mem) {
-      html += '<p class="pk-hint">' + esc(T("비밀번호는 AX Cloud가 보관하지 않습니다. 로그인은 통합회원(cloud.aidodo.kr/account)에서 한 번만 합니다.",
-                                          "AX Cloud never stores your password. You sign in once with the unified account at cloud.aidodo.kr/account.")) + '</p>';
+      html += '<p class="pk-hint">' + esc(T("비밀번호는 이 사이트가 아니라 통합회원(cloud.aidodo.kr/account)에서만 입력합니다.",
+                                          "Your password is entered only at the unified account (cloud.aidodo.kr/account), never here.")) + '</p>';
       html += '</section>' + others();
       bodyEl.innerHTML = html;
       return;

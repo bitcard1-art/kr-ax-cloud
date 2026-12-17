@@ -766,26 +766,20 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 .rail-cta b{font-weight:700;color:#D9BE93;}
 .rail-veil{position:fixed;inset:0;background:rgba(11,18,32,.48);z-index:79;}
 .rail-toggle{
-  display:none;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);
+  display:inline-flex;appearance:none;width:38px;height:38px;flex:0 0 auto;border:1px solid var(--line);
   border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;align-items:center;justify-content:center;padding:0;
 }
 .rail-toggle svg{width:19px;height:19px;}
-/* 데스크톱 — 레일은 고정, 본문은 그만큼 오른쪽에서 시작한다 */
-@media (min-width:1120px){
-  body.has-rail{padding-left:264px;}
-  body.has-rail .site-header .brand{display:none;}
-  body.has-rail .nav-inner{justify-content:flex-end;gap:12px;}
+.rail-x{display:inline-flex;align-items:center;justify-content:center;}
+/* 레일은 모든 화면 폭에서 '접힘'이 기본 — ☰ 를 누를 때만 왼쪽에서 서랍으로 열린다 */
+.ax-rail{
+  left:-320px;width:min(300px,86vw);transition:left .22s ease;
+  box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden;
 }
-/* 모바일·태블릿 — 레일은 ☰ 서랍 */
-@media (max-width:1119px){
-  .ax-rail{left:-320px;width:min(300px,86vw);transition:left .22s ease;box-shadow:0 24px 60px -28px rgba(15,23,42,.5);visibility:hidden;}
-  body.rail-open .ax-rail{left:0;visibility:visible;}
-  body.rail-open{overflow:hidden;}
-  .rail-x{display:inline-flex;align-items:center;justify-content:center;}
-  .rail-toggle{display:inline-flex;}
-  body.rail-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
-  body.rail-open #aidodoAccount{display:none;}
-}
+@media (min-width:1120px){ .ax-rail{width:264px;} }
+body.rail-open .ax-rail{left:0;visibility:visible;}
+body.rail-open{overflow:hidden;}
+body.rail-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
 @media (prefers-reduced-motion:reduce){
   .ax-rail{transition:none;}
 }
@@ -803,10 +797,15 @@ form.rfq{margin-top:18px;display:grid;gap:14px;}
 .pickle-btn .pickle-l{display:inline-flex;align-items:baseline;gap:4px;}
 .pickle-btn .pickle-l i{font-style:normal;font-size:9.6px;font-weight:700;color:#4B7A57;letter-spacing:.04em;text-transform:uppercase;}
 body.has-rail .site-header .nav-inner{height:68px;}
+@media (min-width:1120px){
+  /* 넓은 화면에서는 헤더가 한 줄로 시원하게 — ☰ · 로고 · (오른쪽) 🥒·KO/EN·계정·도입 문의 */
+  body.has-rail .nav-inner{gap:16px;}
+}
 @media (max-width:1119px){
   body.has-rail .nav-cta{display:none;}
   .pickle-btn .pickle-l{display:none;}
   .pickle-btn{padding:9px 10px;}
+  body.rail-open #aidodoAccount{display:none;}
 }
 @media (max-width:640px){
   .nav-right{gap:6px;}
@@ -817,7 +816,6 @@ body.has-rail .site-header .nav-inner{height:68px;}
   body.has-rail .site-header .brand-txt{display:none;}
   body.has-rail .site-header .brand{padding:0;}
 }
-
 /* ---------- 🥒 피클 연동 sheet ---------- */
 .pk-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;}
 .pk-modal[hidden]{display:none;}
