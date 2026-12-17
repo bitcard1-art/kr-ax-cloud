@@ -106,13 +106,37 @@
   .icon-btn:hover{background:rgba(255,255,255,.08)}
   .top-api{font-family:var(--mono);font-size:10.5px;color:#9fb0cd;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-  .shell{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:22px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);gap:22px;align-items:start}
-  nav.side{position:sticky;top:82px;display:flex;flex-direction:column;gap:2px;
-    max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;padding-right:3px;
-    scrollbar-width:thin;scrollbar-color:#cbd6e6 transparent}
+  .shell{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:22px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
+  /* 좌측 메뉴 — 모든 화면 폭에서 '접힘'이 기본. 헤더 ☰ 를 누르면 왼쪽에서 서랍으로 열린다 (의장 지시 2026-12-17).
+     ☰ 는 헤더 왼쪽 끝, 메뉴는 5개 테마 그룹 그대로. 베일·✕·ESC·메뉴 클릭에서 닫힌다. */
+  nav.side{position:fixed;top:0;left:0;bottom:0;z-index:90;width:min(300px,86vw);
+    display:flex;flex-direction:column;gap:2px;padding:0 12px 20px;
+    background:#fff;border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:#cbd6e6 transparent;
+    box-shadow:0 24px 60px -28px rgba(15,30,61,.5);
+    transform:translateX(-102%);visibility:hidden;
+    transition:transform .22s ease,visibility .22s ease}
   nav.side::-webkit-scrollbar{width:6px}
   nav.side::-webkit-scrollbar-thumb{background:#d2dbe9;border-radius:999px}
   nav.side::-webkit-scrollbar-track{background:transparent}
+  body.nav-open nav.side{transform:none;visibility:visible}
+  body.nav-open{overflow:hidden}
+  .side-head{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;gap:9px;
+    margin:0 -12px 10px;padding:0 12px 0 16px;height:58px;background:#fff;border-bottom:1px solid var(--line)}
+  .side-head .brand-mark{width:26px;height:26px;border-radius:8px;font-size:12px}
+  .side-head b{font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--navy);line-height:1.2}
+  .side-head b small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .side-x{margin-left:auto;flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+  .side-x:hover{background:var(--surface);color:var(--navy)}
+  .side-veil{position:fixed;inset:0;z-index:89;background:rgba(11,23,48,.48)}
+  .side-veil[hidden]{display:none}
+  .nav-toggle{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+    background:transparent;color:#dbe4f5;display:grid;place-items:center;padding:0}
+  .nav-toggle:hover{background:rgba(255,255,255,.08)}
+  .nav-toggle svg{width:19px;height:19px}
+  @media (prefers-reduced-motion:reduce){ nav.side{transition:none} }
   /* 테마 그룹 — b2b·bpo 좌측 레일과 같은 5개 그룹 헤더 */
   .side-grp{display:flex;flex-direction:column;gap:2px;min-width:0}
   .side-grp + .side-grp{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
@@ -361,18 +385,7 @@
   #salesIssues table.tbl td:nth-child(4),#salesList table.tbl td:nth-child(5){white-space:nowrap}
 
   @media (max-width:1100px){
-    .shell{grid-template-columns:1fr;gap:16px}
-    nav.side{position:static;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;gap:0;
-      padding:0 0 3px;min-width:0;max-width:100%;max-height:none;-webkit-overflow-scrolling:touch;
-      scrollbar-width:none}
-    nav.side::-webkit-scrollbar{display:none}
-    .side-grp{flex-direction:row;align-items:center;gap:6px;flex:none}
-    .side-grp + .side-grp{margin-top:0;padding-top:0;border-top:0;margin-left:4px;padding-left:12px;
-      border-left:1px solid var(--line)}
-    .side-h{margin:0;padding:0 6px 0 2px;font-size:10px;letter-spacing:.05em;color:#96a2b4;flex:none}
-    .side-h i{display:none}
-    .nav-btn{white-space:nowrap;flex:none}
-    .side-foot{display:none}
+    .shell{padding:18px 16px 48px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stats.five{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sales-split{grid-template-columns:1fr}
@@ -410,8 +423,7 @@
     .trow{grid-template-columns:1fr;gap:8px}
     .t-counts{justify-content:flex-start}
     .trow .chev{display:none}
-    nav.side{scrollbar-width:none}
-    nav.side::-webkit-scrollbar{height:0;display:none}
+    .nav-toggle{width:34px;height:34px}
     .btn{padding:9px 13px}
   }
 
@@ -1065,6 +1077,9 @@
 <div id="app" class="hidden">
   <header class="top">
     <div class="top-inner">
+      <button class="nav-toggle" id="navToggle" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div class="brand">
         <div class="brand-mark">AX</div>
         <div class="brand-name">AX Cloud <small>통합 관리자</small></div>
@@ -1085,8 +1100,15 @@
     </div>
   </header>
 
+  <div class="side-veil" id="sideVeil" hidden></div>
+
   <div class="shell">
-    <nav class="side" aria-label="Main">
+    <nav class="side" id="sideNav" aria-label="Main" aria-hidden="true">
+      <div class="side-head">
+        <div class="brand-mark">AX</div>
+        <b>관리자 메뉴<small>통합 관리자 · 10개 프로젝트</small></b>
+        <button class="side-x" id="navClose" type="button" aria-label="메뉴 닫기">✕</button>
+      </div>
       <div class="side-grp">
         <p class="side-h">관제 · 회의 <i>Control</i></p>
         <button class="nav-btn on" data-view="overview" type="button">
@@ -10052,9 +10074,52 @@
     $("#traceLimit").addEventListener("change", async () => { state.traceLimit = Number($("#traceLimit").value) || 30; await loadTrace(); });
   }
 
+  // ── 좌측 메뉴 ☰ 서랍 — 모든 화면 폭에서 '접힘'이 기본(의장 지시 2026-12-17) ──
+  //   헤더 ☰ → 왼쪽에서 서랍, 베일·✕·ESC·메뉴 클릭에서 닫힌다.
+  //   17개 data-view·13개 배지·뷰 전환·카드별 독립 로딩 로직은 그대로 둔다(여기서는 여닫기만 맡는다).
+  function bindSideDrawer() {
+    const body = document.body;
+    const side = $("#sideNav");
+    const toggleBtn = $("#navToggle");
+    const veil = $("#sideVeil");
+    if (!side || !toggleBtn) return;
+    const isOpen = () => body.classList.contains("nav-open");
+    const sync = () => {
+      toggleBtn.setAttribute("aria-expanded", isOpen() ? "true" : "false");
+      toggleBtn.setAttribute("aria-label", isOpen() ? "메뉴 닫기" : "메뉴 열기");
+      side.setAttribute("aria-hidden", isOpen() ? "false" : "true");
+      if (veil) veil.hidden = !isOpen();
+    };
+    const open = () => {
+      body.classList.add("nav-open");
+      sync();
+      const first = side.querySelector(".nav-btn.on") || side.querySelector(".nav-btn");
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    };
+    const close = () => {
+      if (!isOpen()) return;
+      body.classList.remove("nav-open");
+      sync();
+      const cur = document.activeElement;
+      if (cur && side.contains(cur)) { try { toggleBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    };
+    toggleBtn.addEventListener("click", () => (isOpen() ? close() : open()));
+    const x = $("#navClose");
+    if (x) x.addEventListener("click", close);
+    if (veil) veil.addEventListener("click", close);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) close(); });
+    // 서랍 안 메뉴를 누르면 닫는다 — document 의 [data-view] 위임이 먼저 뷰를 바꾼 뒤 여기서 닫힌다.
+    side.addEventListener("click", (e) => {
+      const hit = e.target.closest ? e.target.closest(".nav-btn, a") : null;
+      if (hit) close();
+    });
+    sync();
+  }
+
   // ── 시작 ────────────────────────────────────────
   async function boot() {
     bind();
+    bindSideDrawer();
     try {
       const savedLang = localStorage.getItem("krx.admin.geolang");
       if (savedLang === "en" || savedLang === "ko") state.geo.lang = savedLang;
