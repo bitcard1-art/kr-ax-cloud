@@ -107,7 +107,19 @@
   .top-api{font-family:var(--mono);font-size:10.5px;color:#9fb0cd;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   .shell{flex:1;width:100%;max-width:1360px;margin:0 auto;padding:22px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);gap:22px;align-items:start}
-  nav.side{position:sticky;top:82px;display:flex;flex-direction:column;gap:4px}
+  nav.side{position:sticky;top:82px;display:flex;flex-direction:column;gap:2px;
+    max-height:calc(100vh - 104px);overflow-y:auto;overscroll-behavior:contain;padding-right:3px;
+    scrollbar-width:thin;scrollbar-color:#cbd6e6 transparent}
+  nav.side::-webkit-scrollbar{width:6px}
+  nav.side::-webkit-scrollbar-thumb{background:#d2dbe9;border-radius:999px}
+  nav.side::-webkit-scrollbar-track{background:transparent}
+  /* 테마 그룹 — b2b·bpo 좌측 레일과 같은 5개 그룹 헤더 */
+  .side-grp{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .side-grp + .side-grp{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+  .side-h{margin:0 0 3px;padding:0 10px;display:flex;align-items:baseline;gap:6px;
+    font-size:10.3px;font-weight:800;letter-spacing:.09em;color:#8a97ab;line-height:1.5;white-space:nowrap}
+  .side-h i{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.04em;color:#b0bac9;
+    overflow:hidden;text-overflow:ellipsis;min-width:0}
   .nav-btn{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;border-radius:10px;
     padding:9px 11px;font-size:13.5px;font-weight:600;color:#3b4a66;text-align:left}
   .nav-btn:hover{background:#eef2f9}
@@ -350,8 +362,16 @@
 
   @media (max-width:1100px){
     .shell{grid-template-columns:1fr;gap:16px}
-    nav.side{position:static;flex-direction:row;overflow:auto;gap:6px;padding-bottom:2px;min-width:0;max-width:100%}
-    .nav-btn{white-space:nowrap}
+    nav.side{position:static;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;gap:0;
+      padding:0 0 3px;min-width:0;max-width:100%;max-height:none;-webkit-overflow-scrolling:touch;
+      scrollbar-width:none}
+    nav.side::-webkit-scrollbar{display:none}
+    .side-grp{flex-direction:row;align-items:center;gap:6px;flex:none}
+    .side-grp + .side-grp{margin-top:0;padding-top:0;border-top:0;margin-left:4px;padding-left:12px;
+      border-left:1px solid var(--line)}
+    .side-h{margin:0;padding:0 6px 0 2px;font-size:10px;letter-spacing:.05em;color:#96a2b4;flex:none}
+    .side-h i{display:none}
+    .nav-btn{white-space:nowrap;flex:none}
     .side-foot{display:none}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stats.five{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -784,7 +804,16 @@
   .am-w.err .wh .dot{background:#d79a2b}
   .am-w .wh .wt{margin-left:auto;font-size:9px;font-weight:700;color:#8a97ac;white-space:nowrap}
   .am-w .wg{margin-top:1px;font-size:10.1px;color:#5b6b86;line-height:1.35;overflow-wrap:anywhere}
-  .am-loading{font-size:12px;color:var(--muted);padding:14px 2px}
+  .am-loading{font-size:12px;color:var(--muted);padding:14px 2px;display:flex;align-items:center;gap:7px}
+  /* 느린 API를 기다리는 카드 — 그리드 자리를 지키고, 그 카드에만 스피너를 보인다 */
+  .am-node.am-wait,.am-big.am-wait,.wk-card.am-wait{cursor:default;border-style:dashed;background:#fcfdff}
+  .am-node.am-wait:hover,.am-big.am-wait:hover{border-color:#e6e9f0;background:#fcfdff}
+  .am-node.am-wait .nt,.am-big.am-wait .bh{color:#41506b}
+  .am-wait-line{display:flex;align-items:center;gap:6px;font-size:11.1px;color:#8a97ac;margin-top:3px;line-height:1.4}
+  .am-spin{display:inline-block;width:11px;height:11px;flex:none;border-radius:50%;border:2px solid #dbe4f1;
+    border-top-color:#7c9bd6;animation:amspin .8s linear infinite}
+  @keyframes amspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.am-spin{animation:none}}
   .am-detail{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);min-width:0;position:sticky;top:82px}
   .am-detail-head{display:flex;align-items:flex-start;gap:8px;padding:13px 14px 10px;border-bottom:1px solid var(--line-2)}
   .am-detail-head .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:var(--accent-soft)}
@@ -1058,28 +1087,43 @@
 
   <div class="shell">
     <nav class="side" aria-label="Main">
-      <button class="nav-btn on" data-view="overview" type="button">
-        <span>통합 대시보드</span><span class="count zero" id="navAwaiting">0</span>
-      </button>
-      <button class="nav-btn" data-view="boardroom" type="button"><span>💬 본부장 회의 단톡방</span><span class="count zero" id="navBoardroom">0</span></button>
-      <button class="nav-btn" data-view="agentmap" type="button"><span>🗺️ 에이전트 지도</span><span class="count zero" id="navAgentMap">0</span></button>
-      <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
-      <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
-      <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
-      <a class="nav-btn" href="/bpo/" target="_blank" rel="noopener"
-        title="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제 (bpo.aidodo.kr · 새 탭)"
-        aria-label="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제, 새 탭으로 열기"><span>🏢 AI BPO 관제</span><span class="ext" aria-hidden="true">bpo ↗</span></a>
-      <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
-      <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
-      <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영업 실행 에이전트</span><span class="count zero" id="navOutreach">0</span></button>
-      <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
-      <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
-      <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
-      <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
-      <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
-      <button class="nav-btn" data-view="cs" type="button"><span data-cs-nav>고객센터 · 예외 승인 (CS)</span><span class="count zero" id="navCs">0</span></button>
-      <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
-      <button class="nav-btn" data-view="role" type="button"><span>역할 전환 미리보기</span><span class="count zero">6+1</span></button>
+      <div class="side-grp">
+        <p class="side-h">관제 · 회의 <i>Control</i></p>
+        <button class="nav-btn on" data-view="overview" type="button">
+          <span>통합 대시보드</span><span class="count zero" id="navAwaiting">0</span>
+        </button>
+        <button class="nav-btn" data-view="boardroom" type="button"><span>💬 본부장 회의 단톡방</span><span class="count zero" id="navBoardroom">0</span></button>
+        <button class="nav-btn" data-view="agentmap" type="button"><span>🗺️ 에이전트 지도</span><span class="count zero" id="navAgentMap">0</span></button>
+      </div>
+      <div class="side-grp">
+        <p class="side-h">영업 · 고객 · BPO <i>Sales &amp; BPO</i></p>
+        <button class="nav-btn" data-view="inquiries" type="button"><span>문의 접수</span><span class="count zero" id="navInq">0</span></button>
+        <button class="nav-btn" data-view="tenants" type="button"><span>고객사 · 작업</span><span class="count zero" id="navTenants">0</span></button>
+        <button class="nav-btn" data-view="sales" type="button"><span>영업 5단계 · AI 관제</span><span class="count zero" id="navSales">0</span></button>
+        <a class="nav-btn" href="/bpo/" target="_blank" rel="noopener"
+          title="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제 (bpo.aidodo.kr · 새 탭)"
+          aria-label="AI BPO 관제 — 위탁 프로젝트·AI/사람 배정·정산 관제, 새 탭으로 열기"><span>🏢 AI BPO 관제</span><span class="ext" aria-hidden="true">bpo ↗</span></a>
+        <button class="nav-btn" data-view="cs" type="button"><span data-cs-nav>고객센터 · 예외 승인 (CS)</span><span class="count zero" id="navCs">0</span></button>
+      </div>
+      <div class="side-grp">
+        <p class="side-h">DB · 자동 실행 <i>Data &amp; Automation</i></p>
+        <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
+        <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
+        <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영업 실행 에이전트</span><span class="count zero" id="navOutreach">0</span></button>
+      </div>
+      <div class="side-grp">
+        <p class="side-h">회원 · 정산 · 마켓 <i>Members &amp; Market</i></p>
+        <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
+        <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
+        <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
+      </div>
+      <div class="side-grp">
+        <p class="side-h">감사 · 생태계 <i>Audit &amp; Ecosystem</i></p>
+        <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
+        <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
+        <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
+        <button class="nav-btn" data-view="role" type="button"><span>역할 전환 미리보기</span><span class="count zero">6+1</span></button>
+      </div>
       <div class="side-foot">
         <div>관리자 키 <b id="sideKeyState">세션</b></div>
         <div style="margin-top:4px">API <code id="sideApi">—</code></div>
@@ -2782,8 +2826,8 @@
     }
     alertBox("");
     await loadOverview();
-    await loadInquiries();
-    await loadTrace();
+    // 문의·TRACE 는 개요와 따로 — 하나가 느리거나 실패해도 다른 화면을 막지 않는다.
+    await Promise.allSettled([loadInquiries(), loadTrace()]);
     // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
     if (state.view === "overview") {
       // #cs · #geo · #settlement · #trace-pay 같은 해시는 그 화면으로 바로 연다.
@@ -2951,7 +2995,8 @@
   }
 
   async function loadMembersView() {
-    await Promise.all([loadMembers(), loadInvoices(), loadInfra()]);
+    // 세 패널(회원·인보이스·인프라)은 서로 독립 — 하나가 실패해도 나머지는 그린다.
+    await Promise.allSettled([loadMembers(), loadInvoices(), loadInfra()]);
   }
 
   // ── 정산 · 배분 (과금 → 배분 → 세무 → 지급 확정) ──────────
@@ -8978,53 +9023,80 @@
     } catch { return null; }
   }
 
+  // 지도 데이터 12갈래 — 서버에서 18초씩 걸리는 /v1/platform/mining/status 같은 느린 API가
+  //   나머지 빠른 카드까지 붙잡지 않도록, 하나의 Promise.all 로 묶지 않고 도착한 카드부터 그린다.
+  const AM_SOURCES = [
+    ["catalog", "/v1/cs/catalog", "CS 카탈로그"],
+    ["mining", "/v1/platform/mining/status", "발굴 현황"],
+    ["sales", "/v1/platform/sales/overview", "영업 현황"],
+    ["pipeline", "/v1/platform/sales/pipeline", "영업 파이프라인"],
+    ["pro", "/v1/platform/pro/experts", "PRO 심사"],
+    ["cs", "/v1/admin/cs/summary?days=30", "CS 원장"],
+    ["pay", "/v1/platform/trace/pay/summary", "TRACE × PAY"],
+    ["overview", "/v1/platform/overview", "플랫폼 개요"],
+    ["tracegeo", "/v1/admin/trace/geo", "TRACE · GEO"],
+    ["outreach", "/v1/platform/outreach/status", "영업 실행"],
+    ["divisions", "/v1/admin/divisions/status", "본부 · 워커"],
+    ["mcp", null, "MCP 도구"],
+  ];
+  function amPending(...keys) {
+    const p = state.am.pending;
+    return p ? keys.some((k) => p.has(k)) : false;
+  }
+  // 노드별 출처(n.src)가 아직 안 왔으면 그 카드만 '불러오는 중'으로 그린다.
+  function amNodeWait(n) {
+    const src = n && n.src ? [].concat(n.src) : [];
+    return src.length ? amPending.apply(null, src) : false;
+  }
+  function amWaitHtml(n) {
+    const big = Boolean(n.big);
+    return '<div class="' + (big ? "am-big" : "am-node") + ' am-wait" aria-busy="true">' +
+      '<span class="' + (big ? "bh" : "nt") + '"><span class="am-ic">' + esc(n.icon || "·") + '</span>' +
+      (big ? esc(n.title) : '<span class="tx">' + esc(n.title) + '</span>') + '</span>' +
+      '<span class="am-wait-line"><span class="am-spin" aria-hidden="true"></span>불러오는 중…</span></div>';
+  }
+
   async function loadAgentMap() {
     if (!$("#view-agentmap")) return;
     if (state.am.loading) return;
     state.am.loading = true;
     const btn = $("#amRefresh");
     if (btn) { btn.disabled = true; btn.textContent = "불러오는 중…"; }
-    try {
-      const [catalog, mining, sales, pipeline, pro, cs, pay, ov, tg, ot, dv] = await Promise.all([
-        amTry("/v1/cs/catalog"),
-        amTry("/v1/platform/mining/status"),
-        amTry("/v1/platform/sales/overview"),
-        amTry("/v1/platform/sales/pipeline"),
-        amTry("/v1/platform/pro/experts"),
-        amTry("/v1/admin/cs/summary?days=30"),
-        amTry("/v1/platform/trace/pay/summary"),
-        amTry("/v1/platform/overview"),
-        amTry("/v1/admin/trace/geo"),
-        amTry("/v1/platform/outreach/status"),
-        amTry("/v1/admin/divisions/status"),
-      ]);
-      const mcpTools = await amMcpTools();
-      const failed = [];
-      const note = (r, label) => { if (!r.ok) failed.push(label + (r.e && r.e.status ? " " + r.e.status : "")); };
-      note(catalog, "CS 카탈로그"); note(mining, "발굴 현황"); note(sales, "영업 현황");
-      note(pipeline, "영업 파이프라인"); note(pro, "PRO 심사"); note(cs, "CS 원장");
-      note(pay, "TRACE × PAY"); note(ov, "플랫폼 개요"); note(tg, "TRACE · GEO"); note(ot, "영업 실행"); note(dv, "본부 · 워커");
-      state.am.data = {
-        catalog: catalog.ok ? catalog.d : null,
-        mining: mining.ok ? mining.d : null,
-        sales: sales.ok ? sales.d : null,
-        pipeline: pipeline.ok ? pipeline.d : null,
-        pro: pro.ok ? pro.d : null,
-        cs: cs.ok ? cs.d : null,
-        pay: pay.ok ? pay.d : null,
-        overview: ov.ok ? ov.d : null,
-        tracegeo: tg.ok ? tg.d : null,
-        outreach: ot.ok ? ot.d : null,
-        divisions: dv.ok ? dv.d : null,
-        mcpTools,
+    const pending = new Set(AM_SOURCES.map((s) => s[0]));
+    state.am.pending = pending;
+    state.am.data = {};
+    state.am.status = {};
+    state.am.failed = [];
+    state.am.at = null;
+    let timer = 0;
+    const kick = () => {
+      if (timer) return;
+      timer = setTimeout(() => { timer = 0; try { renderAgentMap(); } catch (e) { console.error(e); } }, 40);
+    };
+    kick();  // 첫 그림 — 카드 자리를 잡고 아직 안 온 카드만 스피너로 둔다
+    const results = {};
+    const jobs = AM_SOURCES.map(([key, path, label]) => {
+      const task = path ? amTry(path) : amMcpTools().then((n) => ({ ok: n != null, d: n, e: null }));
+      const settle = (r) => {
+        results[key] = r;
+        if (!r.ok) state.am.failed.push(label + (r.e && r.e.status ? " " + r.e.status : ""));
+        state.am.data[key === "mcp" ? "mcpTools" : key] = r.ok ? r.d : null;
+        state.am.status[key] = r.ok ? "ok" : "fail";
+        pending.delete(key);
+        kick();
       };
-      state.am.failed = failed;
+      return task.then(settle).catch((e) => settle({ ok: false, e }));
+    });
+    try {
+      await Promise.all(jobs);
       state.am.at = new Date();
-      const authFail = [catalog, mining, ov, cs].every((r) => !r.ok && r.e && r.e.status === 401);
+      const authFail = ["catalog", "mining", "overview", "cs"]
+        .every((k) => !results[k] || (!results[k].ok && results[k].e && results[k].e.status === 401));
       if (authFail) { handleErr({ status: 401, message: "관리자 세션이 끝났습니다." }); return; }
       renderAgentMap();
     } finally {
       state.am.loading = false;
+      state.am.pending = null;
       if (btn) { btn.disabled = false; btn.textContent = "🔄 전체 지도 새로고침"; }
     }
   }
@@ -9066,7 +9138,7 @@
 
     // ① 유입 · 대문
     L[1].push({
-      k: "extai", icon: "🤝", title: "외부 AI 비서",
+      k: "extai", icon: "🤝", title: "외부 AI 비서", src: ["tracegeo", "mcp"],
       sub: "피클 · ChatGPT · Claude · Gemini · Meta Muse",
       dom: "MCP 클라이언트",
       st: "live", stLabel: "연결 가능", badge: "도구 " + toolCount + "종",
@@ -9077,7 +9149,7 @@
       href: "https://api.aidodo.kr/mcp", hrefLabel: "MCP 엔드포인트 열기",
     });
     L[1].push({
-      k: "dodo", icon: "🔌", title: "도도 (Dodo)",
+      k: "dodo", icon: "🔌", title: "도도 (Dodo)", src: ["tracegeo", "mcp"],
       sub: "외부 AI 비서의 관문 — MCP 서버",
       dom: "api.aidodo.kr/mcp",
       st: !tg ? "warn" : (mcpUse && mcpUse.today ? "live" : "idle"),
@@ -9090,7 +9162,7 @@
       href: "https://api.aidodo.kr/health", hrefLabel: "API 상태 열기",
     });
     L[1].push({
-      k: "visitor", icon: "👥", title: "사람 방문자 · 10개 사이트",
+      k: "visitor", icon: "👥", title: "사람 방문자 · 10개 사이트", src: ["overview", "cs"],
       sub: "사이트 방문 · 문의·상담 접수",
       dom: "aidodo.kr 외 9개 사이트",
       st: !ov ? "warn" : "live", stLabel: !ov ? "확인 불가" : "운영 중",
@@ -9104,7 +9176,7 @@
     const godori = agents.find((a) => a.id === "manager") || null;
     L[1].push({
       k: "godori", icon: "🧑‍💼",
-      title: (godori && godori.name_ko) || "고도리 (GoDori)",
+      title: (godori && godori.name_ko) || "고도리 (GoDori)", src: ["catalog", "cs"],
       sub: (godori && godori.scope_ko) || "AIDODO 영업대표 · 10대 플랫폼 통합 안내",
       dom: "aidodo.kr 대문",
       st: !cs ? "warn" : (byAgent.manager ? "live" : "idle"),
@@ -9117,7 +9189,7 @@
       view: "sales",
     });
     L[1].push({
-      k: "dori", icon: "💬", title: "도리 (Dori)",
+      k: "dori", icon: "💬", title: "도리 (Dori)", src: ["catalog", "cs"],
       sub: "cs.aidodo.kr — 전 사이트 대화·접수",
       dom: "cs.aidodo.kr",
       st: !cs ? "warn" : (csPending ? "warn" : "live"),
@@ -9135,7 +9207,7 @@
       const t = byAgent[a.id] || 0;
       const dom = (a.platform && a.platform.dom) || "cs.aidodo.kr";
       return {
-        k: "agent-" + a.id, icon: "🛰️",
+        k: "agent-" + a.id, icon: "🛰️", src: ["catalog", "cs"],
         title: (a.num ? a.num + " " : "") + (a.name_ko || a.id),
         sub: a.scope_ko || "",
         dom: dom,
@@ -9152,7 +9224,7 @@
 
     // ③ 24시 자율 발굴 · 영업 실행
     L[3].push({
-      k: "mining", big: true, icon: "⛏️", title: "데이터 발굴 에이전트",
+      k: "mining", big: true, icon: "⛏️", title: "데이터 발굴 에이전트", src: ["mining"],
       sub: !mg ? "현황을 읽지 못했습니다" : (mgOn
         ? "가동 중 · 워커 " + workers.length + "대 병렬 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분"
         : "일시정지 — 「지금 1회 발굴」만 가능"),
@@ -9169,7 +9241,7 @@
       view: "mining",
     });
     L[3].push({
-      k: "sales", big: true, icon: "🎯", title: "영업 실행 · 케이알시스 5축",
+      k: "sales", big: true, icon: "🎯", title: "영업 실행 · 케이알시스 5축", src: ["pipeline", "sales"],
       sub: !d.pipeline ? "파이프라인을 읽지 못했습니다" : "기획 → 컨택 → 견적 → 수주·결제 → 지원 · 진행 " + num(opp.open) + "건",
       dom: "GET /v1/platform/sales/pipeline",
       st: !d.pipeline ? "warn" : (opp.open ? "live" : "idle"),
@@ -9184,7 +9256,7 @@
     });
 
     L[3].push({
-      k: "outreach", big: true, icon: "🎯", title: "영업 실행 에이전트",
+      k: "outreach", big: true, icon: "🎯", title: "영업 실행 에이전트", src: ["outreach"],
       sub: !ot ? "현황을 읽지 못했습니다" : (otCfg.mode === "auto"
         ? "완전 자동 발송 중 · 대기 " + num(otCnt.queued || 0) + "건"
         : "승인 후 발송 · 대기 " + num(otCnt.queued || 0) + "건 · 승인 " + num(otCnt.approved || 0) + "건"),
@@ -9202,7 +9274,7 @@
 
     // ④ 심사 · 감사 · 정산
     L[4].push({
-      k: "pro", icon: "🎓", title: "PRO 전문가 마켓",
+      k: "pro", icon: "🎓", title: "PRO 전문가 마켓", src: ["pro"],
       sub: "입점 심사 · 상담 과금",
       dom: "GET /v1/platform/pro/experts",
       st: !proSum ? "warn" : (proPending ? "warn" : "live"),
@@ -9215,7 +9287,7 @@
       view: "pro",
     });
     L[4].push({
-      k: "trace", icon: "🧿", title: "TRACE 감사 로그",
+      k: "trace", icon: "🧿", title: "TRACE 감사 로그", src: ["overview"],
       sub: "실행·승인의 입출력 기록",
       dom: "GET /v1/platform/overview · trace",
       st: !ov ? "warn" : "live", stLabel: !ov ? "확인 불가" : "기록 중",
@@ -9227,7 +9299,7 @@
       view: "trace",
     });
     L[4].push({
-      k: "pay", icon: "💳", title: "TRACE × PAY 정산",
+      k: "pay", icon: "💳", title: "TRACE × PAY 정산", src: ["pay"],
       sub: "원장 · 에스크로 · 승인 대기",
       dom: "GET /v1/platform/trace/pay/summary",
       st: !paySum ? "warn" : (paySum.count ? "live" : "idle"),
@@ -9240,7 +9312,7 @@
       view: "settlements",
     });
     L[4].push({
-      k: "geo", icon: "🔎", title: "GEO 진단 엔진",
+      k: "geo", icon: "🔎", title: "GEO 진단 엔진", src: ["tracegeo"],
       sub: "AI 검색 실측 16항목 · 0~100점",
       dom: "POST /v1/geo/audit",
       st: !audits ? "warn" : (audits.state === "collecting" ? "live" : "idle"),
@@ -9295,11 +9367,15 @@
     }
     const L = amBuildNodes();
     const all = [].concat(L[1], L[2], L[3], L[4]);
+    const settling = Boolean(state.am.pending && state.am.pending.size);
     const put = (sel, html) => { if ($(sel)) $(sel).innerHTML = html; };
-    put("#amL1", L[1].map(amNodeHtml).join(""));
-    put("#amL2", L[2].map(amNodeHtml).join("") || '<div class="am-loading">등록된 에이전트를 읽지 못했습니다.</div>');
-    put("#amL3", L[3].map(amBigHtml).join(""));
-    put("#amL4", L[4].map(amNodeHtml).join(""));
+    const card = (n) => (amNodeWait(n) ? amWaitHtml(n) : (n.big ? amBigHtml(n) : amNodeHtml(n)));
+    put("#amL1", L[1].map(card).join(""));
+    put("#amL2", amPending("catalog")
+      ? '<div class="am-loading"><span class="am-spin" aria-hidden="true"></span> 전담 에이전트 목록 불러오는 중…</div>'
+      : (L[2].map(card).join("") || '<div class="am-loading">등록된 에이전트를 읽지 못했습니다.</div>'));
+    put("#amL3", L[3].map(card).join(""));
+    put("#amL4", L[4].map(card).join(""));
     const d = state.am.data;
     const mg = d.mining || null;
     const mw = (mg && mg.worker) || {};
@@ -9321,28 +9397,45 @@
     if ($("#amL4n")) $("#amL4n").textContent = L[4].length + "개 엔진";
     if ($("#amF1")) $("#amF1").textContent = "MCP 도구 " + (d.mcpTools || 17) + "종 · 사이트 대화 → 전담 에이전트 라우팅";
     if ($("#amF2")) $("#amF2").textContent = "상담 " + num(cs && cs.total) + "건 · 문의 " + num(ov && ov.inquiries && ov.inquiries.total) + "건 → 영업기회";
-    if ($("#amF3")) $("#amF3").textContent = "발굴 " + num(msum.total) + "건 → 견적 " + num(quo.total) + "건 → 승인선 · 정산";
+    if ($("#amF3")) $("#amF3").textContent = amPending("mining", "pipeline")
+      ? "발굴 · 견적 수치를 불러오는 중…"
+      : "발굴 " + num(msum.total) + "건 → 견적 " + num(quo.total) + "건 → 승인선 · 정산";
 
-    if ($("#amAgents")) $("#amAgents").textContent = num(all.length);
-    if ($("#amAgentsSub")) $("#amAgentsSub").textContent = "가동 " + num(live) + " · 대기·정지 " + num(all.length - live) + " (노드 기준)";
-    if ($("#amWorkerCount")) $("#amWorkerCount").textContent = workers.length ? num(workers.length) + "대" : "—";
-    if ($("#amWorkerSub")) $("#amWorkerSub").textContent = workers.length
-      ? (mw.enabled ? "가동 중 · 지금 실행 " + num(running) + "대 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분" : "일시정지 — 수동 1회만")
-      : "워커 정보를 읽지 못했습니다";
-    if ($("#amPending")) $("#amPending").textContent = num(csPending + proPending);
-    if ($("#amPendingSub")) $("#amPendingSub").textContent = "CS 승인 대기 " + num(csPending) + " · PRO 심사 대기 " + num(proPending);
-    if ($("#amToday")) $("#amToday").textContent = num(msum.today);
-    if ($("#amTodaySub")) $("#amTodaySub").textContent = mg ? "총 적재 " + num(msum.total) + " · " + num(msum.countries) + "개국" : "발굴 현황을 읽지 못했습니다";
-    if ($("#navAgentMap")) {
+    if ($("#amAgents")) $("#amAgents").textContent = amPending("catalog", "cs") ? "…" : num(all.length);
+    if ($("#amAgentsSub")) $("#amAgentsSub").textContent = amPending("catalog", "cs")
+      ? "에이전트 목록 응답 대기 중"
+      : "가동 " + num(live) + " · 대기·정지 " + num(all.length - live) + " (노드 기준)";
+    if ($("#amWorkerCount")) $("#amWorkerCount").textContent = amPending("divisions", "mining")
+      ? "…" : (workers.length ? num(workers.length) + "대" : "—");
+    if ($("#amWorkerSub")) $("#amWorkerSub").textContent = amPending("divisions", "mining")
+      ? "워커 상태 불러오는 중…"
+      : (workers.length
+        ? (mw.enabled ? "가동 중 · 지금 실행 " + num(running) + "대 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분" : "일시정지 — 수동 1회만")
+        : "워커 정보를 읽지 못했습니다");
+    if ($("#amPending")) $("#amPending").textContent = amPending("cs", "pro") ? "…" : num(csPending + proPending);
+    if ($("#amPendingSub")) $("#amPendingSub").textContent = amPending("cs", "pro")
+      ? "승인 대기 건 불러오는 중…"
+      : "CS 승인 대기 " + num(csPending) + " · PRO 심사 대기 " + num(proPending);
+    if ($("#amToday")) $("#amToday").textContent = amPending("mining") ? "…" : num(msum.today);
+    if ($("#amTodaySub")) $("#amTodaySub").textContent = amPending("mining")
+      ? "발굴 현황 응답을 기다리는 중 — 다른 카드는 먼저 떴습니다"
+      : (mg ? "총 적재 " + num(msum.total) + " · " + num(msum.countries) + "개국" : "발굴 현황을 읽지 못했습니다");
+    if ($("#navAgentMap") && !settling) {
       $("#navAgentMap").textContent = num(live);
       $("#navAgentMap").classList.toggle("zero", !live);
     }
     const at = state.am.at ? state.am.at.toLocaleTimeString("ko-KR", { hour12: false }) : "—";
     const failed = state.am.failed || [];
+    const totalSrc = AM_SOURCES.length;
     if ($("#amUpdated")) {
-      $("#amUpdated").innerHTML = '<span>마지막 갱신 <b>' + esc(at) + '</b> ' + esc(TZ) + '</span>' +
-        '<span>실시간 조회 ' + num(10 + (d.mcpTools ? 1 : 0) - failed.length) + ' / ' + num(10 + (d.mcpTools ? 1 : 0)) + ' 성공</span>' +
-        (failed.length ? failed.map((f) => '<span class="am-chip-err">' + esc(f) + ' 응답 없음</span>').join("") : '<span>모든 영역 실시간 연결</span>');
+      if (settling) {
+        $("#amUpdated").innerHTML = '<span>불러오는 중 <b>' + esc(num(totalSrc - state.am.pending.size) + " / " + num(totalSrc)) + '</b></span>' +
+          '<span class="am-chip-err">느린 영역은 그 카드에만 로딩 표시</span>';
+      } else {
+        $("#amUpdated").innerHTML = '<span>마지막 갱신 <b>' + esc(at) + '</b> ' + esc(TZ) + '</span>' +
+          '<span>실시간 조회 ' + num(totalSrc - failed.length) + ' / ' + num(totalSrc) + ' 성공</span>' +
+          (failed.length ? failed.map((f) => '<span class="am-chip-err">' + esc(f) + ' 응답 없음</span>').join("") : '<span>모든 영역 실시간 연결</span>');
+      }
     }
     renderAmDetail(all);
     renderWorkerBand();
@@ -9375,7 +9468,9 @@
       (o.sub ? '<div class="sub">' + esc(o.sub) + "</div>" : "") +
       "</div>";
     if (!defs.length) {
-      box.innerHTML = '<div class="wk-card"><div class="nm">워커 상태를 읽지 못했습니다</div><div class="sub">GET /v1/admin/divisions/status — 관리자 키 또는 SSO 세션을 확인하세요.</div></div>';
+      box.innerHTML = amPending("divisions")
+        ? '<div class="wk-card am-wait"><div class="nm">워커 17기 불러오는 중…</div><div class="sub"><span class="am-spin" aria-hidden="true"></span> 본부·워커 현황 응답 대기 — 위쪽 지도는 먼저 그려졌습니다</div></div>'
+        : '<div class="wk-card"><div class="nm">워커 상태를 읽지 못했습니다</div><div class="sub">GET /v1/admin/divisions/status — 관리자 키 또는 SSO 세션을 확인하세요.</div></div>';
       return;
     }
     const text = (r) => {
@@ -9389,6 +9484,9 @@
     };
     const cards = defs.map((w) => {
       if (w.key === "kami") {
+        if (amPending("mining")) {
+          return card({ name: w.name, code: w.code, role: w.role, on: false, state: "불러오는 중…", sub: "발굴 현황 응답 대기 — 다른 워커 카드는 먼저 떴습니다" });
+        }
         const l = live.mining || {};
         const cfg = (mw && mw.config) || {};
         const wk = (mw && mw.worker) || {};
@@ -9402,6 +9500,9 @@
         return card({ name: w.name, code: w.code, role: w.role, on, state: st, sub });
       }
       if (w.key === "bonaemi") {
+        if (amPending("outreach")) {
+          return card({ name: w.name, code: w.code, role: w.role, on: false, state: "불러오는 중…", sub: "영업 실행 현황 응답 대기" });
+        }
         const l = live.outreach || {};
         const auto = otCfg.mode === "auto";
         const total = l.workers || (ot2 && ot2.bonaemi && ot2.bonaemi.total) || 5;
@@ -9478,10 +9579,14 @@
     if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
     $$("nav.side .nav-btn").forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     // 모바일에서 좌측 메뉴는 가로 스크롤이다 — #db 같은 해시로 바로 들어와도 지금 탭이 보이게 민다.
+    //   그룹(.side-grp)으로 한 겹 더 감쌌으니 offsetLeft 대신 화면 좌표 차이로 민다.
     const side = $("nav.side");
     const onBtn = $("nav.side .nav-btn.on");
     if (side && onBtn && side.scrollWidth > side.clientWidth) {
-      side.scrollLeft = Math.max(0, onBtn.offsetLeft - 14);
+      const sb = side.getBoundingClientRect();
+      const anchor = onBtn.closest(".side-grp") || onBtn;   // 그룹 헤더가 같이 보이게 그룹 앞으로 민다
+      const ab = anchor.getBoundingClientRect();
+      side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
     ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
