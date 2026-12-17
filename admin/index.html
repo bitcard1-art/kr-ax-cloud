@@ -455,6 +455,25 @@
   @media (max-width:1180px){.db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .db-stats .stat .v{font-size:22px}
   .db-stats .stat .s{line-height:1.45;word-break:keep-all}
+  /* 맨 위 통합 총합 — 같은 자료를 두 번 세지 않은 전체 보유량 */
+  .db-stats .stat.total{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px;
+    border-color:#c7d7f5;background:linear-gradient(115deg,#eaf2ff,#f7fbff 58%,#fff)}
+  .db-stats .stat.total .k{flex:none;color:#2b5aa8}
+  .db-stats .stat.total .v{flex:none;font-size:29px;margin-top:0;color:#12325f}
+  .db-stats .stat.total .s{flex:1 1 330px;min-width:0;margin-top:0}
+  .db-chip{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;
+    background:#e2ecfc;color:#2b5aa8;white-space:nowrap;vertical-align:1px}
+  .db-chip.warm{background:#fdeede;color:#a9631a}
+  @media (max-width:560px){
+    .db-stats .stat.total .v{font-size:25px}
+    .db-stats .stat.total .s{flex:1 1 100%;font-size:11.4px}
+  }
+  /* 통합 조회 결과 — 한 표 안에서 [기존 DB] · [발굴 리드] 구간을 나눈다 */
+  table.tbl tr.db-group td{background:#f2f6fd;font-weight:800;color:#2b4a78;font-size:11.5px;
+    letter-spacing:.02em;border-top:1px solid var(--line-2);padding-top:9px;padding-bottom:9px}
+  table.tbl tr.db-group td .n{font-weight:750;color:#5a6d8c;margin-left:8px}
+  table.tbl tr.db-group td .note{font-weight:650;color:#8a6a2a;margin-left:8px}
+  table.tbl.stack-sm tr.db-group{background:#f2f6fd}
   /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
   .live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 13px;
     border:1px solid #d6e4fb;border-radius:11px;background:linear-gradient(180deg,#f5f9ff,#eef5ff);
@@ -1648,7 +1667,7 @@
         <div class="page-head">
           <div>
             <h2>📊 통합 DB 활용</h2>
-            <p>수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 74개 도시 발굴 리드. Overture 전 세계 원천(9,000만 건대)은 적재분만 이 API 에서 실시간 검색되고, 원천 전체는 카탈로그로 함께 보여 줍니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
+            <p>카드의 큰 숫자는 <b>기존 정적 DB + 24시 발굴 리드(mined_leads)</b>를 합산한 값이고, 맨 위 <b>통합 DB 총합</b>이 같은 자료를 두 번 세지 않고 한 번에 더한 <b>지금 쓸 수 있는 전체 보유량</b>입니다. 수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 74개 도시 발굴 리드. Overture 전 세계 원천(9,000만 건대)은 적재분만 이 API 에서 실시간 검색되고, 원천 전체는 카탈로그로 함께 보여 줍니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -1658,20 +1677,25 @@
         </div>
 
         <div class="stats db-stats" id="dbCards">
+          <div class="stat total">
+            <div class="k">통합 DB 총합 <span class="db-chip">중복 없이 한 번만 셈</span></div>
+            <div class="v" id="dbGrandTotal">—</div>
+            <div class="s" id="dbGrandSub">소상공인 + 전 세계 중소기업 + 국내 기업 + KOTRA 바이어 + 수입 인콰이어리</div>
+          </div>
           <div class="stat blue">
             <div class="k" style="flex-wrap:wrap">소상공인 DB <span class="tiny muted" style="font-weight:700;white-space:nowrap">정적+실시간</span></div>
             <div class="v" id="dbSmbTotal">—</div>
             <div class="s" id="dbSmbSub">기존 KAMF 매장 디렉토리 + 실시간 수집</div>
           </div>
-          <div class="stat">
-            <div class="k">전 세계 중소기업</div>
+          <div class="stat blue">
+            <div class="k" style="flex-wrap:wrap">전 세계 중소기업 <span class="db-chip">기존+발굴</span></div>
             <div class="v" id="dbGlobalTotal">—</div>
-            <div class="s" id="dbGlobalSub">이메일 —</div>
+            <div class="s" id="dbGlobalSub">기존 — + 발굴 —</div>
           </div>
           <div class="stat green">
-            <div class="k">국내 기업</div>
+            <div class="k" style="flex-wrap:wrap">국내 기업 <span class="db-chip">기존+발굴</span></div>
             <div class="v" id="dbKrTotal">—</div>
-            <div class="s" id="dbKrSub">이메일 —</div>
+            <div class="s" id="dbKrSub">기존 — + 발굴 —</div>
           </div>
           <div class="stat">
             <div class="k">KOTRA 바이어</div>
@@ -1684,7 +1708,7 @@
             <div class="s" id="dbInqSub">유효 —</div>
           </div>
           <div class="stat blue">
-            <div class="k">발굴 리드 <span class="tiny muted" style="font-weight:700">실시간</span></div>
+            <div class="k" style="flex-wrap:wrap">발굴 리드 <span class="db-chip">위 두 카드에 합산</span></div>
             <div class="v" id="dbMinedTotal">—</div>
             <div class="s" id="dbMinedSub">mined_leads · 오늘 —</div>
           </div>
@@ -1711,12 +1735,25 @@
               <label class="db-field">
                 <span>DB</span>
                 <select class="input" id="dbSource" aria-label="DB 선택">
-                  <option value="global_sme">전 세계 중소기업</option>
-                  <option value="kr_companies">국내 기업</option>
-                  <option value="kotra_buyers">KOTRA 바이어</option>
-                  <option value="kotra_inquiries">수입 인콰이어리</option>
-                  <option value="mined_leads">발굴 리드 · 실시간 (mined_leads)</option>
-                  <option value="kamf_stores">수집 매장 · 실시간 (KAMF 해외 매장 DB)</option>
+                  <optgroup label="통합 — 기존 DB + 발굴 리드">
+                    <option value="global_sme">전 세계 중소기업 (기존+발굴)</option>
+                    <option value="kr_companies">국내 기업 (기존+발굴)</option>
+                  </optgroup>
+                  <optgroup label="기존 DB만">
+                    <option value="global_sme_only">전 세계 중소기업 · 기존 DB만</option>
+                    <option value="kr_companies_only">국내 기업 · 기존 DB만</option>
+                  </optgroup>
+                  <optgroup label="발굴 리드만 (실시간)">
+                    <option value="mined_leads">발굴 리드 · 전체 (국내 + 글로벌)</option>
+                    <option value="mined_kr">발굴 리드 · 국내</option>
+                  </optgroup>
+                  <optgroup label="바이어 · 인콰이어리">
+                    <option value="kotra_buyers">KOTRA 바이어</option>
+                    <option value="kotra_inquiries">수입 인콰이어리</option>
+                  </optgroup>
+                  <optgroup label="수집 매장">
+                    <option value="kamf_stores">수집 매장 · 실시간 (KAMF 해외 매장 DB)</option>
+                  </optgroup>
                 </select>
               </label>
               <label class="db-field">
@@ -7122,7 +7159,42 @@
   }
 
   // ── 📊 통합 DB 활용 ─────────────────────────────
-  const DB_SOURCE_LABEL = { global_sme: "전 세계 중소기업", kr_companies: "국내 기업", kotra_buyers: "KOTRA 바이어", kotra_inquiries: "수입 인콰이어리", mined_leads: "발굴 리드 · 실시간", kamf_stores: "수집 매장 · 실시간" };
+  const DB_SOURCE_LABEL = {
+    global_sme: "전 세계 중소기업 (기존+발굴)", kr_companies: "국내 기업 (기존+발굴)",
+    global_sme_only: "전 세계 중소기업 · 기존 DB", kr_companies_only: "국내 기업 · 기존 DB",
+    mined_leads: "발굴 리드 · 전체", mined_kr: "발굴 리드 · 국내",
+    kotra_buyers: "KOTRA 바이어", kotra_inquiries: "수입 인콰이어리", kamf_stores: "수집 매장 · 실시간",
+  };
+  // 통합(기존+발굴) 조회 — 카드 숫자와 목록이 어긋나지 않도록 기존 소스와 mined_leads 를 함께 부른다.
+  const DB_MERGED = {
+    global_sme: { staticSource: "global_sme", staticLabel: "기존 DB · 전 세계 중소기업", minedLabel: "발굴 리드 · 글로벌 74개 도시" },
+    kr_companies: { staticSource: "kr_companies", staticLabel: "기존 DB · 국내 기업", minedLabel: "발굴 리드 · 국내 (국민연금·국내B2B)" },
+  };
+  const DB_MERGED_STEP = 10;                 // 통합 조회 한 페이지에 구간별로 보이는 행 수
+  const DB_API_SOURCE = { global_sme_only: "global_sme", kr_companies_only: "kr_companies", mined_kr: "mined_leads" };
+  const DB_FACET_SOURCE = { global_sme_only: "global_sme", kr_companies_only: "kr_companies", mined_kr: "mined_leads" };
+  const dbApiSource = (source) => DB_API_SOURCE[source] || source;
+  const dbFacetSource = (source) => DB_FACET_SOURCE[source] || source;
+  const dbStep = () => (DB_MERGED[state.db.source] ? DB_MERGED_STEP : state.db.limit);
+
+  /** 발굴 리드 쪽 조건 — 국내 기업 통합이면 country=KR, 전 세계 통합이면 국가 미선택 시 국내(KR)를 뺀다. */
+  function dbMinedScope(source, country) {
+    if (source === "kr_companies" || source === "mined_kr") return { country: "KR", excludeKr: false };
+    if (source === "global_sme") return country ? { country, excludeKr: false } : { country: null, excludeKr: true };
+    return { country: country || null, excludeKr: false };
+  }
+
+  /** 한 소스용 검색 쿼리문. 발굴 리드 쪽은 업종·이메일 인덱스가 없어 그 두 조건을 빼고 부른다(넣으면 8초 타임아웃). */
+  function dbQsFor(source, { limit, offset, minedScope = null } = {}) {
+    const d = state.db;
+    const qs = new URLSearchParams({ source, limit: String(limit), offset: String(offset) });
+    const country = minedScope ? (minedScope.country || "") : (d.country || "");
+    if (d.q) qs.set("q", d.q);
+    if (country) qs.set("country", country);
+    if (!minedScope && d.sector) qs.set("sector", d.sector);
+    if (!minedScope && d.hasEmail) qs.set("has_email", "1");
+    return qs.toString();
+  }
 
   function dbSyncFromForm() {
     const d = state.db;
@@ -7137,12 +7209,9 @@
   function dbQuery() {
     dbSyncFromForm();
     const d = state.db;
-    const qs = new URLSearchParams({ source: d.source, limit: String(d.limit), offset: String(d.offset) });
-    if (d.q) qs.set("q", d.q);
-    if (d.country) qs.set("country", d.country);
-    if (d.sector) qs.set("sector", d.sector);
-    if (d.hasEmail) qs.set("has_email", "1");
-    return qs.toString();
+    const source = dbApiSource(d.source);
+    const scope = d.source === "mined_kr" ? dbMinedScope(d.source, d.country) : null;
+    return dbQsFor(source, { limit: d.limit, offset: d.offset, minedScope: scope });
   }
 
   function dbHeaders(accept = "text/csv") {
@@ -7178,10 +7247,27 @@
       sub.title = "KAMF 매장 디렉토리 " + num(smbBase) + " (국내 " + num(smb.domestic) + " · 해외 " + num(smb.overseas) +
         " · " + num(smb.overseas_cities) + "개 도시) + 실시간 수집 매장 " + num(smbLive) + " (kamf_place_scores)";
     }
-    $("#dbGlobalTotal").textContent = num(g.total);
-    $("#dbGlobalSub").textContent = "이메일 " + num(g.emails) + " · " + num(g.countries) + "개국";
-    $("#dbKrTotal").textContent = num(k.total);
-    $("#dbKrSub").textContent = "이메일 검증 " + num(k.emails_verified) + " · 전체 " + num(k.emails);
+    // 전 세계 중소기업 · 국내 기업 카드 — 기존 정적 DB 에 24시 발굴 리드(mined_leads)를 한꺼번에 더한다.
+    //   발굴 리드는 글로벌/국내로 갈라 각각 한 번씩만 더한다(아래 발굴 리드 카드는 같은 수를 보여 주되 '합산됨'으로 표시).
+    const minedDom = n0(mined.domestic), minedGlob = n0(mined.global);
+    const globalSum = n0(g.total) == null ? minedGlob : n0(g.total) + (minedGlob || 0);
+    const krSum = n0(k.total) == null ? minedDom : n0(k.total) + (minedDom || 0);
+    if ($("#dbGlobalTotal")) $("#dbGlobalTotal").textContent = globalSum == null ? "—" : num(globalSum);
+    if ($("#dbGlobalSub")) {
+      const sub = $("#dbGlobalSub");
+      sub.innerHTML = "기존 " + num(g.total) + " + 발굴 " + num(minedGlob) +
+        "<br>기존 이메일 " + num(g.emails) + " · " + num(g.countries) + "개국 · 글로벌 74개 도시 발굴";
+      sub.title = "전 세계 중소기업 기존 DB " + num(g.total) + "건 + 24시 발굴 리드 글로벌 " + num(minedGlob) +
+        "건(mined_leads · 국내 제외) = " + num(globalSum) + "건. 기존 DB 이메일 " + num(g.emails) + "건 · " + num(g.countries) + "개국이 들어 있습니다.";
+    }
+    if ($("#dbKrTotal")) $("#dbKrTotal").textContent = krSum == null ? "—" : num(krSum);
+    if ($("#dbKrSub")) {
+      const sub = $("#dbKrSub");
+      sub.innerHTML = "기존 " + num(k.total) + " + 국민연금·국내B2B 발굴 " + num(minedDom) +
+        "<br>기존 이메일 검증 " + num(k.emails_verified) + " · 전체 " + num(k.emails);
+      sub.title = "국내 기업 기존 DB " + num(k.total) + "건 + 국내 발굴 리드 " + num(minedDom) +
+        "건(전국 Overture + 국민연금 가입 사업장) = " + num(krSum) + "건.";
+    }
     $("#dbBuyerTotal").textContent = num(b.total);
     $("#dbBuyerSub").textContent = "국가 " + num(b.countries) + " · 연락처 원본 없음";
     $("#dbInqTotal").textContent = num(q.total);
@@ -7191,9 +7277,10 @@
     if ($("#dbMinedSub")) {
       const sub = $("#dbMinedSub");
       // 국내(전국 Overture + 국민연금 사업장) / 글로벌 74도시 — 서버가 국가 인덱스로 나눠 센 실측치
-      sub.innerHTML = "오늘 +" + num(mined.today) + " · 국내 " + num(mined.domestic) + " · 글로벌 " + num(mined.global) +
-        "<br>이메일 검증 " + num(mined.verified_email) + (mined.estimate && mined.estimate.with_email ? " · 이메일 약 " + num(mined.with_email) : "");
-      sub.title = "mined_leads 실시간 원장 — 국내(전국 Overture + 국민연금 가입 사업장) + 글로벌 74개 도시. 이메일 검증은 verified_email 인덱스 실측치.";
+      sub.innerHTML = "국내 " + num(mined.domestic) + " + 글로벌 " + num(mined.global) + " · 오늘 +" + num(mined.today) +
+        "<br>위 두 카드에 나눠 합산됨 · 이메일 검증 " + num(mined.verified_email) +
+        (mined.estimate && mined.estimate.with_email ? " · 이메일 약 " + num(mined.with_email) : "");
+      sub.title = "mined_leads 실시간 원장 — 국내(전국 Overture + 국민연금 가입 사업장) + 글로벌 74개 도시. 국내분은 [국내 기업], 글로벌분은 [전 세계 중소기업] 카드에 이미 더해져 있고 통합 DB 총합에서도 한 번만 센다. 이메일 검증은 verified_email 인덱스 실측치.";
     }
     // Overture 전 세계 원천 카탈로그 — 적재분과 '원천 전체'를 분리해 보여 준다.
     const cat = st.global_source_catalog || {};
@@ -7221,11 +7308,23 @@
     $("#dbStatsMeta").textContent = "실시간 기준 · " + liveAt.toLocaleTimeString("ko-KR", { hour12: false }) +
       " · 총 " + num(tot.records_all || tot.records) + "건 (정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + ")" +
       " · 검색 가능 " + num(tot.searchable_all || tot.searchable) + " · 이메일 " + num(tot.with_email_all || tot.with_email);
+    // 맨 위 통합 총합 — 서버가 정적+실시간을 같은 행 두 번 없이 더한 records_all 을 그대로 쓴다.
+    const grand = n0(tot.records_all);
+    if ($("#dbGrandTotal")) $("#dbGrandTotal").textContent = grand == null ? "—" : num(grand);
+    if ($("#dbGrandSub")) {
+      const sub = $("#dbGrandSub");
+      sub.innerHTML = "소상공인 " + num(smbSum) + " + 전 세계 " + num(globalSum) + " + 국내 " + num(krSum) +
+        " + KOTRA " + num(b.total) + " + 수입 인콰이어리 " + num(q.total) +
+        "<br>정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + " (발굴 리드 " + num(mined.total) + " · 수집 매장 " + num(smbLive) + " 포함)";
+      sub.title = "통합 DB 총합 " + num(grand) + "건 = 소상공인 DB(기존+실시간 수집) + 전 세계 중소기업(기존+발굴) + 국내 기업(기존+발굴) + KOTRA 바이어 + 수입 인콰이어리. 발굴 리드와 수집 매장은 각 카드 안에 한 번씩만 들어 있어 두 번 세지 않습니다.";
+    }
     const nav = $("#navDb");
     if (nav) {
-      const n = Number(tot.searchable_all || tot.searchable || 0);
+      // 사이드바 배지 — '검색 가능' 이 아니라 통합 DB 전체 보유량(정적+실시간·중복 없음)을 보여 준다.
+      const n = Number(tot.records_all || tot.searchable_all || tot.searchable || 0);
       nav.textContent = n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0);
       nav.className = "count" + (n ? "" : " zero");
+      nav.title = "통합 DB 전체 " + num(n) + "건 (정적 + 실시간 · 중복 없이 한 번만)";
     }
     return st;
   }
@@ -7240,6 +7339,12 @@
       '<option value="' + esc(c.value) + '">' + esc(c.value) + (c.count != null ? ' · ' + num(c.count) : '') + '</option>').join("");
     cSel.value = state.db.country || "";
     sSel.value = state.db.sector || "";
+    // 발굴 리드 · 국내 는 원장에 country=KR 로만 조회한다 — 국가 칸도 KR 만 남긴다.
+    if (state.db.source === "mined_kr") {
+      cSel.innerHTML = '<option value="KR">대한민국 (KR)</option>';
+      cSel.value = "KR";
+      state.db.country = "KR";
+    }
     const wrap = $("#dbEmailWrap");
     const supported = f.email_supported !== false;
     wrap.style.display = supported ? "" : "none";
@@ -7258,8 +7363,9 @@
 
   async function loadDbView({ force = false } = {}) {
     if (!state.db.stats || force) await dbLoadStats(force);
-    if (!state.db.facets[state.db.source]) await dbLoadFacets(state.db.source);
-    else dbFillFilters(state.db.facets[state.db.source]);
+    const fs = dbFacetSource(state.db.source);
+    if (!state.db.facets[fs]) await dbLoadFacets(fs);
+    else dbFillFilters(state.db.facets[fs]);
     await dbSearch();
   }
 
@@ -7272,6 +7378,10 @@
     d.busy = true;
     if (!quiet) $("#dbResults").innerHTML = '<div class="empty"><b>검색 중…</b><span>GET /v1/db/search</span></div>';
     try {
+      if (DB_MERGED[d.source]) {
+        await dbSearchMerged(seq, { quiet });
+        return;
+      }
       const r = await api("/v1/db/search?" + dbQuery());
       if (seq !== d.seq) return;
       // 170만 행 실시간 원장이 잠시 바쁘면(전 후보 타임아웃) 한 번은 스스로 다시 시도한다.
@@ -7301,9 +7411,117 @@
     if (!state.db.busy) await dbSearch({ quiet: true });
   }
 
+  // ── 통합 조회(기존+발굴) ─────────────────────────────
+  // 기존 DB(정적)와 24시 발굴 리드(mined_leads)를 함께 불러 한 표에 두 구간으로 보여 준다.
+  //   머리 숫자 = 두 구간 합계 → 카드 숫자와 같은 기준. 발굴 리드 쪽은 업종·이메일 인덱스가 없어 그 두 조건을 뺀다.
+  async function dbSearchMerged(seq, { quiet = false } = {}) {
+    const d = state.db;
+    const spec = DB_MERGED[d.source];
+    const scope = dbMinedScope(d.source, d.country);
+    const minedLimit = scope.excludeKr ? 50 : DB_MERGED_STEP;
+    const minedOffset = scope.excludeKr ? d.offset * 5 : d.offset;
+    const [stat, mined] = await Promise.all([
+      api("/v1/db/search?" + dbQsFor(spec.staticSource, { limit: DB_MERGED_STEP, offset: d.offset }))
+        .catch((err) => ({ error: String((err && err.message) || err), rows: [], total: null })),
+      api("/v1/db/search?" + dbQsFor("mined_leads", { limit: minedLimit, offset: minedOffset, minedScope: scope }))
+        .catch((err) => ({ error: String((err && err.message) || err), rows: [], total: null })),
+    ]);
+    if (seq !== d.seq) return;
+    let minedRows = mined.rows || [];
+    // 전 세계 통합(국가 미선택)은 국내(KR) 발굴분을 빼야 카드 숫자(글로벌)와 같아진다 — 서버 조건에 KR 제외가 없어 받은 구간에서 거른다.
+    if (scope.excludeKr) minedRows = minedRows.filter((r) => String(r.country || "").toUpperCase() !== "KR");
+    minedRows = minedRows.slice(0, DB_MERGED_STEP);
+    const liveMined = (state.db.stats && state.db.stats.live && state.db.stats.live.mined) || {};
+    let minedTotal = mined.total == null ? null : Number(mined.total);
+    if (scope.excludeKr) {
+      // 국가 미선택 = 원장 전체를 받아 왔으므로 KR 을 뺌 실측(stats.live.mined.global)로 바꿔 카드 숫자와 맞춘다.
+      //   단 키워드(q) 조건이 붙으면 원장 총계 자체가 없으므로 추정값을 지어내지 않고 '—'(총계 미집계)로 둔다.
+      minedTotal = d.q ? null : (liveMined.global == null ? minedTotal : Number(liveMined.global));
+    }
+    const minedHasMore = scope.excludeKr
+      ? (mined.has_more !== false && minedOffset + minedLimit <= 450)
+      : !!mined.has_more;
+    dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore });
+  }
+
+  /** 한 행 → 표 HTML. 통합 조회는 앞 구간(기존)과 뒤 구간(발굴)의 행 번호를 이어서 넘긴다(샘플 버튼이 d.rows 를 찾는다). */
+  function dbRowHtml(row, rowIdx) {
+    const where = [row.country_name || row.country || "", row.region || ""].filter(Boolean).join(" · ");
+    const mail = row.email
+      ? '<span class="db-mail' + (row.verified === "verified" ? " verified" : "") + '">' + esc(row.email) + '</span>' +
+        (row.verified === "verified" ? '<span class="db-tag">검증</span>' : row.verified === "candidate" ? '<span class="db-tag cand">후보</span>' : "")
+      : '<span class="tiny muted">—</span>';
+    const site = row.website
+      ? '<a class="db-link" href="' + esc(row.website) + '" target="_blank" rel="noopener noreferrer">' + esc(String(row.website).replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 42)) + '</a>'
+      : '<span class="tiny muted">—</span>';
+    return '<tr>' +
+      '<td data-label="상호"><span class="db-name"><b>' + esc(row.name || "—") + '</b>' +
+        (row.note ? '<span class="sub">' + esc(row.note) + '</span>' : "") + '</span></td>' +
+      '<td data-label="국가/지역">' + esc(where || "—") + '</td>' +
+      '<td data-label="업종">' + esc(row.sector || "—") + '</td>' +
+      '<td data-label="이메일">' + mail + '</td>' +
+      '<td data-label="웹사이트">' + site + '</td>' +
+      '<td data-label="전화" class="hide-sm">' + esc(row.phone || "—") + '</td>' +
+      '<td data-label="샘플"><button class="btn btn-ghost btn-sm db-sample" type="button" data-sample-row="' + rowIdx + '"' +
+        ' data-kind="' + (looksPublic(row) ? "public" : "corp") + '"' +
+        ' title="샘플 고객센터 만들기 — 공개 홈페이지 기준 시범 샘플">' +
+        (looksPublic(row) ? "샘플 만들기 (공공)" : "샘플 만들기") + '</button></td>' +
+      '</tr>';
+  }
+
+  function dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore }) {
+    const d = state.db;
+    const label = DB_SOURCE_LABEL[d.source] || d.source;
+    const statTotal = stat.error ? null : (stat.total == null ? null : Number(stat.total));
+    const grand = statTotal != null && minedTotal != null ? statTotal + minedTotal : null;
+    $("#dbResultTitle").textContent = label + (grand != null ? " · " + num(grand) + "건"
+      : (statTotal != null ? " · 기존 " + num(statTotal) + "건 + 발굴 조건 검색" : ""));
+    const took = Math.max(0, ...[stat.took_ms, mined.took_ms].filter((v) => v != null));
+    const skipped = [];
+    if (d.sector) skipped.push("업종");
+    if (d.hasEmail) skipped.push("이메일");
+    if (d.country && d.source === "kr_companies") skipped.push("지역");
+    $("#dbResultMeta").textContent = (took ? took + "ms · " : "") +
+      "기존 " + (statTotal == null ? "—" : num(statTotal)) + " + 발굴 " +
+      (mined.error ? "조회 실패" : (minedTotal == null ? "—" : num(minedTotal))) +
+      (scope.excludeKr ? " (국내 제외)" : "") +
+      (skipped.length ? " · " + skipped.join("·") + " 필터는 기존 DB에만" : "");
+    const statRows = (stat.rows || []).slice(0, DB_MERGED_STEP);
+    const pager = (from, to, total) => (from ? num(from) + "–" + num(to) : "0") + " / " + (total == null ? "—" : num(total));
+    $("#dbPage").textContent = "기존 " + pager(statRows.length ? d.offset + 1 : 0, d.offset + statRows.length, statTotal) +
+      " · 발굴 " + (scope.excludeKr
+        ? (minedRows.length ? num(minedRows.length) + "건 (구간)" : "0") + " / " + (minedTotal == null ? "—" : num(minedTotal))
+        : pager(minedRows.length ? minedOffset + 1 : 0, minedOffset + minedRows.length, minedTotal));
+    const more = !!stat.has_more || minedHasMore;
+    $("#dbPrev").disabled = d.offset <= 0;
+    $("#dbNext").disabled = !more;
+    $("#dbPrev").style.opacity = d.offset <= 0 ? ".45" : "";
+    $("#dbNext").style.opacity = more ? "" : ".45";
+
+    d.rows = [...statRows, ...minedRows];
+    d.total = grand;
+    const head = '<th>상호</th><th>국가/지역</th><th>업종</th><th>이메일</th><th>웹사이트</th><th class="hide-sm">전화</th><th>샘플</th>';
+    const group = (label, total, note) => '<tr class="db-group"><td colspan="7">' + esc(label) +
+      '<span class="n">' + (total == null ? "총계 미집계" : "전체 " + num(total) + "건") + '</span>' +
+      (note ? '<span class="note">' + esc(note) + '</span>' : "") + '</td></tr>';
+    const skipNote = skipped.length ? skipped.join("·") + " 필터는 기존 DB에만 적용" : "";
+    let body = group(spec.staticLabel, statTotal, stat.error ? "기존 DB 조회 실패" : "");
+    if (!statRows.length) body += '<tr><td colspan="7" class="tiny muted" style="padding:12px 14px">' +
+      (stat.error ? "기존 DB 를 불러오지 못했습니다." : "이 구간에 조건에 맞는 기존 DB 행이 없습니다.") + '</td></tr>';
+    statRows.forEach((row, i) => { body += dbRowHtml(row, i); });
+    body += group(spec.minedLabel, minedTotal,
+      [scope.excludeKr ? "국내(KR) 제외" : "", skipNote].filter(Boolean).join(" · "));
+    if (!minedRows.length) body += '<tr><td colspan="7" class="tiny muted" style="padding:12px 14px">' +
+      (mined.error ? "발굴 리드를 불러오지 못했습니다." : "이 구간에 조건에 맞는 발굴 리드가 없습니다.") + '</td></tr>';
+    minedRows.forEach((row, i) => { body += dbRowHtml(row, statRows.length + i); });
+    $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' + head +
+      '</tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
+
   function dbRender(r) {
     const d = state.db;
-    const label = DB_SOURCE_LABEL[r.source] || r.source;
+    // 라벨은 화면에서 고른 소스를 우선한다(발굴 리드 · 글로벌 처럼 같은 API 소스를 나눠 쓰는 선택지가 있다).
+    const label = DB_SOURCE_LABEL[d.source] || DB_SOURCE_LABEL[r.source] || r.source;
     // 실시간 발굴 리드의 조건 검색은 총계를 세지 않는다(170만 행 count 는 statement timeout) — '건+'로 표시.
     const known = r.total != null && r.total_exact !== false;
     const rowsLen = (r.rows || []).length;
@@ -7331,30 +7549,34 @@
     }
     $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
       '<th>상호</th><th>국가/지역</th><th>업종</th><th>이메일</th><th>웹사이트</th><th class="hide-sm">전화</th><th>샘플</th></tr></thead><tbody>' +
-      rows.map((row, rowIdx) => {
-        const where = [row.country_name || row.country || "", row.region || ""].filter(Boolean).join(" · ");
-        const mail = row.email
-          ? '<span class="db-mail' + (row.verified === "verified" ? " verified" : "") + '">' + esc(row.email) + '</span>' +
-            (row.verified === "verified" ? '<span class="db-tag">검증</span>' : row.verified === "candidate" ? '<span class="db-tag cand">후보</span>' : "")
-          : '<span class="tiny muted">—</span>';
-        const site = row.website
-          ? '<a class="db-link" href="' + esc(row.website) + '" target="_blank" rel="noopener noreferrer">' + esc(String(row.website).replace(/^https?:\/\//, "").replace(/\/$/, "").slice(0, 42)) + '</a>'
-          : '<span class="tiny muted">—</span>';
-        return '<tr>' +
-          '<td data-label="상호"><span class="db-name"><b>' + esc(row.name || "—") + '</b>' +
-            (row.note ? '<span class="sub">' + esc(row.note) + '</span>' : "") + '</span></td>' +
-          '<td data-label="국가/지역">' + esc(where || "—") + '</td>' +
-          '<td data-label="업종">' + esc(row.sector || "—") + '</td>' +
-          '<td data-label="이메일">' + mail + '</td>' +
-          '<td data-label="웹사이트">' + site + '</td>' +
-          '<td data-label="전화" class="hide-sm">' + esc(row.phone || "—") + '</td>' +
-          '<td data-label="샘플"><button class="btn btn-ghost btn-sm db-sample" type="button" data-sample-row="' + rowIdx + '"' +
-            ' data-kind="' + (looksPublic(row) ? "public" : "corp") + '"' +
-            ' title="샘플 고객센터 만들기 — 공개 홈페이지 기준 시범 샘플">' +
-            (looksPublic(row) ? "샘플 만들기 (공공)" : "샘플 만들기") + '</button></td>' +
-          '</tr>';
-      }).join("") +
+      rows.map((row, rowIdx) => dbRowHtml(row, rowIdx)).join("") +
       '</tbody></table></div>';
+  }
+
+  /** CSV 한 장 내려받기 — 행 수·상한 정보를 돌려준다. */
+  async function dbDownloadCsv(qs, fallbackName) {
+    const res = await fetch(state.api.replace(/\/$/, "") + "/v1/db/export.csv?" + qs, {
+      headers: dbHeaders(), credentials: "include", cache: "no-store",
+    });
+    if (!res.ok) {
+      let detail = "HTTP " + res.status;
+      try { const j = await res.json(); detail = j.detail || j.error || detail; } catch { /* csv 아님 */ }
+      throw new Error(detail);
+    }
+    const blob = await res.blob();
+    const cd = res.headers.get("content-disposition") || "";
+    const m = cd.match(/filename="([^"]+)"/);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = m ? m[1] : fallbackName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    const shown = Number(res.headers.get("x-db-export-rows") || 0);
+    const total = Number(res.headers.get("x-db-export-total") || shown);
+    return { rows: shown, total, truncated: res.headers.get("x-db-export-truncated") === "1" };
   }
 
   async function dbExport() {
@@ -7363,30 +7585,18 @@
     const btn = $("#dbExport");
     btn.disabled = true;
     try {
-      const res = await fetch(state.api.replace(/\/$/, "") + "/v1/db/export.csv?" + dbQuery(), {
-        headers: dbHeaders(), credentials: "include", cache: "no-store",
-      });
-      if (!res.ok) {
-        let detail = "HTTP " + res.status;
-        try { const j = await res.json(); detail = j.detail || j.error || detail; } catch { /* csv 아님 */ }
-        throw new Error(detail);
+      // 통합(기존+발굴) 선택이면 두 구간을 각각 내려받는다 — 받은 목록과 같은 범위.
+      if (DB_MERGED[d.source]) {
+        const spec = DB_MERGED[d.source];
+        const scope = dbMinedScope(d.source, d.country);
+        const a = await dbDownloadCsv(dbQsFor(spec.staticSource, { limit: d.limit, offset: 0 }), "aidodo-db-" + spec.staticSource + ".csv");
+        const b = await dbDownloadCsv(dbQsFor("mined_leads", { limit: d.limit, offset: 0, minedScope: scope }), "aidodo-db-mined_leads.csv");
+        toast("CSV 2개 내려받음 — 기존 DB " + num(a.rows) + "행 · 발굴 리드 " + num(b.rows) + "행" +
+          (b.truncated ? " (발굴 리드 전체 " + num(b.total) + "건 중 상한)" : ""), "ok");
+        return;
       }
-      const blob = await res.blob();
-      const cd = res.headers.get("content-disposition") || "";
-      const m = cd.match(/filename="([^"]+)"/);
-      const name = m ? m[1] : "aidodo-db-" + d.source + ".csv";
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      const shown = Number(res.headers.get("x-db-export-rows") || 0);
-      const total = Number(res.headers.get("x-db-export-total") || shown);
-      const truncated = res.headers.get("x-db-export-truncated") === "1";
-      toast("CSV " + num(shown) + "행 내려받음" + (truncated ? " (전체 " + num(total) + "건 중 5만 행 상한)" : ""), "ok");
+      const r = await dbDownloadCsv(dbQuery(), "aidodo-db-" + d.source + ".csv");
+      toast("CSV " + num(r.rows) + "행 내려받음" + (r.truncated ? " (전체 " + num(r.total) + "건 중 5만 행 상한)" : ""), "ok");
     } finally {
       btn.disabled = false;
     }
@@ -7408,8 +7618,9 @@
       state.db.hasEmail = $("#dbHasEmail").checked;
       state.db.offset = 0;
       (async () => {
-        if (!state.db.facets[state.db.source]) await dbLoadFacets(state.db.source);
-        else dbFillFilters(state.db.facets[state.db.source]);
+        const fs = dbFacetSource(state.db.source);
+        if (!state.db.facets[fs]) await dbLoadFacets(fs);
+        else dbFillFilters(state.db.facets[fs]);
         await dbSearch();
       })().catch(handleErr);
     });
@@ -7445,12 +7656,12 @@
     });
     $("#dbExport").addEventListener("click", () => dbExport().catch(handleErr));
     $("#dbPrev").addEventListener("click", () => {
-      state.db.offset = Math.max(0, state.db.offset - state.db.limit);
+      state.db.offset = Math.max(0, state.db.offset - dbStep());
       dbSearch().catch(handleErr);
     });
     $("#dbNext").addEventListener("click", () => {
       if (!$("#dbNext").disabled) {
-        state.db.offset += state.db.limit;
+        state.db.offset += dbStep();
         dbSearch().catch(handleErr);
       }
     });
