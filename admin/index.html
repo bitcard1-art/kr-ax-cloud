@@ -3435,7 +3435,7 @@
         "</div>" +
       "</div>" +
       // ── 문서함 — 이 문의에서 바이어·데스크가 주고받은 문서(api.aidodo.kr /v1/b2b) ──
-      '<div class="section-label" style="margin-top:22px">문서함 <span class="tiny muted" style="text-transform:none;font-weight:600">— NCNDA · 사양서/도면 · CoA · 견적서 · PI (최대 5MB)</span></div>' +
+      '<div class="section-label" style="margin-top:22px">문서함 <span class="tiny muted" style="text-transform:none;font-weight:600">— NCNDA · 사양서/도면 · CoA · 견적서 · PI · 상업송장 · 포장명세서 (최대 5MB)</span></div>' +
       '<div id="inqDocs"><div class="tiny muted">문서를 불러오는 중…</div></div>';
   }
 
@@ -3469,10 +3469,14 @@
   // ── 문서함 (B2B) — 문의 상세에서 그 건의 문서를 보고 데스크 문서를 올린·내려받는다 ──
   const INQ_DOC_TYPES = [
     ["NCNDA", "NCNDA (비밀유지계약)"], ["SPEC", "사양서 · 도면"], ["COA", "CoA · 시험성적서"],
-    ["QUOTE", "견적서"], ["PI", "Proforma Invoice"], ["OTHER", "기타"],
+    ["QUOTE", "견적서"], ["PI", "Proforma Invoice"],
+    ["COMMERCIAL_INVOICE", "상업송장 (Commercial Invoice)"], ["PACKING_LIST", "포장명세서 (Packing List)"],
+    ["OTHER", "기타"],
   ];
+  // 라벨은 api b2bDocuments.js 의 DOC_TYPE_LABEL 과 같은 문구 — 서버가 준 doc_type_label 이 있으면 그것을 먼저 쓴다.
   const INQ_DOC_LABEL = {
-    NCNDA: "NCNDA", SPEC: "사양서", COA: "CoA", QUOTE: "견적서", PI: "PI", OTHER: "기타",
+    NCNDA: "NCNDA", SPEC: "사양서", COA: "CoA", QUOTE: "견적서", PI: "PI",
+    COMMERCIAL_INVOICE: "상업송장", PACKING_LIST: "포장명세서", OTHER: "기타",
   };
   const INQ_SENDER_LABEL = { buyer: "바이어", desk: "데스크" };
 
@@ -3498,7 +3502,7 @@
   function renderInquiryDocs(id, docs) {
     const rows = (docs || []).map((d) =>
       "<tr>" +
-        "<td><b>" + esc(INQ_DOC_LABEL[d.doc_type] || d.doc_type) + "</b></td>" +
+        "<td><b>" + esc(d.doc_type_label || INQ_DOC_LABEL[d.doc_type] || d.doc_type) + "</b></td>" +
         "<td>" + esc(INQ_SENDER_LABEL[d.sender_role] || d.sender_role || "—") + "</td>" +
         "<td style=\"word-break:break-all\">" + esc(d.filename || "—") + (d.note ? '<div class="tiny muted">' + esc(d.note) + "</div>" : "") + "</td>" +
         '<td class="tiny">' + esc(docSize(d.bytes)) + "</td>" +
@@ -3508,7 +3512,7 @@
     ).join("");
     const table = docs && docs.length
       ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>유형</th><th>발신</th><th>파일</th><th>크기</th><th>시각</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
-      : '<div class="msg-box" style="margin-bottom:12px">아직 오고 간 문서가 없습니다. 아래에서 이 건에 데스크 문서(NCNDA·견적서·PI)를 올릴 수 있습니다.</div>';
+      : '<div class="msg-box" style="margin-bottom:12px">아직 오고 간 문서가 없습니다. 아래에서 이 건에 데스크 문서(NCNDA·견적서·PI·상업송장·포장명세서)를 올릴 수 있습니다.</div>';
     const opts = INQ_DOC_TYPES.map(([k, l]) => '<option value="' + k + '">' + esc(l) + "</option>").join("");
     return table +
       '<form id="inqDocForm" data-inqdoc-for="' + esc(id) + '" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px">' +
