@@ -474,6 +474,13 @@
   table.tbl tr.db-group td .n{font-weight:750;color:#5a6d8c;margin-left:8px}
   table.tbl tr.db-group td .note{font-weight:650;color:#8a6a2a;margin-left:8px}
   table.tbl.stack-sm tr.db-group{background:#f2f6fd}
+  /* 나라별 보유량 칩 — 국가 미선택(글로벌)에서 발굴 리드 행 대신 보여 준다 */
+  table.tbl tr.db-world td{padding:12px 14px;background:#fbfcfe;line-height:1.7}
+  .db-wchip{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:4px 9px;border:1px solid #c9d9f4;
+    border-radius:999px;background:#fff;color:#1f4b99;font-size:11.8px;font-weight:700;cursor:pointer;font-family:inherit}
+  .db-wchip:hover{background:#eef5ff;border-color:#a8c4ee}
+  .db-wchip b{font-weight:800;color:#12325f;font-variant-numeric:tabular-nums}
+  .db-wnote{display:block;margin-top:2px;font-size:11.5px;color:#5a6d8c}
   /* 실시간 자동 갱신 바 — 모든 탭 상단에 마지막 갱신 시각·가동 워커·증감을 보인다 */
   .live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 12px;padding:8px 13px;
     border:1px solid #d6e4fb;border-radius:11px;background:linear-gradient(180deg,#f5f9ff,#eef5ff);
@@ -7352,6 +7359,9 @@
     $("#dbHint").textContent = supported
       ? "검색·내보내기는 관리자 인증으로 보호됩니다. 결과는 이메일·웹사이트가 있는 기업부터 먼저 나옵니다."
       : (DB_SOURCE_LABEL[state.db.source] || "이 소스") + " 는 원본에 연락처가 없어 이메일 필터를 쓰지 않습니다. 목록은 영업 후보 추림용이고, 연락처는 홈페이지·LinkedIn 에서 확인합니다.";
+    if (state.db.source === "mined_leads" && !state.db.country) {
+      $("#dbHint").textContent = "발굴 리드 원장은 최근 적재순이라 국가를 고르지 않으면 국내(KR) 행이 먼저 나옵니다 — 국가를 고르면 그 나라 발굴 리드만 조회합니다. 검색·내보내기는 관리자 인증으로 보호됩니다.";
+    }
   }
 
   async function dbLoadFacets(source) {
@@ -7418,30 +7428,46 @@
     const d = state.db;
     const spec = DB_MERGED[d.source];
     const scope = dbMinedScope(d.source, d.country);
-    const minedLimit = scope.excludeKr ? 50 : DB_MERGED_STEP;
-    const minedOffset = scope.excludeKr ? d.offset * 5 : d.offset;
-    const [stat, mined] = await Promise.all([
+    // 국가 미선택 + 글로벌 — mined_leads 는 최근 적재순이라 앞구간이 국내(KR)로 채워진다.
+    //   서버 조건에 '국가 제외'가 없어 행으로 섞으면 카드 숫자(글로벌)와 다른 목록이 된다 → 나라별 보유량 칩을 보여 주고, 나라를 골라 들어간다.
+    const worldList = !!(scope.excludeKr && !d.country);
+    const minedLimit = worldList ? 10 : DB_MERGED_STEP;
+    const minedOffset = d.offset;
+    const tasks = [
       api("/v1/db/search?" + dbQsFor(spec.staticSource, { limit: DB_MERGED_STEP, offset: d.offset }))
         .catch((err) => ({ error: String((err && err.message) || err), rows: [], total: null })),
-      api("/v1/db/search?" + dbQsFor("mined_leads", { limit: minedLimit, offset: minedOffset, minedScope: scope }))
-        .catch((err) => ({ error: String((err && err.message) || err), rows: [], total: null })),
-    ]);
+      worldList
+        ? Promise.resolve({ rows: [], total: null, has_more: false })
+        : api("/v1/db/search?" + dbQsFor("mined_leads", { limit: minedLimit, offset: minedOffset, minedScope: scope }))
+          .catch((err) => ({ error: String((err && err.message) || err), rows: [], total: null })),
+    ];
+    if (worldList) {
+      tasks.push((async () => {
+        try {
+          if (!state.db.minedFacets) state.db.minedFacets = await api("/v1/db/facets?source=mined_leads");
+          return state.db.minedFacets;
+        } catch { return null; }
+      })());
+    }
+    const res = await Promise.all(tasks);
     if (seq !== d.seq) return;
-    let minedRows = mined.rows || [];
-    // 전 세계 통합(국가 미선택)은 국내(KR) 발굴분을 빼야 카드 숫자(글로벌)와 같아진다 — 서버 조건에 KR 제외가 없어 받은 구간에서 거른다.
-    if (scope.excludeKr) minedRows = minedRows.filter((r) => String(r.country || "").toUpperCase() !== "KR");
-    minedRows = minedRows.slice(0, DB_MERGED_STEP);
+    const stat = res[0], mined = res[1], minedFacets = res[2] || null;
+    let minedRows = (mined.rows || []).slice(0, DB_MERGED_STEP);
     const liveMined = (state.db.stats && state.db.stats.live && state.db.stats.live.mined) || {};
     let minedTotal = mined.total == null ? null : Number(mined.total);
-    if (scope.excludeKr) {
-      // 국가 미선택 = 원장 전체를 받아 왔으므로 KR 을 뺌 실측(stats.live.mined.global)로 바꿔 카드 숫자와 맞춘다.
-      //   단 키워드(q) 조건이 붙으면 원장 총계 자체가 없으므로 추정값을 지어내지 않고 '—'(총계 미집계)로 둔다.
-      minedTotal = d.q ? null : (liveMined.global == null ? minedTotal : Number(liveMined.global));
+    if (scope.excludeKr && !worldList) {
+      // 국가를 골랐으면 서버가 그 나라만 세어 준다(정확). 조건 검색(q)에선 원장 총계가 없으므로 '—'.
+      minedTotal = mined.total == null ? null : Number(mined.total);
+    } else if (worldList) {
+      minedTotal = liveMined.global == null ? null : Number(liveMined.global);
     }
-    const minedHasMore = scope.excludeKr
-      ? (mined.has_more !== false && minedOffset + minedLimit <= 450)
-      : !!mined.has_more;
-    dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore });
+    const worldCountries = worldList
+      ? ((minedFacets && minedFacets.countries) || [])
+        .filter((c) => c && String(c.value).toUpperCase() !== "KR" && Number(c.count) > 0)
+        .slice(0, 12)
+      : null;
+    const minedHasMore = worldList ? false : !!mined.has_more;
+    dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore, worldCountries });
   }
 
   /** 한 행 → 표 HTML. 통합 조회는 앞 구간(기존)과 뒤 구간(발굴)의 행 번호를 이어서 넘긴다(샘플 버튼이 d.rows 를 찾는다). */
@@ -7469,7 +7495,7 @@
       '</tr>';
   }
 
-  function dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore }) {
+  function dbRenderMerged({ spec, scope, stat, mined, minedRows, minedTotal, minedOffset, minedHasMore, worldCountries = null }) {
     const d = state.db;
     const label = DB_SOURCE_LABEL[d.source] || d.source;
     const statTotal = stat.error ? null : (stat.total == null ? null : Number(stat.total));
@@ -7484,13 +7510,13 @@
     $("#dbResultMeta").textContent = (took ? took + "ms · " : "") +
       "기존 " + (statTotal == null ? "—" : num(statTotal)) + " + 발굴 " +
       (mined.error ? "조회 실패" : (minedTotal == null ? "—" : num(minedTotal))) +
-      (scope.excludeKr ? " (국내 제외)" : "") +
+      (worldCountries ? " (글로벌 · 국내 제외)" : (scope.excludeKr ? " (국내 제외)" : "")) +
       (skipped.length ? " · " + skipped.join("·") + " 필터는 기존 DB에만" : "");
     const statRows = (stat.rows || []).slice(0, DB_MERGED_STEP);
     const pager = (from, to, total) => (from ? num(from) + "–" + num(to) : "0") + " / " + (total == null ? "—" : num(total));
     $("#dbPage").textContent = "기존 " + pager(statRows.length ? d.offset + 1 : 0, d.offset + statRows.length, statTotal) +
-      " · 발굴 " + (scope.excludeKr
-        ? (minedRows.length ? num(minedRows.length) + "건 (구간)" : "0") + " / " + (minedTotal == null ? "—" : num(minedTotal))
+      " · 발굴 " + (worldCountries
+        ? "국가별 보기 / " + (minedTotal == null ? "—" : num(minedTotal))
         : pager(minedRows.length ? minedOffset + 1 : 0, minedOffset + minedRows.length, minedTotal));
     const more = !!stat.has_more || minedHasMore;
     $("#dbPrev").disabled = d.offset <= 0;
@@ -7510,8 +7536,16 @@
       (stat.error ? "기존 DB 를 불러오지 못했습니다." : "이 구간에 조건에 맞는 기존 DB 행이 없습니다.") + '</td></tr>';
     statRows.forEach((row, i) => { body += dbRowHtml(row, i); });
     body += group(spec.minedLabel, minedTotal,
-      [scope.excludeKr ? "국내(KR) 제외" : "", skipNote].filter(Boolean).join(" · "));
-    if (!minedRows.length) body += '<tr><td colspan="7" class="tiny muted" style="padding:12px 14px">' +
+      [(worldCountries || scope.excludeKr) ? "국내(KR) 제외" : "", skipNote].filter(Boolean).join(" · "));
+    if (worldCountries) {
+      // 국가 미선택: 발굴 리드 원장은 최근 적재순이라 앞구간이 국내로 참 — 받은 행을 섞지 않고 나라별 보유량을 보여 준다.
+      body += '<tr class="db-world"><td colspan="7">' +
+        (worldCountries.length
+          ? worldCountries.map((c) => '<button type="button" class="db-wchip" data-db-country="' + esc(c.value) + '">' +
+              esc(String(c.label || c.value).replace(/\s*\([A-Z]{2}\)\s*$/, "")) + ' <b>' + num(c.count) + '</b></button>').join("")
+          : '<span class="tiny muted">나라별 보유량을 불러오지 못했습니다.</span>') +
+        '<span class="db-wnote">국가를 고르면 그 나라 <b>기존 DB + 발굴 리드</b>가 위·아래 구간에 함께 나옵니다.</span></td></tr>';
+    } else if (!minedRows.length) body += '<tr><td colspan="7" class="tiny muted" style="padding:12px 14px">' +
       (mined.error ? "발굴 리드를 불러오지 못했습니다." : "이 구간에 조건에 맞는 발굴 리드가 없습니다.") + '</td></tr>';
     minedRows.forEach((row, i) => { body += dbRowHtml(row, statRows.length + i); });
     $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' + head +
@@ -7655,6 +7689,15 @@
       loadDbView({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
     });
     $("#dbExport").addEventListener("click", () => dbExport().catch(handleErr));
+    // 나라별 보유량 칩 → 그 나라로 바로 조회
+    $("#dbResults").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-db-country]");
+      if (!chip) return;
+      state.db.country = chip.getAttribute("data-db-country") || "";
+      state.db.offset = 0;
+      if ($("#dbCountry")) $("#dbCountry").value = state.db.country;
+      dbSearch().catch(handleErr);
+    });
     $("#dbPrev").addEventListener("click", () => {
       state.db.offset = Math.max(0, state.db.offset - dbStep());
       dbSearch().catch(handleErr);
