@@ -3433,8 +3433,26 @@
           '<button class="btn btn-primary btn-sm" id="inqSave" type="button">상태 · 메모 저장</button>' +
           '<div class="section-label">원본 필드</div>' + jsonBlock({ id: r.id, referrer: r.referrer, user_agent: r.user_agent, ip_hash: r.ip_hash ? "(저장됨)" : null }) +
         "</div>" +
-      "</div>";
+      "</div>" +
+      // ── 문서함 — 이 문의에서 바이어·데스크가 주고받은 문서(api.aidodo.kr /v1/b2b) ──
+      '<div class="section-label" style="margin-top:22px">문서함 <span class="tiny muted" style="text-transform:none;font-weight:600">— NCNDA · 사양서/도면 · CoA · 견적서 · PI (최대 5MB)</span></div>' +
+      '<div id="inqDocs"><div class="tiny muted">문서를 불러오는 중…</div></div>';
   }
+
+  document.addEventListener("submit", (e) => {
+    const form = e.target;
+    if (form && form.id === "inqDocForm") {
+      e.preventDefault();
+      uploadInquiryDoc(form);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest ? e.target.closest("[data-inqdoc-dl]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    if (state.inqSelected) downloadInquiryDoc(state.inqSelected, btn.getAttribute("data-inqdoc-dl"), btn.getAttribute("data-inqdoc-name"));
+  });
 
   async function openInquiry(id) {
     const r = state.inquiries.find((x) => x.id === id) || (state.overview && state.overview.inquiries.recent || []).find((x) => x.id === id);
@@ -3443,8 +3461,134 @@
     $("#inqDetailPanel").classList.remove("hidden");
     $("#inqDetailId").textContent = r.id;
     $("#inqDetail").innerHTML = renderInquiryDetail(r);
+    loadInquiryDocs(r.id);
     $$("#inqList tr[data-inq]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.inq === id));
     $("#inqDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ── 문서함 (B2B) — 문의 상세에서 그 건의 문서를 보고 데스크 문서를 올린·내려받는다 ──
+  const INQ_DOC_TYPES = [
+    ["NCNDA", "NCNDA (비밀유지계약)"], ["SPEC", "사양서 · 도면"], ["COA", "CoA · 시험성적서"],
+    ["QUOTE", "견적서"], ["PI", "Proforma Invoice"], ["OTHER", "기타"],
+  ];
+  const INQ_DOC_LABEL = {
+    NCNDA: "NCNDA", SPEC: "사양서", COA: "CoA", QUOTE: "견적서", PI: "PI", OTHER: "기타",
+  };
+  const INQ_SENDER_LABEL = { buyer: "바이어", desk: "데스크" };
+
+  function docHeaders(json) {
+    const h = { Accept: "application/json" };
+    if (state.key) h["X-Admin-Key"] = state.key;
+    else if (state.bearerToken) h.Authorization = "Bearer " + state.bearerToken;
+    if (json) h["Content-Type"] = "application/json";
+    return h;
+  }
+
+  function inqDocUrl(id, suffix) {
+    return state.api.replace(/\/$/, "") + "/v1/b2b/inquiries/" + encodeURIComponent(id) + "/documents" + (suffix || "");
+  }
+
+  function docSize(n) {
+    if (n === null || n === undefined) return "—";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
+    return (n / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function renderInquiryDocs(id, docs) {
+    const rows = (docs || []).map((d) =>
+      "<tr>" +
+        "<td><b>" + esc(INQ_DOC_LABEL[d.doc_type] || d.doc_type) + "</b></td>" +
+        "<td>" + esc(INQ_SENDER_LABEL[d.sender_role] || d.sender_role || "—") + "</td>" +
+        "<td style=\"word-break:break-all\">" + esc(d.filename || "—") + (d.note ? '<div class="tiny muted">' + esc(d.note) + "</div>" : "") + "</td>" +
+        '<td class="tiny">' + esc(docSize(d.bytes)) + "</td>" +
+        '<td class="tiny">' + esc(fmtFull(d.created_at)) + "</td>" +
+        '<td><button class="btn btn-ghost btn-sm" type="button" data-inqdoc-dl="' + esc(d.doc_id) + '" data-inqdoc-name="' + esc(d.filename || "document") + '">내려받기 ↓</button></td>' +
+      "</tr>"
+    ).join("");
+    const table = docs && docs.length
+      ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>유형</th><th>발신</th><th>파일</th><th>크기</th><th>시각</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+      : '<div class="msg-box" style="margin-bottom:12px">아직 오고 간 문서가 없습니다. 아래에서 이 건에 데스크 문서(NCNDA·견적서·PI)를 올릴 수 있습니다.</div>';
+    const opts = INQ_DOC_TYPES.map(([k, l]) => '<option value="' + k + '">' + esc(l) + "</option>").join("");
+    return table +
+      '<form id="inqDocForm" data-inqdoc-for="' + esc(id) + '" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px">' +
+        '<div class="field" style="min-width:170px"><label for="inqDocType">문서 유형</label>' +
+          '<select class="input" id="inqDocType">' + opts + "</select></div>" +
+        '<div class="field" style="min-width:230px;flex:1"><label for="inqDocFile">파일 (PDF·HWPX·DOCX·XLSX·CSV·PNG·JPG·TXT·MD · 5MB)</label>' +
+          '<input class="input" id="inqDocFile" type="file" accept=".pdf,.hwpx,.docx,.xlsx,.csv,.png,.jpg,.jpeg,.txt,.md"></div>' +
+        '<div class="field" style="min-width:190px;flex:1"><label for="inqDocNote">메모 (선택)</label>' +
+          '<input class="input" id="inqDocNote" type="text" maxlength="500" placeholder="예: 서명본 발송"></div>' +
+        '<button class="btn btn-primary btn-sm" id="inqDocUpload" type="submit">데스크 문서 올리기</button>' +
+      "</form>" +
+      '<div class="tiny muted" id="inqDocMsg" style="margin-top:8px">올린 문서는 바이어가 b2b.aidodo.kr/status/ 에서 접수번호+이메일로 내려받습니다. 문서 보관은 계약·가격·납기 확정이 아닙니다.</div>';
+  }
+
+  async function loadInquiryDocs(id) {
+    const el = $("#inqDocs");
+    if (!el) return;
+    el.innerHTML = '<div class="tiny muted">문서를 불러오는 중…</div>';
+    try {
+      const d = await api("/v1/b2b/inquiries/" + encodeURIComponent(id) + "/documents?lang=ko");
+      state.inqDocs = d.documents || [];
+      if (!document.getElementById("inqDocs")) return;
+      el.innerHTML = renderInquiryDocs(id, state.inqDocs);
+    } catch (err) {
+      if (!document.getElementById("inqDocs")) return;
+      el.innerHTML =
+        '<div class="alert err">문서 목록을 불러오지 못했습니다 — ' + esc(err.message) + "</div>" +
+        '<div class="tiny muted">문서함 API(/v1/b2b/inquiries/:id/documents)가 이 서버에 배포되기 전이거나 저장소가 연결되지 않았습니다.</div>';
+    }
+  }
+
+  async function uploadInquiryDoc(form) {
+    const id = form.dataset.inqdocFor;
+    const msg = $("#inqDocMsg");
+    const fileEl = $("#inqDocFile");
+    const btn = $("#inqDocUpload");
+    if (!fileEl.files || !fileEl.files.length) {
+      if (msg) msg.textContent = "올릴 파일을 선택하세요.";
+      return;
+    }
+    const fd = new FormData();
+    fd.set("file", fileEl.files[0]);
+    fd.set("doc_type", $("#inqDocType").value);
+    const note = ($("#inqDocNote").value || "").trim();
+    if (note) fd.set("note", note);
+    btn.disabled = true;
+    if (msg) msg.textContent = "올리는 중…";
+    try {
+      const res = await fetch(inqDocUrl(id), { method: "POST", headers: docHeaders(false), credentials: "include", body: fd });
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body || body.ok !== true) {
+        const why = (body && (body.message_ko || body.error)) || ("HTTP " + res.status);
+        throw new Error(why);
+      }
+      toast("문서를 보관했습니다 — " + (body.document && body.document.filename ? body.document.filename : "파일"), "ok");
+      await loadInquiryDocs(id);
+    } catch (err) {
+      if (msg) msg.textContent = "올리지 못했습니다: " + err.message;
+      toast("문서 업로드 실패 — " + err.message, "err");
+      btn.disabled = false;
+    }
+  }
+
+  async function downloadInquiryDoc(id, docId, filename) {
+    try {
+      // 링크 이동은 X-Admin-Key 를 싣지 못한다 — 헤더를 붙여 받아 브라우저 저장으로 넘긴다.
+      const res = await fetch(inqDocUrl(id, "/" + encodeURIComponent(docId) + "/download"), { headers: docHeaders(false), credentials: "include" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const blob = await res.blob();
+      const a = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = filename || "document";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (err) {
+      toast("내려받기 실패 — " + err.message, "err");
+    }
   }
 
   async function saveInquiry() {
