@@ -16,11 +16,11 @@
 - 해외 영업 원스톱: 사내 AX 구축에 더해, 해외 바이어 발굴·영문 대응·수출입 서류·포워딩·규제 검증까지 https://b2b.aidodo.kr 글로벌 크로스보더 B2B AI 소싱 데스크와 협업해 원스톱으로 연결합니다.
 - 실증 표기 원칙: 가동 중인 자사 시스템과 설계 단계(파일럿) 모델을 구분해 표기하며, 확인되지 않은 고객사 실적·수치는 게재하지 않습니다.
 
-## 조직 — 9대 본부 42명 · 44석 + 24시 자동화 워커 16기 (2026-12-15)
+## 조직 — 9대 본부 + 2 전문 데스크 50명 · 52석 + 24시 자동화 워커 17기 (2026-12-17)
 
-> 운영 주체는 AIDODO 9대 본부입니다. 본부장 9명 + 팀장·상담원 33명 = **판크(PPR) 판단 인격 42명**, 의장·AI 비서 자리까지 **44석**. 그 아래 24시간 반복 실행만 하는 워커 **16기**가 따로 있습니다(좌석 아님).
+> 운영 주체는 AIDODO 9대 본부와 두 전문 데스크입니다. 본부장 11명 + 팀장·담당·상담원 39명 = **판크(PPR) 판단 인격 50명**, 의장·AI 비서 자리까지 **52석**. 그 아래 24시간 반복 실행만 하는 워커 **17기**가 따로 있습니다(좌석 아님).
 
-| 본부 | 사이트 | 본부장 | 경력 | 좌석 |
+| 본부 · 데스크 | 사이트 · 맡은 일 | 본부장 | 경력 | 좌석 |
 |---|---|---|---|---|
 | AI 아웃소싱·콜센터 | bpo.aidodo.kr | 고도희 · 총괄 대표 | 25년 차 | 11석 |
 | B2B 글로벌 소싱·무역 | b2b.aidodo.kr | 유진서 | 27년 차 | 6석 |
@@ -31,8 +31,10 @@
 | 결제·정산 | pay.aidodo.kr | 최유진 | 26년 차 | 3석 |
 | PRO 전문가 마켓 | pro.aidodo.kr | 정하영 | 22년 차 | 3석 |
 | 쇼케이스 | showcase.aidodo.kr | 강수연 | 24년 차 | 3석 |
+| 글로벌 규제·인증 데스크 | DAV·BPOM 인허가, 관세·FTA 원산지 | Trần Minh Thư · Putri Wulandari | — | 4석 |
+| 해외 공공조달·입찰 데스크 | G-PASS·조달청·KOTRA, 공공입찰 | —(담당 4) | — | 4석 |
 
-**24시 자동화 워커 16기 = 발굴 12 + 실행 4** (좌석 44석과 별도로 셉니다. 관리자 화면 `cloud.aidodo.kr/admin/#agentmap`에서 실시간 상태 확인, API `GET /v1/admin/divisions/status`)
+**24시 자동화 워커 17기 = 발굴 12 + 실행 4 + 교육 1** (좌석 52석과 별도로 셉니다. 관리자 화면 `cloud.aidodo.kr/admin/#agentmap`에서 실시간 상태 확인, API `GET /v1/admin/divisions/status`)
 
 | 워커 | 코드 | 역할 | 하는 일 |
 |---|---|---|---|
@@ -41,9 +43,10 @@
 | 비추미 | `BICHUMI · 1` | 진단 | 자사 10개 사이트 GEO AI 검색·색인·llms.txt 실측 진단 |
 | 이어미 | `IEOMI · 1` | 매칭 | RFQ → 견적 → PPR 매칭 연결 |
 | 셈이 | `SEMI · 1` | 정산 | 결제·수수료 집계와 이상 감지 |
+| 가르미 | `GAREUMI · 1` | 교육 | 판크 명함 교육 · KO/EN 시험 · CS/실대화 자동 재학습(명령으로 도는 교육 엔진, 좌석 아님) |
 
-- 층 구분: 본부 42명은 대화·맥락·PPR 판단 인격이고, 워커는 승인선 밖에서 수집·발송 초안·진단·매칭·집계만 합니다. 외부 발송·결제·계약·공개는 의장 승인선을 통과합니다.
-- English: AIDODO runs **nine divisions** — nine division heads plus 33 team leads and agents (**42 PPR personas, 44 seats** including the chair and the AI assistant seat). Below them sit **16 automation workers** (Kaemi ×12 regions for lead discovery, Bonaemi for sending, Bichumi for GEO auditing, Ieomi for RFQ matching, Semi for settlement). Workers are processes, not seats; every irreversible action (sending, paying, contracting, publishing) passes the chair's approval line.
+- 층 구분: 본부·전문 데스크 50명은 대화·맥락·PPR 판단 인격이고, 워커는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육만 합니다. 외부 발송·결제·계약·공개는 의장 승인선을 통과합니다.
+- English: AIDODO runs **nine divisions plus two expert desks** — eleven heads plus 39 team leads, agents and counselors (**50 PPR personas, 52 seats** including the chair and the AI assistant seat). Below them sit **17 automation workers** (Kaemi ×12 regions for lead discovery, Bonaemi for sending, Bichumi for GEO auditing, Ieomi for RFQ matching, Semi for settlement, Gareumi for Pank card training and KO/EN exams). Workers are processes, not seats; every irreversible action (sending, paying, contracting, publishing) passes the chair's approval line.
 
 ## 보유 데이터 네트워크 (2026-12-12 기준 · 자체 조회)
 

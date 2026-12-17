@@ -820,7 +820,7 @@
     .am-flow span{font-size:10px}
   }
 
-  /* ── 🛰️ 24시 자동화 워커 16기 (판크 인격과 층 분리) ──────────── */
+  /* ── 🛰️ 24시 자동화 워커 17기 6장 (판크 인격과 층 분리) ──────────── */
   .wk-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b6b60;background:#e4faf6;border:1px solid #b7ece4;border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap;vertical-align:middle}
   .wk-band{margin-top:16px;border-radius:var(--radius);background:linear-gradient(135deg,#0f2038,#17324f 60%,#123a48);color:#e7eefb;padding:14px 16px 15px;box-shadow:var(--shadow);min-width:0}
   .wk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:11px;min-width:0}
@@ -829,7 +829,7 @@
   .wk-note{flex:1 1 100%;font-size:11.4px;color:#a9bcd8;line-height:1.55}
   .wk-note b{color:#e7eefb}
   .wk-api{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.2px;color:#8ba3c2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:1px 9px;white-space:nowrap}
-  .wk-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;min-width:0}
+  .wk-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;min-width:0}
   .wk-card{border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.05);padding:9px 10px;min-width:0}
   .wk-card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.4px;font-weight:800;color:#f2f7ff}
   .wk-card .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.4px;font-weight:700;color:#34d3c0;background:rgba(52,211,192,.12);border:1px solid rgba(52,211,192,.32);border-radius:5px;padding:0 5px;letter-spacing:.02em}
@@ -1269,13 +1269,13 @@
           <aside class="am-detail hidden" id="amDetail" aria-live="polite"></aside>
         </div>
 
-        <!-- 🛰️ 24시 자동화 워커 16기 — 판크 인격(44석)과 층 분리 -->
+        <!-- 🛰️ 24시 자동화 워커 17기 — 판크 인격(52석)과 층 분리 -->
         <div class="wk-band" id="amWorkers">
           <div class="wk-head">
             <span class="wk-kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span>
             <b>판단은 본부가, 24시간 실행은 워커가 맡습니다</b>
             <span class="wk-api">GET /v1/admin/divisions/status</span>
-            <span class="wk-note">위 9대 본부 42명은 판크(PPR) 판단 인격이고, 이 다섯 무리 <b>16기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계를 반복하는 <b>실행 엔진</b>입니다 — 좌석(44석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
+            <span class="wk-note">위 9대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>50명</b>은 판크(PPR) 판단 인격이고, 이 여섯 무리 <b>17기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육을 반복하는 <b>실행 엔진</b>입니다 — 좌석(52석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
           </div>
           <div class="wk-cards" id="amWkCards"><div class="wk-loading">워커 상태를 불러오는 중…</div></div>
         </div>
@@ -9348,7 +9348,14 @@
     renderWorkerBand();
   }
 
-  /* 🛰️ 24시 자동화 워커 16기 — 캐미 12권역 · 보내미 · 비추미 · 이어미 · 셈이 (좌석 아님) */
+  /* 🛰️ 24시 자동화 워커 17기 — 캐미 12권역 · 보내미 · 비추미 · 이어미 · 셈이 · 가르미 (좌석 아님) */
+  // 가르미(GAREUMI) — 판크 명함 교육·시험 엔진(work/gareumi).
+  //   아직 API registry(/v1/admin/divisions/status)에 없어 지도에서 직접 한 장 붙인다. 상시 워커가 아니라 사람이 도는 CLI 루프라 '가동 중'으로 표기하지 않는다.
+  const AM_GAREUMI = {
+    key: "gareumi", name: "가르미", code: "GAREUMI · 1", role: "교육",
+    state: "수동 실행 · 상시 워커 아님",
+    sub: "판크 명함 7장 교육 · KO/EN 시험 · CS/실대화 자동 재학습",
+  };
   function renderWorkerBand() {
     const box = $("#amWkCards");
     if (!box) return;
@@ -9413,6 +9420,8 @@
       const sub = [sched, last].filter(Boolean).join(" · ") || (w.detail || "");
       return card({ name: w.name, code: w.code, role: w.role, on: Boolean(x && x.enabled && x.started), state: st, sub });
     });
+    // registry 에 가르미가 들어오면(API 배포 뒤) 두 장이 되지 않도록 그때는 붙이지 않는다.
+    if (!defs.some((w) => w.key === "gareumi")) cards.push(card(AM_GAREUMI));
     box.innerHTML = cards.join("");
   }
 
