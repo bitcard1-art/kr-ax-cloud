@@ -31,7 +31,7 @@ with sync_playwright() as p:
         pg.on("console", lambda m, e=errs: e.append(m.text) if m.type == "error" else None)
         pg.on("pageerror", lambda e, pe=perrs: pe.append(str(e)))
         pg.on("requestfailed", lambda r, f=failed: f.append(r.url + " :: " + str(r.failure)))
-        pg.goto(URL, wait_until="load"); pg.wait_for_timeout(3000)
+        pg.goto(URL, wait_until="domcontentloaded"); pg.wait_for_timeout(3500)
 
         r = {"default": pg.evaluate(CLOSED)}
         pg.screenshot(path=f"{OUT}/cloud-main-{tag}-default.png")
