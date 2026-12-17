@@ -7624,9 +7624,14 @@
         const spec = DB_MERGED[d.source];
         const scope = dbMinedScope(d.source, d.country);
         const a = await dbDownloadCsv(dbQsFor(spec.staticSource, { limit: d.limit, offset: 0 }), "aidodo-db-" + spec.staticSource + ".csv");
-        const b = await dbDownloadCsv(dbQsFor("mined_leads", { limit: d.limit, offset: 0, minedScope: scope }), "aidodo-db-mined_leads.csv");
-        toast("CSV 2개 내려받음 — 기존 DB " + num(a.rows) + "행 · 발굴 리드 " + num(b.rows) + "행" +
-          (b.truncated ? " (발굴 리드 전체 " + num(b.total) + "건 중 상한)" : ""), "ok");
+        // 국가 미선택(글로벌)에서는 발굴 리드 원장이 국내(KR)로 채워져 있어 그대로 내려받으면 화면과 다른 파일이 된다 — 기존 DB 만 내려받는다.
+        if (scope.excludeKr && !d.country) {
+          toast("CSV 내려받음 — 기존 DB " + num(a.rows) + "행 (발굴 리드는 국가를 고른 뒤 내려받으세요)", "ok");
+          return;
+        }
+        const b2 = await dbDownloadCsv(dbQsFor("mined_leads", { limit: d.limit, offset: 0, minedScope: scope }), "aidodo-db-mined_leads.csv");
+        toast("CSV 2개 내려받음 — 기존 DB " + num(a.rows) + "행 · 발굴 리드 " + num(b2.rows) + "행" +
+          (b2.truncated ? " (발굴 리드 전체 " + num(b2.total) + "건 중 상한)" : ""), "ok");
         return;
       }
       const r = await dbDownloadCsv(dbQuery(), "aidodo-db-" + d.source + ".csv");
