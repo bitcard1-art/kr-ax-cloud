@@ -1,3 +1,19 @@
+## 2026-12-17 (5) — 🎨 `/admin/` 좌측 사이드메뉴 테마 5그룹 + 에이전트 지도 카드별 독립 로딩 (커밋 `6885f44` · `56fdb96`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | 의장 지시(2026-12-17) — 어드민 좌측 사이드메뉴 18개가 그룹 없이 일렬로 있어 읽기 어렵다. `b2b.aidodo.kr`·`bpo.aidodo.kr` 좌측 테마 레일처럼 5개 테마 그룹 헤더로 정리하고, 초기 로딩 때 느린 API 때문에 화면이 통째로 멈추는 문제도 함께 개선 |
+| 메뉴 그룹 | `nav.side` 를 `.side-grp` 5개로 묶고 `.side-h` 헤더를 붙였다 — **관제 · 회의**(3) / **영업 · 고객 · BPO**(5) / **DB · 자동 실행**(3) / **회원 · 정산 · 마켓**(3) / **감사 · 생태계**(4). 헤더에 영문 병기(`Control` · `Sales & BPO` · `Data & Automation` · `Members & Market` · `Audit & Ecosystem`) |
+| 보존 | `data-view` 17개·`/bpo/` 외부 링크(`target=_blank rel=noopener`)·`id` 13개(`navAwaiting`·`navBoardroom`·`navAgentMap`·`navInq`·`navTenants`·`navSales`·`navDb`·`navMining`·`navOutreach`·`navMembers`·`navStl`·`navPro`·`navCs`)·`nav-btn`/`count`/`ext` 클래스·위임 클릭 핸들러 **전부 그대로**. 라이브에서 18개 순서·배지 값 일치 확인 |
+| 반응형 | 데스크톱(>1100px)은 216px 세로 레일(그룹 사이 1px 구분선, 레일 안 스크롤 `max-height:calc(100vh - 104px)`, 6px 슬림 스크롤바) — 1440×900 에서 내용 1186px 이라 레일 내부 스크롤로 맨 아래 관리자 키·KAMF 통계까지 도달(스크롤 후 foot 하단 879 ≤ 레일 하단 879). 모바일(≤1100px)은 그룹 라벨이 앞에 붙은 **가로 스트립**(`.side-grp`·`.side-h` `flex:none`) |
+| 모바일 현재 탭 | `switchView` 가 활성 버튼을 밀 때 `offsetLeft` 대신 화면 좌표 차이를 쓰고, **그룹 헤더가 같이 보이도록 그룹 앞으로** 민다(감사·생태계 클릭 시 헤더 좌 39px — 스트립 안) |
+| 로딩 UX | `loadAgentMap` 이 12개 API 를 하나의 `Promise.all` 로 기다리지 않고 `AM_SOURCES` 로 각각 보내 **도착한 카드부터 렌더**(40ms 디바운스). 노드마다 출처(`src`)를 달아 아직 안 온 카드만 `.am-wait` 점선 카드 + 스피너로 그리드 자리를 지킨다. 상태 카드·워커 밴드·`#amUpdated`(불러오는 중 n/12)도 같은 기준 |
+| 느린 API | `/v1/platform/mining/status` 서버 소요 **18.3초**(실측). 나머지 11개는 0.3~1.2초. 라이브 실측 — 클릭 후 **0.0~0.3초에 카드 24장+요약**, 발굴 카드만 스피너, `불러오는 중 11 / 12`, 이후 **14.4~18.4초에 전부 완료**(12/12). 예전에는 18초 동안 지도 전체가 `불러오는 중` 이었다 |
+| 부수 수정 | `enterApp` 의 `loadInquiries`·`loadTrace` 를 `Promise.allSettled` 로(개요 실패가 나머지를 막지 않게), `loadMembersView` 세 패널도 `allSettled`. 카드별 렌더 중 `d.outreach` 가 null 인 중간 상태에서 나던 `ot.today` TypeError 가드(커밋 `56fdb96`) |
+| 검증(로컬) | `qa_admin_nav_theme.py` — fixture 응답 + mining 6초 지연. 1440·390 모두 그룹 5·nav 18·17화면 클릭 전환 이상 0·가로 넘침 0·콘솔/페이지 에러 0 |
+| 검증(라이브) | `verify_admin_nav_live.py` — `cloud.aidodo.kr/admin/` 관리자 키 로그인. **1440×900·390×844 그룹 5·nav 18·data-view 순서 일치·id 누락 0·클릭 17화면 이상 0·가로 넘침 0px**(문서 폭 = 뷰포트 1440/390, 768·1024 포함)·에이전트 지도 부분 렌더 확인. 콘솔/페이지 예외 0 — 남는 1건은 역할 전환 미리보기가 부르는 `GET /v1/account/session` 의 **401**(SSO 쿠키 없는 관리자 키 세션이라 원래 401, 이번 변경과 무관·화면은 「통합 로그인 세션이 없습니다」로 정상 처리) |
+| 스크린샷 | `downloads/cloud-admin-nav-1440.png`(레일 전체) · `cloud-admin-page-1440.png`(페이지) · `cloud-admin-page-390.png`(모바일 스트립) · `cloud-admin-nav-390.png` · **`cloud-admin-agentmap-loading-1440.png`**(발굴 카드만 스피너인 부분 렌더 상태) · `cloud-admin-agentmap-1440.png` / `-390.png`(완료) |
+
 ## 2026-12-17 (4) — 🗺️ `/admin/#agentmap` 워커 밴드에 6번째 엔진 **가르미(GAREUMI)** + 본부 인원 50명·52석 최신화 (커밋 `9d55bbb`)
 
 | 항목 | 내용 |
