@@ -209,6 +209,12 @@ def main():
             page.wait_for_timeout(400)
             en_tab = page.locator('.act-tabs button[data-act="requests"]').inner_text().strip()
             check(f"{tag}: EN 라벨", en_tab == "Requests", en_tab)
+            page.click('.act-tabs button[data-act="delegation"]')
+            page.wait_for_timeout(300)
+            en_keys = page.locator("#actKeyRows").inner_text()
+            check(f"{tag}: EN 위임 키(Active·Revoke)", "Active" in en_keys and "Revoke" in en_keys, en_keys[:60])
+            en_acts = page.locator("#actActionRows").inner_text()
+            check(f"{tag}: EN 실행 로그", ("Executed" in en_acts or "No action" in en_acts), en_acts[:60])
             page.select_option("#langSelect", "ko")
             page.wait_for_timeout(300)
 
