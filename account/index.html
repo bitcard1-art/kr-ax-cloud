@@ -596,6 +596,7 @@
         <div class="space-bar">
           <div class="chips" id="actReqChips"></div>
           <span class="spacer"></span>
+          <a class="act-link" href="?tab=inquiries" data-i18n="actGoAllReq">전체 내역 →</a>
           <a class="act-link" href="https://cloud.aidodo.kr/portal/" data-i18n="actGoPortal">고객사 포털 →</a>
         </div>
         <div class="rows" id="actReqRows" data-act-owner="requests"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
@@ -1345,6 +1346,9 @@
       actReqNote: "내 이메일로 접수된 내역만 보입니다. 승인·상세 진행은 고객사 포털에서 이어집니다.",
       actReqEmptyT: "아직 접수한 문의가 없습니다",
       actReqEmptyB: "aidodo.kr·b2b·cloud·bpo·pro·kamf·geo에서 문의하면 이곳에 모입니다.",
+      actGoAllReq: "전체 내역 →",
+      actReqActiveEmptyT: "진행 중인 신청이 없습니다",
+      actReqActiveEmptyB: "지난 접수 내역은 아래 '내 공간 > 접수 내역'에서 볼 수 있습니다.",
       actCountN: "{n}건",
       actGeoEmptyT: "연결된 GEO 진단 기록이 아직 없습니다",
       actGeoEmptyB: "아래에서 무료 진단이나 AI 인용 시험을 바로 실행할 수 있습니다.",
@@ -1707,6 +1711,9 @@
       actReqNote: "Only requests filed with your email appear here. Approval and detailed progress continue in the client portal.",
       actReqEmptyT: "No requests yet",
       actReqEmptyB: "Anything you ask on aidodo.kr, b2b, cloud, bpo, pro, kamf or geo collects here.",
+      actGoAllReq: "All requests →",
+      actReqActiveEmptyT: "Nothing in progress",
+      actReqActiveEmptyB: "Past requests are listed under My space › Requests below.",
       actCountN: "{n}",
       actGeoEmptyT: "No GEO audit is linked to this account yet",
       actGeoEmptyB: "Run a free audit or an AI citation test below.",
@@ -2621,11 +2628,14 @@
     const rows = $("#actReqRows");
     if (!rows) return;
     if (!items.length) { rows.innerHTML = emptyBox("actReqEmptyT", "actReqEmptyB"); return; }
-    rows.innerHTML = items.slice(0, 5).map((q) => {
+    // 전체 목록은 아래 '내 공간 > 접수 내역'에 그대로 있다 — 여기서는 진행 중인 것만 짚는다.
+    const activeItems = items.filter((q) => ["new", "screening", "quoted"].indexOf(q.status) > -1);
+    if (!activeItems.length) { rows.innerHTML = emptyBox("actReqActiveEmptyT", "actReqActiveEmptyB"); return; }
+    rows.innerHTML = activeItems.slice(0, 5).map((q) => {
       const platform = q.platform || "aidodo";
       const title = q.vertical || q.category || q.market || "—";
       const meta = [fmtDate(q.received_at), q.company].filter(Boolean).map(esc).join(" · ");
-      return `<div class="row">
+      return `<div class="row" data-inq="${esc(q.id || "")}">
         <span class="badge b-${esc(platform)}">${esc(PLATFORM_LABEL[platform] || platform)}</span>
         <div class="row-main"><div class="row-t">${esc(title)}</div><div class="row-m">${meta}</div></div>
         <span class="status s-${esc(q.status || "new")}">${esc(t(STATUS_KEY[q.status] || "statusNew"))}</span>

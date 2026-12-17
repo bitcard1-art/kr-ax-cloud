@@ -31,8 +31,9 @@ INQ = {
         {"id": "1", "received_at": "2026-12-17T09:21:00Z", "status": "new", "platform": "aidodo", "vertical": "Export Compliance", "company": "VietTech"},
         {"id": "2", "received_at": "2026-12-16T08:07:00Z", "status": "screening", "platform": "cloud", "vertical": "AX 진단", "company": "KRSYS"},
         {"id": "3", "received_at": "2026-12-15T07:42:00Z", "status": "quoted", "platform": "aidodo", "vertical": "K-Beauty", "company": "VietTech"},
+        {"id": "4", "received_at": "2026-12-14T07:42:00Z", "status": "closed", "platform": "aidodo", "vertical": "지난 건", "company": "VietTech"},
     ],
-    "summary": {"inquiries_total": 3, "by_status": {"new": 1, "screening": 1, "quoted": 1}, "by_platform": {"aidodo": 2, "cloud": 1}},
+    "summary": {"inquiries_total": 4, "by_status": {"new": 1, "screening": 1, "quoted": 1, "closed": 1}, "by_platform": {"aidodo": 3, "cloud": 1}},
 }
 TOKENS = {
     "ok": True, "api": "1.0.0", "count": 2,
@@ -142,14 +143,15 @@ def main():
             check(f"{tag}: 내 활동 패널 표시", page.locator("#actPanel").is_visible())
             check(f"{tag}: 지표 5개", page.locator(".act-panel .stat").count() >= 5,
                   str(page.locator(".act-panel .stat").count()))
-            check(f"{tag}: 접수 지표 3", page.locator("#actMInq").inner_text().strip() == "3")
+            check(f"{tag}: 접수 지표 4", page.locator("#actMInq").inner_text().strip() == "4")
             check(f"{tag}: 진행 중 지표 3", page.locator("#actMActive").inner_text().strip() == "3")
             check(f"{tag}: 위임 키 지표 2", page.locator("#actMKeys").inner_text().strip() == "2")
             check(f"{tag}: 쇼케이스 기록 지표 2", page.locator("#actMNotes").inner_text().strip() == "2")
 
             # ① 신청·진행
             rows = page.locator("#actReqRows .row").count()
-            check(f"{tag}: 신청 행 3", rows == 3, str(rows))
+            check(f"{tag}: 진행 중 3행(종료 1건 제외)", rows == 3, str(rows))
+            check(f"{tag}: 종료 건은 여기 없음", page.locator("#actReqRows .row", has_text="지난 건").count() == 0)
 
             # ② GEO — 바로가기 카드(서버 호출 없음)
             page.click('.act-tabs button[data-act="geo"]')
