@@ -390,6 +390,22 @@
     .wgrid{grid-template-columns:1fr;gap:12px}
     .wallet-head{align-items:flex-start}
   }
+  /* ── 내 활동 한눈에 — 5대 대시보드 ───────────────── */
+  .act-panel{margin:0 0 20px}
+  .act-panel .stat-cards{padding-bottom:8px}
+  .act-tabs{margin:12px 16px 0}
+  .act-sec{padding:2px 0 4px}
+  .act-sec[hidden]{display:none}
+  .act-sec .space-bar{padding:11px 16px 7px}
+  .act-sec .space-bar strong{font-size:13px;letter-spacing:-.01em}
+  .act-link{font-size:12px;font-weight:750;color:var(--accent);white-space:nowrap}
+  .act-link:hover{text-decoration:none;color:#255fd6}
+  .act-linkgrid{padding:6px 16px 10px}
+  .act-keyrow{align-items:center}
+  .act-jti{font-family:var(--mono);font-size:11.5px;color:#41506b}
+  .act-revoke{flex:none;border:1px solid #f3cfcb;background:#fff;color:var(--danger);border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700}
+  .act-revoke:hover{background:var(--danger-soft)}
+  .act-revoke:disabled{opacity:.55;cursor:not-allowed}
   @media (max-width:560px){
     .top-inner{padding:0 14px;height:56px}
     .brand-name small{display:none}
@@ -549,6 +565,95 @@
 
     <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
+
+    <!-- 내 활동 한눈에 — 5대 대시보드 (모두 실 API · 섹션별 독립 로딩) -->
+    <div class="panel act-panel" id="actPanel" hidden>
+      <div class="panel-head">
+        <h3 data-i18n="actTitle">내 활동 한눈에</h3>
+        <span class="spacer"></span>
+        <span class="tiny muted" id="actUpdated"></span>
+        <button class="btn btn-ghost btn-sm" id="actRefresh" type="button" data-i18n="refresh">새로고침</button>
+      </div>
+
+      <div class="stat-cards five">
+        <div class="stat"><em data-i18n="actMInq">내 접수</em><b id="actMInq">—</b><small data-i18n="actMInqUnit">건</small></div>
+        <div class="stat"><em data-i18n="actMActive">진행 중</em><b id="actMActive">—</b><small data-i18n="actMActiveUnit">검토·견적</small></div>
+        <div class="stat"><em data-i18n="actMKeys">위임 키</em><b id="actMKeys">—</b><small data-i18n="actMKeysUnit">사용 중</small></div>
+        <div class="stat"><em data-i18n="actMNotes">쇼케이스 기록</em><b id="actMNotes">—</b><small data-i18n="actMNotesUnit">일기·기록</small></div>
+        <div class="stat"><em data-i18n="actMPayable">정산 예정</em><b id="actMPayable">—</b><small data-i18n="actMPayableUnit">지급 대기·보류</small></div>
+      </div>
+
+      <div class="space-tabs act-tabs" role="tablist" aria-label="내 활동">
+        <button type="button" role="tab" data-act="requests" aria-selected="true" class="on" data-i18n="actTabRequests">신청·진행</button>
+        <button type="button" role="tab" data-act="geo" aria-selected="false" data-i18n="actTabGeo">GEO 진단</button>
+        <button type="button" role="tab" data-act="delegation" aria-selected="false" data-i18n="actTabDelegation">피클 위임</button>
+        <button type="button" role="tab" data-act="records" aria-selected="false" data-i18n="actTabRecords">예약·상담·일기</button>
+        <button type="button" role="tab" data-act="settle" aria-selected="false" data-i18n="actTabSettle">정산·세금계산서</button>
+      </div>
+
+      <!-- ① 내 신청·진행 현황 -->
+      <div class="act-sec" data-act-panel="requests">
+        <div class="space-bar">
+          <div class="chips" id="actReqChips"></div>
+          <span class="spacer"></span>
+          <a class="act-link" href="https://cloud.aidodo.kr/portal/" data-i18n="actGoPortal">고객사 포털 →</a>
+        </div>
+        <div class="rows" id="actReqRows" data-act-owner="requests"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
+        <p class="space-note" data-i18n="actReqNote">내 이메일로 접수된 내역만 보입니다. 승인·상세 진행은 고객사 포털에서 이어집니다.</p>
+      </div>
+
+      <!-- ② 내 GEO 진단·인용 이력 -->
+      <div class="act-sec" data-act-panel="geo" hidden>
+        <div class="rows" id="actGeoRows"></div>
+        <div class="links act-linkgrid">
+          <a class="link-card" href="https://geo.aidodo.kr/#diagnose"><span class="ico">G</span><span data-i18n="actGeoAudit">무료 GEO 진단<small>geo.aidodo.kr</small></span></a>
+          <a class="link-card" href="https://geo.aidodo.kr/#visibility"><span class="ico">AI</span><span data-i18n="actGeoVis">AI 인용 시험<small>ChatGPT·Gemini·Perplexity</small></span></a>
+        </div>
+        <p class="space-note" data-i18n="actGeoNote">진단은 로그인 없이도 실행되어 결과가 이 계정에 자동 저장되지는 않습니다. 도메인별 진단·인용 결과는 geo.aidodo.kr에서 바로 확인하세요.</p>
+      </div>
+
+      <!-- ③ 내 피클 위임 키 & 실행 로그 -->
+      <div class="act-sec" data-act-panel="delegation" hidden>
+        <div class="space-bar"><strong data-i18n="actKeys">내 위임 키</strong><span class="spacer"></span><span class="tiny muted" id="actKeyCount"></span></div>
+        <div class="rows" id="actKeyRows" data-act-owner="delegation"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
+        <div class="space-bar"><strong data-i18n="actActions">최근 AI 비서 실행 로그</strong><span class="spacer"></span><span class="tiny muted" id="actActionCount"></span></div>
+        <div class="rows" id="actActionRows" data-act-owner="delegation"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
+        <p class="space-note" data-i18n="actDelegNote">토큰 원문(dt_)은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.</p>
+      </div>
+
+      <!-- ④ 내 예약·상담·일기 -->
+      <div class="act-sec" data-act-panel="records" hidden>
+        <div class="space-bar">
+          <strong data-i18n="actNotes">쇼케이스 기록</strong>
+          <span class="spacer"></span>
+          <a class="act-link" href="https://showcase.aidodo.kr/#memo" data-i18n="actGoShowcase">쇼케이스 →</a>
+        </div>
+        <div class="rows" id="actNoteRows" data-act-owner="records"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
+        <div class="links act-linkgrid">
+          <a class="link-card" href="https://kamf.aidodo.kr/?mode=owner"><span class="ico">K</span><span data-i18n="actKamf">KAMF 매장·예약<small>사장님 관리 화면</small></span></a>
+          <a class="link-card" href="https://pro.aidodo.kr/"><span class="ico">P</span><span data-i18n="actPro">PRO 상담<small>내 상담·일정</small></span></a>
+        </div>
+        <p class="space-note" data-i18n="actRecNote">예약·상담은 각 서비스의 내 화면에 있습니다. 여기서는 쇼케이스에 남긴 기록만 모아 보여 드립니다.</p>
+      </div>
+
+      <!-- ⑤ 정산·세금계산서 -->
+      <div class="act-sec" data-act-panel="settle" hidden>
+        <div class="stat-cards">
+          <div class="stat"><em data-i18n="actGross">수익 · 공급가액</em><b id="actGross">—</b><small data-i18n="actGrossUnit">원</small></div>
+          <div class="stat"><em data-i18n="actPayable">정산 예정</em><b id="actPayable">—</b><small data-i18n="actPayableUnit">지급 대기·보류</small></div>
+          <div class="stat"><em data-i18n="actPaid">지급 완료</em><b id="actPaid">—</b><small data-i18n="actPaidUnit">이체 확정</small></div>
+        </div>
+        <div id="actReady" hidden></div>
+        <div class="space-bar">
+          <strong data-i18n="actInvoices">인보이스</strong>
+          <span class="spacer"></span>
+          <span class="tiny muted" id="actInvCount"></span>
+          <a class="act-link" href="?tab=invoices" data-i18n="actGoInvoices">전체 →</a>
+        </div>
+        <div class="rows" id="actInvRows" data-act-owner="settle"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
+        <p class="space-note" data-i18n="actSettleNote">금액은 통합 회원 정산 원장의 실제 값입니다. 계좌·세무 정보를 넣으면 정산 준비 상태도 함께 바뀝니다.</p>
+      </div>
+    </div>
 
     <!-- 내 역할 (6역할 + 관리자) — 역할 전환·추가 -->
     <div id="rolePanel" class="panel role-panel" hidden>
@@ -855,6 +960,18 @@
     <div class="role-pick" id="rolePickList" role="radiogroup" aria-label="들어갈 역할"></div>
     <div class="modal-foot">
       <button type="button" class="btn btn-ghost btn-sm" id="rolePickStay" data-i18n="rolePickStay">이 화면에 머무르기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 위임 키 폐기 확인 — ③ 피클 위임 카드의 [폐기] -->
+<div id="revokeModal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="revokeTitle">
+  <div class="modal">
+    <h2 id="revokeTitle" data-i18n="actRevokeTitle">이 위임 키를 폐기할까요?</h2>
+    <p class="lead" id="revokeBody"></p>
+    <div class="modal-foot" style="gap:8px">
+      <button type="button" class="btn btn-ghost btn-sm" id="revokeCancel" data-i18n="cancel">취소</button>
+      <button type="button" class="btn btn-primary btn-sm" id="revokeConfirm" data-i18n="actRevokeDo">폐기</button>
     </div>
   </div>
 </div>
@@ -1206,7 +1323,90 @@
       sessEmptyB: "로그인하면 기기별 세션이 여기에 쌓입니다.",
       sessionsNote: "통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.",
       delAccountNote: "계정을 더 쓰지 않으시면 <a href=\"/account/delete/\">계정 삭제 요청</a>에서 접수할 수 있습니다. 삭제되는 정보와 남겨야 하는 정보, 처리 기간을 그 페이지에서 안내합니다.",
-    
+
+      /* ── 내 활동 한눈에 (5대 대시보드) ── */
+      actTitle: "내 활동 한눈에",
+      actTabRequests: "신청·진행",
+      actTabGeo: "GEO 진단",
+      actTabDelegation: "피클 위임",
+      actTabRecords: "예약·상담·일기",
+      actTabSettle: "정산·세금계산서",
+      actMInq: "내 접수",
+      actMInqUnit: "건",
+      actMActive: "진행 중",
+      actMActiveUnit: "검토·견적",
+      actMKeys: "위임 키",
+      actMKeysUnit: "사용 중",
+      actMNotes: "쇼케이스 기록",
+      actMNotesUnit: "일기·기록",
+      actMPayable: "정산 예정",
+      actMPayableUnit: "지급 대기·보류",
+      actGoPortal: "고객사 포털 →",
+      actReqNote: "내 이메일로 접수된 내역만 보입니다. 승인·상세 진행은 고객사 포털에서 이어집니다.",
+      actReqEmptyT: "아직 접수한 문의가 없습니다",
+      actReqEmptyB: "aidodo.kr·b2b·cloud·bpo·pro·kamf·geo에서 문의하면 이곳에 모입니다.",
+      actCountN: "{n}건",
+      actGeoEmptyT: "연결된 GEO 진단 기록이 아직 없습니다",
+      actGeoEmptyB: "아래에서 무료 진단이나 AI 인용 시험을 바로 실행할 수 있습니다.",
+      actGeoAudit: "무료 GEO 진단<small>geo.aidodo.kr</small>",
+      actGeoVis: "AI 인용 시험<small>ChatGPT·Gemini·Perplexity</small>",
+      actGeoNote: "진단은 로그인 없이도 실행되어 결과가 이 계정에 자동 저장되지는 않습니다. 도메인별 진단·인용 결과는 geo.aidodo.kr에서 바로 확인하세요.",
+      actKeys: "내 위임 키",
+      actActions: "최근 AI 비서 실행 로그",
+      actKeysEmptyT: "발급한 위임 키가 없습니다",
+      actKeysEmptyB: "피클 연동에서 1분이면 발급합니다 — cloud.aidodo.kr/#pickle",
+      actActionsEmptyT: "아직 실행 기록이 없습니다",
+      actActionsEmptyB: "내 AI 비서가 위임 범위 안에서 실행하면 이곳에 남습니다.",
+      actDelegNote: "토큰 원문(dt_)은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.",
+      actRevoke: "폐기",
+      actShowAll: "전체 보기",
+      actShowLess: "접기",
+      actRevokeTitle: "이 위임 키를 폐기할까요?",
+      actRevokeLead: "{id} — 폐기하면 이 키로는 더 이상 실행할 수 없습니다.",
+      actRevokeDo: "폐기",
+      actRevoked: "위임 키를 폐기했습니다.",
+      actRevokeFail: "폐기하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      actNoExpiry: "만료 없음",
+      actExpires: "{at} 만료",
+      actUsesN: "{n}회 사용",
+      actKeyActive: "사용 중",
+      actKeyRevoked: "폐기됨",
+      actKeyExpired: "만료",
+      actKeyExhausted: "횟수 소진",
+      actNotes: "쇼케이스 기록",
+      actGoShowcase: "쇼케이스 →",
+      actNotesEmptyT: "아직 쇼케이스 기록이 없습니다",
+      actNotesEmptyB: "showcase.aidodo.kr #memo에 남긴 일기·기록이 여기 모입니다.",
+      actKamf: "KAMF 매장·예약<small>사장님 관리 화면</small>",
+      actPro: "PRO 상담<small>내 상담·일정</small>",
+      actRecNote: "예약·상담은 각 서비스의 내 화면에 있습니다. 여기서는 쇼케이스에 남긴 기록만 모아 보여 드립니다.",
+      actGross: "수익 · 공급가액",
+      actGrossUnit: "원",
+      actPayable: "정산 예정",
+      actPayableUnit: "지급 대기·보류",
+      actPaid: "지급 완료",
+      actPaidUnit: "이체 확정",
+      actInvoices: "인보이스",
+      actGoInvoices: "전체 →",
+      actInvEmptyT: "아직 수익·인보이스 내역이 없습니다",
+      actInvEmptyB: "상담·이용 과금이 발생하면 이곳에 쌓입니다.",
+      actSettleNote: "금액은 통합 회원 정산 원장의 실제 값입니다. 계좌·세무 정보를 넣으면 정산 준비 상태도 함께 바뀝니다.",
+      actGoAccount: "정산 계좌 등록",
+      actGoTax: "세무 정보 입력",
+      actFail: "지금 불러오지 못했습니다",
+      actRetry: "다시 시도",
+      actKindShowcase: "쇼케이스 기록",
+      actKindKamf: "KAMF 예약",
+      actKindB2b: "B2B 견적",
+      actKindBpo: "BPO 업무",
+      actStExecuted: "실행",
+      actStQueued: "접수",
+      actStAwait: "승인 대기",
+      actStConsent: "매장 동의 대기",
+      actStApproved: "승인",
+      actStDeclined: "거절",
+      actStExpired: "만료",
+
       bizName: "주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",
       bizReg: "사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",
       bizAddr: "경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",
@@ -1485,7 +1685,90 @@
       sessEmptyB: "Sessions appear here per device once you sign in.",
       sessionsNote: "Single sign-on sessions last 30 days. If a device looks unfamiliar, change your password, sign out here and sign in again.",
       delAccountNote: "If you no longer use the account, you can request deletion at <a href=\"/account/delete/\">Account deletion</a>. That page explains what is deleted, what must be kept and how long it takes.",
-    
+
+      /* ── At a glance (five dashboards) ── */
+      actTitle: "My activity at a glance",
+      actTabRequests: "Requests",
+      actTabGeo: "GEO audit",
+      actTabDelegation: "Pickle delegation",
+      actTabRecords: "Bookings & notes",
+      actTabSettle: "Payouts & tax",
+      actMInq: "My requests",
+      actMInqUnit: "total",
+      actMActive: "In progress",
+      actMActiveUnit: "review · quoted",
+      actMKeys: "Delegation keys",
+      actMKeysUnit: "active",
+      actMNotes: "Showcase notes",
+      actMNotesUnit: "diary",
+      actMPayable: "Payout due",
+      actMPayableUnit: "pending · hold",
+      actGoPortal: "Client portal →",
+      actReqNote: "Only requests filed with your email appear here. Approval and detailed progress continue in the client portal.",
+      actReqEmptyT: "No requests yet",
+      actReqEmptyB: "Anything you ask on aidodo.kr, b2b, cloud, bpo, pro, kamf or geo collects here.",
+      actCountN: "{n}",
+      actGeoEmptyT: "No GEO audit is linked to this account yet",
+      actGeoEmptyB: "Run a free audit or an AI citation test below.",
+      actGeoAudit: "Free GEO audit<small>geo.aidodo.kr</small>",
+      actGeoVis: "AI citation test<small>ChatGPT · Gemini · Perplexity</small>",
+      actGeoNote: "Audits run without signing in, so results are not stored on this account automatically. Check a domain's audit and citation results at geo.aidodo.kr.",
+      actKeys: "My delegation keys",
+      actActions: "Recent assistant actions",
+      actKeysEmptyT: "No delegation key yet",
+      actKeysEmptyB: "Issue one in a minute at cloud.aidodo.kr/#pickle",
+      actActionsEmptyT: "No action recorded yet",
+      actActionsEmptyB: "Actions your assistant runs inside the delegation scope appear here.",
+      actDelegNote: "The token itself (dt_) is shown once at issue. Revoking stops it immediately; payment, contracts and confirmation stay with a person.",
+      actRevoke: "Revoke",
+      actShowAll: "Show all",
+      actShowLess: "Show less",
+      actRevokeTitle: "Revoke this delegation key?",
+      actRevokeLead: "{id} — after revoking, this key can no longer run anything.",
+      actRevokeDo: "Revoke",
+      actRevoked: "Delegation key revoked.",
+      actRevokeFail: "Could not revoke it. Please try again shortly.",
+      actNoExpiry: "No expiry",
+      actExpires: "expires {at}",
+      actUsesN: "used {n}×",
+      actKeyActive: "Active",
+      actKeyRevoked: "Revoked",
+      actKeyExpired: "Expired",
+      actKeyExhausted: "Used up",
+      actNotes: "Showcase notes",
+      actGoShowcase: "Showcase →",
+      actNotesEmptyT: "No showcase note yet",
+      actNotesEmptyB: "Diary entries and notes you keep in showcase.aidodo.kr #memo appear here.",
+      actKamf: "KAMF store & bookings<small>owner console</small>",
+      actPro: "PRO consultations<small>my consultations</small>",
+      actRecNote: "Bookings and consultations live in each service. Only the notes you kept in Showcase are collected here.",
+      actGross: "Revenue · net of tax",
+      actGrossUnit: "KRW",
+      actPayable: "Payout due",
+      actPayableUnit: "pending · hold",
+      actPaid: "Paid out",
+      actPaidUnit: "transfer settled",
+      actInvoices: "Invoices",
+      actGoInvoices: "All →",
+      actInvEmptyT: "No revenue or invoice yet",
+      actInvEmptyB: "Charges for consultations and usage collect here once they occur.",
+      actSettleNote: "Amounts are the real values in the unified member settlement ledger. Adding an account and tax profile also updates payout readiness.",
+      actGoAccount: "Add payout account",
+      actGoTax: "Add tax details",
+      actFail: "Could not load this right now",
+      actRetry: "Try again",
+      actKindShowcase: "Showcase note",
+      actKindKamf: "KAMF booking",
+      actKindB2b: "B2B quote",
+      actKindBpo: "BPO task",
+      actStExecuted: "Executed",
+      actStQueued: "Received",
+      actStAwait: "Awaiting approval",
+      actStConsent: "Store consent",
+      actStApproved: "Approved",
+      actStDeclined: "Declined",
+      actStExpired: "Expired",
+
   bizName: "KRSYS Inc. · CEO Youngdo Lee",
   bizReg: "Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호",
   bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)",
@@ -2237,6 +2520,350 @@
     </div>`).join("");
   }
 
+
+  /* ══════════════ 내 활동 한눈에 — 5대 대시보드 ══════════════
+     탭마다 자기 API 만 부르고 자기 자리만 다시 그린다 — 느린 API 하나가 화면 전체를 막지 않는다.
+       ① 신청·진행     GET /v1/account/inquiries
+       ② GEO 진단      회원별 이력 API 없음 → 서비스 바로가기(수치를 지어내지 않는다)
+       ③ 피클 위임     GET /v1/delegation/tokens · GET /v1/delegation/actions(내 실행만) · POST /v1/delegation/tokens/:jti/revoke
+       ④ 예약·상담·일기 GET /v1/showcase/sync(내 기록) + KAMF·PRO 바로가기
+       ⑤ 정산·세금계산서 GET /v1/account/earnings · GET /v1/account/invoices */
+  const ACT_TABS = ["requests", "geo", "delegation", "records", "settle"];
+  const act = { tab: "requests", busy: {}, loaded: {}, data: {}, showAllKeys: false, pendingJti: "" };
+  const ACT_KIND = { showcase_memo: { key: "actKindShowcase", cls: "b-showcase" }, kamf_book: { key: "actKindKamf", cls: "b-kamf" }, b2b_rfq: { key: "actKindB2b", cls: "b-b2b" }, bpo_task: { key: "actKindBpo", cls: "b-bpo" } };
+  const ACT_STATUS = { executed: "actStExecuted", queued: "actStQueued", awaiting_approval: "actStAwait", waiting_consent: "actStConsent", approved: "actStApproved", declined: "actStDeclined", expired: "actStExpired" };
+  const ACT_KEY_STATUS = { active: { key: "actKeyActive", cls: "paid" }, revoked: { key: "actKeyRevoked", cls: "void" }, expired: { key: "actKeyExpired", cls: "hold" }, exhausted: { key: "actKeyExhausted", cls: "void" } };
+
+  function actSet(sel, value) {
+    const el = $(sel);
+    if (el) el.textContent = value;
+  }
+  function actCount(n) { return t("actCountN", { n: n }); }
+
+  function actTabFromUrl() {
+    let raw = "";
+    try { raw = String(new URLSearchParams(location.search).get("act") || "").toLowerCase(); } catch (e) { raw = ""; }
+    return ACT_TABS.indexOf(raw) > -1 ? raw : "";
+  }
+
+  function setAct(tab, opts) {
+    opts = opts || {};
+    if (ACT_TABS.indexOf(tab) < 0) tab = "requests";
+    act.tab = tab;
+    $$(".act-tabs button").forEach((b) => {
+      const on = b.dataset.act === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    $$("[data-act-panel]").forEach((p) => { p.hidden = p.getAttribute("data-act-panel") !== tab; });
+    if (!opts.silent) actLoad(tab);
+  }
+
+  // 401 은 화면을 로그인으로 되돌린다(다른 카드의 실패로 사람을 내쫓지 않도록 한 번만).
+  function actAuthErr(err) {
+    if (err && (err.status === 401 || err.code === "no_session")) {
+      clearSession();
+      showAuth("login");
+      return true;
+    }
+    return false;
+  }
+  function actFailInto(sel, err) {
+    const box = $(sel);
+    if (!box) return;
+    const detail = err && err.status === 503 ? t("spaceUnavailable") : t("actFail");
+    const tab = box.getAttribute("data-act-owner") || "";
+    box.innerHTML = `<div class="empty"><div class="big" aria-hidden="true">!</div>${esc(detail)}` +
+      (tab ? `<div style="margin-top:9px"><button type="button" class="btn btn-ghost btn-sm" data-act-retry="${esc(tab)}">${esc(t("actRetry"))}</button></div>` : "") +
+      `</div>`;
+  }
+
+  async function actLoad(tab, force) {
+    if (!state.me) return;
+    if (ACT_TABS.indexOf(tab) < 0) return;
+    if (act.busy[tab]) return;
+    if (!force && act.loaded[tab]) return;
+    if (tab === "geo") { act.loaded[tab] = true; return; } // ② 서버 호출 없음 — 바로가기 카드
+    act.busy[tab] = true;
+    try {
+      if (tab === "requests") await actRequests();
+      else if (tab === "delegation") await actDelegation();
+      else if (tab === "records") await actRecords();
+      else if (tab === "settle") await actSettle();
+      act.loaded[tab] = true;
+    } catch (err) {
+      if (actAuthErr(err)) return;
+      actFailInto({ requests: "#actReqRows", delegation: "#actKeyRows", records: "#actNoteRows", settle: "#actInvRows" }[tab], err);
+    } finally {
+      act.busy[tab] = false;
+      actSet("#actUpdated", fmtDate(new Date().toISOString()));
+    }
+  }
+
+  /* ── ① 내 신청·진행 현황 ── */
+  async function actRequests() {
+    const data = await apiFetch("/v1/account/inquiries");
+    act.data.requests = data;
+    renderActRequests();
+  }
+  function renderActRequests() {
+    const data = act.data.requests;
+    if (!data) { actSet("#actMInq", "—"); return; }
+    const items = Array.isArray(data.inquiries) ? data.inquiries : [];
+    const by = (data.summary && data.summary.by_status) || {};
+    const active = ["new", "screening", "quoted"].reduce((n, k) => n + (Number(by[k]) || 0), 0);
+    actSet("#actMInq", String(items.length));
+    actSet("#actMActive", String(active));
+    const chips = [`<span class="chip">${esc(t("all"))} <b>${items.length}</b></span>`];
+    if (active) chips.push(`<span class="chip">${esc(t("actMActive"))} <b>${active}</b></span>`);
+    const chipBox = $("#actReqChips");
+    if (chipBox) chipBox.innerHTML = chips.join("");
+    const rows = $("#actReqRows");
+    if (!rows) return;
+    if (!items.length) { rows.innerHTML = emptyBox("actReqEmptyT", "actReqEmptyB"); return; }
+    rows.innerHTML = items.slice(0, 5).map((q) => {
+      const platform = q.platform || "aidodo";
+      const title = q.vertical || q.category || q.market || "—";
+      const meta = [fmtDate(q.received_at), q.company].filter(Boolean).map(esc).join(" · ");
+      return `<div class="row">
+        <span class="badge b-${esc(platform)}">${esc(PLATFORM_LABEL[platform] || platform)}</span>
+        <div class="row-main"><div class="row-t">${esc(title)}</div><div class="row-m">${meta}</div></div>
+        <span class="status s-${esc(q.status || "new")}">${esc(t(STATUS_KEY[q.status] || "statusNew"))}</span>
+      </div>`;
+    }).join("");
+  }
+
+  /* ── ③ 내 피클 위임 키 & 실행 로그 ── */
+  async function actDelegation() {
+    const [tRes, aRes] = await Promise.allSettled([
+      apiFetch("/v1/delegation/tokens"),
+      apiFetch("/v1/delegation/actions?limit=20"),
+    ]);
+    if (tRes.status === "fulfilled") { act.data.tokens = tRes.value; renderActKeys(); }
+    else if (!actAuthErr(tRes.reason)) actFailInto("#actKeyRows", tRes.reason);
+    if (aRes.status === "fulfilled") { act.data.actions = aRes.value; renderActActions(); }
+    else if (!actAuthErr(aRes.reason)) actFailInto("#actActionRows", aRes.reason);
+  }
+  function renderActKeys() {
+    const data = act.data.tokens;
+    if (!data) return;
+    const grants = Array.isArray(data.grants) ? data.grants.slice() : [];
+    const live = grants.filter((g) => g.status === "active").length;
+    actSet("#actMKeys", String(live));
+    actSet("#actKeyCount", grants.length ? actCount(grants.length) : "");
+    const rows = $("#actKeyRows");
+    if (!rows) return;
+    if (!grants.length) { rows.innerHTML = emptyBox("actKeysEmptyT", "actKeysEmptyB"); return; }
+    const list = act.showAllKeys ? grants : grants.slice(0, 4);
+    rows.innerHTML = list.map((g) => {
+      const st = ACT_KEY_STATUS[g.status] || ACT_KEY_STATUS.active;
+      const agent = (g.agent && (g.agent.name || g.agent.id)) || "—";
+      const scopes = Array.isArray(g.scopes_plain_ko) && g.scopes_plain_ko.length ? g.scopes_plain_ko.join(" · ") : (g.scopes || []).join(", ");
+      const when = g.unlimited ? t("actNoExpiry") : t("actExpires", { at: fmtDay(g.expires_at) });
+      const uses = Number(g.max_uses) ? `${Number(g.uses) || 0}/${Number(g.max_uses)}` : (Number(g.uses) ? t("actUsesN", { n: g.uses }) : "");
+      const meta = [scopes, when, uses].filter(Boolean).map(esc).join(" · ");
+      const tail = String(g.jti_tail || g.jti || "").slice(-6);
+      return `<div class="row act-keyrow">
+        <span class="badge b-cloud">dt_</span>
+        <div class="row-main">
+          <div class="row-t">${esc(agent)} <span class="act-jti">…${esc(tail)}</span></div>
+          <div class="row-m">${meta}</div>
+        </div>
+        <span class="pstat ${st.cls}">${esc(t(st.key))}</span>
+        ${g.status === "active" ? `<button type="button" class="act-revoke" data-act-revoke="${esc(g.jti)}" data-act-label="…${esc(tail)}">${esc(t("actRevoke"))}</button>` : ""}
+      </div>`;
+    }).join("");
+    if (grants.length > 4) {
+      rows.insertAdjacentHTML("beforeend", `<div class="space-bar"><span class="spacer"></span><button type="button" class="btn btn-ghost btn-sm" data-act-keys-more="1">${esc(act.showAllKeys ? t("actShowLess") : t("actShowAll"))}</button></div>`);
+    }
+  }
+  function renderActActions() {
+    const data = act.data.actions;
+    if (!data) return;
+    const myId = String(state.me?.user?.id || "");
+    const list = (Array.isArray(data.actions) ? data.actions : []).filter((a) => a.member_id && String(a.member_id) === myId);
+    actSet("#actActionCount", list.length ? actCount(list.length) : "");
+    const rows = $("#actActionRows");
+    if (!rows) return;
+    if (!list.length) { rows.innerHTML = emptyBox("actActionsEmptyT", "actActionsEmptyB"); return; }
+    rows.innerHTML = list.slice(0, 5).map((a) => {
+      const kind = ACT_KIND[a.kind] || { key: "actKindBpo", cls: "b-bpo" };
+      const meta = [fmtDate(a.created_at), a.receipt_no, a.subject_ref].filter(Boolean).map(esc).join(" · ");
+      return `<div class="row">
+        <span class="badge ${kind.cls}">${esc(t(kind.key))}</span>
+        <div class="row-main"><div class="row-t">${esc(t(ACT_STATUS[a.status] || a.status))}</div><div class="row-m">${meta}</div></div>
+      </div>`;
+    }).join("");
+  }
+
+  /* ── ④ 내 예약·상담·일기 (쇼케이스 기록) ── */
+  async function actRecords() {
+    const data = await apiFetch("/v1/showcase/sync?limit=100");
+    act.data.records = data;
+    renderActRecords();
+  }
+  function renderActRecords() {
+    const data = act.data.records;
+    if (!data) return;
+    const entries = (Array.isArray(data.entries && data.entries.upserted) ? data.entries.upserted.slice() : [])
+      .sort((a, b) => String(b.ts || b.updatedAt || "").localeCompare(String(a.ts || a.updatedAt || "")));
+    actSet("#actMNotes", String(entries.length) + (data.hasMore ? "+" : ""));
+    const rows = $("#actNoteRows");
+    if (!rows) return;
+    if (!entries.length) { rows.innerHTML = emptyBox("actNotesEmptyT", "actNotesEmptyB"); return; }
+    rows.innerHTML = entries.slice(0, 4).map((e) => {
+      const text = String(e.text || "").replace(/\s+/g, " ").trim();
+      const title = text.length > 60 ? text.slice(0, 60) + "…" : (text || "—");
+      const meta = [e.day || fmtDay(e.ts), e.kind].filter(Boolean).map(esc).join(" · ");
+      return `<div class="row"><div class="row-main"><div class="row-t">${esc(title)}</div><div class="row-m">${meta}</div></div></div>`;
+    }).join("");
+  }
+
+  /* ── ⑤ 정산·세금계산서 ── */
+  async function actSettle() {
+    const [eRes, iRes] = await Promise.allSettled([
+      apiFetch("/v1/account/earnings"),
+      apiFetch("/v1/account/invoices"),
+    ]);
+    if (eRes.status === "fulfilled") act.data.earnings = eRes.value;
+    else if (!actAuthErr(eRes.reason)) actFailInto("#actInvRows", eRes.reason);
+    if (iRes.status === "fulfilled") act.data.invoices = iRes.value;
+    else actFailInto("#actInvRows", iRes.reason);
+    renderActSettle();
+  }
+  function renderActSettle() {
+    const earn = act.data.earnings;
+    if (earn && earn.summary) {
+      const s = earn.summary;
+      const payable = (Number(s.pending) || 0) + (Number(s.hold) || 0);
+      actSet("#actGross", money(s.gross));
+      actSet("#actPayable", money(payable));
+      actSet("#actPaid", money(s.paid));
+      actSet("#actMPayable", money(payable));
+      const ready = earn.readiness || {};
+      const notes = [];
+      // 받을 돈이 있을 때만 계좌·세무 준비를 재촉한다(0원 회원 화면은 비워 둔다).
+      const hasMoney = (Number(s.gross) || 0) > 0 || (Number(s.payable) || 0) > 0 || (Number(s.net) || 0) > 0;
+      if (hasMoney && ready.account && !ready.account.registered) {
+        notes.push(`<div class="pay-ready"><span>${esc(t("pyNoAccountT"))}</span><span class="spacer"></span><a href="?tab=settlement">${esc(t("actGoAccount"))} →</a></div>`);
+      }
+      if (hasMoney && ready.tax && !ready.tax.registered) {
+        notes.push(`<div class="pay-ready"><span>${esc(t("pyNoTaxT"))}</span><span class="spacer"></span><a href="?tab=tax">${esc(t("actGoTax"))} →</a></div>`);
+      }
+      const box = $("#actReady");
+      if (box) {
+        box.innerHTML = notes.join("");
+        box.hidden = notes.length === 0;
+      }
+    }
+    const inv = act.data.invoices;
+    if (!inv) return;
+    const list = Array.isArray(inv.invoices) ? inv.invoices : [];
+    actSet("#actInvCount", list.length ? actCount(list.length) : "");
+    const rows = $("#actInvRows");
+    if (!rows) return;
+    if (!list.length) { rows.innerHTML = emptyBox("actInvEmptyT", "actInvEmptyB"); return; }
+    rows.innerHTML = list.slice(0, 3).map((v) => {
+      const meta = [fmtDate(v.createdAt), v.status ? String(v.status) : ""].filter(Boolean).map(esc).join(" · ");
+      return `<div class="row">
+        <span class="badge b-${esc(v.platform || "aidodo")}">${esc(PLATFORM_LABEL[v.platform] || v.platform || "—")}</span>
+        <div class="row-main"><div class="row-m">${meta}</div></div>
+        <span class="row-amt">${esc(money(v.amount, v.currency))}</span>
+      </div>`;
+    }).join("");
+  }
+
+  // 언어 전환·새로고침 때 — 캐시된 값으로 라벨만 다시 그린다(재요청 없음).
+  function renderActivityAll() {
+    renderActRequests();
+    renderActKeys();
+    renderActActions();
+    renderActRecords();
+    renderActSettle();
+  }
+
+  function initActivity() {
+    const panel = $("#actPanel");
+    if (!panel) return;
+    panel.hidden = false;
+    const fromUrl = actTabFromUrl();
+    setAct(fromUrl || act.tab, { silent: true });
+    act.loaded = {};
+    // 네 섹션은 서로를 기다리지 않고 각자 뜬다.
+    ["requests", "delegation", "records", "settle"].forEach((tab) => { actLoad(tab); });
+  }
+
+  /* ── 위임 키 폐기 — 확인 모달 → POST revoke → 목록 갱신 ── */
+  function openActRevoke(jti, label) {
+    act.pendingJti = jti || "";
+    const body = $("#revokeBody");
+    if (body) body.textContent = t("actRevokeLead", { id: "dt_" + (label || "") });
+    const modal = $("#revokeModal");
+    if (modal) modal.hidden = false;
+    const btn = $("#revokeConfirm");
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
+  }
+  function closeActRevoke() {
+    const modal = $("#revokeModal");
+    if (modal) modal.hidden = true;
+    act.pendingJti = "";
+  }
+  async function confirmActRevoke() {
+    const jti = act.pendingJti;
+    if (!jti) return;
+    const btn = $("#revokeConfirm");
+    busy(btn, true, t("actRevokeDo"));
+    try {
+      await apiFetch(`/v1/delegation/tokens/${encodeURIComponent(jti)}/revoke`, {
+        method: "POST",
+        body: { reason: "member_revoked_on_account_page" },
+      });
+      closeActRevoke();
+      toast(t("actRevoked"));
+      await actLoad("delegation", true);
+    } catch (err) {
+      closeActRevoke();
+      toast(err && err.status === 401 ? t("errGeneric") : t("actRevokeFail"));
+    } finally {
+      busy(btn, false, t("actRevokeDo"));
+    }
+  }
+
+  $$(".act-tabs button").forEach((btn) => {
+    btn.addEventListener("click", () => setAct(btn.dataset.act));
+  });
+  const actPanelEl = $("#actPanel");
+  if (actPanelEl) {
+    actPanelEl.addEventListener("click", (ev) => {
+      const target = ev.target instanceof Element ? ev.target : ev.target?.parentElement;
+      if (!target) return;
+      const revoke = target.closest("[data-act-revoke]");
+      if (revoke) {
+        openActRevoke(revoke.getAttribute("data-act-revoke"), revoke.getAttribute("data-act-label"));
+        return;
+      }
+      const retry = target.closest("[data-act-retry]");
+      if (retry) { actLoad(retry.getAttribute("data-act-retry"), true); return; }
+      const more = target.closest("[data-act-keys-more]");
+      if (more) { act.showAllKeys = !act.showAllKeys; renderActKeys(); }
+    });
+  }
+  const actRefreshBtn = $("#actRefresh");
+  if (actRefreshBtn) {
+    actRefreshBtn.addEventListener("click", async () => {
+      busy(actRefreshBtn, true, t("refresh"));
+      act.loaded = {};
+      await Promise.all(["requests", "delegation", "records", "settle"].map((tab) => actLoad(tab, true)));
+      busy(actRefreshBtn, false, t("refresh"));
+    });
+  }
+  if ($("#revokeCancel")) $("#revokeCancel").addEventListener("click", closeActRevoke);
+  if ($("#revokeConfirm")) $("#revokeConfirm").addEventListener("click", confirmActRevoke);
+  document.addEventListener("keydown", (ev) => {
+    const modal = $("#revokeModal");
+    if (ev.key === "Escape" && modal && !modal.hidden) closeActRevoke();
+  });
+
   // ── 관리자(role=admin) 판별 · 전용 UI ──────────────────
   // 1차: /v1/account/me 의 user.app_metadata (API 가 내려 줄 때)
   // 2차: Supabase Auth GET /auth/v1/user 의 app_metadata — 관리자 역할의 실제 원본
@@ -2546,6 +3173,7 @@
     renderInquiries(me);
     renderRole();
     renderRolePanel();
+    renderActivityAll();
   }
 
   function renderInquiries(me) {
@@ -2597,6 +3225,7 @@
       state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
+      initActivity();
       const invAllWrap = $("#invAllWrap");
       if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
       setSpace(spaceTabFromUrl(), { force: true });
@@ -3060,7 +3689,14 @@
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
       space.loaded = {};
-      await loadSpace(space.tab, true);
+      act.loaded = {};
+      await Promise.all([
+        loadSpace(space.tab, true),
+        actLoad("requests", true),
+        actLoad("delegation", true),
+        actLoad("records", true),
+        actLoad("settle", true),
+      ]);
       toast(t("refresh"));
     } catch {
       toast(t("errGeneric"));
