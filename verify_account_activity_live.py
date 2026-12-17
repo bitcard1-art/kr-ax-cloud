@@ -142,6 +142,15 @@ def main():
                 check(f"{tag}: 콘솔/페이지 에러 0", len(errs) == 0, "; ".join(errs[:4]))
                 check(f"{tag}: 실패 요청 0", len(failed) == 0, "; ".join(failed[:3]))
 
+                # 위젯 딥링크 호환 — 계정 위젯의 '내 공간' 링크(?tab=…)가 그 탭을 연다
+                page.goto("https://cloud.aidodo.kr/account/?tab=invoices&stay=1", wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_selector("#actPanel:not([hidden])", timeout=45000)
+                page.wait_for_timeout(2500)
+                check(f"{tag}: 딥링크 ?tab=invoices", page.locator('[data-space-panel="invoices"]').is_visible())
+                page.goto(URL, wait_until="domcontentloaded", timeout=60000)
+                page.wait_for_selector("#actPanel:not([hidden])", timeout=45000)
+                page.wait_for_timeout(2500)
+
                 # 필수 스크린샷 — downloads/ : 새 대시보드가 화면에 꽉 차게(헤더 아래로 스크롤)
                 page.evaluate("document.getElementById('actPanel').scrollIntoView({block:'start'})")
                 page.wait_for_timeout(400)
