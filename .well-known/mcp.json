@@ -1,0 +1,85 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "AX Cloud — 기업용 AI 클라우드 SaaS (공용 서버 도도 · Dodo)",
+  "description": "AX Cloud (cloud.aidodo.kr) is KRSYS Inc.'s cloud AX SaaS for Korean and global SMEs — PANC engine, PPR approval line and TRACE audit log, with a dedicated tenant per customer. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services (target cloud: Starter, Pro, Enterprise, 4-week PoC), aidodo_get_requirements (target cloud), aidodo_submit_request (platform cloud) and aidodo_check_status. 29 tools in total. Submission is an inquiry — price and scope are confirmed by a human reply. Not a general-purpose AI chatbot.",
+  "description_ko": "cloud.aidodo.kr은 케이알시스의 중소기업용 클라우드 AX SaaS(AX Cloud)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request(target/platform: cloud)·aidodo_check_status로 도입 패키지 조회·문의 접수를 합니다. 전체 29개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.7.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://cloud.aidodo.kr/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+  "llmsTxt": "https://cloud.aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://cloud.aidodo.kr/llms-full.txt",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "site": {
+    "host": "cloud.aidodo.kr",
+    "role_ko": "AX Cloud — 기업용 AI 직원 · 승인선(PPR) SaaS. 도입 패키지 조회와 도입 문의 접수 창구.",
+    "role_en": "AX Cloud — enterprise AI workforce SaaS with an approval line (PPR); package lookup and introduction-inquiry intake."
+  },
+  "tools": {
+    "count": 29,
+    "countVerifiedAt": "2026-12-18",
+    "site_relevant": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status"
+    ],
+    "details": "https://aidodo.kr/ai-catalog.json"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status"
+    ],
+    "delegation_token_tools": []
+  },
+  "policies": {
+    "privacy": "https://cloud.aidodo.kr/privacy.html",
+    "terms": "https://cloud.aidodo.kr/terms.html",
+    "mainPrivacy": "https://aidodo.kr/privacy.html",
+    "mainTerms": "https://aidodo.kr/terms.html"
+  },
+  "positioning": {
+    "ko": "AIDODO는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 고객의 AI 비서와 매장·기업의 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층이며, 소비자용 범용 AI 어시스턴트가 아닙니다.",
+    "en": "AIDODO is not a general-purpose AI chatbot. It is a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms."
+  },
+  "instructions": "Read-only tools need no token unless noted. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes.",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo"
+  },
+  "updatedAt": "2026-12-18T00:00:00Z"
+}

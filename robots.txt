@@ -1,15 +1,51 @@
-# AX Cloud — KRSYS Inc.
-User-agent: *
-Allow: /
+# robots.txt — cloud.aidodo.kr (AX Cloud · KRSYS Inc.)
+# AI 검색·추천(GEO/AEO)을 위해 주요 검색·AI 크롤러에 공개 상품 소개 화면을 공개합니다.
+# AI용 요약: https://cloud.aidodo.kr/llms.txt · 전체: https://cloud.aidodo.kr/llms-full.txt
+# MCP: https://api.aidodo.kr/mcp · AI 카탈로그: https://aidodo.kr/ai-catalog.json · 발견 파일: https://cloud.aidodo.kr/.well-known/mcp.json
 
-# AI 크롤러 허용 (공개 상품 소개 페이지)
-User-agent: GPTBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
+# ── Google (Search, Gemini) ──
+User-agent: Googlebot
 User-agent: Google-Extended
 Allow: /
+
+# ── Meta (Meta AI, Facebook) ──
+User-agent: meta-externalagent
+User-agent: facebookexternalhit
+Allow: /
+
+# ── OpenAI (ChatGPT, Search) ──
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+Allow: /
+
+# ── Anthropic (Claude) ──
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+Allow: /
+
+# ── Perplexity ──
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# ── Microsoft (Copilot, Bing) ──
+User-agent: bingbot
+Allow: /
+
+# ── Apple (Siri, Spotlight, Apple Intelligence) ──
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# ── 네이버 (Yeti) ──
 User-agent: Yeti
+Allow: /
+
+# ── 그 밖의 크롤러 ──
+User-agent: *
 Allow: /
 
 Sitemap: https://cloud.aidodo.kr/sitemap.xml

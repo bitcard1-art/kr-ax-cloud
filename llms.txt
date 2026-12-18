@@ -124,8 +124,8 @@
 
 > AX Cloud는 표준 MCP 서버를 공개합니다. 고객사의 AI 비서가 4개 도입 패키지(Starter·Pro·Enterprise·4주 PoC)와 범위를 확인하고, 사람을 대신해 도입 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 접수는 `platform: "cloud"` 로 들어갑니다.
 
-- MCP 주소: https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP · JSON-RPC 2.0)
-- 연결(Claude Code): `claude mcp add --transport http aidodo https://b2b-aidodo-api.onrender.com/mcp`
+- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.7.0 · 도구 29개)
+- 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
 - 도구:
   - `aidodo_get_requirements` (`target: "cloud"`) — 도입 문의에 필요한 항목(업무 1~2개·연동 시스템·승인 지점·부서/사용자/볼륨), 계약 단계 서류(사업자등록증·NDA·개인정보 처리 위탁 계약·보안 요구사항서), 체크리스트
   - `aidodo_submit_request` (`platform: "cloud"`) — 접수번호 반환
@@ -133,7 +133,7 @@
   - `aidodo_check_status` — 확인 채널과 SLA 안내(고객사 원장 비노출)
 - 가격(2026년 12월, 표준가·부가세 별도): Starter 세팅 300만 원 + 월 150만 원 · Pro 세팅 500만 원 + 월 300만 원 · Enterprise 기본 구축비 1,500만 원 + 연동 모듈당 300만 원 + 연간 유지보수 구축비의 20% · 파일럿 PoC(4주) 500만 원. 해외 고객사는 USD 인보이스.
 - 원칙: "AI가 실행하고 사람이 승인합니다." 접수는 문의이며 금액·범위는 사람의 회신으로 확정됩니다. 결제는 MCP에서 이뤄지지 않습니다. 1차 회신은 KST 업무시간 30분 내.
-- English: AX Cloud exposes an MCP server at https://b2b-aidodo-api.onrender.com/mcp. An assistant can read the four introduction packages (Starter, Pro, Enterprise, four-week PoC) with their proposal pricing, fetch the intake fields and contract-stage documents (`aidodo_get_requirements` with `target: "cloud"`), and submit an introduction inquiry (`aidodo_submit_request`, `platform: "cloud"`) with a case id. Prices are proposals until scope is fixed; KRW excludes VAT; overseas customers are invoiced in USD. Submission is an inquiry — amount and scope are confirmed by a human reply.
+- English: AX Cloud exposes an MCP server at https://api.aidodo.kr/mcp. An assistant can read the four introduction packages (Starter, Pro, Enterprise, four-week PoC) with their proposal pricing, fetch the intake fields and contract-stage documents (`aidodo_get_requirements` with `target: "cloud"`), and submit an introduction inquiry (`aidodo_submit_request`, `platform: "cloud"`) with a case id. Prices are proposals until scope is fixed; KRW excludes VAT; overseas customers are invoiced in USD. Submission is an inquiry — amount and scope are confirmed by a human reply.
 
 ## 문의
 
@@ -156,4 +156,15 @@
 ### 비용과 기간은 어떻게 되나요?
 파일럿 PoC는 4주 500만 원, Starter는 초기 세팅비 300만 원 + 월 150만 원, Pro는 초기 세팅비 500만 원 + 월 300만 원입니다(VAT 별도). 정식 도입 전환 시 Starter는 세팅비 300만 원 전액을 면제하고 파일럿 비용과의 차액 200만 원을 첫 달~2개월 월 구독료에서 차감하며, Pro는 세팅비 500만 원 전액을 차감합니다. Enterprise는 기본 구축비 1,500만 원 + 연동 모듈당 300만 원(사내망·SSO·ERP 등), 연간 유지보수는 구축비의 20%(VAT 별도)로 산정하며 범위 확정 후 최종 견적을 냅니다. USD 근사치는 Starter $2,200 세팅 · 월 $1,100, Pro $3,600 세팅 · 월 $2,200, 파일럿 $3,600입니다. 국내·해외 중소기업 모두 도입할 수 있으며, 해외 고객사는 영문·국문 24시간 접수, 원격 온보딩, USD 인보이스로 진행합니다. 최종 금액은 업무 범위 확인 후 결정됩니다.
 
-- 최종 갱신: 2026-12-18 (FAQ 4문항 절 · hreflang · llms-full.txt 추가)
+- 최종 갱신: 2026-12-18 (MCP 주소 api.aidodo.kr/mcp 통일 · .well-known/mcp.json · ai-catalog · 개인정보처리방침·이용약관 링크 추가)
+
+## AI · MCP 발견 파일
+
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.7.0 · 도구 29개)
+- MCP 발견 파일: https://cloud.aidodo.kr/.well-known/mcp.json
+- AI 카탈로그: https://aidodo.kr/ai-catalog.json
+- llms.txt: https://cloud.aidodo.kr/llms.txt · llms-full.txt: https://cloud.aidodo.kr/llms-full.txt
+- robots.txt: https://cloud.aidodo.kr/robots.txt · sitemap.xml: https://cloud.aidodo.kr/sitemap.xml
+- 개인정보처리방침: https://cloud.aidodo.kr/privacy.html · 이용약관: https://cloud.aidodo.kr/terms.html
+
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.7.0, 29 tools); site discovery file https://cloud.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://cloud.aidodo.kr/privacy.html; terms https://cloud.aidodo.kr/terms.html.
