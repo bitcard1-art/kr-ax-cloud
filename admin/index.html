@@ -3707,11 +3707,11 @@
     ko: {
       boardTitle: "🗺️ AIDODO 전체 상황판",
       boardMeta: "갱신 {t} · 통합 DB · 발굴·보강·발송 · CS · 영업 한눈에",
-      a1Title: "통합 DB 자산", a1Stores: "전체 매장", a1Leads: "B2B 리드", a1Today: "오늘 신규", a1Btn: "통합 DB 보기",
-      a1Chip: "정적+실시간 · 중복 없음",
-      a1StoresSub: "{short} · Overture {ov}",
-      a1LeadsSub: "{short} · 이메일 {email}",
-      a1TodaySub: "매장 · B2B +{leads}",
+      a1Title: "통합 DB 자산", a1Stores: "전체 통합 DB", a1Leads: "실시간 적재(매장·B2B)", a1Today: "오늘 신규", a1Btn: "통합 DB 보기",
+      a1Chip: "전사 DB · 캄프·B2B·KOTRA·국내기업",
+      a1StoresSub: "정적 {st} + 실시간 {lv}",
+      a1LeadsSub: "캄프 {stores} · B2B {leads}",
+      a1TodaySub: "매장 +{stores} · B2B +{leads}",
       a2Title: "발굴 · 보강 · 발송", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
       a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미",
       a2Chip: "24시 파이프라인",
@@ -3734,11 +3734,11 @@
     en: {
       boardTitle: "🗺️ AIDODO Situation Board",
       boardMeta: "Updated {t} · DB · mining·enrich·outreach · CS · sales",
-      a1Title: "Integrated DB assets", a1Stores: "Total stores", a1Leads: "B2B leads", a1Today: "New today", a1Btn: "Open DB",
-      a1Chip: "static + live · deduped",
-      a1StoresSub: "{short} · Overture {ov}",
-      a1LeadsSub: "{short} · {email} emails",
-      a1TodaySub: "stores · B2B +{leads}",
+      a1Title: "Integrated DB assets", a1Stores: "Total integrated DB", a1Leads: "Live stores · B2B", a1Today: "New today", a1Btn: "Open DB",
+      a1Chip: "KAMF · B2B · KOTRA · KR firms",
+      a1StoresSub: "static {st} + live {lv}",
+      a1LeadsSub: "KAMF {stores} · B2B {leads}",
+      a1TodaySub: "stores +{stores} · B2B +{leads}",
       a2Title: "Mining · Enrich · Outreach", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
       a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi",
       a2Chip: "24h pipeline",
@@ -3806,24 +3806,27 @@
     $$("#ovBoard [data-ov]").forEach((el) => { el.textContent = ovl(el.getAttribute("data-ov")); });
     ovSet("ovbMeta", ovl("boardMeta", { t: liveClockText(new Date()) }));
 
-    // ① 통합 DB 자산 — /v1/db/stats (live) + /v1/admin/mining/daily-stats?days=14 (오늘 신규)
+    // ① 통합 DB 자산 — /v1/db/stats (전사 통합 + 실시간) + /v1/admin/mining/daily-stats?days=14 (오늘 신규)
     const dst = state.db.stats || {};
+    const dTotals = dst.totals || {};
     const dLive = dst.live || {};
     const dStores = dLive.stores || {};
     const dMined = dLive.mined || {};
     const daily = (state.mining.daily && state.mining.daily.summary) || {};
     const todayRow = daily.today_row || {};
-    const hasStores = dStores.total !== null && dStores.total !== undefined;
-    const hasMined = dMined.total !== null && dMined.total !== undefined;
+    const hasAll = dTotals.records_all !== null && dTotals.records_all !== undefined;
+    const hasLive = dLive.combined_total !== null && dLive.combined_total !== undefined;
     ovSet("ovbDbChip", ovl("a1Chip"));
-    ovSet("ovbDbStores", hasStores ? num(dStores.total) : "—");
-    ovSet("ovbDbStoresSub", hasStores ? ovl("a1StoresSub", { short: ovShort(dStores.total), ov: num(dStores.overture) }) : "—");
-    ovSet("ovbDbLeads", hasMined ? num(dMined.total) : "—");
-    ovSet("ovbDbLeadsSub", hasMined ? ovl("a1LeadsSub", { short: ovShort(dMined.total), email: num(dMined.with_email) }) : "—");
+    ovSet("ovbDbStores", hasAll ? num(dTotals.records_all) : "—");
+    ovSet("ovbDbStoresSub", hasAll ? ovl("a1StoresSub", { st: ovShort(dTotals.records), lv: ovShort(dTotals.live_records) }) : "—");
+    ovSet("ovbDbLeads", hasLive ? num(dLive.combined_total) : "—");
+    ovSet("ovbDbLeadsSub", hasLive ? ovl("a1LeadsSub", { stores: ovShort(dStores.total), leads: ovShort(dMined.total) }) : "—");
     const newStores = todayRow.new_stores;
     const newLeads = todayRow.new_leads !== undefined && todayRow.new_leads !== null ? todayRow.new_leads : dMined.today;
-    ovSet("ovbDbToday", newStores === undefined || newStores === null ? "—" : "+" + num(newStores));
-    ovSet("ovbDbTodaySub", newLeads === undefined || newLeads === null ? "—" : ovl("a1TodaySub", { leads: num(newLeads) }));
+    const hasTodayS = newStores !== undefined && newStores !== null;
+    const hasTodayL = newLeads !== undefined && newLeads !== null;
+    ovSet("ovbDbToday", (hasTodayS || hasTodayL) ? "+" + num((Number(newStores) || 0) + (Number(newLeads) || 0)) : "—");
+    ovSet("ovbDbTodaySub", (hasTodayS || hasTodayL) ? ovl("a1TodaySub", { stores: hasTodayS ? ovShort(newStores) : "—", leads: hasTodayL ? ovShort(newLeads) : "—" }) : "—");
 
     // ② 발굴 · 보강 · 발송 — /v1/public/stats agents + daily-stats 캐리 누적 + /v1/platform/outreach/status
     const pubAgents = (state.live.stats && state.live.stats.agents) || {};
