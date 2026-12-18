@@ -749,6 +749,45 @@
   .ot-src .box{border:1px solid #e6e9f0;border-radius:10px;padding:10px 11px;background:#fbfcfe;min-width:0}
   .ot-src .box b{display:block;font-size:12.3px;color:#1d2b45}
   .ot-src .box span{display:block;margin-top:3px;font-size:11px;color:#7a88a0;line-height:1.45}
+  /* 🔗 4단 파이프라인 현황 — 캐미 → 캐리 → 영실이 → 보내미 */
+  .ot-pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ot-pipe .stage{position:relative;border:1px solid #e6e9f0;border-radius:12px;background:#fbfcfe;padding:11px 12px 12px;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .ot-pipe .stage .no{position:absolute;right:10px;top:9px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;background:#eef2f9;color:#41506b}
+  .ot-pipe .stage .nm{font-size:13.5px;font-weight:800;color:#1d2b45;line-height:1.35;overflow-wrap:anywhere}
+  .ot-pipe .stage .rl{font-size:11px;color:#7a88a0;line-height:1.4;overflow-wrap:anywhere}
+  .ot-pipe .stage .big{margin-top:4px;font-size:21px;font-weight:800;color:#17408f;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+  .ot-pipe .stage .sub{margin-top:2px;font-size:11.2px;color:#5b6b86;line-height:1.5;overflow-wrap:anywhere}
+  .ot-pipe .stage[data-stage="carry"] .big{color:#0a6a48}
+  .ot-pipe .stage[data-stage="youngsil"] .big{color:#5b2ea8}
+  .ot-pipe .stage[data-stage="bonaemi"] .big{color:#a2440f}
+  .ot-pipe .stage:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:1;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:1px solid #dbe4f1;color:#5b6b86}
+  /* 💬 보내미 SNS 대기 큐 카드 */
+  .ot-snscards{display:grid;gap:10px}
+  .ot-snscard{border:1px solid #e6e9f0;border-radius:12px;background:#fbfcfe;padding:11px 12px;min-width:0;display:grid;gap:8px}
+  .ot-snscard.ready{border-color:#cfe0fb;background:#f7faff}
+  .ot-snscard .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+  .ot-snscard .top b{font-size:13px;color:#1d2b45;overflow-wrap:anywhere}
+  .ot-snscard .top .who{font-size:11px;color:#7a88a0;overflow-wrap:anywhere}
+  .ot-snscard .top .sp{margin-left:auto}
+  .ot-snscard .txt{margin:0;padding:10px 11px;border:1px solid #e6e9f0;border-radius:9px;background:#fff;font-size:12px;line-height:1.6;color:#26334d;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-height:220px;overflow:auto}
+  .ot-snscard .foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+  .ot-snscard .foot .btn{padding:5px 9px !important;font-size:11.4px !important;white-space:nowrap}
+  .ot-snscard .foot .cnt{font-size:10.5px;color:#7a88a0;font-variant-numeric:tabular-nums}
+  .ot-snscard .foot .cnt.over{color:#B42318;font-weight:700}
+  .ot-pf{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 7px;background:#eef2f9;color:#41506b;white-space:nowrap}
+  .ot-pf.linkedin{background:#e9f1fa;color:#0a5a99}
+  .ot-pf.instagram{background:#fdeef4;color:#b3246b}
+  .ot-pf.facebook{background:#eef2fd;color:#1b47a8}
+  .ot-pf.x{background:#f0f1f3;color:#22262b}
+  .ot-pf.youtube{background:#fdeeee;color:#b3261e}
+  .ot-pf.tiktok{background:#f0f1f3;color:#111}
+  .ot-pf.kakao{background:#fff7d6;color:#7a5b00}
+  .ot-pf.zalo{background:#e9f3ff;color:#0b5ea8}
+  .ot-pf.line{background:#eafaf1;color:#0a7a3d}
+  .ot-pf.whatsapp{background:#eaf8ee;color:#0a7a3d}
+  .ot-sns-url{font-size:11px;color:#1e4ba8;overflow-wrap:anywhere;word-break:break-all;text-decoration:none}
+  @media (max-width:1000px){ .ot-pipe{grid-template-columns:repeat(2,minmax(0,1fr))} .ot-pipe .stage:not(:last-child)::after{display:none} }
+  @media (max-width:560px){ .ot-pipe{grid-template-columns:1fr} }
   @media (max-width:900px){ .ot-modes{grid-template-columns:1fr} .ot-src{grid-template-columns:1fr} .ot-row-draft{max-width:none} }
 
   /* ── 🗺️ 에이전트 지도 ───────────────────────────────── */
@@ -2030,14 +2069,31 @@
       <section id="view-outreach" class="hidden">
         <div class="page-head">
           <div>
-            <h2>🎯 영업 실행 에이전트<span class="wk-tag">보내미 · BONAEMI 1~5</span></h2>
-            <p>통합 DB(<b>국내 기업 · 해외 중소기업</b>)와 24시 발굴 리드에서 <b>검증된 이메일</b>만 골라 <b>AIDODO 글로벌 비즈니스 그룹</b> 명의의 4단계 안내 초안을 만듭니다. 기본은 <b>승인 후 발송</b> — 확인한 건만 실제로 나가고, 같은 주소로는 두 번 보내지 않습니다.</p>
+            <h2>🎯 영실이(영업 실행)<span class="wk-tag">보내미 · BONAEMI 1~5</span></h2>
+            <p><b>캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행·초안) → 보내미(발송·반송·수신거부)</b> 4단 파이프라인. 통합 DB(<b>국내 기업 · 해외 중소기업</b>) · 24시 발굴 리드 · <b>캐리 보강 리드(이메일·SNS)</b>에서 초안을 만듭니다 — 이메일은 4단계 안내문, SNS 는 <b>플랫폼별 짧은 DM 초안</b>(별도 대기 큐, 자동 게시 없음). 기본은 <b>승인 후 발송</b>이며 같은 주소·같은 SNS 링크로는 두 번 보내지 않습니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
             <span class="mg-badge" id="otBadge"><span class="dot"></span><span id="otBadgeText">확인 중…</span></span>
             <button class="btn btn-ghost btn-sm" id="otTest" type="button">내 메일로 테스트</button>
             <button class="btn btn-ghost btn-sm" id="otRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <!-- 🔗 4단 파이프라인 현황 — 캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행·초안) → 보내미(발송·반송·수신거부) -->
+        <div class="panel" id="otPipePanel">
+          <div class="panel-head">
+            <h3>🔗 4단 파이프라인 현황 <span class="mg-worker-badge" id="otPipeBadge">캐미 → 캐리 → 영실이 → 보내미</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="otPipeMeta">GET /v1/platform/outreach/status · /v1/platform/mining/status</span>
+          </div>
+          <div class="panel-body">
+            <div class="ot-pipe" id="otPipe">
+              <div class="stage" data-stage="cami"><span class="no">1</span><div class="nm">🌺 캐미</div><div class="rl">수집 · 24시 데이터 발굴</div><div class="big" id="otPipeCami">—</div><div class="sub" id="otPipeCamiSub">—</div></div>
+              <div class="stage" data-stage="carry"><span class="no">2</span><div class="nm">📬 캐리</div><div class="rl">연락처·SNS 추출·분류</div><div class="big" id="otPipeCarry">—</div><div class="sub" id="otPipeCarrySub">—</div></div>
+              <div class="stage" data-stage="youngsil"><span class="no">3</span><div class="nm">🎯 영실이</div><div class="rl">영업 실행 · 초안 생성</div><div class="big" id="otPipeYoungsil">—</div><div class="sub" id="otPipeYoungsilSub">—</div></div>
+              <div class="stage" data-stage="bonaemi"><span class="no">4</span><div class="nm">📨 보내미</div><div class="rl">발송·반송·수신거부</div><div class="big" id="otPipeBonaemi">—</div><div class="sub" id="otPipeBonaemiSub">—</div></div>
+            </div>
           </div>
         </div>
 
@@ -2104,11 +2160,11 @@
               <button class="chip" data-otstatus="failed" type="button">실패</button>
               <button class="chip" data-otstatus="rejected" type="button">제외</button>
             </div>
-            <select class="input select-sm" id="otChannel" aria-label="채널">
-              <option value="">전 채널</option>
-              <option value="email">이메일</option>
-              <option value="sns">SNS</option>
-            </select>
+            <div class="chips" id="otChannelChips" role="group" aria-label="채널 필터">
+              <button class="chip on" data-otchannel="" type="button">전체 채널</button>
+              <button class="chip" data-otchannel="email" type="button">✉️ 이메일</button>
+              <button class="chip" data-otchannel="sns" type="button">💬 SNS</button>
+            </div>
             <input class="input" id="otQ" type="search" placeholder="업체 · 이메일 검색" style="max-width:200px">
             <span class="tiny muted" id="otQueueMeta">—</span>
           </div>
@@ -2118,6 +2174,20 @@
             <div class="spacer"></div>
             <button class="btn btn-ghost btn-sm" id="otPrev" type="button">← 이전</button>
             <button class="btn btn-ghost btn-sm" id="otNext" type="button">다음 →</button>
+          </div>
+        </div>
+
+        <!-- 💬 보내미 SNS 대기 큐 — 플랫폼별 DM 초안 미리보기 · 원클릭 복사 · 승인 대기(queued→ready) -->
+        <div class="panel" id="otSnsPanel">
+          <div class="panel-head">
+            <h3>💬 보내미 SNS 대기 큐 <span class="mg-worker-badge" id="otSnsBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="otSnsMeta">—</span>
+            <button class="btn btn-ghost btn-sm" id="otSnsRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note" id="otSnsNote">SNS 초안은 <b>영실이</b>가 플랫폼(LinkedIn · Instagram · Facebook · X · 메신저)별 톤으로 짧게 쓰고 <b>보내미 SNS 대기 큐</b>에 <code>queued</b>로 쌓입니다. <b>승인 전에는 아무것도 나가지 않습니다</b> — 게시 승인(ready) 뒤 복사해 직접 보내고 [게시 완료]로 기록합니다.</p>
+            <div class="ot-snscards" id="otSnsList"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/outreach/sns-queue</span></div></div>
           </div>
         </div>
 
@@ -2523,7 +2593,7 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
-    outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false },
+    outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null },
     memberOptions: null,
     busy: false,
     // 실시간 자동 갱신 바 — 20초 폴링, 지난 스냅샷과의 증감을 함께 보인다.
@@ -8637,14 +8707,91 @@
     if (s.status) qs.set("status", s.status);
     if (s.channel) qs.set("channel", s.channel);
     if (s.q) qs.set("q", s.q);
-    const [status, queue] = await Promise.all([
+    const [status, queue, snsq, mining] = await Promise.all([
       api("/v1/platform/outreach/status"),
       api("/v1/platform/outreach/queue?" + qs.toString()),
+      api("/v1/platform/outreach/sns-queue?limit=30&offset=0").catch(() => ({ ok: false, rows: [], total: 0 })),
+      api("/v1/platform/mining/status").catch(() => null),
     ]);
     s.statusData = status;
     s.rows = queue.rows || [];
     s.total = queue.total || 0;
+    s.snsRows = snsq.rows || [];
+    s.snsTotal = snsq.total || 0;
+    s.snsSummary = snsq && snsq.ok ? snsq : null;
+    s.miningSummary = mining && mining.summary ? mining.summary : null;
     renderOutreach();
+  }
+
+  // ── 🔗 4단 파이프라인 현황 — 캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행·초안) → 보내미(발송·반송·수신거부) ──
+  function renderYoungsilPipeline(d) {
+    const cfg = d.config || {};
+    const cnt = (d.counts && d.counts.by_status) || {};
+    const ch = (d.counts && d.counts.by_channel) || {};
+    const m = state.outreach.miningSummary;
+    if ($("#otPipeCami")) {
+      $("#otPipeCami").textContent = m ? num(m.total) + "곳" : "—";
+      $("#otPipeCamiSub").textContent = m
+        ? "오늘 +" + num(m.today) + " · 이메일 " + num(m.with_email) + " · SNS " + num(m.with_sns) + " · 국가 " + num(m.countries)
+        : "발굴 현황을 읽지 못했습니다 (GET /v1/platform/mining/status)";
+    }
+    const carry = d.carry_handoff || {};
+    const cs = carry.by_source || {};
+    if ($("#otPipeCarry")) {
+      $("#otPipeCarry").textContent = num(carry.total || 0) + "건 인계";
+      $("#otPipeCarrySub").textContent = "캐리 보강 리드(발굴) " + num(cs.carry_leads || 0) + " · KAMF 매장 " + num(cs.kamf_carry || 0) + " — contact_channel email|sns 행만";
+    }
+    if ($("#otPipeYoungsil")) {
+      $("#otPipeYoungsil").textContent = num(cnt.queued || 0) + "건 대기";
+      $("#otPipeYoungsilSub").textContent = "이메일 " + num(ch.email || 0) + " · SNS " + num(ch.sns || 0) + " · 승인 " + num(cnt.approved || 0) + " · AI 문구 " + (cfg.ai_enabled === false ? "끔" : "켬");
+    }
+    if ($("#otPipeBonaemi")) {
+      $("#otPipeBonaemi").textContent = num(cnt.sent || 0) + "건 발송";
+      $("#otPipeBonaemiSub").textContent = "오늘 " + num((d.today && d.today.sent) || 0) + "/" + num((d.today && d.today.cap) || 0) + " · SNS 게시 준비 " + num(cnt.ready || 0) + " · 실패 " + num(cnt.failed || 0) + " · 제외 " + num(cnt.rejected || 0);
+    }
+    if ($("#otPipeBadge")) $("#otPipeBadge").textContent = ((d.agent && d.agent.label) || "영실이(영업 실행)") + " · " + otModeLabel(cfg.mode);
+  }
+
+  // ── 💬 보내미 SNS 대기 큐 — 플랫폼별 DM 미리보기 · 원클릭 복사 · 승인 대기 ──
+  function renderSnsQueue() {
+    const s = state.outreach;
+    const box = $("#otSnsList");
+    if (!box) return;
+    const sum = s.snsSummary || {};
+    const rows = s.snsRows || [];
+    const byP = Array.isArray(sum.by_platform) ? sum.by_platform : [];
+    const queued = byP.reduce((a, b) => a + (Number(b.queued) || 0), 0);
+    const ready = byP.reduce((a, b) => a + (Number(b.ready) || 0), 0);
+    if ($("#otSnsBadge")) $("#otSnsBadge").textContent = "승인 대기 " + num(queued) + " · 게시 준비 " + num(ready) + " · 웹훅 " + (sum.webhook && sum.webhook.configured ? "설정됨" : "미설정");
+    if ($("#otSnsMeta")) $("#otSnsMeta").textContent = (sum.mode === "manual_approval" ? "수동 승인" : (sum.mode || "—")) + " · 자동 발송 " + (sum.auto_send ? "켬" : "없음") + " · 총 " + num(s.snsTotal) + "건";
+    if ($("#otSnsNote")) {
+      $("#otSnsNote").innerHTML = "SNS 초안은 <b>영실이</b>가 플랫폼(LinkedIn · Instagram · Facebook · X · 메신저)별 톤으로 짧게 쓰고 <b>보내미 SNS 대기 큐</b>에 <code>queued</code>로 쌓입니다. <b>승인 전에는 아무것도 나가지 않습니다</b> — 게시 승인(ready) 뒤 복사해 직접 보내고 [게시 완료]로 기록합니다. " + (sum.webhook && sum.webhook.note ? '<span class="tiny muted">' + esc(sum.webhook.note) + '</span>' : "");
+    }
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty"><b>SNS 대기 큐가 비어 있습니다</b><span>영실이가 캐리 인계 리드 등 SNS 보유 대상으로 초안을 만들면 여기에 쌓입니다.</span></div>';
+      return;
+    }
+    box.innerHTML = rows.map((r) => {
+      const p = r.sns_platform || "generic";
+      const label = r.sns_platform_label || p;
+      const st = r.status;
+      const acts = [];
+      if (st === "queued") acts.push('<button class="btn btn-primary btn-sm" type="button" data-otapprove="' + esc(r.id) + '">게시 승인</button>');
+      if (st === "ready") acts.push('<button class="btn btn-primary btn-sm" type="button" data-otmarksent="' + esc(r.id) + '">게시 완료</button>');
+      acts.push('<button class="btn btn-ghost btn-sm" type="button" data-otsnscopy="' + esc(r.id) + '">원클릭 복사</button>');
+      acts.push('<button class="btn btn-ghost btn-sm" type="button" data-otview="' + esc(r.id) + '">미리보기</button>');
+      if (st !== "sent") acts.push('<button class="btn btn-ghost btn-sm" type="button" data-otreject="' + esc(r.id) + '">제외</button>');
+      if (st === "sent" && !r.opportunity_id) acts.push('<button class="btn btn-ghost btn-sm" type="button" data-otpromote="' + esc(r.id) + '">+ 영업기회</button>');
+      const cnt = Number(r.char_count || 0);
+      return '<div class="ot-snscard ' + (st === "ready" ? "ready" : "") + '">' +
+        '<div class="top"><span class="ot-pf ' + esc(p) + '">' + esc(label) + '</span><b>' + esc(r.company_name) + '</b>' +
+        '<span class="who">' + esc([r.city, r.country_name || r.country].filter(Boolean).join(" · ") || "—") + ' · ' + esc(r.sector || "—") + '</span>' +
+        '<span class="sp">' + badge(OT_STATUS_BADGE[st] || "new", OT_STATUS_LABEL[st] || st) + '</span></div>' +
+        (r.sns_url ? '<a class="ot-sns-url" href="' + esc(r.sns_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.sns_url) + '</a>' : "") +
+        '<pre class="txt">' + esc(r.copy_text || r.body_text || "") + '</pre>' +
+        '<div class="foot"><span class="cnt' + (r.over_limit ? " over" : "") + '">' + num(cnt) + '자' + (r.char_limit ? " / 권장 " + num(r.char_limit) + "자" : "") + (r.over_limit ? " · 길이 초과" : "") + '</span>' +
+        '<span class="tiny muted">' + esc(fmtTime(r.created_at)) + '</span><span style="flex:1"></span>' + acts.join("") + '</div></div>';
+    }).join("");
   }
 
   function renderOutreach() {
@@ -8694,14 +8841,19 @@
         kr_companies: "국내 기업 공개 목록 중 이메일이 있는 행만. 홈페이지에서 확인된 주소를 우선합니다.",
         global_sme: "전 세계 중소기업 공개 목록 중 이메일이 있는 행만. 국가·업종을 그대로 씁니다.",
         mined_leads: "⛏️ 발굴 에이전트가 홈페이지에서 직접 확인한 리드 중 도메인 일치 검증 이메일만.",
+        carry_leads: "📬 캐리(Carry)가 홈페이지에서 이메일·SNS 를 보강하고 contact_channel=email|sns 로 분류한 발굴 리드 — 영실이 자동 인계.",
+        kamf_carry: "📬 캐리가 연락처(이메일·SNS)를 보강한 KAMF 매장 DB(소상공인) — 영실이 자동 인계.",
       };
       srcWrap.innerHTML = (d.sources || []).map((x) =>
         '<div class="box"><b>' + esc(x.label) + '</b><span>' + esc(desc[x.id] || "") + '</span><span class="mono">' + esc(x.id) + '</span></div>').join("");
       $("#otSrcMeta").textContent = "큐 " + num(s.total) + "건 · 제외한 주소는 다시 만들지 않습니다";
     }
 
+    $$("#otChannelChips .chip").forEach((c) => c.classList.toggle("on", (c.dataset.otchannel || "") === (s.channel || "")));
+    renderYoungsilPipeline(d);
     renderBonaemi(d);
     renderOutreachQueue();
+    renderSnsQueue();
   }
 
   // ── 보내미 5기(BONAEMI 1~5) 워커 배지 — GET /v1/platform/outreach/status ──
@@ -8746,11 +8898,24 @@
   function otActions(r) {
     const view = '<button class="btn btn-ghost btn-sm" type="button" data-otview="' + esc(r.id) + '">원문</button>';
     const reject = '<button class="btn btn-ghost btn-sm" type="button" data-otreject="' + esc(r.id) + '">제외</button>';
+    const copy = '<button class="btn btn-ghost btn-sm" type="button" data-otsnscopy="' + esc(r.id) + '">복사</button>';
+    if (r.channel === "sns") {
+      // SNS 는 이메일 발송 경로를 타지 않는다 — 승인(ready) → 복사·직접 게시 → 게시 완료.
+      if (r.status === "queued") return '<div class="ot-acts"><button class="btn btn-primary btn-sm" type="button" data-otapprove="' + esc(r.id) + '">게시 승인</button>' + copy + view + reject + '</div>';
+      if (r.status === "ready") return '<div class="ot-acts"><button class="btn btn-primary btn-sm" type="button" data-otmarksent="' + esc(r.id) + '">게시 완료</button>' + copy + view + reject + '</div>';
+      if (r.status === "failed") return '<div class="ot-acts">' + copy + view + reject + '</div>';
+      if (r.status === "sent") {
+        const promote = r.opportunity_id
+          ? '<span class="tiny muted">기회 연결됨</span>'
+          : '<button class="btn btn-ghost btn-sm" type="button" data-otpromote="' + esc(r.id) + '">+ 영업기회</button>';
+        return '<div class="ot-acts">' + copy + view + promote + '</div>';
+      }
+      return '<div class="ot-acts">' + view + '</div>';
+    }
     const approve = '<button class="btn btn-primary btn-sm" type="button" data-otapprove="' + esc(r.id) + '">' + (r.status === "failed" ? "다시 발송" : "승인·발송") + '</button>';
     if (r.status === "queued") return '<div class="ot-acts">' + approve + view + reject + '</div>';
     if (r.status === "approved") return '<div class="ot-acts">' + approve + view + reject + '</div>';
     if (r.status === "failed") return '<div class="ot-acts">' + approve + view + reject + '</div>';
-    if (r.status === "ready") return '<div class="ot-acts"><button class="btn btn-primary btn-sm" type="button" data-otmarksent="' + esc(r.id) + '">게시 완료</button>' + view + reject + '</div>';
     if (r.status === "sent") {
       const promote = r.opportunity_id
         ? '<span class="tiny muted">기회 연결됨</span>'
@@ -8758,6 +8923,26 @@
       return '<div class="ot-acts">' + view + promote + '</div>';
     }
     return '<div class="ot-acts">' + view + '</div>';
+  }
+
+  function otFindRow(id) {
+    const list = (state.outreach.rows || []).concat(state.outreach.snsRows || []);
+    return list.find((r) => r.id === id) || null;
+  }
+
+  async function otCopySns(id) {
+    const row = otFindRow(id);
+    let text = row && (row.copy_text || row.body_text);
+    if (!text) {
+      const d = await api("/v1/platform/outreach/queue/" + encodeURIComponent(id));
+      text = (d.row && d.row.body_text) || "";
+    }
+    try {
+      await navigator.clipboard.writeText(text || "");
+      toast("SNS 초안을 복사했습니다. 플랫폼에 붙여 넣어 보내 주세요.", "ok");
+    } catch (e) {
+      toast("복사하지 못했습니다. 미리보기에서 본문을 직접 선택해 주세요.", "warn");
+    }
   }
 
   function renderOutreachQueue() {
@@ -8777,13 +8962,15 @@
       '<th>업체</th><th>유형</th><th class="hide-sm">채널</th><th>수신 주소</th><th>초안</th><th>상태</th><th></th>' +
       '</tr></thead><tbody>' + rows.map((r) => {
         const [local, domain] = String(r.email || "").split("@");
+        const snsPf = (r.raw_meta && (r.raw_meta.sns_platform_label || r.raw_meta.sns_platform)) || "";
+        const snsUrl = r.raw_meta && r.raw_meta.sns_url ? r.raw_meta.sns_url : "";
         const mail = r.email
           ? '<span class="ot-mail">' + esc(local) + '<span class="dom">@' + esc(domain || "") + '</span></span>'
-          : '<span class="tiny muted">SNS 전용</span>';
+          : (r.channel === "sns" ? '<span class="tiny muted">SNS 전용' + (snsUrl ? ' · ' + esc(String(snsUrl).slice(0, 42)) : '') + '</span>' : '<span class="tiny muted">—</span>');
         return '<tr>' +
           '<td data-label="업체"><b>' + esc(r.company_name) + '</b><div class="tiny muted">' + esc([r.city, r.country_name || r.country].filter(Boolean).join(" · ") || "—") + ' · ' + esc(r.sector || "—") + '</div></td>' +
           '<td data-label="유형"><span class="mg-type ' + esc(r.entity_type) + '">' + esc(OT_TYPE_LABEL[r.entity_type] || r.entity_type) + '</span></td>' +
-          '<td data-label="채널" class="hide-sm">' + esc(OT_CHANNEL_LABEL[r.channel] || r.channel) + '<div class="tiny muted">' + esc(r.source || "") + '</div></td>' +
+          '<td data-label="채널" class="hide-sm">' + (r.channel === "sns" ? '<span class="ot-pf ' + esc((r.raw_meta && r.raw_meta.sns_platform) || 'generic') + '">' + esc(snsPf || 'SNS') + '</span>' : esc(OT_CHANNEL_LABEL[r.channel] || r.channel)) + '<div class="tiny muted">' + esc(r.source || "") + '</div></td>' +
           '<td data-label="수신 주소">' + mail + (r.send_error ? '<span class="ot-err">' + esc(String(r.send_error).slice(0, 120)) + '</span>' : '') + '</td>' +
           '<td data-label="초안"><div class="ot-row-draft"><b>' + esc(r.subject || "—") + '</b><span class="snip">' + esc("4단계 고정 구조 · " + (r.raw_meta && r.raw_meta.ai ? "AI 문구" : "템플릿") + (r.channel === "sns" ? " · SNS 직접 게시" : "")) + '</span></div></td>' +
           '<td data-label="상태">' + badge(OT_STATUS_BADGE[r.status] || "new", OT_STATUS_LABEL[r.status] || r.status) + '<div class="tiny muted">' + esc(fmtTime(r.sent_at || r.created_at)) + '</div></td>' +
@@ -8867,10 +9054,10 @@
   }
 
   async function otApprove(id) {
-    const row = (state.outreach.rows || []).find((r) => r.id === id);
+    const row = otFindRow(id);
     const sns = row && row.channel === "sns";
     const msg = sns
-      ? "이 SNS 초안을 게시 준비 상태로 두었습니다(자동 게시 아님). 계속할까요?"
+      ? "이 SNS 초안을 게시 승인(ready) 상태로 둘까요? 자동 게시는 하지 않습니다 — 직접 복사해 보낸 뒤 [게시 완료]를 누릅니다."
       : (row && row.email ? row.email + " 로 지금 실제 메일을 보냅니다. 계속할까요?" : "지금 실제 메일을 보냅니다. 계속할까요?");
     if (!confirm(msg)) return;
     try {
@@ -8975,11 +9162,15 @@
       state.outreach.offset = 0;
       loadOutreach().catch(handleErr);
     });
-    $("#otChannel").addEventListener("change", () => {
-      state.outreach.channel = $("#otChannel").value;
+    if ($("#otChannelChips")) $("#otChannelChips").addEventListener("click", (e) => {
+      const c = e.target.closest("[data-otchannel]");
+      if (!c) return;
+      $$("#otChannelChips .chip").forEach((x) => x.classList.toggle("on", x === c));
+      state.outreach.channel = c.dataset.otchannel || "";
       state.outreach.offset = 0;
       loadOutreach().catch(handleErr);
     });
+    if ($("#otSnsRefresh")) $("#otSnsRefresh").addEventListener("click", () => loadOutreach().then(() => toast("보내미 SNS 대기 큐를 다시 읽었습니다.", "ok")).catch(handleErr));
     $("#otQ").addEventListener("change", () => {
       state.outreach.q = ($("#otQ").value || "").trim();
       state.outreach.offset = 0;
@@ -8998,9 +9189,11 @@
         loadOutreach().catch(handleErr);
       }
     });
-    $("#otQueue").addEventListener("click", (e) => {
+    const onOutreachClick = (e) => {
       const view = e.target.closest("[data-otview]");
       if (view) return openOutreachPreview(view.dataset.otview).catch(handleErr);
+      const cp = e.target.closest("[data-otsnscopy]");
+      if (cp) return otCopySns(cp.dataset.otsnscopy).catch(handleErr);
       const ap = e.target.closest("[data-otapprove]");
       if (ap) return otApprove(ap.dataset.otapprove).catch(handleErr);
       const rj = e.target.closest("[data-otreject]");
@@ -9009,7 +9202,9 @@
       if (ms) return otMarkSent(ms.dataset.otmarksent).catch(handleErr);
       const pr = e.target.closest("[data-otpromote]");
       if (pr) return otPromote(pr.dataset.otpromote).catch(handleErr);
-    });
+    };
+    $("#otQueue").addEventListener("click", onOutreachClick);
+    if ($("#otSnsList")) $("#otSnsList").addEventListener("click", onOutreachClick);
   }
 
   // ── 🗺️ 에이전트 지도 ────────────────────────────────
