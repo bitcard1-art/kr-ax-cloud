@@ -523,6 +523,37 @@
   .km-btn.sm{padding:4px 8px;font-size:11px}
   .km-note{font-size:11.5px;line-height:1.7;color:var(--muted);border-left:3px solid #f0dcc0;padding:2px 0 2px 11px;margin:12px 0 0}
   .km-note b{color:#33415c}
+  /* ══ AIDODO Trade 입점 기업 전용 MY (#tradeMy · ?site=trade) ═════════════ */
+  #tradeMy{display:block;margin-bottom:18px}
+  #tradeMy[hidden]{display:none !important}
+  #tradeMy .km-pill{background:#e8f0ff;color:#1c4b96;border-color:#c7dbff}
+  #tradeMy .km-kicker{color:#1c4b96}
+  #tradeMy .km-tabs button .n{background:#e8f0ff;color:#1c4b96}
+  #tradeMy .km-tabs button.on .n{background:#2f6fed;color:#fff}
+  #tradeMy .km-phead h2 .n{background:#e8f0ff;color:#1c4b96}
+  #tradeMy .km-phead h2{gap:8px}
+  .tm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(max-width:720px){.tm-grid{grid-template-columns:1fr}}
+  .tm-field{display:flex;flex-direction:column;gap:4px;font-size:12px;min-width:0}
+  .tm-field label{font-weight:700;color:#33415c}
+  .tm-field input,.tm-field select,.tm-field textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;font:inherit;font-size:13px;width:100%;min-width:0}
+  .tm-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
+  .tm-card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fbfcfe;min-width:0;display:grid;gap:6px}
+  .tm-card h4{margin:0;font-size:13.5px;letter-spacing:-.01em;word-break:break-word}
+  .tm-meta{font-size:11.5px;color:var(--muted);line-height:1.55;word-break:break-word}
+  .tm-pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid var(--line);background:#f4f7fc;color:#33415c;white-space:nowrap;max-width:100%}
+  .tm-pill.ok{color:#06614f;background:#e6f7f3;border-color:#b7e4da}
+  .tm-pill.no{color:#8c2318;background:#fdecea;border-color:#f4c7c2}
+  .tm-pill.wait{color:#6f4c10;background:#fbf2e2;border-color:#ecd6ad}
+  .tm-ppr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media(max-width:640px){.tm-ppr{grid-template-columns:1fr}}
+  .tm-ppr-box{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;background:#fff;min-width:0;line-height:1.5;word-break:break-word}
+  .tm-ppr-box.done{border-color:#b7e4da;background:#f2fbf9}
+  .tm-ppr-box.rejected{border-color:#f4c7c2;background:#fdf4f3}
+  .tm-kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:12px;margin:0}
+  .tm-kv dt{color:var(--muted);font-weight:700}
+  .tm-kv dd{margin:0;word-break:break-word}
+  .tm-note{font-size:11.5px;color:var(--muted);line-height:1.6}
   .km-empty{padding:20px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.65;
     border:1px dashed #d5deec;border-radius:12px;background:#fbfcfe}
   .km-empty b{display:block;color:#33415c;font-size:13px;margin-bottom:3px}
@@ -769,6 +800,32 @@
         <section class="km-panel" data-km-panel="billing" role="tabpanel" hidden></section>
       </div>
       <p class="km-note" id="kmFootNote"></p>
+    </div>
+
+    <!-- ══ AIDODO Trade 입점 기업 전용 MY — ?site=trade 일 때만 표시 ══ -->
+    <div id="tradeMy" hidden>
+      <div class="km-top">
+        <div class="km-top-main">
+          <span class="km-kicker" id="tmKicker">AIDODO Trade · 입점 기업 센터 (MY)</span>
+          <h1 id="tmH1">Trade 내 입점 기업 MY</h1>
+          <p class="lead" id="tmLead"></p>
+        </div>
+        <div class="km-top-side">
+          <span class="pill km-pill" id="tmRolePill">Trade 입점 기업</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="tmRefresh">새로고침</button>
+          <a class="btn btn-ghost btn-sm" id="tmMarketLink" href="https://trade.aidodo.kr/?lang=ko" target="_blank" rel="noopener">trade.aidodo.kr 장터 ↗</a>
+        </div>
+      </div>
+      <div class="km-stat-row" id="tmSummary"></div>
+      <nav class="km-tabs" role="tablist" aria-label="Trade MY" id="tmTabs"></nav>
+      <div class="km-panels" id="tmPanels">
+        <section class="km-panel" data-tm-panel="entry" role="tabpanel"></section>
+        <section class="km-panel" data-tm-panel="listings" role="tabpanel" hidden></section>
+        <section class="km-panel" data-tm-panel="neg" role="tabpanel" hidden></section>
+        <section class="km-panel" data-tm-panel="policy" role="tabpanel" hidden></section>
+        <section class="km-panel" data-tm-panel="pay" role="tabpanel" hidden></section>
+      </div>
+      <p class="km-note" id="tmFootNote"></p>
     </div>
 
     <!-- ── 기존 AX Cloud 통합 회원 MY (일반·고객사·관리자) ── -->
@@ -1227,6 +1284,7 @@
   const SITE_FALLBACK = {
     b2b: ["supplier", "buyer"], cloud: ["client"], bpo: ["client"], pay: ["client", "customer"],
     kamf: ["owner", "customer"], pro: ["expert", "customer"], showcase: ["customer"], geo: ["customer"], aidodo: ["customer"],
+    trade: ["supplier", "buyer"],
   };
   const SITE_INTENT = {
     b2b: { supplier: { ko: "한국 공급사로 입점", en: "List as a Korean supplier" }, buyer: { ko: "해외 바이어로 소싱", en: "Source as an overseas buyer" } },
@@ -1238,10 +1296,11 @@
     showcase: { customer: { ko: "내 쇼케이스를 시작", en: "Start my showcase" } },
     geo: { customer: { ko: "GEO 진단 받기", en: "Get a GEO audit" } },
     aidodo: { customer: { ko: "일반 회원으로 시작", en: "Start as a member" } },
+    trade: { supplier: { ko: "Trade 공급사(제조사)로 입점", en: "List as a Trade supplier" }, buyer: { ko: "Trade 바이어로 소싱", en: "Source as a Trade buyer" } },
   };
   const SITE_HOST = {
     "b2b.aidodo.kr": "b2b", "kamf.aidodo.kr": "kamf", "pro.aidodo.kr": "pro", "bpo.aidodo.kr": "bpo",
-    "pay.aidodo.kr": "pay", "showcase.aidodo.kr": "showcase", "geo.aidodo.kr": "geo",
+    "pay.aidodo.kr": "pay", "showcase.aidodo.kr": "showcase", "geo.aidodo.kr": "geo", "trade.aidodo.kr": "trade",
     "axc.aidodo.kr": "cloud", "cloud.aidodo.kr": "cloud", "aidodo.kr": "aidodo", "www.aidodo.kr": "aidodo",
   };
 
@@ -3289,6 +3348,7 @@
     // ?stay=1 — 계정 설정처럼 대시보드를 보러 온 경우(위젯의 "계정 설정" 링크).
     try {
       if (new URLSearchParams(location.search).get("stay") === "1") return;
+      if (String(new URLSearchParams(location.search).get("site") || "").toLowerCase() === "trade") return;
     } catch { /* noop */ }
     const roles = myRoles();
     if (state.isAdmin) return; // 관리자: /account/ 에 남아 "내 역할" 에서 전환·미리보기
@@ -3930,6 +3990,8 @@
   // kamf/owner 역할 — 또는 캄프 유입(?site=kamf·?mode=owner·?from=kamf). 관리자 기본 화면은 예전 그대로.
   function kmIsKamf() {
     if (!state.me) return false;
+    // ?site=trade — Trade 입점 기업 전용 MY 를 띄운다(명시적 캄프 유입 파라미터가 없으면 KAMF MY 보다 우선).
+    if (state.site === "trade" && !kmIsForced()) return false;
     try {
       const p = new URLSearchParams(location.search);
       const mode = String(p.get("mode") || "").toLowerCase();
@@ -4096,12 +4158,15 @@
   /* ── 진입 · 새로고침 ── */
   function kmApplyMode() {
     const on = kmIsKamf();
+    const onT = !on && tmIsTrade();
     KM.mode = on;
-    const kmEl = $("#kamfMy"), ax = $("#axMyBody"), dh = $(".dash-head");
+    const kmEl = $("#kamfMy"), tmEl = $("#tradeMy"), ax = $("#axMyBody"), dh = $(".dash-head");
     if (kmEl) kmEl.hidden = !on;
-    if (ax) ax.hidden = on;
-    if (dh) dh.classList.toggle("hidden", on);
+    if (tmEl) tmEl.hidden = !onT;
+    if (ax) ax.hidden = on || onT;
+    if (dh) dh.classList.toggle("hidden", on || onT);
     if (on) kmRender();
+    if (onT) tmRender();
   }
   function kmEnter() {
     KM.local = null;
@@ -4992,6 +5057,565 @@
   const kmRefreshBtn = $("#kmRefresh");
   if (kmRefreshBtn) kmRefreshBtn.addEventListener("click", kmRefreshAll);
 
+  /* ══════════════ AIDODO Trade 입점 기업 전용 MY (?site=trade) ══════════════
+     trade.aidodo.kr 상단 '통합 계정(SSO)' 또는 cloud.aidodo.kr/account/?site=trade 로 들어온
+     입점 기업(제조사·바이어·소상공인)의 전용 MY.
+       ① 입점·KYB·판크 배지  ② 내 호가(ASK·BID) 등록·관리  ③ AI 협상 & PPR 최종 승인함
+       ④ 비공개 정책 한도      ⑤ 결제 조건 조율·수수료 내역(비수탁 원칙)               */
+  const TM_TABS = ["entry", "listings", "neg", "policy", "pay"];
+  const TM_TAB_META = [
+    ["entry", "①", "tabEntry"], ["listings", "②", "tabListings"], ["neg", "③", "tabNeg"],
+    ["policy", "④", "tabPolicy"], ["pay", "⑤", "tabPay"],
+  ];
+  const TM_LS_KEY = "aidodo.trade.my.v1";
+  const TM_POL_KEYS = ["min_unit_price", "max_budget_unit_price", "min_moq_qty", "max_lead_time_days", "max_deposit_pct"];
+  const TM = { mode: false, tab: "entry", listings: [], negs: [], busy: false, loaded: false, err: "", local: null, form: "", formBusy: false, dialog: null, trace: null, msg: "", msgKind: "" };
+
+  const TM_T = {
+    ko: {
+      kicker: "AIDODO Trade · 입점 기업 센터 (MY)",
+      h1: "Trade 내 입점 기업 MY",
+      lead: "trade.aidodo.kr 무역장터에 입점한 기업(제조사·바이어·소상공인) 전용 MY입니다. 입점·KYB·판크 배지, 내 호가, AI 협상·PPR 최종 승인, 비공개 정책 한도, 결제 조건·수수료 내역을 이 한 곳에서 처리합니다.",
+      rolePill: "Trade 입점 기업", adminPreview: "관리자 미리보기",
+      refresh: "새로고침", refreshed: "새로고침했습니다", toMarket: "trade.aidodo.kr 장터 ↗",
+      footNote: "<b>비수탁 원칙</b> — AIDODO는 물품 대금·운임·관세를 수탁·보관하지 않으며 에스크로가 아닙니다. AI는 조건 조율·초안까지만, 최종 계약·단가 확정·발주는 양사 대표(사람)의 PPR 최종 승인 후입니다.",
+      loading: "불러오는 중…", loadErr: "불러오지 못했습니다.", closing: "닫기", count: "{n}건",
+      sumListings: "내 호가", sumListingsSub: "공급(ASK)·구매(BID)",
+      sumNeg: "진행 중 협상", sumNegSub: "AI 협상·PPR 대기",
+      sumEntry: "KYB·판크", sumEntrySub: "입점 신뢰 등급",
+      sumFee: "수수료", sumFeeSub: "성사 시에만 FOB 2~3%",
+      tabEntry: "입점·KYB·판크", tabListings: "내 호가 (ASK·BID)", tabNeg: "AI 협상·PPR 승인함", tabPolicy: "비공개 정책 한도", tabPay: "결제 조건·수수료",
+      companyState: "내 입점·KYB 상태", kybOk: "KYB 인증 완료 — AI 협상 가능", kybWait: "미인증(초대 대상) — KYB 입점 신청이 필요합니다", kybNone: "아직 등록된 입점·호가가 없습니다 — KYB 입점 신청부터 시작하세요", kybApply: "KYB 입점 신청 →",
+      pancTitle: "내 판크 명함 · AIDODO AI 검증", pancOk: "AIDODO AI 검증 통과", pancNone: "판크 명함 미연결 — panc.krsys.net에서 만들고 AIDODO AI 검증을 통과하세요", pancMake: "내 판크 만들기 →", pancApi: "AIDODO AI 검증 API →",
+      entryNote: "입점·KYB·판크 상태는 공개 호가와 파트너 확인 기준으로 표시합니다.",
+      newAsk: "+ 공급 오퍼(ASK) 등록", newBid: "+ 구매 요청(BID) 등록", noListings: "아직 등록한 호가가 없습니다. 첫 공급 오퍼(ASK) 또는 구매 요청(BID)을 등록해 보세요.",
+      kindAsk: "ASK · 공급", kindBid: "BID · 구매",
+      addRef: "내 호가 ref 등록", addRefPh: "TL-… (다른 기기에서 등록한 내 호가)", addRefBtn: "추가", refAdded: "내 호가로 등록했습니다.", refBad: "TL- 형식의 ref 를 입력하세요.",
+      formAsk: "공급 오퍼(ASK) 등록", formBid: "구매 요청(BID) 등록",
+      fTitle: "제목 *", fProduct: "품목 *", fPrice: "단가 (FOB)", fMoq: "MOQ", fLead: "납기(일)", fCompany: "회사명 *", fContactName: "담당자 이름 *", fContactEmail: "담당자 이메일 *", fCountry: "회사 국가 (ISO2)", fSpec: "스펙·설명",
+      fSubmit: "등록", fCancel: "취소", fNote: "등록한 호가는 장터 호가창에 공개됩니다(연락처는 마스킹). 비공개 정책 한도는 서버에서만 검증되며 상대에게 노출되지 않습니다.", fNeed: "제목·품목·회사명·담당자 이름·이메일을 채워 주세요.", formOk: "등록되었습니다", formErr: "등록하지 못했습니다",
+      negNote: "AI는 조건 조율·초안까지만 — AI 협상 결과는 양사 대표(사람) PPR 최종 승인 전까지 법적 구속력이 없는 잠정 초안입니다.", noNeg: "진행 중인 AI 협상이 없습니다.",
+      round: "라운드 {n}", sideSupplier: "제조사·공급자 측", sideBuyer: "바이어 측", counterpart: "상대",
+      pprWaiting: "미승인 — 대표(사람) 승인 대기", pprApprovedBy: "승인됨 ({name})", pprRejectedBy: "반려됨 ({name})",
+      approverName: "승인자 이름", approverTitle: "직책 (선택)", pprApprove: "PPR 최종 승인", pprReject: "반려", pprCorrect: "정정", pprCancel: "협상 취소", openNeg: "협상 열기 →",
+      pprNeedName: "승인자 이름을 2자 이상 입력하세요.", pprApproveOk: "PPR 최종 승인이 기록되었습니다.", pprRejectOk: "반려가 기록되었습니다.", pprDone: "양사 대표 최종 승인 완료 — 거래 확정", pprRejected: "대표 반려로 협상이 종료되었습니다.",
+      correctPrompt: "정정 사유와 정정할 단가(선택)를 입력하세요", correctReason: "정정 사유", correctPrice: "정정 단가 (비우면 유지)", doCorrect: "정정 기록", cancelReason: "취소 사유", doCancel: "취소 확정", roundSent: "정정 라운드를 기록했습니다.", cancelDone: "협상을 취소했습니다.", reasonNeed: "사유를 입력하세요.",
+      policyTitle: "비공개 정책 한도 (마지노선)", policyLead: "최소 단가·최대 예산·최소 MOQ·최대 납기·최대 선금%를 정해 두면 AI 협상이 이 범위를 벗어나는 조건을 서버에서 감지해 대표 승인으로 올립니다. 수치는 상대방에게 절대 노출되지 않습니다.",
+      polMinPrice: "최소 단가 (공급 하한가)", polMaxBudget: "최대 예산 단가 (바이어)", polMinMoq: "최소 MOQ", polMaxLead: "최대 납기 (일)", polMaxDeposit: "최대 선금 (%)",
+      polSave: "저장 (이 기기)", polSaved: "저장했습니다 — 새 호가 등록 때 함께 서버에 저장됩니다.", polApplied: "이 기기 저장값 — 새 호가 등록에 적용됩니다", polNone: "아직 설정한 비공개 정책 한도가 없습니다.", polTokenNote: "비공개 정책 한도가 저장되었습니다 — policy_token은 지금 한 번만 표시됩니다:",
+      payTitle: "자금거래·결제 조건 조율 & 수수료 내역", payNonCustody: "비수탁 원칙 — AIDODO는 물품 대금·운임·관세를 수탁·보관하지 않으며 에스크로가 아닙니다. 결제는 거래 당사자가 직접 진행합니다.", payFee: "성사 시에만 FOB 2~3% 수수료 · 미성사 0원",
+      payNoDeal: "아직 결제 조건을 조율 중인 협상이 없습니다.", payMethod: "결제 조건", paySchedule: "비율", settlement: "정산 내역", inspection: "선적 전 검품 (예: SGS)", trace: "TRACE · 소개/합의 기록 보기", traceNone: "TRACE 기록 없음", payLink: "pay.aidodo.kr 결제 오케스트레이션 →", traceTitle: "TRACE",
+      feeLine: "FOB {val} 추정 → 성사 시 FOB 2~3% 수수료 {low}~{high} (비수탁 · 당사자 직접 결제)",
+      noTerms: "아직 제안 조건이 없습니다", days: "일",
+      stage_opened: "접수", stage_ai_terms: "AI 조건 조율·역제안", stage_terms_agreed: "조건 합의", stage_pending_ppr: "양사 대표 PPR 최종 승인 대기", stage_needs_human_review: "대표 승인 대기 (정책 한도 검토)", stage_confirmed: "확정", stage_rejected: "반려", stage_cancelled: "취소",
+      status_open: "모집 중", status_in_negotiation: "협상 중", status_pending_ppr: "PPR 대기", status_deal_confirmed: "확정", status_closed: "종료", status_withdrawn: "철회", status_restricted: "제한",
+    },
+    en: {
+      kicker: "AIDODO Trade · listed company centre (MY)",
+      h1: "My Trade listing MY",
+      lead: "My page for companies listed on the trade.aidodo.kr market (manufacturers, buyers, small businesses). Manage your listing/KYB/PANC badges, quotes, AI negotiations & PPR final approvals, private policy limits and payment terms & fees in one place.",
+      rolePill: "Trade listed company", adminPreview: "Admin preview",
+      refresh: "Refresh", refreshed: "Refreshed", toMarket: "trade.aidodo.kr market ↗",
+      footNote: "<b>Non-custodial</b> — AIDODO never holds goods payment, freight or duties and is not an escrow. AI aligns terms and drafts only; the final contract, price and purchase order take effect only after both principals' (human) PPR final approval.",
+      loading: "Loading…", loadErr: "Could not load.", closing: "Close", count: "{n}",
+      sumListings: "My quotes", sumListingsSub: "Supply (ASK)·Buy (BID)",
+      sumNeg: "In negotiation", sumNegSub: "AI negotiation · PPR pending",
+      sumEntry: "KYB·PANC", sumEntrySub: "Listing trust tier",
+      sumFee: "Fee", sumFeeSub: "FOB 2–3% only on closing",
+      tabEntry: "Listing·KYB·PANC", tabListings: "My quotes (ASK·BID)", tabNeg: "AI negotiations · PPR inbox", tabPolicy: "Private policy limits", tabPay: "Payment terms · fees",
+      companyState: "My listing · KYB status", kybOk: "KYB verified — AI-negotiable", kybWait: "Unverified (invitable) — KYB application needed", kybNone: "No listing or quote yet — start with the KYB application", kybApply: "Apply for KYB listing →",
+      pancTitle: "My PANC card · AIDODO AI verification", pancOk: "AIDODO AI verification passed", pancNone: "PANC card not linked — create one at panc.krsys.net and pass AIDODO AI verification", pancMake: "Create my PANC →", pancApi: "AIDODO AI verification API →",
+      entryNote: "Listing, KYB and PANC status are shown from public quotes and partner records.",
+      newAsk: "+ Post a supply offer (ASK)", newBid: "+ Post a buy request (BID)", noListings: "No quotes yet. Post your first supply offer (ASK) or buy request (BID).",
+      kindAsk: "ASK · supply", kindBid: "BID · buy",
+      addRef: "Register my quote ref", addRefPh: "TL-… (a quote I posted on another device)", addRefBtn: "Add", refAdded: "Registered as my quote.", refBad: "Enter a TL-… ref.",
+      formAsk: "Post a supply offer (ASK)", formBid: "Post a buy request (BID)",
+      fTitle: "Title *", fProduct: "Product *", fPrice: "Unit price (FOB)", fMoq: "MOQ", fLead: "Lead time (days)", fCompany: "Company *", fContactName: "Contact name *", fContactEmail: "Contact email *", fCountry: "Company country (ISO2)", fSpec: "Spec / description",
+      fSubmit: "Post", fCancel: "Cancel", fNote: "Quotes you post appear on the market order book (contacts are masked). Private policy limits are checked only on the server and never shown to the counterparty.", fNeed: "Fill in title, product, company, contact name and email.", formOk: "Posted", formErr: "Could not post",
+      negNote: "AI aligns terms and drafts only — negotiation results are provisional until both principals (humans) give PPR final approval.", noNeg: "No AI negotiations in progress.",
+      round: "Round {n}", sideSupplier: "Supplier side", sideBuyer: "Buyer side", counterpart: "Counterparty",
+      pprWaiting: "Not yet — awaiting principal (human)", pprApprovedBy: "approved ({name})", pprRejectedBy: "rejected ({name})",
+      approverName: "Approver name", approverTitle: "Title (optional)", pprApprove: "PPR final approval", pprReject: "Reject", pprCorrect: "Correct", pprCancel: "Cancel negotiation", openNeg: "Open negotiation →",
+      pprNeedName: "Enter the approver's name (2+ characters).", pprApproveOk: "PPR final approval recorded.", pprRejectOk: "Rejection recorded.", pprDone: "Both principals approved — deal confirmed", pprRejected: "The negotiation ended by principal rejection.",
+      correctPrompt: "Enter the reason for correction and the corrected unit price (optional)", correctReason: "Correction reason", correctPrice: "Corrected unit price (blank = keep)", doCorrect: "Record correction", cancelReason: "Cancellation reason", doCancel: "Confirm cancel", roundSent: "Correction round recorded.", cancelDone: "Negotiation cancelled.", reasonNeed: "Enter a reason.",
+      policyTitle: "Private policy limits (walk-away line)", policyLead: "Set a floor price, budget cap, minimum MOQ, maximum lead time and maximum deposit %. The server flags any term outside these limits and escalates it to principal approval. Values are never shown to the counterparty.",
+      polMinPrice: "Min unit price (supplier floor)", polMaxBudget: "Max budget unit price (buyer)", polMinMoq: "Min MOQ", polMaxLead: "Max lead time (days)", polMaxDeposit: "Max deposit (%)",
+      polSave: "Save (this device)", polSaved: "Saved — applied when you post a new quote.", polApplied: "Saved on this device — applied to new quotes", polNone: "No private policy limits set yet.", polTokenNote: "Private policy limits saved — the policy_token is shown only once:",
+      payTitle: "Payment terms & fee ledger", payNonCustody: "Non-custodial — AIDODO does not hold goods payment, freight or duties and is not an escrow. The parties settle directly.", payFee: "FOB 2–3% fee only on a closed deal · zero otherwise",
+      payNoDeal: "No negotiation with payment terms yet.", payMethod: "Payment terms", paySchedule: "Split", settlement: "Settlement ledger", inspection: "Pre-shipment inspection (e.g. SGS)", trace: "View TRACE · introduction/agreement record", traceNone: "No TRACE record", payLink: "pay.aidodo.kr payment orchestration →", traceTitle: "TRACE",
+      feeLine: "Est. FOB {val} → FOB 2–3% fee {low}–{high} on closing (non-custodial · parties pay directly)",
+      noTerms: "No proposed terms yet", days: "days",
+      stage_opened: "Opened", stage_ai_terms: "AI terms · counter-offer", stage_terms_agreed: "Terms agreed", stage_pending_ppr: "Awaiting both principals' PPR", stage_needs_human_review: "Principal review (policy boundary)", stage_confirmed: "Confirmed", stage_rejected: "Rejected", stage_cancelled: "Cancelled",
+      status_open: "Open", status_in_negotiation: "In negotiation", status_pending_ppr: "Awaiting PPR", status_deal_confirmed: "Confirmed", status_closed: "Closed", status_withdrawn: "Withdrawn", status_restricted: "Restricted",
+    },
+  };
+
+  function tt(key, vars) {
+    const dict = TM_T[state.lang] || TM_T.ko;
+    let text = dict[key] ?? TM_T.ko[key] ?? key;
+    if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, v ?? "");
+    return text;
+  }
+  function tmIsTrade() {
+    if (state.site === "trade") return true;
+    try { return String(new URLSearchParams(location.search).get("site") || "").toLowerCase() === "trade"; } catch { return false; }
+  }
+  function tmEmail() { return String(state.me?.user?.email || state.me?.profile?.email || "").toLowerCase(); }
+  function tmLocal() {
+    if (TM.local) return TM.local;
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(TM_LS_KEY + ":" + tmEmail()) || "{}"); } catch { raw = null; }
+    if (!raw || typeof raw !== "object") raw = {};
+    if (!Array.isArray(raw.refs)) raw.refs = [];
+    if (!raw.negRefs) raw.negRefs = [];
+    if (!raw.negSides) raw.negSides = {};
+    TM.local = raw;
+    return raw;
+  }
+  function tmLocalSet(o) {
+    TM.local = o;
+    try { localStorage.setItem(TM_LS_KEY + ":" + tmEmail(), JSON.stringify(o)); } catch { /* quota */ }
+  }
+  function tmPolicy() { const p = tmLocal().policy; return p && typeof p === "object" ? p : null; }
+  function tmMaskEmail(email) {
+    const s = String(email || "").trim();
+    const at = s.indexOf("@");
+    if (at <= 0) return s ? "***" : "";
+    const local = s.slice(0, at), domain = s.slice(at + 1);
+    return local.charAt(0) + "*".repeat(Math.max(2, Math.min(4, local.length - 1))) + "@" + domain;
+  }
+  function tmIsMine(it) {
+    if (!it) return false;
+    if (it.ref && tmLocal().refs.includes(it.ref)) return true;
+    const em = tmEmail();
+    if (!em) return false;
+    return Boolean(it.contact_masked && String(it.contact_masked).toLowerCase() === tmMaskEmail(em).toLowerCase());
+  }
+  function tmMyListings() { return (TM.listings || []).filter(tmIsMine); }
+  function tmMyNegs() {
+    const mine = tmMyListings().map((x) => x.ref);
+    const refs = tmLocal().negRefs || [];
+    return (TM.negs || []).filter((n) => refs.includes(n.ref) || mine.includes(n.supply?.ref) || mine.includes(n.demand?.ref));
+  }
+  function tmNegSide(n) {
+    const mine = tmMyListings().map((x) => x.ref);
+    if (n.supply && mine.includes(n.supply.ref)) return "supplier";
+    if (n.demand && mine.includes(n.demand.ref)) return "buyer";
+    return (tmLocal().negSides || {})[n.ref] || "supplier";
+  }
+  function tmTermsShort(terms) {
+    if (!terms) return tt("noTerms");
+    const parts = [];
+    if (terms.unit_price != null) parts.push(`${terms.currency || "USD"} ${terms.unit_price}`);
+    if (terms.incoterms) parts.push(terms.incoterms);
+    if (terms.moq_qty != null) parts.push(`MOQ ${terms.moq_qty}`);
+    if (terms.lead_time_days != null) parts.push(`${terms.lead_time_days} ${tt("days")}`);
+    if (terms.payment_method) parts.push(terms.payment_method);
+    if (terms.payment_schedule) parts.push([terms.payment_schedule.deposit_pct || 0, terms.payment_schedule.mid_pct || 0, terms.payment_schedule.balance_pct || 0].join("/"));
+    if (terms.inspection) parts.push(terms.inspection);
+    return parts.length ? parts.join(" · ") : tt("noTerms");
+  }
+  function tmStagePill(stage) {
+    const key = "stage_" + stage;
+    return `<span class="tm-pill wait">${esc(tt(key))}</span>`;
+  }
+  function tmFeeLine(n) {
+    const terms = n.terms || {};
+    if (terms.unit_price == null || terms.moq_qty == null) return "";
+    const fob = Number(terms.unit_price) * Number(terms.moq_qty);
+    if (!isFinite(fob) || fob <= 0) return "";
+    const fmt = (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 4 });
+    return tt("feeLine", { val: `${terms.currency || "USD"} ${fmt(fob)}`, low: fmt(Math.round(fob * 0.02)), high: fmt(Math.round(fob * 0.03)) });
+  }
+
+  async function tmLoad() {
+    TM.busy = true; TM.err = "";
+    try {
+      const [ls, ns] = await Promise.all([
+        apiFetch("/v1/trade/listings?limit=200"),
+        apiFetch("/v1/trade/negotiations?limit=200"),
+      ]);
+      TM.listings = Array.isArray(ls?.items) ? ls.items : [];
+      TM.negs = Array.isArray(ns?.items) ? ns.items : [];
+      TM.loaded = true;
+    } catch (err) {
+      TM.err = err?.data?.error || err?.message || tt("loadErr");
+    } finally { TM.busy = false; }
+  }
+
+  function tmRenderTabs() {
+    const nav = $("#tmTabs");
+    if (!nav) return;
+    nav.innerHTML = TM_TAB_META.map(([id, n, key]) =>
+      `<button type="button" role="tab" data-tmtab="${id}" aria-selected="${TM.tab === id ? "true" : "false"}" class="${TM.tab === id ? "on" : ""}"><span class="n">${n}</span>${esc(tt(key))}</button>`
+    ).join("");
+  }
+  function tmRenderSummary() {
+    const box = $("#tmSummary");
+    if (!box) return;
+    const list = tmMyListings();
+    const negs = tmMyNegs();
+    const openNeg = negs.filter((n) => !["confirmed", "rejected", "cancelled"].includes(n.stage)).length;
+    const anyKyb = list.some((x) => x.kyb_verified || x.company?.trust?.key === "ai_negotiable");
+    const anyPanc = list.some((x) => x.panc_verified);
+    box.innerHTML = `
+      <button type="button" class="km-stat" data-tm-go="listings"><em><span class="km-dot"></span>${esc(tt("sumListings"))}</em><b>${list.length}</b><small>${esc(tt("sumListingsSub"))}</small></button>
+      <button type="button" class="km-stat" data-tm-go="neg"><em><span class="km-dot"></span>${esc(tt("sumNeg"))}</em><b>${openNeg}</b><small>${esc(tt("sumNegSub"))}</small></button>
+      <button type="button" class="km-stat" data-tm-go="entry"><em><span class="km-dot"></span>${esc(tt("sumEntry"))}</em><b style="font-size:14px">${esc(anyKyb ? tt("kybOk").split(" — ")[0] : anyPanc ? tt("pancOk") : "—")}</b><small>${esc(tt("sumEntrySub"))}</small></button>
+      <button type="button" class="km-stat" data-tm-go="pay"><em><span class="km-dot"></span>${esc(tt("sumFee"))}</em><b style="font-size:14px">FOB 2~3%</b><small>${esc(tt("sumFeeSub"))}</small></button>`;
+  }
+
+  function tmEntryHtml() {
+    const list = tmMyListings();
+    const anyKyb = list.some((x) => x.kyb_verified || x.company?.trust?.key === "ai_negotiable");
+    const anyPanc = list.some((x) => x.panc_verified);
+    const known = list.length > 0;
+    const kybLabel = !known ? tt("kybNone") : anyKyb ? tt("kybOk") : tt("kybWait");
+    const kybCls = !known ? "wait" : anyKyb ? "ok" : "no";
+    return `<div class="km-phead"><h2><span class="n">①</span>${esc(tt("tabEntry"))}</h2><span class="spacer"></span><small>${esc(tt("entryNote"))}</small></div>
+      <div class="km-pbody"><div class="km-grid2">
+        <div class="km-card"><h3>${esc(tt("companyState"))}</h3>
+          <div class="tm-row"><span class="tm-pill ${kybCls}">${esc(kybLabel)}</span>${known ? `<span class="tm-pill">${esc(tt("count", { n: list.length }))}</span>` : ""}</div>
+          <div class="tm-row"><a class="km-btn blue" href="https://trade.aidodo.kr/?lang=ko#kyb" target="_blank" rel="noopener">${esc(tt("kybApply"))}</a></div>
+        </div>
+        <div class="km-card"><h3>${esc(tt("pancTitle"))}</h3>
+          <div class="tm-row"><span class="tm-pill ${anyPanc ? "ok" : "wait"}">${esc(anyPanc ? tt("pancOk") : tt("pancNone"))}</span></div>
+          <div class="tm-row"><a class="km-btn blue" href="https://panc.krsys.net/" target="_blank" rel="noopener">${esc(tt("pancMake"))}</a>
+            <a class="km-btn" href="https://api.aidodo.kr/v1/edu/status" target="_blank" rel="noopener">${esc(tt("pancApi"))}</a></div>
+        </div>
+      </div></div>`;
+  }
+
+  function tmListingFormHtml() {
+    const kind = TM.form;
+    const pol = tmPolicy() || {};
+    const em = state.me?.user?.email || "";
+    const name = state.me?.profile?.name || "";
+    const company = state.me?.profile?.company || "";
+    const fld = (k, lab, attrs = "") => `<div class="tm-field"><label>${esc(tt(lab))}</label><input data-tmf="${k}" ${attrs}></div>`;
+    const pf = (k, lab) => `<div class="tm-field"><label>${esc(tt(lab))}</label><input type="number" step="any" min="0" data-tmf="pol_${k}" value="${pol[k] != null ? esc(pol[k]) : ""}"></div>`;
+    return `<form class="km-card" id="tmListingForm" style="margin-top:10px">
+      <h3>${esc(kind === "supply" ? tt("formAsk") : tt("formBid"))}</h3>
+      <div class="tm-grid">
+        ${fld("title", "fTitle", 'maxlength="160" required')}
+        ${fld("product", "fProduct", 'maxlength="160" required')}
+        ${fld("fob_unit_price", "fPrice", 'type="number" step="0.01" min="0"')}
+        ${fld("moq_qty", "fMoq", 'type="number" min="1"')}
+        ${fld("lead_time_days", "fLead", 'type="number" min="0"')}
+        ${fld("company_name", "fCompany", `maxlength="160" value="${esc(company)}" required`)}
+        ${fld("contact_name", "fContactName", `maxlength="80" value="${esc(name)}" required`)}
+        ${fld("contact_email", "fContactEmail", `type="email" maxlength="200" value="${esc(em)}" required`)}
+        ${fld("company_country", "fCountry", 'maxlength="2" value="KR"')}
+      </div>
+      <div class="tm-field"><label>${esc(tt("fSpec"))}</label><textarea data-tmf="spec" rows="2" maxlength="1500"></textarea></div>
+      <details><summary style="cursor:pointer;font-size:12px;font-weight:700">${esc(tt("policyTitle"))}</summary>
+        <div class="tm-grid" style="margin-top:6px">${pf("min_unit_price", "polMinPrice")}${pf("max_budget_unit_price", "polMaxBudget")}${pf("min_moq_qty", "polMinMoq")}${pf("max_lead_time_days", "polMaxLead")}${pf("max_deposit_pct", "polMaxDeposit")}</div>
+      </details>
+      <p class="tm-note">${esc(tt("fNote"))}</p>
+      <div class="tm-row"><button class="km-btn blue" type="submit" ${TM.formBusy ? "disabled" : ""}>${esc(tt("fSubmit"))}</button>
+        <button class="km-btn" type="button" data-tmact="form-close">${esc(tt("fCancel"))}</button></div>
+    </form>`;
+  }
+
+  function tmListingsHtml() {
+    const list = tmMyListings();
+    let h = `<div class="km-phead"><h2><span class="n">②</span>${esc(tt("tabListings"))}</h2><span class="spacer"></span><small>${esc(tt("count", { n: list.length }))}</small></div>
+      <div class="km-pbody">
+      <div class="tm-row">
+        <button class="km-btn blue" type="button" data-tmact="new-supply">${esc(tt("newAsk"))}</button>
+        <button class="km-btn" type="button" data-tmact="new-demand">${esc(tt("newBid"))}</button>
+      </div>
+      <div class="tm-row" style="margin-top:8px">
+        <input class="input" data-tm="refInput" placeholder="${esc(tt("addRefPh"))}" maxlength="40" style="flex:1 1 220px;min-width:0">
+        <button class="km-btn" type="button" data-tmact="add-ref">${esc(tt("addRefBtn"))}</button>
+      </div>`;
+    if (TM.msg) h += `<div class="km-warnbox" style="margin-top:8px;word-break:break-all">${esc(TM.msg)}</div>`;
+    if (TM.form) h += tmListingFormHtml();
+    if (!list.length) h += `<div class="km-empty" style="margin-top:10px"><b>${esc(tt("noListings"))}</b></div>`;
+    list.forEach((x) => {
+      h += `<div class="tm-card" style="margin-top:8px">
+        <div class="tm-row"><span class="tm-pill">${esc(x.ref)}</span>
+          <span class="tm-pill ${x.kind === "supply" ? "ok" : "wait"}">${esc(x.kind === "supply" ? tt("kindAsk") : tt("kindBid"))}</span>
+          <span class="tm-pill">${esc(tt("status_" + x.status))}</span></div>
+        <h4>${esc(x.title)}</h4>
+        <div class="tm-meta">${esc(x.product || "")} · ${esc(tmTermsShort({ unit_price: x.fob_unit_price, currency: x.currency, incoterms: x.incoterms, moq_qty: x.moq_qty, lead_time_days: x.lead_time_days }))}</div>
+      </div>`;
+    });
+    return h + "</div>";
+  }
+
+  function tmPprBox(n, side) {
+    const p = (n.ppr || {})[side];
+    const cls = p ? (p.decision === "approved" ? " done" : " rejected") : "";
+    const label = side === "supplier" ? tt("sideSupplier") : tt("sideBuyer");
+    const st = p ? (p.decision === "approved" ? "✅ " + esc(tt("pprApprovedBy", { name: p.approver_name || "" })) : "⛔ " + esc(tt("pprRejectedBy", { name: p.approver_name || "" }))) : esc(tt("pprWaiting"));
+    return `<div class="tm-ppr-box${cls}"><b>${esc(label)}</b><div style="margin-top:3px">${st}</div></div>`;
+  }
+
+  function tmNegHtml() {
+    const me = state.me || {};
+    const negs = tmMyNegs();
+    let h = `<div class="km-phead"><h2><span class="n">③</span>${esc(tt("tabNeg"))}</h2><span class="spacer"></span><small>${esc(tt("count", { n: negs.length }))}</small></div>
+      <div class="km-pbody"><p class="tm-note" style="margin:0 0 8px">${esc(tt("negNote"))}</p>`;
+    if (!negs.length) h += `<div class="km-empty"><b>${esc(tt("noNeg"))}</b></div>`;
+    negs.forEach((n) => {
+      const side = tmNegSide(n);
+      const other = side === "supplier" ? n.demand?.company?.name : n.supply?.company?.name;
+      const title = (side === "supplier" ? n.supply?.title : n.demand?.title) || n.ref;
+      const closed = ["confirmed", "rejected", "cancelled"].includes(n.stage);
+      const p = (n.ppr || {})[side];
+      const canPpr = ["terms_agreed", "needs_human_review", "pending_ppr"].includes(n.stage) && !p;
+      const dlg = TM.dialog && TM.dialog.ref === n.ref ? TM.dialog : null;
+      h += `<div class="tm-card" data-tmneg="${esc(n.ref)}" style="margin-top:8px">
+        <div class="tm-row"><span class="tm-pill">${esc(n.ref)}</span>${tmStagePill(n.stage)}<span class="tm-pill">${esc(tt("round", { n: n.round || 1 }))}</span><span class="tm-pill">${esc(side === "supplier" ? tt("sideSupplier") : tt("sideBuyer"))}</span></div>
+        <h4>${esc(title)}</h4>
+        <div class="tm-meta">${esc(tt("counterpart"))}: ${esc(other || "-")} · ${esc(tmTermsShort(n.terms))}</div>
+        <div class="tm-ppr">${tmPprBox(n, "supplier")}${tmPprBox(n, "buyer")}</div>`;
+      if (canPpr) {
+        h += `<div class="tm-grid">
+          <div class="tm-field"><label>${esc(tt("approverName"))}</label><input data-tm="approver_name" value="${esc(me.profile?.name || "")}" maxlength="80"></div>
+          <div class="tm-field"><label>${esc(tt("approverTitle"))}</label><input data-tm="approver_title" maxlength="80"></div></div>
+          <div class="tm-row"><button class="km-btn blue" type="button" data-tmact="ppr-approve" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("pprApprove"))}</button>
+            <button class="km-btn danger" type="button" data-tmact="ppr-reject" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("pprReject"))}</button></div>`;
+      }
+      if (!closed) {
+        h += `<div class="tm-row"><button class="km-btn" type="button" data-tmact="dlg-correct" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("pprCorrect"))}</button>
+          <button class="km-btn danger" type="button" data-tmact="dlg-cancel" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("pprCancel"))}</button>
+          <a class="km-btn" href="https://trade.aidodo.kr/?lang=${state.lang === "en" ? "en" : "ko"}#negotiations" target="_blank" rel="noopener">${esc(tt("openNeg"))}</a></div>`;
+      }
+      if (dlg && dlg.type === "correct") {
+        h += `<div class="tm-card" style="background:#fff">
+          <div class="tm-meta">${esc(tt("correctPrompt"))}</div>
+          <div class="tm-field"><label>${esc(tt("correctReason"))}</label><input data-tm="correctReason" maxlength="300"></div>
+          <div class="tm-field"><label>${esc(tt("correctPrice"))}</label><input data-tm="correctPrice" type="number" step="0.01" min="0" value="${n.terms?.unit_price != null ? esc(n.terms.unit_price) : ""}"></div>
+          <div class="tm-row"><button class="km-btn blue" type="button" data-tmact="do-correct" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("doCorrect"))}</button>
+            <button class="km-btn" type="button" data-tmact="dlg-close">${esc(tt("fCancel"))}</button></div></div>`;
+      }
+      if (dlg && dlg.type === "cancel") {
+        h += `<div class="tm-card" style="background:#fff">
+          <div class="tm-field"><label>${esc(tt("cancelReason"))}</label><input data-tm="cancelReason" maxlength="300"></div>
+          <div class="tm-row"><button class="km-btn danger" type="button" data-tmact="do-cancel" data-ref="${esc(n.ref)}" data-side="${side}">${esc(tt("doCancel"))}</button>
+            <button class="km-btn" type="button" data-tmact="dlg-close">${esc(tt("fCancel"))}</button></div></div>`;
+      }
+      if (TM.trace && TM.trace.ref === n.ref) {
+        h += `<div class="tm-card" style="background:#fff"><h4>${esc(tt("traceTitle"))} · ${esc(n.ref)}</h4>
+          <dl class="tm-kv"><dt>introduction_record</dt><dd>${esc(JSON.stringify(TM.trace.data.introduction_record || null))}</dd>
+          <dt>agreement_log</dt><dd>${esc(JSON.stringify(TM.trace.data.agreement_log || null))}</dd>
+          <dt>fee_claim_basis</dt><dd>${esc(TM.trace.data.fee_claim_basis || "")}</dd></dl>
+          <pre class="km-code" style="max-height:200px;overflow:auto">${esc(JSON.stringify(TM.trace.data.trace || [], null, 1))}</pre></div>`;
+      }
+      h += "</div>";
+    });
+    return h + "</div>";
+  }
+
+  function tmPolicyHtml() {
+    const p = tmPolicy() || {};
+    const fld = (k, lab) => `<div class="tm-field"><label>${esc(tt(lab))}</label><input type="number" step="any" min="0" data-tmpol="${k}" value="${p[k] != null ? esc(p[k]) : ""}"></div>`;
+    return `<div class="km-phead"><h2><span class="n">④</span>${esc(tt("tabPolicy"))}</h2></div>
+      <div class="km-pbody"><p class="tm-note" style="margin:0 0 8px">${esc(tt("policyLead"))}</p>
+      <div class="km-card"><h3>${esc(tt("policyTitle"))}</h3>
+        <div class="tm-grid">${fld("min_unit_price", "polMinPrice")}${fld("max_budget_unit_price", "polMaxBudget")}${fld("min_moq_qty", "polMinMoq")}${fld("max_lead_time_days", "polMaxLead")}${fld("max_deposit_pct", "polMaxDeposit")}</div>
+        <div class="tm-row" style="margin-top:8px"><button class="km-btn blue" type="button" data-tmact="save-policy">${esc(tt("polSave"))}</button>
+          <span class="tm-note">${esc(p && Object.keys(p).length ? tt("polApplied") : tt("polNone"))}</span></div>
+      </div></div>`;
+  }
+
+  function tmPayHtml() {
+    const negs = tmMyNegs();
+    let h = `<div class="km-phead"><h2><span class="n">⑤</span>${esc(tt("tabPay"))}</h2></div>
+      <div class="km-pbody"><div class="km-card hot"><h3>💳 ${esc(tt("payTitle"))}</h3>
+        <div class="tm-meta">${esc(tt("payNonCustody"))}</div>
+        <div class="tm-meta">${esc(tt("payFee"))}</div>
+        <div class="tm-row"><a class="km-btn blue" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(tt("payLink"))}</a></div></div>`;
+    if (!negs.length) h += `<div class="km-empty" style="margin-top:10px"><b>${esc(tt("payNoDeal"))}</b></div>`;
+    negs.forEach((n) => {
+      const terms = n.terms || {};
+      const ps = terms.payment_schedule;
+      const sched = ps ? `${ps.deposit_pct || 0}/${ps.mid_pct || 0}/${ps.balance_pct || 0}` : "-";
+      const fee = tmFeeLine(n);
+      h += `<div class="tm-card" style="margin-top:8px">
+        <div class="tm-row"><span class="tm-pill">${esc(n.ref)}</span>${tmStagePill(n.stage)}<span class="tm-pill">${esc(tt("payMethod"))}: ${esc(terms.payment_method || "-")}</span><span class="tm-pill">${esc(tt("paySchedule"))}: ${esc(sched)}</span></div>
+        <dl class="tm-kv"><dt>${esc(tt("settlement"))}</dt><dd>${esc(fee || tt("payFee"))}</dd><dt>${esc(tt("inspection"))}</dt><dd>${esc(terms.inspection || "-")}</dd></dl>
+        <div class="tm-row"><button class="km-btn" type="button" data-tmact="trace" data-ref="${esc(n.ref)}">${esc(tt("trace"))}</button></div></div>`;
+    });
+    return h + "</div>";
+  }
+
+  function tmRender() {
+    const root = $("#tradeMy");
+    if (!root || !state.me) return;
+    const lang = state.lang === "en" ? "en" : "ko";
+    const kick = $("#tmKicker"); if (kick) kick.textContent = tt("kicker");
+    const h1 = $("#tmH1"); if (h1) h1.textContent = tt("h1");
+    const lead = $("#tmLead"); if (lead) lead.textContent = tt("lead");
+    const pill = $("#tmRolePill"); if (pill) pill.textContent = state.isAdmin ? tt("adminPreview") : tt("rolePill");
+    const rf = $("#tmRefresh"); if (rf) rf.textContent = tt("refresh");
+    const mk = $("#tmMarketLink"); if (mk) mk.textContent = tt("toMarket");
+    const fn = $("#tmFootNote"); if (fn) fn.innerHTML = tt("footNote");
+    tmRenderTabs();
+    tmRenderSummary();
+    const panels = { entry: tmEntryHtml(), listings: tmListingsHtml(), neg: tmNegHtml(), policy: tmPolicyHtml(), pay: tmPayHtml() };
+    $$("#tmPanels [data-tm-panel]").forEach((p) => {
+      const id = p.getAttribute("data-tm-panel");
+      p.innerHTML = TM.err && !TM.loaded ? `<div class="km-err">${esc(tt("loadErr"))} (${esc(TM.err)})</div>` : (TM.busy && !TM.loaded ? `<div class="km-loading">${esc(tt("loading"))}</div>` : panels[id] || "");
+      p.hidden = id !== TM.tab;
+    });
+  }
+
+  function tmShowTab(tab) {
+    if (!TM_TABS.includes(tab)) tab = "entry";
+    TM.tab = tab;
+    $$("#tmPanels [data-tm-panel]").forEach((p) => { p.hidden = p.getAttribute("data-tm-panel") !== tab; });
+    $$("#tmTabs [data-tmtab]").forEach((b) => {
+      const on = b.getAttribute("data-tmtab") === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    try { history.replaceState(null, "", location.pathname + location.search + "#tm-" + tab); } catch { /* noop */ }
+    tmRender();
+  }
+
+  /* ── Trade MY 진입·모드 ── */
+  function tmEnter() {
+    TM.local = null; TM.loaded = false; TM.err = ""; TM.form = ""; TM.dialog = null; TM.trace = null;
+    let tab = "entry";
+    try { const q = new URLSearchParams(location.search).get("tmtab"); const h = String(location.hash || ""); if (TM_TABS.includes(q)) tab = q; else if (h.startsWith("#tm-") && TM_TABS.includes(h.slice(4))) tab = h.slice(4); } catch { /* noop */ }
+    TM.tab = tab;
+    tmRender();
+    tmLoad().then(() => tmRender());
+  }
+  async function tmRefreshAll() {
+    TM.local = null; TM.loaded = false; TM.err = "";
+    try { state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`); } catch { /* keep */ }
+    await tmLoad();
+    tmRender();
+    toast(tt("refreshed"));
+  }
+
+  async function tmAct(el) {
+    const act = el.getAttribute("data-tmact");
+    if (!act) return;
+    if (act === "new-supply") { TM.form = TM.form === "supply" ? "" : "supply"; TM.tab = "listings"; tmRender(); return; }
+    if (act === "new-demand") { TM.form = TM.form === "demand" ? "" : "demand"; TM.tab = "listings"; tmRender(); return; }
+    if (act === "form-close") { TM.form = ""; tmRender(); return; }
+    if (act === "add-ref") {
+      const inp = $("#tradeMy [data-tm='refInput']");
+      const ref = String(inp?.value || "").trim().toUpperCase();
+      if (!/^TL-[A-Z0-9-]{4,}$/.test(ref)) { toast(tt("refBad")); return; }
+      const o = tmLocal(); if (!o.refs.includes(ref)) o.refs.unshift(ref); tmLocalSet(o); if (inp) inp.value = "";
+      toast(tt("refAdded")); tmRender(); return;
+    }
+    if (act === "save-policy") {
+      const obj = {};
+      $$("#tradeMy [data-tmpol]").forEach((inp) => { const k = inp.getAttribute("data-tmpol"); const v = String(inp.value || "").trim(); if (v !== "" && isFinite(Number(v))) obj[k] = Number(v); });
+      const o = tmLocal(); o.policy = Object.keys(obj).length ? obj : null; tmLocalSet(o);
+      toast(tt("polSaved")); tmRender(); return;
+    }
+    if (act === "ppr-approve" || act === "ppr-reject") { await tmPpr(el, act === "ppr-approve" ? "approved" : "rejected"); return; }
+    if (act === "dlg-correct") { TM.dialog = { type: "correct", ref: el.getAttribute("data-ref"), side: el.getAttribute("data-side") || "supplier" }; tmRender(); return; }
+    if (act === "dlg-cancel") { TM.dialog = { type: "cancel", ref: el.getAttribute("data-ref"), side: el.getAttribute("data-side") || "supplier" }; tmRender(); return; }
+    if (act === "dlg-close") { TM.dialog = null; TM.trace = null; tmRender(); return; }
+    if (act === "do-correct") { await tmDoCorrect(el); return; }
+    if (act === "do-cancel") { await tmDoCancel(el); return; }
+    if (act === "trace") { await tmShowTrace(el.getAttribute("data-ref")); return; }
+  }
+
+  async function tmPpr(el, decision) {
+    const ref = el.getAttribute("data-ref"); const side = el.getAttribute("data-side") || "supplier";
+    const card = el.closest("[data-tmneg]") || $("#tradeMy");
+    const nameEl = card.querySelector("[data-tm='approver_name']"); const titleEl = card.querySelector("[data-tm='approver_title']");
+    const name = nameEl ? nameEl.value.trim() : ""; const title = titleEl ? titleEl.value.trim() : "";
+    if (name.length < 2) { toast(tt("pprNeedName")); if (nameEl) nameEl.focus(); return; }
+    try {
+      const d = await apiFetch(`/v1/trade/negotiations/${encodeURIComponent(ref)}/ppr`, { method: "POST", body: { side, approver_name: name, approver_title: title, decision, note: "" } });
+      const item = d?.item || {};
+      toast(item.stage === "confirmed" ? tt("pprDone") : item.stage === "rejected" ? tt("pprRejected") : decision === "approved" ? tt("pprApproveOk") : tt("pprRejectOk"));
+      await tmLoad(); tmRender();
+    } catch (err) { toast(tt("formErr") + " " + (err?.data?.error || err?.message || "")); }
+  }
+  async function tmDoCorrect(el) {
+    const ref = el.getAttribute("data-ref"); const side = el.getAttribute("data-side") || "supplier";
+    const card = el.closest("[data-tmneg]") || $("#tradeMy");
+    const reason = String(card.querySelector("[data-tm='correctReason']")?.value || "").trim();
+    const price = String(card.querySelector("[data-tm='correctPrice']")?.value || "").trim();
+    if (!reason) { toast(tt("reasonNeed")); return; }
+    const n = (TM.negs || []).find((x) => x.ref === ref) || {};
+    const terms = { ...(n.terms || {}) };
+    if (price !== "" && isFinite(Number(price))) terms.unit_price = Number(price);
+    try {
+      await apiFetch(`/v1/trade/negotiations/${encodeURIComponent(ref)}/correct`, { method: "POST", body: { side, agent: "human", reason, corrected_terms: terms } });
+      TM.dialog = null; toast(tt("roundSent"));
+      await tmLoad(); tmRender();
+    } catch (err) { toast(tt("formErr") + " " + (err?.data?.error || err?.message || "")); }
+  }
+  async function tmDoCancel(el) {
+    const ref = el.getAttribute("data-ref"); const side = el.getAttribute("data-side") || "supplier";
+    const card = el.closest("[data-tmneg]") || $("#tradeMy");
+    const reason = String(card.querySelector("[data-tm='cancelReason']")?.value || "").trim();
+    if (!reason) { toast(tt("reasonNeed")); return; }
+    try {
+      await apiFetch(`/v1/trade/negotiations/${encodeURIComponent(ref)}/cancel`, { method: "POST", body: { side, reason } });
+      TM.dialog = null; toast(tt("cancelDone"));
+      await tmLoad(); tmRender();
+    } catch (err) { toast(tt("formErr") + " " + (err?.data?.error || err?.message || "")); }
+  }
+  async function tmShowTrace(ref) {
+    if (TM.trace && TM.trace.ref === ref) { TM.trace = null; tmRender(); return; }
+    try {
+      const d = await apiFetch(`/v1/trade/negotiations/${encodeURIComponent(ref)}/trace`);
+      TM.trace = { ref, data: d || {} };
+    } catch { toast(tt("traceNone")); TM.trace = null; }
+    tmRender();
+  }
+  async function tmSubmitListing(form) {
+    if (TM.formBusy) return;
+    const get = (k) => String(form.querySelector(`[data-tmf='${k}']`)?.value || "").trim();
+    const kind = TM.form;
+    const body = {
+      kind, title: get("title"), product: get("product"), spec: get("spec"),
+      company_name: get("company_name"), contact_name: get("contact_name"), contact_email: get("contact_email"),
+      company_country: get("company_country") || "KR",
+    };
+    if (!body.title || body.title.length < 2 || !body.product || body.product.length < 2 || !body.company_name || !body.contact_name || !body.contact_email) {
+      toast(tt("fNeed")); return;
+    }
+    ["fob_unit_price", "moq_qty", "lead_time_days"].forEach((k) => { const v = get(k); if (v !== "" && isFinite(Number(v))) body[k] = Number(v); });
+    const pol = {};
+    TM_POL_KEYS.forEach((k) => { const v = get("pol_" + k); if (v !== "" && isFinite(Number(v))) pol[k] = Number(v); });
+    if (Object.keys(pol).length) body.private_policy = pol;
+    TM.formBusy = true; tmRender();
+    try {
+      const res = await apiFetch("/v1/trade/listings", { method: "POST", body });
+      const item = res?.item || {};
+      if (item.ref) { const o = tmLocal(); if (!o.refs.includes(item.ref)) o.refs.unshift(item.ref); tmLocalSet(o); }
+      TM.form = ""; TM.formBusy = false;
+      if (res?.policy_token) { TM.msg = tt("polTokenNote") + " " + res.policy_token; TM.msgKind = "ok"; }
+      toast(tt("formOk") + (item.ref ? " · " + item.ref : ""));
+      await tmLoad(); tmRender();
+    } catch (err) {
+      TM.formBusy = false; tmRender();
+      toast(tt("formErr") + " " + (err?.data?.error || err?.message || ""));
+    }
+  }
+
+  /* ── Trade MY 이벤트 ── */
+  const tmRootEl = $("#tradeMy");
+  if (tmRootEl) tmRootEl.addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-tm-go]");
+    if (go) { tmShowTab(go.getAttribute("data-tm-go")); return; }
+    const tab = ev.target.closest("[data-tmtab]");
+    if (tab) { tmShowTab(tab.getAttribute("data-tmtab")); return; }
+    const act = ev.target.closest("[data-tmact]");
+    if (act) { tmAct(act); return; }
+  });
+  if (tmRootEl) tmRootEl.addEventListener("submit", (ev) => {
+    if (ev.target && ev.target.id === "tmListingForm") { ev.preventDefault(); tmSubmitListing(ev.target); }
+  });
+  const tmRefreshBtn = $("#tmRefresh");
+  if (tmRefreshBtn) tmRefreshBtn.addEventListener("click", tmRefreshAll);
+
+
   function renderDash() {
     const me = state.me;
     if (!me) return;
@@ -5085,6 +5709,8 @@
       renderDash();
       if (kmIsKamf()) {
         kmEnter();
+      } else if (tmIsTrade()) {
+        tmEnter();
       } else {
         initActivity();
         const invAllWrap = $("#invAllWrap");

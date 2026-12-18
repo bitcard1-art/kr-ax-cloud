@@ -1,0 +1,179 @@
+{
+ "checks": [
+  {
+   "name": "A1 Trade MY 표시 · AX Cloud MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 dash-head 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 탭 5개",
+   "ok": true,
+   "detail": "①\n입점·KYB·판크\n②\n내 호가 (ASK·BID)\n③\nAI 협상·PPR 승인함\n④\n비공개 정책 한도\n⑤\n결제 조건·수수료"
+  },
+  {
+   "name": "A4 요약 4카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 내 호가 1건(마스킹 이메일 일치)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 입점 탭 KYB 인증 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 판크 배지 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 1440 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B1 내 호가 목록(TL-QA0001)",
+   "ok": true,
+   "detail": "②\n내 호가 (ASK·BID)\n1건\n+ 공급 오퍼(ASK) 등록\n+ 구매 요청(BID) 등록\n추가\nTL-QA0001\nASK · 공급\n협상 중\nK-뷰티 세럼 30ml OEM 공급\n스킨케어 세럼 · USD 4.2 · FOB · MOQ 1000 · 21 일"
+  },
+  {
+   "name": "B2 새 호가 폼 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B3 등록 후 policy_token 안내",
+   "ok": true,
+   "detail": "②\n내 호가 (ASK·BID)\n1건\n+ 공급 오퍼(ASK) 등록\n+ 구매 요청(BID) 등록\n추가\n비공개 정책 한도가 저장되었습니다 — policy_token은 지금 한 번만 표시됩니다: qa-policy-token-123\nTL-QA0001\nASK · 공급\n협상 중\nK-뷰티 세럼 30ml OEM 공급\n스킨케어 세럼 · USD 4.2 · FOB · MOQ 1"
+  },
+  {
+   "name": "C1 협상 2건 표시",
+   "ok": true,
+   "detail": "③\nAI 협상·PPR 승인함\n2건\n\nAI는 조건 조율·초안까지만 — AI 협상 결과는 양사 대표(사람) PPR 최종 승인 전까지 법적 구속력이 없는 잠정 초안입니다.\n\nTN-QA0001\n조건 합의\n라운드 2\n제조사·공급자 측\nK-뷰티 세럼 30ml OEM 공급\n상대: Viet Beauty Import · USD 3.8 · FOB · MOQ 1000 · 21"
+  },
+  {
+   "name": "C2 PPR 상태 표시(승인됨/미승인)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 승인 폼(TN-QA0001)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C4 TN-QA0002 는 이미 승인 → 승인 버튼 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5 PPR 승인 후 토스트",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6 정정 폼 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C7 정정·취소 동작(에러 없음)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D1 정책 저장 토스트",
+   "ok": true,
+   "detail": "저장했습니다 — 새 호가 등록 때 함께 서버에 저장됩니다."
+  },
+  {
+   "name": "D2 정책 localStorage 저장",
+   "ok": true,
+   "detail": "['{\"refs\":[\"TL-QA0003\"],\"negRefs\":[],\"negSides\":{},\"policy\":{\"min_unit_price\":3.5,\"max_deposit_pct\":30}}']"
+  },
+  {
+   "name": "E1 비수탁 원칙 문구",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E2 결제 조건(T/T · 30/40/30)",
+   "ok": true,
+   "detail": "⑤\n결제 조건·수수료\n💳 자금거래·결제 조건 조율 & 수수료 내역\n비수탁 원칙 — AIDODO는 물품 대금·운임·관세를 수탁·보관하지 않으며 에스크로가 아닙니다. 결제는 거래 당사자가 직접 진행합니다.\n성사 시에만 FOB 2~3% 수수료 · 미성사 0원\npay.aidodo.kr 결제 오케스트레이션 →\nTN-QA0001\n조건 합의\n결제 조건: T/T\n비율: "
+  },
+  {
+   "name": "E3 수수료 내역(FOB 2~3%)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "E4 TRACE 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F tab entry 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "F tab listings 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "F tab neg 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "F tab policy 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "F tab pay 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "G1 EN 문구",
+   "ok": true,
+   "detail": "AIDODO Trade · listed company centre (MY)\nMy Trade listing MY\n\nMy page for companies listed on the trade.aidodo.kr marke"
+  },
+  {
+   "name": "H1 site=cloud → Trade MY 숨김 · AX MY 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "I1 owner + site=trade → Trade MY",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Z 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Z 페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [],
+ "ok": true
+}
