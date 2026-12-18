@@ -51,12 +51,15 @@
     cloud: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
     bpo: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
     pay: { space: { href: ACCOUNT_TAB("invoices"), key: "spaceInvoice" } },
-    kamf: { space: { href: "https://kamf.aidodo.kr/?mode=owner", key: "spaceOwner" } },
+    kamf: { space: { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" } },
     pro: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
     showcase: { space: { href: "https://showcase.aidodo.kr/#memo", key: "spaceDiary" } }
   };
   // 사이트별 추가 바로가기(역할에 맞는 화면) — pay 는 인보이스·정산 계좌를 바로 연다.
   var SITE_EXTRAS = {
+    cloud: [
+      { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" }
+    ],
     pay: [
       { href: ACCOUNT_TAB("settlement"), key: "spaceSettle" },
       { href: ACCOUNT_TAB("wallet"), key: "spaceWallet" }
@@ -80,7 +83,7 @@
     ko: {
       login: "로그인", loginAria: "로그인 · AIDODO 통합 회원",
       menuAria: "계정 메뉴", mySpace: "내 공간", spaceInq: "내 문의",
-      spaceOwner: "사장님 관리 화면", spaceDiary: "내 일기",
+      spaceOwner: "사장님 관리 화면", spaceKamf: "KAMF 내 기업·매장 센터", spaceDiary: "내 일기",
       spaceInvoice: "내 인보이스", spaceSettle: "정산 계좌", spaceWallet: "포인트 지갑",
       settings: "계정 설정", admin: "관리자 콘솔", portal: "고객사 포털", roleTest: "역할 전환 테스트",
       modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
@@ -91,7 +94,7 @@
     en: {
       login: "Log in", loginAria: "Log in · AIDODO account",
       menuAria: "Account menu", mySpace: "My space", spaceInq: "My inquiries",
-      spaceOwner: "Owner console", spaceDiary: "My diary",
+      spaceOwner: "Owner console", spaceKamf: "KAMF company & store centre", spaceDiary: "My diary",
       spaceInvoice: "My invoices", spaceSettle: "Settlement account", spaceWallet: "Points wallet",
       settings: "Account settings", admin: "Admin console", portal: "Customer portal", roleTest: "Role test",
       modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
@@ -102,7 +105,7 @@
     vi: {
       login: "Đăng nhập", loginAria: "Đăng nhập · Tài khoản AIDODO",
       menuAria: "Menu tài khoản", mySpace: "Không gian của tôi", spaceInq: "Yêu cầu của tôi",
-      spaceOwner: "Màn hình quản lý", spaceDiary: "Nhật ký của tôi",
+      spaceOwner: "Màn hình quản lý", spaceKamf: "Trung tâm doanh nghiệp · cửa hàng KAMF", spaceDiary: "Nhật ký của tôi",
       spaceInvoice: "Hóa đơn của tôi", spaceSettle: "Tài khoản quyết toán", spaceWallet: "Ví điểm",
       settings: "Cài đặt tài khoản", admin: "Bảng quản trị", portal: "Cổng khách hàng", roleTest: "Kiểm thử vai trò",
       modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
@@ -113,7 +116,7 @@
     ja: {
       login: "ログイン", loginAria: "ログイン · AIDODO アカウント",
       menuAria: "アカウントメニュー", mySpace: "マイスペース", spaceInq: "私の相談",
-      spaceOwner: "オーナー管理画面", spaceDiary: "私の日記",
+      spaceOwner: "オーナー管理画面", spaceKamf: "KAMF 企業・店舗センター", spaceDiary: "私の日記",
       spaceInvoice: "私の請求書", spaceSettle: "精算口座", spaceWallet: "ポイント財布",
       settings: "アカウント設定", admin: "管理コンソール", portal: "顧客ポータル", roleTest: "ロール切替テスト",
       modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
@@ -124,7 +127,7 @@
     zh: {
       login: "登入", loginAria: "登入 · AIDODO 帳戶",
       menuAria: "帳戶選單", mySpace: "我的空間", spaceInq: "我的詢問",
-      spaceOwner: "老闆管理畫面", spaceDiary: "我的日記",
+      spaceOwner: "老闆管理畫面", spaceKamf: "KAMF 企業・門市中心", spaceDiary: "我的日記",
       spaceInvoice: "我的發票", spaceSettle: "結算帳戶", spaceWallet: "點數錢包",
       settings: "帳戶設定", admin: "管理主控台", portal: "客戶入口網站", roleTest: "角色切換測試",
       modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",

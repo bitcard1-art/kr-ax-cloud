@@ -428,6 +428,183 @@
     .role-grid{grid-template-columns:1fr}
     .role-card .rc-scope{min-height:0}
   }
+
+  /* ══ KAMF 가입 기업·매장 전용 MY (#kamfMy) ═══════════════════ */
+  #kamfMy{display:block;margin-bottom:18px}
+  #kamfMy[hidden]{display:none !important}
+  #axMyBody[hidden]{display:none !important}
+  .km-top{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .km-top .km-top-main{min-width:0;flex:1 1 320px}
+  .km-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.07em;
+    color:#8a4e10;background:#fff3e2;border:1px solid #f0dcc0;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .km-top h1{font-size:26px;letter-spacing:-.03em;margin:0 0 6px;word-break:keep-all}
+  .km-top .lead{max-width:740px;font-size:13.5px;line-height:1.65}
+  .km-top-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .km-pill{background:#fff3e2;color:#8a4e10;border-color:#f0dcc0}
+  .km-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .km-stat{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;
+    text-align:left;display:grid;gap:3px;min-width:0;cursor:pointer;color:inherit;font:inherit;
+    transition:border-color .15s,transform .15s,box-shadow .15s}
+  .km-stat:hover{border-color:#f0c58e;transform:translateY(-1px)}
+  .km-stat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .km-stat em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:5px}
+  .km-stat em .km-dot{width:7px;height:7px;border-radius:50%;background:#e07a1f;display:inline-block;flex:none}
+  .km-stat b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:break-word;line-height:1.25}
+  .km-stat small{font-size:11px;color:var(--muted);line-height:1.45;word-break:break-word}
+  .km-tabs{display:flex;gap:4px;background:#f1f5fb;border-radius:12px;padding:4px;margin:0 0 14px;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%}
+  .km-tabs::-webkit-scrollbar{display:none}
+  .km-tabs button{flex:1 0 auto;border:0;background:transparent;border-radius:9px;padding:9px 11px;font-size:12.5px;
+    font-weight:750;color:#4b5b76;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+  .km-tabs button .n{font-size:10.5px;font-weight:800;color:#8a4e10;background:#fff3e2;border-radius:6px;padding:1px 5px;flex:none}
+  .km-tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(16,30,56,.10)}
+  .km-tabs button.on .n{background:#e07a1f;color:#fff}
+  .km-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .km-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .km-panel[hidden]{display:none !important}
+  .km-phead{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .km-phead h2{font-size:16px;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .km-phead h2 .n{flex:none;width:22px;height:22px;border-radius:7px;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+  .km-phead .spacer{flex:1}
+  .km-phead small{font-size:11.5px;color:var(--muted)}
+  .km-pbody{padding:16px}
+  .km-pbody > .lead{font-size:13px;line-height:1.65;margin:0 0 14px}
+  .km-sec{margin:0 0 18px}
+  .km-sec:last-child{margin-bottom:0}
+  .km-sec h3{font-size:13.5px;letter-spacing:-.01em;margin:0 0 8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .km-sec h3 .km-tag{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:5px;background:#fff3e2;color:#8a4e10}
+  .km-sec h3 .km-tag.neutral{background:var(--grey-soft);color:var(--grey)}
+  .km-sec > .km-sub{font-size:11.8px;color:var(--muted);line-height:1.6;margin:-3px 0 9px}
+  .km-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .km-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .km-card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;min-width:0;display:grid;gap:6px;align-content:start}
+  .km-card.soft{background:#fbfcfe}
+  .km-card.hot{border-color:#f0c58e;background:linear-gradient(180deg,#fffaf4,#fff)}
+  .km-card .km-big{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .km-card .km-big small{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:0}
+  .km-card .km-lbl{font-size:11.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .km-card .km-txt{font-size:12px;line-height:1.6;color:#33415c;word-break:break-word}
+  .km-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
+    border:1px solid transparent;white-space:nowrap;line-height:1.4}
+  .km-badge.ok{background:var(--ok-soft);color:var(--ok);border-color:#c9e9d9}
+  .km-badge.warn{background:var(--warn-soft);color:var(--warn);border-color:#f0dcc0}
+  .km-badge.bad{background:var(--danger-soft);color:var(--danger);border-color:#f3cfcb}
+  .km-badge.neutral{background:var(--grey-soft);color:var(--grey);border-color:#e0e5ee}
+  .km-badge.info{background:var(--accent-soft);color:#1e4ba8;border-color:#cfdffb}
+  .km-badge.orange{background:#fff3e2;color:#8a4e10;border-color:#f0dcc0}
+  .km-bar{height:8px;border-radius:999px;background:#eef2f8;overflow:hidden}
+  .km-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f0a04b,#e07a1f)}
+  .km-bar.blue i{background:linear-gradient(90deg,#6a9bff,#2f6fed)}
+  .km-bar.proj i{background:repeating-linear-gradient(45deg,#f0a04b,#f0a04b 5px,#f7c48f 5px,#f7c48f 10px)}
+  .km-vs{display:grid;gap:7px}
+  .km-vs-row{display:grid;grid-template-columns:92px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:11.8px}
+  .km-vs-row .k{color:var(--muted);font-weight:700;word-break:keep-all;line-height:1.35}
+  .km-vs-row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+  .km-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .km-row{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-bottom:1px solid var(--line-2);min-width:0}
+  .km-row:last-child{border-bottom:0}
+  .km-row .km-row-main{flex:1;min-width:0}
+  .km-row .km-t{font-size:13px;font-weight:700;letter-spacing:-.01em;word-break:break-word;line-height:1.45}
+  .km-row .km-m{font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:break-word}
+  .km-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .km-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:750;border-radius:8px;
+    padding:6px 10px;border:1px solid #cfd8e6;background:#fff;color:#20304d;cursor:pointer;text-decoration:none;white-space:nowrap;line-height:1.35}
+  .km-btn:hover{border-color:#a9b7cc;background:#f8fafd;text-decoration:none}
+  .km-btn.primary{background:#e07a1f;border-color:#e07a1f;color:#fff}
+  .km-btn.primary:hover{background:#c86812}
+  .km-btn.blue{background:var(--accent);border-color:var(--accent);color:#fff}
+  .km-btn.blue:hover{background:#255fd6}
+  .km-btn.danger{border-color:#f3cfcb;color:var(--danger)}
+  .km-btn.danger:hover{background:var(--danger-soft)}
+  .km-btn.good{border-color:#c9e9d9;color:var(--ok)}
+  .km-btn.good:hover{background:var(--ok-soft)}
+  .km-btn.on{border-color:#e07a1f;background:#fff3e2;color:#8a4e10}
+  .km-btn:disabled{opacity:.55;cursor:not-allowed}
+  .km-btn.sm{padding:4px 8px;font-size:11px}
+  .km-note{font-size:11.5px;line-height:1.7;color:var(--muted);border-left:3px solid #f0dcc0;padding:2px 0 2px 11px;margin:12px 0 0}
+  .km-note b{color:#33415c}
+  .km-empty{padding:20px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.65;
+    border:1px dashed #d5deec;border-radius:12px;background:#fbfcfe}
+  .km-empty b{display:block;color:#33415c;font-size:13px;margin-bottom:3px}
+  .km-loading{padding:22px 14px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .km-err{padding:12px 14px;border-radius:10px;background:var(--danger-soft);color:#8f2a20;font-size:12.5px;line-height:1.6;
+    border:1px solid #f3cfcb;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .km-warnbox{padding:12px 14px;border-radius:10px;background:var(--warn-soft);color:#7a4308;font-size:12.5px;line-height:1.6;
+    border:1px solid #f0dcc0}
+  .km-code-wrap{position:relative}
+  .km-code{background:var(--navy);color:#dbe6f8;border-radius:10px;padding:12px 13px 12px;font-family:var(--mono);font-size:11.5px;
+    line-height:1.65;overflow-x:auto;white-space:pre;margin:0;display:block;max-width:100%}
+  .km-code-wrap .km-copy{position:absolute;right:8px;top:8px}
+  .km-agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .km-agent{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;min-width:0;display:grid;gap:4px;align-content:start}
+  .km-agent .km-an{font-size:12px;font-weight:750;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.4}
+  .km-agent .km-an .num{flex:none;width:18px;height:18px;border-radius:6px;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:10.5px;font-weight:800}
+  .km-agent .km-ad{font-size:11px;color:var(--muted);line-height:1.5;word-break:break-word}
+  .km-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}
+  .km-matrix{width:100%;border-collapse:collapse;font-size:11.5px;background:#fff}
+  .km-matrix th,.km-matrix td{border-bottom:1px solid var(--line-2);padding:7px 8px;text-align:center;white-space:nowrap;vertical-align:middle}
+  .km-matrix tbody tr:last-child td{border-bottom:0}
+  .km-matrix th:first-child,.km-matrix td:first-child{text-align:left;white-space:normal;min-width:130px;font-weight:650;line-height:1.45}
+  .km-matrix thead th{font-size:10.5px;color:#7a88a0;font-weight:800;letter-spacing:.02em;background:#f8fafd}
+  .km-yes{color:var(--ok);font-weight:800}
+  .km-no{color:var(--danger);font-weight:800}
+  .km-na{color:#9aa6b9}
+  .km-form{display:grid;gap:12px}
+  .km-form .km-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .km-form .km-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .km-form .field{margin:0}
+  .km-form label{display:block;font-size:12px;font-weight:650;margin-bottom:5px;color:#33415c}
+  .km-form textarea{width:100%;padding:10px 12px;border:1px solid #cfd8e6;border-radius:10px;font:inherit;font-size:13.5px;
+    min-height:80px;resize:vertical;line-height:1.55}
+  .km-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+  .km-cat{display:grid;gap:6px}
+  .km-cat-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .km-cat-row input{flex:1 1 160px;min-width:0}
+  .km-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .km-plan{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:7px;align-content:start;position:relative;min-width:0;background:#fff}
+  .km-plan.on{border-color:#e07a1f;box-shadow:0 0 0 3px rgba(224,122,31,.12);background:linear-gradient(180deg,#fffaf4,#fff)}
+  .km-plan .km-pn{font-size:13.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .km-plan .km-pp{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .km-plan .km-pp small{font-size:11px;font-weight:650;color:var(--muted);letter-spacing:0}
+  .km-plan ul{margin:0;padding-left:16px;font-size:12px;line-height:1.65;color:#33415c}
+  .km-plan .km-actions{margin-top:auto;padding-top:4px}
+  .km-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .km-guide .km-card h4{margin:0;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .km-guide .km-card h4 .num{flex:none;width:19px;height:19px;border-radius:6px;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:10.5px;font-weight:800}
+  .km-guide .km-card p{margin:0;font-size:12px;line-height:1.65;color:#33415c}
+  .km-guide .km-card ol{margin:0;padding-left:17px;font-size:11.8px;line-height:1.65;color:#33415c}
+  .km-steps{display:grid;gap:8px}
+  .km-step{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:#33415c}
+  .km-step .n{flex:none;width:22px;height:22px;border-radius:7px;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:11px;font-weight:800}
+  .km-preview{position:relative;border:1px dashed #e2c79b;background:#fffaf3;border-radius:12px;padding:12px 13px;display:grid;gap:8px}
+  .km-preview .km-pv-badge{position:absolute;right:10px;top:-9px;font-size:10px;font-weight:800;letter-spacing:.03em;
+    background:#fff3e2;color:#8a4e10;border:1px solid #f0dcc0;border-radius:999px;padding:2px 8px}
+  .km-ticket{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .km-ticket .km-tk-head{display:flex;gap:8px;align-items:flex-start;padding:11px 12px;border-bottom:1px solid var(--line-2);flex-wrap:wrap}
+  .km-ticket .km-tk-head .km-row-main{flex:1;min-width:0}
+  .km-ticket .km-tk-body{padding:11px 12px;display:grid;gap:9px;background:#fbfcfe}
+  .km-ticket .km-tk-q{font-size:12.5px;line-height:1.65;color:#1c2b47;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+  .km-ticket .km-tk-draft{font-size:12.5px;line-height:1.65;color:#33415c;border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+  .km-ticket .km-tk-draft b{display:block;font-size:11px;color:var(--accent);letter-spacing:.02em;margin-bottom:2px}
+  .km-plan-current{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid #f0c58e;background:linear-gradient(135deg,#fff8ef,#fff);border-radius:12px;padding:14px}
+  .km-plan-current .km-pc-main{flex:1;min-width:200px}
+  .km-plan-current .km-pc-main b{display:block;font-size:15px;letter-spacing:-.01em}
+  .km-plan-current .km-pc-main small{display:block;font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:3px}
+  @media (max-width:900px){
+    .km-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .km-grid3,.km-agents,.km-plans{grid-template-columns:1fr}
+    .km-guide{grid-template-columns:1fr}
+    .km-form .km-row3{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .km-top h1{font-size:22px}
+    .km-form .km-row2{grid-template-columns:1fr}
+    .km-tabs button{font-size:12px;padding:8px 10px}
+    .km-phead{padding:12px 13px}
+    .km-pbody{padding:13px}
+    .km-vs-row{grid-template-columns:78px minmax(0,1fr) 46px}
+    .km-stat b{font-size:17px}
+  }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -565,6 +742,37 @@
 
     <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
+
+    <!-- ══ KAMF 가입 기업·매장 전용 MY — owner/kamf 역할 · 캄프 유입(?site=kamf·?mode=owner) 일 때만 표시 ══ -->
+    <div id="kamfMy" hidden>
+      <div class="km-top">
+        <div class="km-top-main">
+          <span class="km-kicker" id="kmKicker">KAMF · 기업·매장 센터 (MY)</span>
+          <h1 id="kmH1">KAMF 내 기업·매장 센터</h1>
+          <p class="lead" id="kmLead"></p>
+        </div>
+        <div class="km-top-side">
+          <span class="pill km-pill" id="kmRolePill">KAMF 기업 회원</span>
+          <span class="pill neutral" id="kmConsentPill">—</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="kmRefresh">새로고침</button>
+          <a class="btn btn-ghost btn-sm" id="kmOwnerLink" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">캄프 사장님 화면 ↗</a>
+        </div>
+      </div>
+      <div class="km-stat-row" id="kmSummary"></div>
+      <nav class="km-tabs" role="tablist" aria-label="KAMF 기업·매장 센터" id="kmTabs"></nav>
+      <div class="km-panels" id="kmPanels">
+        <section class="km-panel" data-km-panel="geo" role="tabpanel"></section>
+        <section class="km-panel" data-km-panel="cs" role="tabpanel" hidden></section>
+        <section class="km-panel" data-km-panel="panc" role="tabpanel" hidden></section>
+        <section class="km-panel" data-km-panel="collab" role="tabpanel" hidden></section>
+        <section class="km-panel" data-km-panel="link" role="tabpanel" hidden></section>
+        <section class="km-panel" data-km-panel="billing" role="tabpanel" hidden></section>
+      </div>
+      <p class="km-note" id="kmFootNote"></p>
+    </div>
+
+    <!-- ── 기존 AX Cloud 통합 회원 MY (일반·고객사·관리자) ── -->
+    <div id="axMyBody">
 
     <!-- 내 활동 한눈에 — 5대 대시보드 (모두 실 API · 섹션별 독립 로딩) -->
     <div class="panel act-panel" id="actPanel" hidden>
@@ -930,6 +1138,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /#axMyBody -->
   </section>
 
 </main>
@@ -2950,6 +3159,11 @@
               <span class="ab-body"><span class="ab-title">${esc(t("kamfOwnerOpen"))}</span><span class="ab-sub">${esc(t("kamfOwnerDesc"))}</span></span>
               <span class="ab-go" aria-hidden="true">→</span>
             </a>
+            <a class="ab-card" href="/account/?site=kamf&stay=1" data-kamf-my-entry>
+              <span class="ab-ico" aria-hidden="true">MY</span>
+              <span class="ab-body"><span class="ab-title">${esc(kt("previewCard"))}</span><span class="ab-sub">${esc(kt("previewCardSub"))}</span></span>
+              <span class="ab-go" aria-hidden="true">→</span>
+            </a>
           </div>`;
         bandSlot.hidden = false;
       } else {
@@ -3020,7 +3234,7 @@
         rememberActiveRole(role);
         const info = roleInfo(role);
         toast(t("roleBootTo", { role: info.label }));
-        location.href = info.home;
+        location.href = role === "owner" ? "/account/?stay=1" : info.home;
       });
     });
     grid.querySelectorAll("[data-role-open]").forEach((a) => {
@@ -3084,6 +3298,7 @@
     if (assigned.length === 1) {
       const role = assigned[0];
       rememberActiveRole(role);
+      if (role === "owner") return; // 캄프 가입 기업·매장 — AX Cloud가 아닌 이 화면의 KAMF 전용 MY에 머문다
       const home = roleHomeOf(role);
       if (role !== "customer" && home && !home.startsWith(location.origin + "/account")) {
         toast(t("roleBootTo", { role: roleInfo(role).label }));
@@ -3111,7 +3326,7 @@
         const role = btn.getAttribute("data-pick-role");
         rememberActiveRole(role);
         overlay.hidden = true;
-        location.href = roleHomeOf(role);
+        location.href = role === "owner" ? "/account/?stay=1" : roleHomeOf(role);
       });
     });
     overlay.hidden = false;
@@ -3145,6 +3360,1632 @@
       });
     });
   }
+
+  /* ══════════════ KAMF 가입 기업·매장 전용 MY ══════════════
+     kamf / owner 역할로 로그인하거나 kamf.aidodo.kr 에서 유입(?site=kamf·?mode=owner·?from=kamf)되면
+     AX Cloud(B2B/BPO 견적·자사 운영) 대신 아래 6대 탭 전용 화면을 띄운다.
+       ① 우리 회사 GEO 분석  ② CS 들어온 내역  ③ 판크·피클 가이드
+       ④ 사전조율·협업        ⑤ 캄프 연동 관리   ⑥ 내 요금제·결제
+     기존 AX Cloud MY(#axMyBody)는 일반·고객사·관리자 화면으로 그대로 남는다. */
+  const KM_TABS = ["geo", "cs", "panc", "collab", "link", "billing"];
+  const KM_TAB_META = [
+    ["geo", "①", "tabGeo"], ["cs", "②", "tabCs"], ["panc", "③", "tabPanc"],
+    ["collab", "④", "tabCollab"], ["link", "⑤", "tabLink"], ["billing", "⑥", "tabBilling"],
+  ];
+  const KM_LS_KEY = "aidodo.kamf.my.v1";
+  const KM_GEO_TTL = 6 * 60 * 60 * 1000;
+  const KM_GEAR = "#/v1/geo/audit";
+  const KM = {
+    mode: false, tab: "geo",
+    geo: null, geoAt: 0, geoBusy: false, geoErr: "",
+    visBusy: false, visErr: "",
+    matched: null, matchedChecked: false, matchBusy: false,
+    actions: null, collabBusy: false,
+    inv: null, invState: "idle",
+    local: null,
+    saveMsg: "", saveMsgKind: "",
+    linkStore: null, linkBusy: false,
+    planBusy: false,
+  };
+
+  const KM_T = {
+    ko: {
+      kicker: "KAMF · 기업·매장 센터 (MY)",
+      h1: "{company} KAMF 기업·매장 센터",
+      lead: "캄프에 가입·동의한 기업·매장 전용 MY입니다. GEO 분석 · CS 인박스 · 판크·피클 가이드 · 사전조율 · 캄프 연동 · 요금제·결제를 이 한 곳에서 확인하고 처리합니다.",
+      rolePill: "KAMF 기업 회원",
+      adminPreview: "관리자 미리보기",
+      ownerLink: "캄프 사장님 화면 ↗",
+      refresh: "새로고침",
+      refreshed: "새로고침했습니다",
+      footNote: "<b>안내</b> GEO 점수·AI 인용 현황은 실측값이고, 동의 후 점수(동의 후 예상)는 예상값(projected)입니다. 결제·계약·확정은 사람이 확인한 뒤에만 진행됩니다.",
+      loading: "불러오는 중…",
+      noCompany: "회원 정보에 회사명이 없습니다 — '캄프 연동 관리'에서 회사·매장명을 입력해 주세요.",
+      sumGeo: "우리 회사 GEO 점수",
+      sumGeoUnit: "{score}점 · {grade}등급",
+      sumGeoWait: "진단 전",
+      sumGeoRun: "GEO 분석 탭에서 실측합니다",
+      sumConsent: "캄프 동의 상태",
+      sumCs: "CS 처리 대기",
+      sumCsSub: "손님·거래처 문의 인박스",
+      sumPlan: "내 요금제",
+      planPilot: "첫 3개월 무료 파일럿",
+      planPilotSub: "이후 월 29,000원~ (VAT 별도)",
+      consentActive: "동의·개통 완료",
+      consentPending: "동의 접수 · 검증 대기",
+      consentNone: "동의 전",
+      consentUnknown: "확인 중",
+      consentActiveSub: "AI 고객센터·전용 AI 페이지 열림",
+      consentPendingSub: "관리자 검증이 끝나면 개통됩니다",
+      consentNoneSub: "동의·개통하면 점수가 오릅니다",
+      consentUnknownSub: "GEO 진단으로 확인합니다",
+      csLinked: "{n}건 대기",
+      csUnlinked: "연동 전",
+      tabGeo: "우리 회사 GEO 분석",
+      tabCs: "CS 들어온 내역",
+      tabPanc: "판크·피클 가이드",
+      tabCollab: "사전조율·협업",
+      tabLink: "캄프 연동 관리",
+      tabBilling: "내 요금제·결제",
+      /* ① GEO */
+      geoTitle: "우리 회사 GEO 분석",
+      geoSub: "AI 검색(ChatGPT·Gemini·Perplexity·Claude 등)이 우리 회사를 얼마나 읽고 인용하는지 실측합니다. 무료 1회 조회와 달리, 가입 기업은 동의 전후 점수·AI 비서 6종 준비도·키워드별 인용 현황·부족한 항목 보완까지 여기서 이어서 봅니다.",
+      geoTarget: "진단 대상",
+      geoRerun: "GEO 다시 진단",
+      geoOpen: "geo.aidodo.kr 열기 ↗",
+      geoLoading: "우리 회사 GEO를 실측하는 중… (홈페이지를 읽고 AI 비서 6종을 점검합니다 · 10~30초)",
+      geoErr: "GEO 진단을 불러오지 못했습니다.",
+      geoRate: "진단 요청이 잠시 많습니다 — 잠시 뒤 다시 시도해 주세요.",
+      geoRetry: "다시 시도",
+      geoScore: "GEO 종합 점수",
+      geoScorePass: "{pass}/{total} 항목 통과",
+      geoReadiness: "기업 GEO 준비도",
+      geoStoreReadiness: "매장 AI 페이지 준비도",
+      geoConsent: "동의 상태",
+      geoTransition: "동의 전 → 동의 후",
+      geoBefore: "동의 전",
+      geoAfter: "동의 후 (예상)",
+      geoAfterNow: "동의 후 · 현재",
+      geoNow: "현재",
+      geoGain: "+{n}점",
+      geoTransitionNone: "동의·개통 시 {n}점까지 오릅니다 (예상).",
+      geoTransitionActive: "동의·개통이 완료되어 AI 고객센터·전용 AI 페이지가 열려 있습니다.",
+      geoConsentCta: "동의·개통 신청 ↗",
+      geoGaps: "부족한 항목 · 원클릭 보완",
+      geoGapsSub: "점수를 깎은 항목만 모았습니다. 버튼을 누르면 보완 화면으로 이동합니다.",
+      geoNoGaps: "모든 항목을 통과했습니다 — 부족한 항목이 없습니다.",
+      geoFixGeo: "GEO에서 보완 ↗",
+      geoFixLink: "연동 관리에서 채우기",
+      geoFixCs: "AI 고객센터 열기 ↗",
+      geoAgents: "AI 비서 6종 준비도",
+      geoAgentsSub: "질문 발굴 · 원본 데이터 · 콘텐츠 작성 · 근거 검증 · 기술 최적화 · 다국어 AI가 우리 회사 자료를 읽고 실행할 수 있는지 실측한 값입니다.",
+      geoVis: "주요 키워드별 검색 AI 인용 현황",
+      geoVisSub: "질문 3개를 실제 검색 AI에 물어 우리 브랜드·도메인이 답변에 나오는지 셉니다. 실측값만 표시하고, 키가 없는 AI는 '미측정'으로 둡니다.",
+      geoVisRun: "지금 측정 (무료 · 3문항)",
+      geoVisRerun: "다시 측정",
+      geoVisBusy: "검색 AI 6곳에 질문을 보내고 답을 확인하는 중… (20~60초)",
+      geoVisNoSite: "검색 AI 인용을 측정하려면 우리 회사 홈페이지 주소가 필요합니다. 아래에 주소를 넣고 저장하면 바로 측정할 수 있습니다.",
+      geoVisSitePh: "https://www.example.co.kr",
+      geoVisSiteSave: "홈페이지 주소 저장",
+      geoVisNotYet: "아직 측정 전입니다 — '지금 측정'을 누르면 질문 3개를 실제 검색 AI에 물어봅니다 (약 20~60초).",
+      geoVisAt: "측정 시각 {at}",
+      geoVisQuery: "질문",
+      geoVisCitedN: "인용 {n}",
+      geoVisMeasuredN: "측정 {n}",
+      geoVisNA: "미측정",
+      geoVisNeedSite: "홈페이지 주소를 먼저 저장해 주세요.",
+      geoVisEmpty: "측정 결과가 비어 있습니다.",
+      geoVisExcerpt: "답변 발췌",
+      geoVisNotMeasured: "미측정 AI",
+      geoVisNote: "인용 여부는 각 AI가 실제로 답한 문장에 우리 브랜드·도메인이 나오는지만 셉니다. 답이 어떻게 나올지는 각 AI가 정합니다. 동의 여부와 무관하게 실제 응답 그대로입니다.",
+      siteSaved: "홈페이지 주소를 저장했습니다 — 다시 진단합니다.",
+      siteBad: "http:// 또는 https:// 로 시작하는 주소를 넣어 주세요.",
+      /* ② CS */
+      csTitle: "CS 들어온 내역",
+      csSub: "손님·거래처 문의 인박스, AI 답변 초안, PPR 예외 승인, 자사 홈페이지 상담 위젯 설치까지 한곳에서 처리합니다.",
+      csStateUnlinked: "인박스 연동 전",
+      csUnlinkedTitle: "아직 CS 인박스가 연동되지 않았습니다",
+      csUnlinkedBody: "캄프 기업 동의(개통)가 완료되면 cs.aidodo.kr 기업 AI 고객센터가 열리고, 손님·거래처 문의가 이 인박스로 들어옵니다. 아래 위젯 코드를 자사 홈페이지에 붙이면 문의가 바로 접수됩니다.",
+      csStep1: "아래 위젯 코드를 복사해 자사 홈페이지 </body> 앞에 붙입니다.",
+      csStep2: "캄프 기업 동의(개통)를 완료하면 cs.aidodo.kr 기업 AI 고객센터가 열립니다.",
+      csStep3: "들어온 문의는 이 인박스에서 AI 답변 초안과 함께 확인하고, 예외 건은 대표가 승인합니다.",
+      csOpenCs: "cs.aidodo.kr 열기 ↗",
+      csWidgetTitle: "자사 홈페이지 상담 위젯 설치 코드",
+      csWidgetSub: "한 줄이면 우측 하단에 상담 버튼이 생깁니다. 테넌트 개통 후 작동합니다.",
+      csCopy: "코드 복사",
+      csCopied: "복사됨",
+      csCopyFail: "복사하지 못했습니다 — 코드를 길게 눌러 복사해 주세요.",
+      csInbox: "손님·거래처 문의 인박스",
+      csPreviewTag: "예시 미리보기",
+      csPreviewNote: "실제 접수 아님 — 연동 후에는 이 자리에 실제 문의가 표시됩니다.",
+      csAiDraft: "AI 답변 초안 (사장님 승인 후 발송)",
+      csPprTitle: "PPR 예외 승인 대기",
+      csPprSub: "AI가 자체 판단할 수 없는 건(할인·보상·특수 요청)은 대표 승인으로 올라옵니다. 승인 / 반려 / 영업이관 중 하나를 고르면 기록됩니다.",
+      csApprove: "승인",
+      csReject: "반려",
+      csTransfer: "영업이관",
+      csDecided: "결정: {d}",
+      csDemoDecision: "예시 티켓 결정을 이 기기에 기록했습니다.",
+      csDemoNote: "예시 결정은 이 브라우저에만 저장됩니다 — CS 연동 후에는 실제 티켓에 그대로 적용됩니다.",
+      stApprove: "승인",
+      stReject: "반려",
+      stTransfer: "영업이관",
+      /* ③ 판크·피클 */
+      pancTitle: "판크(PANC) 명함 안내 & 판크·피클 활용 가이드",
+      pancSub: "우리 회사 AI 페르소나 명함(판크)을 만들고, 내 피클(AI 비서)과 묶어 실무에 쓰는 방법입니다.",
+      pancCardTitle: "우리 회사 판크(PANC) 명함",
+      pancCardBody: "판크는 실존 사업자 신원이 보증된 AI 페르소나 명함입니다. 거래처·손님이 명함 링크로 들어오면 판크가 우리 회사 소개와 1차 질문 응대를 맡고, 사람이 정할 일은 나에게 승인 요청을 보냅니다.",
+      pancCreate: "판크 명함 만들기 · 관리 ↗",
+      pancStep1: "panc.krsys.net 에서 우리 회사 명함을 만들고 이 계정과 같은 이메일로 연결합니다.",
+      pancStep2: "회사 소개·담당자·업무 범위를 확인하고 공개할 내용만 켭니다.",
+      pancStep3: "명함 링크를 거래처·홈페이지·서명에 붙이면 판크가 24시간 1차 응대를 맡습니다.",
+      pancStatusLbl: "판크 연결",
+      pancStatusNone: "아직 연결 정보가 없습니다 — 위 주소에서 명함을 만든 뒤 이 계정과 같은 이메일로 연결하세요.",
+      pancStatusHint: "명함 주소: panc.krsys.net",
+      pancGuideTitle: "피클 × 판크 실무 활용 가이드",
+      pancG1T: "① 손님·거래처 1차 응대",
+      pancG1B: "판크 명함을 공유하면 손님·거래처의 질문에 판크가 우리 회사 정보로 먼저 답합니다. 답할 수 없는 내용은 내게 넘어옵니다.",
+      pancG2T: "② 상대 AI 비서와 사전조율",
+      pancG2B: "상대 회사 피클·판크가 일정·조건을 먼저 맞춥니다. \"우리 회사 판크로 거래처와 사전조율해줘\"라고 피클에게 말하면 됩니다.",
+      pancG3T: "③ CS 예외 승인",
+      pancG3B: "할인·보상·특수 요청처럼 AI가 정할 수 없는 건은 'CS 들어온 내역' 탭의 승인 대기로 올라옵니다. 대표가 승인·반려·영업이관을 고릅니다.",
+      pancG4T: "④ 회사 소개·카탈로그 전달",
+      pancG4B: "'캄프 연동 관리'에 넣은 회사 소개와 제품 카탈로그를 판크·피클이 거래처에 바로 전달합니다.",
+      pancHint: "연결 순서: ① 판크 명함 만들기 → ② 캄프 연동 관리에 회사 소개·카탈로그 등록 → ③ 피클에게 판크 연결을 말하기.",
+      pancOpen: "판크 명함 열기 ↗",
+      pancGuideLink: "피클 연동 안내 (AIDODO) ↗",
+      /* ④ 사전조율·협업 */
+      colTitle: "사전조율 · 협업 내용",
+      colSub: "외부 AI 비서나 거래처 판크·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.",
+      colHistory: "최근 사전조율·협업 이력",
+      colEmpty: "아직 사전조율·협업 이력이 없습니다. 판크 명함을 공유하거나 아래에서 조율을 요청하면 여기에 쌓입니다.",
+      colReqTitle: "사전조율 요청하기",
+      colReqPartner: "거래처 · 상대",
+      colReqPartnerPh: "예: ○○기업 구매팀 · 상대 판크 이름",
+      colReqTopic: "안건",
+      colReqTopicPh: "예: 단체 예약 20명 견적·일정 조율",
+      colReqWhen: "희망 일시",
+      colReqWhenPh: "예: 2026-12-22 오후 2시",
+      colReqMemo: "메모",
+      colReqMemoPh: "조건·요청사항을 적어 주세요",
+      colReqSave: "요청 기록",
+      colReqSaved: "요청을 기록했습니다 — 이 기기에 보관되며, 판크·피클 연결 시 함께 전달됩니다.",
+      colReqNeed: "상대와 안건을 입력해 주세요.",
+      colStatusReq: "요청됨",
+      colStatusOk: "확정",
+      colStatusHold: "보류",
+      colFromPickle: "피클 위임 실행",
+      colFromInquiry: "내 접수",
+      colFromMine: "내가 요청",
+      colConfirm: "확정",
+      colHold: "보류",
+      colOpenPanc: "판크에서 조율 시작 ↗",
+      colLoadErr: "일부 이력을 불러오지 못했습니다.",
+      colNote: "이력은 내 피클 위임 실행 로그(/v1/delegation/actions)와 내 접수 내역, 그리고 이 화면에서 기록한 요청을 합쳐 보여줍니다.",
+      /* ⑤ 연동 관리 */
+      linkTitle: "캄프 연동 관리",
+      linkSub: "우리 회사·매장 소개, 제품 카탈로그, 담당자, 동의 상태를 관리합니다. 저장하면 캄프 프로필과 이 계정에 함께 반영됩니다.",
+      fieldName: "회사 · 매장명 *",
+      fieldHome: "대표 홈페이지 URL",
+      fieldCategory: "업종 · 카테고리",
+      fieldCity: "지역 (도시)",
+      fieldCountry: "국가",
+      fieldAddress: "주소",
+      fieldPhone: "대표 전화",
+      fieldHours: "영업시간",
+      fieldIntro: "회사 소개 · 홍보문구",
+      fieldNotice: "공지사항",
+      fieldContactName: "담당자 이름",
+      fieldContactEmail: "담당자 이메일",
+      fieldContactPhone: "담당자 연락처",
+      catTitle: "제품 카탈로그 (PDF · URL)",
+      catSub: "제품 소개서·가격표·카탈로그 링크를 최대 5개까지 보관합니다.",
+      catName: "자료 이름",
+      catUrl: "https://... (PDF 또는 페이지 주소)",
+      catAdd: "+ 카탈로그 추가",
+      catRemove: "삭제",
+      catEmpty: "아직 등록한 카탈로그가 없습니다.",
+      linkConsent: "캄프 동의 상태",
+      linkConsentNone: "아직 동의 전입니다 — 캄프 사장님 화면에서 동의·개통을 신청하면 AI 고객센터·전용 페이지가 열립니다.",
+      linkConsentActive: "동의·개통 완료 — AI 고객센터·전용 AI 페이지가 열려 있습니다.",
+      linkConsentPending: "동의 접수 완료 — 관리자 검증(개통) 대기 중입니다.",
+      linkSave: "캄프에 저장",
+      linkSaving: "저장 중…",
+      linkSavedLocal: "이 기기에 저장했습니다.",
+      linkSavedServer: "캄프 프로필에 저장했습니다 — {msg}",
+      linkSaveFail: "캄프 서버 저장에는 실패해 이 기기에만 보관했습니다 ({err}).",
+      linkNeedName: "회사·매장명을 입력해 주세요.",
+      linkMatched: "캄프에 게시된 프로필을 찾았습니다: {name}",
+      linkNoMatch: "캄프 공개 프로필이 아직 없습니다 — 저장하면 초안으로 만들어집니다.",
+      linkOpenOwner: "캄프 사장님 화면 ↗",
+      linkNote: "저장한 값은 캄프 매장 프로필(/v1/kamf/stores)에 초안으로 저장되며, 게시·공개 전환은 캄프 사장님 화면에서 확인합니다. 카탈로그·담당자 연락처는 이 계정의 브라우저에도 보관됩니다.",
+      /* ⑥ 요금제·결제 */
+      billTitle: "내 요금제 · 결제",
+      billSub: "현재 이용 플랜을 확인하고, 플랜을 바꾸거나 결제·영수증을 한곳에서 확인합니다.",
+      billCurrent: "현재 이용 플랜",
+      billCurrentSub: "입점 · 기본 AI 응대 · 파일럿 기간 결제 없음 → 이후 월 29,000원부터 (매장 1곳 기준, VAT 별도)",
+      billPlansTitle: "플랜 선택",
+      billPlanFreeN: "무료 등록 · 지도 목록",
+      billPlanFreeP: "0원",
+      billPlanFreeL1: "매장 기본 등록·지도 목록 무료",
+      billPlanFreeL2: "등록비 0원 · 카드 등록 없음",
+      billPlanPilotN: "첫 3개월 무료 파일럿",
+      billPlanPilotP: "0원 → 월 29,000원~",
+      billPlanPilotL1: "입점 · 기본 AI 응대",
+      billPlanPilotL2: "첫 3개월 결제 없음 (매장 1곳, VAT 별도)",
+      billPlanPilotL3: "파일럿 뒤 계속할지 결정",
+      billPlanGeoN: "GEO AI 인용 추적 구독",
+      billPlanGeoP: "월 99,000원",
+      billPlanGeoP2: "회원 79,000원 · 첫 달 69,000원",
+      billPlanGeoL1: "16항목 실측 진단 · AI 6종 인용 시험 무료",
+      billPlanGeoL2: "AI 인용 추적 · 자동 처방 구독",
+      billPlanGeoL3: "선택 · VAT 별도",
+      billChoose: "이 플랜 선택",
+      billCurrentBadge: "현재 선택",
+      billChanged: "플랜 변경 요청을 이 기기에 기록했습니다 — 확정 전 담당자 확인 후 적용됩니다.",
+      billReceiptsTitle: "결제 · 영수증",
+      billInvEmpty: "아직 결제·영수증 내역이 없습니다 — 첫 3개월 무료 파일럿 기간에는 결제가 없습니다.",
+      billInvNote: "통합 회원 인보이스(/v1/account/invoices)의 실제 값입니다.",
+      billPayLink: "pay.aidodo.kr에서 결제·영수증 보기 ↗",
+      billNote: "원화 금액은 부가세(VAT) 별도입니다. 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다. AIDODO는 비수탁 — 결제 대금을 보관하지 않습니다.",
+      previewCard: "KAMF 기업 MY 미리보기",
+      previewCardSub: "캄프 가입 기업·매장 전용 화면",
+    },
+    en: {
+      kicker: "KAMF · Company & Store Centre (MY)",
+      h1: "{company} — KAMF company & store centre",
+      lead: "The dedicated MY for companies and stores that joined and consented on KAMF. Check and handle GEO analysis, the CS inbox, PANC & Pickle guides, pre-arrangement, KAMF setup and your plan & billing in one place.",
+      rolePill: "KAMF member",
+      adminPreview: "Admin preview",
+      ownerLink: "KAMF owner screen ↗",
+      refresh: "Refresh",
+      refreshed: "Refreshed",
+      footNote: "<b>Note</b> GEO scores and AI citation results are measured values; the post-consent score is a projection. Payment, contracts and confirmations happen only after a person reviews them.",
+      loading: "Loading…",
+      noCompany: "No company name in your profile — enter it in 'KAMF setup'.",
+      sumGeo: "Our GEO score",
+      sumGeoUnit: "{score} pts · grade {grade}",
+      sumGeoWait: "Not measured",
+      sumGeoRun: "Run it in the GEO analysis tab",
+      sumConsent: "KAMF consent",
+      sumCs: "CS awaiting",
+      sumCsSub: "Customer & partner inbox",
+      sumPlan: "My plan",
+      planPilot: "3-month free pilot",
+      planPilotSub: "then from KRW 29,000/mo (VAT excl.)",
+      consentActive: "Consented · open",
+      consentPending: "Consent received · pending review",
+      consentNone: "Not consented",
+      consentUnknown: "Checking",
+      consentActiveSub: "AI customer centre & AI page open",
+      consentPendingSub: "Opens once the review completes",
+      consentNoneSub: "Consent to raise the score",
+      consentUnknownSub: "Check with the GEO audit",
+      csLinked: "{n} awaiting",
+      csUnlinked: "Not linked",
+      tabGeo: "Our GEO analysis",
+      tabCs: "CS inbox",
+      tabPanc: "PANC & Pickle guide",
+      tabCollab: "Pre-arrangement & collab",
+      tabLink: "KAMF setup",
+      tabBilling: "Plan & billing",
+      geoTitle: "Our company GEO analysis",
+      geoSub: "Measured view of how AI search (ChatGPT, Gemini, Perplexity, Claude and more) reads and cites our company. Unlike the one-off free check, members see the pre/post-consent score, the readiness of six AI assistants, citations by keyword and one-click fixes for gaps.",
+      geoTarget: "Audit target",
+      geoRerun: "Run GEO again",
+      geoOpen: "Open geo.aidodo.kr ↗",
+      geoLoading: "Measuring our GEO… (reading the website and checking six AI assistants · 10–30s)",
+      geoErr: "Could not load the GEO audit.",
+      geoRate: "Too many audit requests right now — please try again shortly.",
+      geoRetry: "Try again",
+      geoScore: "Overall GEO score",
+      geoScorePass: "{pass}/{total} checks passed",
+      geoReadiness: "Company GEO readiness",
+      geoStoreReadiness: "Store AI page readiness",
+      geoConsent: "Consent status",
+      geoTransition: "Before → after consent",
+      geoBefore: "Before consent",
+      geoAfter: "After consent (projected)",
+      geoAfterNow: "After consent · current",
+      geoNow: "Current",
+      geoGain: "+{n} pts",
+      geoTransitionNone: "Consent opens the AI customer centre and raises the score to {n} (projected).",
+      geoTransitionActive: "Consent completed — the AI customer centre and dedicated AI page are open.",
+      geoConsentCta: "Request consent & opening ↗",
+      geoGaps: "Gaps · one-click fixes",
+      geoGapsSub: "Only the checks that lost points. A button takes you straight to the fix.",
+      geoNoGaps: "All checks passed — no gaps.",
+      geoFixGeo: "Fix in GEO ↗",
+      geoFixLink: "Fill in KAMF setup",
+      geoFixCs: "Open AI customer centre ↗",
+      geoAgents: "Six AI assistants readiness",
+      geoAgentsSub: "Measured whether the question, source-data, content, evidence, technical and multilingual AIs can read and act on our material.",
+      geoVis: "Search-AI citations by keyword",
+      geoVisSub: "Three questions are asked to real search AIs and we count whether our brand or domain appears in the answer. Only measured values are shown; AIs without a key stay 'unmeasured'.",
+      geoVisRun: "Measure now (free · 3 questions)",
+      geoVisRerun: "Measure again",
+      geoVisBusy: "Asking six search AIs and checking the answers… (20–60s)",
+      geoVisNoSite: "A company website URL is needed to measure search-AI citations. Add it below and save, then measure.",
+      geoVisSitePh: "https://www.example.com",
+      geoVisSiteSave: "Save website URL",
+      geoVisNotYet: "Not measured yet — press 'Measure now' to ask three real questions to search AIs (about 20–60s).",
+      geoVisAt: "Measured at {at}",
+      geoVisQuery: "Question",
+      geoVisCitedN: "cited {n}",
+      geoVisMeasuredN: "measured {n}",
+      geoVisNA: "n/a",
+      geoVisNeedSite: "Save a website URL first.",
+      geoVisEmpty: "The measurement is empty.",
+      geoVisExcerpt: "Answer excerpt",
+      geoVisNotMeasured: "Unmeasured AIs",
+      geoVisNote: "A citation means the brand or domain appears in the answer the AI actually returned. What an AI answers is up to that AI, and results are shown as measured regardless of consent.",
+      siteSaved: "Website URL saved — running the audit again.",
+      siteBad: "Enter a URL starting with http:// or https://.",
+      csTitle: "CS inbox",
+      csSub: "Handle the customer and partner inbox, AI reply drafts, PPR exception approvals and the website chat widget in one place.",
+      csStateUnlinked: "Inbox not linked",
+      csUnlinkedTitle: "The CS inbox is not linked yet",
+      csUnlinkedBody: "Once KAMF corporate consent (opening) is complete, the cs.aidodo.kr corporate AI customer centre opens and customer and partner enquiries arrive in this inbox. Paste the widget code below into your website and enquiries are received right away.",
+      csStep1: "Copy the widget code below and paste it before </body> on your website.",
+      csStep2: "Complete KAMF corporate consent (opening) to open the cs.aidodo.kr corporate AI customer centre.",
+      csStep3: "Review incoming enquiries here with AI reply drafts, and approve exceptions yourself.",
+      csOpenCs: "Open cs.aidodo.kr ↗",
+      csWidgetTitle: "Website chat widget install code",
+      csWidgetSub: "One line adds a chat button at the bottom right. Works after the tenant is opened.",
+      csCopy: "Copy code",
+      csCopied: "Copied",
+      csCopyFail: "Could not copy — press and hold the code to copy it.",
+      csInbox: "Customer & partner inbox",
+      csPreviewTag: "Example preview",
+      csPreviewNote: "Not a real ticket — real enquiries appear here once linked.",
+      csAiDraft: "AI reply draft (sent after owner approval)",
+      csPprTitle: "PPR exception approvals",
+      csPprSub: "Requests the AI cannot decide on its own (discounts, compensation, special requests) come to you. Choose approve, reject or transfer to sales and it is recorded.",
+      csApprove: "Approve",
+      csReject: "Reject",
+      csTransfer: "Transfer to sales",
+      csDecided: "Decision: {d}",
+      csDemoDecision: "Recorded the example ticket decision on this device.",
+      csDemoNote: "Example decisions are stored only in this browser — once CS is linked they apply to real tickets.",
+      stApprove: "Approved",
+      stReject: "Rejected",
+      stTransfer: "Transferred to sales",
+      pancTitle: "PANC card & PANC·Pickle guide",
+      pancSub: "Create our company's AI persona card (PANC) and use it together with my Pickle (AI assistant) in daily work.",
+      pancCardTitle: "Our company PANC card",
+      pancCardBody: "PANC is an AI persona card backed by a verified real business identity. When customers or partners open the card link, PANC introduces our company and answers first questions; anything that needs a person comes to me for approval.",
+      pancCreate: "Create · manage PANC card ↗",
+      pancStep1: "Create our company card at panc.krsys.net and link it with the same email as this account.",
+      pancStep2: "Check the company introduction, contact and scope, and switch on only what should be public.",
+      pancStep3: "Put the card link on your website, signature and replies — PANC handles first responses 24/7.",
+      pancStatusLbl: "PANC link",
+      pancStatusNone: "No link information yet — create the card at the address above and link it with this account's email.",
+      pancStatusHint: "Card address: panc.krsys.net",
+      pancGuideTitle: "Pickle × PANC in practice",
+      pancG1T: "① First response to customers & partners",
+      pancG1B: "Share the PANC card and PANC answers questions from our company information first. Anything it cannot answer comes to me.",
+      pancG2T: "② Pre-arrangement with other AI assistants",
+      pancG2B: "The other company's Pickle or PANC agrees on schedule and terms first. Just tell Pickle: \"pre-arrange with this partner using our PANC card\".",
+      pancG3T: "③ CS exception approval",
+      pancG3B: "Discounts, compensation or special requests the AI cannot decide come to the approval queue in the CS inbox tab. The owner chooses approve, reject or transfer to sales.",
+      pancG4T: "④ Company intro & catalogue delivery",
+      pancG4B: "PANC and Pickle pass on the company introduction and product catalogue stored in KAMF setup straight to partners.",
+      pancHint: "Order: ① create the PANC card → ② add company intro and catalogue in KAMF setup → ③ tell Pickle to connect PANC.",
+      pancOpen: "Open PANC card ↗",
+      pancGuideLink: "Pickle integration guide (AIDODO) ↗",
+      colTitle: "Pre-arrangement & collaboration",
+      colSub: "See and approve arrangements, meetings and collaboration agreed in advance with outside AI assistants or partners' PANC/Pickle.",
+      colHistory: "Recent pre-arrangement & collaboration",
+      colEmpty: "No pre-arrangement or collaboration history yet. Share the PANC card or request an arrangement below and it will collect here.",
+      colReqTitle: "Request a pre-arrangement",
+      colReqPartner: "Partner",
+      colReqPartnerPh: "e.g. ○○ Corp purchasing team · partner PANC name",
+      colReqTopic: "Topic",
+      colReqTopicPh: "e.g. group booking for 20 — quote and schedule",
+      colReqWhen: "Preferred time",
+      colReqWhenPh: "e.g. 2026-12-22 2 pm",
+      colReqMemo: "Memo",
+      colReqMemoPh: "Terms and requests",
+      colReqSave: "Record request",
+      colReqSaved: "Request recorded — kept on this device and passed on once PANC/Pickle is linked.",
+      colReqNeed: "Enter a partner and a topic.",
+      colStatusReq: "Requested",
+      colStatusOk: "Confirmed",
+      colStatusHold: "On hold",
+      colFromPickle: "Pickle delegated run",
+      colFromInquiry: "My inquiry",
+      colFromMine: "My request",
+      colConfirm: "Confirm",
+      colHold: "Hold",
+      colOpenPanc: "Start arranging on PANC ↗",
+      colLoadErr: "Some history could not be loaded.",
+      colNote: "History combines my Pickle delegated run log (/v1/delegation/actions), my inquiries and requests recorded on this screen.",
+      linkTitle: "KAMF setup",
+      linkSub: "Manage our company/store introduction, product catalogue, contact and consent status. Saving updates your KAMF profile and this account together.",
+      fieldName: "Company · store name *",
+      fieldHome: "Website URL",
+      fieldCategory: "Industry · category",
+      fieldCity: "City",
+      fieldCountry: "Country",
+      fieldAddress: "Address",
+      fieldPhone: "Main phone",
+      fieldHours: "Opening hours",
+      fieldIntro: "Company introduction · promo copy",
+      fieldNotice: "Notice",
+      fieldContactName: "Contact name",
+      fieldContactEmail: "Contact email",
+      fieldContactPhone: "Contact phone",
+      catTitle: "Product catalogue (PDF · URL)",
+      catSub: "Keep up to five brochure, price list or catalogue links.",
+      catName: "Title",
+      catUrl: "https://... (PDF or page URL)",
+      catAdd: "+ Add catalogue",
+      catRemove: "Remove",
+      catEmpty: "No catalogue items yet.",
+      linkConsent: "KAMF consent status",
+      linkConsentNone: "Not consented yet — request consent and opening in the KAMF owner screen to open the AI customer centre and AI page.",
+      linkConsentActive: "Consent completed — the AI customer centre and dedicated AI page are open.",
+      linkConsentPending: "Consent received — awaiting admin review (opening).",
+      linkSave: "Save to KAMF",
+      linkSaving: "Saving…",
+      linkSavedLocal: "Saved on this device.",
+      linkSavedServer: "Saved to your KAMF profile — {msg}",
+      linkSaveFail: "Could not save to the KAMF server, kept on this device only ({err}).",
+      linkNeedName: "Enter the company/store name.",
+      linkMatched: "Found a published KAMF profile: {name}",
+      linkNoMatch: "No public KAMF profile yet — saving creates a draft.",
+      linkOpenOwner: "KAMF owner screen ↗",
+      linkNote: "Saved values are stored as a draft in the KAMF store profile (/v1/kamf/stores); publication is confirmed in the KAMF owner screen. Catalogue and contact details are also kept in this account's browser.",
+      billTitle: "My plan & billing",
+      billSub: "Check your current plan, change it, and view payments and receipts in one place.",
+      billCurrent: "Current plan",
+      billCurrentSub: "Onboarding · basic AI response · no payment during the pilot → then from KRW 29,000/mo (one store, VAT excl.)",
+      billPlansTitle: "Choose a plan",
+      billPlanFreeN: "Free listing · map listing",
+      billPlanFreeP: "KRW 0",
+      billPlanFreeL1: "Free store registration and map listing",
+      billPlanFreeL2: "KRW 0 setup · no card required",
+      billPlanPilotN: "3-month free pilot",
+      billPlanPilotP: "KRW 0 → from KRW 29,000/mo",
+      billPlanPilotL1: "Onboarding · basic AI response",
+      billPlanPilotL2: "No payment for 3 months (one store, VAT excl.)",
+      billPlanPilotL3: "Decide after the pilot whether to continue",
+      billPlanGeoN: "GEO AI citation tracking",
+      billPlanGeoP: "KRW 99,000/mo",
+      billPlanGeoP2: "Members 79,000 · first month 69,000",
+      billPlanGeoL1: "16-item measured audit · 6-AI citation test free",
+      billPlanGeoL2: "AI citation tracking · auto prescription",
+      billPlanGeoL3: "Optional · VAT excl.",
+      billChoose: "Choose this plan",
+      billCurrentBadge: "Selected",
+      billChanged: "Recorded the plan change request on this device — applied after a person confirms.",
+      billReceiptsTitle: "Payments · receipts",
+      billInvEmpty: "No payments or receipts yet — there is no payment during the 3-month free pilot.",
+      billInvNote: "Actual values from the unified member invoices (/v1/account/invoices).",
+      billPayLink: "View payments & receipts on pay.aidodo.kr ↗",
+      billNote: "KRW amounts exclude VAT. Submissions are enquiries; final price, schedule and contract are confirmed by a human reply. AIDODO is non-custodial — it never holds payment funds.",
+      previewCard: "KAMF company MY preview",
+      previewCardSub: "Dedicated screen for KAMF companies & stores",
+    },
+  };
+
+  function kt(key, vars) {
+    const dict = KM_T[state.lang] || KM_T.ko;
+    let text = dict[key] ?? KM_T.ko[key] ?? key;
+    if (vars) for (const [k, v] of Object.entries(vars)) text = text.replaceAll(`{${k}}`, v ?? "");
+    return text;
+  }
+
+  function kmEmail() {
+    return String(state.me?.user?.email || state.me?.profile?.email || "").toLowerCase();
+  }
+  function kmLocal() {
+    if (KM.local) return KM.local;
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KM_LS_KEY + ":" + kmEmail()) || "{}"); } catch { raw = null; }
+    KM.local = Object.assign({ profile: {}, catalog: [], collab: [], decisions: {}, geoCache: null, visCache: null, plan: "" }, raw && typeof raw === "object" ? raw : {});
+    if (!KM.local.profile || typeof KM.local.profile !== "object") KM.local.profile = {};
+    if (!Array.isArray(KM.local.catalog)) KM.local.catalog = [];
+    if (!Array.isArray(KM.local.collab)) KM.local.collab = [];
+    if (!KM.local.decisions || typeof KM.local.decisions !== "object") KM.local.decisions = {};
+    return KM.local;
+  }
+  function kmSaveLocal() {
+    try { localStorage.setItem(KM_LS_KEY + ":" + kmEmail(), JSON.stringify(kmLocal())); } catch { /* quota / private */ }
+  }
+  function kmCompany() {
+    const p = state.me?.profile || {};
+    return String(kmLocal().profile.companyName || p.company || p.name || "").trim();
+  }
+  function kmBrand() {
+    return kmCompany().replace(/^주식회사\s*|^\(주\)\s*|^㈜\s*|^\(유\)\s*/g, "").trim() || kmCompany();
+  }
+  function kmSiteUrl() {
+    const h = String(kmLocal().profile.homepage || "").trim();
+    if (h) return h;
+    if (KM.matched?.homepage) return KM.matched.homepage;
+    if (KM.geo?.site && (KM.geo.site.final_url || KM.geo.site.url)) return KM.geo.site.final_url || KM.geo.site.url;
+    return "";
+  }
+  function kmTenantSlug() {
+    const site = kmSiteUrl();
+    if (site) {
+      try { return new URL(site).hostname.replace(/^www\./, "").replace(/[^a-z0-9]+/gi, "-").toLowerCase().slice(0, 40); } catch { /* noop */ }
+    }
+    const dom = kmEmail().split("@")[1] || "";
+    if (dom && !/gmail|naver|daum|kakao|hanmail|outlook|hotmail|yahoo|icloud/.test(dom)) return dom.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    return (kmBrand() || "company").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "company";
+  }
+  function kmIsForced() {
+    try {
+      const p = new URLSearchParams(location.search);
+      const mode = String(p.get("mode") || "").toLowerCase();
+      const siteQ = String(p.get("site") || "").toLowerCase();
+      const from = String(p.get("from") || "").toLowerCase();
+      const view = String(p.get("view") || "").toLowerCase();
+      const hash = String(location.hash || "").toLowerCase();
+      return ["owner", "kamf"].includes(mode) || siteQ === "kamf" || from === "kamf" || view === "kamf" || hash.startsWith("#km-");
+    } catch { return false; }
+  }
+  // kamf/owner 역할 — 또는 캄프 유입(?site=kamf·?mode=owner·?from=kamf). 관리자 기본 화면은 예전 그대로.
+  function kmIsKamf() {
+    if (!state.me) return false;
+    try {
+      const p = new URLSearchParams(location.search);
+      const mode = String(p.get("mode") || "").toLowerCase();
+      if (mode === "ax" || String(p.get("view") || "").toLowerCase() === "ax") return false;
+    } catch { /* noop */ }
+    if (kmIsForced()) return true;
+    if (state.site === "kamf") return true;
+    const roles = myRoles();
+    if (roles.includes("kamf")) return true;
+    if (roles.includes("owner") && activeRoleNow() === "owner") return true;
+    return false;
+  }
+  function kmTabFromUrl() {
+    try {
+      const p = new URLSearchParams(location.search);
+      const q = String(p.get("kmtab") || "").toLowerCase();
+      if (KM_TABS.includes(q)) return q;
+      const h = String(location.hash || "").replace(/^#/, "").toLowerCase();
+      if (h.startsWith("km-")) {
+        const t = h.slice(3);
+        if (KM_TABS.includes(t)) return t;
+      }
+    } catch { /* noop */ }
+    return KM.tab && KM_TABS.includes(KM.tab) ? KM.tab : "geo";
+  }
+  function kmReadiness() {
+    const g = KM.geo;
+    return g ? (g.readiness || null) : null;
+  }
+  function kmConsentState() {
+    if (!KM.geo) return "unknown";
+    const rd = kmReadiness();
+    if (rd && rd.consent_state) return String(rd.consent_state);
+    return "none";
+  }
+  function kmConsentLabel(c) {
+    return c === "active" ? kt("consentActive") : c === "verified_pending" ? kt("consentPending") : c === "unknown" ? kt("consentUnknown") : kt("consentNone");
+  }
+  function kmConsentSub(c) {
+    return c === "active" ? kt("consentActiveSub") : c === "verified_pending" ? kt("consentPendingSub") : c === "unknown" ? kt("consentUnknownSub") : kt("consentNoneSub");
+  }
+  function kmConsentBadge(c) {
+    const cls = c === "active" ? "ok" : c === "verified_pending" ? "warn" : c === "unknown" ? "neutral" : "bad";
+    return `<span class="km-badge ${cls}">${esc(kmConsentLabel(c))}</span>`;
+  }
+  function kmBar(pct, cls) {
+    const w = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+    return `<div class="km-bar ${cls || ""}"><i style="width:${w}%"></i></div>`;
+  }
+  function kmPhead(num, title, extra) {
+    return `<div class="km-phead"><h2><span class="n">${num}</span>${esc(title)}</h2><span class="spacer"></span>${extra || ""}</div>`;
+  }
+  function kmEscLang(ko, en) {
+    return esc(state.lang === "en" ? (en || ko || "") : (ko || en || ""));
+  }
+  const KM_ITEM_LABEL = {
+    store_info: { ko: "기본 정보 (주소·업종)", en: "Basic info (address · category)" },
+    directory: { ko: "KAMF 디렉토리 등재", en: "KAMF directory listing" },
+    consent: { ko: "기업/사장님 동의·개통", en: "Company/owner consent" },
+    jsonld: { ko: "구조화 데이터 (JSON-LD)", en: "Structured data (JSON-LD)" },
+    ai_manager: { ko: "AI 매니저 (예약·문의·CS)", en: "AI manager (booking · CS)" },
+    multilingual_mcp: { ko: "다국어 · MCP 연결", en: "Multilingual · MCP" },
+    menu_service: { ko: "업종·서비스·메뉴 안내", en: "Category · service · menu" },
+    website: { ko: "홈페이지", en: "Website" },
+    company_info: { ko: "기업 정보", en: "Company info" },
+    ai_center: { ko: "AI 고객센터 (cs.aidodo.kr)", en: "AI customer centre (cs.aidodo.kr)" },
+  };
+  function kmItemLabel(it) {
+    const en = state.lang === "en";
+    if (it.label && (it.label.ko || it.label.en)) return en ? (it.label.en || it.label.ko) : (it.label.ko || it.label.en);
+    const m = KM_ITEM_LABEL[it.key];
+    if (m) return en ? m.en : m.ko;
+    return it.key || "";
+  }
+  function kmItemDetail(it) {
+    return state.lang === "en" ? (it.detail_en || it.detail_ko || "") : (it.detail_ko || it.detail_en || "");
+  }
+  function kmAgentBadge(st) {
+    const s = String(st || "").toLowerCase();
+    const en = state.lang === "en";
+    const cls = s === "ok" ? "ok" : s === "partial" ? "warn" : "neutral";
+    const label = s === "ok" ? (en ? "Ready" : "준비됨") : s === "partial" ? (en ? "Partial" : "일부") : s === "skipped" ? (en ? "Skipped" : "건너뜀") : s || "—";
+    return `<span class="km-badge ${cls}">${esc(label)}</span>`;
+  }
+
+  function kmRenderTabs() {
+    const nav = $("#kmTabs");
+    if (!nav) return;
+    nav.innerHTML = KM_TAB_META.map(([id, n, key]) =>
+      `<button type="button" role="tab" data-kmtab="${id}" aria-selected="${KM.tab === id ? "true" : "false"}" class="${KM.tab === id ? "on" : ""}"><span class="n">${n}</span>${esc(kt(key))}</button>`
+    ).join("");
+  }
+
+  function kmRenderSummary() {
+    const box = $("#kmSummary");
+    if (!box) return;
+    const g = KM.geo;
+    const sc = g?.score || null;
+    const hasScore = sc && sc.available && typeof sc.value === "number";
+    const scoreMain = hasScore ? kt("sumGeoUnit", { score: sc.value, grade: sc.grade || "—" }) : (g ? "—" : kt("sumGeoWait"));
+    const scoreSub = hasScore ? kt("geoScorePass", { pass: (sc.breakdown || []).filter((x) => x.status === "pass").length, total: (sc.breakdown || []).length }) : (KM.geoBusy ? kt("loading") : kt("sumGeoRun"));
+    const c = kmConsentState();
+    const csMain = KM.csState === "linked" ? kt("csLinked", { n: KM.csPending || 0 }) : kt("csUnlinked");
+    box.innerHTML = `
+      <button type="button" class="km-stat" data-km-go="geo"><em><span class="km-dot"></span>${esc(kt("sumGeo"))}</em><b>${esc(scoreMain)}</b><small>${esc(scoreSub)}</small></button>
+      <button type="button" class="km-stat" data-km-go="link"><em><span class="km-dot"></span>${esc(kt("sumConsent"))}</em><b>${esc(kmConsentLabel(c))}</b><small>${esc(kmConsentSub(c))}</small></button>
+      <button type="button" class="km-stat" data-km-go="cs"><em><span class="km-dot"></span>${esc(kt("sumCs"))}</em><b>${esc(csMain)}</b><small>${esc(kt("sumCsSub"))}</small></button>
+      <button type="button" class="km-stat" data-km-go="billing"><em><span class="km-dot"></span>${esc(kt("sumPlan"))}</em><b style="font-size:15px">${esc(kt("planPilot"))}</b><small>${esc(kt("planPilotSub"))}</small></button>`;
+    kmUpdateConsentPill();
+  }
+  function kmUpdateConsentPill() {
+    const el = $("#kmConsentPill");
+    if (!el) return;
+    const c = kmConsentState();
+    el.textContent = kmConsentLabel(c);
+    el.classList.remove("km-pill");
+    el.className = "pill " + (c === "active" ? "" : c === "verified_pending" ? "neutral" : "neutral");
+    if (c === "active") el.classList.add("km-pill");
+  }
+
+  function kmRender() {
+    const root = $("#kamfMy");
+    if (!root || !state.me) return;
+    const name = kmCompany() || "—";
+    const h1 = $("#kmH1"); if (h1) h1.textContent = kt("h1", { company: name });
+    const lead = $("#kmLead"); if (lead) lead.textContent = kt("lead");
+    const kick = $("#kmKicker"); if (kick) kick.textContent = kt("kicker");
+    const pill = $("#kmRolePill"); if (pill) pill.textContent = kmIsForced() && state.isAdmin ? kt("adminPreview") : kt("rolePill");
+    const rf = $("#kmRefresh"); if (rf) rf.textContent = kt("refresh");
+    const ol = $("#kmOwnerLink"); if (ol) ol.textContent = kt("ownerLink");
+    const fn = $("#kmFootNote"); if (fn) fn.innerHTML = kt("footNote");
+    kmRenderTabs();
+    kmRenderSummary();
+    kmRenderGeo();
+    kmRenderCs();
+    kmRenderPanc();
+    kmRenderCollab();
+    kmRenderLink();
+    kmRenderBilling();
+    $$("#kmPanels [data-km-panel]").forEach((p) => { p.hidden = p.getAttribute("data-km-panel") !== KM.tab; });
+  }
+
+  function kmShowTab(tab) {
+    if (!KM_TABS.includes(tab)) tab = "geo";
+    KM.tab = tab;
+    $$("#kmPanels [data-km-panel]").forEach((p) => { p.hidden = p.getAttribute("data-km-panel") !== tab; });
+    $$("#kmTabs [data-kmtab]").forEach((b) => {
+      const on = b.getAttribute("data-kmtab") === tab;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    try { history.replaceState(null, "", location.pathname + location.search + "#km-" + tab); } catch { /* noop */ }
+    kmLoadTab(tab);
+  }
+  function kmLoadTab(tab) {
+    if (tab === "geo") kmEnsureGeo();
+    else if (tab === "cs") kmRenderCs();
+    else if (tab === "panc") kmRenderPanc();
+    else if (tab === "collab") kmLoadCollab();
+    else if (tab === "link") { kmRenderLink(); kmEnsureMatched(); }
+    else if (tab === "billing") kmLoadInvoices();
+  }
+
+  /* ── 진입 · 새로고침 ── */
+  function kmApplyMode() {
+    const on = kmIsKamf();
+    KM.mode = on;
+    const kmEl = $("#kamfMy"), ax = $("#axMyBody"), dh = $(".dash-head");
+    if (kmEl) kmEl.hidden = !on;
+    if (ax) ax.hidden = on;
+    if (dh) dh.classList.toggle("hidden", on);
+    if (on) kmRender();
+  }
+  function kmEnter() {
+    KM.local = null;
+    KM.tab = kmTabFromUrl();
+    kmRender();
+    kmLoadMatched();
+    kmShowTab(KM.tab);
+  }
+  async function kmRefreshAll() {
+    KM.local = null; KM.geo = null; KM.geoAt = 0; KM.matched = null; KM.matchedChecked = false;
+    KM.inv = null; KM.invState = "idle"; KM.actions = null; KM.geoErr = ""; KM.visErr = "";
+    try {
+      state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
+    } catch { /* keep current */ }
+    kmRender();
+    kmLoadMatched();
+    kmShowTab(KM.tab);
+    toast(kt("refreshed"));
+  }
+  async function kmLoadMatched() {
+    if (KM.matchedChecked || KM.matchBusy) return;
+    const q = kmBrand() || kmCompany();
+    if (!q) { KM.matchedChecked = true; return; }
+    KM.matchBusy = true;
+    try {
+      const data = await fetch(`${API}/v1/kamf/stores?q=${encodeURIComponent(q)}&limit=3`, { headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : null));
+      const list = Array.isArray(data?.stores) ? data.stores : [];
+      KM.matched = list.find((s) => String(s.name || "").replace(/\s+/g, "").toLowerCase() === q.replace(/\s+/g, "").toLowerCase()) || list[0] || null;
+    } catch { KM.matched = null; }
+    finally { KM.matchedChecked = true; KM.matchBusy = false; }
+    kmRenderSummary();
+    if (KM.tab === "link") kmRenderLink();
+    if (KM.tab === "geo" && !KM.geo && !KM.geoBusy) kmEnsureGeo();
+  }
+
+  /* ── ① 우리 회사 GEO 분석 ─────────────────────────────── */
+  function kmReadGeoCache() {
+    const c = kmLocal().geoCache;
+    if (!c || !c.data || !c.at) return null;
+    if (Date.now() - Number(c.at) > KM_GEO_TTL) return null;
+    const target = (kmSiteUrl() || kmCompany()).trim();
+    if (c.target !== target) return null;
+    return c;
+  }
+  function kmGeoAudit(nameOrUrl, businessType) {
+    return apiFetch("/v1/geo/audit", {
+      method: "POST",
+      body: { url_or_name: nameOrUrl, business_type: businessType || "company", lang: state.lang === "en" ? "en" : "ko" },
+    });
+  }
+  function kmTrimGeo(d) {
+    if (!d || typeof d !== "object") return null;
+    const pickItems = (arr) => (Array.isArray(arr) ? arr : []).map((it) => ({
+      key: it.key, max: it.max, points: it.points, status: it.status,
+      detail_ko: it.detail_ko || "", detail_en: it.detail_en || "",
+      label: it.label ? { ko: it.label.ko || it.label.en || "", en: it.label.en || it.label.ko || "" } : null,
+    }));
+    const rdRaw = d.kamf_readiness || d.company_ai || null;
+    const trimRd = rdRaw ? {
+      kind: d.kamf_readiness ? "store" : "company",
+      available: rdRaw.available, scenario: rdRaw.scenario, consent_state: rdRaw.consent_state,
+      value: rdRaw.value, grade: rdRaw.grade, basis_ko: rdRaw.basis_ko || "", basis_en: rdRaw.basis_en || "",
+      items: pickItems(rdRaw.items),
+      ai_page: rdRaw.ai_page || null,
+      ai_center: rdRaw.ai_center || null,
+      upgrade: rdRaw.upgrade ? {
+        available: !!rdRaw.upgrade.available, projected: !!rdRaw.upgrade.projected,
+        from_value: rdRaw.upgrade.from_value, to_value: rdRaw.upgrade.to_value, delta: rdRaw.upgrade.delta,
+        url: rdRaw.upgrade.url || null, opens: Array.isArray(rdRaw.upgrade.opens) ? rdRaw.upgrade.opens : [],
+        message: rdRaw.upgrade.message || null,
+      } : null,
+    } : null;
+    const res = d.resolution || null;
+    return {
+      ok: d.ok !== false, at: d.at || new Date().toISOString(), name: d.name || null, mode: d.mode || null,
+      resolution: res ? {
+        matched: !!res.matched, kind: res.kind || null, website: res.website || null, name: res.name || null,
+        message_ko: res.message_ko || "", message_en: res.message_en || "",
+        area: res.area || null, address: res.address || null, category: res.category || null,
+      } : null,
+      readiness: trimRd,
+      score: d.score ? {
+        value: d.score.value, grade: d.score.grade,
+        available: d.score.available !== false && typeof d.score.value === "number",
+        item_count: d.score.item_count || 0, site_value: d.score.site_value,
+        ai_center_substituted: !!d.score.ai_center_substituted,
+        breakdown: pickItems(d.score.breakdown),
+      } : null,
+      agents: (Array.isArray(d.agents) ? d.agents : []).map((a) => ({
+        id: a.id, num: a.num, name_ko: a.name_ko, name_en: a.name_en, status: a.status,
+        summary_ko: a.summary_ko || "", summary_en: a.summary_en || "",
+      })),
+      site: d.site ? { url: d.site.url || null, final_url: d.site.final_url || null, reachable: !!d.site.reachable, http_status: d.site.http_status || null } : null,
+      prescription: (d.ai && Array.isArray(d.ai.prescription)) ? d.ai.prescription.slice(0, 5).map((p) => ({ issue: p.issue || "", action: p.action || "", expected: p.expected || "" })) : [],
+      disclaimers: Array.isArray(d.disclaimers) ? d.disclaimers.slice(0, 4) : [],
+    };
+  }
+  async function kmEnsureGeo(force) {
+    if (KM.geoBusy) return;
+    const target = (kmSiteUrl() || kmCompany()).trim();
+    if (!target) { KM.geoErr = kt("noCompany"); kmRenderGeo(); return; }
+    if (!force && !KM.geo) {
+      const c = kmReadGeoCache();
+      if (c) { KM.geo = c.data; KM.geoAt = c.at; kmRenderGeo(); kmRenderSummary(); return; }
+    }
+    if (!force && KM.geo) { kmRenderGeo(); return; }
+    KM.geoBusy = true; KM.geoErr = "";
+    kmRenderGeo();
+    try {
+      const haveSite = !!kmSiteUrl();
+      let data = await kmGeoAudit(haveSite ? kmSiteUrl() : kmCompany(), "company");
+      if (!haveSite && data && data.score && data.score.available === false) {
+        try {
+          const storeData = await kmGeoAudit(kmCompany(), "store");
+          if (storeData && (storeData.kamf_readiness || (storeData.score && storeData.score.available))) data = storeData;
+        } catch { /* keep company result */ }
+      }
+      KM.geo = kmTrimGeo(data); KM.geoAt = Date.now();
+      kmLocal().geoCache = { at: KM.geoAt, target, data: KM.geo };
+      kmSaveLocal();
+      KM.geoBusy = false;
+      kmRenderGeo(); kmRenderSummary();
+    } catch (err) {
+      KM.geoErr = (err && err.status === 429) ? kt("geoRate") : (err?.message || kt("geoErr"));
+      KM.geoBusy = false;
+      kmRenderGeo();
+    }
+  }
+  function kmSitePromptHtml(tag) {
+    const cur = String(kmLocal().profile.homepage || "").trim();
+    return `<div class="km-warnbox" data-km-site-prompt="${esc(tag || "")}" style="display:grid;gap:9px">
+      <div>${esc(kt("geoVisNoSite"))}</div>
+      <div class="km-actions">
+        <input class="input" id="kmSiteInput" type="url" inputmode="url" autocomplete="url" placeholder="${esc(kt("geoVisSitePh"))}" value="${esc(cur)}" style="flex:1 1 220px;min-width:0;padding:9px 11px;font-size:13px" aria-label="${esc(kt("fieldHome"))}">
+        <button type="button" class="km-btn primary" data-km-act="site-save">${esc(kt("geoVisSiteSave"))}</button>
+      </div>
+    </div>`;
+  }
+  function kmGapItems() {
+    const g = KM.geo;
+    const out = [];
+    (g?.score?.breakdown || []).forEach((it) => { if (it.status !== "pass" && Number(it.points) < Number(it.max)) out.push({ source: "score", ...it }); });
+    const seen = new Set(out.map((x) => x.key));
+    (kmReadiness()?.items || []).forEach((it) => { if (it.status !== "pass" && Number(it.points) < Number(it.max) && !seen.has(it.key)) out.push({ source: "readiness", ...it }); });
+    return out;
+  }
+  function kmGapActionHtml(it) {
+    const key = String(it.key || "");
+    if (key === "website" || key === "homepage") return `<button type="button" class="km-btn sm" data-km-go="link">${esc(kt("geoFixLink"))}</button>`;
+    if (key === "consent") return `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>`;
+    if (key === "ai_center") return `<a class="km-btn sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("geoFixCs"))}</a>`;
+    const u = "https://geo.aidodo.kr/#diagnose";
+    return `<a class="km-btn sm" href="${u}" target="_blank" rel="noopener">${esc(kt("geoFixGeo"))}</a>`;
+  }
+  function kmVisHtml() {
+    const siteNow = kmSiteUrl();
+    const cache = kmLocal().visCache;
+    const brandNow = kmBrand();
+    const vis = (cache && cache.data && (cache.site === siteNow || (!siteNow && cache.brand === brandNow))) ? cache.data : null;
+    if (!siteNow && !(vis && vis.input && vis.input.url)) {
+      return kmSitePromptHtml("vis");
+    }
+    if (KM.visBusy) return `<div class="km-loading">${esc(kt("geoVisBusy"))}</div>`;
+    const err = KM.visErr ? `<div class="km-err" style="margin-bottom:8px"><span>${esc(KM.visErr)}</span></div>` : "";
+    if (!vis) {
+      return `${err}<div class="km-empty">
+        <b>${esc(kt("geoVis"))}</b>${esc(kt("geoVisNotYet"))}
+        <div class="km-actions" style="justify-content:center;margin-top:10px"><button type="button" class="km-btn primary" data-km-act="vis-run">${esc(kt("geoVisRun"))}</button></div>
+      </div>`;
+    }
+    const engines = Array.isArray(vis.engines) ? vis.engines : [];
+    const queries = (vis.input && Array.isArray(vis.input.queries)) ? vis.input.queries : [];
+    const en = state.lang === "en";
+    const sum = vis.summary || {};
+    const citedN = Array.isArray(sum.cited) ? sum.cited.length : 0;
+    const measN = Number(sum.measured) || 0;
+    const notMeas = engines.filter((e) => e.status !== "measured").map((e) => `${en ? (e.label_en || e.label_ko) : (e.label_ko || e.label_en)} (${e.status === "not_configured" ? (en ? "key pending" : "키 연결 대기") : kt("geoVisNA")})`);
+    const headCols = engines.map((e) => `<th>${esc(en ? (e.label_en || e.label_ko) : (e.label_ko || e.label_en) || e.engine)}</th>`).join("");
+    const rows = queries.map((q) => {
+      const cells = engines.map((e) => {
+        const qr = (Array.isArray(e.queries) ? e.queries : []).find((x) => x.query === q);
+        if (!qr || qr.status !== "measured") return `<td class="km-na" title="${esc(en ? (e.method_en || "") : (e.method_ko || ""))}">—</td>`;
+        const ex = String(qr.excerpt || "").slice(0, 180);
+        return qr.cited ? `<td class="km-yes" title="${esc(ex)}">✓</td>` : `<td class="km-no" title="${esc(ex)}">✗</td>`;
+      }).join("");
+      return `<tr><td>${esc(q)}</td>${cells}</tr>`;
+    }).join("");
+    return `${err}
+      <div class="km-actions" style="margin-bottom:9px">
+        <span class="km-badge info">${esc(kt("geoVisCitedN", { n: citedN }))}</span>
+        <span class="km-badge neutral">${esc(kt("geoVisMeasuredN", { n: measN }))}</span>
+        <span class="tiny muted">${esc(kt("geoVisAt", { at: fmtDate(vis.at) }))}</span>
+        <span style="flex:1"></span>
+        <button type="button" class="km-btn" data-km-act="vis-run">↻ ${esc(kt("geoVisRerun"))}</button>
+      </div>
+      <div class="km-scroll"><table class="km-matrix">
+        <thead><tr><th>${esc(kt("geoVisQuery"))}</th>${headCols}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${notMeas.length ? `<p class="km-note" style="margin-top:8px"><b>${esc(kt("geoVisNotMeasured"))}</b> ${esc(notMeas.join(" · "))}</p>` : ""}`;
+  }
+  function kmRenderGeo() {
+    const sec = $('#kmPanels [data-km-panel="geo"]');
+    if (!sec) return;
+    const g = KM.geo;
+    const head = `<div class="km-phead"><h2><span class="n">①</span>${esc(kt("geoTitle"))}</h2><span class="spacer"></span>
+      <button type="button" class="km-btn" data-km-act="geo-rerun" ${KM.geoBusy ? "disabled" : ""}>↻ ${esc(kt("geoRerun"))}</button>
+      <a class="km-btn" href="https://geo.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("geoOpen"))}</a></div>`;
+    let body = `<p class="lead">${esc(kt("geoSub"))}</p>`;
+    if (KM.geoBusy) {
+      body += `<div class="km-loading">${esc(kt("geoLoading"))}</div>`;
+      sec.innerHTML = head + `<div class="km-pbody">${body}</div>`; kmBindGeo(); return;
+    }
+    if (!g) {
+      if (KM.geoErr) body += `<div class="km-err"><span>${esc(kt("geoErr"))} — ${esc(KM.geoErr)}</span><span style="flex:1"></span><button type="button" class="km-btn" data-km-act="geo-rerun">${esc(kt("geoRetry"))}</button></div>`;
+      else body += `<div class="km-loading">${esc(kt("geoLoading"))}</div>`;
+      sec.innerHTML = head + `<div class="km-pbody">${body}</div>`; kmBindGeo(); return;
+    }
+    const en = state.lang === "en";
+    const target = (g.site && (g.site.final_url || g.site.url)) || (g.resolution && g.resolution.website) || (kmSiteUrl() || kmCompany());
+    const resMsg = g.resolution ? (en ? g.resolution.message_en : g.resolution.message_ko) : "";
+    body += `<div class="km-card soft" style="margin-bottom:12px">
+      <div class="km-actions" style="gap:8px">
+        <span class="km-lbl">${esc(kt("geoTarget"))}</span>
+        <b style="font-size:13px;word-break:break-all">${esc(target || "—")}</b>
+        <span class="km-badge neutral">${esc(fmtDate(g.at))}</span>
+      </div>
+      ${resMsg ? `<div class="km-txt">${esc(resMsg)}</div>` : ""}
+    </div>`;
+    const sc = g.score || {};
+    const rd = g.readiness;
+    const hasScore = !!sc.available && typeof sc.value === "number";
+    if (!hasScore && !rd) {
+      body += kmSitePromptHtml("geo");
+      body += `<p class="km-note">${esc(kt("geoVisNote"))}</p>`;
+      sec.innerHTML = head + `<div class="km-pbody">${body}</div>`; kmBindGeo(); return;
+    }
+    const gaps = kmGapItems();
+    const st = rd?.consent_state || "none";
+    const up = rd?.upgrade || {};
+    const passN = (sc.breakdown || []).filter((x) => x.status === "pass").length;
+    const totalN = (sc.breakdown || []).length;
+    /* 상단 3카드 */
+    body += `<div class="km-grid3" style="margin-bottom:14px">
+      <div class="km-card ${hasScore ? "" : "soft"}">
+        <span class="km-lbl">${esc(kt("geoScore"))}</span>
+        <div class="km-big">${hasScore ? esc(String(sc.value)) : "—"}<small> / 100</small></div>
+        ${hasScore ? `<div>${kmBar(sc.value, "blue")}</div><span class="km-txt">${esc(kt("geoScorePass", { pass: passN, total: totalN }))} · ${esc(String(sc.grade || ""))}</span>` : `<span class="km-txt">${esc(kt("geoVisNoSite"))}</span>`}
+      </div>
+      <div class="km-card ${rd && st === "active" ? "hot" : ""}">
+        <span class="km-lbl">${esc(kt(rd && rd.kind === "store" ? "geoStoreReadiness" : "geoReadiness"))} ${rd ? kmConsentBadge(st) : ""}</span>
+        <div class="km-big">${rd && typeof rd.value === "number" ? esc(String(rd.value)) : "—"}<small> / 100</small></div>
+        ${rd ? `${kmBar(rd.value || 0)}<span class="km-txt">${kmEscLang(rd.basis_ko, rd.basis_en)}</span>` : `<span class="km-txt">—</span>`}
+      </div>
+      <div class="km-card">
+        <span class="km-lbl">${esc(kt("geoTransition"))}</span>
+        ${up.available && typeof up.from_value === "number" && typeof up.to_value === "number" ? `
+          <div class="km-vs">
+            <div class="km-vs-row"><span class="k">${esc(kt("geoBefore"))}</span>${kmBar(up.from_value)}<b>${esc(String(up.from_value))}</b></div>
+            <div class="km-vs-row"><span class="k">${esc(kt("geoAfter"))}</span>${kmBar(up.to_value, "proj")}<b>${esc(String(up.to_value))}</b></div>
+          </div>
+          <div><span class="km-badge orange">${esc(kt("geoGain", { n: up.delta }))}</span></div>` :
+        st === "active" ? `
+          <div class="km-vs">
+            <div class="km-vs-row"><span class="k">${esc(kt("geoBefore"))}</span>${kmBar(0)}<b>—</b></div>
+            <div class="km-vs-row"><span class="k">${esc(kt("geoAfterNow"))}</span>${kmBar(rd?.value || 0)}<b>${esc(String(rd?.value ?? "—"))}</b></div>
+          </div>
+          <span class="km-txt">${esc(kt("geoTransitionActive"))}</span>` : `
+          <div class="km-vs"><div class="km-vs-row"><span class="k">${esc(kt("geoNow"))}</span>${kmBar(rd?.value || 0)}<b>${esc(String(rd?.value ?? "—"))}</b></div></div>
+          ${typeof up.to_value === "number" ? `<span class="km-badge orange">${esc(kt("geoGain", { n: up.delta || (up.to_value - (rd?.value || 0)) }))}</span><span class="km-txt">${esc(kt("geoTransitionNone", { n: up.to_value }))}</span>` : ""}`}
+        ${(up.message && (en ? up.message.en : up.message.ko)) ? `<span class="km-txt">${esc(en ? up.message.en : up.message.ko)}</span>` : ""}
+        ${Array.isArray(up.opens) && up.opens.length ? `<div class="km-actions">${up.opens.slice(0, 4).map((x) => `<span class="km-badge neutral">${esc(x)}</span>`).join("")}</div>` : ""}
+        ${st !== "active" ? `<div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a></div>` : ""}
+      </div>
+    </div>`;
+
+    /* 부족한 항목 · 원클릭 보완 */
+    body += `<div class="km-sec">
+      <h3>${esc(kt("geoGaps"))} <span class="km-tag">${gaps.length}</span></h3>
+      <p class="km-sub">${esc(kt("geoGapsSub"))}</p>
+      ${gaps.length ? `<div class="km-list">${gaps.map((it) => `
+        <div class="km-row">
+          <span class="km-badge warn">${esc(String(it.points ?? 0))}/${esc(String(it.max ?? 0))}</span>
+          <div class="km-row-main"><div class="km-t">${esc(kmItemLabel(it))}</div><div class="km-m">${esc(kmItemDetail(it))}</div></div>
+          <div class="km-actions">${kmGapActionHtml(it)}</div>
+        </div>`).join("")}</div>` :
+      `<div class="km-empty" style="padding:14px"><b>${esc(kt("geoNoGaps"))}</b></div>`}
+    </div>`;
+
+    /* AI 비서 6종 준비도 */
+    const agents = (g.agents || []).slice().sort((a, b) => String(a.num || "").localeCompare(String(b.num || "")));
+    body += `<div class="km-sec">
+      <h3>${esc(kt("geoAgents"))} <span class="km-tag neutral">${agents.filter((a) => a.status === "ok").length}/${agents.length}</span></h3>
+      <p class="km-sub">${esc(kt("geoAgentsSub"))}</p>
+      ${agents.length ? `<div class="km-agents">${agents.map((a) => `
+        <div class="km-agent">
+          <div class="km-an"><span class="num">${esc(a.num || "·")}</span>${esc(en ? (a.name_en || a.name_ko) : (a.name_ko || a.name_en))} ${kmAgentBadge(a.status)}</div>
+          <div class="km-ad">${esc(en ? (a.summary_en || a.summary_ko) : (a.summary_ko || a.summary_en))}</div>
+        </div>`).join("")}</div>` : `<div class="km-empty">${esc(kt("loading"))}</div>`}
+    </div>`;
+
+    /* 주요 키워드별 검색 AI 인용 현황 */
+    body += `<div class="km-sec">
+      <h3>${esc(kt("geoVis"))}</h3>
+      <p class="km-sub">${esc(kt("geoVisSub"))}</p>
+      ${kmVisHtml()}
+      <p class="km-note">${esc(kt("geoVisNote"))}</p>
+    </div>`;
+
+    if (KM.geoErr) body += `<div class="km-err" style="margin-top:10px"><span>${esc(KM.geoErr)}</span></div>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+    kmBindGeo();
+  }
+  function kmBindGeo() {
+    const sec = $('#kmPanels [data-km-panel="geo"]');
+    if (!sec) return;
+    sec.querySelectorAll("[data-km-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-km-act");
+        if (act === "geo-rerun") kmEnsureGeo(true);
+        else if (act === "vis-run") kmRunVisibility();
+        else if (act === "site-save") kmSaveSiteQuick();
+      });
+    });
+  }
+  function kmSaveSiteQuick() {
+    const input = $("#kmSiteInput");
+    let v = String(input?.value || "").trim();
+    if (!v) { toast(kt("siteBad")); return; }
+    if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+    try { new URL(v); } catch { toast(kt("siteBad")); return; }
+    kmLocal().profile.homepage = v;
+    kmSaveLocal();
+    KM.geo = null; KM.geoAt = 0; KM.geoErr = ""; KM.visErr = ""; KM.geoErr = "";
+    KM.local.geoCache = null; kmSaveLocal();
+    kmRenderSummary();
+    kmEnsureGeo(true);
+    toast(kt("siteSaved"));
+  }
+  function kmTrimVis(d) {
+    return {
+      at: d.at || new Date().toISOString(),
+      input: {
+        url: d.input?.url || null, brand_name: d.input?.brand_name || null,
+        queries: Array.isArray(d.input?.queries) ? d.input.queries.slice(0, 3) : [],
+      },
+      summary: d.summary || {},
+      engines: (Array.isArray(d.engines) ? d.engines : []).map((e) => ({
+        engine: e.engine, label_ko: e.label_ko || e.engine, label_en: e.label_en || e.label_ko || e.engine,
+        status: e.status, cited: !!e.cited, method_ko: e.method_ko || "", method_en: e.method_en || "",
+        queries: (Array.isArray(e.queries) ? e.queries : []).map((q) => ({
+          query: q.query, status: q.status, cited: !!q.cited, excerpt: String(q.excerpt || "").slice(0, 240),
+        })),
+      })),
+    };
+  }
+  async function kmRunVisibility() {
+    if (KM.visBusy) return;
+    const g = KM.geo || {};
+    const site = kmSiteUrl() || (g.site && (g.site.final_url || g.site.url)) || "";
+    const isStore = kmReadiness()?.kind === "store" && !kmSiteUrl();
+    if (!site && !isStore) { toast(kt("geoVisNeedSite")); return; }
+    if (!kmBrand()) { toast(kt("noCompany")); return; }
+    KM.visBusy = true; KM.visErr = "";
+    kmRenderGeo();
+    try {
+      const body = { brandName: kmBrand(), business_type: isStore ? "store" : "company", lang: state.lang === "en" ? "en" : "ko" };
+      if (site) body.url = site;
+      const data = await apiFetch("/v1/geo/visibility-check", { method: "POST", body });
+      const trimmed = kmTrimVis(data);
+      kmLocal().visCache = { at: Date.now(), site: site || "", brand: kmBrand(), data: trimmed };
+      kmSaveLocal();
+      KM.visBusy = false;
+      kmRenderGeo();
+    } catch (err) {
+      KM.visErr = (err && err.status === 429) ? kt("geoRate") : (err?.message || kt("geoErr"));
+      KM.visBusy = false;
+      kmRenderGeo();
+    }
+  }
+  /* ── ② CS 들어온 내역 ─────────────────────────────────── */
+  const KM_CS_DEMO = [
+    { id: "demo-cs-1", kind: "cs", site: { ko: "자사 홈페이지 위젯", en: "Website widget" }, name: "김○○", contact: "010-****-1234", at: "12-18 10:42",
+      q: { ko: "토요일 저녁 6시 4명 예약 가능한가요? 주차도 되는지 궁금합니다.", en: "Can we book a table for four this Saturday at 6 pm? Is parking available?" },
+      draft: { ko: "안녕하세요, 토요일 18:00 4인석 예약 가능합니다. 주차는 매장 뒤편 2대 무료입니다. 예약 확정을 원하시면 성함·연락처를 회신해 주세요. (사장님 승인 후 발송됩니다.)",
+        en: "Hello — a table for four at 18:00 on Saturday is available. Two parking spaces behind the store are free. Reply with your name and number to confirm. (Sent after owner approval.)" },
+      ppr: { ko: "일반 응대 · 예약 가능", en: "Routine · booking possible" } },
+    { id: "demo-ppr-1", kind: "ppr", site: { ko: "거래처 문의 · 판크", en: "Partner enquiry · PANC" }, name: "○○기업 구매팀", contact: "buyer@****.co.kr", at: "12-18 09:15",
+      q: { ko: "단체 20명 예약 시 10% 할인(초대 손님 2명 무상)이 가능한지 문의드립니다.", en: "We would like to book for 20 — could you offer 10% off (and two complimentary guests)?" },
+      draft: { ko: "일반 응대 범위를 넘는 할인 요청이라 대표님 승인으로 올렸습니다. 승인 / 반려 / 영업이관 중 하나를 골라 주세요.",
+        en: "This discount is beyond routine responses, so it has been sent to the owner for approval. Choose approve, reject or transfer to sales." },
+      ppr: { ko: "예외 할인 · 승인 필요", en: "Exception discount · approval needed" } },
+    { id: "demo-ppr-2", kind: "ppr", site: { ko: "거래처 문의 · 이메일", en: "Partner enquiry · email" }, name: "△△여행사", contact: "team@****.kr", at: "12-17 16:20",
+      q: { ko: "주말 단체 투어 30명 견적과 케이터링 조율이 가능한지 문의드립니다.", en: "Could you quote a weekend group tour for 30 and arrange catering?" },
+      draft: { ko: "금액·조건 협의가 필요한 단체 건입니다. 영업이관을 고르면 담당자(판크)에게 넘어가 사전조율을 이어 갑니다.",
+        en: "This group booking needs price and terms. Choosing transfer to sales hands it to the owner's PANC for pre-arrangement." },
+      ppr: { ko: "단체·제휴 · 영업이관 후보", en: "Group/partnership · sales transfer candidate" } },
+  ];
+  function kmDecisionBadge(id) {
+    const d = kmLocal().decisions[id];
+    if (!d) return "";
+    const label = d === "approve" ? kt("stApprove") : d === "reject" ? kt("stReject") : kt("stTransfer");
+    const cls = d === "approve" ? "ok" : d === "reject" ? "bad" : "info";
+    return `<span class="km-badge ${cls}">${esc(kt("csDecided", { d: label }))}</span>`;
+  }
+  function kmRenderCs() {
+    const sec = $('#kmPanels [data-km-panel="cs"]');
+    if (!sec) return;
+    const en = state.lang === "en";
+    const linked = KM.csState === "linked";
+    const badge = `<span class="km-badge ${linked ? "ok" : "warn"}">${esc(linked ? kt("csLinked", { n: KM.csPending || 0 }) : kt("csStateUnlinked"))}</span>`;
+    const head = kmPhead("②", kt("csTitle"), badge + `<a class="km-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("csOpenCs"))}</a>`);
+    const snippet = '<script src="https://cs.aidodo.kr/widget.js" data-tenant="' + kmTenantSlug() + '" data-lang="' + (en ? "en" : "ko") + '" defer></scr' + 'ipt>';
+    const csDemo = KM_CS_DEMO.find((x) => x.kind === "cs");
+    const pprDemo = KM_CS_DEMO.filter((x) => x.kind === "ppr");
+    const ticketHtml = (x) => {
+      const site = en ? x.site.en : x.site.ko;
+      const q = en ? x.q.en : x.q.ko;
+      const draft = en ? x.draft.en : x.draft.ko;
+      const ppr = en ? x.ppr.en : x.ppr.ko;
+      return `<div class="km-ticket" data-km-ticket="${esc(x.id)}">
+        <div class="km-tk-head">
+          <span class="km-badge orange">${esc(kt("csPreviewTag"))}</span>
+          <div class="km-row-main"><div class="km-t">${esc(x.name)} · ${esc(site)}</div><div class="km-m">${esc(x.contact)} · ${esc(x.at)} · ${esc(ppr)}</div></div>
+          ${kmDecisionBadge(x.id)}
+        </div>
+        <div class="km-tk-body">
+          <div class="km-tk-q">${esc(q)}</div>
+          <div class="km-tk-draft"><b>${esc(kt("csAiDraft"))}</b>${esc(draft)}</div>
+          <div class="km-actions">
+            <button type="button" class="km-btn sm good ${kmLocal().decisions[x.id] === "approve" ? "on" : ""}" data-km-act="cs-decide" data-id="${esc(x.id)}" data-dec="approve">${esc(kt("csApprove"))}</button>
+            <button type="button" class="km-btn sm danger ${kmLocal().decisions[x.id] === "reject" ? "on" : ""}" data-km-act="cs-decide" data-id="${esc(x.id)}" data-dec="reject">${esc(kt("csReject"))}</button>
+            <button type="button" class="km-btn sm ${kmLocal().decisions[x.id] === "transfer" ? "on" : ""}" data-km-act="cs-decide" data-id="${esc(x.id)}" data-dec="transfer">${esc(kt("csTransfer"))}</button>
+          </div>
+        </div>
+      </div>`;
+    };
+    let body = `<p class="lead">${esc(kt("csSub"))}</p>`;
+    if (!linked) {
+      body += `<div class="km-warnbox" style="display:grid;gap:9px;margin-bottom:14px">
+        <b style="font-size:13.5px">${esc(kt("csUnlinkedTitle"))}</b>
+        <div>${esc(kt("csUnlinkedBody"))}</div>
+        <div class="km-steps">
+          <div class="km-step"><span class="n">1</span><span>${esc(kt("csStep1"))}</span></div>
+          <div class="km-step"><span class="n">2</span><span>${esc(kt("csStep2"))}</span></div>
+          <div class="km-step"><span class="n">3</span><span>${esc(kt("csStep3"))}</span></div>
+        </div>
+        <div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>
+          <a class="km-btn sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("csOpenCs"))}</a></div>
+      </div>`;
+    }
+    body += `<div class="km-sec">
+      <h3>${esc(kt("csPprTitle"))} <span class="km-tag">${pprDemo.length}</span></h3>
+      <p class="km-sub">${esc(kt("csPprSub"))}</p>
+      <div class="km-preview">
+        <span class="km-pv-badge">${esc(kt("csPreviewTag"))}</span>
+        <div style="display:grid;gap:10px">${pprDemo.map(ticketHtml).join("")}</div>
+        <p class="km-note" style="margin:0">${esc(kt("csPreviewNote"))} ${esc(kt("csDemoNote"))}</p>
+      </div>
+    </div>`;
+    body += `<div class="km-sec">
+      <h3>${esc(kt("csInbox"))} <span class="km-tag neutral">${esc(kt("csPreviewTag"))}</span></h3>
+      <div class="km-preview">
+        <span class="km-pv-badge">${esc(kt("csPreviewTag"))}</span>
+        ${csDemo ? ticketHtml(csDemo) : ""}
+        <p class="km-note" style="margin:0">${esc(kt("csPreviewNote"))}</p>
+      </div>
+    </div>`;
+    body += `<div class="km-sec">
+      <h3>${esc(kt("csWidgetTitle"))}</h3>
+      <p class="km-sub">${esc(kt("csWidgetSub"))}</p>
+      <div class="km-code-wrap">
+        <pre class="km-code" id="kmWidgetCode" aria-label="${esc(kt("csWidgetTitle"))}">${esc(snippet)}</pre>
+        <button type="button" class="km-btn sm km-copy" data-km-act="copy" data-copy="kmWidgetCode">${esc(kt("csCopy"))}</button>
+      </div>
+    </div>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+    kmBindCs();
+  }
+  function kmBindCs() {
+    const sec = $('#kmPanels [data-km-panel="cs"]');
+    if (!sec) return;
+    sec.querySelectorAll("[data-km-act]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const act = btn.getAttribute("data-km-act");
+        if (act === "cs-decide") {
+          const id = btn.getAttribute("data-id"), dec = btn.getAttribute("data-dec");
+          const prev = kmLocal().decisions[id];
+          if (prev === dec) delete kmLocal().decisions[id]; else kmLocal().decisions[id] = dec;
+          kmSaveLocal();
+          kmRenderCs();
+          toast(kmLocal().decisions[id] ? kt("csDemoDecision") : kt("refreshed"));
+        } else if (act === "copy") {
+          const el = document.getElementById(btn.getAttribute("data-copy"));
+          const text = el ? el.textContent : "";
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
+            else throw new Error("no clipboard");
+            toast(kt("csCopied"));
+          } catch {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = text; ta.setAttribute("readonly", "");
+              ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+              toast(kt("csCopied"));
+            } catch { toast(kt("csCopyFail")); }
+          }
+        }
+      });
+    });
+  }
+
+  /* ── ③ 판크(PANC) 명함 · 판크·피클 가이드 ─────────────── */
+  function kmRenderPanc() {
+    const sec = $('#kmPanels [data-km-panel="panc"]');
+    if (!sec) return;
+    const head = kmPhead("③", kt("pancTitle"), `<a class="km-btn primary" href="https://panc.krsys.net/" target="_blank" rel="noopener">${esc(kt("pancCreate"))}</a>`);
+    const guide = [
+      ["pancG1T", "pancG1B"], ["pancG2T", "pancG2B"], ["pancG3T", "pancG3B"], ["pancG4T", "pancG4B"],
+    ].map(([tk, bk], i) => `<div class="km-card"><h4><span class="num">${i + 1}</span>${esc(kt(tk))}</h4><p>${esc(kt(bk))}</p></div>`).join("");
+    const body = `<p class="lead">${esc(kt("pancSub"))}</p>
+      <div class="km-sec">
+        <div class="km-card hot" style="gap:9px">
+          <div class="km-actions"><b style="font-size:14px;letter-spacing:-.01em">${esc(kt("pancCardTitle"))}</b><span class="km-badge neutral">${esc(kt("pancStatusLbl"))}</span><span class="km-badge warn">${esc(state.lang === "en" ? "Not linked" : "연결 전")}</span></div>
+          <div class="km-txt">${esc(kt("pancCardBody"))}</div>
+          <div class="km-steps" style="margin-top:2px">
+            <div class="km-step"><span class="n">1</span><span>${esc(kt("pancStep1"))}</span></div>
+            <div class="km-step"><span class="n">2</span><span>${esc(kt("pancStep2"))}</span></div>
+            <div class="km-step"><span class="n">3</span><span>${esc(kt("pancStep3"))}</span></div>
+          </div>
+          <div class="km-txt" style="color:var(--muted)">${esc(kt("pancStatusNone"))}</div>
+          <div class="km-actions">
+            <a class="km-btn primary" href="https://panc.krsys.net/" target="_blank" rel="noopener">${esc(kt("pancCreate"))}</a>
+            <a class="km-btn" href="https://aidodo.kr/" target="_blank" rel="noopener">${esc(kt("pancGuideLink"))}</a>
+            <span class="tiny muted">${esc(kt("pancStatusHint"))}</span>
+          </div>
+        </div>
+      </div>
+      <div class="km-sec">
+        <h3>${esc(kt("pancGuideTitle"))}</h3>
+        <div class="km-guide">${guide}</div>
+        <p class="km-note">${esc(kt("pancHint"))}</p>
+      </div>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+  }
+
+  /* ── ④ 사전조율 · 협업 내용 ───────────────────────────── */
+  async function kmLoadCollab() {
+    if (KM.collabBusy) return;
+    KM.collabBusy = true;
+    try {
+      const res = await apiFetch("/v1/delegation/actions?limit=20").catch(() => null);
+      const myId = String(state.me?.user?.id || "");
+      const list = Array.isArray(res?.actions) ? res.actions : [];
+      KM.actions = list.filter((a) => !a.member_id || String(a.member_id) === myId);
+    } finally { KM.collabBusy = false; }
+    kmRenderCollab();
+  }
+  function kmCollabItems() {
+    const items = [];
+    (kmLocal().collab || []).forEach((c) => items.push({
+      at: c.at || "", source: "mine",
+      badge: c.status === "confirmed" ? { cls: "ok", label: kt("colStatusOk") } : c.status === "held" ? { cls: "neutral", label: kt("colStatusHold") } : { cls: "info", label: kt("colStatusReq") },
+      title: c.topic || c.partner || "—",
+      meta: [c.partner, c.when, c.memo].filter(Boolean).join(" · "),
+      local: c,
+    }));
+    (KM.actions || []).forEach((a) => {
+      const stKey = ACT_STATUS[a.status];
+      items.push({
+        at: a.created_at || "", source: "pickle",
+        badge: a.status === "awaiting_approval" ? { cls: "warn", label: stKey ? t(stKey) : a.status } : { cls: "neutral", label: stKey ? t(stKey) : (a.status || "—") },
+        title: a.subject_ref || a.kind || kt("colFromPickle"),
+        meta: [fmtDate(a.created_at), a.receipt_no, a.kind].filter(Boolean).join(" · "),
+      });
+    });
+    (Array.isArray(state.me?.inquiries) ? state.me.inquiries : []).slice(0, 12).forEach((q) => {
+      const stKey = STATUS_KEY[q.status] || "statusNew";
+      items.push({
+        at: q.received_at || "", source: "inquiry",
+        badge: { cls: "neutral", label: t(stKey) },
+        title: q.vertical || q.category || q.market || (PLATFORM_LABEL[q.platform] || q.platform || "—"),
+        meta: [fmtDate(q.received_at), PLATFORM_LABEL[q.platform] || q.platform, q.company].filter(Boolean).join(" · "),
+      });
+    });
+    items.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+    return items;
+  }
+  function kmRenderCollab() {
+    const sec = $('#kmPanels [data-km-panel="collab"]');
+    if (!sec) return;
+    const head = kmPhead("④", kt("colTitle"), `<a class="km-btn" href="https://panc.krsys.net/" target="_blank" rel="noopener">${esc(kt("colOpenPanc"))}</a>`);
+    const items = kmCollabItems();
+    const srcLabel = { mine: kt("colFromMine"), pickle: kt("colFromPickle"), inquiry: kt("colFromInquiry") };
+    const rows = items.slice(0, 8).map((it) => {
+      const mine = it.source === "mine" && it.local;
+      return `<div class="km-row">
+        <span class="km-badge ${it.source === "pickle" ? "info" : it.source === "mine" ? "orange" : "neutral"}">${esc(srcLabel[it.source])}</span>
+        <div class="km-row-main">
+          <div class="km-t">${esc(it.title)} ${it.badge ? `<span class="km-badge ${it.badge.cls}">${esc(it.badge.label)}</span>` : ""}</div>
+          <div class="km-m">${esc(it.meta || "")}</div>
+        </div>
+        ${mine ? `<div class="km-actions">
+          <button type="button" class="km-btn sm good ${it.local.status === "confirmed" ? "on" : ""}" data-km-act="collab-decide" data-id="${esc(it.local.id)}" data-dec="confirmed">${esc(kt("colConfirm"))}</button>
+          <button type="button" class="km-btn sm ${it.local.status === "held" ? "on" : ""}" data-km-act="collab-decide" data-id="${esc(it.local.id)}" data-dec="held">${esc(kt("colHold"))}</button>
+        </div>` : ""}
+      </div>`;
+    }).join("");
+    const body = `<p class="lead">${esc(kt("colSub"))}</p>
+      <div class="km-sec">
+        <h3>${esc(kt("colHistory"))} <span class="km-tag neutral">${items.length}</span>${KM.collabBusy ? ` <span class="tiny muted">${esc(kt("loading"))}</span>` : ""}</h3>
+        ${items.length ? `<div class="km-list">${rows}</div>` : `<div class="km-empty"><b>${esc(kt("colTitle"))}</b>${esc(kt("colEmpty"))}</div>`}
+      </div>
+      <div class="km-sec">
+        <h3>${esc(kt("colReqTitle"))}</h3>
+        <div class="km-form">
+          <div class="km-row2">
+            <div class="field"><label for="kmColPartner">${esc(kt("colReqPartner"))}</label><input class="input" id="kmColPartner" type="text" maxlength="120" placeholder="${esc(kt("colReqPartnerPh"))}"></div>
+            <div class="field"><label for="kmColWhen">${esc(kt("colReqWhen"))}</label><input class="input" id="kmColWhen" type="text" maxlength="80" placeholder="${esc(kt("colReqWhenPh"))}"></div>
+          </div>
+          <div class="field"><label for="kmColTopic">${esc(kt("colReqTopic"))}</label><input class="input" id="kmColTopic" type="text" maxlength="160" placeholder="${esc(kt("colReqTopicPh"))}"></div>
+          <div class="field"><label for="kmColMemo">${esc(kt("colReqMemo"))}</label><textarea id="kmColMemo" maxlength="600" placeholder="${esc(kt("colReqMemoPh"))}"></textarea></div>
+          <div class="km-actions"><button type="button" class="km-btn primary" data-km-act="collab-req">${esc(kt("colReqSave"))}</button></div>
+        </div>
+      </div>
+      <p class="km-note">${esc(kt("colNote"))}</p>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+    sec.querySelectorAll("[data-km-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-km-act");
+        if (act === "collab-req") {
+          const partner = String($("#kmColPartner")?.value || "").trim();
+          const topic = String($("#kmColTopic")?.value || "").trim();
+          const when = String($("#kmColWhen")?.value || "").trim();
+          const memo = String($("#kmColMemo")?.value || "").trim();
+          if (!partner || !topic) { toast(kt("colReqNeed")); return; }
+          const list = kmLocal().collab || [];
+          list.unshift({ id: "c" + Date.now(), partner, topic, when, memo, at: new Date().toISOString(), status: "requested" });
+          kmLocal().collab = list.slice(0, 30);
+          kmSaveLocal();
+          kmRenderCollab();
+          toast(kt("colReqSaved"));
+        } else if (act === "collab-decide") {
+          const id = btn.getAttribute("data-id"), dec = btn.getAttribute("data-dec");
+          const item = (kmLocal().collab || []).find((c) => c.id === id);
+          if (item) { item.status = item.status === dec ? "requested" : dec; kmSaveLocal(); kmRenderCollab(); }
+        }
+      });
+    });
+  }
+
+  /* ── ⑤ 캄프 연동 관리 ─────────────────────────────────── */
+  function kmEnsureMatched() {
+    if (!KM.matchedChecked && !KM.matchBusy) kmLoadMatched();
+  }
+  function kmProfileValues() {
+    const p = state.me?.profile || {};
+    const l = kmLocal().profile || {};
+    const m = KM.matched || {};
+    return {
+      companyName: l.companyName || p.company || m.name || "",
+      homepage: l.homepage || m.homepage || "",
+      category: l.category || m.category || "",
+      city: l.city || m.city || "",
+      country: l.country || p.country || m.country || "KR",
+      address: l.address || m.address || "",
+      phone: l.phone || p.phone || m.phone || "",
+      hours: l.hours || m.hours || "",
+      promo: l.promo || m.promoText || "",
+      notice: l.notice || m.notice || "",
+      contactName: l.contactName || p.name || "",
+      contactEmail: l.contactEmail || p.email || kmEmail(),
+      contactPhone: l.contactPhone || p.phone || "",
+    };
+  }
+  function kmCatalogRowHtml(c) {
+    return `<div class="km-cat-row" data-km-cat-row>
+      <input class="input" type="text" data-km-cat="name" maxlength="120" placeholder="${esc(kt("catName"))}" value="${esc(c?.name || "")}">
+      <input class="input" type="url" data-km-cat="url" maxlength="300" placeholder="${esc(kt("catUrl"))}" value="${esc(c?.url || "")}">
+      <button type="button" class="km-btn sm danger" data-km-act="cat-del">${esc(kt("catRemove"))}</button>
+    </div>`;
+  }
+  function kmRenderLink() {
+    const sec = $('#kmPanels [data-km-panel="link"]');
+    if (!sec) return;
+    const en = state.lang === "en";
+    const v = kmProfileValues();
+    const c = kmConsentState();
+    const cat = kmLocal().catalog || [];
+    const head = kmPhead("⑤", kt("linkTitle"), `<a class="km-btn" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("linkOpenOwner"))}</a>`);
+    const consentMsg = c === "active" ? kt("linkConsentActive") : c === "verified_pending" ? kt("linkConsentPending") : kt("linkConsentNone");
+    const matchMsg = KM.matched ? kt("linkMatched", { name: KM.matched.name }) : (KM.matchedChecked ? kt("linkNoMatch") : "");
+    const body = `<p class="lead">${esc(kt("linkSub"))}</p>
+      <div class="km-card soft" style="margin-bottom:14px">
+        <div class="km-actions"><span class="km-lbl">${esc(kt("linkConsent"))}</span>${kmConsentBadge(c)}${matchMsg ? `<span class="tiny muted">${esc(matchMsg)}</span>` : ""}</div>
+        <div class="km-txt">${esc(consentMsg)}</div>
+        <div class="km-actions">${c !== "active" ? `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>` : ""}
+          <button type="button" class="km-btn sm" data-km-act="geo-rerun-link">↻ ${esc(kt("geoRerun"))}</button></div>
+      </div>
+      <form class="km-form" id="kmLinkForm" novalidate autocomplete="off" onsubmit="return false">
+        <div class="km-row2">
+          <div class="field"><label for="kmfName">${esc(kt("fieldName"))}</label><input class="input" id="kmfName" type="text" maxlength="200" data-km-field="companyName" value="${esc(v.companyName)}"></div>
+          <div class="field"><label for="kmfHome">${esc(kt("fieldHome"))}</label><input class="input" id="kmfHome" type="url" inputmode="url" maxlength="300" data-km-field="homepage" value="${esc(v.homepage)}" placeholder="https://"></div>
+        </div>
+        <div class="km-row3">
+          <div class="field"><label for="kmfCat">${esc(kt("fieldCategory"))}</label><input class="input" id="kmfCat" type="text" maxlength="60" data-km-field="category" value="${esc(v.category)}"></div>
+          <div class="field"><label for="kmfCity">${esc(kt("fieldCity"))}</label><input class="input" id="kmfCity" type="text" maxlength="80" data-km-field="city" value="${esc(v.city)}"></div>
+          <div class="field"><label for="kmfCountry">${esc(kt("fieldCountry"))}</label><input class="input" id="kmfCountry" type="text" maxlength="60" data-km-field="country" value="${esc(v.country)}"></div>
+        </div>
+        <div class="km-row2">
+          <div class="field"><label for="kmfAddr">${esc(kt("fieldAddress"))}</label><input class="input" id="kmfAddr" type="text" maxlength="300" data-km-field="address" value="${esc(v.address)}"></div>
+          <div class="field"><label for="kmfPhone">${esc(kt("fieldPhone"))}</label><input class="input" id="kmfPhone" type="tel" maxlength="40" data-km-field="phone" value="${esc(v.phone)}"></div>
+        </div>
+        <div class="km-row2">
+          <div class="field"><label for="kmfHours">${esc(kt("fieldHours"))}</label><input class="input" id="kmfHours" type="text" maxlength="120" data-km-field="hours" value="${esc(v.hours)}"></div>
+          <div class="field"><label for="kmfCname">${esc(kt("fieldContactName"))}</label><input class="input" id="kmfCname" type="text" maxlength="80" data-km-field="contactName" value="${esc(v.contactName)}"></div>
+        </div>
+        <div class="km-row2">
+          <div class="field"><label for="kmfCemail">${esc(kt("fieldContactEmail"))}</label><input class="input" id="kmfCemail" type="email" maxlength="160" data-km-field="contactEmail" value="${esc(v.contactEmail)}"></div>
+          <div class="field"><label for="kmfCphone">${esc(kt("fieldContactPhone"))}</label><input class="input" id="kmfCphone" type="tel" maxlength="40" data-km-field="contactPhone" value="${esc(v.contactPhone)}"></div>
+        </div>
+        <div class="field"><label for="kmfPromo">${esc(kt("fieldIntro"))}</label><textarea id="kmfPromo" maxlength="1200" data-km-field="promo">${esc(v.promo)}</textarea></div>
+        <div class="field"><label for="kmfNotice">${esc(kt("fieldNotice"))}</label><textarea id="kmfNotice" maxlength="600" data-km-field="notice" style="min-height:60px">${esc(v.notice)}</textarea></div>
+      </form>
+      <div class="km-sec" style="margin-top:14px">
+        <h3>${esc(kt("catTitle"))} <span class="km-tag neutral">${cat.length}/5</span></h3>
+        <p class="km-sub">${esc(kt("catSub"))}</p>
+        <div class="km-cat" id="kmCatList">
+          ${cat.length ? cat.map(kmCatalogRowHtml).join("") : `<div class="km-empty" style="padding:12px">${esc(kt("catEmpty"))}</div>`}
+        </div>
+        <div class="km-actions" style="margin-top:8px"><button type="button" class="km-btn sm" data-km-act="cat-add">${esc(kt("catAdd"))}</button></div>
+      </div>
+      <div class="km-actions" style="margin-top:14px">
+        <button type="button" class="km-btn primary" data-km-act="link-save" ${KM.linkBusy ? "disabled" : ""}>${esc(KM.linkBusy ? kt("linkSaving") : kt("linkSave"))}</button>
+        ${KM.saveMsg ? `<span class="formmsg ${KM.saveMsgKind === "bad" ? "bad" : "good"}">${esc(KM.saveMsg)}</span>` : ""}
+      </div>
+      <p class="km-note">${esc(kt("linkNote"))}</p>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+    sec.querySelectorAll("[data-km-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.getAttribute("data-km-act");
+        if (act === "cat-add") {
+          const list = $("#kmCatList");
+          if (!list) return;
+          const rows = list.querySelectorAll("[data-km-cat-row]");
+          if (rows.length >= 5) return;
+          if (!rows.length) list.innerHTML = "";
+          list.insertAdjacentHTML("beforeend", kmCatalogRowHtml(null));
+        } else if (act === "cat-del") {
+          const row = btn.closest("[data-km-cat-row]");
+          if (row) row.remove();
+          const list = $("#kmCatList");
+          if (list && !list.querySelectorAll("[data-km-cat-row]").length) list.innerHTML = `<div class="km-empty" style="padding:12px">${esc(kt("catEmpty"))}</div>`;
+        } else if (act === "link-save") {
+          kmSaveLink();
+        } else if (act === "geo-rerun-link") {
+          kmShowTab("geo"); kmEnsureGeo(true);
+        }
+      });
+    });
+  }
+  function kmCollectLinkForm() {
+    const v = {};
+    $$('#kmPanels [data-km-panel="link"] [data-km-field]').forEach((el) => { v[el.getAttribute("data-km-field")] = String(el.value || "").trim(); });
+    const catalog = [];
+    $$('#kmPanels [data-km-panel="link"] [data-km-cat-row]').forEach((row) => {
+      const name = String(row.querySelector('[data-km-cat="name"]')?.value || "").trim();
+      const url = String(row.querySelector('[data-km-cat="url"]')?.value || "").trim();
+      if (name || url) catalog.push({ name, url });
+    });
+    return { ...v, catalog };
+  }
+  async function kmSaveLink() {
+    if (KM.linkBusy) return;
+    const v = kmCollectLinkForm();
+    if (!v.companyName) { KM.saveMsg = kt("linkNeedName"); KM.saveMsgKind = "bad"; kmRenderLink(); return; }
+    if (v.homepage && !/^https?:\/\//i.test(v.homepage)) v.homepage = "https://" + v.homepage;
+    kmLocal().profile = {
+      companyName: v.companyName, homepage: v.homepage, category: v.category, city: v.city, country: v.country,
+      address: v.address, phone: v.phone, hours: v.hours, promo: v.promo, notice: v.notice,
+      contactName: v.contactName, contactEmail: v.contactEmail, contactPhone: v.contactPhone,
+    };
+    kmLocal().catalog = v.catalog.slice(0, 5);
+    kmSaveLocal();
+    KM.saveMsg = kt("linkSavedLocal"); KM.saveMsgKind = "good";
+    KM.linkBusy = true; kmRenderLink();
+    try {
+      const body = {
+        name: v.companyName,
+        category: v.category || undefined, city: v.city || undefined, country: v.country || undefined,
+        address: v.address || undefined, phone: v.phone || undefined, hours: v.hours || undefined,
+        promo_text: v.promo || undefined, notice: v.notice || undefined, homepage: v.homepage || undefined,
+        langs: ["ko", "en"],
+      };
+      const saved = await apiFetch("/v1/kamf/stores", { method: "POST", body });
+      KM.linkStore = saved?.store || null;
+      KM.saveMsg = kt("linkSavedServer", { msg: saved?.notice || "" }); KM.saveMsgKind = "good";
+    } catch (err) {
+      const e = err?.data?.error || err?.message || String(err?.status || "");
+      KM.saveMsg = kt("linkSaveFail", { err: e }); KM.saveMsgKind = "bad";
+    } finally { KM.linkBusy = false; kmRenderLink(); }
+  }
+
+  /* ── ⑥ 내 요금제 · 결제 ───────────────────────────────── */
+  async function kmLoadInvoices() {
+    if (KM.invState === "loading" || KM.invState === "done") { kmRenderBilling(); return; }
+    KM.invState = "loading"; kmRenderBilling();
+    try {
+      const data = await apiFetch("/v1/account/invoices");
+      KM.inv = Array.isArray(data?.invoices) ? data.invoices : [];
+      KM.invState = "done";
+    } catch { KM.inv = []; KM.invState = "error"; }
+    kmRenderBilling();
+  }
+  function kmRenderBilling() {
+    const sec = $('#kmPanels [data-km-panel="billing"]');
+    if (!sec) return;
+    const head = kmPhead("⑥", kt("billTitle"), `<a class="km-btn" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a>`);
+    const cur = kmLocal().plan || "pilot";
+    const plans = [
+      { id: "free", n: kt("billPlanFreeN"), p: kt("billPlanFreeP"), p2: "", l: [kt("billPlanFreeL1"), kt("billPlanFreeL2")] },
+      { id: "pilot", n: kt("billPlanPilotN"), p: kt("billPlanPilotP"), p2: "", l: [kt("billPlanPilotL1"), kt("billPlanPilotL2"), kt("billPlanPilotL3")] },
+      { id: "geo", n: kt("billPlanGeoN"), p: kt("billPlanGeoP"), p2: kt("billPlanGeoP2"), l: [kt("billPlanGeoL1"), kt("billPlanGeoL2"), kt("billPlanGeoL3")] },
+    ];
+    const curPlan = plans.find((p) => p.id === cur) || plans[1];
+    let invHtml;
+    if (KM.invState === "loading") invHtml = `<div class="km-loading">${esc(kt("loading"))}</div>`;
+    else if (!KM.inv || !KM.inv.length) invHtml = `<div class="km-empty" style="padding:14px"><b>${esc(kt("billReceiptsTitle"))}</b>${esc(kt("billInvEmpty"))}</div>`;
+    else invHtml = `<div class="km-list">${KM.inv.slice(0, 8).map((v) => {
+      const parts = [fmtDate(v.createdAt), v.status ? String(v.status) : "", v.taxInvoiceIssuedAt ? t("invTaxIssued", { at: fmtDay(v.taxInvoiceIssuedAt) }) : ""].filter(Boolean).map(esc).join(" · ");
+      return `<div class="km-row"><span class="badge b-${esc(v.platform || "aidodo")}">${esc(PLATFORM_LABEL[v.platform] || v.platform || "—")}</span>
+        <div class="km-row-main"><div class="km-t">${esc(parts)}</div></div>
+        <span class="row-amt">${esc(money(v.amount, v.currency))}</span></div>`;
+    }).join("")}</div>`;
+    const body = `<p class="lead">${esc(kt("billSub"))}</p>
+      <div class="km-plan-current" style="margin-bottom:14px">
+        <div class="km-pc-main"><small style="font-size:11px;font-weight:800;letter-spacing:.04em;color:#8a4e10">${esc(kt("billCurrent"))}</small>
+          <b>${esc(curPlan.n)}</b><small>${esc(kt("billCurrentSub"))}</small></div>
+        <span class="km-badge ok">${esc(kt("billCurrentBadge"))}</span>
+      </div>
+      <div class="km-sec">
+        <h3>${esc(kt("billPlansTitle"))}</h3>
+        <div class="km-plans">${plans.map((p) => `
+          <div class="km-plan ${p.id === cur ? "on" : ""}" data-km-plan="${p.id}">
+            <div class="km-pn">${esc(p.n)} ${p.id === cur ? `<span class="km-badge ok">${esc(kt("billCurrentBadge"))}</span>` : ""}</div>
+            <div class="km-pp">${esc(p.p)}${p.p2 ? `<br><small>${esc(p.p2)}</small>` : ""}</div>
+            <ul>${p.l.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <div class="km-actions"><button type="button" class="km-btn ${p.id === cur ? "" : "primary"}" data-km-act="plan-choose" data-plan="${p.id}" ${p.id === cur ? "disabled" : ""}>${esc(p.id === cur ? kt("billCurrentBadge") : kt("billChoose"))}</button></div>
+          </div>`).join("")}</div>
+      </div>
+      <div class="km-sec">
+        <h3>${esc(kt("billReceiptsTitle"))}</h3>
+        <p class="km-sub">${esc(kt("billInvNote"))}</p>
+        ${invHtml}
+        <div class="km-actions" style="margin-top:10px"><a class="km-btn" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a></div>
+      </div>
+      <p class="km-note">${esc(kt("billNote"))}</p>`;
+    sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
+    sec.querySelectorAll("[data-km-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.getAttribute("data-km-act") === "plan-choose") {
+          const plan = btn.getAttribute("data-plan");
+          kmLocal().plan = plan; kmSaveLocal();
+          kmRenderBilling();
+          toast(kt("billChanged"));
+        }
+      });
+    });
+  }
+
+  /* ── KAMF MY 이벤트 ── */
+  const kmTabsEl = $("#kmTabs");
+  if (kmTabsEl) kmTabsEl.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-kmtab]");
+    if (b) kmShowTab(b.getAttribute("data-kmtab"));
+  });
+  const kmRootEl = $("#kamfMy");
+  if (kmRootEl) kmRootEl.addEventListener("click", (ev) => {
+    const go = ev.target.closest("[data-km-go]");
+    if (go) kmShowTab(go.getAttribute("data-km-go"));
+  });
+  const kmRefreshBtn = $("#kmRefresh");
+  if (kmRefreshBtn) kmRefreshBtn.addEventListener("click", kmRefreshAll);
 
   function renderDash() {
     const me = state.me;
@@ -3185,6 +5026,7 @@
     renderRole();
     renderRolePanel();
     renderActivityAll();
+    kmApplyMode();
   }
 
   function renderInquiries(me) {
@@ -3236,10 +5078,14 @@
       state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
-      initActivity();
-      const invAllWrap = $("#invAllWrap");
-      if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
-      setSpace(spaceTabFromUrl(), { force: true });
+      if (kmIsKamf()) {
+        kmEnter();
+      } else {
+        initActivity();
+        const invAllWrap = $("#invAllWrap");
+        if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
+        setSpace(spaceTabFromUrl(), { force: true });
+      }
       // 로그인 직후에만 역할별 전용 화면으로 보낸다 — "계정 설정" 으로 다시 들어왔을 때 튕기지 않게.
       if (opts.fresh) await routeByRole();
     } catch (err) {

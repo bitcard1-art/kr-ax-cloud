@@ -1398,8 +1398,27 @@
 <script src="assets/ax.js?v=20261217rail1"></script>
 <script src="assets/cloud-rail.js?v=20261217rail2"></script>
 <script src="assets/cloud-pickle.js?v=20261217rail2"></script>
-<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261213b" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261218a" defer></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="cloud" defer></script>
+
+<!-- 캄프(KAMF) 가입 기업·매장 유입 — cloud 메인의 MY는 AX Cloud 대신 KAMF 전용 MY로 보낸다 (?site=kamf · ?mode=owner · ?from=kamf) -->
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var mode = (q.get("mode") || "").toLowerCase();
+    var site = (q.get("site") || "").toLowerCase();
+    var from = (q.get("from") || "").toLowerCase();
+    if (mode === "owner" || site === "kamf" || from === "kamf") {
+      var keep = new URLSearchParams();
+      keep.set("site", "kamf");
+      if (mode === "owner") keep.set("mode", "owner");
+      keep.set("stay", "1");
+      location.replace("/account/?" + keep.toString());
+    }
+  } catch (e) { /* noop */ }
+})();
+</script>
 </body>
 </html>
