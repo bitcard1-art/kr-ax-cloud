@@ -1181,6 +1181,10 @@
               <a class="link-card" href="https://aidodo.kr/"><span class="ico">A</span><span>AIDODO<small>aidodo.kr</small></span></a>
               <a class="link-card" href="https://aidodo.kr/pro/"><span class="ico">P</span><span><span data-i18n="proSub">AX 패키지</span><small>aidodo.kr/pro/</small></span></a>
               <a class="link-card" href="https://b2b.aidodo.kr/"><span class="ico">B</span><span>B2B<small>b2b.aidodo.kr</small></span></a>
+              <div class="link-card duo">
+                <a class="duo-main" href="https://trade.aidodo.kr/"><span class="ico">T</span><span>AIDODO Trade<small>trade.aidodo.kr</small></span></a>
+                <a class="duo-btn" href="/account/?site=trade" data-i18n="tradeMyBtn">Trade MY</a>
+              </div>
               <a class="link-card" href="https://cloud.aidodo.kr/"><span class="ico">C</span><span>AX Cloud<small>cloud.aidodo.kr</small></span></a>
               <a class="link-card" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
               <a class="link-card" href="https://pay.aidodo.kr/"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
@@ -1401,6 +1405,7 @@
       quickLinks: "바로가기",
       portalSub: "승인·TRACE",
       kamfOwnerBtn: "사장님 관리 화면",
+      tradeMyBtn: "Trade MY",
       ssoReturn: "로그인되었습니다. 이동합니다…",
       ssoActive: "이 브라우저는 이미 AIDODO 통합 로그인 상태입니다. 계정 관리 화면을 열려면 한 번 더 로그인해 주세요.",
       ssoFailed: "로그인은 되었지만 다른 사이트로 이어지는 통합 로그인(SSO) 연결에 실패했습니다. 이 화면에서 접수 내역·프로필은 그대로 쓸 수 있습니다.",
@@ -1766,6 +1771,7 @@
       quickLinks: "Quick links",
       portalSub: "Approvals · TRACE",
       kamfOwnerBtn: "Owner console",
+      tradeMyBtn: "Trade MY",
       ssoReturn: "Signed in. Taking you back…",
       ssoActive: "This browser is already signed in to AIDODO. Sign in once more to open the account dashboard.",
       ssoFailed: "You are signed in, but single sign-on to the other sites could not be established. Inquiries and profile still work on this page.",
@@ -2299,7 +2305,7 @@
   // ?next= — 로그인 후 돌아갈 주소. *.aidodo.kr / aidodo.kr 만 허용(오픈 리다이렉트 차단).
   function nextTarget() {
     let raw = "";
-    try { raw = new URLSearchParams(location.search).get("next") || ""; } catch (e) { return ""; }
+    try { const sp = new URLSearchParams(location.search); raw = sp.get("next") || sp.get("return_to") || ""; } catch (e) { return ""; }
     if (!raw) return "";
     let url;
     try { url = new URL(raw, location.href); } catch (e) { return ""; }
@@ -2315,7 +2321,8 @@
 
   // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 10대 플랫폼 위젯이 이 쿠키를 본다.
   async function establishSso(site) {
-    const token = state.session && state.session.access_token;
+    // access_token 이 만료됐으면 먼저 Supabase refresh 로 갱신한다 — 안 그러면 /v1/auth/session 이 401 을 돌려주고 next 복귀가 조용히 실패한다.
+    const token = await accessToken();
     const rt = state.session && state.session.refresh_token;
     if (!token || !rt) return null;
     // 예비 주소(onrender)로 붙은 경우에만 쿠키가 *.aidodo.kr 로 전달되지 않는다 — 성공한 척하지 않는다.
@@ -6223,7 +6230,8 @@
       const next = nextTarget();
       if (next) {
         // 이미 이 브라우저에 로그인 세션이 있다 — SSO 쿠키만 다시 걸고 바로 복귀한다.
-        const sso = await establishSso(state.site || "cloud");
+        let sso = await establishSso(state.site || "cloud");
+        if (!sso) { await refreshSession(); sso = await establishSso(state.site || "cloud"); }
         if (sso) {
           toast(t("ssoReturn"));
           location.replace(next);

@@ -114,6 +114,30 @@
   .side-foot{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
   .side-foot code{font-family:var(--mono);font-size:10.5px;background:#eef2f9;padding:1px 4px;border-radius:4px;word-break:break-all}
 
+  /* ── ☰ 접힘형 사이드 서랍 (AIDODO 전 사이트 공통) ───────── */
+  .rail-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 auto;
+    border:1px solid rgba(255,255,255,.22);border-radius:10px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+  .rail-toggle:hover{background:rgba(255,255,255,.14)}
+  .rail-toggle svg{width:20px;height:20px}
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.side{position:fixed;top:0;left:0;bottom:0;width:300px;max-width:86vw;background:var(--navy);color:#e6ecf7;z-index:60;
+    display:flex;flex-direction:column;gap:4px;overflow-y:auto;padding:14px 12px 22px;transform:translateX(-105%);
+    transition:transform .2s ease;box-shadow:12px 0 40px rgba(4,10,24,.35);border-radius:0}
+  nav.side.open{transform:none}
+  nav.side .rail-head{display:flex;align-items:center;gap:10px;padding:2px 6px 10px;color:#fff;font-weight:800;font-size:14px}
+  nav.side .rail-head small{font-weight:600;font-size:11px;color:#9fb0d0}
+  nav.side .rail-head .rail-x{margin-left:auto;background:transparent;border:1px solid #2c3d63;color:#dbe6fa;width:32px;height:32px;border-radius:8px;cursor:pointer}
+  nav.side .rail-h{margin:12px 6px 4px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#8ea3c8;text-transform:uppercase}
+  nav.side .nav-btn{color:#dbe6fa;border:0;background:transparent;width:100%}
+  nav.side .nav-btn:hover{background:rgba(255,255,255,.08)}
+  nav.side .nav-btn.on{background:#fff;color:var(--navy);box-shadow:none}
+  nav.side .nav-btn .count{margin-left:auto}
+  nav.side .side-foot{color:#9db0d0;border-top-color:#2a3c63}
+  nav.side .side-foot code{background:rgba(255,255,255,.08);color:#dbe6fa}
+  nav.side .side-foot a{color:#c9a15f}
+  .rail-veil{position:fixed;inset:0;background:rgba(8,14,30,.5);z-index:55}
+  .rail-veil.hidden{display:none !important}
+
   main.content{min-width:0}
   .page-head{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
   .page-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
@@ -327,10 +351,8 @@
   .preview-bar .btn-dark{background:#fff;color:#0b1730;border-color:#fff}
 
   @media (max-width:1080px){
-    .shell{grid-template-columns:1fr;gap:16px}
-    nav.side{position:static;flex-direction:row;overflow:auto;gap:6px;padding-bottom:2px}
+    .shell{grid-template-columns:1fr;gap:0}
     .nav-btn{white-space:nowrap}
-    .side-foot{display:none}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .ppr-grid{grid-template-columns:1fr}
     .detail{position:static}
@@ -343,8 +365,6 @@
     .pill{display:none}
     .icon-btn{white-space:nowrap;flex:none}
     .lang-dd{flex:none}
-    nav.side{scrollbar-width:none}
-    nav.side::-webkit-scrollbar{height:0;display:none}
     .shell{padding:16px 14px 40px}
     .page-head h2{font-size:19px}
     .stats{gap:9px}
@@ -437,6 +457,9 @@
 <div id="app" class="hidden">
   <header class="top">
     <div class="top-inner">
+      <button class="rail-toggle" id="railOpen" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="메뉴 열기 · Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <div class="brand">
         <div class="brand-mark">AX</div>
         <div class="brand-name">AX Cloud <small data-i18n="portalWord">고객 포털</small></div>
@@ -458,7 +481,10 @@
   </header>
 
   <div class="shell">
-    <nav class="side" aria-label="Main">
+    <nav class="side" id="sideNav" aria-label="Main">
+      <div class="rail-head"><span>AX Cloud <small data-i18n="portalWord">고객 포털</small></span>
+        <button class="rail-x" id="railClose" type="button" aria-label="닫기 · Close">✕</button>
+      </div>
       <button class="nav-btn on" data-view="dash" type="button">
         <span data-i18n="navDash">대시보드</span><span class="count zero" id="navCountDash">0</span>
       </button>
@@ -474,6 +500,12 @@
       <button class="nav-btn" data-view="ppr" type="button"><span data-i18n="navPpr">PPR 승인선</span></button>
       <button class="nav-btn" data-view="trace" type="button"><span data-i18n="navTrace">TRACE 감사 로그</span></button>
       <a class="nav-btn" href="https://cloud.aidodo.kr/lab/" style="text-decoration:none"><span data-i18n="navLab">AI 실증관 ↗</span></a>
+      <p class="rail-h" data-i18n="railTradeH">AIDODO Trade</p>
+      <a class="nav-btn" href="https://trade.aidodo.kr/" target="_blank" rel="noopener" style="text-decoration:none"><span data-i18n="navTrade">글로벌 AI 무역장터 (trade.aidodo.kr)</span><span style="margin-left:auto">↗</span></a>
+      <a class="nav-btn" href="https://cloud.aidodo.kr/account/?site=trade" style="text-decoration:none"><span data-i18n="navTradeMy">Trade MY — 입점·호가·AI 협상</span><span style="margin-left:auto">↗</span></a>
+      <p class="rail-h" data-i18n="railAidodoH">AIDODO 패밀리</p>
+      <a class="nav-btn" href="https://aidodo.kr/" target="_blank" rel="noopener" style="text-decoration:none"><span data-i18n="navHub">AIDODO 대표 허브 (aidodo.kr)</span><span style="margin-left:auto">↗</span></a>
+      <a class="nav-btn" href="https://cloud.aidodo.kr/account/" style="text-decoration:none"><span data-i18n="navSso">통합 계정 (SSO)</span><span style="margin-left:auto">↗</span></a>
       <div class="side-foot">
         <div><span data-i18n="sideFootTenant">고객사</span>: <b id="sideSlug">—</b></div>
         <div id="sideIssued">—</div>
@@ -481,6 +513,7 @@
         <div style="margin-top:8px"><a href="https://cloud.aidodo.kr/" data-i18n="sideFootHome">AX Cloud 홈 ↗</a></div>
       </div>
     </nav>
+    <div class="rail-veil hidden" id="railVeil"></div>
 
     <main class="content">
       <div id="previewBar" class="preview-bar" hidden>
@@ -526,6 +559,19 @@
             <div class="k" data-i18n="statTotal">전체 작업</div>
             <div class="v" id="stTotal">—</div>
             <div class="s" id="stTraceSub">—</div>
+          </div>
+        </div>
+        <div class="panel" id="dashTradeCard" style="margin-bottom:14px">
+          <div class="panel-head">
+            <h3 data-i18n="dashTradeTitle">AIDODO Trade — 글로벌 AI 무역장터</h3>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="https://trade.aidodo.kr/" target="_blank" rel="noopener" data-i18n="tradeOpen">trade.aidodo.kr 열기 ↗</a>
+            <a class="btn btn-dark btn-sm" href="https://cloud.aidodo.kr/account/?site=trade" data-i18n="tradeMyOpen">Trade MY 열기 →</a>
+          </div>
+          <div class="panel-body" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <p style="margin:0;font-size:13px;color:var(--muted);line-height:1.65;max-width:720px" data-i18n="dashTradeLead">판크×피클 AI 비서끼리 24시간 직접 협상하는 공개 글로벌 AI 무역장터입니다. 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁. 내 입점·호가·AI 협상·PPR 승인은 Trade MY에서 확인하세요.</p>
+            <div class="spacer" style="flex:1"></div>
+            <a class="btn btn-primary btn-sm" href="https://trade.aidodo.kr/?lang=ko" target="_blank" rel="noopener" data-i18n="tradeGo">장터 보기 →</a>
           </div>
         </div>
         <div class="panel">
@@ -850,6 +896,8 @@
       portalWord: "고객 포털",
       logout: "로그아웃",
       navDash: "대시보드", navInbox: "승인 대기함", navPpr: "PPR 승인선", navTrace: "TRACE 감사 로그", navLab: "AI 실증관 ↗",
+      railTradeH: "AIDODO Trade", navTrade: "글로벌 AI 무역장터 (trade.aidodo.kr)", navTradeMy: "Trade MY — 입점·호가·AI 협상", railAidodoH: "AIDODO 패밀리", navHub: "AIDODO 대표 허브 (aidodo.kr)", navSso: "통합 계정 (SSO)",
+      dashTradeTitle: "AIDODO Trade — 글로벌 AI 무역장터", dashTradeLead: "판크×피클 AI 비서끼리 24시간 직접 협상하는 공개 글로벌 AI 무역장터입니다. 입점·매칭 무료, 성사 시 FOB 2~3% 비수탁. 내 입점·호가·AI 협상·PPR 승인은 Trade MY에서 확인하세요.", tradeOpen: "trade.aidodo.kr 열기 ↗", tradeMyOpen: "Trade MY 열기 →", tradeGo: "장터 보기 →",
       sideFootTenant: "고객사", sideFootApi: "API", sideFootHome: "AX Cloud 홈 ↗",
       dashTitle: "대시보드",
       dashLead: "AI가 올려 둔 안건과 오늘의 처리 현황입니다. 승인선 이내 건은 AI가 초안까지 만들고, 넘는 건은 담당자 판단을 기다립니다.",
@@ -990,6 +1038,8 @@
       portalWord: "Customer portal",
       logout: "Sign out",
       navDash: "Dashboard", navInbox: "Approvals", navPpr: "PPR approval lines", navTrace: "TRACE audit log", navLab: "AI Lab ↗",
+      railTradeH: "AIDODO Trade", navTrade: "Global AI trade market (trade.aidodo.kr)", navTradeMy: "Trade MY — listing · quotes · AI negotiation", railAidodoH: "AIDODO family", navHub: "AIDODO hub (aidodo.kr)", navSso: "AIDODO account (SSO)",
+      dashTradeTitle: "AIDODO Trade — global AI trade market", dashTradeLead: "A public global AI trade market where PANC×Pickle AI assistants negotiate directly 24/7. Listing and matching are free; FOB 2–3% only on a closed deal (non-custodial). Check your listing, quotes, AI negotiations and PPR approvals in Trade MY.", tradeOpen: "Open trade.aidodo.kr ↗", tradeMyOpen: "Open Trade MY →", tradeGo: "Open the market →",
       sideFootTenant: "Tenant", sideFootApi: "API", sideFootHome: "AX Cloud home ↗",
       dashTitle: "Dashboard",
       dashLead: "Items the AI has queued for you, plus today's throughput. Within the approval line the AI drafts; beyond it, a person decides.",
@@ -2590,12 +2640,21 @@
     refreshAdminCard();
   });
 
+  const railEl = $("#sideNav"), railVeilEl = $("#railVeil"), railOpenEl = $("#railOpen");
+  function openRail(){ if (!railEl) return; railEl.classList.add("open"); if (railVeilEl) railVeilEl.classList.remove("hidden"); if (railOpenEl) railOpenEl.setAttribute("aria-expanded", "true"); }
+  function closeRail(){ if (!railEl) return; railEl.classList.remove("open"); if (railVeilEl) railVeilEl.classList.add("hidden"); if (railOpenEl) railOpenEl.setAttribute("aria-expanded", "false"); }
+  if (railOpenEl) railOpenEl.addEventListener("click", openRail);
+  const railCloseEl = $("#railClose"); if (railCloseEl) railCloseEl.addEventListener("click", closeRail);
+  if (railVeilEl) railVeilEl.addEventListener("click", closeRail);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRail(); });
+
   $$("[data-view]").forEach((el) => el.addEventListener("click", (e) => {
     const view = el.dataset.view;
     if (!view) return;
     e.preventDefault();
     if (view === "inbox" && state.filters.status === "" ) state.filters.status = "awaiting_approval";
     setView(view);
+    closeRail();
     if (view === "inbox") renderInbox();
   }));
   const langSelect = $("#langSelect");
