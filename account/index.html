@@ -4282,6 +4282,11 @@
     const headCols = engines.map((e) => `<th>${esc(en ? (e.label_en || e.label_ko) : (e.label_ko || e.label_en) || e.engine)}</th>`).join("");
     const rows = queries.map((q) => {
       const cells = engines.map((e) => {
+        if (e.kind === "assistant" || e.engine === "assistant_ready") {
+          if (e.status !== "measured") return `<td class="km-na" title="${esc(en ? (e.method_en || "") : (e.method_ko || ""))}">—</td>`;
+          const exA = String(e.excerpt || (e.cited ? (en ? "Assistant ready" : "AI 비서 준비됨") : (en ? "Not ready" : "준비 안 됨"))).slice(0, 180);
+          return e.cited ? `<td class="km-yes" title="${esc(exA)}">✓</td>` : `<td class="km-no" title="${esc(exA)}">✗</td>`;
+        }
         const qr = (Array.isArray(e.queries) ? e.queries : []).find((x) => x.query === q);
         if (!qr || qr.status !== "measured") return `<td class="km-na" title="${esc(en ? (e.method_en || "") : (e.method_ko || ""))}">—</td>`;
         const ex = String(qr.excerpt || "").slice(0, 180);
@@ -4450,8 +4455,8 @@
       },
       summary: d.summary || {},
       engines: (Array.isArray(d.engines) ? d.engines : []).map((e) => ({
-        engine: e.engine, label_ko: e.label_ko || e.engine, label_en: e.label_en || e.label_ko || e.engine,
-        status: e.status, cited: !!e.cited, method_ko: e.method_ko || "", method_en: e.method_en || "",
+        engine: e.engine, kind: e.kind || "search", label_ko: e.label_ko || e.engine, label_en: e.label_en || e.label_ko || e.engine,
+        status: e.status, cited: !!e.cited, excerpt: String(e.excerpt || "").slice(0, 200), method_ko: e.method_ko || "", method_en: e.method_en || "",
         queries: (Array.isArray(e.queries) ? e.queries : []).map((q) => ({
           query: q.query, status: q.status, cited: !!q.cited, excerpt: String(q.excerpt || "").slice(0, 240),
         })),

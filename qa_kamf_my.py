@@ -138,6 +138,7 @@ def main():
             page.wait_for_timeout(200)
             check(f"{tag}: 인용 매트릭스 3문항", page.locator(".km-matrix tbody tr").count() == 3)
             check(f"{tag}: 인용 셀 존재", page.locator(".km-matrix td.km-yes, .km-matrix td.km-no").count() > 0)
+            check(f"{tag}: AI 비서(피클·뮤즈) 열 준비 ✓", page.locator(".km-matrix tbody tr td:last-child.km-yes").count() == 3)
             page.screenshot(path=os.path.join(OUT, f"local-geo-vis-{tag}.png"), full_page=True)
 
             # ② CS
