@@ -1173,7 +1173,7 @@
         <p class="side-h">DB · 자동 실행 <i>Data &amp; Automation</i></p>
         <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
         <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
-        <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영업 실행 에이전트</span><span class="count zero" id="navOutreach">0</span></button>
+        <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영실이(영업 실행)</span><span class="count zero" id="navOutreach">0</span></button>
       </div>
       <div class="side-grp">
         <p class="side-h">회원 · 정산 · 마켓 <i>Members &amp; Market</i></p>
@@ -9216,7 +9216,7 @@
   };
   const AM_VIEW_LABEL = {
     overview: "통합 대시보드", agentmap: "에이전트 지도", inquiries: "문의 접수", tenants: "고객사 · 작업",
-    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영업 실행 에이전트", members: "회원 · 매출",
+    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영실이(영업 실행)", members: "회원 · 매출",
     settlements: "정산 · 배분", pro: "전문가 마켓", trace: "TRACE 감사 로그", geo: "TRACE · GEO 경영관리",
     cs: "고객센터 · 예외 승인", eco: "플랫폼 생태계", role: "역할 전환 미리보기",
   };
@@ -9476,7 +9476,7 @@
     });
 
     L[3].push({
-      k: "outreach", big: true, icon: "🎯", title: "영업 실행 에이전트", src: ["outreach"],
+      k: "outreach", big: true, icon: "🎯", title: "영실이(영업 실행)", src: ["outreach"],
       sub: !ot ? "현황을 읽지 못했습니다" : (otCfg.mode === "auto"
         ? "완전 자동 발송 중 · 대기 " + num(otCnt.queued || 0) + "건"
         : "승인 후 발송 · 대기 " + num(otCnt.queued || 0) + "건 · 승인 " + num(otCnt.approved || 0) + "건"),
