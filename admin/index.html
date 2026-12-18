@@ -473,6 +473,54 @@
   .cs-note{flex:1 1 220px;min-width:140px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12.5px;background:#fff}
   .cs-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
   .cs-filters select{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;font-size:12.5px}
+  /* ── 🏥 CS 3층 안내 구조 · 담당 의사(판크 본부장) 매핑 (2026-12-18) ── */
+  .cs-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 14px}
+  .cs-step{flex:1 1 152px;min-width:0;border:1px solid #d6e4fb;border-radius:10px;padding:8px 10px;background:linear-gradient(180deg,#f7faff,#fff)}
+  .cs-step .k{display:block;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#2b5aa8}
+  .cs-step b{display:block;font-size:12.8px;color:#163a66;margin-top:1px;line-height:1.35}
+  .cs-step span{display:block;font-size:11.3px;color:#5a6d8c;line-height:1.4;margin-top:2px;word-break:keep-all;overflow-wrap:anywhere}
+  .cs-step-arrow{display:flex;align-items:center;justify-content:center;flex:none;color:#8fb0e8;font-weight:800;font-size:14px;padding:0 1px}
+  .cs-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cs-doc{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fbfcfe;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .cs-doc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .cs-doc-tag{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#2b5aa8;background:#e2ecfc;border-radius:999px;padding:1px 7px;white-space:nowrap}
+  .cs-doc-top .spacer{flex:1}
+  .cs-doc-panc{font-size:11.5px;font-weight:750;color:#1e4ba8;border:1px solid #cfe0ff;border-radius:8px;padding:2px 8px;background:#fff;white-space:nowrap}
+  .cs-doc-panc:hover{background:var(--accent-soft)}
+  .cs-doc-name{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:2px}
+  .cs-doc-name b{font-size:15px;letter-spacing:-.01em;color:var(--ink)}
+  .cs-doc-yr{font-size:11px;color:var(--muted);font-weight:650}
+  .cs-doc-div{font-size:12px;color:#33415c;font-weight:650;line-height:1.4;word-break:keep-all}
+  .cs-doc-dom{font-size:11.8px;color:#3b4a66;line-height:1.4;overflow-wrap:anywhere}
+  .cs-doc-dom a{font-weight:750;color:#1e4ba8}
+  .cs-doc-dept{font-size:11.4px;color:var(--muted);line-height:1.4}
+  .cs-docs-more{margin-top:10px;font-size:11.8px;color:var(--muted);line-height:1.6}
+  .cs-docs-more a{font-weight:700;color:#1e4ba8;white-space:nowrap}
+  .cs-rules{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:12px;padding:9px 12px;border-radius:10px;
+    background:var(--warn-soft);border:1px solid #f2dcc2;color:#8a3f08;font-size:12px;font-weight:700;line-height:1.5}
+  .cs-rules .k{font-weight:800;color:#a45a07;margin-right:2px}
+  .cs-rules .sep{opacity:.5}
+  .cs-route{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 5px;max-width:100%;font-size:11.5px;font-weight:750;
+    color:#1f4b99;background:#eef5ff;border:1px solid #c9d9f4;border-radius:9px;padding:2px 8px;line-height:1.45}
+  .cs-route .ar{color:#7fa3e0;font-weight:800}
+  .cs-route a{color:#12325f;font-weight:800;text-decoration:underline;text-decoration-color:#9bbcf0;text-underline-offset:2px}
+  .cs-route-line{margin:0 0 4px;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .cs-route-line .k{font-size:11px;font-weight:800;color:#7a88a0;letter-spacing:.02em}
+  .cs-site-route{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600}
+  @media (min-width:641px){
+    .cs-recent-tbl th:nth-child(4),.cs-recent-tbl td:nth-child(4){white-space:nowrap}
+  }
+  @media (max-width:1100px){
+    .cs-docs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .cs-flow{gap:5px}
+    .cs-step{flex:1 1 100%}
+    .cs-step-arrow{display:none}
+  }
+  @media (max-width:640px){
+    .cs-docs{grid-template-columns:1fr}
+  }
   .geo-kpi{border:1px solid var(--line-2);border-radius:9px;padding:9px 10px;background:#fff}
   .geo-kpi .k{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.03em;text-transform:uppercase}
   .geo-kpi .v{font-size:19px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -6583,6 +6631,19 @@
       truncated: "최근 1,000건까지만 집계합니다.",
       okApprove: "승인 처리했습니다. 처리 절차로 넘어갑니다.", okComplete: "처리 완료로 닫았습니다.", okReopen: "진행 상태로 되돌렸습니다.",
       approvalReason: "자동 분류 사유",
+      tierTitle: "🏥 3층 안내 구조 — 안내 데스크 → 진료과 → 담당 의사",
+      tierNote: "병원처럼 운영합니다 — 접수는 cs.aidodo.kr 한 곳, 상담·접수는 판크 본부장 이름으로",
+      flow: [
+        { k: "STEP 1", t: "고객 문의", s: "어느 채널이든 같은 문" },
+        { k: "STEP 2", t: "안내 데스크", s: "cs.aidodo.kr 단일 입구 · 14개 상담 에이전트" },
+        { k: "STEP 3", t: "진료과", s: "각 플랫폼 상담 AI" },
+        { k: "STEP 4", t: "담당 의사", s: "판크 본부장 6명" },
+        { k: "STEP 5", t: "결과 확인", s: "cs.aidodo.kr" },
+      ],
+      docTag: "담당 의사", pancLink: "판크 명함 ↗", deptLabel: "진료과", yrsSuffix: "년 차",
+      docsMoreLabel: "그 외 플랫폼 본부",
+      rulesLabel: "운영 원칙", rule1: "보장 표현 금지(매출·노출·인용·환불)", rule2: "상태 조회는 본인 확인 후", rule3: "환불/예외는 승인·사람 연결",
+      thRoute: "담당 경로", routeTip: "진료과(플랫폼 상담 AI) → 담당 의사(판크 본부장 명함)",
     },
     en: {
       title: "Customer center · Exception approval (CS)",
@@ -6610,6 +6671,19 @@
       truncated: "Only the latest 1,000 records are counted.",
       okApprove: "Approved — moved into handling.", okComplete: "Closed as done.", okReopen: "Reopened as in progress.",
       approvalReason: "Auto classification",
+      tierTitle: "🏥 Three-tier structure — help desk → department → attending director",
+      tierNote: "Run like a hospital — one intake at cs.aidodo.kr, consultation under a PANC director's name",
+      flow: [
+        { k: "STEP 1", t: "Customer enquiry", s: "One entry for every channel" },
+        { k: "STEP 2", t: "Help desk", s: "cs.aidodo.kr single entry · 14 agents" },
+        { k: "STEP 3", t: "Department", s: "Platform consultation AI" },
+        { k: "STEP 4", t: "Attending", s: "6 PANC division directors" },
+        { k: "STEP 5", t: "Result check", s: "cs.aidodo.kr" },
+      ],
+      docTag: "Attending", pancLink: "PANC card ↗", deptLabel: "Department", yrsSuffix: " yrs",
+      docsMoreLabel: "Other platform divisions",
+      rulesLabel: "Operating rules", rule1: "No guaranteed outcomes (revenue·ranking·citations·refunds)", rule2: "Status checks only after identity verification", rule3: "Refunds/exceptions go through approval & a human",
+      thRoute: "Route", routeTip: "Department (platform AI) → Attending director (PANC card)",
     },
   };
   function cl(key, vars) {
@@ -6620,6 +6694,80 @@
   }
   const CS_SITE_CODES = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo"];
   const CS_SITE_NAME = { aidodo: "aidodo.kr", axc: "axc", cloud: "cloud", bpo: "bpo", b2b: "b2b", pro: "pro", showcase: "showcase", kamf: "kamf", pay: "pay", geo: "geo" };
+
+  // ── 🏥 3층 안내 구조 · 담당 의사(판크 본부장) 매핑 (2026-12-18 확정) ──────────
+  // 병원 비유: 안내 데스크(cs.aidodo.kr) → 진료과(플랫폼 상담 AI) → 담당 의사(판크 본부장).
+  // 판크 URL 은 aidodo.kr 조직도 · cs.aidodo.kr 및 panc.krsys.net 라이브 제목으로 확인한 실제 값.
+  const CS_DOCTORS = {
+    go: { name: "고도희", roleKo: "본부장 · 총괄 대표", roleEn: "Director & CEO", divKo: "AI 아웃소싱·콜센터 본부", divEn: "AI Outsourcing & Contact Center Division", dom: "bpo.aidodo.kr", domUrl: "https://bpo.aidodo.kr/", focusKo: "AI 아웃소싱·BPO", focusEn: "AI outsourcing · BPO", deptKo: "BPO 상담 AI", deptEn: "BPO AI", yrs: 25, panc: "https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" },
+    yoo: { name: "유진서", roleKo: "본부장", roleEn: "Director", divKo: "B2B 글로벌 소싱·무역 본부", divEn: "B2B Global Sourcing & Trade Division", dom: "b2b.aidodo.kr", domUrl: "https://b2b.aidodo.kr/", focusKo: "글로벌 소싱·무역", focusEn: "Global sourcing · trade", deptKo: "B2B 상담 AI", deptEn: "B2B AI", yrs: 27, panc: "https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" },
+    cha: { name: "차수빈", roleKo: "본부장", roleEn: "Director", divKo: "AX 경영진단·클라우드 본부", divEn: "AX Diagnosis & Cloud Division", dom: "axc · cloud.aidodo.kr", domUrl: "https://cloud.aidodo.kr/", focusKo: "AX 진단·클라우드", focusEn: "AX diagnosis · cloud", deptKo: "AX·클라우드 상담 AI", deptEn: "AX · Cloud AI", yrs: 24, panc: "https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" },
+    bae: { name: "배은영", roleKo: "본부장", roleEn: "Director", divKo: "KAMF 매장·소상공인 본부", divEn: "KAMF Stores & Small Business Division", dom: "kamf.aidodo.kr", domUrl: "https://kamf.aidodo.kr/", focusKo: "KAMF 매장·소상공인", focusEn: "KAMF stores · small business", deptKo: "KAMF 상담 AI", deptEn: "KAMF AI", yrs: 22, panc: "https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" },
+    moon: { name: "문서아", roleKo: "본부장", roleEn: "Director", divKo: "GEO AI검색·플랫폼 기술 본부", divEn: "GEO AI Search & Platform Technology Division", dom: "geo.aidodo.kr", domUrl: "https://geo.aidodo.kr/", focusKo: "GEO AI검색·플랫폼 기술", focusEn: "GEO AI search · platform technology", deptKo: "GEO 상담 AI", deptEn: "GEO AI", yrs: 23, panc: "https://panc.krsys.net/c/cmxofc2na00c3ds6zbgyaaogp" },
+    song: { name: "송채원", roleKo: "본부장", roleEn: "Director", divKo: "통합 AI 고객센터 본부", divEn: "Integrated AI Customer Center Division", dom: "cs.aidodo.kr", domUrl: "https://cs.aidodo.kr/", focusKo: "통합 AI 고객센터", focusEn: "Integrated AI customer center", deptKo: "CS · 대표 허브 안내 데스크", deptEn: "CS · hub help desk", yrs: 21, panc: "https://panc.krsys.net/c/cmxofeq5d00cpds6zykb7leoq" },
+    choi: { name: "최유진", roleKo: "본부장", roleEn: "Director", divKo: "결제·정산 본부", divEn: "Payments & Settlement Division", dom: "pay.aidodo.kr", domUrl: "https://pay.aidodo.kr/", focusKo: "결제·정산", focusEn: "Payments · settlement", deptKo: "Pay 상담 AI", deptEn: "Pay AI", yrs: 26, panc: "https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" },
+    jung: { name: "정하영", roleKo: "본부장", roleEn: "Director", divKo: "PRO 전문가 마켓 본부", divEn: "PRO Expert Market Division", dom: "pro.aidodo.kr", domUrl: "https://pro.aidodo.kr/", focusKo: "전문가 마켓", focusEn: "Expert market", deptKo: "PRO 상담 AI", deptEn: "PRO AI", yrs: 22, panc: "https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" },
+    kang: { name: "강수연", roleKo: "본부장", roleEn: "Director", divKo: "쇼케이스 본부", divEn: "Showcase Division", dom: "showcase.aidodo.kr", domUrl: "https://showcase.aidodo.kr/", focusKo: "경험 기록·쇼케이스", focusEn: "Experience record · showcase", deptKo: "Showcase 상담 AI", deptEn: "Showcase AI", yrs: 24, panc: "https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72" },
+  };
+  const CS_DOCTOR_MAIN = ["go", "yoo", "cha", "bae", "moon", "song"];
+  const CS_DOCTOR_MORE = ["choi", "jung", "kang"];
+  const CS_ROUTE_BY_SITE = {
+    aidodo: { deptKo: "대표 허브 안내 데스크", deptEn: "Hub help desk", doc: "song" },
+    axc: { deptKo: "AX·클라우드 상담 AI", deptEn: "AX · Cloud AI", doc: "cha" },
+    cloud: { deptKo: "AX·클라우드 상담 AI", deptEn: "AX · Cloud AI", doc: "cha" },
+    bpo: { deptKo: "BPO 상담 AI", deptEn: "BPO AI", doc: "go" },
+    b2b: { deptKo: "B2B 상담 AI", deptEn: "B2B AI", doc: "yoo" },
+    pro: { deptKo: "PRO 상담 AI", deptEn: "PRO AI", doc: "jung" },
+    showcase: { deptKo: "Showcase 상담 AI", deptEn: "Showcase AI", doc: "kang" },
+    kamf: { deptKo: "KAMF 상담 AI", deptEn: "KAMF AI", doc: "bae" },
+    pay: { deptKo: "Pay 상담 AI", deptEn: "Pay AI", doc: "choi" },
+    geo: { deptKo: "GEO 상담 AI", deptEn: "GEO AI", doc: "moon" },
+    cs: { deptKo: "CS 안내 데스크", deptEn: "CS help desk", doc: "song" },
+  };
+  function csRoute(site) {
+    const en = state.geo.lang === "en";
+    const r = CS_ROUTE_BY_SITE[site] || CS_ROUTE_BY_SITE.aidodo;
+    const d = CS_DOCTORS[r.doc];
+    return { dept: en ? r.deptEn : r.deptKo, doc: d.name + (en ? " Director" : " 본부장"), docKey: r.doc, panc: d.panc, site: site || "aidodo" };
+  }
+  function csRouteBadge(site) {
+    const r = csRoute(site);
+    return '<span class="cs-route" data-cs-route="' + esc(r.site) + '" data-cs-doc="' + esc(r.docKey) + '">'
+      + '<span>' + esc(r.dept) + '</span><span class="ar" aria-hidden="true">→</span>'
+      + '<a href="' + esc(r.panc) + '" target="_blank" rel="noopener" title="' + esc(cl("routeTip")) + '">' + esc(r.doc) + '</a></span>';
+  }
+  function csTierPanelHtml() {
+    const en = state.geo.lang === "en";
+    const L = CS_L[state.geo.lang] || CS_L.ko;
+    const flow = (L.flow || CS_L.ko.flow).map((s, i) => (i ? '<span class="cs-step-arrow" aria-hidden="true">→</span>' : "")
+      + '<div class="cs-step"><span class="k">' + esc(s.k) + '</span><b>' + esc(s.t) + '</b><span>' + esc(s.s) + '</span></div>').join("");
+    const card = (key) => {
+      const d = CS_DOCTORS[key];
+      return '<div class="cs-doc" data-cs-doc-card="' + esc(key) + '">'
+        + '<div class="cs-doc-top"><span class="cs-doc-tag">' + esc(cl("docTag")) + '</span><span class="spacer"></span>'
+        + '<a class="cs-doc-panc" href="' + esc(d.panc) + '" target="_blank" rel="noopener" title="' + esc(d.panc) + '">' + esc(cl("pancLink")) + '</a></div>'
+        + '<div class="cs-doc-name"><b>' + esc(d.name) + '</b><span class="cs-doc-yr">' + esc(d.yrs + cl("yrsSuffix")) + '</span></div>'
+        + '<div class="cs-doc-div">' + esc((en ? d.divEn : d.divKo) + " · " + (en ? d.roleEn : d.roleKo)) + '</div>'
+        + '<div class="cs-doc-dom"><a href="' + esc(d.domUrl) + '" target="_blank" rel="noopener">' + esc(d.dom) + '</a> · ' + esc(en ? d.focusEn : d.focusKo) + '</div>'
+        + '<div class="cs-doc-dept">' + esc(cl("deptLabel")) + ': ' + esc(en ? d.deptEn : d.deptKo) + '</div>'
+        + '</div>';
+    };
+    const more = CS_DOCTOR_MORE.map((key) => {
+      const d = CS_DOCTORS[key];
+      return '<a href="' + esc(d.panc) + '" target="_blank" rel="noopener">' + esc(d.name + (en ? " Director" : " 본부장")) + '</a> (' + esc(d.dom) + ')';
+    }).join(" · ");
+    return '<div class="panel" id="csTierPanel">'
+      + '<div class="panel-head"><h3>' + esc(cl("tierTitle")) + '</h3><div class="spacer"></div><span class="tiny muted">' + esc(cl("tierNote")) + '</span></div>'
+      + '<div class="panel-body">'
+      + '<div class="cs-flow">' + flow + '</div>'
+      + '<div class="cs-docs">' + CS_DOCTOR_MAIN.map(card).join("") + '</div>'
+      + '<div class="cs-docs-more">' + esc(cl("docsMoreLabel")) + ': ' + more + '</div>'
+      + '<div class="cs-rules" role="note"><span class="k">' + esc(cl("rulesLabel")) + '</span>'
+      + '<span>' + esc(cl("rule1")) + '</span><span class="sep" aria-hidden="true">·</span>'
+      + '<span>' + esc(cl("rule2")) + '</span><span class="sep" aria-hidden="true">·</span>'
+      + '<span>' + esc(cl("rule3")) + '</span></div>'
+      + '</div></div>';
+  }
   const CS_FILTERS = [
     { key: "", label: "fAll" },
     { key: "needs_owner_approval", label: "fApproval" },
@@ -6676,7 +6824,7 @@
     const pendingCount = Number((c.by_status && c.by_status.needs_owner_approval) || 0);
     updateNavCs(pendingCount);
     if (c.state !== "ok") {
-      el.innerHTML = '<div class="panel"><div class="panel-body"><div class="empty"><b>' + esc(c.state === "not_configured" ? cl("stateNotConfigured") : cl("stateNotCollected")) + '</b><span>' + esc(c.note_ko || "") + '</span></div></div></div>';
+      el.innerHTML = csTierPanelHtml() + '<div class="panel"><div class="panel-body"><div class="empty"><b>' + esc(c.state === "not_configured" ? cl("stateNotConfigured") : cl("stateNotCollected")) + '</b><span>' + esc(c.note_ko || "") + '</span></div></div></div>';
       return;
     }
 
@@ -6709,6 +6857,7 @@
             + ((r.category_code === "regulatory_certification" || r.category === "규제·인증") ? '<span class="badge b-awaiting_approval">' + esc(cl("regBadge")) + '</span>' : '')
             + ((r.category_code === "procurement_bidding" || r.category === "해외조달·입찰") ? '<span class="badge b-awaiting_approval">' + esc(cl("procBadge")) + '</span>' : '')
             + '<span class="meta">' + esc(r.site_label || CS_SITE_NAME[r.site] || r.site) + ' · ' + esc(r.category) + ' · ' + esc(r.agent_name) + ' · ' + esc(csTime(r.created_at)) + '</span></div>'
+            + '<div class="cs-route-line"><span class="k">' + esc(cl("thRoute")) + '</span>' + csRouteBadge(r.site) + '</div>'
             + '<p>' + esc(r.summary) + '</p>'
             + '<div class="meta">' + esc(cl("thCustomer")) + ': <b>' + esc(r.customer_name) + '</b> · ' + esc(r.customer_contact || "—") + (reason ? ' · ' + esc(cl("approvalReason")) + ': ' + esc(reason) : '') + '</div>'
             + '<div class="cs-actions"><input class="cs-note" data-cs-note placeholder="' + esc(cl("memoPh")) + '" aria-label="' + esc(cl("memoPh")) + '">'
@@ -6720,7 +6869,10 @@
       : '<div class="empty"><b>' + esc(cl("pendingEmpty")) + '</b><span>' + esc(cl("pendingNote")) + '</span></div>';
 
     // 프로젝트별
-    const siteRows = (c.by_site || []).map((s) => '<tr><td><b>' + esc(s.label || CS_SITE_NAME[s.code] || s.code) + '</b></td><td class="num">' + num(s.total) + '</td><td class="num">' + num(s.auto_resolved) + '</td><td class="num">' + (s.pending ? '<b style="color:#a45a07">' + num(s.pending) + '</b>' : num(0)) + '</td></tr>').join("");
+    const siteRows = (c.by_site || []).map((s) => {
+      const rt = csRoute(s.code);
+      return '<tr><td><b>' + esc(s.label || CS_SITE_NAME[s.code] || s.code) + '</b><div class="cs-site-route">' + esc(rt.dept) + ' → ' + esc(rt.doc) + '</div></td><td class="num">' + num(s.total) + '</td><td class="num">' + num(s.auto_resolved) + '</td><td class="num">' + (s.pending ? '<b style="color:#a45a07">' + num(s.pending) + '</b>' : num(0)) + '</td></tr>';
+    }).join("");
     const catRows = (c.by_category || []).map((x) => {
       const isReg = x.category === "규제·인증" || x.code === "regulatory_certification";
       const isProc = x.category === "해외조달·입찰" || x.code === "procurement_bidding";
@@ -6735,10 +6887,11 @@
     // 최근
     const recent = (c.recent || []).filter((r) => (!f.status || r.status === f.status) && (!f.site || r.site === f.site));
     const recentHtml = recent.length
-      ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>' + esc(cl("thNo")) + '</th><th>' + esc(cl("thSite")) + '</th><th>' + esc(cl("thCat")) + '</th><th class="hide-sm">' + esc(cl("thAgent")) + '</th><th>' + esc(cl("thStatus")) + '</th><th class="hide-sm">' + esc(cl("thCustomer")) + '</th><th class="hide-sm">' + esc(cl("thTime")) + '</th></tr></thead><tbody>'
+      ? '<div class="tbl-wrap"><table class="tbl stack-sm cs-recent-tbl"><thead><tr><th>' + esc(cl("thNo")) + '</th><th>' + esc(cl("thSite")) + '</th><th>' + esc(cl("thRoute")) + '</th><th>' + esc(cl("thCat")) + '</th><th class="hide-sm">' + esc(cl("thAgent")) + '</th><th>' + esc(cl("thStatus")) + '</th><th class="hide-sm">' + esc(cl("thCustomer")) + '</th><th class="hide-sm">' + esc(cl("thTime")) + '</th></tr></thead><tbody>'
         + recent.map((r) => '<tr>'
           + '<td><b class="mono">' + esc(r.receipt_no) + '</b><div class="tiny muted" style="max-width:280px;white-space:normal">' + esc((r.summary || "").slice(0, 90)) + '</div></td>'
           + '<td>' + esc(r.site_label || CS_SITE_NAME[r.site] || r.site) + '</td>'
+          + '<td data-label="' + esc(cl("thRoute")) + '">' + csRouteBadge(r.site) + '</td>'
           + '<td>' + esc(r.category) + '</td>'
           + '<td class="hide-sm">' + esc(r.agent_name) + '</td>'
           + '<td>' + csStatusBadge(r.status) + '</td>'
@@ -6747,7 +6900,7 @@
           + '</tr>').join("") + '</tbody></table></div>'
       : '<div class="empty"><b>' + esc(cl("recentEmpty")) + '</b><span>' + esc(cl("thNo")) + '</span></div>';
 
-    el.innerHTML = stats + filters
+    el.innerHTML = csTierPanelHtml() + stats + filters
       + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("pendingTitle")) + '</h3><div class="spacer"></div><span class="tiny muted">' + esc(cl("pendingNote")) + '</span></div><div class="panel-body tight">' + pendingHtml + '</div></div>'
       + '<div class="panel"><div class="panel-head"><h3>' + esc(cl("sitesTitle")) + '</h3><div class="spacer"></div>' + (c.truncated ? '<span class="tiny muted">' + esc(cl("truncated")) + '</span>' : '') + '</div><div class="panel-body tight"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + esc(cl("thProject")) + '</th><th class="num">' + esc(cl("thTotal")) + '</th><th class="num">' + esc(cl("thAuto")) + '</th><th class="num">' + esc(cl("thPending")) + '</th></tr></thead><tbody>' + siteRows + '</tbody></table></div></div></div>'
       + '<div class="geo-grid" style="margin-bottom:18px"><div class="panel"><div class="panel-head"><h3>' + esc(cl("catTitle")) + '</h3></div><div class="panel-body"><div class="geo-rows">' + catRows + '</div></div></div>'
