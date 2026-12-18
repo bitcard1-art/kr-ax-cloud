@@ -1,3 +1,12 @@
+## 2026-12-18 (5) — 🧭 GEO 보강 — hreflang · FAQ 절 · llms-full.txt 신규
+
+- **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`(패밀리 하위 도메인 감점 해소).
+- **hreflang**: `ko` · `ko-KR` · `en` · `en-US` · `x-default` 5개 링크 추가(사이트가 실제 제공하는 KO/EN만 — `?lang=en`이 이미 동작).
+- **llms.txt**: 기존 FAQPage 4문항을 `## 자주 묻는 질문 (FAQ)` 절로 추가 + `최종 갱신: 2026-12-18`.
+- **llms-full.txt 신규**: `llms.txt` 전문 + `index.html` 본문 발췌 + 생성 고지.
+- **검증(라이브)**: `scripts/geo-monitor.mjs` **86 → 100/100 A** · 미통과 0 · 제안 0.
+- **커밋**: `5543430 feat(geo): …` → main push · Pages built.
+
 ## 2026-12-18 (4) — 📊 일자별 데이터 채굴·보강 통계 API·화면 (API `c014d72` · `120e6c9` · 커밋 `36e178a`)
 
 | 항목 | 내용 |
