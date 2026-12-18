@@ -1961,7 +1961,7 @@
         <div class="page-head">
           <div>
             <h2>📊 통합 DB 활용</h2>
-            <p>카드의 큰 숫자는 <b>기존 정적 DB + 24시 발굴 리드(mined_leads)</b>를 합산한 값이고, 맨 위 <b>통합 DB 총합</b>이 같은 자료를 두 번 세지 않고 한 번에 더한 <b>지금 쓸 수 있는 전체 보유량</b>입니다. 수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 74개 도시 발굴 리드. Overture 전 세계 원천(9,000만 건대)은 적재분만 이 API 에서 실시간 검색되고, 원천 전체는 카탈로그로 함께 보여 줍니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
+            <p>카드의 큰 숫자는 <b>기존 정적 DB + 24시 발굴 리드(mined_leads)</b>를 합산한 값이고, 맨 위 <b>통합 DB 총합</b>이 같은 자료를 두 번 세지 않고 한 번에 더한 <b>지금 쓸 수 있는 전체 보유량</b>입니다. 수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 943개 도시(1~5차) 발굴 리드. Overture 전 세계 원천(2026-12-16.0 · 9,902만 행)은 Supabase 적재분을 먼저 찾고, 결과가 부족하거나 미적재 도시면 S3 원천을 실시간(overture_s3_live)으로 조회합니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -7970,7 +7970,7 @@
   };
   // 통합(기존+발굴) 조회 — 카드 숫자와 목록이 어긋나지 않도록 기존 소스와 mined_leads 를 함께 부른다.
   const DB_MERGED = {
-    global_sme: { staticSource: "global_sme", staticLabel: "기존 DB · 전 세계 중소기업", minedLabel: "발굴 리드 · 글로벌 74개 도시" },
+    global_sme: { staticSource: "global_sme", staticLabel: "기존 DB · 전 세계 중소기업", minedLabel: "발굴 리드 · 글로벌 943개 도시" },
     kr_companies: { staticSource: "kr_companies", staticLabel: "기존 DB · 국내 기업", minedLabel: "발굴 리드 · 국내 (국민연금·국내B2B)" },
   };
   const DB_MERGED_STEP = 10;                 // 통합 조회 한 페이지에 구간별로 보이는 행 수
@@ -8059,7 +8059,7 @@
     if ($("#dbGlobalSub")) {
       const sub = $("#dbGlobalSub");
       sub.innerHTML = "기존 " + num(g.total) + " + 발굴 " + num(minedGlob) +
-        "<br>기존 이메일 " + num(g.emails) + " · " + num(g.countries) + "개국 · 글로벌 74개 도시 발굴";
+        "<br>기존 이메일 " + num(g.emails) + " · " + num(g.countries) + "개국 · 글로벌 " + num((st.global_source_catalog || {}).cities_loaded || 943) + "개 도시 발굴";
       sub.title = "전 세계 중소기업 기존 DB " + num(g.total) + "건 + 24시 발굴 리드 글로벌 " + num(minedGlob) +
         "건(mined_leads · 국내 제외) = " + num(globalSum) + "건. 기존 DB 이메일 " + num(g.emails) + "건 · " + num(g.countries) + "개국이 들어 있습니다.";
     }
@@ -8079,11 +8079,11 @@
     if ($("#dbMinedTotal")) $("#dbMinedTotal").textContent = mined.total == null ? "—" : num(mined.total);
     if ($("#dbMinedSub")) {
       const sub = $("#dbMinedSub");
-      // 국내(전국 Overture + 국민연금 사업장) / 글로벌 74도시 — 서버가 국가 인덱스로 나눠 센 실측치
+      // 국내(전국 Overture + 국민연금 사업장) / 글로벌 943개 도시 — 서버가 국가 인덱스로 나눠 센 실측치
       sub.innerHTML = "국내 " + num(mined.domestic) + " + 글로벌 " + num(mined.global) + " · 오늘 +" + num(mined.today) +
         "<br>위 두 카드에 나눠 합산됨 · 이메일 검증 " + num(mined.verified_email) +
         (mined.estimate && mined.estimate.with_email ? " · 이메일 약 " + num(mined.with_email) : "");
-      sub.title = "mined_leads 실시간 원장 — 국내(전국 Overture + 국민연금 가입 사업장) + 글로벌 74개 도시. 국내분은 [국내 기업], 글로벌분은 [전 세계 중소기업] 카드에 이미 더해져 있고 통합 DB 총합에서도 한 번만 센다. 이메일 검증은 verified_email 인덱스 실측치.";
+      sub.title = "mined_leads 실시간 원장 — 국내(전국 Overture + 국민연금 가입 사업장) + 글로벌 " + num((st.global_source_catalog || {}).cities_loaded || 943) + "개 도시. 국내분은 [국내 기업], 글로벌분은 [전 세계 중소기업] 카드에 이미 더해져 있고 통합 DB 총합에서도 한 번만 센다. 이메일 검증은 verified_email 인덱스 실측치.";
     }
     // Overture 전 세계 원천 카탈로그 — 적재분과 '원천 전체'를 분리해 보여 준다.
     const cat = st.global_source_catalog || {};
@@ -8092,8 +8092,9 @@
       const sub = $("#dbOvertureSub");
       sub.innerHTML = "전 세계 원천 " + (cat.release ? esc(cat.release) : "—") +
         (cat.partitions ? " · " + num(cat.partitions) + " 파티션" : "") +
-        "<br>" + (cat.cities_loaded ? num(cat.cities_loaded) + "개 도시 적재 " + num(cat.loaded_global || mined.global) + "건 즉시 검색" : "적재분 " + num(mined.total) + "건 즉시 검색");
-      sub.title = "Overture Maps " + (cat.release || "") + " places 원천 " + num(cat.rows) + "건(parquet footer 실측). 이 API 는 적재분(mined_leads)을 실시간 검색하고, 원천 전체는 /v1/db/overture-catalog 로 카탈로그를 준다.";
+        "<br>" + (cat.cities_loaded ? num(cat.cities_loaded) + "개 도시 적재 " + num(cat.loaded_global || mined.global) + "건 즉시 검색" : "적재분 " + num(mined.total) + "건 즉시 검색") +
+        " · 미적재 도시는 S3 실시간(" + ((cat.live_search && cat.live_search.source) || "overture_s3_live") + ")";
+      sub.title = "Overture Maps " + (cat.release || "") + " places 원천 " + num(cat.rows) + "건(parquet footer 실측 · 16 파티션). Supabase 적재분(943개 도시 · mined_leads·kamf_place_scores)을 먼저 검색하고, 결과가 부족하거나 미적재 도시면 Overture S3 원천을 실시간(overture_s3_live · DuckDB)으로 조회한다. 카탈로그는 /v1/db/overture-catalog, 라이브 조회는 /v1/db/overture-live-search.";
     }
     if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = smbLive == null ? "—" : num(smbLive);
     if ($("#dbStoresSub")) {
