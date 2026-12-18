@@ -5,8 +5,8 @@
   "title_en": "AX Cloud (cloud.aidodo.kr) AI Catalog — enterprise AI cloud SaaS",
   "version": "1.0.0",
   "updatedAt": "2026-12-18T00:00:00Z",
-  "description_ko": "AX Cloud(cloud.aidodo.kr)가 외부 AI 비서·AI 에이전트에게 공개하는 AI 자원 카탈로그입니다. 단일 MCP 엔드포인트 https://api.aidodo.kr/mcp (서버 1.7.0 · 도구 29개)와 도입 패키지 조회·도입 문의 접수, 호출 조건, 금지선, 개인정보처리방침·이용약관을 담습니다.",
-  "description_en": "AI resource catalog published by AX Cloud (cloud.aidodo.kr), KRSYS's enterprise AI cloud SaaS: the single AIDODO MCP endpoint https://api.aidodo.kr/mcp (server 1.7.0, 29 tools), package lookup and introduction inquiry intake, calling conditions, guardrails, privacy policy and terms.",
+  "description_ko": "AX Cloud(cloud.aidodo.kr)가 외부 AI 비서·AI 에이전트에게 공개하는 AI 자원 카탈로그입니다. 단일 MCP 엔드포인트 https://api.aidodo.kr/mcp (서버 1.8.0 · 도구 34개)와 도입 패키지 조회·도입 문의 접수, 호출 조건, 금지선, 개인정보처리방침·이용약관을 담습니다.",
+  "description_en": "AI resource catalog published by AX Cloud (cloud.aidodo.kr), KRSYS's enterprise AI cloud SaaS: the single AIDODO MCP endpoint https://api.aidodo.kr/mcp (server 1.8.0, 34 tools), package lookup and introduction inquiry intake, calling conditions, guardrails, privacy policy and terms.",
   "host": {
     "displayName": "AX Cloud — KRSYS Inc.",
     "identifier": "https://cloud.aidodo.kr/",
@@ -55,10 +55,10 @@
       "2025-03-26",
       "2024-11-05"
     ],
-    "serverVersion": "1.7.0",
+    "serverVersion": "1.8.0",
     "serverInfo": {
       "name": "aidodo-mcp-server",
-      "version": "1.7.0"
+      "version": "1.8.0"
     },
     "documentation": "https://aidodo.kr/mcp/",
     "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
@@ -69,10 +69,10 @@
       "status": "active",
       "latestPublishedVersion": "1.6.0",
       "latestPublishedAt": "2026-12-16",
-      "note": "Official MCP Registry shows 1.0.0 → 1.1.0 → 1.2.0 → 1.6.0 (latest). The live server is 1.7.0 and the 1.7.0 server.json is prepared; 1.7.0 is not yet published to the registry."
+      "note": "Official MCP Registry latest is 1.6.0 (published 2026-12-16); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
     },
-    "toolsCount": 29,
-    "toolsCountVerifiedFrom": "live tools/list at 2026-12-18 (serverInfo.version 1.7.0)",
+    "toolsCount": 34,
+    "toolsCountVerifiedFrom": "live tools/list at 2026-12-18 (serverInfo.version 1.8.0)",
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -84,7 +84,8 @@
       "pro": 3,
       "sales_admin": 4,
       "company_cs": 1,
-      "trade_procurement_db": 5
+      "trade_procurement_db": 5,
+      "panc": 5
     },
     "authentication": {
       "required_for_all_tools": false,
@@ -94,7 +95,8 @@
       ],
       "guest_access_tools": [
         "b2b_request_quote",
-        "b2b_pre_negotiate"
+        "b2b_pre_negotiate",
+        "panc_pre_negotiate"
       ],
       "case_key_tools": [
         "b2b_upload_document",
@@ -114,7 +116,12 @@
         "trade_compliance_check",
         "trade_verify_entity",
         "g2b_notices_search",
-        "aidodo_db_overview"
+        "aidodo_db_overview",
+        "panc_card_lookup",
+        "panc_consult",
+        "panc_pre_negotiate",
+        "panc_meeting_request",
+        "panc_check_status"
       ],
       "delegation_token_tools": [
         "kamf_book",
@@ -2806,7 +2813,12 @@
             }
           }
         }
-      }
+      },
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ]
   },
   "discovery": {
@@ -2870,8 +2882,8 @@
     "telephone": "+82-2-1544-7668",
     "panc": "https://panc.krsys.net/"
   },
-  "tools_count": 29,
-  "tools_count_note": "Verified from the live MCP tools/list on 2026-12-18 (serverInfo.version 1.7.0). Earlier planning documents said '24' (or '26 including two planned status/permission tools'); the live server now exposes 29 tools. No placeholder futures are counted.",
+  "tools_count": 34,
+  "tools_count_note": "Verified from the live MCP tools/list on 2026-12-18 (serverInfo.version 1.8.0). 34 tools = 29 + PANC 5 (panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status). No placeholder futures are counted.",
   "tools": [
     {
       "name": "aidodo_list_services",
@@ -5512,6 +5524,649 @@
           }
         }
       }
+    },
+    {
+      "name": "panc_card_lookup",
+      "title_ko": "AIDODO PANC 판크 명함 조회 (공개)",
+      "title_en": "PANC public card lookup (44-seat org, chair, Lino, B2B products, BPO)",
+      "category": "panc",
+      "description_ko": "판크 공개 명함을 조회합니다. 9대 본부 44석(본부장 9 · 팀장·상담원 33) + 의장·작가 리노 + B2B 소싱 상품 3 + BPO 상담원을 이름·직책·분야·본부·종류로 검색해 이름·직책·소속·역할·상담 가능 여부·공개 명함 URL(panc.krsys.net/c/<id>)을 돌려줍니다. 원문 개인 전화번호·이메일은 절대 내보내지 않으며 contact_channel 은 항상 \"aidodo_cs_or_panc\" 입니다. 읽기 전용·무토큰이며, 공개 명함이 없는 좌석은 그 사실을 정직하게 밝히고 연결되는 본부장 명함을 안내합니다. 가격·순위·응답 시간·결과를 보장하지 않습니다.",
+      "description_en": "look up public PANC (판크) cards: the 44-seat organization (9 division heads, 33 team leads and agents), the chair, author Lino, three B2B sourcing product cards and BPO agents. Search by card id, name, title, field, division or kind and get name, title, division/team, role, whether consultation is available and the public card URL (panc.krsys.net/c/<id>). Raw personal phone numbers and emails are never exposed: contact_channel is always \"aidodo_cs_or_panc\". Read-only and token-free; a seat without a public card is reported honestly with the division head card it routes to. Seats marked as AI personas are AI personas, not humans. Never promise price, ranking, response time or outcome.",
+      "when_to_use_ko": "'이 분야는 어느 판크 명함·데스크가 맡나', '유진서 본부장이 누구인가', 44석 조직·의장·리노·B2B 상품 데스크의 공개 명함 URL이 필요할 때 호출합니다.",
+      "when_to_use_en": "Use when someone asks which PANC (판크) card or desk handles a field, who a named head/team lead is, or wants the public card URL of the 44-seat organization, chair, Lino or a B2B product desk.",
+      "returns_ko": "일치하는 공개 명함: 이름·직책·소속·본부/팀·종류·역할·상담 가능 여부·공개 명함 URL·(명함 없는 좌석은) 연결 본부장 명함·contact_channel. 0건도 정직한 답입니다.",
+      "returns_en": "Matching public cards: name, title, organization, division/team, kind, role, consultation availability, public card URL, consult_route when a seat has no card, contact_channel. Zero matches is an honest answer.",
+      "guardrails_ko": [
+        "읽기 전용·무토큰이며 원문 개인 전화번호·이메일은 절대 내보내지 않습니다(contact_channel: aidodo_cs_or_panc). 없는 명함을 만들지 말고, 좌석은 AI 페르소나이며 순위를 보장하지 않습니다.",
+        "보장 표현 금지 · 돈·법률·계약은 사람(PPR) 승인 필수 · 원문 개인 연락처 비공개(contact_channel: aidodo_cs_or_panc)."
+      ],
+      "guardrails_en": [
+        "Read-only and token-free; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc); never invent a card; personas are AI personas, not humans; ranking is not a guarantee.",
+        "Never promise outcomes; money, legal and contract matters require human PPR approval; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc)."
+      ],
+      "auth": "none",
+      "scope": null,
+      "read_only": true,
+      "destructive": false,
+      "idempotent": true,
+      "open_world": false,
+      "input_required": [],
+      "input_optional": [
+        "card_id",
+        "query",
+        "division",
+        "field",
+        "kind",
+        "consult_available",
+        "limit",
+        "include_live",
+        "lang"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "판크 명함 ID — panc.krsys.net/c/<id> 의 id."
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "검색어 — 이름·직책·분야·본부·팀 (예: '화장품', '유진서', '고객센터', '결제')."
+          },
+          "division": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "본부 코드(d1~d9) 또는 본부 이름으로 좁히기."
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "분야 검색어(query 와 같은 역할)."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "chair",
+              "author",
+              "division_head",
+              "team_lead",
+              "b2b_product",
+              "bpo_agent"
+            ],
+            "description": "명함 종류 필터 — chair(의장) · author(리노) · division_head(본부장) · team_lead(팀장·상담원) · b2b_product(B2B 상품) · bpo_agent(BPO)."
+          },
+          "consult_available": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 공개 명함이 있어 바로 상담 접수 가능한 좌석만."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 10,
+            "description": "돌려받을 명함 수(최대 30)."
+          },
+          "include_live": {
+            "type": "boolean",
+            "default": true,
+            "description": "디렉터리에 없거나 카드 ID가 맞지 않을 때 panc.krsys.net 공개 카드 API를 한 번 더 조회할지(기본 true)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en"
+            ],
+            "default": "ko",
+            "description": "응답 언어."
+          }
+        }
+      }
+    },
+    {
+      "name": "panc_consult",
+      "title_ko": "AIDODO PANC 판크 상담 접수 (공개 · TRACE 기록)",
+      "title_en": "PANC consultation request (public · TRACE recorded)",
+      "category": "panc",
+      "description_ko": "특정 판크 명함(또는 분야: B2B 소싱·GEO·KAMF·결제·PRO·AI 진단 등)에 상담을 접수합니다. 명함 ID 또는 대상 이름·분야와 질문을 넣으면 통합 TRACE 원장에 panc_consult 로 기록하고 consultation_id·trace_id 를 돌려줍니다. 접수는 '요청'뿐이며 답변·확정은 사람(명함 주인·AIDODO CS)이 합니다. 가격·일정·계약·결과를 보장하지 않습니다. 판크 공개 명함 AI로의 외부 전달은 notify_panc:true 일 때만 시도하고, 실패·미설정이면 queued/recorded(external_send:false)로 정직하게 표시합니다. 돈·결제·법률·계약이 걸린 요청은 requires_human_approval:true / ppr_required:true 로 표시합니다. 원문 개인 전화번호·이메일은 내보내지 않습니다(contact_channel: aidodo_cs_or_panc).",
+      "description_en": "file a consultation request to a specific PANC (판크) card or field (for example B2B sourcing, GEO, KAMF, payments, PRO, AI diagnosis). Give the card id or a target name/field and the question; the request is recorded in AIDODO's unified TRACE ledger as panc_consult and returns consultation_id and trace_id. It is a REQUEST only: a person (the card owner or AIDODO CS) replies, and no price, schedule, contract or outcome is confirmed. External delivery to the PANC public card AI is attempted only with notify_panc:true; if delivery fails or is not configured the response honestly reports queued/recorded with external_send:false. Money, payment, legal and contract matters are flagged requires_human_approval:true / ppr_required:true. Raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc).",
+      "when_to_use_ko": "그 사람(또는 AI 비서)이 판크 명함·분야에 상담 질문을 접수하려 할 때 호출합니다 — 통합 TRACE에 기록하고 consultation_id·trace_id를 돌려줍니다.",
+      "when_to_use_en": "Use when a person (or their AI assistant) wants to send a consultation question to a PANC card or field — the request is recorded in TRACE and gets consultation_id and trace_id.",
+      "returns_ko": "consultation_id·trace_id·상태(queued·recorded·delivered·PENDING_PPR_APPROVAL)·전달(external_send, notify_panc 성공 때만 true)·대상 명함·requires_human_approval·ppr_required·다음 panc_check_status 안내.",
+      "returns_en": "consultation_id, trace_id, status (queued / recorded / delivered / PENDING_PPR_APPROVAL), delivery (external_send false unless notify_panc succeeded), target card, requires_human_approval, ppr_required, next panc_check_status.",
+      "guardrails_ko": [
+        "접수는 '요청'뿐이며 답변·확정은 사람(명함 주인·AIDODO CS)이 합니다. 가격·일정·계약·결과를 보장하지 않고, 외부 전달은 notify_panc:true 일 때만 시도하며 실패는 queued/recorded로 정직하게 표시합니다. 돈·법률은 requires_human_approval·ppr_required로 표시하고 원문 개인 연락처는 내보내지 않습니다.",
+        "보장 표현 금지 · 돈·법률·계약은 사람(PPR) 승인 필수 · 원문 개인 연락처 비공개(contact_channel: aidodo_cs_or_panc)."
+      ],
+      "guardrails_en": [
+        "A request only — a person (card owner or AIDODO CS) replies; no price, schedule, contract or outcome is confirmed; external delivery only with notify_panc:true and failure is honestly reported as queued/recorded; money/legal matters flagged requires_human_approval and ppr_required; raw personal contacts never exposed.",
+        "Never promise outcomes; money, legal and contract matters require human PPR approval; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc)."
+      ],
+      "auth": "none",
+      "scope": null,
+      "read_only": false,
+      "destructive": false,
+      "idempotent": false,
+      "open_world": true,
+      "input_required": [
+        "message"
+      ],
+      "input_optional": [
+        "card_id",
+        "target",
+        "field",
+        "topic",
+        "company",
+        "contact_name",
+        "email",
+        "agent_name",
+        "preferred_language",
+        "notify_panc",
+        "is_test",
+        "delegation_token",
+        "lang"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "상담할 판크 명함 ID(선택)."
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "명함 주인 이름·분야·본부 (예: '유진서', '화장품', 'GEO', '결제'). 없으면 리노(Lino) 1차 상담 명함으로 연결."
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "분야 검색어(target 별칭)."
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "상담 주제 한 줄(선택)."
+          },
+          "message": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 4000,
+            "description": "상담 질문·요청 내용(필수)."
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "문의자 회사(선택)."
+          },
+          "contact_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "문의자 이름(선택)."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "description": "회신 이메일(선택) — 응답에는 마스킹해서만 씁니다."
+          },
+          "agent_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "접수한 AI 비서 이름(선택)."
+          },
+          "preferred_language": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en",
+              "ja",
+              "vi",
+              "zh"
+            ],
+            "description": "답변 희망 언어(선택)."
+          },
+          "notify_panc": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 판크 공개 명함 AI로 전달을 시도합니다(기본 false = 내부 접수·대기만, 외부 발송 없음)."
+          },
+          "is_test": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 [테스트] 로 표시합니다."
+          },
+          "delegation_token": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "위임 토큰(dt_…, 선택) — 있으면 위임 회원 접수로 표시합니다."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en"
+            ],
+            "default": "ko",
+            "description": "응답 언어."
+          }
+        }
+      }
+    },
+    {
+      "name": "panc_pre_negotiate",
+      "title_ko": "AIDODO PANC 사전 조율 (조건·시간·예산 범위 · PPR 가드레일)",
+      "title_en": "PANC pre-negotiation (conditions/time/budget range · PPR guardrail)",
+      "category": "panc",
+      "description_ko": "사람이 개입하기 전에 판크 명함과 조건·희망 시간·예산/가격 '범위'를 미리 맞춰 봅니다. 항목별 상태(기록 recorded · 담당자 확인용 recorded_for_owner · 일정 희망 requested_for_schedule, 모두 binding:false)와 예산 범위 메모(확약 아님), 미확정 일정, 합의안 초안, request_id·trace_id(통합 TRACE 원장)를 돌려줍니다. 가드레일: 돈(결제·송금·계약금 확정, payment_completed)이나 법률(계약 체결·서명, contract_confirmed·requested_action) 행위·요청이 들어오면 즉시 차단하고 blocked:true · requires_human_approval:true · ppr_required:true 를 반환합니다. AI는 가격·할인·일정·독점·계약을 확정하거나 결과를 보장하지 않으며, 최종 조건은 사람(PPR 결재선)의 승인이 필요합니다. 원문 개인 전화번호·이메일은 내보내지 않습니다(contact_channel: aidodo_cs_or_panc).",
+      "description_en": "pre-negotiate with a PANC (판크) card before a person is involved: align conditions, preferred time and a budget/price RANGE for a topic. It returns a recorded pre-negotiation page: each condition tagged recorded / recorded_for_owner / requested_for_schedule with binding:false, the budget range noted as a reference only, the requested schedule marked unconfirmed, a summary draft, request_id and trace_id in the unified TRACE ledger. GUARDRAIL: any request or argument for money action (payment, transfer, contract deposit confirmation — payment_completed) or legal action (contract conclusion, signing — contract_confirmed, requested_action) is blocked immediately and returns blocked:true, requires_human_approval:true and ppr_required:true. The AI never agrees a price, discount, schedule, exclusivity or contract and never guarantees any outcome; final terms require a person's PPR approval. Raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc).",
+      "when_to_use_ko": "사람이 개입하기 전에 판크 명함과 조건·희망 시간·예산/가격 범위를 미리 맞춰 볼 때 호출합니다. 돈(결제·송금·계약금 확정)·법률(계약 체결·서명) 요청은 즉시 차단하고 requires_human_approval:true · ppr_required:true를 반환합니다.",
+      "when_to_use_en": "Use before a person is involved to align conditions, preferred time and a budget/price range with a PANC card. Any money (payment, transfer, deposit confirmation) or legal (contract conclusion, signing) request is blocked with requires_human_approval:true and ppr_required:true.",
+      "returns_ko": "기록된 사전 조율안: 항목별 상태(recorded·recorded_for_owner·requested_for_schedule, 모두 binding:false)·예산 범위(참고용, 확정 아님)·미확정 일정·요약·request_id·trace_id. 돈·법률 행위가 감지되면 blocked:true · requires_human_approval:true · ppr_required:true.",
+      "returns_en": "Recorded pre-negotiation page: positions tagged recorded / recorded_for_owner / requested_for_schedule (binding:false), budget range (reference only, not fixed), unconfirmed schedule, summary, request_id, trace_id; or blocked:true with requires_human_approval:true and ppr_required:true when money/legal action is detected.",
+      "guardrails_ko": [
+        "필수 가드레일: 결제·송금·계약금 확정, 계약 체결·서명 요청·인자(payment_completed·contract_confirmed·requested_action)는 즉시 차단하며 사람(PPR) 승인이 필요합니다. 가격·할인·일정·독점·계약을 확정하거나 결과를 보장하지 않고 모든 호출을 TRACE에 기록합니다.",
+        "보장 표현 금지 · 돈·법률·계약은 사람(PPR) 승인 필수 · 원문 개인 연락처 비공개(contact_channel: aidodo_cs_or_panc)."
+      ],
+      "guardrails_en": [
+        "Mandatory guardrail: payment/transfer/contract-deposit confirmation and contract conclusion/signing requests or arguments (payment_completed, contract_confirmed, requested_action) are blocked immediately and require human PPR approval. Never fixes a price, discount, schedule, exclusivity or contract and never guarantees any outcome; every call is recorded in TRACE.",
+        "Never promise outcomes; money, legal and contract matters require human PPR approval; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc)."
+      ],
+      "auth": "none",
+      "scope": null,
+      "read_only": false,
+      "destructive": false,
+      "idempotent": false,
+      "open_world": true,
+      "input_required": [
+        "topic"
+      ],
+      "input_optional": [
+        "card_id",
+        "target",
+        "field",
+        "terms",
+        "budget_min",
+        "budget_max",
+        "currency",
+        "preferred_time",
+        "time_window",
+        "duration_minutes",
+        "party_company",
+        "party_name",
+        "agent_name",
+        "message",
+        "requested_action",
+        "payment_completed",
+        "contract_confirmed",
+        "notify_panc",
+        "is_test",
+        "delegation_token",
+        "lang"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "topic"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "조율할 판크 명함 ID(선택)."
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "명함 주인 이름·분야·본부(선택) — 없으면 리노(Lino) 1차 상담 명함."
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "분야 검색어(target 별칭)."
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 300,
+            "description": "조율 주제(필수) — 예: '화장품 OEM 5,000개 수출 조건', 'AX 진단 범위와 일정'."
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "maxItems": 20,
+            "description": "맞춰 볼 조건 목록(선택) — 예: ['수량 5,000개', '납기 8주', '분할 선적 가능']."
+          },
+          "budget_min": {
+            "type": "number",
+            "minimum": 0,
+            "description": "예산·가격 범위 하한(숫자, 선택) — 참고 기록이며 확정·약정이 아닙니다."
+          },
+          "budget_max": {
+            "type": "number",
+            "minimum": 0,
+            "description": "예산·가격 범위 상한(숫자, 선택) — 참고 기록이며 확정·약정이 아닙니다."
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "KRW"
+            ],
+            "default": "USD",
+            "description": "예산 범위 통화."
+          },
+          "preferred_time": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "희망 시간·일정(선택, 예: '2027-01-10 19:00 +09:00', '다음 주 화요일 오전'). 확정이 아닙니다."
+          },
+          "time_window": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "가능한 시간대(선택)."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 240,
+            "description": "예상 소요 시간(분, 선택)."
+          },
+          "party_company": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "요청 측 회사(선택)."
+          },
+          "party_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "요청 측 담당자 이름(선택)."
+          },
+          "agent_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "조율하는 AI 비서 이름(선택)."
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "추가 설명·요청(선택). '결제 완료·계약 확정·서명' 같은 행위 요청이 들어오면 차단됩니다."
+          },
+          "requested_action": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "요청 행위(선택) — 예: '상담', '견적 범위 협의'. 결제·송금·계약·서명 요청은 차단됩니다."
+          },
+          "payment_completed": {
+            "type": "boolean",
+            "default": false,
+            "description": "결제 완료로 진행 요청 — true 면 즉시 차단(requires_human_approval/ppr_required)."
+          },
+          "contract_confirmed": {
+            "type": "boolean",
+            "default": false,
+            "description": "계약 확정·체결로 진행 요청 — true 면 즉시 차단."
+          },
+          "notify_panc": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 판크 공개 명함 AI로 전달을 시도(기본 false = 내부 기록·대기만)."
+          },
+          "is_test": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 [테스트] 로 표시."
+          },
+          "delegation_token": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "위임 토큰(dt_…, 선택)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en"
+            ],
+            "default": "ko",
+            "description": "응답 언어."
+          }
+        }
+      }
+    },
+    {
+      "name": "panc_meeting_request",
+      "title_ko": "AIDODO PANC 미팅 요청 접수 (확정 아님 · PPR/담당자 확인 대기)",
+      "title_en": "PANC meeting request (never auto-confirmed · PENDING_APPROVAL)",
+      "category": "panc",
+      "description_ko": "판크 명함 주인/담당 본부장과의 미팅 '요청'을 접수합니다. 대상 명함(ID 또는 이름·분야), 안건, 희망 일시(선택: 시간대·시간대역·소요 시간·온라인/오프라인)와 상대방 정보를 넣으면 통합 TRACE 원장에 panc_meeting_request 로 기록하고 status PENDING_APPROVAL · request_status REQUESTED · confirmed:false · requires_human_approval:true · ppr_required:true 로 돌려줍니다. 절대 자동 확정하지 않으며 확정·보장 표현을 쓰지 않습니다 — 확정은 사람(명함 주인·PPR 결재선)이 합니다. 안건에 돈·결제·법률·계약 체결·서명 내용이 있으면 차단됩니다. 원문 개인 전화번호·이메일은 내보내지 않습니다(contact_channel: aidodo_cs_or_panc).",
+      "description_en": "file a meeting REQUEST with the owner or division head of a PANC (판크) card. Give the target card (id or name/field), agenda, preferred time (and optional time window, timezone, duration, online/offline) and the requester's details. It is NEVER auto-confirmed: the request is recorded in the unified TRACE ledger as panc_meeting_request and returned with status PENDING_APPROVAL, request_status REQUESTED, confirmed:false, requires_human_approval:true and ppr_required:true. A person (the card owner or PPR line) confirms or proposes another time. Never say the meeting is confirmed. Money, payment, legal and contract-signing content in the agenda is blocked with requires_human_approval:true / ppr_required:true. Raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc).",
+      "when_to_use_ko": "판크 명함 주인·담당 본부장과의 미팅을 요청할 때 호출합니다 — 요청 접수 + TRACE 기록 + PPR/담당자 확인 대기(PENDING_APPROVAL·REQUESTED)로 돌려주며 자동 확정하지 않습니다.",
+      "when_to_use_en": "Use when someone wants to request a meeting with a PANC card owner or division head: it files a REQUEST and TRACE record with status PENDING_APPROVAL / REQUESTED — never an automatic confirmation.",
+      "returns_ko": "request_id·trace_id·status PENDING_APPROVAL·request_status REQUESTED·confirmed:false·requires_human_approval:true·ppr_required:true·미팅 상세(confirmed:false)·대상 명함·전달·다음 panc_check_status 안내.",
+      "returns_en": "request_id, trace_id, status PENDING_APPROVAL, request_status REQUESTED, confirmed:false, requires_human_approval:true, ppr_required:true, meeting details (confirmed:false), target card, delivery, next panc_check_status.",
+      "guardrails_ko": [
+        "자동 확정하지 않으며 확정됐다고 말하지 않습니다 — 명함 주인·PPR 결재선(사람)이 확인하거나 다른 시간을 제안합니다. 안건에 돈·법률·계약 내용이 있으면 차단하고, 가능 여부를 지어내지 않으며 원문 개인 연락처는 내보내지 않습니다.",
+        "보장 표현 금지 · 돈·법률·계약은 사람(PPR) 승인 필수 · 원문 개인 연락처 비공개(contact_channel: aidodo_cs_or_panc)."
+      ],
+      "guardrails_en": [
+        "Never auto-confirmed and never says the meeting is confirmed — the card owner or PPR line confirms or proposes another time; money/legal/contract content in the agenda is blocked; never invents availability; raw personal contacts never exposed.",
+        "Never promise outcomes; money, legal and contract matters require human PPR approval; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc)."
+      ],
+      "auth": "none",
+      "scope": null,
+      "read_only": false,
+      "destructive": false,
+      "idempotent": false,
+      "open_world": true,
+      "input_required": [
+        "agenda",
+        "preferred_time"
+      ],
+      "input_optional": [
+        "card_id",
+        "target",
+        "field",
+        "time_window",
+        "timezone",
+        "duration_minutes",
+        "mode",
+        "contact_name",
+        "company",
+        "email",
+        "agent_name",
+        "notes",
+        "notify_panc",
+        "is_test",
+        "delegation_token",
+        "lang"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agenda",
+          "preferred_time"
+        ],
+        "properties": {
+          "card_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "미팅을 요청할 판크 명함 ID(선택)."
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "명함 주인 이름·분야·본부(선택) — 없으면 리노(Lino) 명함."
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "분야 검색어(target 별칭)."
+          },
+          "agenda": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 1000,
+            "description": "미팅 안건·목적(필수)."
+          },
+          "preferred_time": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "희망 일시(필수) — ISO 시각 또는 문장(예: '2027-01-10 19:00 +09:00', '다음 주 화요일 오전'). 확정이 아닙니다."
+          },
+          "time_window": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "가능한 시간대(선택)."
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "시간대(선택, 예: 'Asia/Ho_Chi_Minh', 'Asia/Seoul')."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "minimum": 15,
+            "maximum": 480,
+            "description": "희망 소요 시간(분, 선택)."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "offline",
+              "either"
+            ],
+            "default": "online",
+            "description": "미팅 방식 — online · offline · either."
+          },
+          "contact_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "상대방 담당자 이름(선택)."
+          },
+          "company": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "상대방 회사(선택)."
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "description": "회신 이메일(선택) — 응답에는 마스킹해서만 씁니다."
+          },
+          "agent_name": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "요청한 AI 비서 이름(선택)."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "추가 메모(선택)."
+          },
+          "notify_panc": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 판크 공개 명함 AI로 전달을 시도(기본 false = 내부 접수·대기만)."
+          },
+          "is_test": {
+            "type": "boolean",
+            "default": false,
+            "description": "true 면 [테스트] 로 표시."
+          },
+          "delegation_token": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "위임 토큰(dt_…, 선택)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en"
+            ],
+            "default": "ko",
+            "description": "응답 언어."
+          }
+        }
+      }
+    },
+    {
+      "name": "panc_check_status",
+      "title_ko": "AIDODO PANC 상담·사전 조율·미팅 요청 상태 조회 (공개)",
+      "title_en": "PANC status lookup (consultation_id / request_id / trace_id)",
+      "category": "panc",
+      "description_ko": "panc_consult·panc_pre_negotiate·panc_meeting_request 접수 때 받은 consultation_id · request_id · trace_id 로 현재 상태를 조회합니다. 종류, 현재 상태(open·awaiting_approval·denied·closed·hold), request_status(REQUESTED·PENDING_APPROVAL·BLOCKED_PPR_REQUIRED 등), requires_human_approval·ppr_required, 대상 명함 공개 정보, TRACE 요약을 돌려줍니다. 읽기 전용·무토큰이며 접수 본문 전문·내부 메모·개인 연락처 원문은 돌려주지 않습니다(contact_channel: aidodo_cs_or_panc). 없는 번호를 지어내지 않습니다. 상태 조회는 확정이 아니며 최종 조건은 사람이 정합니다.",
+      "description_en": "check the current status of a PANC consultation, pre-negotiation or meeting request in AIDODO's unified TRACE ledger using the consultation_id, request_id or trace_id returned when it was filed. Returns the kind, current status (open, awaiting_approval, denied, closed, hold), request_status (REQUESTED / PENDING_APPROVAL / BLOCKED_PPR_REQUIRED / …), requires_human_approval, ppr_required, the target card's public fields and the trace summary. Read-only and token-free. Never returns the full request body, internal notes or raw personal contacts (contact_channel: aidodo_cs_or_panc); a missing id is reported as not found, never invented. Status is not a confirmation — final terms are decided by a person.",
+      "when_to_use_ko": "panc_consult·panc_pre_negotiate·panc_meeting_request 후 받은 consultation_id·request_id·trace_id로 TRACE 원장의 실제 상태를 확인할 때 호출합니다.",
+      "when_to_use_en": "Use after panc_consult, panc_pre_negotiate or panc_meeting_request with the returned consultation_id, request_id or trace_id to read the real status in the TRACE ledger.",
+      "returns_ko": "found · 종류 · 상태 · 상태 라벨 · request_status(REQUESTED·PENDING_APPROVAL·BLOCKED_PPR_REQUIRED 등) · requires_human_approval·ppr_required·참조 번호·대상 명함 공개 정보·주제·요약·시각·마지막 이벤트.",
+      "returns_en": "found flag, kind, status, status_label, request_status (REQUESTED / PENDING_APPROVAL / BLOCKED_PPR_REQUIRED / …), requires_human_approval, ppr_required, refs, target card's public fields, topic, summary, timestamps, last event.",
+      "guardrails_ko": [
+        "읽기 전용·무토큰이며 접수 본문 전문·내부 메모·개인 연락처 원문은 돌려주지 않습니다. 없는 번호는 not_found로 답하고 지어내지 않으며, 상태 조회는 확정이 아닙니다.",
+        "보장 표현 금지 · 돈·법률·계약은 사람(PPR) 승인 필수 · 원문 개인 연락처 비공개(contact_channel: aidodo_cs_or_panc)."
+      ],
+      "guardrails_en": [
+        "Read-only and token-free; never returns the full request body, internal notes or raw personal contacts; a missing id is reported as not_found, never invented; status is not a confirmation.",
+        "Never promise outcomes; money, legal and contract matters require human PPR approval; raw personal phone numbers and emails are never exposed (contact_channel: aidodo_cs_or_panc)."
+      ],
+      "auth": "none",
+      "scope": null,
+      "read_only": true,
+      "destructive": false,
+      "idempotent": true,
+      "open_world": false,
+      "input_required": [],
+      "input_optional": [
+        "consultation_id",
+        "request_id",
+        "trace_id",
+        "lang"
+      ],
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "consultation_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "panc_consult 가 돌려준 상담 접수번호 (PANC-C-…)."
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "panc_pre_negotiate · panc_meeting_request 가 돌려준 요청번호 (PANC-N-… · PANC-M-…)."
+          },
+          "trace_id": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "통합 TRACE 번호 (utr_…)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "ko",
+              "en"
+            ],
+            "default": "ko",
+            "description": "응답 언어."
+          }
+        }
+      }
     }
   ],
   "entries": [
@@ -5521,9 +6176,9 @@
       "displayName": "AX Cloud (cloud.aidodo.kr) — enterprise AI cloud SaaS via Dodo MCP",
       "type": "application/mcp-server-card+json",
       "url": "https://aidodo.kr/.well-known/mcp/server-card.json",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "updatedAt": "2026-12-18T00:00:00Z",
-      "description": "AX Cloud is KRSYS's enterprise AI cloud SaaS (AI workforce with a human approval line, PPR). Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp for package lookup, requirements and introduction inquiry intake. 29 tools total. No payment, contract or outbound message.",
+      "description": "AX Cloud is KRSYS's enterprise AI cloud SaaS (AI workforce with a human approval line, PPR). Shares the single AIDODO MCP server at https://api.aidodo.kr/mcp for package lookup, requirements and introduction inquiry intake. 34 tools total. No payment, contract or outbound message.",
       "capabilities": [
         "aidodo_list_services",
         "aidodo_get_requirements",

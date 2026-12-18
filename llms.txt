@@ -124,7 +124,7 @@
 
 > AX Cloud는 표준 MCP 서버를 공개합니다. 고객사의 AI 비서가 4개 도입 패키지(Starter·Pro·Enterprise·4주 PoC)와 범위를 확인하고, 사람을 대신해 도입 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 접수는 `platform: "cloud"` 로 들어갑니다.
 
-- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.7.0 · 도구 29개)
+- MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
 - 도구:
   - `aidodo_get_requirements` (`target: "cloud"`) — 도입 문의에 필요한 항목(업무 1~2개·연동 시스템·승인 지점·부서/사용자/볼륨), 계약 단계 서류(사업자등록증·NDA·개인정보 처리 위탁 계약·보안 요구사항서), 체크리스트
@@ -181,11 +181,11 @@ AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의�
 
 ## AI · MCP 발견 파일
 
-- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.7.0 · 도구 29개)
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - MCP 발견 파일: https://cloud.aidodo.kr/.well-known/mcp.json
 - AI 카탈로그: https://aidodo.kr/ai-catalog.json
 - llms.txt: https://cloud.aidodo.kr/llms.txt · llms-full.txt: https://cloud.aidodo.kr/llms-full.txt
 - robots.txt: https://cloud.aidodo.kr/robots.txt · sitemap.xml: https://cloud.aidodo.kr/sitemap.xml
 - 개인정보처리방침: https://cloud.aidodo.kr/privacy.html · 이용약관: https://cloud.aidodo.kr/terms.html
 
-English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.7.0, 29 tools); site discovery file https://cloud.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://cloud.aidodo.kr/privacy.html; terms https://cloud.aidodo.kr/terms.html.
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://cloud.aidodo.kr/.well-known/mcp.json; shared AI catalog https://aidodo.kr/ai-catalog.json; privacy https://cloud.aidodo.kr/privacy.html; terms https://cloud.aidodo.kr/terms.html.
