@@ -3796,6 +3796,7 @@
         refreshLiveStats().catch(() => null),
       ]);
       renderOverviewBoard();
+      if (typeof renderLiveBar === "function") renderLiveBar();
     } finally {
       state.ovb.loading = false;
     }
@@ -10508,7 +10509,8 @@
     if (d.mined) dp.push("발굴 " + (d.mined > 0 ? "+" : "") + num(d.mined));
     if (d.stores) dp.push("매장 " + (d.stores > 0 ? "+" : "") + num(d.stores));
     if ($("#liveDelta")) $("#liveDelta").textContent = dp.length ? "직전 대비 " + dp.join(" · ") : "직전 대비 증감 없음";
-    const mined = s.mining || {}, stores = s.stores || {};
+    const dLive = (state.db && state.db.stats && state.db.stats.live) || {};
+    const mined = dLive.mined || s.mining || {}, stores = dLive.stores || s.stores || {};
     if ($("#liveTotals")) $("#liveTotals").textContent = "발굴 " + num(mined.total) + " (오늘 +" + num(mined.today) + ") · 매장 " + num(stores.total) + " (이메일 " + num(stores.email) + ")";
   }
   /** 다음 차례까지 남은 시간 — 20초 단위로 읽히게 짧게. */
