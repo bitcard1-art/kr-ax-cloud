@@ -8090,11 +8090,13 @@
     if ($("#dbOvertureTotal")) $("#dbOvertureTotal").textContent = cat.rows == null ? "—" : num(cat.rows);
     if ($("#dbOvertureSub")) {
       const sub = $("#dbOvertureSub");
+      const _ovCls = cat.classification && cat.classification.classes ? cat.classification.classes : null;
       sub.innerHTML = "전 세계 원천 " + (cat.release ? esc(cat.release) : "—") +
         (cat.partitions ? " · " + num(cat.partitions) + " 파티션" : "") +
+        (_ovCls ? "<br>소상공인 " + num(_ovCls.smb.rows) + " · 기업 " + num(_ovCls.b2b.rows) + " · 기관 " + num(_ovCls.public.rows) + " · 기타 " + num(_ovCls.other.rows) + "<br>이메일 " + num(_ovCls.smb.email + _ovCls.b2b.email) + " · SNS " + num(_ovCls.smb.social + _ovCls.b2b.social) + " · 웹만(캐리) " + num(_ovCls.smb.website_only + _ovCls.b2b.website_only) : "") +
         "<br>" + (cat.cities_loaded ? num(cat.cities_loaded) + "개 도시 적재 " + num(cat.loaded_global || mined.global) + "건 즉시 검색" : "적재분 " + num(mined.total) + "건 즉시 검색") +
         " · 미적재 도시는 S3 실시간(" + ((cat.live_search && cat.live_search.source) || "overture_s3_live") + ")";
-      sub.title = "Overture Maps " + (cat.release || "") + " places 원천 " + num(cat.rows) + "건(parquet footer 실측 · 16 파티션). Supabase 적재분(943개 도시 · mined_leads·kamf_place_scores)을 먼저 검색하고, 결과가 부족하거나 미적재 도시면 Overture S3 원천을 실시간(overture_s3_live · DuckDB)으로 조회한다. 카탈로그는 /v1/db/overture-catalog, 라이브 조회는 /v1/db/overture-live-search.";
+      sub.title = "Overture Maps " + (cat.release || "") + " places 원천 " + num(cat.rows) + "건(parquet footer 실측 · 16 파티션). 4대 분류: 소상공인 " + num(_ovCls ? _ovCls.smb.rows : 0) + " · 중소기업/B2B " + num(_ovCls ? _ovCls.b2b.rows : 0) + " · 공공·기관 " + num(_ovCls ? _ovCls.public.rows : 0) + " · 미분류 " + num(_ovCls ? _ovCls.other.rows : 0) + " (집계 /v1/db/overture-classification). Supabase 적재분(943개 도시 · mined_leads·kamf_place_scores)을 먼저 검색하고, 결과가 부족하거나 미적재 도시면 Overture S3 원천을 실시간(overture_s3_live · DuckDB)으로 조회한다. 카탈로그는 /v1/db/overture-catalog, 라이브 조회는 /v1/db/overture-live-search.";
     }
     if ($("#dbStoresTotal")) $("#dbStoresTotal").textContent = smbLive == null ? "—" : num(smbLive);
     if ($("#dbStoresSub")) {
