@@ -1,3 +1,19 @@
+## 2026-12-18 (3) — 🎯 영실이(영업 실행) → 📨 보내미 4단 파이프라인 · SNS 대기 큐 (커밋 `5ff8786` · API `fcdb18f`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | `🔗 캐리 → 영실이(영업실행) → 보내미(이메일·SNS) 연결 구축` — 캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행) → 보내미(발송·반송·수신거부) |
+| 4단 파이프라인 | `#outreach` 상단에 **4단 파이프라인 현황 카드** — ① 🌺 캐미(발굴 총수·오늘·이메일·SNS) ② 📬 캐리(영실이 인계 건수: carry_leads · kamf_carry) ③ 🎯 영실이(대기 초안·이메일/SNS·승인) ④ 📨 보내미(발송·오늘/상한·SNS 게시 준비·실패·제외). 1440 4열 · 1000px 이하 2열 · 560px 이하 1열 |
+| 채널 필터 | 큐 헤더의 셀렉트 → **칩**(`전체 채널` / `✉️ 이메일` / `💬 SNS`). 클릭 시 `GET /v1/platform/outreach/queue?channel=sns` |
+| SNS 대기 큐 | 새 패널 `💬 보내미 SNS 대기 큐` (`GET /v1/platform/outreach/sns-queue`) — 플랫폼 배지(LinkedIn·Instagram·Facebook·X·메신저)+색상 · SNS 링크 · 본문 미리보기(`<pre>`) · 글자 수/권장 길이(초과는 붉게) · 상태(대기→게시 준비→발송 완료) · **[게시 승인] · [원클릭 복사] · [미리보기] · [제외]** |
+| 안전선 | SNS 는 승인 전 `queued`(대기) → 게시 승인 `ready`(게시 준비) → 복사해 직접 게시 후 [게시 완료]. **자동 발송·자동 게시 없음** — `auto_send:false`, 웹훅 미설정 표시. 이메일은 기존 승인·발송 경로 그대로 |
+| API | `GET /v1/platform/outreach/sns-queue` · `POST /v1/platform/outreach/queue/:id/sns-webhook`(설정 시에만) · `/status` 에 `agent`(영실이) · `pipeline` · `carry_handoff` · `sns_queue` 추가 · `/generate` 캐리 소스 `carry_leads` · `kamf_carry` · 플랫폼별 SNS 초안(`buildSnsDraft(lead,{platform})`) |
+| 라이브 E2E | `POST /v1/platform/outreach/generate {limit:4, sources:["carry_leads"], channels:["email","sns"], ai:false}` → **초안 4건**(이메일 2: Recht 24/7 · Holly Australia, SNS 2: LinkedIn Recht 24/7 · Instagram Erazero) 모두 `queued` 확인 → SNS 1건 게시 승인 → `ready`(발송 0) 확인 → **테스트 4행 삭제 · carry_leads 커서 0 복원**(큐 39 이메일 queued 로 원복). 외부 메일·SNS 발신 0건 |
+| 라이브 설정 | `outreach_config` — `channels:["email","sns"]`, `sources:["kr_companies","global_sme","mined_leads","carry_leads","kamf_carry"]` 로 갱신(승인 후 발송 모드 유지) |
+| 검증 | 로컬 목 QA · 라이브 QA(`qa_outreach_youngsil.py` 1440×900 · 390×844): **가로 넘침 0px** · 콘솔 에러 0 · 페이지 에러 0 · 칩 클릭 `queue?channel=sns` 요청 · SNS 미리보기 모달(복사 버튼) 열림 · SNS 카드 2건(Instagram 대기 · LinkedIn 게시 준비) 표시. 단위 테스트 `test/outreach.test.js` 66건 통과(신규 8건) |
+| 스크린샷 | `downloads/outreach-youngsil-1440.png` · `-390.png` · `downloads/outreach-youngsil-sns-1440.png` · `-390.png` · `downloads/outreach-youngsil-sns-filter-1440.png` · `-390.png` |
+| 남은 일 | Supabase SQL Editor 에서 `work/b2b-aidodo-api/schema_outreach_carry.sql` 1회 실행 권장 — 캐리 인계 jsonb 필터(mined_leads 270만 · kamf_place_scores 516만 행)가 8초 statement timeout 에 걸리지 않게 하는 부분 인덱스. 미적용 상태에서도 재시도로 동작(라이브 E2E 성공) |
+
 ## 2026-12-18 (1) — 👤 `/account/` "내 활동 한눈에" 5대 대시보드 (커밋 `bfe10b2` · `ed454ed`)
 
 | 항목 | 내용 |
