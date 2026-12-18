@@ -1,3 +1,17 @@
+## 2026-12-18 (4) — 📊 일자별 데이터 채굴·보강 통계 API·화면 (API `c014d72` · `120e6c9` · 커밋 `36e178a`)
+
+| 항목 | 내용 |
+|---|---|
+| 요청 | "Data채굴 현황을 일자별 통계를 만들어줘. 업데이트가 되는건지 모르겠다" — 8초 타임아웃(HTTP 500) 없이 바로 보이는 일자별 통계 |
+| API | `GET /v1/admin/mining/daily-stats?days=14` (관리자 가드: X-Admin-Key · 관리자 SSO) · 응답 0.2~0.5초 · rows 최신순 |
+| 데이터 | 날짜(KST)별 **신규 매장**(`kamf_place_scores`) · **신규 B2B 기업**(`mined_leads`, 이메일·SNS 보유 포함) · **캐리 이메일/SNS 보강**(시도 포함) · **누적**(매장 / B2B) |
+| 소스 | ① DB 표 `mining_daily_stats`(`schema_mining_daily_stats.sql` 적용 시 `mode:'db'`) → ② Storage 스냅샷(`suite-state/mining-daily-stats/v1/snapshot.json`) → ③ 번들 시드(`data/mining-daily-stats-seed.json`) + **오늘 라이브 오버레이**(직전 시각 이후 델타 count · 90초 주기 · `live.json` 영속) |
+| 화면 | `#view-mining` 상단 「📊 일자별 데이터 채굴·보강 현황」 — 요약 카드 6개(오늘 신규 매장·B2B 기업·이메일 보강·SNS 보강 · 누적 매장·B2B) · 14일 표(오늘 행 초록 강조·`오늘` 배지 · 새로고침 `?refresh=1` 후 3.5초 재조회) · 1440 6열 / 390 `stack-sm` 카드형 |
+| 12-18 실측 | 오늘 신규 매장 **1,440,730** · 신규 B2B **406,124** · 이메일 보유 73,276 · SNS 보유 342,978 · 캐리 이메일 782 / SNS 761(시도 4,755) · 누적 매장 **5,158,111** · B2B **2,733,543** · 최근 7일 활동 5일 |
+| 검증 | 로컬 QA(`qa_admin_daily_mining.py` 1440·390 · fixture) · 라이브(`verify_admin_daily_mining_live.py` 1440·390): daily-stats 200 응답 366~538ms · **가로 넘침 0px** · 콘솔/페이지 에러 0 · 실패 요청 0 · 새로고침 `?refresh=1` → 재조회 확인 · 12-18 실데이터 |
+| 스크린샷 | `downloads/admin-daily-mining-1440.png` · `downloads/admin-daily-mining-390.png` (+ `-panel.png` 크롭) |
+| 남은 일 | ① Supabase SQL Editor 에서 `work/b2b-aidodo-api/schema_mining_daily_stats.sql` 1회 실행 권장 — 부분 인덱스(email/sns/verified/carry_at) + `fetched_at` 인덱스 + `mining_daily_stats` 표 + `mining_daily_stats_refresh()` RPC → API 가 `mode:'db'` 로 전환해 완전 자동 DB 집계(이메일·SNS·캐리 포함). ② 적용 전까지는 `scheduled-actions/📊-일자별-데이터-채굴-보강-스냅샷-갱신` 30분 주기 등록 권장(캐리 결과·당일 이메일/SNS 보유를 스냅샷에 반영 — 등록은 main agent). |
+
 ## 2026-12-18 (3) — 🎯 영실이(영업 실행) → 📨 보내미 4단 파이프라인 · SNS 대기 큐 (커밋 `5ff8786` · API `fcdb18f` · `726397d`)
 
 | 항목 | 내용 |
