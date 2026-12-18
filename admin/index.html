@@ -530,6 +530,54 @@
     .geo-grid{grid-template-columns:1fr}
   }
 
+  /* ── 🗺️ AIDODO 전체 상황판 — 4대 축 요약 ─────────────── */
+  .ovb{margin-bottom:18px}
+  .ovb-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 10px}
+  .ovb-head h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+  .ovb-head .tiny{margin-left:auto}
+  .ovb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ovb-card{display:flex;flex-direction:column;min-width:0;padding:13px 15px 14px;border:1px solid var(--line);border-radius:14px;
+    background:#fff;box-shadow:var(--shadow);border-top:3px solid var(--accent)}
+  .ovb-card.a2{border-top-color:#0f8a5f}
+  .ovb-card.a3{border-top-color:#b4530a}
+  .ovb-card.a4{border-top-color:#5b3fb0}
+  .ovb-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  .ovb-no{flex:none;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:12.5px;font-weight:800;
+    background:var(--accent-soft);color:#1e4ba8}
+  .ovb-card.a2 .ovb-no{background:var(--ok-soft);color:#0a6a48}
+  .ovb-card.a3 .ovb-no{background:var(--warn-soft);color:#8a3f08}
+  .ovb-card.a4 .ovb-no{background:var(--violet-soft);color:#4b2f9e}
+  .ovb-title{min-width:0;line-height:1.25}
+  .ovb-title b{display:block;font-size:14.5px;letter-spacing:-.01em;color:#14203a;overflow-wrap:anywhere}
+  .ovb-title small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#7a88a0;text-transform:uppercase}
+  .ovb-chip{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+    background:#eef2f9;color:#41506b;white-space:nowrap}
+  .ovb-card.a2 .ovb-chip{background:#e9f7f1;color:#0a6a48}
+  .ovb-card.a3 .ovb-chip{background:#fdf1e3;color:#8a3f08}
+  .ovb-card.a4 .ovb-chip{background:#f1e9ff;color:#4b2f9e}
+  .ovb-metrics{display:grid;gap:8px;margin-top:11px}
+  .ovb-metrics.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ovb-metrics.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ovb-m{min-width:0;padding:8px 10px;border:1px solid var(--line-2);border-radius:10px;background:#f8fafd}
+  .ovb-m .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ovb-m .v{font-size:19px;font-weight:750;letter-spacing:-.02em;margin-top:1px;line-height:1.25;font-variant-numeric:tabular-nums;color:#14203a;overflow-wrap:anywhere}
+  .ovb-metrics.c4 .v{font-size:17px}
+  .ovb-m .s{font-size:10.8px;color:#6b7a94;line-height:1.42;margin-top:1px;overflow-wrap:anywhere}
+  .ovb-m .s.warn{color:var(--warn);font-weight:700}
+  .ovb-card-foot{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:12px}
+  .ovb-card-foot .btn{text-decoration:none}
+  @media (max-width:1180px){ .ovb-metrics.c4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:900px){ .ovb-grid{grid-template-columns:1fr} }
+  @media (max-width:640px){
+    .ovb-card{padding:12px 12px 13px}
+    .ovb-metrics.c3,.ovb-metrics.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .ovb-metrics.c3 .ovb-m:last-child:nth-child(odd){grid-column:1/-1}
+    .ovb-m{padding:8px 9px}
+    .ovb-m .k{white-space:normal}
+    .ovb-m .v,.ovb-metrics.c4 .v{font-size:18px}
+    .ovb-chip{font-size:10px}
+  }
+
   /* ── 📊 통합 DB 활용 ────────────────────────────── */
   .db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:1180px){.db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1200,8 +1248,8 @@
         <span class="pill live">● LIVE</span>
         <span class="pill" id="topWho" hidden></span>
         <span class="top-api" id="topApi">—</span>
-        <label class="lang-dd" id="adminLangWrap" hidden title="화면 언어 / Language (TRACE · GEO · CS)">
-          <select id="adminLang" class="lang-select" aria-label="TRACE GEO 화면 언어">
+        <label class="lang-dd" id="adminLangWrap" hidden title="화면 언어 / Language (전체 상황판 · TRACE · GEO · CS)">
+          <select id="adminLang" class="lang-select" aria-label="관리자 화면 언어 (전체 상황판 · TRACE · GEO · CS)">
             <option value="ko">KO · 한국어</option>
             <option value="en">EN · English</option>
           </select>
@@ -1328,22 +1376,80 @@
           </div>
         </div>
 
-        <!-- 🌏 해외 매장 수집 DB 실시간 — 캐미-매장 1~5 (GET /v1/admin/kamf-collect/status) -->
-        <div class="panel" id="ovKfPanel">
-          <div class="panel-head">
-            <h3>🌏 해외 매장 수집 DB <span class="mg-worker-badge" id="ovKfBadge">—</span></h3>
-            <div class="spacer"></div>
-            <span class="tiny muted" id="ovKfMeta">—</span>
-            <button class="link-btn" data-view="mining" type="button">발굴 화면 →</button>
+        <!-- 🗺️ AIDODO 전체 상황판 — 4대 축 요약 (통합 DB 자산 · 발굴·보강·발송 · CS 안내 데스크 · 영업·PPR·도도 오피스) -->
+        <div class="ovb" id="ovBoard" aria-label="AIDODO 전체 상황판">
+          <div class="ovb-head">
+            <h3 data-ov="boardTitle">🗺️ AIDODO 전체 상황판</h3>
+            <span class="tiny muted" id="ovbMeta">—</span>
           </div>
-          <div class="panel-body">
-            <div class="stats mg-stats" style="margin-bottom:10px">
-              <div class="stat blue"><div class="k">수집 매장 총 적재</div><div class="v" id="ovKfTotal">—</div><div class="s" id="ovKfTotalSub">Overture + Google Places</div></div>
-              <div class="stat"><div class="k">Overture</div><div class="v" id="ovKfOverture">—</div><div class="s">무료 Places</div></div>
-              <div class="stat"><div class="k">Google Places</div><div class="v" id="ovKfGoogle">—</div><div class="s">실시간 검색 수집</div></div>
-              <div class="stat green"><div class="k">이메일 · SNS</div><div class="v" id="ovKfContact">—</div><div class="s" id="ovKfContactSub">이메일 / SNS</div></div>
-            </div>
-            <div class="mg-workers" id="ovKfWorkers"></div>
+          <div class="ovb-grid">
+            <!-- ① 통합 DB 자산 -->
+            <section class="ovb-card a1" data-axis="db">
+              <div class="ovb-card-head">
+                <span class="ovb-no" aria-hidden="true">①</span>
+                <div class="ovb-title"><b data-ov="a1Title">통합 DB 자산</b><small>DB Assets</small></div>
+                <span class="ovb-chip" id="ovbDbChip">—</span>
+              </div>
+              <div class="ovb-metrics c3">
+                <div class="ovb-m"><div class="k" data-ov="a1Stores">전체 매장</div><div class="v" id="ovbDbStores">—</div><div class="s" id="ovbDbStoresSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a1Leads">B2B 리드</div><div class="v" id="ovbDbLeads">—</div><div class="s" id="ovbDbLeadsSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a1Today">오늘 신규</div><div class="v" id="ovbDbToday">—</div><div class="s" id="ovbDbTodaySub">—</div></div>
+              </div>
+              <div class="ovb-card-foot">
+                <button class="btn btn-ghost btn-sm" data-view="db" type="button" data-ov="a1Btn">통합 DB 보기</button>
+              </div>
+            </section>
+            <!-- ② 발굴 · 보강 · 발송 (캐미 · 캐리 · 영실이 · 보내미) -->
+            <section class="ovb-card a2" data-axis="pipeline">
+              <div class="ovb-card-head">
+                <span class="ovb-no" aria-hidden="true">②</span>
+                <div class="ovb-title"><b data-ov="a2Title">발굴 · 보강 · 발송</b><small>CAMI · CARRY · YOUNGSIL · BONAEMI</small></div>
+                <span class="ovb-chip" id="ovbPipeChip">—</span>
+              </div>
+              <div class="ovb-metrics c4">
+                <div class="ovb-m"><div class="k" data-ov="a2Store">캐미-매장</div><div class="v" id="ovbCamiStore">—</div><div class="s" id="ovbCamiStoreSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Region">캐미-권역</div><div class="v" id="ovbCamiRegion">—</div><div class="s" id="ovbCamiRegionSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Carry">캐리 누적</div><div class="v" id="ovbCarry">—</div><div class="s" id="ovbCarrySub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Send">영실이·보내미</div><div class="v" id="ovbSend">—</div><div class="s" id="ovbSendSub">—</div></div>
+              </div>
+              <div class="ovb-card-foot">
+                <button class="btn btn-ghost btn-sm" data-view="mining" type="button" data-ov="a2BtnMining">데이터 발굴 보기</button>
+                <button class="btn btn-ghost btn-sm" data-view="outreach" type="button" data-ov="a2BtnOutreach">영실이·보내미</button>
+              </div>
+            </section>
+            <!-- ③ 고객센터(CS) 안내 데스크 -->
+            <section class="ovb-card a3" data-axis="cs">
+              <div class="ovb-card-head">
+                <span class="ovb-no" aria-hidden="true">③</span>
+                <div class="ovb-title"><b data-ov="a3Title">고객센터(CS) 안내 데스크</b><small>CS Help Desk</small></div>
+                <span class="ovb-chip" id="ovbCsChip">—</span>
+              </div>
+              <div class="ovb-metrics c3">
+                <div class="ovb-m"><div class="k" data-ov="a3Total">전체 접수</div><div class="v" id="ovbCsTotal">—</div><div class="s" id="ovbCsTotalSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a3Auto">AI 1차 처리율</div><div class="v" id="ovbCsAuto">—</div><div class="s" id="ovbCsAutoSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a3Pending">대표 최종 승인 대기</div><div class="v" id="ovbCsPending">—</div><div class="s" id="ovbCsPendingSub">—</div></div>
+              </div>
+              <div class="ovb-card-foot">
+                <button class="btn btn-ghost btn-sm" data-view="cs" type="button" data-ov="a3Btn">CS·예외승인 보기</button>
+              </div>
+            </section>
+            <!-- ④ 영업 · PPR · 도도 오피스 -->
+            <section class="ovb-card a4" data-axis="office">
+              <div class="ovb-card-head">
+                <span class="ovb-no" aria-hidden="true">④</span>
+                <div class="ovb-title"><b data-ov="a4Title">영업 · PPR · 도도 오피스</b><small>Sales · PPR · DODO Office</small></div>
+                <span class="ovb-chip" id="ovbTenantChip">—</span>
+              </div>
+              <div class="ovb-metrics c3">
+                <div class="ovb-m"><div class="k" data-ov="a4Tenants">고객사 수</div><div class="v" id="ovbTenants">—</div><div class="s" id="ovbTenantsSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a4Awaiting">전사 승인 대기</div><div class="v" id="ovbAwaiting">—</div><div class="s" id="ovbAwaitingSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a4Exec">실행 완료 / 차단</div><div class="v" id="ovbExec">—</div><div class="s" id="ovbExecSub">—</div></div>
+              </div>
+              <div class="ovb-card-foot">
+                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener noreferrer" data-ov="a4BtnOffice">도도 오피스 ↗</a>
+                <a class="btn btn-ghost btn-sm" href="/sales/" target="_blank" rel="noopener noreferrer" data-ov="a4BtnSales">영업 콘솔 ↗</a>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -2689,6 +2795,7 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
+    ovb: { loading: false, outreach: null },
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null },
     memberOptions: null,
     busy: false,
@@ -3048,6 +3155,7 @@
       alertBox("일부 섹션을 읽지 못했습니다: " + d.warnings.map((w) => w.section + " (" + w.error + ")").join(", "), "warn");
     }
     loadKamfCollect().catch(() => {});
+    loadOverviewBoard().catch(() => {});
   }
 
   async function loadInquiries() {
@@ -3592,6 +3700,201 @@
         '<div class="bar-n">' + num(x.count) + "</div>" +
         '<div class="bar-track"><div class="bar-fill' + (field === "source" ? " src" : "") + '" style="width:' + pct + '%"></div></div></div>';
     }).join("") + "</div>";
+  }
+
+  // ── 🗺️ AIDODO 전체 상황판 — 4대 축 요약 (기존 API 조합) ─────────────
+  const OV_L = {
+    ko: {
+      boardTitle: "🗺️ AIDODO 전체 상황판",
+      boardMeta: "갱신 {t} · 통합 DB · 발굴·보강·발송 · CS · 영업 한눈에",
+      a1Title: "통합 DB 자산", a1Stores: "전체 매장", a1Leads: "B2B 리드", a1Today: "오늘 신규", a1Btn: "통합 DB 보기",
+      a1Chip: "정적+실시간 · 중복 없음",
+      a1StoresSub: "{short} · Overture {ov}",
+      a1LeadsSub: "{short} · 이메일 {email}",
+      a1TodaySub: "매장 · B2B +{leads}",
+      a2Title: "발굴 · 보강 · 발송", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
+      a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미",
+      a2Chip: "24시 파이프라인",
+      a2StoreSub: "가동 · 대기 {idle}",
+      a2RegionSub: "가동 · 대기 {idle}",
+      a2CarrySub: "이메일 / SNS 누적 보강",
+      a2SendSub: "대기/발송 · 오늘 {sent}/{cap}",
+      a3Title: "고객센터(CS) 안내 데스크", a3Total: "전체 접수", a3Auto: "AI 1차 처리율", a3Pending: "대표 최종 승인 대기", a3Btn: "CS·예외승인 보기",
+      a3Chip: "원장 연결", a3ChipOff: "집계 불가",
+      a3TotalSub: "최근 {days}일 · 오늘 {today}",
+      a3AutoSub: "자동 해결 {n}건",
+      a3PendingSub: "승인 {a} · 완료 {d}",
+      a4Title: "영업 · PPR · 도도 오피스", a4Tenants: "고객사 수", a4Awaiting: "전사 승인 대기", a4Exec: "실행 완료 / 차단",
+      a4BtnOffice: "도도 오피스 ↗", a4BtnSales: "영업 콘솔 ↗",
+      a4Chip: "고객사 워크스페이스",
+      a4TenantsSub: "운영 {a} · 중지 {p} · 해지 {c}",
+      a4AwaitingSub: "고객사 전사 합계",
+      a4ExecSub: "실행 {e}건 · 차단 {r}건",
+    },
+    en: {
+      boardTitle: "🗺️ AIDODO Situation Board",
+      boardMeta: "Updated {t} · DB · mining·enrich·outreach · CS · sales",
+      a1Title: "Integrated DB assets", a1Stores: "Total stores", a1Leads: "B2B leads", a1Today: "New today", a1Btn: "Open DB",
+      a1Chip: "static + live · deduped",
+      a1StoresSub: "{short} · Overture {ov}",
+      a1LeadsSub: "{short} · {email} emails",
+      a1TodaySub: "stores · B2B +{leads}",
+      a2Title: "Mining · Enrich · Outreach", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
+      a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi",
+      a2Chip: "24h pipeline",
+      a2StoreSub: "active · idle {idle}",
+      a2RegionSub: "active · idle {idle}",
+      a2CarrySub: "email / SNS contacts enriched",
+      a2SendSub: "queued/sent · today {sent}/{cap}",
+      a3Title: "CS help desk", a3Total: "All tickets", a3Auto: "AI first-pass rate", a3Pending: "Awaiting final approval", a3Btn: "Open CS · exceptions",
+      a3Chip: "ledger connected", a3ChipOff: "unavailable",
+      a3TotalSub: "last {days}d · today {today}",
+      a3AutoSub: "{n} auto-resolved",
+      a3PendingSub: "approved {a} · done {d}",
+      a4Title: "Sales · PPR · DODO Office", a4Tenants: "Tenants", a4Awaiting: "Pending approvals", a4Exec: "Executed / blocked",
+      a4BtnOffice: "DODO Office ↗", a4BtnSales: "Sales console ↗",
+      a4Chip: "tenant workspace",
+      a4TenantsSub: "active {a} · paused {p} · churned {c}",
+      a4AwaitingSub: "all tenants",
+      a4ExecSub: "executed {e} · blocked {r}",
+    },
+  };
+  function ovl(key, vars) {
+    const dict = OV_L[state.geo.lang] || OV_L.ko;
+    let s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (OV_L.ko[key] || key);
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? "—" : String(vars[k])));
+    return s;
+  }
+  function ovShort(v) {
+    const n = Number(v);
+    if (v === null || v === undefined || v === "" || !Number.isFinite(n)) return "—";
+    if (state.geo.lang === "en") {
+      if (n >= 1e9) return (Math.floor(n / 1e6) / 1000).toFixed(2) + "B+";
+      if (n >= 1e6) return (Math.floor(n / 1e4) / 100).toFixed(2) + "M+";
+      if (n >= 1e3) return Math.floor(n / 1e3).toLocaleString("en-US") + "K+";
+      return num(n);
+    }
+    if (n >= 1e8) return (n / 1e8).toFixed(1) + "억+";
+    if (n >= 1e4) return Math.floor(n / 1e4).toLocaleString("ko-KR") + "만+";
+    return num(n);
+  }
+  function ovSet(id, text, warn) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    if (warn !== undefined && el.classList) el.classList.toggle("warn", Boolean(warn));
+  }
+  async function loadOverviewBoard() {
+    if (!$("#ovBoard") || state.ovb.loading) return;
+    state.ovb.loading = true;
+    try {
+      await Promise.all([
+        dbLoadStats().catch(() => null),
+        loadCs().catch(() => null),
+        loadMiningDaily().catch(() => null),
+        api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
+        refreshLiveStats().catch(() => null),
+      ]);
+      renderOverviewBoard();
+    } finally {
+      state.ovb.loading = false;
+    }
+  }
+  function renderOverviewBoard() {
+    if (!$("#ovBoard")) return;
+    $$("#ovBoard [data-ov]").forEach((el) => { el.textContent = ovl(el.getAttribute("data-ov")); });
+    ovSet("ovbMeta", ovl("boardMeta", { t: liveClockText(new Date()) }));
+
+    // ① 통합 DB 자산 — /v1/db/stats (live) + /v1/admin/mining/daily-stats?days=14 (오늘 신규)
+    const dst = state.db.stats || {};
+    const dLive = dst.live || {};
+    const dStores = dLive.stores || {};
+    const dMined = dLive.mined || {};
+    const daily = (state.mining.daily && state.mining.daily.summary) || {};
+    const todayRow = daily.today_row || {};
+    const hasStores = dStores.total !== null && dStores.total !== undefined;
+    const hasMined = dMined.total !== null && dMined.total !== undefined;
+    ovSet("ovbDbChip", ovl("a1Chip"));
+    ovSet("ovbDbStores", hasStores ? num(dStores.total) : "—");
+    ovSet("ovbDbStoresSub", hasStores ? ovl("a1StoresSub", { short: ovShort(dStores.total), ov: num(dStores.overture) }) : "—");
+    ovSet("ovbDbLeads", hasMined ? num(dMined.total) : "—");
+    ovSet("ovbDbLeadsSub", hasMined ? ovl("a1LeadsSub", { short: ovShort(dMined.total), email: num(dMined.with_email) }) : "—");
+    const newStores = todayRow.new_stores;
+    const newLeads = todayRow.new_leads !== undefined && todayRow.new_leads !== null ? todayRow.new_leads : dMined.today;
+    ovSet("ovbDbToday", newStores === undefined || newStores === null ? "—" : "+" + num(newStores));
+    ovSet("ovbDbTodaySub", newLeads === undefined || newLeads === null ? "—" : ovl("a1TodaySub", { leads: num(newLeads) }));
+
+    // ② 발굴 · 보강 · 발송 — /v1/public/stats agents + daily-stats 캐리 누적 + /v1/platform/outreach/status
+    const pubAgents = (state.live.stats && state.live.stats.agents) || {};
+    const aStore = pubAgents.store || null;
+    const aRegion = pubAgents.region || null;
+    ovSet("ovbPipeChip", ovl("a2Chip"));
+    if (aStore) {
+      ovSet("ovbCamiStore", (aStore.active || 0) + "/" + (aStore.total != null ? aStore.total : "—"));
+      const idle = aStore.idle != null ? aStore.idle : Math.max(0, (aStore.total || 0) - (aStore.active || 0));
+      ovSet("ovbCamiStoreSub", ovl("a2StoreSub", { idle }));
+      const stEl = document.getElementById("ovbCamiStoreSub");
+      if (stEl) stEl.title = aStore.cycling ? (state.geo.lang === "en" ? "24h free enrichment cycle" : "무료 보강 24시 순환 중") : "";
+    } else {
+      ovSet("ovbCamiStore", "—"); ovSet("ovbCamiStoreSub", "—");
+    }
+    if (aRegion) {
+      ovSet("ovbCamiRegion", (aRegion.active || 0) + "/" + (aRegion.total != null ? aRegion.total : "—"));
+      const idle = aRegion.idle != null ? aRegion.idle : Math.max(0, (aRegion.total || 0) - (aRegion.active || 0));
+      ovSet("ovbCamiRegionSub", ovl("a2RegionSub", { idle }));
+    } else {
+      ovSet("ovbCamiRegion", "—"); ovSet("ovbCamiRegionSub", "—");
+    }
+    const carry = daily.all_time_carry || {};
+    const carryHas = carry.email !== undefined || carry.sns !== undefined;
+    ovSet("ovbCarry", carryHas ? num(carry.email || 0) + " / " + num(carry.sns || 0) : "—");
+    ovSet("ovbCarrySub", carryHas ? ovl("a2CarrySub") : "—");
+    const ou = state.ovb.outreach || {};
+    const ouCnt = (ou.counts && ou.counts.by_status) || {};
+    const ouToday = ou.today || {};
+    if (ou && ou.counts) {
+      ovSet("ovbSend", num(ouCnt.queued || 0) + " / " + num(ouCnt.sent || 0));
+      ovSet("ovbSendSub", ovl("a2SendSub", { sent: num(ouToday.sent || 0), cap: num(ouToday.cap || 0) }));
+    } else {
+      ovSet("ovbSend", "—"); ovSet("ovbSendSub", "—");
+    }
+
+    // ③ 고객센터(CS) — /v1/admin/cs/summary?days=30
+    const csd = state.cs.data || {};
+    const c = csd.cs || {};
+    const csOk = c.state === "ok";
+    const bySt = c.by_status || {};
+    ovSet("ovbCsChip", csOk ? ovl("a3Chip") : ovl("a3ChipOff"));
+    if (csOk) {
+      const pend = Number(bySt.needs_owner_approval || 0);
+      ovSet("ovbCsTotal", num(c.total));
+      ovSet("ovbCsTotalSub", ovl("a3TotalSub", { days: csd.window_days || 30, today: num(c.today) }));
+      ovSet("ovbCsAuto", c.auto_resolved_rate_pct === null || c.auto_resolved_rate_pct === undefined ? "—" : c.auto_resolved_rate_pct + "%");
+      ovSet("ovbCsAutoSub", ovl("a3AutoSub", { n: num(bySt.auto_resolved || 0) }));
+      ovSet("ovbCsPending", num(pend), pend > 0);
+      ovSet("ovbCsPendingSub", ovl("a3PendingSub", { a: num(bySt.approved || 0), d: num(bySt.done || 0) }));
+    } else {
+      ["ovbCsTotal", "ovbCsAuto", "ovbCsPending", "ovbCsTotalSub", "ovbCsAutoSub", "ovbCsPendingSub"].forEach((id) => ovSet(id, "—", false));
+    }
+
+    // ④ 영업 · PPR · 도도 오피스 — /v1/platform/overview (고객사 · 승인 대기 · 실행/차단)
+    const ov = state.overview || {};
+    const tenants = ov.tenants || {};
+    const items = tenants.items || [];
+    const sumK = (k) => items.reduce((a, t) => a + (Number(t.counts && t.counts[k]) || 0), 0);
+    const tBy = tenants.by_status || {};
+    ovSet("ovbTenantChip", ovl("a4Chip"));
+    if (tenants.count !== undefined && tenants.count !== null) {
+      ovSet("ovbTenants", num(tenants.count));
+      ovSet("ovbTenantsSub", ovl("a4TenantsSub", { a: tBy.active || 0, p: tBy.paused || 0, c: tBy.churned || 0 }));
+      const awaiting = sumK("awaiting_approval"), executed = sumK("executed"), rejected = sumK("rejected");
+      ovSet("ovbAwaiting", num(awaiting), awaiting > 0);
+      ovSet("ovbAwaitingSub", ovl("a4AwaitingSub"));
+      ovSet("ovbExec", num(executed) + " / " + num(rejected));
+      ovSet("ovbExecSub", ovl("a4ExecSub", { e: num(executed), r: num(rejected) }));
+    } else {
+      ["ovbTenants", "ovbAwaiting", "ovbExec", "ovbTenantsSub", "ovbAwaitingSub", "ovbExecSub"].forEach((id) => ovSet(id, "—", false));
+    }
   }
 
   // ── 2. 문의 ─────────────────────────────────────
@@ -8795,7 +9098,7 @@
   const KF_STATUS_LABEL = { idle: "대기", collecting: "수집 중", enriching: "보강 중", done: "완료", error: "오류" };
   function kfNum(v) { return (v === null || v === undefined || v === "") ? "—" : num(v); }
   async function loadKamfCollect() {
-    if (!$("#kfPanel") && !$("#ovKfPanel")) return;
+    if (!$("#kfPanel")) return;
     if (state.kf.loading) return;
     state.kf.loading = true;
     try {
@@ -8855,23 +9158,6 @@
             '<div class="mg-w-sub">' + esc(sub) + '</div></div>';
         }).join("") : '<div class="empty"><b>수집 워커 상태를 읽지 못했습니다</b>관리자 키 또는 SSO 세션을 확인하세요.</div>';
       }
-    }
-    if ($("#ovKfPanel")) {
-      if ($("#ovKfBadge")) $("#ovKfBadge").textContent = badgeTxt;
-      if ($("#ovKfMeta")) $("#ovKfMeta").textContent = "갱신 " + updated;
-      if ($("#ovKfTotal")) $("#ovKfTotal").textContent = kfNum(st.count);
-      if ($("#ovKfTotalSub")) $("#ovKfTotalSub").textContent = "Overture " + kfNum(st.overture) + " + Google " + kfNum(st.google_places);
-      if ($("#ovKfOverture")) $("#ovKfOverture").textContent = kfNum(st.overture);
-      if ($("#ovKfGoogle")) $("#ovKfGoogle").textContent = kfNum(st.google_places);
-      if ($("#ovKfContact")) $("#ovKfContact").textContent = kfNum(st.email) + " / " + kfNum(st.sns);
-      if ($("#ovKfContactSub")) $("#ovKfContactSub").textContent = "이메일 " + kfNum(st.email) + " · SNS " + kfNum(st.sns);
-      const wb = $("#ovKfWorkers");
-      if (wb) wb.innerHTML = workers.length ? workers.map((w) => {
-        const cls = (w.status === "collecting" || w.status === "enriching") ? "run" : (w.status === "error" ? "err" : "");
-        return '<div class="mg-w ' + cls + '"><div class="mg-w-top"><span>' + esc(w.id || "캐미-매장") + '</span>' +
-          '<span class="mg-w-state">' + esc(KF_STATUS_LABEL[w.status] || w.status || "—") + '</span></div>' +
-          '<div class="mg-w-target">' + esc(w.region || "—") + '</div></div>';
-      }).join("") : '<div class="empty"><b>수집 워커 상태를 읽지 못했습니다</b></div>';
     }
   }
 
@@ -10113,7 +10399,7 @@
       if (el) el.classList.toggle("hidden", k !== v);
     });
     const langWrap = $("#adminLangWrap");
-    if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs";
+    if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs" && v !== "overview";
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); }
     if (v === "boardroom") loadBoardroom().catch(handleErr);
@@ -10567,6 +10853,7 @@
       document.documentElement.lang = state.geo.lang;
       if (state.geo.data) renderGeo();
       if (state.cs.data) renderCs();
+      renderOverviewBoard();
     });
     $("#traceTenant").addEventListener("change", async () => { state.traceTenant = $("#traceTenant").value; await loadTrace(); });
     $("#traceLimit").addEventListener("change", async () => { state.traceLimit = Number($("#traceLimit").value) || 30; await loadTrace(); });
