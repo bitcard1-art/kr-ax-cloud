@@ -716,6 +716,31 @@
   @media (max-width:1100px){ .mg-workers{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-stats{grid-template-columns:repeat(4,minmax(0,1fr))} }
   @media (max-width:900px){ .mg-stats{grid-template-columns:repeat(2,minmax(0,1fr))} .mg-workers{grid-template-columns:1fr} .mg-t{grid-template-columns:1fr} .mg-t .meta{text-align:left;white-space:normal} }
 
+  /* 📊 일자별 데이터 채굴·보강 현황 (GET /v1/admin/mining/daily-stats) */
+  .md-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .md-stats .stat .v{font-size:22px}
+  .md-day{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#1d2b45;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .md-today{font-size:10px;font-weight:800;color:#0a6a48;background:#e8f8f0;border:1px solid #bfe8d3;border-radius:999px;padding:0 6px;line-height:1.65}
+  .md-num{font-variant-numeric:tabular-nums;font-weight:750;color:#1d2b45}
+  .md-num.zero{color:#a9b4c7;font-weight:600}
+  .md-muted{color:#a9b4c7;font-weight:600}
+  .md-sub{display:block;margin-top:2px;font-size:10.5px;color:#7a88a0;font-weight:600;white-space:nowrap}
+  .md-tbl td{white-space:nowrap}
+  .md-tbl td:last-child{white-space:nowrap}
+  table.tbl tr.md-row-today td{background:#f1fbf6}
+  table.tbl tr.md-row-today td:first-child{box-shadow:inset 3px 0 0 #12a15f}
+  table.tbl tbody tr.md-row-today:hover td{background:#eaf8f1}
+  .md-badge-on{color:#0a6a48}
+  @media (max-width:1100px){ .md-stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .md-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){
+    .md-tbl td{white-space:normal}
+    .md-sub{white-space:normal}
+    .md-tbl tr.md-row-today{background:#f1fbf6}
+    .md-tbl tr.md-row-today td:first-child{box-shadow:none}
+    .md-tbl tr.md-row-today td{background:transparent}
+  }
+
   /* ── 🎯 영업 실행 에이전트 ──────────────────────────── */
   .ot-policy{display:grid;gap:12px}
   .ot-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -1942,6 +1967,28 @@
           <div class="stat hot"><div class="k">의료·헬스케어</div><div class="v" id="mgMedical">—</div><div class="s">치과·안과·한의원·의료기기</div></div>
         </div>
 
+        <!-- 📊 일자별 데이터 채굴·보강 현황 — GET /v1/admin/mining/daily-stats -->
+        <div class="panel" id="mdPanel">
+          <div class="panel-head">
+            <h3>📊 일자별 데이터 채굴·보강 현황 <span class="mg-worker-badge" id="mdBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="mdMeta">—</span>
+            <button class="btn btn-ghost btn-sm" id="mdRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note">최근 14일(<b>KST 날짜</b>) 일자별 <b>신규 매장</b>(<code class="mono">kamf_place_scores</code>) · <b>신규 B2B 기업</b>(<code class="mono">mined_leads</code>, 이메일·SNS 보유 포함) · 캐리가 보강한 <b>이메일·SNS</b> · <b>누적</b>입니다. 270만·515만 행 표를 직접 세면 8초 타임아웃에 걸리므로, 일자별 스냅샷과 <b>오늘 라이브 집계</b>를 합쳐 바로 보여 줍니다. 가장 최근 날짜(오늘)는 초록색으로 강조합니다.</p>
+            <div class="stats mg-stats md-stats" id="mdCards">
+              <div class="stat green"><div class="k">오늘 신규 매장</div><div class="v" id="mdTodayStores">—</div><div class="s" id="mdTodayStoresSub">어제 —</div></div>
+              <div class="stat blue"><div class="k">오늘 신규 B2B 기업</div><div class="v" id="mdTodayLeads">—</div><div class="s" id="mdTodayLeadsSub">어제 —</div></div>
+              <div class="stat"><div class="k">오늘 이메일 보강</div><div class="v" id="mdTodayCarryEmail">—</div><div class="s" id="mdTodayCarryEmailSub">캐리 시도 —</div></div>
+              <div class="stat"><div class="k">오늘 SNS 보강</div><div class="v" id="mdTodayCarrySns">—</div><div class="s" id="mdTodayCarrySnsSub">어제 —</div></div>
+              <div class="stat hot"><div class="k">누적 매장</div><div class="v" id="mdTotalStores">—</div><div class="s" id="mdTotalStoresSub">최근 7일 +—</div></div>
+              <div class="stat hot"><div class="k">누적 B2B 기업</div><div class="v" id="mdTotalLeads">—</div><div class="s" id="mdTotalLeadsSub">최근 7일 +—</div></div>
+            </div>
+            <div class="tbl-wrap" id="mdTable"><div class="empty"><b>불러오는 중…</b><span>GET /v1/admin/mining/daily-stats</span></div></div>
+          </div>
+        </div>
+
         <!-- 🌏 해외 매장 수집 DB — 캐미-매장 1~5 (GET /v1/admin/kamf-collect/status) -->
         <div class="panel" id="kfPanel">
           <div class="panel-head">
@@ -2589,6 +2636,7 @@
     db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
     mining: {
       data: null,
+      daily: null,
       targets: { loaded: false, rows: [], total: 0, limit: 30, offset: 0, entityType: "", country: "", q: "" },
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
@@ -8493,7 +8541,11 @@
 
   function bindMining() {
     if (!$("#mgRefresh")) return;
-    $("#mgRefresh").addEventListener("click", () => loadMining({ force: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr));
+    $("#mgRefresh").addEventListener("click", () => {
+      loadMining({ force: true }).catch(handleErr);
+      loadMiningDaily({ refresh: true }).then(() => toast("새로고침했습니다.", "ok")).catch(handleErr);
+    });
+    if ($("#mdRefresh")) $("#mdRefresh").addEventListener("click", () => loadMiningDaily({ refresh: true }).then(() => toast("일자별 통계를 다시 셉니다 — 잠시 뒤 반영됩니다.", "ok")).catch(handleErr));
     if ($("#kfRefresh")) $("#kfRefresh").addEventListener("click", () => loadKamfCollect().then(() => toast("해외 매장 DB 새로고침했습니다.", "ok")).catch(handleErr));
     $("#mgRun").addEventListener("click", () => mgRunOnce().catch(handleErr));
     $("#mgToggle").addEventListener("click", () => mgToggle().catch(handleErr));
@@ -8670,6 +8722,100 @@
     }
   }
 
+  // ── 📊 일자별 데이터 채굴·보강 현황 (GET /v1/admin/mining/daily-stats) ──────────
+  const MD_WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  let mdReloadTimer = null;
+
+  function mdShort(date) {
+    return String(date || "").slice(5).replace("-", ".");
+  }
+
+  function mdNum(v) {
+    if (v === null || v === undefined) return '<span class="md-muted">—</span>';
+    return '<span class="md-num' + (Number(v) === 0 ? " zero" : "") + '">' + num(v) + "</span>";
+  }
+
+  function renderMiningDaily(d) {
+    if (!$("#mdTable")) return;
+    state.mining.daily = d;
+    const s = d.summary || {};
+    const today = s.today_row || {};
+    const yest = s.yesterday_row || {};
+    const tot = s.totals || {};
+    const l7 = s.last7 || {};
+
+    $("#mdTodayStores").textContent = num(today.new_stores);
+    $("#mdTodayStoresSub").textContent = "어제 " + num(yest.new_stores);
+    $("#mdTodayLeads").textContent = num(today.new_leads);
+    $("#mdTodayLeadsSub").textContent = "어제 " + num(yest.new_leads);
+    $("#mdTodayCarryEmail").textContent = num(today.carry_email);
+    $("#mdTodayCarryEmailSub").textContent = "캐리 시도 " + num(today.carry_attempted);
+    $("#mdTodayCarrySns").textContent = num(today.carry_sns);
+    $("#mdTodayCarrySnsSub").textContent = "어제 " + num(yest.carry_sns);
+    $("#mdTotalStores").textContent = num(tot.stores);
+    $("#mdTotalStoresSub").textContent = "최근 7일 +" + num(l7.new_stores);
+    $("#mdTotalLeads").textContent = num(tot.leads);
+    $("#mdTotalLeadsSub").textContent = "최근 7일 +" + num(l7.new_leads);
+
+    const meta = d.meta || {};
+    const modeLabel = meta.mode === "db" ? "DB 집계" : meta.mode === "snapshot" ? "스냅샷" : "번들 시드";
+    const badge = $("#mdBadge");
+    const activeToday = (today.new_leads || 0) + (today.new_stores || 0) + (today.carry_email || 0) + (today.carry_sns || 0);
+    badge.textContent = activeToday > 0 ? ("오늘 활동 중 · 매장 +" + num(today.new_stores) + " · 기업 +" + num(today.new_leads)) : "오늘 신규 없음";
+    badge.className = "mg-worker-badge" + (activeToday > 0 ? " md-badge-on" : "");
+    badge.title = "최근 7일 활동 " + num(l7.active_days) + "일";
+    $("#mdMeta").textContent = "기준 " + (meta.snapshot_at ? mgKst(meta.snapshot_at) : "—") +
+      (meta.live_at ? " · 라이브 " + mgKst(meta.live_at) : "") + " · " + modeLabel +
+      " · 최근 7일 활동 " + num(l7.active_days) + "일";
+
+    const rows = d.rows || [];
+    const box = $("#mdTable");
+    box.dataset.loaded = "1";
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty"><b>일자별 통계가 없습니다</b><span>스냅샷이 아직 비어 있습니다 — 잠시 뒤 새로고침해 주세요.</span></div>';
+      return;
+    }
+    box.innerHTML = '<table class="tbl stack-sm md-tbl"><thead><tr>' +
+      '<th>일자 (KST)</th><th>신규 매장</th><th>신규 B2B 기업</th><th>이메일 보유</th><th>SNS 보유</th><th>이메일 보강</th><th>SNS 보강</th><th>누적 (매장 / B2B)</th>' +
+      '</tr></thead><tbody>' +
+      rows.map((r) => {
+        const wk = MD_WEEK[r.weekday] || "";
+        const attempt = r.carry_attempted !== null && r.carry_attempted !== undefined ? '<span class="md-sub">시도 ' + num(r.carry_attempted) + '</span>' : "";
+        return '<tr class="' + (r.is_today ? "md-row-today" : "") + '">' +
+          '<td data-label="일자"><span class="md-day">' + esc(mdShort(r.date)) + " (" + esc(wk) + ")" + (r.is_today ? ' <span class="md-today">오늘</span>' : "") + "</span></td>" +
+          '<td data-label="신규 매장">' + mdNum(r.new_stores) + "</td>" +
+          '<td data-label="신규 B2B 기업">' + mdNum(r.new_leads) + "</td>" +
+          '<td data-label="이메일 보유">' + mdNum(r.new_leads_email) + "</td>" +
+          '<td data-label="SNS 보유">' + mdNum(r.new_leads_sns) + "</td>" +
+          '<td data-label="이메일 보강">' + mdNum(r.carry_email) + (Number(r.carry_attempted) > 0 ? attempt : "") + "</td>" +
+          '<td data-label="SNS 보강">' + mdNum(r.carry_sns) + "</td>" +
+          '<td data-label="누적">' + mdNum(r.total_stores) + ' <span class="md-muted">/</span> ' + mdNum(r.total_leads) + "</td>" +
+          "</tr>";
+      }).join("") + "</tbody></table>";
+  }
+
+  async function loadMiningDaily(opts = {}) {
+    if (!$("#mdTable")) return null;
+    const box = $("#mdTable");
+    if (!box.dataset.loaded) box.innerHTML = '<div class="empty"><b>불러오는 중…</b><span>GET /v1/admin/mining/daily-stats</span></div>';
+    const qs = new URLSearchParams({ days: "14" });
+    if (opts.refresh) qs.set("refresh", "1");
+    let d;
+    try {
+      d = await api("/v1/admin/mining/daily-stats?" + qs.toString());
+    } catch (err) {
+      if (!box.dataset.loaded) box.innerHTML = '<div class="empty"><b>일자별 통계를 불러오지 못했습니다</b><span>' + esc((err && err.message) || "오류") + "</span></div>";
+      throw err;
+    }
+    renderMiningDaily(d);
+    if (opts.refresh) {
+      // 서버가 백그라운드에서 오늘 수치를 다시 세는 동안 잠시 뒤 한 번 더 읽는다.
+      clearTimeout(mdReloadTimer);
+      mdReloadTimer = setTimeout(() => { loadMiningDaily().catch(() => {}); }, 3500);
+    }
+    return d;
+  }
+
   async function loadMining(opts) {
     if (!$("#view-mining")) return;
     const d = await api("/v1/platform/mining/status");
@@ -8686,6 +8832,7 @@
     const jobs = [];
     if ((opts && opts.force) || !state.mining.targets.loaded) jobs.push(loadMiningTargets());
     jobs.push(loadMiningLeads());
+    jobs.push(loadMiningDaily().catch(() => null));
     await Promise.all(jobs);
     if (typeof renderLiveBar === "function") renderLiveBar();
   }
