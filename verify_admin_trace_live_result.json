@@ -13,7 +13,7 @@
   {
    "name": "[1440] #trace 통합 TRACE 카드 렌더",
    "ok": true,
-   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
+   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:26 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
   },
   {
    "name": "[1440] #trace 가로 넘침 0",
@@ -23,7 +23,7 @@
   {
    "name": "[1440] 테스트 건 기본 숨김 표시",
    "ok": true,
-   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified"
+   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:26 · GET /v1/admin/trace/unified"
   },
   {
    "name": "[1440] 의장 PPR 승인선 패널",
@@ -88,7 +88,7 @@
   {
    "name": "[390] #trace 통합 TRACE 카드 렌더",
    "ok": true,
-   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
+   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:27 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
   },
   {
    "name": "[390] #trace 가로 넘침 0",
@@ -98,7 +98,7 @@
   {
    "name": "[390] 테스트 건 기본 숨김 표시",
    "ok": true,
-   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified"
+   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:27 · GET /v1/admin/trace/unified"
   },
   {
    "name": "[390] 의장 PPR 승인선 패널",
@@ -172,7 +172,7 @@
   "total": "60",
   "open": "41",
   "appr": "12",
-  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified",
+  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:26 · GET /v1/admin/trace/unified",
   "apNote": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)",
   "apItems": 12,
   "wfNote": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
@@ -206,7 +206,7 @@
   "total": "60",
   "open": "41",
   "appr": "12",
-  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified",
+  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:27 · GET /v1/admin/trace/unified",
   "apNote": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)",
   "apItems": 12,
   "wfNote": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
