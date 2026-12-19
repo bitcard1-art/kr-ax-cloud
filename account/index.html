@@ -6234,7 +6234,7 @@
     applyLang();
     await loadConfig();
     renderSignupRoles();
-    if (state.site === "trade") { const tln = $("#tradeLoginNotice"); if (tln) tln.hidden = false; }
+    if (tmIsTrade()) { const tln = $("#tradeLoginNotice"); if (tln) tln.hidden = false; }
 
     const recovery = await maybeRecovery();
     if (recovery) return;
