@@ -4169,6 +4169,8 @@
       colReqMemoPh: "조건·요청사항을 적어 주세요",
       colReqSave: "요청 기록",
       colReqSaved: "요청을 기록했습니다 — 이 브라우저에만 저장되고, 기기를 바꾸면 사라집니다. AI 비서 명함·피클 연결 시 함께 전달됩니다.",
+      colDelete: "지우기",
+      colDeleteDone: "이 브라우저에 저장된 기록을 지웠습니다.",
       colReqNeed: "상대와 안건을 입력해 주세요.",
       colStatusReq: "요청됨",
       colStatusOk: "확정",
@@ -4433,6 +4435,8 @@
       colReqMemoPh: "Terms and requests",
       colReqSave: "Record request",
       colReqSaved: "Request recorded — kept in this browser only (resets on another device) and passed on once AI assistant card/Pickle is linked.",
+      colDelete: "Remove",
+      colDeleteDone: "Removed the record kept in this browser.",
       colReqNeed: "Enter a partner and a topic.",
       colStatusReq: "Requested",
       colStatusOk: "Confirmed",
@@ -5487,6 +5491,7 @@
         ${mine ? `<div class="km-actions">
           <button type="button" class="km-btn sm good ${it.local.status === "confirmed" ? "on" : ""}" data-km-act="collab-decide" data-id="${esc(it.local.id)}" data-dec="confirmed">${esc(kt("colConfirm"))}</button>
           <button type="button" class="km-btn sm ${it.local.status === "held" ? "on" : ""}" data-km-act="collab-decide" data-id="${esc(it.local.id)}" data-dec="held">${esc(kt("colHold"))}</button>
+          <button type="button" class="km-btn sm danger" data-km-act="collab-del" data-id="${esc(it.local.id)}">${esc(kt("colDelete"))}</button>
         </div>` : ""}
       </div>`;
     }).join("");
@@ -5528,6 +5533,11 @@
           const id = btn.getAttribute("data-id"), dec = btn.getAttribute("data-dec");
           const item = (kmLocal().collab || []).find((c) => c.id === id);
           if (item) { item.status = item.status === dec ? "requested" : dec; kmSaveLocal(); kmRenderCollab(); }
+        } else if (act === "collab-del") {
+          const id = btn.getAttribute("data-id");
+          kmLocal().collab = (kmLocal().collab || []).filter((c) => c.id !== id);
+          kmSaveLocal(); kmRenderCollab();
+          toast(kt("colDeleteDone"));
         }
       });
     });
