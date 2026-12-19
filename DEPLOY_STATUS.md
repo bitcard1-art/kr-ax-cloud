@@ -1,3 +1,13 @@
+## 2026-12-20 (2) — ♻️ RSI 자기개선 뷰(`#rsi`) · `#trace` 도도 광장→RSI 연결 현황
+
+- **요청**: 사용자 "도도광장에 모인 의견이나 합리적인 판단으로 rsi가 되어야함" — 도도 광장 의견·합의·통합 TRACE 판단/피드백을 RSI(재귀적 자기 개선 1~9단계) 루프로 자동 연결.
+- **사이드 메뉴**: `♻️ RSI 자기개선 (도도 광장)`(`data-view="rsi"`, 해시 `#rsi`) 추가 · `navRsi` 배지 = 의장 승인 대기(없으면 전체) 건수 · 자동 갱신 대상(`AUTO_REFRESH_VIEWS`)에 `rsi` 포함.
+- **`#rsi` 뷰(`view-rsi`)**: KPI 4장(RSI 개선 후보 · 의장 승인 대기 · 적용·반영 · 효과 측정/환류) · 흐름 체인(도도 광장 협의 → 합리적 판단 → RSI 후보 → 저위험 자동/의장 PPR 승인선 A4·A5 → 적용 → 효과 측정 → 환류) · 필터(키워드·상태·RSI 단계·테스트 표시) · `지금 스캔`(POST `/v1/admin/rsi/scan`) · 후보 카드(합리성 점수·단계·기준 적중 근거·게이트 사유·출처 안건 TRACE/통합 TRACE·환류 상태·이력 + 의장 승인/보류/반려·효과 측정 입력 + 원 TRACE 점프) · 기준/1~9단계/의장 고유 권한 안내 패널.
+- **`#trace` 뷰**: `🏛️ 도도 광장` 아래 `♻️ 도도 광장 → RSI 자기개선 연결` 스트립(`#wfRsiPanel`) — 4개 지표 + 최근 후보 4장(클릭 → `#rsi`) · `#traceRefresh` 가 RSI 도 함께 갱신.
+- **연동 API**: `GET /v1/dodo/rsi/meta`·`summary`·`proposals`, `POST /v1/admin/rsi/scan`·`proposals/:id/decide`·`measure` (api `ad26b66`).
+- **라이브 검증**: `work/verify_dodo_rsi_live.py` **34/34** (1440·390 가로 넘침 0 · 콘솔/페이지 에러 0 · `admin-rsi-live-{1440,390}.png` · `admin-trace-rsi-live-{1440,390}.png` · `office-rsi-live-{1440,390}.png` · `office-rsi-consult-{1440,390}.png`) · 테스트 데이터 정리 후 원장 원복(38/0/50).
+- **커밋**: `8594bc7 feat(admin): ♻️ RSI 자기개선 뷰(#rsi) · #trace 도도 광장→RSI 연결 현황` → main push · `cloud.aidodo.kr/admin/` 라이브 확인.
+
 ## 2026-12-20 (1) — 🖥️ 어드민 `#trace` 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장(본부 간 협의) · 전체 5단계 흐름 상황판
 
 - **요청**: 이영도 의장 — "Admin 에서 내가 확인, 볼수 있게 만들고" · "도도광장은 부서간, 본분간 협의 공간을 만들어야지!"
