@@ -245,6 +245,23 @@ def main():
         page.locator("#tmTabs [data-tmtab='neg']").click()
         page.wait_for_timeout(200)
         page.screenshot(path=os.path.join(OUT, "trade-my-390-neg.png"), full_page=True)
+        # F2. 390 입점 탭 — 2열 카드가 1열로 쌓이고 pill 배지가 카드 경계를 넘지 않는다(라이브 스크린샷 넘침 회귀)
+        page.locator("#tmTabs [data-tmtab='entry']").click()
+        page.wait_for_timeout(200)
+        pill = page.evaluate("""() => {
+          const cards = [...document.querySelectorAll("[data-tm-panel='entry'] .km-card")];
+          const bad = [];
+          cards.forEach((c) => { const cr = c.getBoundingClientRect();
+            c.querySelectorAll('.tm-pill').forEach((p) => { const r = p.getBoundingClientRect();
+              if (r.right > cr.right + 0.5 || r.left < cr.left - 0.5 || p.scrollWidth > p.clientWidth + 1)
+                bad.push({t: p.textContent.slice(0, 30), pr: Math.round(r.right), cr: Math.round(cr.right), sw: p.scrollWidth, cw: p.clientWidth});
+            });
+          });
+          return {cols: getComputedStyle(document.querySelector("[data-tm-panel='entry'] .km-grid2")).gridTemplateColumns.split(' ').length, bad};
+        }""")
+        check("F2 390 입점 2열→1열", pill["cols"] == 1, pill["cols"])
+        check("F3 390 pill 카드 경계 넘침 0", len(pill["bad"]) == 0, pill["bad"])
+        page.screenshot(path=os.path.join(OUT, "trade-my-390-entry.png"), full_page=True)
         ctx.close()
 
         # ── G. EN ───────────────────────────────────────────────

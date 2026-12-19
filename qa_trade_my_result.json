@@ -146,6 +146,16 @@
    "detail": "{'sw': 390, 'iw': 390}"
   },
   {
+   "name": "F2 390 입점 2열→1열",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "F3 390 pill 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
    "name": "G1 EN 문구",
    "ok": true,
    "detail": "AIDODO Trade · listed company centre (MY)\nMy Trade listing MY\n\nMy page for companies listed on the trade.aidodo.kr marke"
@@ -183,7 +193,7 @@
   {
    "name": "J5 Trade MY 가 화면 맨 위(y < 200)",
    "ok": true,
-   "detail": "{'y': 89, 'h': 540.28125}"
+   "detail": "{'y': 89, 'h': 539.75}"
   },
   {
    "name": "J6 admin 390: Trade MY 표시 · 밴드 숨김 · 맨 위",

@@ -1,0 +1,158 @@
+{
+ "checks": [
+  {
+   "name": "A1 비로그인 → #login 표시 · #app 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 로그인 화면 ☰ 버튼 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 Trade 바로가기 표시 · href/target",
+   "ok": true,
+   "detail": "https://trade.aidodo.kr/"
+  },
+  {
+   "name": "A4 Trade MY 바로가기 표시 · href",
+   "ok": true,
+   "detail": "https://trade.aidodo.kr/?my=1"
+  },
+  {
+   "name": "A5 1440 로그인 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A6 ☰ 클릭 → 서랍 열림 · 베일 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A7 서랍 Trade / Trade MY 링크 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 로그인 전 서랍: 고객사 전용 메뉴(대시보드 등) 숨김",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "A9 로그인 전 서랍: 고객사 정보(side-foot) 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A10 서랍 Trade MY 링크가 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 12, 'y': 203.25, 'width': 276, 'height': 38.25}"
+  },
+  {
+   "name": "A11 베일 클릭 → 서랍 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A12 ✕ 클릭 → 서랍 닫힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B1 390 ☰ · Trade · Trade MY 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B2 390 로그인 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "B3 #railOpenLogin 390 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 14, 'y': 10, 'width': 38, 'height': 38}"
+  },
+  {
+   "name": "B3 #loginTrade 390 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 165, 'y': 10, 'width': 104, 'height': 38}"
+  },
+  {
+   "name": "B3 #loginTradeMy 390 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 277, 'y': 10, 'width': 99, 'height': 38}"
+  },
+  {
+   "name": "B4 390 ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B5 390 서랍 Trade / Trade MY 링크 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B6 390 로그인 전 서랍: 고객사 전용 메뉴 숨김",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "B7 390 서랍 열림 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "C1 로그인 → #app 표시 · body.is-app",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 로그인 후 서랍: 6대 메뉴 표시",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "name": "C3 로그인 후 서랍: Trade / Trade MY 링크 유지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C4 로그인 후 #login 숨김 · 상단 바 ☰ 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5 1440 앱 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "D1 EN 라벨",
+   "ok": true,
+   "detail": "Trade market\n↗ / Trade MY\n→"
+  },
+  {
+   "name": "D2 EN 390 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "Z 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Z 페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}
