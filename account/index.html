@@ -1718,6 +1718,8 @@
       notFoundTitle: "로그인이 필요합니다",
       loading: "불러오는 중…",
       signupDone: "가입되었습니다. <b>{email}</b> 로 확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.",
+      signupExists: "이 이메일(<b>{email}</b>)은 이미 가입되어 있습니다. 그래서 확인 메일을 새로 보내지 않았습니다. 이미 확인된 계정이면 로그인하시면 되고, 비밀번호를 모르시면 재설정으로 받아 주세요. 메일함에 확인 메일이 보이지 않는다면 스팸함도 한번 확인해 주세요.",
+      goReset: "비밀번호 재설정",
       resend: "확인 메일 다시 받기",
       resendDone: "확인 메일을 다시 보냈습니다.",
       resetSent: "재설정 링크를 보냈습니다. <b>{email}</b> 의 받은 편지함을 확인해 주세요.",
@@ -1730,6 +1732,7 @@
       errWeakPw: "비밀번호는 8자 이상이어야 합니다.",
       errEmail: "이메일 주소를 확인해 주세요.",
       errRateLimit: "메일 발송 한도(시간당 2통)를 넘었습니다. 잠시 후 다시 시도해 주세요.",
+      errMailSend: "확인 메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.",
       errSamePassword: "기존 비밀번호와 다른 값을 입력해 주세요.",
       footBrand: "AIDODO 통합 회원 · SSO",
       footMuted: "계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.",
@@ -2114,6 +2117,8 @@
       notFoundTitle: "Sign-in required",
       loading: "Loading…",
       signupDone: "Account created. We sent a confirmation email to <b>{email}</b>. Click the link, then sign in.",
+      signupExists: "This email (<b>{email}</b>) is already registered, so no new confirmation email was sent. If your account is already confirmed, just sign in; if you don't know the password, use reset. If you can't find a confirmation email, check your spam folder too.",
+      goReset: "Reset password",
       resend: "Resend confirmation email",
       resendDone: "Confirmation email sent again.",
       resetSent: "Reset link sent. Check the inbox for <b>{email}</b>.",
@@ -2126,6 +2131,7 @@
       errWeakPw: "Password must be at least 8 characters.",
       errEmail: "Please check the email address.",
       errRateLimit: "The hourly email limit (2/hour) has been reached. Please try again later.",
+      errMailSend: "Could not send the confirmation email. Please try again shortly.",
       errSamePassword: "Choose a password different from the current one.",
       footBrand: "AIDODO unified account · SSO",
       footMuted: "Accounts are verified by Supabase Auth; the AIDODO API only returns inquiries filed with your own email.",
@@ -7023,8 +7029,16 @@
     if (/different from the old password|same password/i.test(msg)) return t("errSamePassword");
     if (/invalid format|unable to validate email|address .* is invalid|email_address_invalid/i.test(msg) || code === "email_address_invalid") return t("errEmail");
     if (err?.status === 429 || /rate limit/i.test(msg) || code === "over_email_send_rate_limit") return t("errRateLimit");
+    if (/error sending confirmation email|error sending email/i.test(msg)) return t("errMailSend");
     if (err?.status === 0) return t("errNetwork");
     return t("errGeneric");
+  }
+
+  // 이미 확인된 이메일로 다시 가입한 응답인지 — Supabase 는 주소 열거를 막으려고
+  // identities 가 빈 가짜 사용자를 200 으로 돌려주며 그 주소로는 메일을 보내지 않는다.
+  // 새 가입 응답은 identities 에 email 신원이 담겨 온다.
+  function isExistingSignup(data) {
+    return Boolean(data) && !data.access_token && Array.isArray(data.identities) && data.identities.length === 0;
   }
 
   // ── 이벤트: 언어 — 버튼 하나를 누르면 열리는 드롭다운(셀렉트)
@@ -7125,7 +7139,9 @@
     busy($("#signupSubmit"), true, t("createAccount"));
     hideAlert();
     try {
-      const data = await sbAuth("signup", {
+      // 확인 메일의 링크가 돌아올 주소를 명시한다(기본 Site URL 과 같은 값).
+      const signupPath = "signup?redirect_to=" + encodeURIComponent(state.cfg.siteUrl || "https://cloud.aidodo.kr/account/");
+      const data = await sbAuth(signupPath, {
         email,
         password,
         data: {
@@ -7141,6 +7157,20 @@
         // 고른 역할을 계정에 남긴다(서버 member_roles) — 이후 어느 사이트에서든 같은 역할로 들어간다.
         if (state.signupRole) await ensureRole(state.signupRole);
         await afterAuth();
+      } else if (isExistingSignup(data)) {
+        // 이미 확인된 이메일로 다시 가입하면 Supabase 는 주소 노출을 막으려고
+        // identities 가 빈 가짜 사용자를 200 으로 돌려주고 확인 메일을 보내지 않는다.
+        // "메일을 보냈다"고 잘못 안내하지 않고 로그인·비밀번호 재설정으로 안내한다.
+        $("#signupPassword").value = "";
+        setTab("login");
+        $("#loginEmail").value = email;
+        showAlert("info", t("signupExists", { email: esc(email) }) +
+          ` <button type="button" class="btn btn-ghost btn-sm" id="goResetBtn" style="margin-left:6px">${esc(t("goReset"))}</button>`);
+        $("#goResetBtn")?.addEventListener("click", () => {
+          setTab("reset");
+          $("#resetEmail").value = email;
+          $("#resetEmail")?.focus();
+        });
       } else {
         // 확인 메일 발송형(autoconfirm off) — 로그인 탭으로 옮기고 안내를 남긴다.
         $("#signupPassword").value = "";
