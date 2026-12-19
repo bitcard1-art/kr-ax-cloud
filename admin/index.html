@@ -7236,6 +7236,7 @@
     const ps = [];
     if (force || !state.ut.at || Date.now() - state.ut.at > 15000) ps.push(loadUnifiedTrace(force).catch(() => {}));
     if (force || !state.ut.queueAt || Date.now() - state.ut.queueAt > 30000) ps.push(loadDodoQueue(force).catch(() => {}));
+    if (force || !state.wf.at || Date.now() - state.wf.at > 30000) ps.push(loadWorklog(force).catch(() => {}));
     return Promise.all(ps).then(renderOverviewFlow).catch(() => {});
   }
 

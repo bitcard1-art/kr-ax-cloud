@@ -54,6 +54,8 @@ async def main():
             res["overview_" + tag] = ov
             check(f"[{tag}] overview 5단계 흐름 카드 실데이터", ov["flow"] and all(v not in ("", "—") for v in (ov["in"], ov["collab"], ov["trace"], ov["appr"], ov["edu"])), json.dumps(ov, ensure_ascii=False))
             check(f"[{tag}] overview 가로 넘침 0", ov["overflow"] <= 0, ov["overflow"])
+            if "도도 광장" in ov.get("collabSub", "") or res.get("wfStatus") is None:
+                pass
             await pg.screenshot(path=f"{OUT}/admin-flow-live-{tag}.png")
 
             await pg.evaluate("location.hash = '#trace'; window.dispatchEvent(new HashChangeEvent('hashchange'))")
@@ -82,6 +84,13 @@ async def main():
             check(f"[{tag}] 테스트 건 기본 숨김 표시", "숨김" in st["note"], st["note"])
             check(f"[{tag}] 의장 PPR 승인선 패널", st["apItems"] > 0 and "대기" in st["apNote"], st["apNote"])
             await pg.screenshot(path=f"{OUT}/admin-trace-live-{tag}.png")
+
+            # 🏛️ 도도 광장 패널 화면
+            await pg.evaluate("document.getElementById('wfPanel').scrollIntoView({block: 'start'})")
+            await pg.wait_for_timeout(500)
+            await pg.screenshot(path=f"{OUT}/admin-plaza-live-{tag}.png")
+            await pg.evaluate("window.scrollTo(0, 0)")
+            await pg.wait_for_timeout(300)
 
             # 상태 필터: 승인 대기
             await pg.click('#utStats [data-ut-stat="awaiting_approval"]')
