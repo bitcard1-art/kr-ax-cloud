@@ -204,6 +204,10 @@ def main():
         mp.wait_for_timeout(400)
         mp.evaluate("localStorage.setItem('aidodo.sso.session', JSON.stringify({access_token:%s, refresh_token:%s, expires_at: Date.now()+3600*1000, user:%s})); localStorage.setItem('aidodo.sso.lang','ko');"
                     % (json.dumps(session["access_token"]), json.dumps(session["refresh_token"]), json.dumps(session["user"])))
+        # 390 컨텍스트에도 SSO 쿠키 발급(b2b.aidodo.kr /my/ 자동 진입 검증용)
+        mp.evaluate("""async () => { const s = JSON.parse(localStorage.getItem('aidodo.sso.session')||'{}');
+            try { await fetch('https://api.aidodo.kr/v1/auth/session', {method:'POST', credentials:'include', headers:{'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json',Accept:'application/json'}, body: JSON.stringify({refresh_token: s.refresh_token, site:'cloud'})}); } catch(e) {} }""")
+        mp.wait_for_timeout(600)
         for site, tabs, name in [("b2b", ["overview", "supply", "buy"], "bm"), ("bpo", ["work", "tracks", "settle"], "bp")]:
             mp.goto(f"https://cloud.aidodo.kr/account/?site={site}&stay=1", wait_until="domcontentloaded", timeout=60000)
             mp.wait_for_selector(f"#{'b2bMy' if site == 'b2b' else 'bpoMy'}:not([hidden])", timeout=20000)
@@ -229,6 +233,8 @@ def main():
         m.close()
 
         # ── 5. EN (라이브) ─────────────────────────────────────────
+        page.goto("https://cloud.aidodo.kr/account/?stay=1", wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_timeout(600)
         page.evaluate("localStorage.setItem('aidodo.sso.lang','en')")
         page.goto("https://cloud.aidodo.kr/account/?site=b2b&stay=1", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_selector("#b2bMy:not([hidden])", timeout=20000)
@@ -252,7 +258,7 @@ def main():
             page.mouse.click(btn["x"], btn["y"])
             page.wait_for_timeout(500)
             menu = page.evaluate("() => { const p=document.querySelector('[data-aidodo-account-portal]'); const r=p && p.shadowRoot; const m=r && r.querySelector('.aw-menu'); if(!m||m.hidden) return null; const links=[...m.querySelectorAll('a')].map(a=>({t:a.textContent.trim(), h:a.getAttribute('href')})); const rec=m.getBoundingClientRect(); return {links, r:rec.right, w:innerWidth}; }")
-            check(f"L31 {tag} 위젯 서비스 MY 메뉴", menu is not None and any("B2B 통합 MY" in x["t"] for x in menu["links"]) and any("BPO MY" in x["t"] for x in menu["links"]) and any("Trade MY" in x["t"] for x in menu["links"]), str(menu)[:300] if menu else "closed")
+            check(f"L31 {tag} 위젯 서비스 MY 메뉴", menu is not None and any("B2B" in x["t"] and "MY" in x["t"] for x in menu["links"]) and any("BPO MY" in x["t"] for x in menu["links"]) and any("Trade MY" in x["t"] for x in menu["links"]), str(menu)[:300] if menu else "closed")
             if menu:
                 bpo_links = [x["h"] for x in menu["links"] if "BPO MY" in x["t"]]
                 check(f"L32 {tag} BPO MY 링크 ?site=bpo", any("site=bpo" in (h or "") for h in bpo_links), bpo_links)

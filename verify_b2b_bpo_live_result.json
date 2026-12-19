@@ -1,0 +1,250 @@
+{
+ "checks": [
+  {
+   "name": "L0 SSO 쿠키 발급(라이브)",
+   "ok": true,
+   "detail": "{'status': 201, 'authed': True}"
+  },
+  {
+   "name": "L1 B2B MY 표시 · AX MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L2 탭 3개 · 요약 4카드",
+   "ok": true,
+   "detail": "①\n통합 현황\n②\n공급 (판매·견적·수주)\n③\n바이어 (구매·RFQ·발주)"
+  },
+  {
+   "name": "L3 통합 현황 — 공급·바이어 두 카드",
+   "ok": true,
+   "detail": "①\n통합 현황\n공급과 바이어를 한 메뉴에서\n공급 · 판매\n\n내 단가표(SKU·MOQ·내부 하한가) · 내 업종 바이어 RFQ · 견적 제출·수주 상태\n\n내 단가표\n3\n등록된 SKU\n맞는 바이어 RFQ\n50\n내 업종 기준\n새 RFQ\n28\n아직 응답 전\n응답 검토\n22\n1차 검토 중\nK-Beauty & Cosmetics · VN\n[****** · 5000 개 "
+  },
+  {
+   "name": "L4 실데이터 수치(공급 단가표·바이어 RFQ)",
+   "ok": true,
+   "detail": "내 공급 견적 | 3 | 등록 단가표 SKU | 맞는 바이어 RFQ | 50 | 내 업종 기준 | 내 구매 RFQ | 32 | 내가 접수한 견적 요청 | 진행(공급/바이어) | 50 / 32 | 새·검토 RFQ / 내 RFQ"
+  },
+  {
+   "name": "L5 관리자 미리보기 배지",
+   "ok": true,
+   "detail": "관리자 미리보기"
+  },
+  {
+   "name": "L6 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "L7 공급 탭 — 내 단가표(하한가 포함)·바이어 RFQ",
+   "ok": true,
+   "detail": "②\n공급 (판매·견적·수주)\nb2b 데스크에서 관리 →\n내 단가표 (내부 하한가 포함)\n공급사 전용\nDEMO\n\n하한가·목표마진은 공급사에게만 표시됩니다\n\nDEMO-COS-001\nDEMO\n수분 크림 50ml Moisture Barrier Cream 50ml\nMOQ 3,000\n공개 단가(FOB) 3,000 → $2.40 · 10,000 → $1.95 · 30,000 → $1.70\n내부 하한가 $1.58 내부\n리드타임 45d\n샘플 2개 무상 · IS"
+  },
+  {
+   "name": "L8 공급 경계 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L9 1440 공급 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "L10 바이어 탭 — 내 견적 요청·공개 단가 밴드",
+   "ok": true,
+   "detail": "③\n바이어 (구매·RFQ·발주)\nb2b 데스크에서 관리 →\n내 견적 요청 (구매 RFQ)\n32건\n\n내가 접수한 요청만 보입니다\n\n접수\n베트남, 인도네시아\nExport Compliance & Certification\n3종 (크림·세럼·선크림) · [B2B RFQ · 게스트 접수] 업종: Export Compliance & Certification 품목: K-뷰티 3종 베트남 DAV 공시 + 인도네시아 BPOM 통지 사전 서류 점검 수량·볼륨: 3"
+  },
+  {
+   "name": "L11 바이어 탭에 공급사 하한가(1.58) 미노출",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L12 1440 바이어 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "L13 BPO MY 표시 · 다른 MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L14 탭 3개 · 요약 4카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L15 위탁 업무 현황 탭 렌더",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L16 계약 트랙 A·B 안내",
+   "ok": true,
+   "detail": "②\n계약 트랙 (A · B)\n\n해외 영업·바이어 발굴은 제조사 사정에 따라 계약 구조를 달리합니다. 아래 금액은 제안 범위이며 최종 조건은 계약서로 확정합니다.\n\n트랙 A\n표준 월정액 BPO\n월 운영비 150만~300만 원 + 세팅비 200만~500만 원(1회) + 성사 수수료 FOB 5~7%\n발굴·발송·응대가 매달 돌아가는 월정액 구조 — 성사와 무관하게"
+  },
+  {
+   "name": "L17 정산·계약 상태 탭(계좌·인보이스)",
+   "ok": true,
+   "detail": "③\n정산·계약 상태\n고객사 포털 →\n정산 계좌\n미등록\n정산 계좌 등록 →\nBPO 인보이스\n건수\n0\n0건\n합계\n₩0\n인보이스는 발행·정산이 끝난 청구만 표시됩니다.\n정산·계약 상태\n계약 상태\n접수 0건 · 진행 중 0건 · 성사 0건\n\nBPO 계약·정산 명세·승인 대기함은 고객사 포털(cloud.aidodo.kr/portal/)과 pay.aidodo.kr에서"
+  },
+  {
+   "name": "L18 1440 BPO 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "L19 b2b /my/ 로그인 상태 — 통합 MY 열림",
+   "ok": true,
+   "detail": "AIDODO\nB2B · My B2B MY\n공급 + 바이어 통합\n이영도\nKO\nEN\n계정\nB2B 홈\n내 B2B MY 관리자 미리보기\n\n한 계정으로 공급(판매·단가표·견적 제출·수주)과 바이어(구매·견적 요청·견적 수신·발주)를 한 화면에서 함께 봅니다.\n\n새로고침\n통합 현황\n공급 · 판매\n28\n바이어 · 구매\n32\n공급 · 판매\n\n내 제품·MOQ·내부 하한가,"
+  },
+  {
+   "name": "L20 /my/ 탭 3개 · 공급·바이어 카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L21 /my/ 관리자 미리보기 배지",
+   "ok": true,
+   "detail": "내 B2B MY 관리자 미리보기\n\n한 계정으로 공급(판매·단가표·견적 제출·수주)과 바이어(구매·견적 요청·견적 수신·발주)를 한 화면에서 함께 봅니다.\n\n새로고침"
+  },
+  {
+   "name": "L22 /my/ 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "L23 /my/ 공급 탭 데이터",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L24 /my/ 바이어 탭 데이터(하한가 없음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L25 /supplier/ → 통합 데스크 공급 기본",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L26 /buyer/ → 통합 데스크 바이어 기본",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L27 390 site=b2b overview 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L27 390 site=b2b supply 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L27 390 site=b2b buy 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L27 390 site=bpo work 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L27 390 site=bpo tracks 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L27 390 site=bpo settle 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L28 390 b2b /my/ overview 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L28 390 b2b /my/ supply 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L28 390 b2b /my/ buy 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "L29 EN B2B MY 제목·탭",
+   "ok": true,
+   "detail": "①\nOverview\n②\nSupply (sell · quote · order)\n③\nBuyer (buy · RFQ · order)"
+  },
+  {
+   "name": "L30 EN BPO MY 제목·탭",
+   "ok": true,
+   "detail": "①\nOutsourced work\n②\nContract tracks (A · B)\n③\nSettlement & contract"
+  },
+  {
+   "name": "L31 bpo 위젯 서비스 MY 메뉴",
+   "ok": true,
+   "detail": "{'links': [{'t': 'BPO MY', 'h': 'https://cloud.aidodo.kr/account/?site=bpo&stay=1'}, {'t': '계정 설정', 'h': 'https://cloud.aidodo.kr/account/?stay=1'}, {'t': 'B2B 통합 MY (공급+바이어)', 'h': 'https://cloud.aidodo.kr/account/?site=b2b&stay=1'}, {'t': 'BPO MY', 'h': 'https://cloud.aidodo.kr/account/?site=bpo&s"
+  },
+  {
+   "name": "L32 bpo BPO MY 링크 ?site=bpo",
+   "ok": true,
+   "detail": "['https://cloud.aidodo.kr/account/?site=bpo&stay=1', 'https://cloud.aidodo.kr/account/?site=bpo&stay=1']"
+  },
+  {
+   "name": "L33 bpo 메뉴 뷰포트 안",
+   "ok": true,
+   "detail": "1182"
+  },
+  {
+   "name": "L31 hub 위젯 서비스 MY 메뉴",
+   "ok": true,
+   "detail": "{'links': [{'t': 'My inquiries', 'h': 'https://cloud.aidodo.kr/account/?tab=inquiries'}, {'t': 'Account settings', 'h': 'https://cloud.aidodo.kr/account/?stay=1'}, {'t': 'B2B combined MY (supply + buy)', 'h': 'https://cloud.aidodo.kr/account/?site=b2b&stay=1'}, {'t': 'BPO MY', 'h': 'https://cloud.ai"
+  },
+  {
+   "name": "L32 hub BPO MY 링크 ?site=bpo",
+   "ok": true,
+   "detail": "['https://cloud.aidodo.kr/account/?site=bpo&stay=1']"
+  },
+  {
+   "name": "L33 hub 메뉴 뷰포트 안",
+   "ok": true,
+   "detail": "1152"
+  },
+  {
+   "name": "L34 b2b 위젯 내 공간 → B2B 통합 MY(?site=b2b)",
+   "ok": true,
+   "detail": "{'links': [{'t': 'B2B 통합 MY (공급+바이어)', 'h': 'https://cloud.aidodo.kr/account/?site=b2b&stay=1'}, {'t': 'b2b 데스크 · 공급+바이어 ↗', 'h': 'https://b2b.aidodo.kr/my/'}, {'t': '계정 설정', 'h': 'https://cloud.aidodo.kr/account/?stay=1'}, {'t': 'B2B 통합 MY (공급+바이어)', 'h': 'https://cloud.aidodo.kr/account/?site=b2b&"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [
+  "/workspace/downloads/b2b-my-live-1440-overview.png",
+  "/workspace/downloads/b2b-my-live-1440-supply.png",
+  "/workspace/downloads/b2b-my-live-1440-buy.png",
+  "/workspace/downloads/bpo-my-live-1440-work.png",
+  "/workspace/downloads/bpo-my-live-1440-tracks.png",
+  "/workspace/downloads/bpo-my-live-1440-settle.png",
+  "/workspace/downloads/b2b-desk-live-1440-overview.png",
+  "/workspace/downloads/b2b-desk-live-1440-supply.png",
+  "/workspace/downloads/b2b-desk-live-1440-buy.png",
+  "/workspace/downloads/b2b-my-live-390-overview.png",
+  "/workspace/downloads/b2b-my-live-390-buy.png",
+  "/workspace/downloads/bpo-my-live-390-work.png",
+  "/workspace/downloads/bpo-my-live-390-settle.png",
+  "/workspace/downloads/b2b-desk-live-390-overview.png",
+  "/workspace/downloads/hub-widget-menu-live-1440.png"
+ ],
+ "ok": true
+}

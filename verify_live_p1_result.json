@@ -1,0 +1,194 @@
+{
+ "checks": [
+  {
+   "name": "V0 SSO 쿠키 발급(라이브)",
+   "ok": true,
+   "detail": "{'status': 201, 'authed': True}"
+  },
+  {
+   "name": "V1 ?site=b2b 맥락 배너 + 전용 MY",
+   "ok": true,
+   "detail": "B\nAIDODO B2B · 통합 MY\nb2b.aidodo.kr — 공급(판매)과 바이어(구매)를 한 메뉴에서\n열기 ↗"
+  },
+  {
+   "name": "V2 ?site=b2b 심플 모드 — 전환 버튼 1개 · 통합 MY 숨김",
+   "ok": true,
+   "detail": "전체 서비스 MY 보기 →"
+  },
+  {
+   "name": "V3 [전체 서비스 MY 보기 →] 클릭 → 통합 MY · all=1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V1 ?site=bpo 맥락 배너 + 전용 MY",
+   "ok": true,
+   "detail": "V\nAIDODO AI BPO · 고객사 MY\nbpo.aidodo.kr — 위탁 업무 현황 · 계약 트랙 · 정산 상태\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=kamf 맥락 배너 + 전용 MY",
+   "ok": true,
+   "detail": "K\nKAMF · 기업·매장 센터\nkamf.aidodo.kr — GEO 분석·CS 인박스·판크·캄프 연동·요금제\n열기 ↗"
+  },
+  {
+   "name": "V4 KAMF ④ 협업 탭 — [테스트] VietTech 미노출",
+   "ok": true,
+   "detail": "④\n사전조율 · 협업 내용\n판크에서 조율 시작 ↗\n\n외부 AI 비서나 거래처 판크·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.\n\n최근 사전조율·협업 이력\n1\n내 접수\nK-Beauty & Cosmetics 종료\n2026-12-15 06:24 · AIDODO · ["
+  },
+  {
+   "name": "V5 KAMF ⑥ 요금제 — 옛 99,000원 카드 제거 · 무료 GEO 안내 · 플랜 2개",
+   "ok": true,
+   "detail": "⑥\n내 요금제 · 결제\npay.aidodo.kr에서 결제·영수증 보기 ↗\n\n현재 이용 플랜을 확인하고, 플랜을 바꾸거나 결제·영수증을 한곳에서 확인합니다.\n\n현재 이용 플랜\n첫 3개월 무료 파일럿\n입점 · 기본 AI 응대 · 파일럿 기간 결제 없음 → 이후 월 29,000원부터 (매장 "
+  },
+  {
+   "name": "V1 ?site=trade 맥락 배너 + 전용 MY",
+   "ok": true,
+   "detail": "T\nAIDODO Trade · 입점 기업 MY\ntrade.aidodo.kr — 입점·호가(ASK·BID)·AI 협상·PPR 최종 승인\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=pro 맥락 배너",
+   "ok": true,
+   "detail": "P\nAIDODO PRO · 전문가·의뢰 MY\npro.aidodo.kr — 상담·일정·정산\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=showcase 맥락 배너",
+   "ok": true,
+   "detail": "S\nAIDODO Showcase · 내 기록\nshowcase.aidodo.kr — 일기·기록·미션\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=axc 맥락 배너",
+   "ok": true,
+   "detail": "AX\nAIDODO AXC · AX 경영진단\naxc.aidodo.kr — 자가진단·$149 진단서·특강\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=geo 맥락 배너",
+   "ok": true,
+   "detail": "G\nAIDODO GEO · AI 검색 진단\ngeo.aidodo.kr — 진단·인용 점수·처방\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=pay 맥락 배너",
+   "ok": true,
+   "detail": "₩\nAIDODO Pay · 정산·결제\npay.aidodo.kr — 인보이스·정산 계좌·포인트 지갑\n열기 ↗"
+  },
+  {
+   "name": "V1 ?site=admin 맥락 배너",
+   "ok": true,
+   "detail": "AD\n통합 관리자 콘솔\ncloud.aidodo.kr/admin/ — 문의·회원·고객사·영업·PPR·TRACE\n열기 ↗"
+  },
+  {
+   "name": "V6 ?lang=en → 저장 언어(ko)보다 URL 우선 · EN",
+   "ok": true,
+   "detail": "AIDODO B2B · combined company centre (MY)\nMy B2B company MY — supply (sell) + buyer (buy)\n\nCombined "
+  },
+  {
+   "name": "V7 SSO 쿠키만(세션 비움) → 로그인 폼 없이 대시보드 자동 진입",
+   "ok": true,
+   "detail": "{'cookie': {'status': 201, 'authed': True}, 'dash': True, 'auth': False}"
+  },
+  {
+   "name": "V8 쿠키만 → B2B 전용 MY 열림 · '한 번 더 로그인' 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V9 b2b 정적 HTML 에 account/?site=b2b&next= 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V10 b2b 기본 언어 KO (en-US 브라우저)",
+   "ok": true,
+   "detail": "ko"
+  },
+  {
+   "name": "V11 b2b 위젯 비로그인 '로그인' · 레일 계정 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V12 b2b 로그인 상태 — 위젯 'B2B MY'",
+   "ok": true,
+   "detail": "이영이영도B2B MY관리자"
+  },
+  {
+   "name": "V13 b2b 로그인 상태 — 레일 'B2B MY' · href ?site=b2b&stay=1",
+   "ok": true,
+   "detail": "('B2B MY\\nB2B MY', 'https://cloud.aidodo.kr/account/?site=b2b&stay=1')"
+  },
+  {
+   "name": "V14 b2b 위젯 메뉴(관리자) — 서비스 MY · 관리자 콘솔 유지",
+   "ok": true,
+   "detail": "['B2B 통합 MY (공급+바이어)', 'b2b 데스크 · 공급+바이어 ↗', '계정 설정', 'B2B 통합 MY (공급+바이어)', 'BPO MY', 'Trade MY', 'KAMF 내 기업·매장 센터', '고객사 포털', 'ADMIN관리자 콘솔', 'B2B 통합 MY · 공급 ↗']"
+  },
+  {
+   "name": "V15 admin 게스트 — SSO 박스 'SSO로 바로 들어가기'",
+   "ok": true,
+   "detail": "SSO\n통합 로그인(SSO)\n아직 로그인하지 않았습니다. 관리자 계정으로 로그인하면 키 없이 바로 들어갑니다.\nSSO로 바로 들어가기 →"
+  },
+  {
+   "name": "V16 admin 게스트 클릭 → '관리자 계정이 아닙니다' 대신 로그인 화면 버튼",
+   "ok": true,
+   "detail": "('아직 통합 로그인 전입니다. 관리자 계정으로 로그인하면 이 관리자 화면으로 바로 돌아옵니다. 통합 로그인 화면으로 이동 →', 'https://cloud.aidodo.kr/account/?site=admin&next=https%3A%2F%2Fcloud.aidodo.kr%2Fadmin%2F&lang=ko')"
+  },
+  {
+   "name": "V17 admin 관리자 세션 → 키 없이 콘솔 자동 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V18 admin 메뉴 '🌐 Trade 무역장터'",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V19 Trade 뷰 — 요약 6지표 실데이터(숫자)",
+   "ok": true,
+   "detail": "{'#trPartners': '0', '#trSupply': '0', '#trDemand': '0', '#trNegs': '0', '#trPpr': '0', '#trConfirmed': '0'}"
+  },
+  {
+   "name": "V20 Trade 뷰 — 실데이터 기본(테스트 숨김) 또는 빈 상태 안내",
+   "ok": true,
+   "detail": "등록된 호가가 없습니다\ntrade.aidodo.kr 또는 MCP(api.aidodo.kr/mcp/trade)로 공급 오퍼(ASK)·구매 요청(BID)이 등록되면 여기에 표시됩니다. 테스트 점검 행은 위의 ‘테스트 데"
+  },
+  {
+   "name": "V21 Trade 뷰 — 협상·KYB 패널 렌더",
+   "ok": true,
+   "detail": "('진행 중인 AI 협상이 없습니다\\n장터에서 공급 호가와 구매 요청이 매칭되어 AI 협상이 시작되면 라운드·결제', 'KYB 입점 신청·초대 대기열이 비어 있습니다\\ntrade.aidodo.kr 에서 「KYB 입점 신청」 또는 ')"
+  },
+  {
+   "name": "V22 Trade 뷰 — trade.aidodo.kr 바로가기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "V23 테스트 토글 → 라이브 테스트 호가 표시",
+   "ok": true,
+   "detail": "참조\t구분\t품목 · 회사\t단가 · MOQ\t국가\t상태\t등록\nTL-20261219-0254\t공급 ASKTEST\t[테스트] 수제 떡 선물세트 공급 2차\n[테스트] 행복떡집\tUSD 8\nMOQ 100pcs\tKR\t협상 중\t12.19.오전 09:40\nTL-20261219-249E\t구매 RFQTEST"
+  },
+  {
+   "name": "V24 portal 역할 안내(고객사 pp_ 토큰 / 운영자 SSO)",
+   "ok": true,
+   "detail": "('고객사 담당자\\n운영자가 발급한 <b>포털 토큰(pp_)</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.\\nAIDODO 운영자\\n상단 <', '통합 로그인(SSO)은 AIDODO 운영자 확인용입니다. 고객사 담당자는 아래에서 운영자가 발급한 포털 토큰(pp_)으로 접속하세요.')"
+  },
+  {
+   "name": "V25 390 ?site=b2b 넘침 0 · 전환 바",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [
+  "/workspace/downloads/live-b2b-my-simple-1440.png",
+  "/workspace/downloads/live-b2b-my-all-1440.png",
+  "/workspace/downloads/live-kamf-billing-1440.png",
+  "/workspace/downloads/live-cookie-sso-b2b-1440.png",
+  "/workspace/downloads/live-admin-guest-1440.png",
+  "/workspace/downloads/live-admin-trade-1440.png",
+  "/workspace/downloads/live-admin-trade-test-1440.png",
+  "/workspace/downloads/live-portal-rolebox-1440.png",
+  "/workspace/downloads/live-b2b-my-simple-390.png"
+ ],
+ "ok": true
+}
