@@ -1,0 +1,84 @@
+{
+  "checks": [
+    {
+      "name": "fresh: 가입 안내 문구",
+      "ok": true,
+      "detail": "가입되었습니다. bitcard1+accountqa12190524@gmail.com 로 확인 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요. 확인 메일 다시 받기"
+    },
+    {
+      "name": "fresh: ok 스타일",
+      "ok": true,
+      "detail": "alert show ok"
+    },
+    {
+      "name": "fresh: 확인 메일 다시 받기 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fresh: 로그인 탭 이메일 채움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing: 이미 가입 안내",
+      "ok": true,
+      "detail": "이 이메일(bitcard1@gmail.com)은 이미 가입되어 있습니다. 그래서 확인 메일을 새로 보내지 않았습니다. 이미 확인된 계정이면 로그인하시면 되고, 비밀번호를 모르시면 재설정으로 받아 주세요. 메일함에 확인 메일이 보이지 않는다면 스팸함도 한번 확인해 주세요. 비밀번호 재설정"
+    },
+    {
+      "name": "existing: '메일을 보냈습니다'라고 하지 않음",
+      "ok": true,
+      "detail": "이 이메일(bitcard1@gmail.com)은 이미 가입되어 있습니다. 그래서 확인 메일을 새로 보내지 않았습니다. 이미 확인된 계정이면 로그인하시면 되고, 비밀번호를 모르시면 재설정으로 받아 주세요. 메일함에 확인 메일이 보이지 않는다면 스팸함도 한번 확인해 주세요. 비밀번호 재설정"
+    },
+    {
+      "name": "existing: info 스타일",
+      "ok": true,
+      "detail": "alert show info"
+    },
+    {
+      "name": "existing: 비밀번호 재설정 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing: 로그인 탭 이메일 채움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "existing: 재설정 탭 이동 + 이메일 채움",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN existing: already registered 안내",
+      "ok": true,
+      "detail": "This email (bitcard1@gmail.com) is already registered, so no new confirmation email was sent. If your account is already confirmed, just sign in; if you don't k"
+    },
+    {
+      "name": "가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "페이지 에러 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "fail": [],
+  "console_errors": [],
+  "page_errors": [],
+  "shots": [
+    "/workspace/downloads/account-signup-fresh.png",
+    "/workspace/downloads/account-signup-existing.png",
+    "/workspace/downloads/account-signup-existing-en.png"
+  ],
+  "fresh": "bitcard1+accountqa12190524@gmail.com",
+  "overflow": 0
+}
