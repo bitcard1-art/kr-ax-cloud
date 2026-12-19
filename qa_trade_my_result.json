@@ -161,6 +161,46 @@
    "detail": ""
   },
   {
+   "name": "J1 admin+KAMF + site=trade → Trade MY 표시 · KAMF MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "J2 admin 밴드 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "J3 dash-head 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "J4 Trade MY 제목·5탭 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "J5 Trade MY 가 화면 맨 위(y < 200)",
+   "ok": true,
+   "detail": "{'y': 89, 'h': 540.28125}"
+  },
+  {
+   "name": "J6 admin 390: Trade MY 표시 · 밴드 숨김 · 맨 위",
+   "ok": true,
+   "detail": "{'y': 77}"
+  },
+  {
+   "name": "J7 admin 390 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "K1 site=cloud + KAMF 권한 → KAMF MY 표시 · Trade MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "Z 콘솔 에러 0",
    "ok": true,
    "detail": "[]"

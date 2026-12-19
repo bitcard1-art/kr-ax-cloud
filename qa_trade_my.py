@@ -83,7 +83,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--disable-dev-shm-usage"])
 
-        def new_page(vp, roles=None, lang="ko", site="trade"):
+        def new_page(vp, roles=None, lang="ko", site="trade", admin=False):
             ctx = browser.new_context(viewport=vp, device_scale_factor=1)
             page = ctx.new_page()
             page.on("console", lambda m: res["console_errors"].append(m.text[:200]) if m.type == "error" else None)
@@ -107,10 +107,12 @@ def main():
                     route.fulfill(status=200, content_type="application/json", body=json.dumps(out))
                 page.route("**" + path + "*", h)
 
-            mock("/auth/v1/user", {"id": me["user"]["id"], "email": EMAIL, "app_metadata": {"role": "customer"}})
+            mock("/auth/v1/user", {"id": me["user"]["id"], "email": EMAIL,
+                                  "app_metadata": {"role": "admin", "roles": ["admin"]} if admin else {"role": "customer"}})
+            # 실제 API(/v1/account/config?site=trade)는 site:"aidodo" 를 돌려줘 state.site 를 덮어쓴다 — 그 조건 그대로 재현.
             mock("/v1/account/config", {"supabaseUrl": "https://gpuqbakwiktozqaidzck.supabase.co",
                                         "supabaseAnonKey": "sb_publishable_qqJ_3RECSH-rzaYL_Nmh9A_0VFYF9-m",
-                                        "siteUrl": "https://cloud.aidodo.kr/account/", "roles": [], "roleOptions": []})
+                                        "siteUrl": "https://cloud.aidodo.kr/account/", "site": "aidodo", "roles": [], "roleOptions": []})
             mock("/v1/account/me", me)
             mock("/v1/account/inquiries", {"ok": True, "authenticated": True, "inquiries": [], "summary": me["summary"]})
             mock("/v1/showcase/sync", {"ok": True, "entries": {"upserted": [], "deleted": []}, "profile": {"upserted": [], "deleted": []}})
@@ -259,6 +261,34 @@ def main():
         # ── I. owner 역할 + ?site=trade → Trade MY (KAMF MY 보다 우선) ──
         ctx, page, st = new_page({"width": 1440, "height": 900}, roles=["owner", "supplier"])
         check("I1 owner + site=trade → Trade MY", page.locator("#tradeMy").is_visible() and not page.locator("#kamfMy").is_visible())
+        ctx.close()
+
+        # ── J. 관리자(대표님) 계정 + KAMF 권한 + ?site=trade → Trade MY 최우선 · 관리자 밴드 숨김 ──
+        ctx, page, st = new_page({"width": 1440, "height": 900}, roles=["owner", "kamf", "supplier"], admin=True)
+        check("J1 admin+KAMF + site=trade → Trade MY 표시 · KAMF MY 숨김",
+              page.locator("#tradeMy").is_visible() and not page.locator("#kamfMy").is_visible())
+        check("J2 admin 밴드 숨김", not page.locator("#adminBand").is_visible())
+        check("J3 dash-head 숨김", not page.locator(".dash-head").is_visible())
+        check("J4 Trade MY 제목·5탭 표시", page.locator("#tmH1").is_visible() and page.locator("#tmTabs [data-tmtab]").count() == 5
+              and all(page.locator("#tmTabs [data-tmtab]").nth(i).is_visible() for i in range(5)))
+        b_top = page.evaluate("() => { const r = document.querySelector('#tradeMy').getBoundingClientRect(); return {y: r.y, h: r.height}; }")
+        check("J5 Trade MY 가 화면 맨 위(y < 200)", b_top["y"] < 200, b_top)
+        page.screenshot(path=os.path.join(OUT, "trade-my-admin-1440.png"), full_page=True)
+        ctx.close()
+
+        ctx, page, st = new_page({"width": 390, "height": 844}, roles=["owner", "kamf", "supplier"], admin=True)
+        b_top = page.evaluate("() => { const r = document.querySelector('#tradeMy').getBoundingClientRect(); return {y: r.y}; }")
+        check("J6 admin 390: Trade MY 표시 · 밴드 숨김 · 맨 위",
+              page.locator("#tradeMy").is_visible() and not page.locator("#adminBand").is_visible() and not page.locator("#kamfMy").is_visible() and b_top["y"] < 220, b_top)
+        ov = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: innerWidth})")
+        check("J7 admin 390 가로 넘침 0", ov["sw"] <= ov["iw"], ov)
+        page.screenshot(path=os.path.join(OUT, "trade-my-admin-390.png"), full_page=True)
+        ctx.close()
+
+        # ── K. KAMF 권한만 있고 ?site=trade 가 아니면 KAMF MY 유지 ──
+        ctx, page, st = new_page({"width": 1440, "height": 900}, roles=["owner", "kamf", "supplier"], site="cloud")
+        check("K1 site=cloud + KAMF 권한 → KAMF MY 표시 · Trade MY 숨김",
+              page.locator("#kamfMy").is_visible() and not page.locator("#tradeMy").is_visible())
         ctx.close()
 
         browser.close()

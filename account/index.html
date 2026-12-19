@@ -4010,7 +4010,8 @@
   function kmIsKamf() {
     if (!state.me) return false;
     // ?site=trade — Trade 입점 기업 전용 MY 를 띄운다(명시적 캄프 유입 파라미터가 없으면 KAMF MY 보다 우선).
-    if (state.site === "trade" && !kmIsForced()) return false;
+    // API config 의 cfg.site 덮어쓰기와 무관하게 URL 기준(tmIsTrade)으로 판단한다.
+    if (tmIsTrade() && !kmIsForced()) return false;
     try {
       const p = new URLSearchParams(location.search);
       const mode = String(p.get("mode") || "").toLowerCase();
@@ -4176,14 +4177,17 @@
 
   /* ── 진입 · 새로고침 ── */
   function kmApplyMode() {
-    const on = kmIsKamf();
-    const onT = !on && tmIsTrade();
+    // ?site=trade → Trade MY 최우선. KAMF 가입/관리자 권한이 있어도 Trade MY 를 연다.
+    const onT = tmIsTrade();
+    const on = !onT && kmIsKamf();
     KM.mode = on;
-    const kmEl = $("#kamfMy"), tmEl = $("#tradeMy"), ax = $("#axMyBody"), dh = $(".dash-head");
+    const kmEl = $("#kamfMy"), tmEl = $("#tradeMy"), ax = $("#axMyBody"), dh = $(".dash-head"), ab = $("#adminBand");
     if (kmEl) kmEl.hidden = !on;
     if (tmEl) tmEl.hidden = !onT;
     if (ax) ax.hidden = on || onT;
     if (dh) dh.classList.toggle("hidden", on || onT);
+    // Trade MY 화면에서는 관리자 전용 바로가기 밴드가 맨 위를 차지하지 않도록 숨긴다.
+    if (ab && onT) ab.hidden = true;
     if (on) kmRender();
     if (onT) tmRender();
   }
@@ -5726,10 +5730,10 @@
       state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
-      if (kmIsKamf()) {
-        kmEnter();
-      } else if (tmIsTrade()) {
+      if (tmIsTrade()) {
         tmEnter();
+      } else if (kmIsKamf()) {
+        kmEnter();
       } else {
         initActivity();
         const invAllWrap = $("#invAllWrap");
