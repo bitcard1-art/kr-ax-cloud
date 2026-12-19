@@ -6694,6 +6694,12 @@
       ? rows.map((r) => utRowHtml(r, cmap)).join("")
       : '<div class="ut-empty"><b>조건에 맞는 TRACE가 없습니다</b>필터를 넓히거나 테스트 건 표시를 켜 보세요.</div>';
   }
+  function utConsultFallbackChips(r) {
+    const oc = String((r && r.outcome) || "");
+    const st = ["agreed", "handed_over", "approval_requested"].indexOf(oc) >= 0 ? oc : (r && r.status === "awaiting_approval" ? "approval_requested" : (r && r.status === "closed" ? "agreed" : "consulting"));
+    return '<span class="ut-chip" style="background:var(--violet-soft);color:#4b2f9e">🏛️ 도도 광장 협의</span>' +
+      '<span class="ut-csb ' + esc(st) + '">' + esc(WF_CONSULT_STATUS[st] || st) + "</span>";
+  }
   function utConsultChips(cw) {
     if (!cw || !cw.consult) return "";
     const c = cw.consult || {};
@@ -6720,7 +6726,7 @@
         '<div class="ut-top">' +
           '<span class="badge ' + esc(UT_STATUS_BADGE[r.status] || "b-open") + '">' + esc(r.status_label || UT_STATUS_LABEL[r.status] || r.status || "—") + "</span>" +
           utGateBadge(r) +
-          (isConsult ? utConsultChips(cw) : ('<span class="ut-chip blue">' + esc(utAreaLabel(r.area)) + "</span>")) +
+          (isConsult ? (cw ? utConsultChips(cw) : utConsultFallbackChips(r)) : ('<span class="ut-chip blue">' + esc(utAreaLabel(r.area)) + "</span>")) +
           '<span class="ut-chip">' + esc(utSiteLabel(r.site)) + "</span>" +
           (test ? '<span class="ut-test">테스트</span>' : "") +
           (r.requires_human ? '<span class="ut-chip warn">사람 확인 필요</span>' : "") +
@@ -6976,7 +6982,7 @@
       if (f.division) qs.set("division", f.division);
       if (f.kind) qs.set("kind", f.kind);
       if (f.status) qs.set("status", f.status);
-      if (f.showTest) qs.set("include_test", "true");
+      qs.set("include_test", "true");
       const d = await api("/v1/dodo/worklog?" + qs.toString());
       wf.data = d || null;
       wf.error = "";
@@ -7154,15 +7160,18 @@
       return;
     }
     if (!wf.data) { el.innerHTML = '<div class="ut-empty">불러오는 중…</div>'; return; }
-    const items = Array.isArray(wf.data.items) ? wf.data.items : [];
+    const allItems = Array.isArray(wf.data.items) ? wf.data.items : [];
+    const showTest = Boolean(wf.filters && wf.filters.showTest);
+    const items = showTest ? allItems : allItems.filter((it) => !it.is_test);
+    const hiddenTest = allItems.length - items.length;
     const st = wf.data.stats || {};
     if (note) note.textContent = "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · " + (wf.data.scope === "all" ? "운영자 전체" : "공개 범위");
     if (cnt) {
       const bt = st.by_type || {};
       const bst = st.by_status || {};
-      cnt.innerHTML = "전체 <b>" + num(wf.data.total != null ? wf.data.total : items.length) + "건</b> 중 <b>" + num(items.length) + "건</b> 표시"
+      cnt.innerHTML = "전체 <b>" + num(wf.data.total != null ? wf.data.total : allItems.length) + "건</b> 중 <b>" + num(items.length) + "건</b> 표시"
         + (bt.consult != null || bt.record != null ? " · 🏛️ 협의 안건 " + num(bt.consult || 0) + "건 (협의중 " + num(bst.consulting || 0) + " · 합의완료 " + num(bst.agreed || 0) + " · 의장 승인 요청 " + num(bst.approval_requested || 0) + " · 이관 " + num(bst.handed_over || 0) + ") · 📋 처리 기록 " + num(bt.record || 0) + "건" : "")
-        + (st.test ? " · 테스트 " + num(st.test) + "건" : "")
+        + (hiddenTest ? " · 테스트 " + num(hiddenTest) + "건 숨김" : "")
         + (wf.at ? " · 갱신 " + esc(fmtTime(new Date(wf.at).toISOString())) : "");
     }
     el.innerHTML = items.length
