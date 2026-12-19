@@ -1,0 +1,775 @@
+{
+ "checks": [
+  {
+   "name": "V0 로그인 세션 · SSO 쿠키",
+   "ok": true,
+   "detail": "{'status': 201, 'authed': True}"
+  },
+  {
+   "name": "A 1440 kamf 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'h"
+  },
+  {
+   "name": "A 1440 kamf ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 180, 'bx': 232}"
+  },
+  {
+   "name": "A 1440 kamf 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'h"
+  },
+  {
+   "name": "A 1440 kamf ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nKAMF · 기업·매장 센터', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{"
+  },
+  {
+   "name": "A 1440 kamf 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nKAMF · 기업·매장 센터', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{"
+  },
+  {
+   "name": "A 1440 kamf 전용 MY 탭 6개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 우리 회사 GEO 분석', '② CS 들어온 내역', '③ 판크·피클 가이드', '④ 사전조율·협업', '⑤ 캄프 연동 관리', '⑥ 내 요금제·결제']"
+  },
+  {
+   "name": "A 1440 kamf 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 1440 kamf 해당 사이트로 돌아가기 → https://kamf.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 kamf.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://kamf.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 1440 kamf 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 1440 kamf ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'h"
+  },
+  {
+   "name": "A 1440 kamf 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'h"
+  },
+  {
+   "name": "A 1440 kamf ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'h"
+  },
+  {
+   "name": "A 1440 kamf 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 1440 kamf 서랍 활성 탭 = cs",
+   "ok": true,
+   "detail": "['km:cs']"
+  },
+  {
+   "name": "A 1440 kamf 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=kamf&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 1440 kamf 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 1440 kamf 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 1440 b2b 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on"
+  },
+  {
+   "name": "A 1440 b2b ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 180, 'bx': 232}"
+  },
+  {
+   "name": "A 1440 b2b 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on"
+  },
+  {
+   "name": "A 1440 b2b ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO B2B · 통합 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns':"
+  },
+  {
+   "name": "A 1440 b2b 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO B2B · 통합 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns':"
+  },
+  {
+   "name": "A 1440 b2b 전용 MY 탭 3개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 통합 현황', '② 공급 (판매·견적·수주)', '③ 바이어 (구매·RFQ·발주)']"
+  },
+  {
+   "name": "A 1440 b2b 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 1440 b2b 해당 사이트로 돌아가기 → https://b2b.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 b2b.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://b2b.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 1440 b2b 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 1440 b2b ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on"
+  },
+  {
+   "name": "A 1440 b2b 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on"
+  },
+  {
+   "name": "A 1440 b2b ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on"
+  },
+  {
+   "name": "A 1440 b2b 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 1440 b2b 서랍 활성 탭 = supply",
+   "ok": true,
+   "detail": "['bm:supply']"
+  },
+  {
+   "name": "A 1440 b2b 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=b2b&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 1440 b2b 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 1440 b2b 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 1440 bpo 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', '"
+  },
+  {
+   "name": "A 1440 bpo ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 180, 'bx': 232}"
+  },
+  {
+   "name": "A 1440 bpo 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', '"
+  },
+  {
+   "name": "A 1440 bpo ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO AI BPO · 고객사 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'bt"
+  },
+  {
+   "name": "A 1440 bpo 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO AI BPO · 고객사 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'bt"
+  },
+  {
+   "name": "A 1440 bpo 전용 MY 탭 3개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 위탁 업무 현황', '② 계약 트랙 (A · B)', '③ 정산·계약 상태']"
+  },
+  {
+   "name": "A 1440 bpo 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 1440 bpo 해당 사이트로 돌아가기 → https://bpo.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 bpo.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://bpo.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 1440 bpo 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 1440 bpo ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', '"
+  },
+  {
+   "name": "A 1440 bpo 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', '"
+  },
+  {
+   "name": "A 1440 bpo ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', '"
+  },
+  {
+   "name": "A 1440 bpo 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 1440 bpo 서랍 활성 탭 = tracks",
+   "ok": true,
+   "detail": "['bp:tracks']"
+  },
+  {
+   "name": "A 1440 bpo 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=bpo&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 1440 bpo 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 1440 bpo 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 1440 trade 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 1440 trade ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 180, 'bx': 232}"
+  },
+  {
+   "name": "A 1440 trade 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 1440 trade ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO Trade · 입점 기업 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'b"
+  },
+  {
+   "name": "A 1440 trade 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO Trade · 입점 기업 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'b"
+  },
+  {
+   "name": "A 1440 trade 전용 MY 탭 5개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 입점·KYB·판크', '② 내 호가 (ASK·BID)', '③ AI 협상·PPR 승인함', '④ 비공개 정책 한도', '⑤ 결제 조건·수수료']"
+  },
+  {
+   "name": "A 1440 trade 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 1440 trade 해당 사이트로 돌아가기 → https://trade.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 trade.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://trade.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 1440 trade 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 1440 trade ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 1440 trade 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 1440 trade ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 1440 trade 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 1440 trade 서랍 활성 탭 = listings",
+   "ok": true,
+   "detail": "['tm:listings']"
+  },
+  {
+   "name": "A 1440 trade 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=trade&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 1440 trade 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 1440 trade 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 390 kamf 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'href"
+  },
+  {
+   "name": "A 390 kamf ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 12, 'bx': 58}"
+  },
+  {
+   "name": "A 390 kamf 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'href"
+  },
+  {
+   "name": "A 390 kamf ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nKAMF · 기업·매장 센터', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{'t'"
+  },
+  {
+   "name": "A 390 kamf 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nKAMF · 기업·매장 센터', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{'t'"
+  },
+  {
+   "name": "A 390 kamf 전용 MY 탭 6개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 우리 회사 GEO 분석', '② CS 들어온 내역', '③ 판크·피클 가이드', '④ 사전조율·협업', '⑤ 캄프 연동 관리', '⑥ 내 요금제·결제']"
+  },
+  {
+   "name": "A 390 kamf 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 390 kamf 해당 사이트로 돌아가기 → https://kamf.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 kamf.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://kamf.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 390 kamf 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 390 kamf ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'href"
+  },
+  {
+   "name": "A 390 kamf 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'href"
+  },
+  {
+   "name": "A 390 kamf ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'km:geo', 'act': None, 'cls': 'nav-btn on', 'href"
+  },
+  {
+   "name": "A 390 kamf 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 390 kamf 서랍 활성 탭 = cs",
+   "ok": true,
+   "detail": "['km:cs']"
+  },
+  {
+   "name": "A 390 kamf 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=kamf&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 390 kamf 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 390 kamf 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 390 b2b 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 390 b2b ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 12, 'bx': 58}"
+  },
+  {
+   "name": "A 390 b2b 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 390 b2b ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO B2B · 통합 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{"
+  },
+  {
+   "name": "A 390 b2b 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO B2B · 통합 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns': [{"
+  },
+  {
+   "name": "A 390 b2b 전용 MY 탭 3개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 통합 현황', '② 공급 (판매·견적·수주)', '③ 바이어 (구매·RFQ·발주)']"
+  },
+  {
+   "name": "A 390 b2b 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 390 b2b 해당 사이트로 돌아가기 → https://b2b.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 b2b.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://b2b.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 390 b2b 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 390 b2b ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 390 b2b 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 390 b2b ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bm:overview', 'act': None, 'cls': 'nav-btn on', "
+  },
+  {
+   "name": "A 390 b2b 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 390 b2b 서랍 활성 탭 = supply",
+   "ok": true,
+   "detail": "['bm:supply']"
+  },
+  {
+   "name": "A 390 b2b 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=b2b&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 390 b2b 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 390 b2b 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 390 bpo 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', 'hre"
+  },
+  {
+   "name": "A 390 bpo ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 12, 'bx': 58}"
+  },
+  {
+   "name": "A 390 bpo 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', 'hre"
+  },
+  {
+   "name": "A 390 bpo ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO AI BPO · 고객사 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns'"
+  },
+  {
+   "name": "A 390 bpo 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO AI BPO · 고객사 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns'"
+  },
+  {
+   "name": "A 390 bpo 전용 MY 탭 3개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 위탁 업무 현황', '② 계약 트랙 (A · B)', '③ 정산·계약 상태']"
+  },
+  {
+   "name": "A 390 bpo 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 390 bpo 해당 사이트로 돌아가기 → https://bpo.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 bpo.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://bpo.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 390 bpo 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 390 bpo ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', 'hre"
+  },
+  {
+   "name": "A 390 bpo 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', 'hre"
+  },
+  {
+   "name": "A 390 bpo ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'bp:work', 'act': None, 'cls': 'nav-btn on', 'hre"
+  },
+  {
+   "name": "A 390 bpo 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 390 bpo 서랍 활성 탭 = tracks",
+   "ok": true,
+   "detail": "['bp:tracks']"
+  },
+  {
+   "name": "A 390 bpo 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=bpo&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 390 bpo 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 390 bpo 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A 390 trade 기본 접힘 · 헤더 ☰",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', 'hr"
+  },
+  {
+   "name": "A 390 trade ☰ 로고 왼쪽 · 헤더 안",
+   "ok": true,
+   "detail": "{'tx': 12, 'bx': 58}"
+  },
+  {
+   "name": "A 390 trade 넘침 0(닫힘)",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', 'hr"
+  },
+  {
+   "name": "A 390 trade ☰ 클릭 → 서랍 열림",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO Trade · 입점 기업 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns"
+  },
+  {
+   "name": "A 390 trade 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO Trade · 입점 기업 MY', 'groups': ['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account'], 'btns"
+  },
+  {
+   "name": "A 390 trade 전용 MY 탭 5개 · 11대 플랫폼 목록 없음(심플)",
+   "ok": true,
+   "detail": "['① 입점·KYB·판크', '② 내 호가 (ASK·BID)', '③ AI 협상·PPR 승인함', '④ 비공개 정책 한도', '⑤ 결제 조건·수수료']"
+  },
+  {
+   "name": "A 390 trade 이동/계정 항목 (전체 서비스 MY · 사이트 · 계정 설정 · 로그아웃)",
+   "ok": true,
+   "detail": "['all', 'account', 'logout']"
+  },
+  {
+   "name": "A 390 trade 해당 사이트로 돌아가기 → https://trade.aidodo.kr/",
+   "ok": true,
+   "detail": "[{'t': '해당 사이트로 돌아가기 trade.aidodo.kr ↗', 'tab': None, 'act': None, 'cls': 'nav-btn', 'href': 'https://trade.aidodo.kr/', 'target': '_blank', 'rel': 'noopener'}]"
+  },
+  {
+   "name": "A 390 trade 그룹 헤딩 3개",
+   "ok": true,
+   "detail": "['이 서비스 메뉴 This service menu', '이동 Go to', '계정 Account']"
+  },
+  {
+   "name": "A 390 trade ✕ 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', 'hr"
+  },
+  {
+   "name": "A 390 trade 베일 바깥 클릭 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', 'hr"
+  },
+  {
+   "name": "A 390 trade ESC 닫기",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': 'tm:entry', 'act': None, 'cls': 'nav-btn on', 'hr"
+  },
+  {
+   "name": "A 390 trade 서랍 탭 클릭 → 패널 전환 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'vis2': True, 'open': False}"
+  },
+  {
+   "name": "A 390 trade 서랍 활성 탭 = listings",
+   "ok": true,
+   "detail": "['tm:listings']"
+  },
+  {
+   "name": "A 390 trade 전체 서비스 MY 보기 → 통합 MY(?all=1)",
+   "ok": true,
+   "detail": "{'url': 'https://cloud.aidodo.kr/account/?site=trade&stay=1&v=9ea53c6&all=1&tab=inquiries', 'open': False}"
+  },
+  {
+   "name": "A 390 trade 통합 MY 서랍 5섹션 + 11대 플랫폼",
+   "ok": true,
+   "detail": "['aidodo.kr', 'axc.aidodo.kr', 'cloud.aidodo.kr', 'b2b.aidodo.kr', 'bpo.aidodo.kr', 'pay.aidodo.kr', 'kamf.aidodo.kr', 'pro.aidodo.kr', 'showcase.aidodo.kr', 'geo.aidodo.kr', 'trade.aidodo.kr']"
+  },
+  {
+   "name": "A 390 trade 복귀 후 넘침 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B 1440 all 기본 접힘 · ☰ · 넘침 0",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': None, 'act': 'inq', 'cls': 'nav-btn', 'href': "
+  },
+  {
+   "name": "B 1440 all 열림 · 내 MY 5섹션 · 11대 플랫폼 · 계정/로그아웃",
+   "ok": true,
+   "detail": "['inq', 'activity', 'profile', 'settle', 'devices', 'account', 'logout']"
+  },
+  {
+   "name": "B 1440 all 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 180, 'toggleW': 38, 'toggleY': 11, 'brandX': 232, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO 통합 회원', 'groups': ['내 MY My page', '11대 플랫폼 바로가기 11 platforms', '계정 Account'], 'btns': [{"
+  },
+  {
+   "name": "B 1440 all '로그인 기기' → sessions 패널 · 스크롤 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'shown': True, 'y': 74, 'open': False}"
+  },
+  {
+   "name": "B 1440 all '프로필' → 프로필 패널 상단 스크롤",
+   "ok": true,
+   "detail": "74"
+  },
+  {
+   "name": "B 390 all 기본 접힘 · ☰ · 넘침 0",
+   "ok": true,
+   "detail": "{'open': False, 'navX': -306, 'navW': 300, 'vis': 'hidden', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'false', 'navAria': 'true', 'veil': False, 'overflow': 0, 'title': '', 'groups': ['', '', ''], 'btns': [{'t': '', 'tab': None, 'act': 'inq', 'cls': 'nav-btn', 'href': Non"
+  },
+  {
+   "name": "B 390 all 열림 · 내 MY 5섹션 · 11대 플랫폼 · 계정/로그아웃",
+   "ok": true,
+   "detail": "['inq', 'activity', 'profile', 'settle', 'devices', 'account', 'logout']"
+  },
+  {
+   "name": "B 390 all 넘침 0(열림)",
+   "ok": true,
+   "detail": "{'open': True, 'navX': 0, 'navW': 300, 'vis': 'visible', 'toggleX': 12, 'toggleW': 38, 'toggleY': 9, 'brandX': 58, 'expanded': 'true', 'navAria': 'false', 'veil': True, 'overflow': 0, 'title': '마이페이지\\nAIDODO 통합 회원', 'groups': ['내 MY My page', '11대 플랫폼 바로가기 11 platforms', '계정 Account'], 'btns': [{'t'"
+  },
+  {
+   "name": "B 390 all '로그인 기기' → sessions 패널 · 스크롤 · 서랍 닫힘",
+   "ok": true,
+   "detail": "{'shown': True, 'y': 74, 'open': False}"
+  },
+  {
+   "name": "B 390 all '프로필' → 프로필 패널 상단 스크롤",
+   "ok": true,
+   "detail": "74"
+  },
+  {
+   "name": "C EN 라벨 (?site=kamf&lang=en)",
+   "ok": true,
+   "detail": "{'missing': [], 'txt': 'A\\nMy page\\nKAMF · company & store centre\\n✕\\n\\nThis service menu\\n이 서비스 메뉴\\n\\n①\\nOur GEO analysis\\n②\\nCS inbox\\n③\\nPANC & Pickle guide\\n④\\nPre-arrangement & collab\\n⑤\\nKAMF setup\\n⑥\\nPlan & billing\\n\\nGo to\\n이동\\n\\nView all '}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "bad_requests": [],
+ "shots": [
+  "/workspace/downloads/account-drawer-kamf-1440-default.png",
+  "/workspace/downloads/account-drawer-kamf-1440-open.png",
+  "/workspace/downloads/account-drawer-all-1440-open.png",
+  "/workspace/downloads/account-drawer-b2b-1440-default.png",
+  "/workspace/downloads/account-drawer-b2b-1440-open.png",
+  "/workspace/downloads/account-drawer-bpo-1440-default.png",
+  "/workspace/downloads/account-drawer-bpo-1440-open.png",
+  "/workspace/downloads/account-drawer-trade-1440-default.png",
+  "/workspace/downloads/account-drawer-trade-1440-open.png",
+  "/workspace/downloads/account-drawer-kamf-390-default.png",
+  "/workspace/downloads/account-drawer-kamf-390-open.png",
+  "/workspace/downloads/account-drawer-all-390-open.png",
+  "/workspace/downloads/account-drawer-b2b-390-default.png",
+  "/workspace/downloads/account-drawer-b2b-390-open.png",
+  "/workspace/downloads/account-drawer-bpo-390-default.png",
+  "/workspace/downloads/account-drawer-bpo-390-open.png",
+  "/workspace/downloads/account-drawer-trade-390-default.png",
+  "/workspace/downloads/account-drawer-trade-390-open.png",
+  "/workspace/downloads/account-drawer-all-1440-default.png",
+  "/workspace/downloads/account-drawer-all-1440-open.png",
+  "/workspace/downloads/account-drawer-all-390-default.png",
+  "/workspace/downloads/account-drawer-all-390-open.png",
+  "/workspace/downloads/account-drawer-kamf-1440-open-en.png"
+ ],
+ "logged_out": true,
+ "ok": true
+}
