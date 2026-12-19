@@ -1,0 +1,157 @@
+{
+ "checks": [
+  {
+   "name": "1 로그인 전: 로그인 폼·대시보드 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1 로그인 전: 패널 대시보드 안(숨김 상태)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1 로그인 전: 콘솔·페이지 에러 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 1440: 대시보드·패널 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 1440: 제목 '연결된 로그인 수단'",
+   "ok": true,
+   "detail": "연결된 로그인 수단"
+  },
+  {
+   "name": "2 1440: 4행(이메일·Google·카카오·네이버)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "2 1440: 연결 수 = 실 identities 1개와 일치",
+   "ok": true,
+   "detail": "1개 연결됨 vs 1"
+  },
+  {
+   "name": "2 1440: 연결된 제공자 목록 = Supabase identities",
+   "ok": true,
+   "detail": "['email'] vs ['email']"
+  },
+  {
+   "name": "2 1440: email 행 연결 이메일 표시",
+   "ok": true,
+   "detail": "@\n이메일\n연결됨\nbitcard1@gmail.com"
+  },
+  {
+   "name": "2 1440: 연결 해제 버튼 수 = 0 (2개 이상일 때만)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "2 1440: Google 미연결 → '연결하기' 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 1440: kakao 미활성 → 준비 중",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 1440: naver 미활성 → 준비 중",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 1440: 가로 넘침 0",
+   "ok": true,
+   "detail": "1440>1440"
+  },
+  {
+   "name": "2 1440: 콘솔·페이지 에러 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3 연결하기: authorize → Google 동의 화면 이동·연결 표시 저장",
+   "ok": true,
+   "detail": "{\"provider\":\"google\",\"at\":1797687546286}"
+  },
+  {
+   "name": "2 390: 대시보드·패널 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 390: 제목 '연결된 로그인 수단'",
+   "ok": true,
+   "detail": "연결된 로그인 수단"
+  },
+  {
+   "name": "2 390: 4행(이메일·Google·카카오·네이버)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "2 390: 연결 수 = 실 identities 1개와 일치",
+   "ok": true,
+   "detail": "1개 연결됨 vs 1"
+  },
+  {
+   "name": "2 390: 연결된 제공자 목록 = Supabase identities",
+   "ok": true,
+   "detail": "['email'] vs ['email']"
+  },
+  {
+   "name": "2 390: email 행 연결 이메일 표시",
+   "ok": true,
+   "detail": "@\n이메일\n연결됨\nbitcard1@gmail.com"
+  },
+  {
+   "name": "2 390: 연결 해제 버튼 수 = 0 (2개 이상일 때만)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "2 390: Google 미연결 → '연결하기' 버튼",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 390: kakao 미활성 → 준비 중",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 390: naver 미활성 → 준비 중",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2 390: 가로 넘침 0",
+   "ok": true,
+   "detail": "390>390"
+  },
+  {
+   "name": "2 390: 콘솔·페이지 에러 0",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "ok": true,
+ "live_identities": [
+  "email"
+ ],
+ "live_emails": {
+  "email": "bitcard1@gmail.com"
+ },
+ "link_click": "authorize_ok_redirect",
+ "shots": [
+  "/workspace/downloads/account-linked-identities-live-1440.png",
+  "/workspace/downloads/account-linked-identities-live-390.png"
+ ],
+ "session_revoked": true
+}

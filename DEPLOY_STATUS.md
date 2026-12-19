@@ -8,7 +8,8 @@
 - **SSO 쿠키 전용(ssoOnly)·사이드 서랍**: 쿠키 세션만 있으면 연결 관리 안내(직접 변경 불가). ☰ 서랍에 **연결된 계정** 메뉴 추가 → `#identitiesPanel` 이동.
 - **5개국어**: ko·en·ja·vi·zh 문구·오류 메시지(변수 `{provider}`·`{n}`).
 - **검증(로컬 목, Playwright)** — `qa_account_identities.py` **78/78**: 1440·390 4행·연결 수·이메일 표시·준비 중·연결 해제 2개·넘침 0, 신원 1개 해제 불가, authorize 요청(경로·provider·skip_http_redirect·redirect_to=?all=1·Bearer·apikey)→mock Google→콜백 성공(성공 안내·2개 갱신·marker 제거·역할 화면 미이동), 연결 오류 콜백 4종, 해제 성공/오류 2종, 5개국어, ssoOnly, 사이드 서랍. 콘솔·페이지 에러 0.
-- **스크린샷**: `downloads/account-linked-identities-1440.png` · `downloads/account-linked-identities-390.png` · `downloads/account-linked-identities-390-en.png`
+- **검증(라이브, Playwright)** — `verify_account_identities_live.py` **28/28**: 로그인 전 로그인 폼·패널 숨김, 로그인 후(1440·390) 실 Supabase identities(email 1개)·이메일 표시·Google '연결하기'·카카오/네이버 준비 중·가로 넘침 0·콘솔/페이지 에러 0. Google '연결하기' 클릭 → `GET /auth/v1/user/identities/authorize` 200 `{url}` → Google 동의 화면 이동 확인(**Manual Linking 활성 상태**, 동의하지 않아 실제 연결 없음). 계정 세션은 종료 시 로그아웃.
+- **스크린샷**: `downloads/account-linked-identities-1440.png` · `downloads/account-linked-identities-390.png` · `downloads/account-linked-identities-390-en.png` · `downloads/account-linked-identities-live-1440.png` · `downloads/account-linked-identities-live-390.png`
 - **참고**: Supabase 대시보드의 Google OAuth·Manual Linking 설정은 별도 서브에이전트 담당(이 작업은 코드·배포·프론트 검증만). Manual Linking 이 꺼져 있으면 연결 시작 시 `계정 연결 기능이 아직 준비 중입니다` 안내가 뜨고, 켜지는 순간 코드 수정 없이 작동한다.
 
 ---
