@@ -106,8 +106,8 @@
       spaceOwner: "사장님 관리 화면", spaceKamf: "KAMF 내 기업·매장 센터", spaceDiary: "내 일기",
       spaceInvoice: "내 인보이스", spaceSettle: "정산 계좌", spaceWallet: "포인트 지갑",
       settings: "계정 설정", admin: "관리자 콘솔", portal: "고객사 포털", roleTest: "역할 전환 테스트",
-      modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
-      owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
+      modeOwner: "사장님 모드", modeGuest: "손님 모드", logout: "로그아웃",
+      owner: "사장님", customer: "손님", expert: "전문가", client: "의뢰인", adminRole: "관리자",
       supplier: "B2B 공급(판매)", buyer: "B2B 바이어(구매)", myRoles: "내 역할", roleOpen: "전용 화면 열기",
       serviceMy: "서비스 MY", spaceB2b: "B2B 통합 MY (공급+바이어)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B 통합 MY · 공급 ↗", roleOpenBuy: "B2B 통합 MY · 바이어 ↗", b2bDesk: "b2b 데스크 · 공급+바이어 ↗",
@@ -120,8 +120,8 @@
       spaceOwner: "Owner console", spaceKamf: "KAMF company & store centre", spaceDiary: "My diary",
       spaceInvoice: "My invoices", spaceSettle: "Settlement account", spaceWallet: "Points wallet",
       settings: "Account settings", admin: "Admin console", portal: "Customer portal", roleTest: "Role test",
-      modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
-      owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
+      modeOwner: "Owner mode", modeGuest: "Guest mode", logout: "Sign out",
+      owner: "Owner", customer: "Guest", expert: "Expert", client: "Client", adminRole: "Admin",
       supplier: "B2B supplier (sell)", buyer: "B2B buyer (buy)", myRoles: "My roles", roleOpen: "Open role screen",
       serviceMy: "Service MY", spaceB2b: "B2B combined MY (supply + buy)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B combined MY · supply ↗", roleOpenBuy: "B2B combined MY · buyer ↗", b2bDesk: "b2b desk · supply + buy ↗",
@@ -237,13 +237,21 @@
       return url;
     }
   }
+  /* 이름 앞의 [테스트] 같은 대괄호 머리말은 빼고 보여 준다 — 아바타 첫 글자가 '['로 뜨지 않게. */
+  function cleanName(name) {
+    var s = String(name || "").trim();
+    var prev;
+    do { prev = s; s = s.replace(/^\s*\[[^\]]{1,24}\]\s*/, ""); } while (s !== prev);
+    s = s.replace(/\s+/g, " ").trim();
+    return s || String(name || "").trim();
+  }
   function shortName(name, max) {
-    var n = String(name || "").trim();
+    var n = cleanName(name);
     if (!n) return "";
     return n.length > max ? n.slice(0, max) : n;
   }
   function initialsOf(name, email) {
-    var base = String(name || "").trim();
+    var base = cleanName(name);
     if (base) {
       var words = base.split(/\s+/).filter(Boolean);
       if (words.length >= 2) return (words[0].charAt(0) + words[1].charAt(0)).toUpperCase();
@@ -303,7 +311,8 @@
     session: null,
     status: "loading", // loading | guest | member
     open: false,
-    busy: false
+    busy: false,
+    verified: false   // 서버에서 실제 세션을 한 번 확인했는지 — 캐시(sessionStorage)만으로는 권한을 판단하지 않게
   };
 
   /* ---------- 스타일 ---------- */
@@ -761,7 +770,7 @@
     btn.setAttribute("aria-expanded", state.open ? "true" : "false");
     btn.setAttribute("aria-label", t("menuAria") + " · " + (user.name || user.email || ""));
     btn.innerHTML =
-      '<span class="aw-av" aria-hidden="true">' + esc(user.initials || initialsOf(user.name, user.email)) + "</span>" +
+      '<span class="aw-av" aria-hidden="true">' + esc(initialsOf(user.name, user.email) || user.initials || "") + "</span>" +
       '<span class="aw-nm">' + esc(shortName(user.name || user.email || "", nameMax)) + "</span>" +
       (siteMyLabel() ? '<span class="aw-my">' + esc(siteMyLabel()) + "</span>" : "") +
       '<span class="aw-rb"></span>' + CARET;
@@ -818,11 +827,12 @@
       state.status = "guest";
       writeCache(null);
     }
+    state.verified = true;
     paint();
     updateDrawerLinks();
     prefillFields(state.session);
     try {
-      document.dispatchEvent(new CustomEvent("aidodo:account", { detail: { status: state.status, session: state.session } }));
+      document.dispatchEvent(new CustomEvent("aidodo:account", { detail: { status: state.status, session: state.session, verified: true } }));
     } catch (e) { /* ignore */ }
   }
 
@@ -949,6 +959,14 @@
 
     // 관리자 역할 테스트 값은 새로 열 때 그대로 이어진다.
     if (testRole()) document.documentElement.setAttribute("data-aidodo-role", testRole());
+
+    /* bfcache 로 돌아온 페이지(뒤로가기 등)는 세션이 옛 것일 수 있다 — 서버 확인을 다시 한다. */
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) loadSession();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && state.status !== "loading") loadSession();
+    });
   }
 
   function api() {
@@ -956,6 +974,7 @@
       refresh: function () { return loadSession(); },
       getSession: function () { return state.session; },
       status: function () { return state.status; },
+      isVerified: function () { return state.verified === true; },
       logout: doLogout,
       setLang: function (value) {
         var v = normLang(value);
