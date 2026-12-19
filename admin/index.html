@@ -591,6 +591,144 @@
     .ovb-chip{font-size:10px}
   }
 
+
+  /* ── 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 (어드민 #trace · 2026-12-20) ── */
+  .ut-toolbar{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:flex-end}
+  .ut-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:0 1 auto}
+  .ut-field>span{font-size:11px;font-weight:700;color:#7a88a0;letter-spacing:.02em}
+  .ut-field select,.ut-field input{min-height:34px;padding:6px 9px;font-size:12.5px;border:1px solid #cfd8e6;border-radius:9px;background:#fff;max-width:100%;min-width:0;width:100%}
+  .ut-field.ut-q{flex:1 1 220px;min-width:160px}
+  .ut-check{display:inline-flex;align-items:center;gap:6px;font-size:12.3px;font-weight:650;color:#3b4a66;white-space:nowrap;padding:8px 2px;min-height:34px}
+  .ut-check input{width:15px;height:15px;accent-color:#2f6fed}
+  .ut-list{display:flex;flex-direction:column}
+  .ut-card{border-top:1px solid var(--line-2);background:#fff;min-width:0}
+  .ut-card:first-child{border-top:0}
+  .ut-card.open{background:#fbfdff}
+  .ut-head{padding:13px 16px;display:flex;flex-direction:column;gap:7px;cursor:pointer;min-width:0}
+  .ut-head:hover{background:#f8faff}
+  .ut-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .ut-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .ut-id{font-family:var(--mono);font-size:10.5px;color:#8492a8;margin-left:auto;overflow-wrap:anywhere}
+  .ut-subject{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
+  .ut-meta{display:flex;gap:5px 10px;flex-wrap:wrap;font-size:11.8px;color:var(--muted);align-items:center;min-width:0}
+  .ut-meta b{color:#33415c;font-weight:700}
+  .ut-judge{font-size:12.4px;color:#33415c;line-height:1.5;overflow-wrap:anywhere}
+  .ut-judge b{color:#1e4ba8;font-size:11.3px;font-weight:800;letter-spacing:.02em}
+  .ut-gate{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+  .ut-gate.auto{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .ut-gate.human{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .ut-gate.deny{background:var(--danger-soft);color:var(--danger);border-color:#f3c9c4}
+  .ut-test{font-size:10px;font-weight:800;padding:2px 6px;border-radius:999px;background:#fff4e0;color:#8a4e10;border:1px solid #f0d9b5;white-space:nowrap}
+  .ut-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;min-width:0}
+  .ut-st{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 3px;border-radius:7px;font-size:10.6px;font-weight:750;
+    background:#f1f4f9;color:#8a97ab;border:1px solid #e6ebf3;white-space:nowrap;min-width:0;overflow:hidden}
+  .ut-st.on{background:#eaf2ff;color:#1e4ba8;border-color:#c7dbff}
+  .ut-st .dot2{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.65;flex:none}
+  .ut-expand{border-top:1px dashed var(--line);padding:14px 16px 16px;background:#fbfdff;min-width:0}
+  .ut-sec{margin-top:14px;min-width:0}
+  .ut-sec:first-child{margin-top:0}
+  .ut-sec h4{margin:0 0 7px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#7a88a0}
+  .ut-tl{display:flex;flex-direction:column;gap:7px}
+  .ut-tl-item{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;min-width:0}
+  .ut-tl-item.miss{opacity:.62;border-style:dashed}
+  .ut-tl-h{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+  .ut-tl-h b{color:#1e4ba8;font-weight:800}
+  .ut-tl-item.miss .ut-tl-h b{color:#7a88a0}
+  .ut-tl-s{font-size:12.6px;line-height:1.55;color:#22304a;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .ut-tl-p{font-size:11.5px;color:#5a6a85;margin-top:4px;overflow-wrap:anywhere;line-height:1.55}
+  .ut-ev{display:flex;flex-direction:column;gap:5px}
+  .ut-ev-item{border-left:3px solid #cfdffb;padding:3px 0 3px 9px;font-size:12.2px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+  .ut-ev-item .t{font-weight:750;color:#33415c;font-size:11.5px}
+  .ut-ev-item .src{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+  .ut-kv{display:grid;grid-template-columns:minmax(84px,auto) minmax(0,1fr);gap:5px 10px;font-size:12.3px;margin:0}
+  .ut-kv dt{color:var(--muted);font-weight:650}
+  .ut-kv dd{margin:0;overflow-wrap:anywhere;min-width:0}
+  .ut-empty{padding:34px 16px;text-align:center;color:var(--muted);font-size:12.8px;line-height:1.6}
+  .ut-empty b{display:block;color:#33415c;margin-bottom:4px;font-size:14px}
+  .ut-approve{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ut-ap-col{min-width:0}
+  .ut-ap-col h4{margin:0 0 7px;font-size:12.5px}
+  .ut-ap-item{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:7px;cursor:pointer;min-width:0;text-align:left;width:100%;font-family:inherit;color:inherit}
+  .ut-ap-item:hover{background:#f8faff;border-color:#c9d9fb}
+  .ut-ap-item .t{font-size:12.8px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+  .ut-ap-item .s{font-size:11.3px;color:var(--muted);overflow-wrap:anywhere;line-height:1.45}
+  .ut-chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef2f9;color:#3b4a66;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .ut-chip.blue{background:var(--accent-soft);color:#1e4ba8}
+  .ut-chip.warn{background:var(--warn-soft);color:var(--warn)}
+  .ut-chip.ok{background:var(--ok-soft);color:var(--ok)}
+  .ut-chip.bad{background:var(--danger-soft);color:var(--danger)}
+  .ut-chiprow{display:flex;gap:5px;flex-wrap:wrap}
+  .b-open{background:var(--accent-soft);color:#1e4ba8}
+  .b-denied{background:var(--danger-soft);color:var(--danger)}
+  .b-hold{background:var(--grey-soft);color:var(--grey)}
+  .b-done{background:var(--ok-soft);color:var(--ok)}
+  .b-in_progress{background:var(--accent-soft);color:#1e4ba8}
+  .b-handed_over{background:var(--violet-soft);color:var(--violet)}
+
+
+  /* ── 🏛️ 도도 광장 — 본부 간 협의 (안건·의견·산출물·합의) ───────── */
+  .ut-csb{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .ut-csb.consulting{background:var(--accent-soft);color:#1e4ba8;border-color:#c7dbff}
+  .ut-csb.agreed{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .ut-csb.handed_over{background:var(--violet-soft);color:var(--violet);border-color:#d9cbf5}
+  .ut-csb.approval_requested{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .ut-stance{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .ut-stance.opinion{background:#eef2f9;color:#3b4a66;border-color:#dde5f0}
+  .ut-stance.review{background:var(--accent-soft);color:#1e4ba8;border-color:#c7dbff}
+  .ut-stance.condition{background:var(--warn-soft);color:var(--warn);border-color:#f0d0a6}
+  .ut-stance.deliverable{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .ut-diag{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;font-size:12.2px;color:#33415c;min-width:0}
+  .ut-diag .side{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+  .ut-diag .side b{font-weight:750;color:#14203a;overflow-wrap:anywhere}
+  .ut-diag .lbl{font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#7a88a0;text-transform:uppercase}
+  .ut-arrow{color:#5b3fb0;font-weight:800;font-size:14px;flex:none}
+  .ut-cbox{border:1px solid #ded2f5;border-radius:10px;background:#faf7ff;padding:10px 12px;min-width:0}
+  .ut-cbox + .ut-cbox{margin-top:8px}
+  .ut-cbox .q{font-size:12.8px;line-height:1.6;color:#22304a;overflow-wrap:anywhere;white-space:pre-wrap}
+  .ut-cbox .q b{color:#4b2f9e;font-size:11.3px;font-weight:800;letter-spacing:.02em}
+  .ut-op{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;min-width:0}
+  .ut-op + .ut-op{margin-top:7px}
+  .ut-op-h{display:flex;gap:5px 7px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--muted)}
+  .ut-op-h b{color:#22304a;font-weight:750}
+  .ut-op-s{font-size:12.6px;line-height:1.55;color:#22304a;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .ut-cchain{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#6b7a94;margin:0 0 10px}
+  .ut-cchain span.i{background:#faf7ff;border:1px solid #ded2f5;border-radius:999px;padding:2px 9px;font-weight:700;color:#4b2f9e;white-space:nowrap}
+
+  /* ── 🧭 AIDODO 5단계 전체 흐름 (overview) ─────────── */
+  .ovf{margin-bottom:18px}
+  .ovf-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
+  .ovf-head h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+  .ovf-head .tiny{margin-left:auto}
+  .ovf-chain{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 2px 10px;font-size:11.5px;color:#8a97ab}
+  .ovf-chain .i{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-weight:700;color:#33415c;white-space:nowrap}
+  .ovf-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .ovf-step{display:flex;flex-direction:column;min-width:0;padding:12px 13px 11px;border:1px solid var(--line);border-radius:13px;background:#fff;border-top:3px solid #2f6fed}
+  .ovf-step.s2{border-top-color:#0f8a5f}
+  .ovf-step.s3{border-top-color:#0f6bb0}
+  .ovf-step.s4{border-top-color:#b4530a}
+  .ovf-step.s5{border-top-color:#5b3fb0}
+  .ovf-step .no{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#7a88a0}
+  .ovf-step .tt{font-size:13.5px;font-weight:750;letter-spacing:-.01em;margin-top:2px;color:#14203a;line-height:1.3}
+  .ovf-step .tt small{display:block;font-size:10px;font-weight:700;color:#8492a8;letter-spacing:.03em;text-transform:uppercase;line-height:1.4;margin-top:1px}
+  .ovf-step .v{font-size:22px;font-weight:780;letter-spacing:-.02em;margin-top:8px;line-height:1.15;font-variant-numeric:tabular-nums;color:#14203a;overflow-wrap:anywhere}
+  .ovf-step .s{font-size:11.3px;color:#5f6f88;line-height:1.5;margin-top:4px;overflow-wrap:anywhere}
+  .ovf-step .s b{color:#33415c}
+  .ovf-step .foot{margin-top:auto;padding-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .ovf-step .foot .btn{padding:5px 9px;font-size:11.5px;text-decoration:none}
+  @media (max-width:1180px){ .ovf-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .ovf-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){
+    .ovf-grid{grid-template-columns:1fr}
+    .ovf-step{padding:11px 12px 10px}
+    .ut-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ut-approve{grid-template-columns:1fr}
+    .ut-head{padding:12px 12px}
+    .ut-expand{padding:12px}
+    .ut-id{margin-left:0;width:100%}
+    .ut-field{flex:1 1 150px}
+    .ut-field.ut-q{flex:1 1 100%}
+  }
+
   /* ── 📊 통합 DB 활용 ────────────────────────────── */
   .db-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
   @media (max-width:1180px){.db-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1319,7 +1457,7 @@
       </div>
       <div class="side-grp">
         <p class="side-h">감사 · 생태계 <i>Audit &amp; Ecosystem</i></p>
-        <button class="nav-btn" data-view="trace" type="button"><span>TRACE 감사 로그</span></button>
+        <button class="nav-btn" data-view="trace" type="button"><span>🧭 TRACE 통합 상황판</span><span class="count zero" id="navTrace">0</span></button>
         <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
         <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
         <button class="nav-btn" data-view="role" type="button"><span>역할 전환 미리보기</span><span class="count zero">6+1</span></button>
@@ -1388,6 +1526,67 @@
             <div class="k">실행 완료 · 차단</div>
             <div class="v" id="stExecRej">—</div>
             <div class="s" id="stExecRejSub">—</div>
+          </div>
+        </div>
+
+        <!-- 🧭 AIDODO 5단계 전체 흐름 상황판 — 인입 창구 → 본부·부서 협업 → 통합 TRACE 6단계 → 자율 게이트·의장 PPR 승인 → 가르미×에듀·RSI -->
+        <div class="ovf" id="ovFlow" aria-label="AIDODO 5단계 전체 흐름 상황판">
+          <div class="ovf-head">
+            <h3>🧭 AIDODO 5단계 전체 흐름</h3>
+            <span class="tiny muted" id="ovfMeta">—</span>
+          </div>
+          <div class="ovf-chain" aria-hidden="true">
+            <span class="i">① 인입 창구</span>→<span class="i">② 본부·부서 협업</span>→<span class="i">③ 통합 TRACE 6단계</span>→<span class="i">④ 자율 게이트 A0~A5 · 의장 PPR 승인</span>→<span class="i">⑤ 가르미×에듀·RSI</span>
+          </div>
+          <div class="ovf-grid">
+            <section class="ovf-step s1">
+              <div class="no">1단계 · 인입</div>
+              <div class="tt">인입 창구<small>고도리 · 도리 · 도도</small></div>
+              <div class="v" id="ovfIn">—</div>
+              <div class="s" id="ovfInSub">—</div>
+              <div class="foot">
+                <button class="btn btn-ghost btn-sm" data-view="inquiries" type="button">문의 접수</button>
+                <a class="btn btn-ghost btn-sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">도리 CS ↗</a>
+              </div>
+            </section>
+            <section class="ovf-step s2">
+              <div class="no">2단계 · 협업</div>
+              <div class="tt">본부 실행 · 부서 협업<small>판크 56명 · 연계 처리</small></div>
+              <div class="v" id="ovfCollab">—</div>
+              <div class="s" id="ovfCollabSub">—</div>
+              <div class="foot">
+                <button class="btn btn-ghost btn-sm" id="ovfGoCollab" type="button">협업 기록 보기</button>
+                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 ↗</a>
+              </div>
+            </section>
+            <section class="ovf-step s3">
+              <div class="no">3단계 · 기록</div>
+              <div class="tt">통합 TRACE 6단계<small>Context → Feedback</small></div>
+              <div class="v" id="ovfTrace">—</div>
+              <div class="s" id="ovfTraceSub">—</div>
+              <div class="foot">
+                <button class="btn btn-ghost btn-sm" id="ovfGoTrace" type="button">TRACE 전체 보기</button>
+              </div>
+            </section>
+            <section class="ovf-step s4">
+              <div class="no">4단계 · 승인선</div>
+              <div class="tt">자율 게이트 · 의장 PPR<small>A0~A5 · A4/A5 사람 승인</small></div>
+              <div class="v" id="ovfApprove">—</div>
+              <div class="s" id="ovfApproveSub">—</div>
+              <div class="foot">
+                <button class="btn btn-ghost btn-sm" id="ovfGoApprove" type="button">승인 대기 보기</button>
+                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">도도 오피스 결재함 ↗</a>
+              </div>
+            </section>
+            <section class="ovf-step s5">
+              <div class="no">5단계 · 자기개선</div>
+              <div class="tt">가르미×에듀 · RSI<small>매일 06:00 · 피드백 환류</small></div>
+              <div class="v" id="ovfEdu">—</div>
+              <div class="s" id="ovfEduSub">—</div>
+              <div class="foot">
+                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/edu/" target="_blank" rel="noopener">에듀 열기 ↗</a>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -1908,13 +2107,95 @@
       <section id="view-trace" class="hidden">
         <div class="page-head">
           <div>
-            <h2>TRACE 감사 로그</h2>
-            <p>누가(사람·AI·시스템) 언제 어떤 근거로 판정·승인했는지의 전수 기록입니다. 수정·삭제 경로는 없습니다.</p>
+            <h2>TRACE 통합 상황판 · 감사 로그</h2>
+            <p>전 직원·본부의 TRACE 6단계(Context→Judgment→Evidence→Action→Result→Feedback) 처리 기록과 본부 간 협업, A4·A5 의장 PPR 승인 대기·결과를 한 화면에서 봅니다. 수정·삭제 경로는 없습니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
             <button class="btn btn-ghost btn-sm" id="traceRefresh" type="button">새로고침</button>
           </div>
+        </div>
+
+        <!-- 🧭 통합 TRACE 6단계 상황판 — 전 직원 처리 기록 · 본부 간 협업 · A4/A5 의장 승인선 -->
+        <div class="panel" id="utPanel">
+          <div class="panel-head">
+            <h3>🧭 통합 TRACE 6단계 상황판</h3>
+            <span class="tiny muted" id="utNote">—</span>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="utRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body">
+            <div class="stats" id="utStats" style="margin-bottom:14px">
+              <div class="stat blue click" data-ut-stat="" role="button" tabindex="0">
+                <div class="k">전체 TRACE</div>
+                <div class="v" id="utStatTotal">—</div>
+                <div class="s">통합 TRACE 케이스 전부</div>
+              </div>
+              <div class="stat click" data-ut-stat="open" role="button" tabindex="0">
+                <div class="k">진행 중</div>
+                <div class="v" id="utStatOpen">—</div>
+                <div class="s">상황→실행까지 기록됨</div>
+              </div>
+              <div class="stat hot click" data-ut-stat="awaiting_approval" role="button" tabindex="0">
+                <div class="k">사람 승인 대기</div>
+                <div class="v" id="utStatApprove">—</div>
+                <div class="s">A4·A5 · 의장 PPR 승인선</div>
+              </div>
+              <div class="stat green click" data-ut-stat="closed" role="button" tabindex="0">
+                <div class="k">종결 · 차단</div>
+                <div class="v" id="utStatClosed">—</div>
+                <div class="s" id="utStatClosedSub">—</div>
+              </div>
+            </div>
+            <div class="ut-toolbar" id="utFilters">
+              <label class="ut-field ut-q"><span>키워드 검색</span>
+                <input class="input" id="utQ" type="search" placeholder="제목·판단·업무 영역·TRACE ID 검색" autocomplete="off" aria-label="통합 TRACE 키워드 검색">
+              </label>
+              <label class="ut-field"><span>인입 · 사이트</span><select id="utSite" class="input" aria-label="사이트 필터"><option value="">전체 사이트</option></select></label>
+              <label class="ut-field"><span>업무 영역</span><select id="utArea" class="input" aria-label="업무 영역 필터"><option value="">전체 영역</option></select></label>
+              <label class="ut-field"><span>상태</span><select id="utStatus" class="input" aria-label="상태 필터"></select></label>
+              <label class="ut-field"><span>자율 게이트</span><select id="utGate" class="input" aria-label="자율 게이트 필터"></select></label>
+              <label class="ut-check"><input type="checkbox" id="utShowTest"><span>테스트·시뮬레이션 건 표시</span></label>
+            </div>
+            <div class="tiny muted" id="utCountNote" style="margin:10px 0 0">—</div>
+          </div>
+          <div class="ut-list" id="utList"><div class="ut-empty">불러오는 중…</div></div>
+        </div>
+
+        <!-- 🛡️ 자율 게이트 A0~A5 · 의장 PPR 승인선 -->
+        <div class="panel" id="utApprovePanel">
+          <div class="panel-head">
+            <h3>🛡️ 자율 게이트 A0~A5 · 의장 PPR 승인선</h3><div class="spacer"></div>
+            <span class="tiny muted" id="utApNote">—</span>
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">도도 오피스 결재함 ↗</a>
+          </div>
+          <div class="panel-body" id="utApproveBody"><div class="ut-empty">불러오는 중…</div></div>
+        </div>
+
+        <!-- 🏛️ 도도 광장 — 부서·본부 간 협의 공간 + 전 직원 업무 처리 기록 (TRACE 원장 trace_logs · 통합 TRACE 직결) -->
+        <div class="panel" id="wfPanel">
+          <div class="panel-head">
+            <h3>🏛️ 도도 광장 — 본부 간 협의 · 업무 처리 기록</h3><div class="spacer"></div>
+            <span class="tiny muted" id="wfNote">—</span>
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="wfRefresh" type="button">새로고침</button>
+          </div>
+          <div class="panel-body" id="wfFiltersBody">
+            <div class="ut-cchain" aria-hidden="true">
+              <span class="i">① 협의 안건 (주관 본부)</span>→<span class="i">② 협조 본부 의견 · 검토 · 조건 · 산출물</span>→<span class="i">③ 합의완료 · 이관 · 의장 승인 요청</span>→<span class="i">④ 통합 TRACE 6단계 기록</span>
+            </div>
+            <div class="ut-toolbar" id="wfFilters">
+              <label class="ut-field ut-q"><span>키워드</span><input class="input" id="wfQ" type="search" placeholder="안건·의견·처리 내용·본부 검색" autocomplete="off" aria-label="도도 광장 키워드 검색"></label>
+              <label class="ut-field"><span>구분</span><select id="wfType" class="input" aria-label="협의/기록 구분 필터"><option value="">전체 (협의 + 기록)</option><option value="consult">🏛️ 협의 안건</option><option value="record">📋 업무 처리·산출물</option></select></label>
+              <label class="ut-field"><span>주관 · 관련 본부</span><select id="wfDivision" class="input" aria-label="본부 필터"><option value="">전체 본부</option></select></label>
+              <label class="ut-field"><span>업무 유형</span><select id="wfKind" class="input" aria-label="업무 유형 필터"><option value="">전체 유형</option></select></label>
+              <label class="ut-field"><span>상태</span><select id="wfStatus" class="input" aria-label="상태 필터"><option value="">전체 상태</option></select></label>
+              <label class="ut-check"><input type="checkbox" id="wfShowTest"><span>테스트 건 표시</span></label>
+            </div>
+            <div class="tiny muted" id="wfCountNote" style="margin:10px 0 0">—</div>
+          </div>
+          <div class="ut-list" id="wfList"><div class="ut-empty">불러오는 중…</div></div>
         </div>
 
         <!-- TRACE × PAY — 건별 실행 기록과 정산 예정·수수료를 한 줄에서 대조 (앱리스 4단계) -->
@@ -2836,6 +3117,18 @@
     traceCompare: null,
     traceTenant: "",
     traceLimit: 30,
+    // 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 업무 처리 기록 (어드민 의장 확인 뷰)
+    ut: {
+      data: null, allRows: [], stats: null, facets: { sites: [], areas: [] }, at: 0, loading: false, error: "",
+      filters: { q: "", site: "", area: "", status: "", gate: "", showTest: false },
+      open: {}, details: {}, detailLoading: {}, detailError: {},
+      queue: null, queueAt: 0,
+    },
+    wf: {
+      data: null, meta: null, at: 0, loading: false, error: "", notReady: false, loadedOnce: false,
+      filters: { q: "", type: "", division: "", kind: "", status: "", showTest: false },
+      open: {},
+    },
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
     br: { meta: null, threads: [], sel: null, detail: null, loading: false, busy: false, creating: false },
@@ -3250,6 +3543,7 @@
     }
     loadKamfCollect().catch(() => {});
     loadOverviewBoard().catch(() => {});
+    ensureFlowData().catch(() => {});
   }
 
   async function loadInquiries() {
@@ -3890,6 +4184,7 @@
         refreshLiveStats().catch(() => null),
       ]);
       renderOverviewBoard();
+      renderOverviewFlow();
       if (typeof renderLiveBar === "function") renderLiveBar();
     } finally {
       state.ovb.loading = false;
@@ -6181,6 +6476,758 @@
     } finally {
       if ($("#saleAdd")) $("#saleAdd").disabled = false;
     }
+  }
+
+
+  // ── 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 (어드민 의장 확인 뷰 · 2026-12-20) ──────
+  const UT_SITE_LABEL = {
+    aidodo: "고도리 (aidodo.kr)", axc: "AXC 진단", cloud: "AX Cloud", bpo: "AI BPO", b2b: "B2B 무역",
+    kamf: "KAMF 매장", pro: "PRO 마켓", showcase: "Showcase", pay: "PAY", geo: "GEO", trade: "Trade 무역장터",
+    cs: "도리 CS (cs.aidodo.kr)", office: "도도 오피스 (판크·피클)", krsys: "케이알시스", edu: "에듀",
+  };
+  const UT_AREA_LABEL = {
+    cs_chat: "CS 챗 상담", cs_consultation: "CS 상담·문의", collaboration: "본부 간 협업 기록", sales: "영업·견적",
+    panc_pre_negotiate: "판크 사전 조율", panc_consult: "판크 상담", panc_meeting_request: "판크 미팅 요청",
+    "delegation:showcase_memo": "위임 · 쇼케이스 메모", "delegation:kamf_store_profile": "위임 · KAMF 매장 정보",
+    "delegation:dev_handoff": "위임 · 개발 이관", consultation: "🏛️ 도도 광장 협의",
+  };
+  const UT_STATUS = [
+    { key: "", label: "전체 상태" },
+    { key: "open", label: "진행 중" },
+    { key: "awaiting_approval", label: "사람 승인 대기 (A4·A5)" },
+    { key: "closed", label: "종결" },
+    { key: "denied", label: "차단·거부" },
+    { key: "hold", label: "보류" },
+  ];
+  const UT_STATUS_LABEL = { open: "진행 중", awaiting_approval: "사람 승인 대기", closed: "종결", denied: "차단·거부", hold: "보류" };
+  const UT_STATUS_BADGE = { open: "b-open", awaiting_approval: "b-awaiting_approval", closed: "b-done", denied: "b-denied", hold: "b-hold" };
+  const UT_STAGES = [
+    { key: "context", ko: "상황", en: "Context" },
+    { key: "judgment", ko: "판단", en: "Judgment" },
+    { key: "evidence", ko: "근거", en: "Evidence" },
+    { key: "action", ko: "실행", en: "Action" },
+    { key: "result", ko: "결과", en: "Result" },
+    { key: "feedback", ko: "피드백", en: "Feedback" },
+  ];
+  const UT_GATE_FILTERS = [
+    { key: "", label: "전체 게이트" },
+    { key: "A0", label: "A0 · 자동" }, { key: "A1", label: "A1 · 자동" }, { key: "A2", label: "A2 · 자동" }, { key: "A3", label: "A3 · 자동(한도 내)" },
+    { key: "A4", label: "A4 · 사람 승인" }, { key: "A5", label: "A5 · 의장 승인" },
+    { key: "auto", label: "A0~A3 자동 처리" }, { key: "human", label: "A4~A5 사람 승인" },
+  ];
+  const UT_MODULE_OWNER = {
+    cs: "CS AI · 고객센터(도리)", dodo_office: "도도 오피스 AI · 협업 저장공간", b2b_trade: "B2B 무역 본부",
+    geo: "GEO 진단", finance: "재무·정산", research: "리서치", outbound_call: "콜센터 OB",
+    dodo_plaza: "🏛️ 도도 광장 · 주관 본부 협의",
+  };
+  const WF_STATUS_BADGE = { done: "b-done", in_progress: "b-in_progress", handed_over: "b-handed_over", hold: "b-hold" };
+  const WF_CONSULT_STATUS = { consulting: "협의중", agreed: "합의완료", handed_over: "이관", approval_requested: "의장 승인 요청" };
+  const WF_STANCE_LABEL = { opinion: "의견", review: "검토", condition: "조건", deliverable: "산출물" };
+  function wfConsultByTrace() {
+    const m = {};
+    const items = (state.wf && state.wf.data && state.wf.data.items) || [];
+    items.forEach((it) => {
+      if (it && it.entry_type === "consult" && it.consult) {
+        const tid = it.consult.trace_id || (it.links && it.links.unified_trace_id) || null;
+        if (tid) m[tid] = it;
+      }
+    });
+    return m;
+  }
+  function wfDivNames(list) {
+    return (Array.isArray(list) ? list : []).map((d) => (typeof d === "string" ? d : (d.name || d.short || d.code))).filter(Boolean);
+  }
+
+  function utDefFilters() { return { q: "", site: "", area: "", status: "", gate: "", showTest: false }; }
+  function utSiteLabel(site) { if (!site) return "—"; return UT_SITE_LABEL[site] || site; }
+  function utAreaLabel(area) {
+    if (!area) return "—";
+    if (UT_AREA_LABEL[area]) return UT_AREA_LABEL[area];
+    if (String(area).indexOf("delegation:") === 0) return "위임 · " + String(area).slice(11);
+    return area;
+  }
+  function utGateLevel(r) { return String((r && r.gate && r.gate.level) || "").toUpperCase(); }
+  function utIsHumanGate(lv) { return lv === "A4" || lv === "A5"; }
+  function utIsTestRow(r) {
+    const subj = String((r && r.subject) || "");
+    if (/\[테스트\]|테스트|시뮬|검증\s*샘플|체험|데모|dummy|테스트고객|테스트상사/i.test(subj)) return true;
+    if (/(^|[^a-z])test([^a-z]|$)/i.test(subj)) return true;
+    return false;
+  }
+  function utGateBadge(r) {
+    const g = (r && r.gate) || {};
+    const lv = utGateLevel(r) || "—";
+    const human = Boolean(g.requires_human) || utIsHumanGate(lv);
+    const denied = String(g.decision || "").toUpperCase() === "DENY";
+    const cls = denied ? "deny" : human ? "human" : "auto";
+    const label = lv + (denied ? " · 차단" : human ? " · 사람 승인" : " · 자동");
+    return '<span class="ut-gate ' + cls + '" title="' + esc((g.decision || "") + (g.reasons && g.reasons.length ? " · " + g.reasons.join(" ") : "")) + '">' + esc(label) + "</span>";
+  }
+  function utStageBar(r) {
+    const map = {};
+    (Array.isArray(r.stage_progress) ? r.stage_progress : []).forEach((p) => { map[p.stage] = Boolean(p.filled); });
+    return '<div class="ut-stages" aria-label="6단계 진행">' + UT_STAGES.map((s) => {
+      const on = map[s.key] || (Array.isArray(r.stages) && r.stages.indexOf(s.key) >= 0);
+      return '<span class="ut-st ' + (on ? "on" : "off") + '" title="' + esc(s.en + " · " + s.ko + (on ? " 기록됨" : " 미기록")) + '"><span class="dot2"></span>' + esc(s.ko) + "</span>";
+    }).join("") + "</div>";
+  }
+
+  async function loadUnifiedTrace(force) {
+    const ut = state.ut;
+    if (ut.loading) return;
+    if (!force && ut.at && Date.now() - ut.at < 15000) return;
+    ut.loading = true;
+    try {
+      const d = await api("/v1/admin/trace/unified?limit=500");
+      ut.data = d;
+      ut.allRows = Array.isArray(d.rows) ? d.rows : [];
+      ut.stats = d.stats || {};
+      ut.facets = {
+        sites: Array.from(new Set(ut.allRows.map((r) => r.site).filter(Boolean))).sort(),
+        areas: Array.from(new Set(ut.allRows.map((r) => r.area).filter(Boolean))).sort(),
+      };
+      ut.at = Date.now();
+      ut.error = "";
+    } catch (err) {
+      ut.error = err.message || "통합 TRACE를 불러오지 못했습니다";
+    } finally {
+      ut.loading = false;
+    }
+    renderUtFacets();
+    renderUt();
+    renderUtApprove();
+    renderOverviewFlow();
+  }
+
+  async function loadDodoQueue(force) {
+    const ut = state.ut;
+    if (!force && ut.queueAt && Date.now() - ut.queueAt < 30000) return;
+    try {
+      ut.queue = await api("/v1/admin/trace/dodo/queue");
+    } catch (err) {
+      ut.queue = { ok: false, error: err.message || "불러오지 못함", rows: [] };
+    }
+    ut.queueAt = Date.now();
+    renderUtApprove();
+    renderOverviewFlow();
+  }
+
+  function utFilteredRows() {
+    const f = state.ut.filters || utDefFilters();
+    const q = String(f.q || "").trim().toLowerCase();
+    return (state.ut.allRows || []).filter((r) => {
+      if (f.site && r.site !== f.site) return false;
+      if (f.area && r.area !== f.area) return false;
+      if (f.status && r.status !== f.status) return false;
+      if (f.gate) {
+        const lv = utGateLevel(r);
+        if (f.gate === "auto") { if (!(lv === "A0" || lv === "A1" || lv === "A2" || lv === "A3")) return false; }
+        else if (f.gate === "human") { if (!utIsHumanGate(lv)) return false; }
+        else if (lv !== f.gate) return false;
+      }
+      if (!f.showTest && utIsTestRow(r)) return false;
+      if (q) {
+        const hay = [r.subject, r.area, r.module, r.judgment, r.trace_id, utSiteLabel(r.site), utAreaLabel(r.area)]
+          .filter(Boolean).join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderUtFacets() {
+    const ut = state.ut;
+    const sites = (ut.facets && ut.facets.sites) || [];
+    const areas = (ut.facets && ut.facets.areas) || [];
+    const siteSel = $("#utSite"), areaSel = $("#utArea"), stSel = $("#utStatus"), gSel = $("#utGate");
+    if (siteSel) siteSel.innerHTML = '<option value="">전체 사이트</option>' + sites.map((x) => '<option value="' + esc(x) + '">' + esc(utSiteLabel(x)) + "</option>").join("");
+    if (areaSel) areaSel.innerHTML = '<option value="">전체 영역</option>' + areas.map((x) => '<option value="' + esc(x) + '">' + esc(utAreaLabel(x)) + "</option>").join("");
+    if (stSel) stSel.innerHTML = UT_STATUS.map((x) => '<option value="' + esc(x.key) + '">' + esc(x.label) + "</option>").join("");
+    if (gSel) gSel.innerHTML = UT_GATE_FILTERS.map((x) => '<option value="' + esc(x.key) + '">' + esc(x.label) + "</option>").join("");
+    syncUtFilterInputs();
+  }
+  function syncUtFilterInputs() {
+    const f = state.ut.filters || utDefFilters();
+    const setV = (sel, v) => { const e = $(sel); if (e && e.value !== v) e.value = v; };
+    setV("#utQ", f.q || "");
+    setV("#utSite", f.site || "");
+    setV("#utArea", f.area || "");
+    setV("#utStatus", f.status || "");
+    setV("#utGate", f.gate || "");
+    const chk = $("#utShowTest");
+    if (chk) chk.checked = Boolean(f.showTest);
+  }
+
+  function renderUt() {
+    const el = $("#utList");
+    if (!el) return;
+    const ut = state.ut;
+    if (ut.error && !ut.allRows.length) {
+      el.innerHTML = '<div class="ut-empty"><b>통합 TRACE를 불러오지 못했습니다</b>' + esc(ut.error) + "</div>";
+      return;
+    }
+    if (!ut.data) { el.innerHTML = '<div class="ut-empty">불러오는 중…</div>'; return; }
+    const f = ut.filters;
+    const rows = utFilteredRows();
+    const allRows = ut.allRows || [];
+    const testAll = allRows.filter(utIsTestRow).length;
+    const st = ut.stats || {};
+    const bs = st.by_status || {};
+    const setT = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+    setT("#utStatTotal", num(st.total != null ? st.total : allRows.length));
+    setT("#utStatOpen", num(bs.open));
+    setT("#utStatApprove", num(st.awaiting_human != null ? st.awaiting_human : bs.awaiting_approval));
+    setT("#utStatClosed", num((Number(bs.closed) || 0) + (Number(bs.denied) || 0)));
+    setT("#utStatClosedSub", "종결 " + num(bs.closed) + " · 차단 " + num(bs.denied) + " · 보류 " + num(bs.hold));
+    $$("#utStats [data-ut-stat]").forEach((c) => c.classList.toggle("sel", (c.getAttribute("data-ut-stat") || "") === (f.status || "")));
+    const note = $("#utCountNote");
+    if (note) {
+      note.innerHTML = "통합 TRACE <b>" + num(allRows.length) + "건</b> 중 <b>" + num(rows.length) + "건</b> 표시"
+        + (f.showTest ? "" : (testAll ? " · 테스트·시뮬레이션 " + num(testAll) + "건 숨김" : ""))
+        + (ut.at ? " · 갱신 " + esc(fmtTime(new Date(ut.at).toISOString())) : "")
+        + " · GET /v1/admin/trace/unified";
+    }
+    const un = $("#utNote");
+    if (un) un.textContent = "6단계 Context→Feedback · A0~A5 게이트 · A4/A5 의장 승인";
+    const cmap = wfConsultByTrace();
+    el.innerHTML = rows.length
+      ? rows.map((r) => utRowHtml(r, cmap)).join("")
+      : '<div class="ut-empty"><b>조건에 맞는 TRACE가 없습니다</b>필터를 넓히거나 테스트 건 표시를 켜 보세요.</div>';
+  }
+  function utConsultChips(cw) {
+    if (!cw || !cw.consult) return "";
+    const c = cw.consult || {};
+    const st = c.status || cw.status || "consulting";
+    const o = c.opened_by || cw.employee || {};
+    const org = o.name ? (o.name + (o.division_name ? " · " + o.division_name : "")) : "";
+    const tgt = wfDivNames(c.target_divisions || cw.collab_divisions || []);
+    const opN = Array.isArray(c.opinions) ? c.opinions.length : 0;
+    return '<span class="ut-chip" style="background:var(--violet-soft);color:#4b2f9e">🏛️ 도도 광장 협의</span>' +
+      '<span class="ut-csb ' + esc(st) + '">' + esc(WF_CONSULT_STATUS[st] || cw.status_label || st) + "</span>" +
+      '<span class="ut-diag" style="width:100%"><span class="side"><span class="lbl">주관</span><b>' + esc(org || "—") + '</b></span><span class="ut-arrow">↔</span><span class="side"><span class="lbl">협조</span><b>' + esc(tgt.join(" · ") || "—") + '</b></span><span class="tiny muted">· 의견 ' + num(opN) + "건</span></span>";
+  }
+
+  function utRowHtml(r, cmap) {
+    const id = r.trace_id;
+    const open = Boolean(state.ut.open[id]);
+    const test = utIsTestRow(r);
+    const owner = UT_MODULE_OWNER[r.module] || r.module || "—";
+    const cw = (cmap && cmap[id]) || null;
+    const isConsult = Boolean(cw) || r.module === "dodo_plaza" || r.area === "consultation";
+    const stageN = Array.isArray(r.stages) ? r.stages.length : 0;
+    return '<div class="ut-card' + (open ? " open" : "") + '" data-ut-card="' + esc(id) + '">' +
+      '<div class="ut-head" data-ut-toggle="' + esc(id) + '" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<div class="ut-top">' +
+          '<span class="badge ' + esc(UT_STATUS_BADGE[r.status] || "b-open") + '">' + esc(r.status_label || UT_STATUS_LABEL[r.status] || r.status || "—") + "</span>" +
+          utGateBadge(r) +
+          (isConsult ? utConsultChips(cw) : ('<span class="ut-chip blue">' + esc(utAreaLabel(r.area)) + "</span>")) +
+          '<span class="ut-chip">' + esc(utSiteLabel(r.site)) + "</span>" +
+          (test ? '<span class="ut-test">테스트</span>' : "") +
+          (r.requires_human ? '<span class="ut-chip warn">사람 확인 필요</span>' : "") +
+          '<span class="ut-id">' + esc(id) + "</span>" +
+        "</div>" +
+        '<div class="ut-subject">' + esc(r.subject || "(제목 없음)") + "</div>" +
+        '<div class="ut-meta">' +
+          "<span>담당 <b>" + esc(owner) + "</b></span>" +
+          "<span>" + esc(fmtTime(r.created_at)) + "</span>" +
+          "<span>6단계 <b>" + stageN + "/6</b></span>" +
+          (r.reviewers ? "<span>검토자 <b>" + num(r.reviewers) + "</b></span>" : "") +
+          (r.outcome ? "<span>결과 <b>" + esc(r.outcome) + "</b></span>" : "") +
+          '<span style="margin-left:auto;color:var(--accent);font-weight:700">' + (open ? "접기 ▴" : "펼쳐 보기 ▾") + "</span>" +
+        "</div>" +
+        utStageBar(r) +
+        (r.judgment ? '<div class="ut-judge"><b>판단</b> ' + esc(r.judgment) + "</div>" : "") +
+      "</div>" +
+      (open ? '<div class="ut-expand" data-ut-detail="' + esc(id) + '">' + utDetailHtml(id) + "</div>" : "") +
+    "</div>";
+  }
+
+  function utValText(v) {
+    if (v === null || v === undefined || v === "") return "";
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") return String(v);
+    if (Array.isArray(v)) {
+      return v.map((x) => {
+        if (x && typeof x === "object") return x.issue || x.option || x.label || x.name || x.summary || "";
+        return String(x);
+      }).filter(Boolean).join(" · ");
+    }
+    if (typeof v === "object") {
+      return Object.keys(v).filter((k) => v[k] !== null && v[k] !== undefined && v[k] !== "")
+        .map((k) => k + " " + (typeof v[k] === "object" ? utValText(v[k]) : v[k])).join(" · ");
+    }
+    return "";
+  }
+  const UT_PAYLOAD_LABEL = {
+    purpose: "목적", constraints: "제약", authority: "권한", grant: "위임 근거", channel: "채널", external_id: "문서·외부 ID",
+    mode: "모드", source_type: "출처", proposed: "실행 제안", expected_outcome: "기대 결과", open_issues: "미결·확인 필요",
+    alternatives: "검토한 대안", judge: "판단 주체", requester: "요청자", participants: "참여자", data_scope: "데이터 범위",
+    available_info: "참고 정보", topic: "주제", agent_name: "담당 에이전트",
+  };
+  function utLinesFromPayload(payload) {
+    const out = [];
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return out;
+    const skip = { stage: 1, area: 1, site: 1, module: 1, basis_at: 1, gate: 1, confidence: 1 };
+    Object.keys(payload).forEach((k) => {
+      if (skip[k]) return;
+      const v = payload[k];
+      if (v === null || v === undefined || v === "") return;
+      let text = "";
+      if (Array.isArray(v)) {
+        text = v.map((x) => {
+          if (x && typeof x === "object") return (x.issue || x.option || x.label || x.name || "") + (x.needsHuman ? " (사람 확인)" : "") + (x.rejectedReason ? " — " + x.rejectedReason : "");
+          return String(x);
+        }).filter(Boolean).join(" · ");
+      } else if (typeof v === "object") text = utValText(v);
+      else text = String(v);
+      if (text) out.push([UT_PAYLOAD_LABEL[k] || k, text]);
+    });
+    const c = payload.confidence;
+    if (c && typeof c === "object") {
+      out.push(["신뢰도", "판단 " + (c.judgment != null ? c.judgment : "—") + " · 근거 " + (c.evidence != null ? c.evidence : "—") + " · 실행 " + (c.action != null ? c.action : "—") + " · 결과 " + (c.outcomePrediction != null ? c.outcomePrediction : (c.outcome_prediction != null ? c.outcome_prediction : "—"))]);
+    }
+    return out;
+  }
+
+  function utDetailHtml(id) {
+    const cw = wfConsultByTrace()[id] || null;
+    const consultHtml = cw ? utConsultDetailHtml(cw) : "";
+    const consultSec = consultHtml ? '<div class="ut-sec"><h4>🏛️ 도도 광장 협의 — 주관 본부 ↔ 협조 본부</h4>' + consultHtml + "</div>" : "";
+    const det = state.ut.details[id];
+    if (state.ut.detailLoading[id]) return '<div class="ut-empty">상세 기록을 불러오는 중…</div>';
+    if (state.ut.detailError[id]) return consultSec + '<div class="ut-empty"><b>상세 기록을 불러오지 못했습니다</b>' + esc(state.ut.detailError[id]) + "</div>";
+    if (!det) return consultSec;
+    const t = det.trace || {};
+    const sv = Array.isArray(det.stage_view) ? det.stage_view : [];
+    const raw = t.stages || {};
+    const pk = t.judgment_package || {};
+    const gate = t.gate || {};
+    const links = t.links || {};
+    const linked = Array.isArray(det.linked) ? det.linked : [];
+
+    const stageHtml = UT_STAGES.map((s) => {
+      const v = sv.find((x) => x.stage === s.key) || {};
+      const rs = raw[s.key] || {};
+      const filled = Boolean(v.filled);
+      const actor = v.actor || rs.actor || null;
+      const lines = utLinesFromPayload(rs.payload);
+      return '<div class="ut-tl-item' + (filled ? "" : " miss") + '">' +
+        '<div class="ut-tl-h"><b>' + esc(s.ko) + " · " + esc(s.en) + "</b>" + (filled ? "" : "<span>미기록</span>") +
+          (actor ? "<span>· " + esc(actor.name || actor.id || "") + "</span>" : "") +
+          (v.at ? "<span>· " + esc(fmtTime(v.at)) + "</span>" : "") +
+        "</div>" +
+        (filled && v.summary ? '<div class="ut-tl-s">' + esc(v.summary) + "</div>" : "") +
+        (lines.length ? '<div class="ut-tl-p">' + lines.map((kv) => esc(kv[0]) + " " + esc(kv[1])).join(" · ") + "</div>" : "") +
+      "</div>";
+    }).join("");
+
+    const ev = Array.isArray(pk.evidence) ? pk.evidence : [];
+    const evHtml = ev.length
+      ? '<div class="ut-ev">' + ev.map((e) => '<div class="ut-ev-item">' +
+          '<div class="t">' + esc(e.type_ko || e.type || "근거") + (e.source ? ' <span class="src">· ' + esc(e.source) + "</span>" : "") + "</div>" +
+          (e.content ? "<div>" + esc(e.content) + "</div>" : "") +
+          '<div class="src">' + esc([e.ref, e.asOf ? fmtTime(e.asOf) : "", e.confidence != null ? "신뢰 " + Math.round(Number(e.confidence) * 100) + "%" : "", e.integrity || ""].filter(Boolean).join(" · ")) + "</div>" +
+        "</div>").join("") + "</div>"
+      : '<div class="tiny muted">등록된 근거가 없습니다.</div>';
+
+    const alt = Array.isArray(pk.alternatives) ? pk.alternatives : [];
+    const issues = Array.isArray(pk.openIssues) ? pk.openIssues : [];
+    const conf = pk.confidence || {};
+    const reasons = Array.isArray(gate.reasons) ? gate.reasons : [];
+    const reviewers = Array.isArray(t.reviewers) ? t.reviewers : [];
+
+    const linkedHtml = linked.length
+      ? '<div class="ut-ev">' + linked.map((l) => {
+          const d = l.data || {};
+          const bits = [];
+          if (d.panc_card) bits.push("판크 담당 " + d.panc_card);
+          if (d.decision_reason) bits.push(d.decision_reason);
+          else if (d.panc_judgment && d.panc_judgment.reason) bits.push(d.panc_judgment.reason);
+          if (d.comparison_status) bits.push("판크↔PPR 대조 " + d.comparison_status);
+          if (d.status) bits.push("상태 " + d.status);
+          if (d.receipt_no) bits.push(d.receipt_no);
+          if (d.tier) bits.push(d.tier);
+          if (d.current_step != null && d.total_steps != null) bits.push("결재 " + d.current_step + "/" + d.total_steps + "단계");
+          return '<div class="ut-ev-item"><div class="t">' + esc(l.label || l.source || "연결 원장") + (l.ok === false ? ' <span class="src">· 연결 조회 실패</span>' : "") + "</div>" +
+            (l.summary ? "<div>" + esc(String(l.summary).slice(0, 300)) + "</div>" : "") +
+            (bits.length ? '<div class="src">' + esc(bits.join(" · ")) + "</div>" : "") +
+          "</div>";
+        }).join("") + "</div>"
+      : '<div class="tiny muted">연결된 외부 원장 기록이 없습니다.</div>';
+
+    const cw2 = wfConsultByTrace()[t.trace_id || id] || null;
+    const consultSec2 = (cw2 && !consultHtml) ? ('<div class="ut-sec"><h4>🏛️ 도도 광장 협의 — 주관 본부 ↔ 협조 본부</h4>' + utConsultDetailHtml(cw2) + "</div>") : consultSec;
+    return consultSec2 +
+      '<div class="ut-sec"><h4>무슨 일 · 어떻게 처리했는지 — 6단계</h4><div class="ut-tl">' + stageHtml + "</div></div>" +
+      '<div class="ut-sec"><h4>판단 근거</h4>' +
+        (pk.judgment ? '<div class="ut-tl-s" style="margin-bottom:6px"><b>판단</b> ' + esc(pk.judgment) + "</div>" : "") +
+        (pk.contextSummary ? '<div class="ut-tl-p" style="margin-bottom:6px"><b>상황</b> ' + esc(pk.contextSummary) + "</div>" : "") +
+        evHtml +
+        (conf.judgment != null || conf.evidence != null
+          ? '<div class="tiny muted" style="margin-top:6px">신뢰도 — 판단 ' + esc(conf.judgment != null ? conf.judgment : "—") + " · 근거 " + esc(conf.evidence != null ? conf.evidence : "—") + " · 실행 " + esc(conf.action != null ? conf.action : "—") + " · 결과 " + esc(conf.outcomePrediction != null ? conf.outcomePrediction : (conf.outcome_prediction != null ? conf.outcome_prediction : "—")) + "</div>"
+          : "") +
+        (alt.length ? '<div class="ut-tl-p"><b>검토한 대안</b> ' + esc(alt.map((x) => (x.option || "") + (x.rejectedReason ? " — " + x.rejectedReason : "")).join(" / ")) + "</div>" : "") +
+        (issues.length ? '<div class="ut-tl-p"><b>미결·확인 필요</b> ' + esc(issues.map((x) => (x.issue || x) + (x.needsHuman ? " (사람 확인)" : "")).join(" / ")) + "</div>" : "") +
+      "</div>" +
+      '<div class="ut-sec"><h4>자율 게이트 · PPR 승인 상태</h4>' +
+        '<dl class="ut-kv">' +
+          "<dt>게이트</dt><dd><b>" + esc(gate.level || "—") + "</b> · " + esc(gate.decision || "—") + (gate.requires_human ? " · 사람 승인 필요" : " · 자동 처리") + "</dd>" +
+          (reasons.length ? "<dt>사유</dt><dd>" + esc(reasons.join(" ")) + "</dd>" : "") +
+          "<dt>상태</dt><dd>" + esc(det.verdict && det.verdict.status_label ? det.verdict.status_label : (t.status || "—")) + (t.outcome ? " · 결과 " + esc(t.outcome) : "") + "</dd>" +
+          (reviewers.length ? "<dt>검토자</dt><dd>" + esc(reviewers.map((r) => (r && (r.name || r.email)) || r).join(", ")) + "</dd>" : "") +
+          (links.dodo_doc_id ? "<dt>도도 오피스 결재</dt><dd>" + esc(links.dodo_doc_id) + (links.dodo_status ? " · " + esc(links.dodo_status) : "") + (links.dodo_submitted_at ? " · " + esc(fmtTime(links.dodo_submitted_at)) + " 상신" : "") + "</dd>" : "") +
+          (links.ppr_history_id ? '<dt>PPR 히스토리</dt><dd class="mono tiny">' + esc(links.ppr_history_id) + "</dd>" : "") +
+          (links.external_ref ? '<dt>외부 참조</dt><dd class="mono tiny">' + esc(links.external_ref) + "</dd>" : "") +
+          '<dt>사건 · 추적</dt><dd class="mono tiny">' + esc(t.trace_id || id) + (t.case_id ? " · " + esc(t.case_id) : "") + "</dd>" +
+        "</dl>" +
+      "</div>" +
+      '<div class="ut-sec"><h4>연결 원장 · 협업 근거</h4>' + linkedHtml + "</div>";
+  }
+
+  async function loadUtDetail(id) {
+    const ut = state.ut;
+    ut.detailLoading[id] = true;
+    ut.detailError[id] = "";
+    renderUt();
+    try {
+      ut.details[id] = await api("/v1/admin/trace/unified/" + encodeURIComponent(id));
+    } catch (err) {
+      ut.detailError[id] = err.message || "불러오지 못했습니다";
+    } finally {
+      delete ut.detailLoading[id];
+      renderUt();
+    }
+  }
+  async function toggleUt(id) {
+    const ut = state.ut;
+    if (ut.open[id]) { delete ut.open[id]; renderUt(); return; }
+    ut.open[id] = true;
+    renderUt();
+    if (!ut.details[id]) await loadUtDetail(id);
+  }
+  function utJumpTo(id) {
+    state.ut.filters = utDefFilters();
+    state.ut.open[id] = true;
+    syncUtFilterInputs();
+    if (state.view !== "trace") switchView("trace");
+    renderUt();
+    if (!state.ut.details[id]) loadUtDetail(id).catch(() => {});
+    setTimeout(() => {
+      const escId = (window.CSS && CSS.escape) ? CSS.escape(id) : String(id).replace(/"/g, "");
+      const el = document.querySelector('[data-ut-card="' + escId + '"]');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+  }
+  function utOpenFilter(patch) {
+    state.ut.filters = Object.assign(utDefFilters(), patch || {});
+    syncUtFilterInputs();
+    if (state.view !== "trace") switchView("trace");
+    renderUt();
+    loadUnifiedTrace().catch(() => {});
+  }
+
+  function renderUtApprove() {
+    const body = $("#utApproveBody");
+    if (!body) return;
+    const ut = state.ut;
+    if (!ut.data) { body.innerHTML = '<div class="ut-empty">불러오는 중…</div>'; return; }
+    const showTest = Boolean(ut.filters && ut.filters.showTest);
+    const rows = (ut.allRows || []).filter((r) => showTest || !utIsTestRow(r));
+    const waiting = rows.filter((r) => r.status === "awaiting_approval" || (r.requires_human && r.status !== "closed" && r.status !== "denied"));
+    const decided = rows.filter((r) => utIsHumanGate(utGateLevel(r)) && (r.status === "closed" || r.status === "denied"));
+    const q = ut.queue || {};
+    const qRows = Array.isArray(q.rows) ? q.rows : [];
+    const qn = q.ok === false ? "—" : num(q.count != null ? q.count : qRows.length);
+    const note = $("#utApNote");
+    if (note) note.textContent = "대기 " + waiting.length + "건 · 결정 " + decided.length + "건 · 도도 오피스 결재 큐 " + qn + "건" + (q.mode ? " (" + q.mode + ")" : "");
+    const item = (r) => '<button class="ut-ap-item" data-ut-jump="' + esc(r.trace_id) + '" type="button">' +
+        '<div class="ut-top"><span class="badge ' + esc(UT_STATUS_BADGE[r.status] || "b-open") + '">' + esc(r.status_label || UT_STATUS_LABEL[r.status] || r.status || "—") + "</span>" + utGateBadge(r) + '<span class="ut-id">' + esc(fmtTime(r.created_at)) + "</span></div>" +
+        '<div class="t">' + esc(r.subject || "(제목 없음)") + "</div>" +
+        '<div class="s">' + esc(utSiteLabel(r.site)) + " · " + esc(utAreaLabel(r.area)) + "</div>" +
+        (r.gate && Array.isArray(r.gate.reasons) && r.gate.reasons.length ? '<div class="s">' + esc(r.gate.reasons.join(" ")) + "</div>" : "") +
+      "</button>";
+    const queueHtml = qRows.length
+      ? '<div class="ut-sec"><h4>도도 오피스 결재 대기 큐</h4>' + qRows.map((e) => '<div class="ut-ap-item" style="cursor:default">' +
+          '<div class="ut-top"><span class="badge b-awaiting_approval">' + esc(e.status || "대기") + '</span><span class="ut-id">' + esc(fmtTime(e.requested_at)) + "</span></div>" +
+          '<div class="t">' + esc(e.title || e.external_id || "—") + "</div>" +
+          '<div class="s">' + esc([e.external_id, e.trace_id, e.mode].filter(Boolean).join(" · ")) + "</div></div>").join("") + "</div>"
+      : "";
+    body.innerHTML = '<div class="ut-approve">' +
+      '<div class="ut-ap-col"><h4>승인 대기 — A4·A5 사람 확인</h4>' +
+        (waiting.length ? waiting.map(item).join("") : '<div class="ut-empty" style="padding:18px 8px">승인 대기 중인 건이 없습니다.</div>') +
+        queueHtml +
+      "</div>" +
+      '<div class="ut-ap-col"><h4>승인 결과 — A4·A5 종결·반려</h4>' +
+        (decided.length ? decided.map(item).join("") : '<div class="ut-empty" style="padding:18px 8px">아직 A4·A5 결정 결과가 없습니다.</div>') +
+      "</div>" +
+    "</div>";
+  }
+
+  // ── 🏛️ 도도 광장 — 전 직원 업무 처리 기록·공유 (GET /v1/dodo/worklog · TRACE 원장 직결) ──
+  async function loadWorklog(force) {
+    const wf = state.wf;
+    if (wf.loading) return;
+    if (!force && wf.at && Date.now() - wf.at < 15000) return;
+    wf.loading = true;
+    try {
+      const qs = new URLSearchParams({ limit: "200" });
+      const f = wf.filters || {};
+      if (f.q) qs.set("q", f.q);
+      if (f.type) qs.set("type", f.type);
+      if (f.division) qs.set("division", f.division);
+      if (f.kind) qs.set("kind", f.kind);
+      if (f.status) qs.set("status", f.status);
+      if (f.showTest) qs.set("include_test", "true");
+      const d = await api("/v1/dodo/worklog?" + qs.toString());
+      wf.data = d || null;
+      wf.error = "";
+      wf.notReady = false;
+      wf.at = Date.now();
+      if (!wf.loadedOnce) {
+        try { wf.meta = await api("/v1/dodo/worklog/meta"); } catch (e) { /* 메타는 선택 */ }
+        wf.loadedOnce = true;
+      }
+    } catch (err) {
+      wf.error = err.message || "업무 처리 기록을 불러오지 못했습니다";
+      wf.notReady = err.status === 404 || err.status === 503 || /not_found|not found|not configured/i.test(wf.error);
+      wf.at = Date.now();
+    } finally {
+      wf.loading = false;
+    }
+    renderWorklogFacets();
+    renderWorklog();
+    renderUt();
+    renderUtApprove();
+    renderOverviewFlow();
+  }
+  function renderWorklogFacets() {
+    const wf = state.wf;
+    const meta = wf.meta || {};
+    const divSel = $("#wfDivision"), kindSel = $("#wfKind"), stSel = $("#wfStatus");
+    if (divSel && Array.isArray(meta.divisions)) {
+      const cur = (wf.filters && wf.filters.division) || "";
+      divSel.innerHTML = '<option value="">전체 본부</option>' + meta.divisions.map((d) => '<option value="' + esc(d.code) + '">' + esc(d.name || d.code) + "</option>").join("");
+      divSel.value = cur;
+    }
+    if (kindSel && Array.isArray(meta.kinds)) {
+      const cur = (wf.filters && wf.filters.kind) || "";
+      kindSel.innerHTML = '<option value="">전체 유형</option>' + meta.kinds.map((k) => '<option value="' + esc(k.code) + '">' + esc(k.label || k.code) + "</option>").join("");
+      kindSel.value = cur;
+    }
+    if (stSel && (Array.isArray(meta.statuses) || Array.isArray(meta.consult_statuses))) {
+      const cur = (wf.filters && wf.filters.status) || "";
+      const all = [].concat(meta.statuses || [], meta.consult_statuses || []);
+      stSel.innerHTML = '<option value="">전체 상태</option>' + all.map((x) => '<option value="' + esc(x.code) + '">' + esc(x.label || x.code) + "</option>").join("");
+      stSel.value = cur;
+    }
+    const typeSel = $("#wfType");
+    if (typeSel) typeSel.value = (wf.filters && wf.filters.type) || "";
+  }
+  function wfEventText(e) {
+    if (!e || typeof e !== "object") return String(e || "");
+    const who = (e.by && e.by.name) || "";
+    const when = e.at ? " (" + fmtTime(e.at) + ")" : "";
+    let t = e.type || "이력";
+    if (e.type === "opened") t = "안건 열림 — " + who;
+    else if (e.type === "opinion") t = "의견 · " + (e.stance_label || WF_STANCE_LABEL[e.stance] || "의견") + " — " + who;
+    else if (e.type === "status") t = "상태 → " + (e.status_label || WF_CONSULT_STATUS[e.to] || e.to || "") + " — " + who;
+    return t + when + (e.note ? " · " + e.note : "");
+  }
+  function utConsultDetailHtml(cw) {
+    const c = (cw && cw.consult) || {};
+    const st = c.status || cw.status || "consulting";
+    const org = c.opened_by || cw.employee || {};
+    const tgt = wfDivNames(c.target_divisions || cw.collab_divisions || []);
+    const ops = Array.isArray(c.opinions) ? c.opinions : [];
+    const events = Array.isArray(c.events) ? c.events : [];
+    const opsHtml = ops.length
+      ? ops.map((o) => '<div class="ut-op"><div class="ut-op-h"><span class="ut-stance ' + esc(o.stance || "opinion") + '">' + esc(o.stance_label || WF_STANCE_LABEL[o.stance] || "의견") + "</span><b>" + esc((o.author && o.author.name) || "—") + "</b>" + (o.author && o.author.division_name ? "<span>· " + esc(o.author.division_name) + "</span>" : "") + "<span>· " + esc(fmtTime(o.created_at)) + "</span></div>" + '<div class="ut-op-s">' + esc(o.text || "") + "</div></div>").join("")
+      : '<div class="tiny muted">아직 도착한 협의 의견이 없습니다.</div>';
+    const evHtml = events.length
+      ? '<div class="ut-tl-p">' + esc(events.map(wfEventText).filter(Boolean).join("  /  ")) + "</div>"
+      : "";
+    return '<div class="ut-cbox">' +
+        '<div class="ut-top"><span class="ut-csb ' + esc(st) + '">' + esc(WF_CONSULT_STATUS[st] || cw.status_label || st) + '</span><span class="tiny muted">안건 열림 ' + esc(fmtTime(c.opened_at || cw.created_at)) + (c.status_updated_at ? " · 상태 변경 " + esc(fmtTime(c.status_updated_at)) : "") + "</span></div>" +
+        '<div class="ut-diag" style="margin-top:7px"><span class="side"><span class="lbl">주관</span><b>' + esc((org.name || "—") + (org.division_name ? " · " + org.division_name : "")) + '</b></span><span class="ut-arrow">↔</span><span class="side"><span class="lbl">협조</span><b>' + esc(tgt.join(" · ") || "—") + "</b></span></div>" +
+        '<div class="q" style="margin-top:8px"><b>안건</b> ' + esc(c.ask || cw.title || "—") + "</div>" +
+        (c.basis ? '<div class="q" style="margin-top:4px"><b>판단·근거</b> ' + esc(c.basis) + "</div>" : "") +
+        (c.requested_outcome ? '<div class="q" style="margin-top:4px"><b>요청 결과</b> ' + esc(c.requested_outcome) + "</div>" : "") +
+        (c.status_note ? '<div class="q" style="margin-top:4px"><b>상태 메모</b> ' + esc(c.status_note) + "</div>" : "") +
+        (c.approval_ref ? '<div class="q" style="margin-top:4px"><b>의장 승인 상신</b> ' + esc(c.approval_ref) + (c.approval_mode ? " · " + esc(c.approval_mode) : "") + "</div>" : "") +
+      "</div>" +
+      '<div class="ut-sec"><h4>주고받은 협의 의견 · 산출물 (' + ops.length + "건)</h4>" + opsHtml + (evHtml || "") + "</div>" +
+      (c.trace_id || cw.links ? '<div class="ut-sec"><div class="tiny muted mono">협의 TRACE ' + esc(c.trace_id || (cw.links && cw.links.unified_trace_id) || "—") + " · " + esc(cw.trace_ref || "") + "</div></div>" : "");
+  }
+
+  function wfRowHtml(it) {
+    const open = Boolean(state.wf.open[it.id]);
+    const emp = it.employee || {};
+    const div = it.division_name || emp.division_name || "—";
+    const who = emp.name || it.actor_id || "—";
+    const role = emp.role || "";
+    const collab = Array.isArray(it.collab_divisions) ? it.collab_divisions : [];
+    const stCls = WF_STATUS_BADGE[it.status] || "b-queued";
+    const how = String(it.how || "");
+    if (it.entry_type === "consult" && it.consult) {
+      const c = it.consult || {};
+      const st = c.status || it.status || "consulting";
+      const org = c.opened_by || it.employee || {};
+      const tgt = wfDivNames(c.target_divisions || it.collab_divisions || []);
+      const opN = Array.isArray(c.opinions) ? c.opinions.length : 0;
+      return '<div class="ut-card' + (open ? " open" : "") + '" data-wf-card="' + esc(it.id) + '">' +
+        '<div class="ut-head" data-wf-toggle="' + esc(it.id) + '" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '">' +
+          '<div class="ut-top">' +
+            '<span class="ut-chip" style="background:var(--violet-soft);color:#4b2f9e">🏛️ 협의 안건</span>' +
+            '<span class="ut-csb ' + esc(st) + '">' + esc(WF_CONSULT_STATUS[st] || it.status_label || st) + "</span>" +
+            '<span class="ut-chip blue">' + esc(it.kind_label || it.kind || "업무") + "</span>" +
+            (it.is_test ? '<span class="ut-test">테스트</span>' : "") +
+            '<span class="ut-id">' + esc(it.trace_ref || "") + "</span>" +
+          "</div>" +
+          '<div class="ut-subject">' + esc(it.title || "(안건 제목 없음)") + "</div>" +
+          '<div class="ut-meta">' +
+            '<span class="ut-diag"><span class="side"><span class="lbl">주관</span><b>' + esc((org.name || "—") + (org.division_name ? " · " + org.division_name : "")) + '</b></span><span class="ut-arrow">↔</span><span class="side"><span class="lbl">협조</span><b>' + esc(tgt.join(" · ") || "—") + "</b></span></span>" +
+            '<span>의견 <b>' + num(opN) + "</b>건</span>" +
+            "<span>" + esc(fmtTime(it.updated_at || it.created_at)) + "</span>" +
+            '<span style="margin-left:auto;color:var(--accent);font-weight:700">' + (open ? "접기 ▴" : "펼쳐 보기 ▾") + "</span>" +
+          "</div>" +
+          (c.ask ? '<div class="ut-judge"><b>안건</b> ' + esc(String(c.ask).slice(0, 200)) + (String(c.ask).length > 200 ? "…" : "") + "</div>" : "") +
+        "</div>" +
+        (open ? '<div class="ut-expand">' + utConsultDetailHtml(it) + "</div>" : "") +
+      "</div>";
+    }
+    return '<div class="ut-card' + (open ? " open" : "") + '" data-wf-card="' + esc(it.id) + '">' +
+      '<div class="ut-head" data-wf-toggle="' + esc(it.id) + '" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<div class="ut-top">' +
+          '<span class="badge ' + esc(stCls) + '">' + esc(it.status_label || it.status || "—") + "</span>" +
+          '<span class="ut-chip blue">' + esc(it.kind_label || it.kind || "업무") + "</span>" +
+          '<span class="ut-chip">' + esc(it.origin_label || (it.origin === "office" ? "🏛️ 도도 광장 직접 기록" : "TRACE 자동 기록")) + "</span>" +
+          (it.is_test ? '<span class="ut-test">테스트</span>' : "") +
+          '<span class="ut-id">' + esc(it.trace_ref || ("TRACE-" + (it.root_id != null ? it.root_id : ""))) + "</span>" +
+        "</div>" +
+        '<div class="ut-subject">' + esc(it.title || "(제목 없음)") + "</div>" +
+        '<div class="ut-meta">' +
+          "<span>주관 <b>" + esc(who) + "</b> · " + esc(div) + (role ? " · " + esc(role) : "") + "</span>" +
+          "<span>" + esc(fmtTime(it.updated_at || it.created_at)) + "</span>" +
+          (collab.length ? '<span><span class="ut-arrow">↔</span> 협조 <b>' + esc(collab.map((c) => c.name || c.short || c.code).join(" · ")) + "</b></span>" : "") +
+          '<span style="margin-left:auto;color:var(--accent);font-weight:700">' + (open ? "접기 ▴" : "펼쳐 보기 ▾") + "</span>" +
+        "</div>" +
+        (how ? '<div class="ut-judge"><b>처리</b> ' + esc(how.slice(0, 220)) + (how.length > 220 ? "…" : "") + "</div>" : "") +
+      "</div>" +
+      (open ? '<div class="ut-expand">' + wfDetailHtml(it) + "</div>" : "") +
+    "</div>";
+  }
+  function wfDetailHtml(it) {
+    const steps = Array.isArray(it.steps) ? it.steps : [];
+    const collab = Array.isArray(it.collab_divisions) ? it.collab_divisions : [];
+    const share = it.share || {};
+    const links = it.links || {};
+    const stepsHtml = steps.length
+      ? '<div class="ut-tl">' + steps.map((s, i) => '<div class="ut-tl-item"><div class="ut-tl-h"><b>STEP ' + (i + 1) + '</b></div><div class="ut-tl-s">' + esc(s) + "</div></div>").join("") + "</div>"
+      : (it.how ? '<div class="ut-tl-item"><div class="ut-tl-s">' + esc(it.how) + "</div></div>" : '<div class="tiny muted">기록된 처리 과정이 없습니다.</div>');
+    return '<div class="ut-sec"><h4>어떻게 처리했는지</h4>' + stepsHtml + "</div>" +
+      '<div class="ut-sec"><h4>협업한 본부·부서</h4>' + (collab.length
+        ? '<div class="ut-chiprow">' + collab.map((c) => '<span class="ut-chip blue">' + esc(c.name || c.short || c.code) + "</span>").join("") + "</div>"
+        : '<div class="tiny muted">기록된 협업 본부가 없습니다.</div>') + "</div>" +
+      '<div class="ut-sec"><h4>결과 · 공유 포인트</h4><dl class="ut-kv">' +
+        "<dt>결과</dt><dd>" + esc(it.result || "—") + "</dd>" +
+        (share.knowhow ? "<dt>노하우</dt><dd>" + esc(share.knowhow) + "</dd>" : "") +
+        (share.caution ? "<dt>주의점</dt><dd>" + esc(share.caution) + "</dd>" : "") +
+        (share.follow_up ? "<dt>후속 조치</dt><dd>" + esc(share.follow_up) + "</dd>" : "") +
+        "<dt>TRACE</dt><dd class=\"mono tiny\">" + esc(it.trace_ref || "—") + (it.tenant && it.tenant.slug ? " · " + esc(it.tenant.slug) : "") + "</dd>" +
+      "</dl></div>" +
+      (links.unified_trace_id ? '<div class="ut-sec"><button class="btn btn-ghost btn-sm" data-ut-jump="' + esc(links.unified_trace_id) + '" type="button">통합 TRACE에서 열기 →</button></div>' : "");
+  }
+  function renderWorklog() {
+    const wf = state.wf;
+    const el = $("#wfList"), note = $("#wfNote"), cnt = $("#wfCountNote");
+    if (!el) return;
+    if (wf.notReady) {
+      if (note) note.textContent = "공유 조회 API 미연결 — 통합 TRACE로 대체";
+      if (cnt) cnt.textContent = "";
+      el.innerHTML = '<div class="ut-empty"><b>🏛️ 도도 광장 공유 조회 API(/v1/dodo/worklog)가 아직 이 서버에 배포되지 않았습니다</b>위 통합 TRACE 6단계 상황판이 전 직원 기록·협업 내역을 그대로 보여 줍니다. 도도 광장 화면은 <a href="https://aidodo.kr/office/" target="_blank" rel="noopener">aidodo.kr/office ↗</a> 에서 열 수 있습니다.</div>';
+      $$("#wfFilters select, #wfFilters input").forEach((x) => { x.disabled = true; });
+      return;
+    }
+    $$("#wfFilters select, #wfFilters input").forEach((x) => { x.disabled = false; });
+    if (wf.error && !wf.data) {
+      if (note) note.textContent = "불러오지 못했습니다";
+      el.innerHTML = '<div class="ut-empty"><b>도도 광장 기록을 불러오지 못했습니다</b>' + esc(wf.error) + "</div>";
+      return;
+    }
+    if (!wf.data) { el.innerHTML = '<div class="ut-empty">불러오는 중…</div>'; return; }
+    const items = Array.isArray(wf.data.items) ? wf.data.items : [];
+    const st = wf.data.stats || {};
+    if (note) note.textContent = "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · " + (wf.data.scope === "all" ? "운영자 전체" : "공개 범위");
+    if (cnt) {
+      const bt = st.by_type || {};
+      const bst = st.by_status || {};
+      cnt.innerHTML = "전체 <b>" + num(wf.data.total != null ? wf.data.total : items.length) + "건</b> 중 <b>" + num(items.length) + "건</b> 표시"
+        + (bt.consult != null || bt.record != null ? " · 🏛️ 협의 안건 " + num(bt.consult || 0) + "건 (협의중 " + num(bst.consulting || 0) + " · 합의완료 " + num(bst.agreed || 0) + " · 의장 승인 요청 " + num(bst.approval_requested || 0) + " · 이관 " + num(bst.handed_over || 0) + ") · 📋 처리 기록 " + num(bt.record || 0) + "건" : "")
+        + (st.test ? " · 테스트 " + num(st.test) + "건" : "")
+        + (wf.at ? " · 갱신 " + esc(fmtTime(new Date(wf.at).toISOString())) : "");
+    }
+    el.innerHTML = items.length
+      ? items.map(wfRowHtml).join("")
+      : '<div class="ut-empty"><b>조건에 맞는 업무 처리 기록이 없습니다</b>필터를 넓혀 보세요.</div>';
+  }
+
+  // ── 🧭 AIDODO 5단계 전체 흐름 (overview) ──────────────────────────
+  function renderOverviewFlow() {
+    if (!$("#ovFlow")) return;
+    const inq = (state.overview && state.overview.inquiries) || {};
+    const cs = (state.cs && state.cs.data && state.cs.data.cs) || {};
+    const ut = state.ut || {};
+    const loaded = Boolean(ut.allRows && ut.allRows.length);
+    const stats = ut.stats || {};
+    const bs = stats.by_status || {};
+    const rows = ut.allRows || [];
+    const real = rows.filter((r) => !utIsTestRow(r));
+    const collab = real.filter((r) => r.area === "collaboration").length;
+    const areaN = new Set(real.map((r) => r.area).filter(Boolean)).size;
+    const moduleN = new Set(real.map((r) => r.module).filter(Boolean)).size;
+    const a45 = real.filter((r) => utIsHumanGate(utGateLevel(r))).length;
+    const auto = real.filter((r) => { const lv = utGateLevel(r); return lv === "A0" || lv === "A1" || lv === "A2" || lv === "A3"; }).length;
+    const awaiting = stats.awaiting_human != null ? Number(stats.awaiting_human) : Number(bs.awaiting_approval || 0);
+    const fb = real.filter((r) => (Array.isArray(r.stage_progress) ? r.stage_progress : []).some((p) => p.stage === "feedback" && p.filled)).length;
+    const q = ut.queue || {};
+    const wfData = (state.wf && state.wf.data) || null;
+    const wfStats = (wfData && wfData.stats) || {};
+    const set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+
+    const meta = $("#ovfMeta");
+    if (meta) meta.textContent = ut.at
+      ? "갱신 " + fmtTime(new Date(ut.at).toISOString()) + " · 통합 TRACE " + num(rows.length) + "건(테스트 제외 " + num(real.length) + "건) 기준"
+      : "불러오는 중…";
+
+    const inqTotal = inq.total != null ? Number(inq.total) : null;
+    const csTotal = cs.total != null ? Number(cs.total) : null;
+    set("ovfIn", inqTotal != null ? num(inqTotal) + "건" : "—");
+    set("ovfInSub", "문의 접수 " + (inqTotal != null ? num(inqTotal) + "건" : "—") + " · CS 상담 " + (csTotal != null ? num(csTotal) + "건" : "—") + " · 통합 TRACE 인입 " + (loaded ? num(rows.length) + "건" : "—"));
+
+    set("ovfCollab", loaded ? num(collab) + "건" : "—");
+    const wfByType = (wfData && wfData.stats && wfData.stats.by_type) || null;
+    const wfBySt = (wfData && wfData.stats && wfData.stats.by_status) || {};
+    set("ovfCollabSub", loaded
+      ? "본부 간 협업 기록 " + num(collab) + "건 · 업무 영역 " + areaN + "종 · 모듈 " + moduleN + "종"
+        + (wfByType ? " · 🏛️ 도도 광장 협의 " + num(wfByType.consult || 0) + "건 (협의중 " + num(wfBySt.consulting || 0) + " · 합의완료 " + num(wfBySt.agreed || 0) + " · 의장 승인 요청 " + num(wfBySt.approval_requested || 0) + ") · 기록 " + num(wfByType.record || 0) + "건" : "")
+      : "—");
+
+    set("ovfTrace", loaded ? num(stats.total != null ? stats.total : rows.length) + "건" : "—");
+    set("ovfTraceSub", loaded ? "진행 " + num(bs.open) + " · 승인 대기 " + num(bs.awaiting_approval) + " · 종결 " + num(bs.closed) + " · 차단 " + num(bs.denied) : "—");
+
+    set("ovfApprove", loaded ? num(awaiting) + "건" : "—");
+    set("ovfApproveSub", loaded ? "A4·A5 " + num(a45) + "건 · A0~A3 자동 " + num(auto) + "건 · 도도 오피스 결재 큐 " + (q.ok === false ? "—" : num(q.count != null ? q.count : 0)) + "건" : "—");
+
+    set("ovfEdu", loaded ? num(fb) + "건" : "—");
+    set("ovfEduSub", loaded ? "TRACE Feedback 기록 " + num(fb) + "건 · 매일 06:00 가르미×에듀 전 직원 시험·오답 재학습·RSI 루프로 환류" : "—");
+
+    const navT = $("#navTrace");
+    if (navT) { navT.textContent = loaded ? String(awaiting) : "0"; navT.className = "count" + (awaiting ? "" : " zero"); }
+  }
+  function ensureFlowData(force) {
+    const ps = [];
+    if (force || !state.ut.at || Date.now() - state.ut.at > 15000) ps.push(loadUnifiedTrace(force).catch(() => {}));
+    if (force || !state.ut.queueAt || Date.now() - state.ut.queueAt > 30000) ps.push(loadDodoQueue(force).catch(() => {}));
+    return Promise.all(ps).then(renderOverviewFlow).catch(() => {});
   }
 
   // ── 5. TRACE ────────────────────────────────────
@@ -9904,7 +10951,7 @@
   const AM_VIEW_LABEL = {
     overview: "통합 대시보드", agentmap: "에이전트 지도", inquiries: "문의 접수", tenants: "고객사 · 작업",
     sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영실이(영업 실행)", members: "회원 · 매출",
-    settlements: "정산 · 배분", pro: "전문가 마켓", trace: "TRACE 감사 로그", geo: "TRACE · GEO 경영관리",
+    settlements: "정산 · 배분", pro: "전문가 마켓", trace: "TRACE 통합 상황판", geo: "TRACE · GEO 경영관리",
     cs: "고객센터 · 예외 승인", eco: "플랫폼 생태계", role: "역할 전환 미리보기",
   };
 
@@ -10620,7 +11667,7 @@
     const langWrap = $("#adminLangWrap");
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs" && v !== "overview";
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); }
+    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); loadUnifiedTrace().catch(() => {}); loadDodoQueue().catch(() => {}); loadWorklog().catch(() => {}); }
     if (v === "boardroom") loadBoardroom().catch(handleErr);
     if (v === "geo") loadGeo().catch(handleErr);
     if (v === "cs") loadCs().catch(handleErr);
@@ -10641,7 +11688,7 @@
   //   "실시간 돌아가는 상황이 어드민에서 파악할 수 있게" — 열린 탭을 20초마다 조용히 다시 읽고,
   //   입력 중(포커스가 input/select에 있거나 모달이 열려 있거나 탭이 숨겨졌을 때)는 건드리지 않는다.
   const AUTO_POLL_MS = 20000;
-  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales"];
+  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "trace"];
   function liveClockText(d) {
     try { return (d || new Date()).toLocaleTimeString("ko-KR", { hour12: false }); } catch (e) { return "—"; }
   }
@@ -10757,6 +11804,7 @@
       else if (v === "mining") await loadMining();
       else if (v === "outreach") await loadOutreach();
       else if (v === "sales") { await loadSaleAx({ skipDetail: true }); await loadSales(); }
+      else if (v === "trace") { await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true); }
     } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
     state.live.lastAt = new Date();
     renderLiveBar();
@@ -11019,7 +12067,92 @@
         if (tr && tr.dataset.trace) openTrace(tr.dataset.trace);
       });
     });
-    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); await loadTraceCompare(); toast("새로고침했습니다.", "ok"); });
+    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); await loadTraceCompare(); await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true).catch(() => {}); toast("새로고침했습니다.", "ok"); });
+    // 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 — 필터·펼치기·승인선
+    (function bindUtBoard() {
+      const qEl = $("#utQ");
+      if (qEl) {
+        let tmr = null;
+        qEl.addEventListener("input", () => {
+          clearTimeout(tmr);
+          tmr = setTimeout(() => { state.ut.filters.q = qEl.value.trim(); renderUt(); }, 220);
+        });
+        qEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") { e.preventDefault(); clearTimeout(tmr); state.ut.filters.q = qEl.value.trim(); renderUt(); }
+        });
+      }
+      [["#utSite", "site"], ["#utArea", "area"], ["#utStatus", "status"], ["#utGate", "gate"]].forEach((pair) => {
+        const el = $(pair[0]);
+        if (el) el.addEventListener("change", () => { state.ut.filters[pair[1]] = el.value || ""; renderUt(); });
+      });
+      const st = $("#utShowTest");
+      if (st) st.addEventListener("change", () => { state.ut.filters.showTest = st.checked; renderUt(); renderUtApprove(); });
+      $$("#utStats [data-ut-stat]").forEach((c) => {
+        const go = () => {
+          const v = c.getAttribute("data-ut-stat") || "";
+          state.ut.filters.status = (state.ut.filters.status === v && v !== "") ? "" : v;
+          syncUtFilterInputs();
+          renderUt();
+        };
+        c.addEventListener("click", go);
+        c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+      });
+      const list = $("#utList");
+      if (list) {
+        list.addEventListener("click", (e) => {
+          const h = e.target.closest("[data-ut-toggle]");
+          if (h && h.dataset.utToggle) toggleUt(h.dataset.utToggle);
+        });
+        list.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const h = e.target.closest("[data-ut-toggle]");
+          if (h && h.dataset.utToggle) { e.preventDefault(); toggleUt(h.dataset.utToggle); }
+        });
+      }
+      const ap = $("#utApproveBody");
+      if (ap) ap.addEventListener("click", (e) => {
+        const j = e.target.closest("[data-ut-jump]");
+        if (j && j.dataset.utJump) utJumpTo(j.dataset.utJump);
+      });
+      const utRef = $("#utRefresh");
+      if (utRef) utRef.addEventListener("click", () => Promise.all([loadUnifiedTrace(true), loadDodoQueue(true)]).then(() => toast("통합 TRACE를 다시 읽었습니다.", "ok")).catch(() => {}));
+      // 🏛️ 도도 광장 업무 처리 기록
+      const wfQ = $("#wfQ");
+      if (wfQ) {
+        let wt = null;
+        wfQ.addEventListener("input", () => { clearTimeout(wt); wt = setTimeout(() => { state.wf.filters.q = wfQ.value.trim(); loadWorklog(true).catch(() => {}); }, 300); });
+        wfQ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(wt); state.wf.filters.q = wfQ.value.trim(); loadWorklog(true).catch(() => {}); } });
+      }
+      [["#wfType", "type"], ["#wfDivision", "division"], ["#wfKind", "kind"], ["#wfStatus", "status"]].forEach((pair) => {
+        const el = $(pair[0]);
+        if (el) el.addEventListener("change", () => { state.wf.filters[pair[1]] = el.value || ""; loadWorklog(true).catch(() => {}); });
+      });
+      const wfT = $("#wfShowTest");
+      if (wfT) wfT.addEventListener("change", () => { state.wf.filters.showTest = wfT.checked; loadWorklog(true).catch(() => {}); });
+      const wfL = $("#wfList");
+      if (wfL) {
+        wfL.addEventListener("click", (e) => {
+          const j = e.target.closest("[data-ut-jump]");
+          if (j && j.dataset.utJump) { utJumpTo(j.dataset.utJump); return; }
+          const h = e.target.closest("[data-wf-toggle]");
+          if (h && h.dataset.wfToggle) { const id = h.dataset.wfToggle; if (state.wf.open[id]) delete state.wf.open[id]; else state.wf.open[id] = true; renderWorklog(); }
+        });
+        wfL.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const h = e.target.closest("[data-wf-toggle]");
+          if (h && h.dataset.wfToggle) { e.preventDefault(); const id = h.dataset.wfToggle; if (state.wf.open[id]) delete state.wf.open[id]; else state.wf.open[id] = true; renderWorklog(); }
+        });
+      }
+      const wfR = $("#wfRefresh");
+      if (wfR) wfR.addEventListener("click", () => loadWorklog(true).then(() => toast("도도 광장 기록을 다시 읽었습니다.", "ok")).catch(() => {}));
+      // overview 5단계 → trace 필터 점프
+      const gc = $("#ovfGoCollab");
+      if (gc) gc.addEventListener("click", () => utOpenFilter({ area: "collaboration" }));
+      const gt = $("#ovfGoTrace");
+      if (gt) gt.addEventListener("click", () => utOpenFilter({}));
+      const ga = $("#ovfGoApprove");
+      if (ga) ga.addEventListener("click", () => utOpenFilter({ status: "awaiting_approval" }));
+    })();
     // TRACE × PAY
     if ($("#tpRefresh")) $("#tpRefresh").addEventListener("click", () => loadTracePay().then(() => toast("TRACE × PAY 원장을 다시 읽었습니다.", "ok")).catch(handleErr));
     if ($("#tpCsv")) $("#tpCsv").addEventListener("click", () => downloadTracePayCsv());
