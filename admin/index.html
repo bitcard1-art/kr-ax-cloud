@@ -327,6 +327,13 @@
 
   /* 영업 5단계 관제 */
   .stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stats.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tr-test{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:999px;background:#fff4e0;color:#8a4e10;border:1px solid #f0d9b5;margin-left:6px;vertical-align:middle}
+  .tr-kind{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+  .tr-kind.ask{background:#eaf2ff;color:#1b4a96;border-color:#c7dbff}
+  .tr-kind.bid{background:#e7f6ef;color:#0b6b4d;border-color:#b7e4da}
+  .tr-ppr{font-size:11px;font-weight:700;color:#7a4a06;background:#fff4e0;border:1px solid #f0d9b5;border-radius:6px;padding:1px 6px;margin-left:4px}
+  .tr-ppr.ok{color:#0b6b4d;background:#e7f6ef;border-color:#b7e4da}
   .stat.click{cursor:pointer;transition:box-shadow .15s,border-color .15s}
   .stat.click:hover{border-color:#c9d9fb}
   .stat.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,111,237,.18)}
@@ -393,6 +400,7 @@
     .shell{padding:18px 16px 48px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     .stats.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stats.six{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sales-split{grid-template-columns:1fr}
     .grid-2,.grid-3{grid-template-columns:1fr}
     .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1307,6 +1315,7 @@
         <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
         <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
         <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
+        <button class="nav-btn" data-view="trade" type="button"><span>🌐 Trade 무역장터</span><span class="count zero" id="navTrade">0</span></button>
       </div>
       <div class="side-grp">
         <p class="side-h">감사 · 생태계 <i>Audit &amp; Ecosystem</i></p>
@@ -1851,6 +1860,47 @@
         <div class="panel">
           <div class="panel-head"><h3>AI 분신 상담 · 정산 상태</h3><div class="spacer"></div><span class="tiny muted" id="proConsultNote">—</span></div>
           <div class="panel-body tight" id="proConsultList"></div>
+        </div>
+      </section>
+
+      <!-- 4-b. Trade 무역장터 (trade.aidodo.kr) — 입점(KYB)·호가·AI 협상·PPR·성사 관제 -->
+      <section id="view-trade" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>🌐 Trade 무역장터 · AI 시장 관제</h2>
+            <p>trade.aidodo.kr 에서 일어나는 입점(KYB)·호가(공급 ASK·구매 RFQ)·AI 협상·양사 대표 PPR 승인·성사 현황을 관리자 콘솔에서 확인합니다. 관리자 요약은 <b>GET /v1/admin/trade/summary</b>, 최근 목록은 장터 조회 API의 실제 값을 읽습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <label class="tiny muted" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;cursor:pointer" title="is_test 점검 행(호가·협상)을 함께 봅니다">
+              <input type="checkbox" id="tradeIncludeTest"> 테스트 데이터 포함
+            </label>
+            <a class="btn btn-ghost btn-sm" href="https://trade.aidodo.kr/" target="_blank" rel="noopener">trade.aidodo.kr 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="tradeRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats six">
+          <div class="stat green"><div class="k">입점 기업 (KYB 인증)</div><div class="v" id="trPartners">—</div><div class="s">AI 협상 가능</div></div>
+          <div class="stat blue"><div class="k">공급 호가 (ASK)</div><div class="v" id="trSupply">—</div><div class="s">판매 오퍼</div></div>
+          <div class="stat blue"><div class="k">구매 호가 (RFQ)</div><div class="v" id="trDemand">—</div><div class="s">바이어 요청</div></div>
+          <div class="stat"><div class="k">진행 중 협상</div><div class="v" id="trNegs">—</div><div class="s">AI 라운드</div></div>
+          <div class="stat hot"><div class="k">PPR 대기</div><div class="v" id="trPpr">—</div><div class="s">양사 대표 승인 대기</div></div>
+          <div class="stat green"><div class="k">성사 (확정)</div><div class="v" id="trConfirmed">—</div><div class="s">양사 PPR 완료</div></div>
+        </div>
+        <p class="tiny muted" id="tradeStoreNote" style="margin:-8px 0 14px">—</p>
+
+        <div class="panel">
+          <div class="panel-head"><h3>최근 호가 · 공급(ASK) / 구매(RFQ)</h3><div class="spacer"></div><span class="tiny muted" id="tradeListNote">—</span></div>
+          <div class="panel-body tight" id="tradeListings"><div class="empty"><span>불러오는 중…</span></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>최근 AI 협상 · PPR 최종 승인</h3><div class="spacer"></div><span class="tiny muted" id="tradeNegNote">—</span></div>
+          <div class="panel-body tight" id="tradeNegotiations"><div class="empty"><span>불러오는 중…</span></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>KYB 입점 신청 · 초대 대기열</h3><div class="spacer"></div><span class="tiny muted" id="tradePartnerNote">—</span></div>
+          <div class="panel-body tight" id="tradePartners"><div class="empty"><span>불러오는 중…</span></div></div>
         </div>
       </section>
 
@@ -10431,6 +10481,124 @@
   }
 
   // ── 화면 전환 ───────────────────────────────────
+  // ── Trade 무역장터 (trade.aidodo.kr) — 관리자 관제 ─────────────────────
+  //   /v1/admin/trade/summary (관리자) + /v1/trade/listings · /v1/trade/negotiations (장터 실데이터)
+  state.trade = { summary: null, listings: [], negotiations: [], pendingPpr: 0, listingsTotal: 0, negotiationsTotal: 0, loaded: false, busy: false, includeTest: false };
+  const TRADE_STAGE_KO = { opened: "접수", ai_terms: "AI 조건 조율·역제안", terms_agreed: "조건 합의", needs_human_review: "대표 검토 대기", pending_ppr: "양사 대표 PPR 대기", confirmed: "확정", rejected: "반려", cancelled: "취소" };
+  const TRADE_STATUS_KO = { open: "모집 중", in_negotiation: "협상 중", pending_ppr: "PPR 대기", deal_confirmed: "확정", closed: "종료", withdrawn: "철회", restricted: "제한" };
+  function tradeIsTestLike(it) {
+    if (!it) return false;
+    if (it.is_test) return true;
+    const s = [it.title, it.product, it.company && it.company.name, it.ref].filter(Boolean).join(" ");
+    return /\[테스트\]|\[test\]/i.test(s) || /^\s*테스트\b/i.test(String(it.company && it.company.name || ""));
+  }
+  function tradeStageLabel(st) { return TRADE_STAGE_KO[st] || st || "—"; }
+  function tradeStatusLabel(st) { return TRADE_STATUS_KO[st] || st || "—"; }
+  async function loadTradeView() {
+    if (state.trade.busy) return;
+    state.trade.busy = true;
+    const base = state.api.replace(/\/$/, "");
+    const inc = state.trade.includeTest ? "1" : "0";
+    try {
+      const [summary, listings, negs, ppr] = await Promise.all([
+        api("/v1/admin/trade/summary"),
+        fetch(base + "/v1/trade/listings?limit=50&include_test=" + inc, { cache: "no-store" }).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] })),
+        fetch(base + "/v1/trade/negotiations?limit=50&include_test=" + inc, { cache: "no-store" }).then((r) => (r.ok ? r.json() : { items: [] })).catch(() => ({ items: [] })),
+        fetch(base + "/v1/trade/negotiations?stage=pending_ppr&limit=1", { cache: "no-store" }).then((r) => (r.ok ? r.json() : { total: 0 })).catch(() => ({ total: 0 })),
+      ]);
+      state.trade.summary = summary || null;
+      state.trade.listings = (listings && listings.items) || [];
+      state.trade.listingsTotal = Number(listings && listings.total) || state.trade.listings.length;
+      state.trade.negotiations = (negs && negs.items) || [];
+      state.trade.negotiationsTotal = Number(negs && negs.total) || state.trade.negotiations.length;
+      state.trade.pendingPpr = Number(ppr && ppr.total) || 0;
+      state.trade.loaded = true;
+      renderTradeStats();
+      renderTradeListings();
+      renderTradeNegotiations();
+      renderTradePartners();
+    } catch (err) {
+      const wrap = $("#tradeListings");
+      if (wrap) wrap.innerHTML = '<div class="empty"><b>Trade 데이터를 읽지 못했습니다</b><span>' + esc((err && err.message) || "") + "</span></div>";
+      throw err;
+    } finally { state.trade.busy = false; }
+  }
+  function renderTradeStats() {
+    const c = (state.trade.summary && state.trade.summary.counts) || {};
+    const put = (id, v) => { const el = $(id); if (el) el.textContent = num(v || 0); };
+    put("#trPartners", c.verified_partners || 0);
+    put("#trSupply", c.supply || 0);
+    put("#trDemand", c.demand || 0);
+    put("#trNegs", c.negotiations || 0);
+    put("#trPpr", state.trade.pendingPpr || 0);
+    put("#trConfirmed", c.confirmed || 0);
+    const t = c.test_rows || {};
+    const testN = (t.listings || 0) + (t.negotiations || 0) + (t.partners || 0) + (t.invites || 0) + (t.sponsors || 0);
+    const st = (state.trade.summary && state.trade.summary.store) || {};
+    const note = $("#tradeStoreNote");
+    if (note) note.textContent = "저장소 " + (st.mode || "—") + (st.tables_missing ? " · 테이블 미생성" : "") + " · 갱신 " + fmtTime(state.trade.summary && state.trade.summary.time) + " · 테스트 점검 행 " + num(testN) + "건(호가 " + num(t.listings || 0) + " · 협상 " + num(t.negotiations || 0) + " · 입점 " + num(t.partners || 0) + ")";
+    const nav = $("#navTrade");
+    if (nav) { const n = Number(c.pending_partners || 0) + Number(state.trade.pendingPpr || 0); nav.textContent = String(n); nav.className = "count" + (n ? "" : " zero"); }
+  }
+  function renderTradeListings() {
+    const wrap = $("#tradeListings"); if (!wrap) return;
+    const rows = state.trade.listings || [];
+    const note = $("#tradeListNote"); if (note) note.textContent = (state.trade.includeTest ? "테스트 포함" : "실데이터만") + " · 전체 " + num(state.trade.listingsTotal || rows.length) + "건";
+    if (!rows.length) {
+      wrap.innerHTML = `<div class="empty"><b>등록된 호가가 없습니다</b><span>trade.aidodo.kr 또는 MCP(api.aidodo.kr/mcp/trade)로 공급 오퍼(ASK)·구매 요청(BID)이 등록되면 여기에 표시됩니다.${state.trade.includeTest ? "" : " 테스트 점검 행은 위의 ‘테스트 데이터 포함’을 켜면 보입니다."}</span></div>`;
+      return;
+    }
+    wrap.innerHTML = `<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>참조</th><th>구분</th><th>품목 · 회사</th><th>단가 · MOQ</th><th class="hide-sm">국가</th><th>상태</th><th>등록</th></tr></thead><tbody>` + rows.map((it) => {
+      const isTest = tradeIsTestLike(it);
+      const kind = it.kind === "demand" ? `<span class="tr-kind bid">구매 RFQ</span>` : `<span class="tr-kind ask">공급 ASK</span>`;
+      const co = (it.company && it.company.name) || "—";
+      const cy = (it.company && it.company.country) || it.origin_country || it.destination_country || "—";
+      const price = it.unit_price != null ? (it.currency || "USD") + " " + num(it.unit_price) : "—";
+      const moq = it.moq != null ? "MOQ " + num(it.moq) + (it.unit || "") : "MOQ —";
+      const test = isTest ? `<span class="tr-test">TEST</span>` : "";
+      return `<tr${isTest ? ` style="opacity:.78"` : ""}><td><span class="mono">${esc(it.ref || "—")}</span></td><td>${kind}${test}</td><td><b>${esc(it.title || it.product || "—")}</b><br><span class="tiny muted">${esc(co)}</span></td><td>${esc(price)}<br><span class="tiny muted">${esc(moq)}</span></td><td class="hide-sm">${esc(cy)}</td><td>${esc(TRADE_STATUS_KO[it.status] || it.status || "—")}</td><td class="tiny muted">${esc(fmtTime(it.created_at || it.updated_at))}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+  }
+  function renderTradeNegotiations() {
+    const wrap = $("#tradeNegotiations"); if (!wrap) return;
+    const rows = state.trade.negotiations || [];
+    const note = $("#tradeNegNote"); if (note) note.textContent = (state.trade.includeTest ? "테스트 포함" : "실데이터만") + " · 전체 " + num(state.trade.negotiationsTotal || rows.length) + "건";
+    if (!rows.length) {
+      wrap.innerHTML = `<div class="empty"><b>진행 중인 AI 협상이 없습니다</b><span>장터에서 공급 호가와 구매 요청이 매칭되어 AI 협상이 시작되면 라운드·결제 조건·양사 대표 PPR 상태가 여기에 표시됩니다.</span></div>`;
+      return;
+    }
+    wrap.innerHTML = `<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>협상</th><th>단계</th><th class="hide-sm">라운드</th><th>공급 ↔ 구매</th><th>PPR (공급 / 구매)</th><th>갱신</th></tr></thead><tbody>` + rows.map((n) => {
+      const stLabel = tradeStageLabel(n.stage);
+      const ppr = n.ppr || {};
+      const pprCell = (ppr.supplier && ppr.supplier.decision ? esc(ppr.supplier.decision) : "대기") + " / " + (ppr.buyer && ppr.buyer.decision ? esc(ppr.buyer.decision) : "대기");
+      const sup = (n.supply && (n.supply.title || n.supply.ref)) || "—";
+      const dem = (n.demand && (n.demand.title || n.demand.ref)) || "—";
+      const isTest = tradeIsTestLike(n) || tradeIsTestLike(n.supply) || tradeIsTestLike(n.demand);
+      const test = isTest ? `<span class="tr-test">TEST</span>` : "";
+      return `<tr${isTest ? ` style="opacity:.78"` : ""}><td><span class="mono">${esc(n.ref || "—")}</span>${test}</td><td>${esc(stLabel)}${n.stage === "pending_ppr" ? `<span class="tr-ppr">PPR 대기</span>` : n.stage === "confirmed" ? `<span class="tr-ppr ok">확정</span>` : ""}</td><td class="hide-sm">R${esc(n.round != null ? n.round : "—")}</td><td>${esc(sup)}<br><span class="tiny muted">↔ ${esc(dem)}</span></td><td>${pprCell}</td><td class="tiny muted">${esc(fmtTime(n.updated_at))}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+  }
+  function renderTradePartners() {
+    const wrap = $("#tradePartners"); if (!wrap) return;
+    const s = state.trade.summary || {};
+    const partners = Array.isArray(s.partners) ? s.partners : [];
+    const invites = Array.isArray(s.invites) ? s.invites : [];
+    const note = $("#tradePartnerNote"); if (note) note.textContent = "KYB " + num(partners.length) + "건 · 초대 " + num(invites.length) + "건";
+    if (!partners.length && !invites.length) {
+      wrap.innerHTML = `<div class="empty"><b>KYB 입점 신청·초대 대기열이 비어 있습니다</b><span>trade.aidodo.kr 에서 「KYB 입점 신청」 또는 거래 요청 근거가 있는 「초대」가 접수되면 여기에 표시됩니다. 승인·반려는 trade.aidodo.kr 또는 /v1/admin/trade/partners/:ref/decision 으로 처리합니다.</span></div>`;
+      return;
+    }
+    const pRows = partners.map((pp) => `<tr><td><span class="mono">${esc(pp.partner_ref || "—")}</span></td><td><b>${esc(pp.name || "—")}</b><br><span class="tiny muted">${esc([pp.country, pp.domain, pp.role].filter(Boolean).join(" · "))}</span></td><td>${esc(pp.kyb_status || "—")}${pp.restricted ? ` <span class="tr-ppr">제한</span>` : ""}</td><td class="tiny muted">${esc(fmtTime(pp.created_at))}</td></tr>`).join("");
+    const iRows = invites.map((iv) => `<tr><td><span class="mono">${esc(iv.invite_ref || "—")}</span></td><td><b>${esc(iv.company_name || "—")}</b><br><span class="tiny muted">${esc([iv.company_domain, iv.source_listing_ref].filter(Boolean).join(" · "))}</span></td><td>${esc(iv.status || "—")}</td><td class="tiny muted">${esc(fmtTime(iv.created_at))}</td></tr>`).join("");
+    wrap.innerHTML = `<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>참조</th><th>회사</th><th>상태</th><th>접수</th></tr></thead><tbody>${pRows}${iRows}</tbody></table></div>`;
+  }
+  (function bindTradeView() {
+    const btn = $("#tradeRefresh");
+    if (btn) btn.addEventListener("click", () => loadTradeView().catch(handleErr));
+    const chk = $("#tradeIncludeTest");
+    if (chk) chk.addEventListener("change", () => { state.trade.includeTest = !!chk.checked; loadTradeView().catch(handleErr); });
+  })();
+
   function switchView(v) {
     state.view = v;
     if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
@@ -10445,7 +10613,7 @@
       const ab = anchor.getBoundingClientRect();
       side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
-    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -10465,6 +10633,7 @@
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
+    if (v === "trade") loadTradeView().catch(handleErr);
     if (v === "role") loadRolePreview().catch(handleErr);
   }
 

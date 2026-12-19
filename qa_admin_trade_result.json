@@ -1,0 +1,120 @@
+{
+ "checks": [
+  {
+   "name": "1440: 사이드 메뉴 'Trade 무역장터' 버튼",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "1440: 뷰 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 요약 지표 6개(입점2·공급3·구매2·협상4·PPR1·성사1)",
+   "ok": true,
+   "detail": "{'#trPartners': '2', '#trSupply': '3', '#trDemand': '2', '#trNegs': '4', '#trPpr': '1', '#trConfirmed': '1'}"
+  },
+  {
+   "name": "1440: 최근 호가 — 실데이터 표시 · 테스트는 기본 숨김",
+   "ok": true,
+   "detail": "참조\t구분\t품목 · 회사\t단가 · MOQ\t국가\t상태\t등록\nTL-20261218-0001\t공급 ASK\t스킨케어 크림 OEM 공급\n한국정밀제조\tUSD 3.2\nMOQ 500pcs\tKR\t모집 중\t12.18.오전 08:00"
+  },
+  {
+   "name": "1440: 최근 협상 — PPR 대기 행 표시",
+   "ok": true,
+   "detail": "협상\t단계\t라운드\t공급 ↔ 구매\tPPR (공급 / 구매)\t갱신\nTN-20261218-9F01\t양사 대표 PPR 대기PPR 대기\tR3\t스킨케어 크림 OEM 공급\n↔ 미국 바이어 크림 RFQ\t대기 / 대기\t12.18.오후 04:00"
+  },
+  {
+   "name": "1440: KYB 입점·초대 목록",
+   "ok": true,
+   "detail": "참조\t회사\t상태\t접수\nTP-20261219-A1\t한국정밀제조\nKR · mfg.example · supplier\tpending\t12.18.오후 12:00\nTI-20261219-B1\tViet Buyer Co\nbuyer.example · TL-20261218-0001\tqueued\t12.18.오후 01:00"
+  },
+  {
+   "name": "1440: trade.aidodo.kr 바로가기",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "1440: 테스트 토글 켜기 → 테스트 호가·협상 + TEST 배지",
+   "ok": true,
+   "detail": "참조\t구분\t품목 · 회사\t단가 · MOQ\t국가\t상태\t등록\nTL-20261218-0001\t공급 ASK\t스킨케어 크림 OEM 공급\n한국정밀제조\tUSD 3.2\nMOQ 500pcs\tKR\t모집 중\t12.18.오전 08:00\nTL-20261219-0254\t구매 RFQTEST\t[테스트] 수제 떡 선"
+  },
+  {
+   "name": "1440: include_test=1 요청 기록",
+   "ok": true,
+   "detail": "['https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=0', 'https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=1']"
+  },
+  {
+   "name": "1440: 토글 끄면 다시 실데이터만",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 새로고침 동작",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "390: 사이드 메뉴 'Trade 무역장터' 버튼",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "390: 뷰 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 요약 지표 6개(입점2·공급3·구매2·협상4·PPR1·성사1)",
+   "ok": true,
+   "detail": "{'#trPartners': '2', '#trSupply': '3', '#trDemand': '2', '#trNegs': '4', '#trPpr': '1', '#trConfirmed': '1'}"
+  },
+  {
+   "name": "390: 최근 호가 — 실데이터 표시 · 테스트는 기본 숨김",
+   "ok": true,
+   "detail": "TL-20261218-0001\n공급 ASK\n스킨케어 크림 OEM 공급\n한국정밀제조\nUSD 3.2\nMOQ 500pcs\n모집 중\n12.18.오전 08:00"
+  },
+  {
+   "name": "390: 최근 협상 — PPR 대기 행 표시",
+   "ok": true,
+   "detail": "TN-20261218-9F01\n양사 대표 PPR 대기PPR 대기\n스킨케어 크림 OEM 공급\n↔ 미국 바이어 크림 RFQ\n대기 / 대기\n12.18.오후 04:00"
+  },
+  {
+   "name": "390: KYB 입점·초대 목록",
+   "ok": true,
+   "detail": "TP-20261219-A1\n한국정밀제조\nKR · mfg.example · supplier\npending\n12.18.오후 12:00\nTI-20261219-B1\nViet Buyer Co\nbuyer.example · TL-20261218-0001\nqueued\n12.18.오후 01:00"
+  },
+  {
+   "name": "390: 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "requests": [
+  "https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?stage=pending_ppr&limit=1",
+  "https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=1",
+  "https://api.aidodo.kr/v1/trade/negotiations?limit=50&include_test=1",
+  "https://api.aidodo.kr/v1/trade/negotiations?stage=pending_ppr&limit=1",
+  "https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?stage=pending_ppr&limit=1",
+  "https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?stage=pending_ppr&limit=1",
+  "https://api.aidodo.kr/v1/trade/listings?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?limit=50&include_test=0",
+  "https://api.aidodo.kr/v1/trade/negotiations?stage=pending_ppr&limit=1"
+ ],
+ "ok": true
+}

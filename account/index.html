@@ -599,6 +599,8 @@
   .km-cat-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .km-cat-row input{flex:1 1 160px;min-width:0}
   .km-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .km-plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .km-plans.two .km-plan{max-width:none}
   .km-plan{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:7px;align-content:start;position:relative;min-width:0;background:#fff}
   .km-plan.on{border-color:#e07a1f;box-shadow:0 0 0 3px rgba(224,122,31,.12);background:linear-gradient(180deg,#fffaf4,#fff)}
   .km-plan .km-pn{font-size:13.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -630,7 +632,7 @@
   .km-plan-current .km-pc-main small{display:block;font-size:11.8px;color:var(--muted);line-height:1.55;margin-top:3px}
   @media (max-width:900px){
     .km-stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .km-grid3,.km-agents,.km-plans{grid-template-columns:1fr}
+    .km-grid3,.km-agents,.km-plans,.km-plans.two{grid-template-columns:1fr}
     .km-guide{grid-template-columns:1fr}
     .km-form .km-row3{grid-template-columns:1fr}
   }
@@ -716,6 +718,13 @@
   .site-ctx .sc-link{flex:none;font-size:11.5px;font-weight:750;border:1px solid #cfd8e6;border-radius:8px;padding:5px 9px;
     background:#fff;color:#20304d;text-decoration:none;white-space:nowrap}
   .site-ctx .sc-link:hover{background:#f8fafd;text-decoration:none}
+  /* "기본은 심플하게, 필요할 때만 연결" — 사이트 전용 MY 상단 전환 바 + 통합 MY 로 전환 */
+  .my-switch{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+  .my-switch[hidden]{display:none !important}
+  .my-switch .ms-ctx{font-size:12px;font-weight:750;color:var(--navy);letter-spacing:-.01em;min-width:0}
+  .my-switch .spacer{flex:1}
+  .my-switch .btn{padding:6px 11px;font-size:12.5px;border-radius:9px}
+  #dashView.ctx-simple #quickLinksPanel{display:none}
   @media (max-width:560px){
     .site-ctx{flex-wrap:wrap;padding:10px 11px}
     .site-ctx .sc-link{margin-left:43px}
@@ -876,6 +885,13 @@
 
     <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
+
+    <!-- 사이트 전용 MY 상단 전환 바 — "기본은 심플하게, 필요할 때만 연결" (전체 서비스 MY 보기 → 통합 MY) -->
+    <div id="mySwitchBar" class="my-switch" hidden>
+      <span class="ms-ctx" id="msCtx"></span>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost btn-sm" id="mySwitchBtn" data-i18n="viewAllMy">전체 서비스 MY 보기 →</button>
+    </div>
 
     <!-- 사이트 진입 맥락 배너 — ?site=<플랫폼> 으로 들어온 회원에게 어느 서비스 MY 인지 먼저 보여 준다 -->
     <div id="siteBanner" class="site-ctx" hidden>
@@ -1328,7 +1344,7 @@
           </div>
         </div>
 
-        <div class="panel">
+        <div class="panel" id="quickLinksPanel">
           <div class="panel-head"><h3 data-i18n="quickLinks">바로가기</h3></div>
           <div class="panel-body">
             <div class="links">
@@ -1487,6 +1503,8 @@
     signupRole: "",    // 회원가입 때 고른 역할
     activeRole: "",    // 지금 보고 있는 역할
     busy: false,
+    showAll: false,    // ?all=1 — 사이트 전용 MY 대신 통합 MY(11대 플랫폼 문의·정산·프로필) 보기
+    ssoOnly: false,    // SSO 쿠키(aidodo_sid)만으로 로그인된 상태 — localStorage 세션 없이 대시보드 진입
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -1570,6 +1588,8 @@
       myInquiries: "내 접수 내역",
       refresh: "새로고침",
       quickLinks: "바로가기",
+      viewAllMy: "전체 서비스 MY 보기 →",
+      backSiteMy: "← 이 사이트 MY만 보기",
       portalSub: "승인·TRACE",
       kamfOwnerBtn: "사장님 관리 화면",
       tradeMyBtn: "Trade MY",
@@ -1941,6 +1961,8 @@
       myInquiries: "My inquiries",
       refresh: "Refresh",
       quickLinks: "Quick links",
+      viewAllMy: "View all services MY →",
+      backSiteMy: "← This site's MY only",
       portalSub: "Approvals · TRACE",
       kamfOwnerBtn: "Owner console",
       tradeMyBtn: "Trade MY",
@@ -2671,6 +2693,58 @@
       throw err;
     }
     return data;
+  }
+
+  // ── 테스트 데이터 필터 — "[테스트] VietTech …" 같은 점검·테스트 접수는 내 MY 목록에 보이지 않게 한다 ──
+  function isTestRecord(o) {
+    if (!o) return false;
+    if (o.is_test === true || o.isTest === true) return true;
+    const str = [o.company, o.name, o.title, o.company_name, o.contact_name, o.email].filter(Boolean).join(" ");
+    return /\[테스트\]|\[test\]/i.test(str) || /^\s*테스트\b/i.test(String(o.company || o.name || o.title || "")) || /viettech/i.test(str);
+  }
+  function cleanMe(me) {
+    if (me && Array.isArray(me.inquiries)) me.inquiries = me.inquiries.filter((q) => !isTestRecord(q));
+    return me;
+  }
+
+  // ── SSO 쿠키(aidodo_sid)만으로 로그인된 상태 — /v1/account/me 는 Bearer 토큰만 받으므로
+  //    /v1/account/session?probe=1 응답(user·roles·activeRole)으로 me 를 구성해 대시보드에 들어간다. ──
+  async function ssoMeFromCookie() {
+    try {
+      const r = await fetch(`${API}/v1/account/session?probe=1`, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } });
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (!d || !d.authenticated || !d.user) return null;
+      const u = d.user;
+      return {
+        ok: true, ssoOnly: true,
+        user: { id: u.id, email: u.email, email_confirmed_at: d.createdAt || null, created_at: d.createdAt || null,
+          app_metadata: { role: u.isAdmin ? "admin" : (d.activeRole || "") } },
+        profile: { name: u.name || "", company: "", country: "", phone: "", preferred_lang: state.lang, created_at: d.createdAt || null },
+        roles: Array.isArray(d.roles) ? d.roles : [], activeRole: d.activeRole || "", roleHome: d.roleHome || "",
+        rolesDetail: d.rolesDetail || [], roleOptions: d.roleOptions || state.roleOptions || [],
+        site: d.site || state.site, canTestAllRoles: !!d.canTestAllRoles, testableRoles: d.testableRoles || [],
+        platforms: d.platforms || [], inquiries: [], summary: null,
+      };
+    } catch { return null; }
+  }
+  async function fetchMe(qs) {
+    if (state.ssoOnly) {
+      const m = await ssoMeFromCookie();
+      if (m) {
+        // 쿠키 세션에서도 통합 내역(접수)은 /v1/account/inquiries 가 쿠키 인증을 받는다 — 함께 채운다.
+        try {
+          const inq = await apiFetch("/v1/account/inquiries?limit=200");
+          if (inq && Array.isArray(inq.inquiries)) {
+            m.inquiries = inq.inquiries.filter((q) => !isTestRecord(q));
+            if (inq.summary) m.summary = inq.summary;
+          }
+        } catch { /* 활동 패널이 따로 읽는다 */ }
+        return m;
+      }
+      state.ssoOnly = false;
+    }
+    return cleanMe(await apiFetch(`/v1/account/me${qs !== undefined ? qs : (state.site ? `?site=${encodeURIComponent(state.site)}` : "")}`));
   }
 
   // ── 화면 전환 ────────────────────────────────────────
@@ -3966,6 +4040,7 @@
       billInvNote: "통합 회원 인보이스(/v1/account/invoices)의 실제 값입니다.",
       billPayLink: "pay.aidodo.kr에서 결제·영수증 보기 ↗",
       billNote: "원화 금액은 부가세(VAT) 별도입니다. 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다. AIDODO는 비수탁 — 결제 대금을 보관하지 않습니다.",
+      billGeoFree: "GEO 진단(16항목 실측 진단 · AI 6종 인용 시험)은 무료입니다 — geo.aidodo.kr에서 바로 실행하세요 →",
       previewCard: "KAMF 기업 MY 미리보기",
       previewCardSub: "캄프 가입 기업·매장 전용 화면",
     },
@@ -4202,6 +4277,7 @@
       billInvNote: "Actual values from the unified member invoices (/v1/account/invoices).",
       billPayLink: "View payments & receipts on pay.aidodo.kr ↗",
       billNote: "KRW amounts exclude VAT. Submissions are enquiries; final price, schedule and contract are confirmed by a human reply. AIDODO is non-custodial — it never holds payment funds.",
+      billGeoFree: "GEO audit (16-item measured audit · 6-AI citation test) is free — run it at geo.aidodo.kr →",
       previewCard: "KAMF company MY preview",
       previewCardSub: "Dedicated screen for KAMF companies & stores",
     },
@@ -4441,25 +4517,68 @@
   /* ── 진입 · 새로고침 ── */
   function kmApplyMode() {
     // ?site=trade / ?site=b2b / ?site=bpo → 각 전용 MY 최우선. KAMF 가입/관리자 권한이 있어도 연다.
+    // "기본은 심플하게, 필요할 때만 연결": 사이트로 들어오면 그 사이트 전용 MY만 보여 주고,
+    // 상단의 [전체 서비스 MY 보기 →](?all=1) 를 눌렀을 때만 통합 MY(11대 플랫폼 문의·정산·프로필)를 연다.
     const forcedK = kmIsForced();
-    const onT = tmIsTrade();
-    const onB2b = !onT && bmIsB2b() && !forcedK;
-    const onBpo = !onT && !onB2b && bpIsBpo() && !forcedK;
-    const on = !onT && !onB2b && !onBpo && kmIsKamf();
+    const ctx = siteContext();
+    const showAll = !!state.showAll;
+    let onT = tmIsTrade();
+    let onB2b = !onT && bmIsB2b() && !forcedK;
+    let onBpo = !onT && !onB2b && bpIsBpo() && !forcedK;
+    let on = !onT && !onB2b && !onBpo && kmIsKamf();
+    if (showAll) { onT = false; onB2b = false; onBpo = false; on = false; }
     KM.mode = on;
     const kmEl = $("#kamfMy"), tmEl = $("#tradeMy"), bmEl = $("#b2bMy"), bpEl = $("#bpoMy"), ax = $("#axMyBody"), dh = $(".dash-head"), ab = $("#adminBand");
     if (kmEl) kmEl.hidden = !on;
     if (tmEl) tmEl.hidden = !onT;
     if (bmEl) bmEl.hidden = !onB2b;
     if (bpEl) bpEl.hidden = !onBpo;
-    if (ax) ax.hidden = on || onT || onB2b || onBpo;
-    if (dh) dh.classList.toggle("hidden", on || onT || onB2b || onBpo);
+    const anyDedicated = on || onT || onB2b || onBpo;
+    if (ax) ax.hidden = anyDedicated;
+    if (dh) dh.classList.toggle("hidden", anyDedicated);
     // 전용 MY 화면에서는 관리자 전용 바로가기 밴드가 맨 위를 차지하지 않도록 숨긴다.
-    if (ab && (onT || onB2b || onBpo)) ab.hidden = true;
+    if (ab && anyDedicated) ab.hidden = true;
+    if (ab && showAll && state.isAdmin) ab.hidden = false;
+    // 사이트 문맥(?site=…)으로 들어온 경우 기본은 심플 모드 — 복잡한 허브(바로가기 카드)는 접어 둔다.
+    const dv = $("#dashView");
+    const simpleCtx = !showAll && (anyDedicated || !!ctx);
+    if (dv) dv.classList.toggle("ctx-simple", simpleCtx);
+    renderMySwitch(anyDedicated, ctx, showAll);
     if (on) kmRender();
     if (onT) tmRender();
     if (onB2b) bmRender();
     if (onBpo) bpRender();
+  }
+  function renderMySwitch(anyDedicated, ctx, showAll) {
+    const bar = $("#mySwitchBar"), btn = $("#mySwitchBtn"), lab = $("#msCtx");
+    const hasCtx = !!ctx || anyDedicated;
+    if (bar) bar.hidden = !hasCtx;
+    if (!hasCtx) return;
+    const en = state.lang === "en";
+    const info = ctx && SITE_CTX[ctx];
+    if (lab) lab.textContent = info ? (info.title[en ? "en" : "ko"] || info.title.ko) : (anyDedicated ? "KAMF MY" : "");
+    if (btn) btn.textContent = showAll ? t("backSiteMy") : t("viewAllMy");
+  }
+  function siteAllMode() { try { return new URLSearchParams(location.search).get("all") === "1"; } catch { return false; } }
+  function setAllMode(on) {
+    state.showAll = !!on;
+    try {
+      const u = new URL(location.href);
+      if (on) u.searchParams.set("all", "1"); else u.searchParams.delete("all");
+      history.replaceState(null, "", u.pathname + u.search + (u.hash || ""));
+    } catch { /* noop */ }
+    if (state.showAll) ensureUnifiedLoaded();
+    kmApplyMode();
+  }
+  function ensureUnifiedLoaded() {
+    if (state._unifiedInit) return;
+    state._unifiedInit = true;
+    try {
+      initActivity();
+      const invAllWrap = $("#invAllWrap");
+      if (invAllWrap) invAllWrap.hidden = !state.isAdmin;
+      setSpace(spaceTabFromUrl(), { force: true });
+    } catch { /* noop */ }
   }
   function kmEnter() {
     KM.local = null;
@@ -4472,7 +4591,7 @@
     KM.local = null; KM.geo = null; KM.geoAt = 0; KM.matched = null; KM.matchedChecked = false;
     KM.inv = null; KM.invState = "idle"; KM.actions = null; KM.geoErr = ""; KM.visErr = "";
     try {
-      state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
+      state.me = await fetchMe();
     } catch { /* keep current */ }
     kmRender();
     kmLoadMatched();
@@ -5288,7 +5407,6 @@
     const plans = [
       { id: "free", n: kt("billPlanFreeN"), p: kt("billPlanFreeP"), p2: "", l: [kt("billPlanFreeL1"), kt("billPlanFreeL2")] },
       { id: "pilot", n: kt("billPlanPilotN"), p: kt("billPlanPilotP"), p2: "", l: [kt("billPlanPilotL1"), kt("billPlanPilotL2"), kt("billPlanPilotL3")] },
-      { id: "geo", n: kt("billPlanGeoN"), p: kt("billPlanGeoP"), p2: kt("billPlanGeoP2"), l: [kt("billPlanGeoL1"), kt("billPlanGeoL2"), kt("billPlanGeoL3")] },
     ];
     const curPlan = plans.find((p) => p.id === cur) || plans[1];
     let invHtml;
@@ -5308,7 +5426,7 @@
       </div>
       <div class="km-sec">
         <h3>${esc(kt("billPlansTitle"))}</h3>
-        <div class="km-plans">${plans.map((p) => `
+        <div class="km-plans two">${plans.map((p) => `
           <div class="km-plan ${p.id === cur ? "on" : ""}" data-km-plan="${p.id}">
             <div class="km-pn">${esc(p.n)} ${p.id === cur ? `<span class="km-badge ok">${esc(kt("billCurrentBadge"))}</span>` : ""}</div>
             <div class="km-pp">${esc(p.p)}${p.p2 ? `<br><small>${esc(p.p2)}</small>` : ""}</div>
@@ -5316,6 +5434,7 @@
             <div class="km-actions"><button type="button" class="km-btn ${p.id === cur ? "" : "primary"}" data-km-act="plan-choose" data-plan="${p.id}" ${p.id === cur ? "disabled" : ""}>${esc(p.id === cur ? kt("billCurrentBadge") : kt("billChoose"))}</button></div>
           </div>`).join("")}</div>
       </div>
+      <p class="km-note" style="margin-top:10px"><a href="https://geo.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("billGeoFree"))}</a></p>
       <div class="km-sec">
         <h3>${esc(kt("billReceiptsTitle"))}</h3>
         <p class="km-sub">${esc(kt("billInvNote"))}</p>
@@ -5780,7 +5899,7 @@
   }
   async function tmRefreshAll() {
     TM.local = null; TM.loaded = false; TM.err = "";
-    try { state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`); } catch { /* keep */ }
+    try { state.me = await fetchMe(); } catch { /* keep */ }
     await tmLoad();
     tmRender();
     toast(tt("refreshed"));
@@ -6629,7 +6748,7 @@
     bpRender();
   }
   async function bpRefreshAll() {
-    try { state.me = await apiFetch(`/v1/account/me?site=bpo`); } catch { /* keep */ }
+    try { state.me = await fetchMe("?site=bpo"); } catch { /* keep */ }
     await bpLoad(); toast(bpt("refreshed"));
   }
   const bpRootEl = $("#bpoMy");
@@ -6732,10 +6851,13 @@
     showDash();
     $("#inqList").innerHTML = `<div class="empty"><div class="big">·</div>${esc(t("loading"))}</div>`;
     try {
-      state.me = await apiFetch(`/v1/account/me${state.site ? `?site=${encodeURIComponent(state.site)}` : ""}`);
+      state.me = await fetchMe();
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
-      if (tmIsTrade()) {
+      if (state.showAll) {
+        // 통합 MY(?all=1) — 전용 MY 대신 11대 플랫폼 통합 내역
+        ensureUnifiedLoaded();
+      } else if (tmIsTrade()) {
         tmEnter();
       } else if (bmIsB2b() && !kmIsForced()) {
         bmEnter();
@@ -7205,7 +7327,7 @@
   // ── 새로고침·로그아웃 ────────────────────────────────
   $("#refreshBtn").addEventListener("click", async () => {
     try {
-      state.me = await apiFetch("/v1/account/me");
+      state.me = await fetchMe("");
       state.isAdmin = await resolveAdmin(state.me);
       renderDash();
       space.loaded = {};
@@ -7222,6 +7344,9 @@
       toast(t("errGeneric"));
     }
   });
+
+  const mySwitchBtn = $("#mySwitchBtn");
+  if (mySwitchBtn) mySwitchBtn.addEventListener("click", () => setAllMode(!state.showAll));
 
   $("#logoutBtn").addEventListener("click", async () => {
     const token = state.session?.access_token;
@@ -7251,6 +7376,7 @@
         if (saved === "en" || saved === "ko") state.lang = saved;
       }
     } catch { /* ignore */ }
+    state.showAll = siteAllMode();
     applyLang();
     await loadConfig();
     renderSignupRoles();
@@ -7273,13 +7399,22 @@
       }
       await enterDash();
     } else {
-      showAuth("login");
-      // SSO 쿠키만 있는 상태(다른 사이트 위젯에서 로그인) — 왜 로그인 화면인지 알려 준다.
+      // SSO 쿠키(aidodo_sid)만 있는 상태(다른 사이트에서 이미 로그인) — "한 번 더 로그인"을 요구하지 않고
+      // 쿠키 세션(probe)으로 바로 대시보드에 들어간다. 쿠키도 없을 때만 로그인 폼을 보여 준다.
+      let sso = null;
       try {
         const r = await fetch(`${API}/v1/account/session?probe=1`, { credentials: "include", cache: "no-store", headers: { Accept: "application/json" } });
         const d = await r.json();
-        if (d && d.authenticated) showAlert("info", esc(t("ssoActive")));
-      } catch { /* 안내는 실패해도 화면을 막지 않는다 */ }
+        if (d && d.authenticated && d.user) sso = d;
+      } catch { /* 쿠키 확인 실패 → 로그인 폼 */ }
+      if (sso) {
+        state.ssoOnly = true;
+        const next = nextTarget();
+        if (next) { location.replace(next); return; }
+        await enterDash();
+      } else {
+        showAuth("login");
+      }
     }
   })();
 })();

@@ -1,0 +1,133 @@
+{
+ "checks": [
+  {
+   "name": "A1 b2b 전용 MY 만 표시 · 통합 MY/대시헤드 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 전환 바 · [전체 서비스 MY 보기 →] 하나",
+   "ok": true,
+   "detail": "전체 서비스 MY 보기 →"
+  },
+  {
+   "name": "A3 전환 바 문맥 표기",
+   "ok": true,
+   "detail": "AIDODO B2B · 통합 MY"
+  },
+  {
+   "name": "A4 통합 MY 가 미리 로드되지 않음(허브 숨김)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 버튼 클릭 → 통합 MY 표시 · b2b MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 URL 에 all=1 · 버튼이 '← 이 사이트 MY만 보기'",
+   "ok": true,
+   "detail": "('http://127.0.0.1:8138/account/?site=b2b&stay=1&all=1&tab=inquiries', '← 이 사이트 MY만 보기')"
+  },
+  {
+   "name": "A7 통합 MY 허브(바로가기 카드) 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A8 통합 MY 활동 패널 로드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A9 다시 클릭 → 전용 MY 복귀 · all 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8138/account/?site=b2b&stay=1&tab=inquiries"
+  },
+  {
+   "name": "A10 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A11 390 넘침 0 · 전환 바 보임",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "B1 pro 문맥 → 통합 MY · 바로가기 허브 접힘(ctx-simple)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B2 pro 문맥 전환 바 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B3 전환 → 바로가기 허브 펼침",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 ④ 협업 탭 — 실제 접수(대성정밀) 보임",
+   "ok": true,
+   "detail": "④\n사전조율 · 협업 내용\n판크에서 조율 시작 ↗\n\n외부 AI 비서나 거래처 판크·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.\n\n최근 사전조율·협업 이력\n1\n내 접수\nCustom Manufacturing & Machining 접수\n2026-12-18 08:00 · AIDODO · 대성정밀\n사전조율 요청하기\n거래처 · 상대\n희망 일시"
+  },
+  {
+   "name": "C2 ④ 협업 탭 — [테스트] VietTech 미노출",
+   "ok": true,
+   "detail": "④\n사전조율 · 협업 내용\n판크에서 조율 시작 ↗\n\n외부 AI 비서나 거래처 판크·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.\n\n최근 사전조율·협업 이력\n1\n내 접수\nCustom Manufacturing & Machining 접수\n2026-12-18 08:00 · AIDODO · 대성정밀\n사전조율 요청하기\n거래처 · 상대\n희망 일시"
+  },
+  {
+   "name": "C3 ④ 협업 탭 — 테스트 건수 1건만",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "C4 통합 MY 접수 목록 — 실제 접수 보임",
+   "ok": true,
+   "detail": "AIDODO\nCustom Manufacturing & Machining\n2026-12-18 08:00 · 대성정밀 · mcp-agent\n접수"
+  },
+  {
+   "name": "C5 통합 MY 접수 목록 — [테스트] VietTech 미노출",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D1 쿠키만 → 로그인 폼 없이 대시보드 자동 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D2 쿠키만 → b2b MY 열림",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "D3 '한 번 더 로그인' 안내 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D4 쿠키 세션 이름 표시",
+   "ok": true,
+   "detail": "qa-simple@example.com"
+  },
+  {
+   "name": "D5 쿠키만 → 통합 MY 대시보드 · 접수 목록(쿠키 인증) 표시",
+   "ok": true,
+   "detail": "AIDODO\nCustom Manufacturing & Machining\n2026-12-18 08:00 · 대성정밀 · mcp-agent\n접수"
+  },
+  {
+   "name": "D6 비로그인 → 로그인 폼(기존 동작 유지)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

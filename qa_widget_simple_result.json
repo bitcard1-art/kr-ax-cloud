@@ -1,0 +1,58 @@
+{
+ "checks": [
+  {
+   "name": "A1 비로그인 위젯 = '로그인'",
+   "ok": true,
+   "detail": "로그인"
+  },
+  {
+   "name": "B1 로그인 후 위젯 = 'AX Cloud MY' 표기",
+   "ok": true,
+   "detail": "김사김사장AX Cloud MY의뢰인"
+  },
+  {
+   "name": "B2 일반 회원 메뉴 — 3항목(AX Cloud MY·계정 설정·로그아웃)",
+   "ok": true,
+   "detail": "['AX Cloud MY', '계정 설정', '로그아웃']"
+  },
+  {
+   "name": "B3 서비스 MY 나열·역할 그리드 없음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "B4 첫 항목 href → 내 문의 탭",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?tab=inquiries"
+  },
+  {
+   "name": "C1 관리자 위젯 표기 'AX Cloud MY'",
+   "ok": true,
+   "detail": "관리관리자영도AX Cloud MY관리자"
+  },
+  {
+   "name": "C2 관리자 메뉴 — 서비스 MY·관리자 콘솔 유지",
+   "ok": true,
+   "detail": "['내 문의', 'KAMF 내 기업·매장 센터', '계정 설정', 'B2B 통합 MY (공급+바이어)', 'BPO MY', 'Trade MY', 'KAMF 내 기업·매장 센터', '고객사 포털', 'ADMIN관리자 콘솔', 'B2B 통합 MY · 공급 ↗', 'B2B 통합 MY · 바이어 ↗', '사장님 ↗']"
+  },
+  {
+   "name": "D1 390 일반 회원 — 'AX Cloud MY' 표기",
+   "ok": true,
+   "detail": "김사김사장AX Cloud MY의뢰인"
+  },
+  {
+   "name": "D2 390 메뉴 3항목",
+   "ok": true,
+   "detail": "['AX Cloud MY', '계정 설정', '로그아웃']"
+  },
+  {
+   "name": "D3 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

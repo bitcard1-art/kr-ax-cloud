@@ -289,7 +289,7 @@ def main():
         check("J4 Trade MY 제목·5탭 표시", page.locator("#tmH1").is_visible() and page.locator("#tmTabs [data-tmtab]").count() == 5
               and all(page.locator("#tmTabs [data-tmtab]").nth(i).is_visible() for i in range(5)))
         b_top = page.evaluate("() => { const r = document.querySelector('#tradeMy').getBoundingClientRect(); return {y: r.y, h: r.height}; }")
-        check("J5 Trade MY 가 화면 맨 위(y < 200)", b_top["y"] < 200, b_top)
+        check("J5 Trade MY 가 화면 맨 위(전환 바 아래, y < 260)", b_top["y"] < 260, b_top)
         page.screenshot(path=os.path.join(OUT, "trade-my-admin-1440.png"), full_page=True)
         ctx.close()
 

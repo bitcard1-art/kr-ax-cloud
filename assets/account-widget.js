@@ -91,6 +91,13 @@
     { href: "https://cloud.aidodo.kr/admin/", key: "admin", adminOnly: true }
   ];
 
+  // 로그인 후 위젯 버튼·메뉴에 쓰는 "<플랫폼> MY" 표기 — 로그인 전 "로그인" → 로그인 후 "<플랫폼> MY" 흐름.
+  var SITE_MY_LABEL = {
+    aidodo: "AIDODO MY", cloud: "AX Cloud MY", b2b: "B2B MY", bpo: "BPO MY", trade: "Trade MY",
+    kamf: "KAMF MY", pay: "Pay MY", pro: "PRO MY", showcase: "Showcase MY"
+  };
+  function siteMyLabel() { return SITE_MY_LABEL[siteKey] || ""; }
+
   /* ---------- 문구 (5개국어) ---------- */
   var L = {
     ko: {
@@ -104,7 +111,8 @@
       supplier: "B2B 공급(판매)", buyer: "B2B 바이어(구매)", myRoles: "내 역할", roleOpen: "전용 화면 열기",
       serviceMy: "서비스 MY", spaceB2b: "B2B 통합 MY (공급+바이어)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B 통합 MY · 공급 ↗", roleOpenBuy: "B2B 통합 MY · 바이어 ↗", b2bDesk: "b2b 데스크 · 공급+바이어 ↗",
-      loading: "확인 중"
+      loading: "확인 중",
+      allServices: "전체 서비스 보기 →"
     },
     en: {
       login: "Log in", loginAria: "Log in · AIDODO account",
@@ -117,7 +125,8 @@
       supplier: "B2B supplier (sell)", buyer: "B2B buyer (buy)", myRoles: "My roles", roleOpen: "Open role screen",
       serviceMy: "Service MY", spaceB2b: "B2B combined MY (supply + buy)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B combined MY · supply ↗", roleOpenBuy: "B2B combined MY · buyer ↗", b2bDesk: "b2b desk · supply + buy ↗",
-      loading: "Checking"
+      loading: "Checking",
+      allServices: "All services →"
     },
     vi: {
       login: "Đăng nhập", loginAria: "Đăng nhập · Tài khoản AIDODO",
@@ -130,7 +139,8 @@
       supplier: "Nhà cung cấp B2B (bán)", buyer: "Người mua B2B (mua)", myRoles: "Vai trò của tôi", roleOpen: "Mở màn hình vai trò",
       serviceMy: "MY dịch vụ", spaceB2b: "MY B2B hợp nhất (cung + mua)", spaceBpo: "MY BPO", spaceTrade: "MY Trade",
       roleOpenSupply: "MY B2B hợp nhất · cung ↗", roleOpenBuy: "MY B2B hợp nhất · mua ↗", b2bDesk: "bàn B2B · cung + mua ↗",
-      loading: "Đang kiểm tra"
+      loading: "Đang kiểm tra",
+      allServices: "Tất cả dịch vụ →"
     },
     ja: {
       login: "ログイン", loginAria: "ログイン · AIDODO アカウント",
@@ -143,7 +153,8 @@
       supplier: "B2B サプライヤー（販売）", buyer: "B2B バイヤー（購入）", myRoles: "マイロール", roleOpen: "専用画面を開く",
       serviceMy: "サービス MY", spaceB2b: "B2B 統合 MY（供給＋購入）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B 統合 MY · 供給 ↗", roleOpenBuy: "B2B 統合 MY · バイヤー ↗", b2bDesk: "b2b デスク · 供給＋購入 ↗",
-      loading: "確認中"
+      loading: "確認中",
+      allServices: "すべてのサービス →"
     },
     zh: {
       login: "登入", loginAria: "登入 · AIDODO 帳戶",
@@ -156,7 +167,8 @@
       supplier: "B2B 供應商（銷售）", buyer: "B2B 買家（採購）", myRoles: "我的角色", roleOpen: "開啟專屬畫面",
       serviceMy: "服務 MY", spaceB2b: "B2B 統合 MY（供應＋採購）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
       roleOpenSupply: "B2B 統合 MY · 供應 ↗", roleOpenBuy: "B2B 統合 MY · 買家 ↗", b2bDesk: "b2b 洽談台 · 供應＋採購 ↗",
-      loading: "確認中"
+      loading: "確認中",
+      allServices: "所有服務 →"
     }
   };
 
@@ -490,6 +502,22 @@
     frag.appendChild(id);
 
     var sp = site().space || SITES.aidodo.space;
+    var myLabel = siteMyLabel();
+
+    // 일반 회원 — 기본은 심플하게: 현재 사이트의 <플랫폼> MY + 계정 설정 + 로그아웃 (+ 전체 서비스 보기 1개).
+    //   서비스 MY 4~5개·역할 그리드를 주르륵 나열하지 않는다("필요할 때만 연결").
+    if (!user.isAdmin) {
+      frag.appendChild(menuLink(sp.href, myLabel || t(sp.key || "mySpace"), "aw-item aw-site-my"));
+      frag.appendChild(menuLink(ACCOUNT_URL + "?stay=1", t("settings")));
+      if (siteKey !== "cloud" && siteKey !== "aidodo") {
+        frag.appendChild(menuLink(ACCOUNT_URL + "?all=1&stay=1", t("allServices")));
+      }
+      frag.appendChild(el("div", "aw-sep"));
+      frag.appendChild(menuButton("aw-item aw-out", t("logout"), function () { doLogout(); }));
+      return frag;
+    }
+
+    // 관리자 — 전체 메뉴(서비스 MY · 역할 전환 테스트) 그대로
     frag.appendChild(menuLink(sp.href, t(sp.key || "mySpace")));
     (SITE_EXTRAS[siteKey] || []).forEach(function (extra) {
       frag.appendChild(menuLink(extra.href, t(extra.key)));
@@ -730,7 +758,7 @@
     btn.innerHTML =
       '<span class="aw-av" aria-hidden="true">' + esc(user.initials || initialsOf(user.name, user.email)) + "</span>" +
       '<span class="aw-nm">' + esc(shortName(user.name || user.email || "", nameMax)) + "</span>" +
-      (siteKey === "b2b" ? '<span class="aw-my">B2B MY</span>' : "") +
+      (siteMyLabel() ? '<span class="aw-my">' + esc(siteMyLabel()) + "</span>" : "") +
       '<span class="aw-rb"></span>' + CARET;
     btn.addEventListener("click", function (ev) {
       ev.preventDefault();

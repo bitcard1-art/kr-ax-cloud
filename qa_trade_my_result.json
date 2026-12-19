@@ -191,14 +191,14 @@
    "detail": ""
   },
   {
-   "name": "J5 Trade MY 가 화면 맨 위(y < 200)",
+   "name": "J5 Trade MY 가 화면 맨 위(전환 바 아래, y < 260)",
    "ok": true,
-   "detail": "{'y': 164.171875, 'h': 539.75}"
+   "detail": "{'y': 206.921875, 'h': 539.75}"
   },
   {
    "name": "J6 admin 390: Trade MY 표시 · 밴드 숨김 · 맨 위",
    "ok": true,
-   "detail": "{'y': 166.84375}"
+   "detail": "{'y': 209.59375}"
   },
   {
    "name": "J7 admin 390 가로 넘침 0",
