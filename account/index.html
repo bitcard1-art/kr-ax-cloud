@@ -152,6 +152,42 @@
     animation:spin .7s linear infinite;display:inline-block}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  /* ── 연결된 로그인 수단(계정 설정) ──────────────────── */
+  #identitiesPanel{scroll-margin-top:74px}
+  .linked-lead{margin:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+  .linked-list{display:grid;gap:8px}
+  .linked-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;min-width:0}
+  .linked-ico{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:800;color:#33415c;overflow:hidden}
+  .linked-ico svg{width:18px;height:18px;display:block}
+  .linked-ico.email{background:#eef2f8}
+  .linked-ico.kakao{background:#fee500;border-color:#fee500}
+  .linked-ico.naver{background:#03c75a;border-color:#03c75a;color:#fff}
+  .linked-body{flex:1;min-width:0;display:grid;gap:2px}
+  .linked-name{font-size:13.5px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+  .linked-mail{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .linked-mail.off{color:#8b97ab;white-space:normal;overflow-wrap:anywhere}
+  .linked-state{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;display:inline-flex;align-items:center;white-space:nowrap;line-height:1.5}
+  .linked-state.on{background:var(--ok-soft);color:var(--ok);border:1px solid #c9e9d9}
+  .linked-state.off{background:var(--grey-soft);color:var(--grey);border:1px solid #e0e5ee}
+  .linked-state.soon{background:var(--warn-soft);color:var(--warn);border:1px solid #f3d9b8}
+  .linked-act{flex:none;display:flex;align-items:center;gap:6px}
+  .linked-act .btn{border-radius:8px;padding:6px 10px;font-size:12px}
+  .linked-connect{background:var(--accent);border-color:var(--accent);color:#fff}
+  .linked-connect:hover:not(:disabled){background:#255fd6;border-color:#255fd6}
+  .linked-unlink{color:var(--danger);border-color:#f3cfcb;background:#fff}
+  .linked-unlink:hover:not(:disabled){background:var(--danger-soft);border-color:#eab3ad}
+  .linked-msg{margin-top:10px;padding:9px 11px;border-radius:9px;font-size:12.5px;line-height:1.55;background:var(--accent-soft);border:1px solid #cfdffb;color:#1e4ba8;overflow-wrap:anywhere}
+  .linked-msg[hidden]{display:none !important}
+  .linked-msg.ok{background:var(--ok-soft);border-color:#c8e9d9;color:#0a6a48}
+  .linked-msg.err{background:var(--danger-soft);border-color:#f3cfcb;color:#8f2a20}
+  .linked-msg.info{background:var(--accent-soft);border-color:#cfdffb;color:#1e4ba8}
+  .linked-note{margin:12px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);border-left:3px solid #dbe4f4;padding:2px 0 2px 11px;overflow-wrap:anywhere}
+  @media (max-width:560px){
+    .linked-row{gap:9px;padding:10px}
+    .linked-ico{width:30px;height:30px}
+    .linked-act .btn{padding:6px 9px}
+  }
+
   /* ── 대시보드 ─────────────────────────────────────── */
   .dash-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
   .dash-head .spacer{flex:1}
@@ -1319,6 +1355,24 @@
             </form>
           </div>
         </div>
+
+        <!-- 연결된 로그인 수단 — 내 계정에 묶인 로그인 방법(이메일·Google·카카오·네이버).
+             Supabase Auth identities(GET /auth/v1/user)로 표시하고, 추가 연결은 linkIdentity
+             (GET /auth/v1/user/identities/authorize), 해제는 unlinkIdentity(DELETE /auth/v1/user/identities/{id})로 처리한다.
+             마지막 1개 남은 로그인 수단은 해제 버튼을 내주지 않는다. -->
+        <div class="panel" id="identitiesPanel" style="margin-top:18px">
+          <div class="panel-head">
+            <h3 data-i18n="linkedTitle">연결된 로그인 수단</h3>
+            <span class="spacer"></span>
+            <span class="tiny muted" id="linkedCount"></span>
+          </div>
+          <div class="panel-body">
+            <p class="linked-lead" data-i18n="linkedLead">이메일과 소셜 계정을 한 계정으로 연결하면 어느 쪽으로 로그인해도 같은 내역과 프로필을 봅니다. 다른 이메일의 소셜 계정도 추가로 연결할 수 있습니다.</p>
+            <div class="linked-list" id="linkedList" aria-live="polite"><div class="tiny muted" data-i18n="loading">불러오는 중…</div></div>
+            <div class="linked-msg" id="linkedMsg" role="status" aria-live="polite" hidden></div>
+            <p class="linked-note" id="linkedNote" data-i18n="linkedNote">연결한 소셜 계정은 로그인 수단으로만 쓰입니다. 다른 플랫폼의 권한이 늘어나지 않고, 연결 해제는 로그인 수단이 2개 이상일 때만 가능합니다.</p>
+          </div>
+        </div>
       </div>
 
       <!-- 내 공간 — 6개 탭이 모두 실 API 와 연결된다 (?tab= 딥링크) -->
@@ -2081,6 +2135,43 @@
       socialOpening: "연결 중…",
       socialError: "소셜 로그인을 시작하지 못했습니다. 다시 시도하거나 이메일로 로그인해 주세요.",
       socialCancel: "로그인을 취소했습니다. 필요하시면 다시 시도해 주세요.",
+
+      // 연결된 로그인 수단(계정 설정 → 소셜 계정 추가 연결)
+      sideIdentities: "연결된 계정",
+      linkedTitle: "연결된 로그인 수단",
+      linkedLead: "이메일과 소셜 계정을 한 계정으로 연결하면 어느 쪽으로 로그인해도 같은 내역과 프로필을 봅니다. 다른 이메일의 소셜 계정도 추가로 연결할 수 있습니다.",
+      linkedNote: "연결한 소셜 계정은 로그인 수단으로만 쓰입니다. 다른 플랫폼의 권한이 늘어나지 않고, 연결 해제는 로그인 수단이 2개 이상일 때만 가능합니다.",
+      linkedCount: "{n}개 연결됨",
+      linkedStateOn: "연결됨",
+      linkedStateOff: "연결 안 됨",
+      linkedStateSoon: "준비 중",
+      linkedConnect: "연결하기",
+      linkedConnecting: "연결 중…",
+      linkedUnlink: "연결 해제",
+      linkedUnlinking: "해제 중…",
+      linkedUnlinkConfirm: "{provider} 연결을 해제할까요? 이제 이 수단으로는 로그인할 수 없습니다.",
+      linkedLastNote: "마지막 하나 남은 로그인 수단은 해제할 수 없습니다.",
+      linkedUnlinked: "{provider} 연결을 해제했습니다.",
+      linkedDone: "{provider} 계정을 연결했습니다. 이제 이 계정으로도 로그인할 수 있습니다.",
+      linkedNotConfirmed: "연결이 끝난 것 같지만 화면에 반영되지 않았습니다. 새로고침해 확인해 주세요.",
+      linkedSessionNeeded: "통합 로그인 상태라 연결된 로그인 수단을 직접 바꿀 수 없습니다. 이메일이나 소셜 계정으로 로그인한 뒤 이용해 주세요.",
+      linkedLoadFailed: "연결된 로그인 수단을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.",
+      linkedEmailUnlinked: "이 계정은 이메일·비밀번호 로그인이 연결되어 있지 않습니다.",
+      linkedEmailSub: "비밀번호 로그인",
+      providerEmail: "이메일",
+      linkedProvGoogle: "Google",
+      linkedProvKakao: "카카오",
+      linkedProvNaver: "네이버",
+      linkedErrDisabled: "계정 연결 기능이 아직 준비 중입니다. 잠시 후 다시 시도해 주세요.",
+      linkedErrSession: "로그인 세션이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.",
+      linkedErrExists: "이 {provider} 계정은 이미 다른 AIDODO 계정에 연결되어 있습니다. 다른 {provider} 계정으로 시도하거나, 그 계정으로 로그인해 주세요.",
+      linkedErrAlready: "이 {provider} 계정은 이미 이 계정에 연결되어 있습니다.",
+      linkedErrCancel: "{provider} 연결을 취소했습니다. 필요하면 다시 시도해 주세요.",
+      linkedErrLast: "마지막 하나 남은 로그인 수단은 해제할 수 없습니다.",
+      linkedErrConflict: "이 수단을 해제하면 이메일이 겹쳐 지금은 해제할 수 없습니다.",
+      linkedErrNotFound: "이미 해제된 연결입니다. 목록을 새로 불러왔습니다.",
+      linkedErrGeneric: "계정 연결 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+      linkedErrNetwork: "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
 },
     en: {
       brandSub: "Unified account · My page",
@@ -2494,6 +2585,43 @@
       socialOpening: "Connecting…",
       socialError: "Could not start social sign-in. Please try again or sign in with your email.",
       socialCancel: "Sign-in was cancelled. Try again whenever you're ready.",
+
+      // Linked sign-in methods (account settings → link another social account)
+      sideIdentities: "Linked accounts",
+      linkedTitle: "Linked sign-in methods",
+      linkedLead: "Link your email and social accounts to one account and sign in with any of them to see the same history and profile. You can add a social account that uses a different email too.",
+      linkedNote: "A linked social account is used only as a sign-in method. It does not grant extra permissions on other platforms, and unlinking is allowed only while at least two sign-in methods remain.",
+      linkedCount: "{n} linked",
+      linkedStateOn: "Linked",
+      linkedStateOff: "Not linked",
+      linkedStateSoon: "Coming soon",
+      linkedConnect: "Link",
+      linkedConnecting: "Linking…",
+      linkedUnlink: "Unlink",
+      linkedUnlinking: "Unlinking…",
+      linkedUnlinkConfirm: "Unlink {provider}? You will no longer be able to sign in with this method.",
+      linkedLastNote: "The last remaining sign-in method cannot be unlinked.",
+      linkedUnlinked: "{provider} has been unlinked.",
+      linkedDone: "{provider} account linked. You can now sign in with it too.",
+      linkedNotConfirmed: "The link seems to have finished, but it is not shown yet. Refresh to confirm.",
+      linkedSessionNeeded: "You are signed in through unified sign-in, so linked sign-in methods cannot be changed here. Sign in with your email or a social account, then try again.",
+      linkedLoadFailed: "Could not load your linked sign-in methods. Refresh in a moment.",
+      linkedEmailUnlinked: "Email and password sign-in is not linked to this account.",
+      linkedEmailSub: "Password sign-in",
+      providerEmail: "Email",
+      linkedProvGoogle: "Google",
+      linkedProvKakao: "Kakao",
+      linkedProvNaver: "Naver",
+      linkedErrDisabled: "Account linking is still being set up. Please try again in a moment.",
+      linkedErrSession: "Your session has expired. Sign in again and retry.",
+      linkedErrExists: "This {provider} account is already linked to another AIDODO account. Try a different {provider} account, or sign in with that account.",
+      linkedErrAlready: "This {provider} account is already linked to this account.",
+      linkedErrCancel: "{provider} linking was cancelled. Try again whenever you like.",
+      linkedErrLast: "The last remaining sign-in method cannot be unlinked.",
+      linkedErrConflict: "This method cannot be unlinked right now because the email address would conflict.",
+      linkedErrNotFound: "This link was already removed. The list has been refreshed.",
+      linkedErrGeneric: "Could not complete the account link. Please try again in a moment.",
+      linkedErrNetwork: "Could not reach the server. Please try again in a moment.",
 },
     // ja·zh·vi — 간편 로그인 문구는 번역한다. 나머지 키는 없으면 en → ko 순서로 넘어간다(t() 참고).
     ja: {
@@ -2506,6 +2634,41 @@
       socialOpening: "接続中…",
       socialError: "ソーシャルログインを開始できませんでした。もう一度お試しいただくか、メールでログインしてください。",
       socialCancel: "ログインがキャンセルされました。必要でしたらもう一度お試しください。",
+      sideIdentities: "連携アカウント",
+      linkedTitle: "連携済みのログイン方法",
+      linkedLead: "メールとソーシャルアカウントを1つのアカウントに連携すると、どちらでログインしても同じ履歴とプロフィールを表示します。別のメールのソーシャルアカウントも追加できます。",
+      linkedNote: "連携したソーシャルアカウントはログイン方法としてのみ使われます。他のプラットフォームの権限は増えず、連携解除はログイン方法が2つ以上ある場合のみ可能です。",
+      linkedCount: "{n}件連携中",
+      linkedStateOn: "連携済み",
+      linkedStateOff: "未連携",
+      linkedStateSoon: "準備中",
+      linkedConnect: "連携する",
+      linkedConnecting: "連携中…",
+      linkedUnlink: "連携解除",
+      linkedUnlinking: "解除中…",
+      linkedUnlinkConfirm: "{provider} の連携を解除しますか？この方法ではログインできなくなります。",
+      linkedLastNote: "最後の1つのログイン方法は解除できません。",
+      linkedUnlinked: "{provider} の連携を解除しました。",
+      linkedDone: "{provider} アカウントを連携しました。このアカウントでもログインできます。",
+      linkedNotConfirmed: "連携は完了したようですが、画面に反映されていません。更新して確認してください。",
+      linkedSessionNeeded: "統合ログインの状態のため、ここでは連携済みのログイン方法を変更できません。メールまたはソーシャルアカウントでログインしてからお試しください。",
+      linkedLoadFailed: "連携済みのログイン方法を読み込めませんでした。しばらくしてから更新してください。",
+      linkedEmailUnlinked: "このアカウントにはメール・パスワードのログインが連携されていません。",
+      linkedEmailSub: "パスワードログイン",
+      providerEmail: "メール",
+      linkedProvGoogle: "Google",
+      linkedProvKakao: "Kakao",
+      linkedProvNaver: "Naver",
+      linkedErrDisabled: "アカウント連携機能はまだ準備中です。しばらくしてからもう一度お試しください。",
+      linkedErrSession: "ログインセッションの有効期限が切れました。再度ログインしてからお試しください。",
+      linkedErrExists: "この {provider} アカウントはすでに別の AIDODO アカウントに連携されています。別の {provider} アカウントで試すか、そのアカウントでログインしてください。",
+      linkedErrAlready: "この {provider} アカウントはすでにこのアカウントに連携されています。",
+      linkedErrCancel: "{provider} の連携をキャンセルしました。必要でしたらもう一度お試しください。",
+      linkedErrLast: "最後の1つのログイン方法は解除できません。",
+      linkedErrConflict: "この方法を解除するとメールが重複するため、現在は解除できません。",
+      linkedErrNotFound: "すでに解除された連携です。一覧を更新しました。",
+      linkedErrGeneric: "アカウント連携の処理に失敗しました。しばらくしてからもう一度お試しください。",
+      linkedErrNetwork: "サーバーに接続できませんでした。しばらくしてからもう一度お試しください。",
     },
     vi: {
       socialOr: "Hoặc tiếp tục với",
@@ -2517,6 +2680,41 @@
       socialOpening: "Đang kết nối…",
       socialError: "Không thể bắt đầu đăng nhập bằng mạng xã hội. Vui lòng thử lại hoặc đăng nhập bằng email.",
       socialCancel: "Đã hủy đăng nhập. Hãy thử lại khi bạn sẵn sàng.",
+      sideIdentities: "Tài khoản liên kết",
+      linkedTitle: "Phương thức đăng nhập đã liên kết",
+      linkedLead: "Liên kết email và tài khoản mạng xã hội vào cùng một tài khoản để đăng nhập bằng cách nào cũng thấy cùng lịch sử và hồ sơ. Bạn cũng có thể thêm tài khoản mạng xã hội dùng email khác.",
+      linkedNote: "Tài khoản mạng xã hội đã liên kết chỉ dùng để đăng nhập. Quyền trên các nền tảng khác không tăng, và chỉ có thể hủy liên kết khi còn ít nhất hai phương thức đăng nhập.",
+      linkedCount: "Đã liên kết {n}",
+      linkedStateOn: "Đã liên kết",
+      linkedStateOff: "Chưa liên kết",
+      linkedStateSoon: "Sắp có",
+      linkedConnect: "Liên kết",
+      linkedConnecting: "Đang liên kết…",
+      linkedUnlink: "Hủy liên kết",
+      linkedUnlinking: "Đang hủy…",
+      linkedUnlinkConfirm: "Hủy liên kết {provider}? Bạn sẽ không thể đăng nhập bằng phương thức này nữa.",
+      linkedLastNote: "Không thể hủy phương thức đăng nhập cuối cùng còn lại.",
+      linkedUnlinked: "Đã hủy liên kết {provider}.",
+      linkedDone: "Đã liên kết tài khoản {provider}. Giờ bạn có thể đăng nhập bằng tài khoản này.",
+      linkedNotConfirmed: "Liên kết có vẻ đã xong nhưng chưa hiển thị. Hãy tải lại để kiểm tra.",
+      linkedSessionNeeded: "Bạn đang đăng nhập bằng phiên hợp nhất nên không thể thay đổi phương thức đăng nhập tại đây. Hãy đăng nhập bằng email hoặc mạng xã hội rồi thử lại.",
+      linkedLoadFailed: "Không tải được các phương thức đăng nhập đã liên kết. Hãy tải lại sau giây lát.",
+      linkedEmailUnlinked: "Tài khoản này chưa liên kết đăng nhập bằng email và mật khẩu.",
+      linkedEmailSub: "Đăng nhập bằng mật khẩu",
+      providerEmail: "Email",
+      linkedProvGoogle: "Google",
+      linkedProvKakao: "Kakao",
+      linkedProvNaver: "Naver",
+      linkedErrDisabled: "Tính năng liên kết tài khoản đang được thiết lập. Vui lòng thử lại sau giây lát.",
+      linkedErrSession: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại rồi thử lại.",
+      linkedErrExists: "Tài khoản {provider} này đã được liên kết với một tài khoản AIDODO khác. Hãy thử tài khoản {provider} khác hoặc đăng nhập bằng tài khoản đó.",
+      linkedErrAlready: "Tài khoản {provider} này đã được liên kết với tài khoản này.",
+      linkedErrCancel: "Đã hủy liên kết {provider}. Hãy thử lại khi bạn sẵn sàng.",
+      linkedErrLast: "Không thể hủy phương thức đăng nhập cuối cùng còn lại.",
+      linkedErrConflict: "Không thể hủy phương thức này ngay lúc này vì email sẽ bị trùng.",
+      linkedErrNotFound: "Liên kết này đã được hủy trước đó. Danh sách đã được tải lại.",
+      linkedErrGeneric: "Không thể hoàn tất liên kết tài khoản. Vui lòng thử lại sau giây lát.",
+      linkedErrNetwork: "Không kết nối được với máy chủ. Vui lòng thử lại sau giây lát.",
     },
     zh: {
       socialOr: "或使用快捷登录",
@@ -2528,6 +2726,41 @@
       socialOpening: "正在连接…",
       socialError: "无法启动社交账号登录。请重试或使用邮箱登录。",
       socialCancel: "已取消登录。如需登录请重试。",
+      sideIdentities: "关联账号",
+      linkedTitle: "已关联的登录方式",
+      linkedLead: "将邮箱和社交账号关联到同一个账号后，用任一方式登录都能看到相同的记录和资料。也可以关联使用其他邮箱的社交账号。",
+      linkedNote: "关联的社交账号仅作为登录方式使用，不会增加其他平台的权限；只有在还剩两种以上登录方式时才能解除关联。",
+      linkedCount: "已关联 {n} 个",
+      linkedStateOn: "已关联",
+      linkedStateOff: "未关联",
+      linkedStateSoon: "即将支持",
+      linkedConnect: "关联",
+      linkedConnecting: "正在关联…",
+      linkedUnlink: "解除关联",
+      linkedUnlinking: "正在解除…",
+      linkedUnlinkConfirm: "要解除 {provider} 的关联吗？解除后将无法再用此方式登录。",
+      linkedLastNote: "最后一个登录方式无法解除。",
+      linkedUnlinked: "已解除 {provider} 的关联。",
+      linkedDone: "已关联 {provider} 账号，现在也可以用该账号登录。",
+      linkedNotConfirmed: "关联似乎已完成，但页面尚未显示。请刷新确认。",
+      linkedSessionNeeded: "当前为统一登录状态，无法在此更改已关联的登录方式。请先用邮箱或社交账号登录后再试。",
+      linkedLoadFailed: "无法加载已关联的登录方式，请稍后刷新重试。",
+      linkedEmailUnlinked: "此账号尚未关联邮箱与密码登录。",
+      linkedEmailSub: "密码登录",
+      providerEmail: "邮箱",
+      linkedProvGoogle: "Google",
+      linkedProvKakao: "Kakao",
+      linkedProvNaver: "Naver",
+      linkedErrDisabled: "账号关联功能仍在配置中，请稍后再试。",
+      linkedErrSession: "登录会话已过期，请重新登录后再试。",
+      linkedErrExists: "此 {provider} 账号已关联到另一个 AIDODO 账号。请换用其他 {provider} 账号，或用该账号登录。",
+      linkedErrAlready: "此 {provider} 账号已关联到当前账号。",
+      linkedErrCancel: "已取消 {provider} 关联，如需请重试。",
+      linkedErrLast: "最后一个登录方式无法解除。",
+      linkedErrConflict: "现在解除该方式会导致邮箱冲突，暂时无法解除。",
+      linkedErrNotFound: "该关联已被解除，列表已刷新。",
+      linkedErrGeneric: "账号关联处理失败，请稍后再试。",
+      linkedErrNetwork: "无法连接服务器，请稍后再试。",
     },
   };
 
@@ -2554,6 +2787,7 @@
     renderSideNav();
     renderProviders();
     renderSocialNote();
+    renderIdentities();
     if (state.me) renderDash();
   }
 
@@ -2860,6 +3094,9 @@
     state.me = null;
     state.authMeta = null;
     state.isAdmin = false;
+    // 연결된 로그인 수단·연결 안내도 비운다(로그아웃 후 다음 로그인에 남지 않게).
+    IDENT.loaded = false; IDENT.loading = null; IDENT.error = ""; IDENT.items = []; IDENT.email = "";
+    linkNotice.kind = ""; linkNotice.key = ""; linkNotice.vars = null;
     try { localStorage.removeItem(LS.session); } catch { /* ignore */ }
   }
 
@@ -3822,6 +4059,8 @@
       if (!res.ok) return false;
       const user = await res.json();
       state.authMeta = user?.app_metadata || null;
+      // 같은 응답의 identities 를 연결된 로그인 수단 목록에 그대로 쓴다 — /auth/v1/user 를 두 번 부르지 않게.
+      applyAuthUser(user);
       return metaIsAdmin(state.authMeta);
     } catch {
       return false;
@@ -7248,6 +7487,8 @@
     renderActivityAll();
     renderSiteBanner();
     kmApplyMode();
+    renderIdentities();
+    loadIdentities();
   }
 
   function renderInquiries(me) {
@@ -7387,6 +7628,8 @@
     });
     const grp = $("#socialGroup");
     if (grp) grp.setAttribute("aria-label", t("socialGroupAria"));
+    // 제공자 상태(google·kakao 활성 여부)가 바뀌면 연결된 로그인 수단의 '연결하기' 버튼도 다시 그린다.
+    renderIdentities();
   }
 
   function renderSocialNote() {
@@ -7514,6 +7757,359 @@
     }
   }
 
+  // ── 연결된 로그인 수단(Supabase Auth identities) ──────
+  // · 목록: GET /auth/v1/user 의 identities (email · google · kakao · naver …)
+  // · 추가 연결(linkIdentity): GET /auth/v1/user/identities/authorize?provider=…&redirect_to=…&skip_http_redirect=true
+  //   (Authorization: Bearer <내 access_token>) → { url } 를 받아 그 주소(Google 동의 화면)로 이동한다.
+  //   콜백은 로그인과 같은 #access_token=… 암시적 흐름으로 돌아오며, 시작할 때 sessionStorage 에 남긴 표시로 구분한다.
+  // · 연결 해제(unlinkIdentity): DELETE /auth/v1/user/identities/{identity_id}
+  //   로그인 수단이 2개 이상일 때만 허용하고, 마지막 1개는 화면에서 버튼을 내주지 않는다.
+  const LINK_PENDING_KEY = "aidodo.sso.link";
+  const LINKABLE_PROVIDERS = ["google", "kakao"]; // Supabase 기본 제공자 — Manual Linking 으로 연결 가능(Naver 는 서버 OAuth 라 별도)
+  const IDENT_ORDER = ["email", "google", "kakao", "naver"];
+  const IDENT_LABEL = { email: "providerEmail", google: "linkedProvGoogle", kakao: "linkedProvKakao", naver: "linkedProvNaver" };
+  const IDENT = { loaded: false, loading: null, error: "", items: [], email: "" };
+  const linkNotice = { kind: "", key: "", vars: null };
+
+  const IDENT_ICON = {
+    email: '<span aria-hidden="true">@</span>',
+    google: '<svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.2 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.7-6c-2.1 1.4-4.8 2.3-7.5 2.3-6.3 0-11.6-3.7-13.5-9.1l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>',
+    kakao: '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.7 1.8 5.1 4.5 6.5l-1.1 4.1c-.1.4.3.7.6.5l4.8-3.2c.4.1.8.1 1.2.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3z"/></svg>',
+    naver: '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#fff" d="M4 4h6.3l6.2 9.2V4H20v16h-6.3l-6.2-9.2V20H4z"/></svg>',
+  };
+
+  function providerName(p) {
+    const key = IDENT_LABEL[p];
+    if (key) return t(key);
+    const s = String(p || "");
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
+  function normalizeIdentities(user) {
+    const raw = Array.isArray(user && user.identities) ? user.identities : [];
+    const out = [];
+    raw.forEach((it) => {
+      if (!it) return;
+      const provider = String(it.provider || "").toLowerCase();
+      if (!provider) return;
+      const data = it.identity_data && typeof it.identity_data === "object" ? it.identity_data : {};
+      out.push({
+        id: String(it.identity_id || it.id || ""),
+        provider,
+        email: String(data.email || it.email || "").trim(),
+        name: String(data.name || data.full_name || "").trim(),
+      });
+    });
+    return out;
+  }
+
+  // /auth/v1/user 응답을 identities 목록에 반영 — resolveAdmin 이 같은 응답을 받았으면 그대로 재사용한다.
+  function applyAuthUser(user) {
+    if (!user || typeof user !== "object") return;
+    state.authUser = user;
+    IDENT.items = normalizeIdentities(user);
+    IDENT.email = String(user.email || "");
+    IDENT.error = "";
+    IDENT.loaded = true;
+    IDENT.loading = null;
+  }
+
+  async function loadIdentities(force) {
+    if (IDENT.loading) return IDENT.loading;
+    if (IDENT.loaded && !force) return;
+    IDENT.loading = (async () => {
+      if (state.ssoOnly) { IDENT.items = []; IDENT.error = "session"; IDENT.loaded = true; return; }
+      try {
+        const token = await accessToken();
+        if (!token) { IDENT.items = []; IDENT.error = "session"; IDENT.loaded = true; return; }
+        const res = await fetch(`${state.cfg.supabaseUrl}/auth/v1/user`, {
+          headers: sbHeaders({ Authorization: `Bearer ${token}`, Accept: "application/json" }), cache: "no-store",
+        });
+        const user = await res.json().catch(() => null);
+        if (!res.ok || !user) throw new Error(`HTTP ${res.status}`);
+        applyAuthUser(user);
+        IDENT.error = "";
+      } catch (err) {
+        console.info("[account] identities load failed", err && err.message);
+        IDENT.error = "fetch";
+        IDENT.loaded = true;
+      }
+    })().finally(() => { IDENT.loading = null; renderIdentities(); });
+    return IDENT.loading;
+  }
+
+  // 연결(linkIdentity)은 Supabase 기본 제공자(Google·Kakao)만 — Naver 는 서버 OAuth 라 linkIdentity 대상이 아니다.
+  function providerLinkable(p) {
+    if (!LINKABLE_PROVIDERS.includes(p)) return false;
+    return !!state.providers[p];
+  }
+
+  function setLinkNotice(kind, key, vars) {
+    linkNotice.kind = kind || "info";
+    linkNotice.key = key || "";
+    linkNotice.vars = vars || null;
+    renderIdentities();
+  }
+  function clearLinkNotice() {
+    if (!linkNotice.key) return;
+    linkNotice.kind = ""; linkNotice.key = ""; linkNotice.vars = null;
+  }
+
+  function renderIdentities() {
+    const list = $("#linkedList");
+    if (!list) return;
+    const countEl = $("#linkedCount");
+    const msgEl = $("#linkedMsg");
+    const noteEl = $("#linkedNote");
+    if (msgEl) {
+      const text = linkNotice.key ? t(linkNotice.key, linkNotice.vars || undefined) : "";
+      if (!text) { msgEl.hidden = true; msgEl.textContent = ""; msgEl.className = "linked-msg"; }
+      else { msgEl.hidden = false; msgEl.textContent = text; msgEl.className = "linked-msg " + (linkNotice.kind || "info"); }
+    }
+    if (!state.me) return;
+    if (IDENT.error === "session") {
+      if (countEl) countEl.textContent = "";
+      list.innerHTML = `<div class="tiny muted" data-linked-empty="session" style="line-height:1.65">${esc(t("linkedSessionNeeded"))}</div>`;
+      if (noteEl) noteEl.hidden = true;
+      return;
+    }
+    if (!IDENT.loaded) {
+      if (countEl) countEl.textContent = "";
+      list.innerHTML = `<div class="tiny muted">${esc(t("loading"))}</div>`;
+      return;
+    }
+    if (IDENT.error) {
+      if (countEl) countEl.textContent = "";
+      list.innerHTML = `<div class="tiny muted" data-linked-empty="error" style="line-height:1.65">${esc(t("linkedLoadFailed"))}</div>`;
+      if (noteEl) noteEl.hidden = true;
+      return;
+    }
+    const items = Array.isArray(IDENT.items) ? IDENT.items : [];
+    const countN = items.length;
+    if (countEl) countEl.textContent = t("linkedCount", { n: countN });
+    if (noteEl) {
+      noteEl.hidden = false;
+      noteEl.textContent = t("linkedNote") + (countN <= 1 ? " " + t("linkedLastNote") : "");
+    }
+    const provs = IDENT_ORDER.slice();
+    items.forEach((it) => { if (!provs.includes(it.provider)) provs.push(it.provider); });
+    const canUnlink = countN > 1;
+    const rows = [];
+    provs.forEach((p) => {
+      const linked = items.filter((it) => it.provider === p);
+      if (linked.length) {
+        linked.forEach((it, idx) => {
+          const mail = it.email
+            ? `<div class="linked-mail" title="${esc(it.email)}">${esc(it.email)}</div>`
+            : "";
+          const pill = idx === 0 ? `<span class="linked-state on">${esc(t("linkedStateOn"))}</span>` : "";
+          const unlinkBtn = canUnlink && it.id
+            ? `<button type="button" class="btn btn-ghost btn-sm linked-unlink" data-ident-unlink="${esc(it.id)}" data-provider="${esc(p)}">${esc(t("linkedUnlink"))}</button>`
+            : "";
+          rows.push(`<div class="linked-row" data-linked-provider="${esc(p)}" data-identity="${esc(it.id)}">
+            <span class="linked-ico ${esc(p)}">${IDENT_ICON[p] || esc((providerName(p) || "?").slice(0, 1))}</span>
+            <div class="linked-body">
+              <div class="linked-name">${esc(providerName(p))}${pill}</div>
+              ${mail}
+            </div>
+            <div class="linked-act">${unlinkBtn}</div>
+          </div>`);
+        });
+        return;
+      }
+      const isEmail = p === "email";
+      const available = !isEmail && providerLinkable(p);
+      let stateCls = "soon", stateTxt = t("linkedStateSoon"), sub = "";
+      let action = "";
+      if (isEmail) {
+        stateCls = "off"; stateTxt = t("linkedStateOff"); sub = t("linkedEmailUnlinked");
+      } else if (available) {
+        stateCls = "off"; stateTxt = t("linkedStateOff");
+        action = `<button type="button" class="btn btn-sm linked-connect" data-ident-link="${esc(p)}">${esc(t("linkedConnect"))}</button>`;
+      }
+      rows.push(`<div class="linked-row is-off" data-linked-provider="${esc(p)}" data-linked-state="${available ? "off" : isEmail ? "email-off" : "soon"}">
+        <span class="linked-ico ${esc(p)}">${IDENT_ICON[p] || esc((providerName(p) || "?").slice(0, 1))}</span>
+        <div class="linked-body">
+          <div class="linked-name">${esc(providerName(p))}<span class="linked-state ${stateCls}">${esc(stateTxt)}</span></div>
+          ${sub ? `<div class="linked-mail off">${esc(sub)}</div>` : ""}
+        </div>
+        <div class="linked-act">${action}</div>
+      </div>`);
+    });
+    list.innerHTML = rows.join("");
+  }
+
+  // 연결을 마치고 돌아올 주소 — 로그인 콜백과 달리 next/redirect 로 다른 사이트로 보내지 않고
+  // 계정 설정(통합 MY, ?all=1)에 머물게 한다.
+  function linkRedirectUrl() {
+    let u;
+    try { u = new URL(state.cfg.siteUrl || "https://cloud.aidodo.kr/account/"); } catch { u = new URL("https://cloud.aidodo.kr/account/"); }
+    const cur = new URLSearchParams(location.search || "");
+    const keep = new URLSearchParams();
+    const site = cur.get("site"); if (site) keep.set("site", site);
+    keep.set("all", "1");
+    const lang = cur.get("lang"); if (lang) keep.set("lang", lang);
+    u.search = keep.toString();
+    u.hash = "";
+    return u.toString();
+  }
+
+  function saveLinkPending(provider) {
+    try { sessionStorage.setItem(LINK_PENDING_KEY, JSON.stringify({ provider, at: Date.now() })); } catch { /* ignore */ }
+  }
+  function readLinkPending() {
+    try {
+      const raw = sessionStorage.getItem(LINK_PENDING_KEY);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || !p.provider) return null;
+      if (Date.now() - Number(p.at || 0) > 30 * 60 * 1000) { sessionStorage.removeItem(LINK_PENDING_KEY); return null; }
+      return { provider: String(p.provider) };
+    } catch { return null; }
+  }
+  function clearLinkPending() {
+    try { sessionStorage.removeItem(LINK_PENDING_KEY); } catch { /* ignore */ }
+  }
+
+  function scrollToIdentities() {
+    const el = $("#identitiesPanel");
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { el.scrollIntoView(); }
+  }
+
+  function ensureUnifiedMode() {
+    if (state.showAll) return;
+    state.showAll = true;
+    try { const u = new URL(location.href); u.searchParams.set("all", "1"); history.replaceState(null, "", u.pathname + u.search); } catch { /* noop */ }
+  }
+
+  async function startLinkIdentity(provider, btn) {
+    if (state.busy || !provider) return;
+    clearLinkNotice();
+    if (!state.providersLoaded) await loadAuthSettings();
+    if (!providerLinkable(provider)) { setLinkNotice("info", "linkedStateSoon"); return; }
+    const token = await accessToken();
+    if (!token) { setLinkNotice("err", "linkedErrSession"); return; }
+    state.busy = true;
+    const label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = t("linkedConnecting"); }
+    let moved = false;
+    try {
+      const redirectTo = linkRedirectUrl();
+      const url = `${state.cfg.supabaseUrl}/auth/v1/user/identities/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}&skip_http_redirect=true`;
+      const res = await fetch(url, { headers: sbHeaders({ Authorization: `Bearer ${token}`, Accept: "application/json" }), cache: "no-store" });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const msg = (data && (data.msg || data.error_description || data.error)) || `HTTP ${res.status}`;
+        throw Object.assign(new Error(msg), { status: res.status, code: (data && (data.error_code || data.code)) || "" });
+      }
+      if (!data || !data.url) throw new Error("authorize url missing");
+      saveLinkPending(provider);
+      moved = true;
+      location.assign(data.url);
+    } catch (err) {
+      const code = String((err && err.code) || "");
+      const msg = String((err && err.message) || "");
+      console.info("[account] link identity failed", msg, code);
+      if (code === "manual_linking_disabled" || /manual linking is not enabled/i.test(msg)) setLinkNotice("err", "linkedErrDisabled");
+      else if (code === "provider_not_enabled" || /not enabled|unsupported provider/i.test(msg)) {
+        state.providers[provider] = false; renderProviders(); setLinkNotice("info", "socialNotReady");
+      }
+      else if (err && err.status === 401) setLinkNotice("err", "linkedErrSession");
+      else if (err && err.status === 0) setLinkNotice("err", "linkedErrNetwork");
+      else setLinkNotice("err", "linkedErrGeneric");
+    } finally {
+      state.busy = false;
+      if (!moved) {
+        if (btn) { btn.disabled = false; btn.textContent = label || t("linkedConnect"); }
+        renderIdentities();
+      }
+    }
+  }
+
+  async function unlinkIdentityById(identityId, provider, btn) {
+    if (state.busy || !identityId) return;
+    if ((IDENT.items || []).length <= 1) { setLinkNotice("err", "linkedErrLast"); return; }
+    if (!window.confirm(t("linkedUnlinkConfirm", { provider: providerName(provider) }))) return;
+    clearLinkNotice();
+    const token = await accessToken();
+    if (!token) { setLinkNotice("err", "linkedErrSession"); return; }
+    state.busy = true;
+    if (btn) { btn.disabled = true; btn.textContent = t("linkedUnlinking"); }
+    try {
+      const res = await fetch(`${state.cfg.supabaseUrl}/auth/v1/user/identities/${encodeURIComponent(identityId)}`, {
+        method: "DELETE",
+        headers: sbHeaders({ Authorization: `Bearer ${token}`, Accept: "application/json" }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        const msg = (data && (data.msg || data.error_description || data.error)) || `HTTP ${res.status}`;
+        throw Object.assign(new Error(msg), { status: res.status, code: (data && (data.error_code || data.code)) || "" });
+      }
+      await loadIdentities(true);
+      setLinkNotice("ok", "linkedUnlinked", { provider: providerName(provider) });
+    } catch (err) {
+      const code = String((err && err.code) || "");
+      const msg = String((err && err.message) || "");
+      console.info("[account] unlink identity failed", msg, code);
+      if (code === "single_identity_not_deletable") { await loadIdentities(true); setLinkNotice("err", "linkedErrLast"); }
+      else if (code === "manual_linking_disabled" || /manual linking is not enabled/i.test(msg)) setLinkNotice("err", "linkedErrDisabled");
+      else if (code === "email_conflict_identity_not_deletable") setLinkNotice("err", "linkedErrConflict");
+      else if (code === "identity_not_found") { await loadIdentities(true); setLinkNotice("info", "linkedErrNotFound"); }
+      else if (err && err.status === 401) setLinkNotice("err", "linkedErrSession");
+      else if (err && err.status === 0) setLinkNotice("err", "linkedErrNetwork");
+      else setLinkNotice("err", "linkedErrGeneric");
+    } finally {
+      state.busy = false;
+      renderIdentities();
+    }
+  }
+
+  // 연결 콜백 오류(해시/쿼리) → 문구 키. GoTrue 는 error·error_code·error_description 을 함께 돌려준다.
+  function linkCallbackErrorKey(parsed) {
+    const code = String((parsed && parsed.errorCode) || "").toLowerCase();
+    const err = String((parsed && parsed.error) || "").toLowerCase();
+    const desc = String((parsed && parsed.errorDescription) || "").toLowerCase();
+    if (code === "identity_already_exists" || err === "identity_already_exists") {
+      return /another user|다른 사용자|other user/i.test(desc) ? "linkedErrExists" : "linkedErrAlready";
+    }
+    if (code === "manual_linking_disabled") return "linkedErrDisabled";
+    if (code === "email_exists" || err === "email_exists" || code === "email_conflict_identity_not_deletable") return "linkedErrConflict";
+    if (err === "access_denied") return "linkedErrCancel";
+    return "linkedErrGeneric";
+  }
+
+  // 연결을 마치고 돌아온 콜백 — 계정 설정(통합 MY)에 머물며 결과를 알린다. 역할 전용 화면으로 튕기지 않는다.
+  async function handleLinkCallbackSuccess(pending) {
+    const provider = pending.provider;
+    ensureUnifiedMode();
+    try { await establishSso(state.site || "cloud"); } catch { /* SSO 는 실패해도 계정 화면은 유지 */ }
+    await enterDash();
+    try { await loadIdentities(true); } catch { /* ignore */ }
+    const linked = (IDENT.items || []).some((it) => it.provider === provider);
+    if (linked) setLinkNotice("ok", "linkedDone", { provider: providerName(provider) });
+    else setLinkNotice("err", "linkedNotConfirmed");
+    renderIdentities();
+    scrollToIdentities();
+  }
+
+  async function handleLinkCallbackError(pending, parsed) {
+    const key = linkCallbackErrorKey(parsed);
+    const kind = String((parsed && parsed.error) || "").toLowerCase() === "access_denied" ? "info" : "err";
+    const vars = { provider: providerName(pending.provider) };
+    console.info("[account] link callback error", parsed && parsed.error, parsed && parsed.errorCode);
+    if (loadSession()) {
+      ensureUnifiedMode();
+      await enterDash();
+      setLinkNotice(kind, key, vars);
+      renderIdentities();
+      scrollToIdentities();
+    } else {
+      showAuth("login");
+      showAlert("err", esc(t(key, vars)));
+    }
+  }
+
   // ── 이벤트: 언어 — 버튼 하나를 누르면 열리는 드롭다운(셀렉트)
   const langSelect = $("#langSelect");
   if (langSelect) {
@@ -7542,7 +8138,24 @@
       if (lb) lb.textContent = t(PROVIDER_LABEL[b.dataset.provider] || "");
     });
     state.busy = false;
+    renderIdentities();
   });
+
+  // ── 이벤트: 연결된 로그인 수단 — 연결하기 / 연결 해제 ──
+  const linkedListEl = $("#linkedList");
+  if (linkedListEl) {
+    linkedListEl.addEventListener("click", (ev) => {
+      const linkBtn = ev.target && ev.target.closest ? ev.target.closest("[data-ident-link]") : null;
+      if (linkBtn) {
+        if (!linkBtn.disabled) startLinkIdentity(linkBtn.getAttribute("data-ident-link"), linkBtn);
+        return;
+      }
+      const unBtn = ev.target && ev.target.closest ? ev.target.closest("[data-ident-unlink]") : null;
+      if (unBtn) {
+        if (!unBtn.disabled) unlinkIdentityById(unBtn.getAttribute("data-ident-unlink"), unBtn.getAttribute("data-provider"), unBtn);
+      }
+    });
+  }
 
   // ── 이벤트: 탭 ──────────────────────────────────────
   $$(".tabs button").forEach((btn) => {
@@ -7732,7 +8345,7 @@
     const query = new URLSearchParams(location.search || "");
     // 제공자 동의 취소·오류로 돌아온 경우 — #error=access_denied&error_description=…
     const errCode = hash.get("error") || query.get("error");
-    if (errCode) return { error: errCode, errorDescription: hash.get("error_description") || query.get("error_description") || "" };
+    if (errCode) return { error: errCode, errorDescription: hash.get("error_description") || query.get("error_description") || "", errorCode: hash.get("error_code") || query.get("error_code") || "" };
     const token = hash.get("access_token") || query.get("access_token");
     const type = hash.get("type") || query.get("type");
     const refresh = hash.get("refresh_token") || query.get("refresh_token");
@@ -7750,8 +8363,16 @@
   async function maybeRecovery() {
     const parsed = parseRecovery();
     if (!parsed) return false;
+    // 연결(linkIdentity) 콜백인지 — 연결을 시작할 때 sessionStorage 에 남긴 표시로 구분한다.
+    const linking = readLinkPending();
     if (parsed.error) {
       stripAuthParams();
+      if (linking) {
+        // 연결 실패·취소 — 로그인 화면으로 내보내지 않고 대시보드에서 안내한다.
+        clearLinkPending();
+        await handleLinkCallbackError(linking, parsed);
+        return true;
+      }
       showAuth("login");
       const key = parsed.error === "access_denied" ? "socialCancel" : "socialError";
       showAlert("err", esc(t(key)));
@@ -7764,6 +8385,7 @@
       } catch (err) {
         console.info("[account] pkce exchange failed", err?.message);
         stripAuthParams();
+        if (linking) { clearLinkPending(); await handleLinkCallbackError(linking, parsed); return true; }
         showAuth("login");
         showAlert("err", esc(t("socialError")));
         return true;
@@ -7777,6 +8399,12 @@
       $$(".tabs").forEach((el) => el.classList.add("hidden"));
       syncSocialAuth("reset");
       $("#newPasswordForm").classList.remove("hidden");
+      return true;
+    }
+    if (linking) {
+      // 연결 성공 콜백 — 계정 설정 화면에 머물며 결과를 알리고 identities 를 새로 읽는다.
+      clearLinkPending();
+      await handleLinkCallbackSuccess(linking);
       return true;
     }
     // 확인 메일·매직링크(type=signup, magiclink 등)·소셜 OAuth — 세션이 생겼으니 바로 내 페이지로.
@@ -8017,6 +8645,7 @@
         actLoad("delegation", true),
         actLoad("records", true),
         actLoad("settle", true),
+        loadIdentities(true),
       ]);
       toast(t("refresh"));
     } catch {
@@ -8125,6 +8754,7 @@
       ]);
       html += sideGroup("sideGrpAccount", "sideGrpHintAccount", [
         `<button type="button" class="nav-btn" data-side-act="account"><span class="lb">${esc(t("sideAccountSet"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="identities"><span class="lb">${esc(t("sideIdentities"))}</span></button>`,
         `<button type="button" class="nav-btn danger" data-side-act="logout"><span class="lb">${esc(t("logout"))}</span></button>`,
       ]);
     } else if (mode.kind === "all") {
@@ -8132,6 +8762,7 @@
         `<button type="button" class="nav-btn" data-side-act="inq"><span class="lb">${esc(t("sideInq"))}</span></button>`,
         `<button type="button" class="nav-btn" data-side-act="activity"><span class="lb">${esc(t("sideAct"))}</span></button>`,
         `<button type="button" class="nav-btn" data-side-act="profile"><span class="lb">${esc(t("sideProfile"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="identities"><span class="lb">${esc(t("sideIdentities"))}</span></button>`,
         `<button type="button" class="nav-btn" data-side-act="settle"><span class="lb">${esc(t("sideSettle"))}</span></button>`,
         `<button type="button" class="nav-btn" data-side-act="devices"><span class="lb">${esc(t("sideDevices"))}</span></button>`,
       ]);
@@ -8185,6 +8816,7 @@
     else if (act === "settle") { setSpace("payouts"); sideScrollTo("#space"); }
     else if (act === "devices") { setSpace("sessions"); sideScrollTo("#space"); }
     else if (act === "profile") { sideScrollTo("#profilePanel"); }
+    else if (act === "identities") { sideGoIdentities(); }
   }
   function sideGoAccount() {
     if (!state.me) return;
@@ -8192,6 +8824,14 @@
     ensureUnifiedLoaded();
     sideScrollTo("#profilePanel");
     setTimeout(() => sideScrollTo("#profilePanel"), 140);
+  }
+  // 사이드 서랍 '연결된 계정' — 사이트 전용 MY 에서도 통합 MY(계정 설정)의 연결된 로그인 수단으로 이동한다.
+  function sideGoIdentities() {
+    if (!state.me) return;
+    if (!state.showAll) setAllMode(true);
+    ensureUnifiedLoaded();
+    scrollToIdentities();
+    setTimeout(scrollToIdentities, 140);
   }
 
   const sideNavEl = $("#sideNav"), sideVeilEl = $("#sideVeil"), navToggleEl = $("#navToggle"), navCloseEl = $("#navClose");

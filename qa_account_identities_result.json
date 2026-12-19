@@ -1,0 +1,402 @@
+{
+ "checks": [
+  {
+   "name": "1 1440: 패널 보임·제목",
+   "ok": true,
+   "detail": "연결된 로그인 수단"
+  },
+  {
+   "name": "1 1440: 4행(email·google·kakao·naver)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "1 1440: 연결 수 2개",
+   "ok": true,
+   "detail": "2개 연결됨"
+  },
+  {
+   "name": "1 1440: 이메일 연결됨·주소 표시",
+   "ok": true,
+   "detail": "@\n이메일\n연결됨\nqa-ident@example.com\n연결 해제"
+  },
+  {
+   "name": "1 1440: Google 연결됨·다른 이메일 표시",
+   "ok": true,
+   "detail": "Google\n연결됨\nqa.google@gmail.com\n연결 해제"
+  },
+  {
+   "name": "1 1440: 카카오·네이버 준비 중·버튼 없음",
+   "ok": true,
+   "detail": "카카오\n준비 중 / 네이버\n준비 중"
+  },
+  {
+   "name": "1 1440: 연결 해제 버튼 2개",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "1 1440: 연결하기 버튼 없음(이미 연결·미활성)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1 1440: 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "1 1440: 패널 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 180, 'y': 1342.109375, 'width': 380, 'height': 503.78125}"
+  },
+  {
+   "name": "1 1440: 행이 패널 밖으로 넘치지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1 390: 패널 보임·제목",
+   "ok": true,
+   "detail": "연결된 로그인 수단"
+  },
+  {
+   "name": "1 390: 4행(email·google·kakao·naver)",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "1 390: 연결 수 2개",
+   "ok": true,
+   "detail": "2개 연결됨"
+  },
+  {
+   "name": "1 390: 이메일 연결됨·주소 표시",
+   "ok": true,
+   "detail": "@\n이메일\n연결됨\nqa-ident@example.com\n연결 해제"
+  },
+  {
+   "name": "1 390: Google 연결됨·다른 이메일 표시",
+   "ok": true,
+   "detail": "Google\n연결됨\nqa.google@gmail.com\n연결 해제"
+  },
+  {
+   "name": "1 390: 카카오·네이버 준비 중·버튼 없음",
+   "ok": true,
+   "detail": "카카오\n준비 중 / 네이버\n준비 중"
+  },
+  {
+   "name": "1 390: 연결 해제 버튼 2개",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "1 390: 연결하기 버튼 없음(이미 연결·미활성)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1 390: 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "1 390: 패널 뷰포트 안",
+   "ok": true,
+   "detail": "{'x': 14, 'y': 1650.046875, 'width': 362, 'height': 487.78125}"
+  },
+  {
+   "name": "1 390: 행이 패널 밖으로 넘치지 않음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "2: 연결 수 1개",
+   "ok": true,
+   "detail": "1개 연결됨"
+  },
+  {
+   "name": "2: 연결 해제 버튼 0개(마지막 1개)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "2: 마지막 수단 안내",
+   "ok": true,
+   "detail": "연결한 소셜 계정은 로그인 수단으로만 쓰입니다. 다른 플랫폼의 권한이 늘어나지 않고, 연결 해제는 로그인 수단이 2개 이상일 때만 가능합니다. 마지막 하나 남은 로그인 수단은 해제할 수 없습니다."
+  },
+  {
+   "name": "2: 이메일 미연결 안내",
+   "ok": true,
+   "detail": "@\n이메일\n연결 안 됨\n이 계정은 이메일·비밀번호 로그인이 연결되어 있지 않습니다."
+  },
+  {
+   "name": "2: Google 연결됨",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3: Google '연결하기' 버튼",
+   "ok": true,
+   "detail": "Google\n연결 안 됨\n연결하기"
+  },
+  {
+   "name": "3: 카카오·네이버 미활성 → 연결하기 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3: authorize 경로",
+   "ok": true,
+   "detail": "/auth/v1/user/identities/authorize"
+  },
+  {
+   "name": "3: provider=google·skip_http_redirect=true",
+   "ok": true,
+   "detail": "{'provider': ['google'], 'redirect_to': ['https://cloud.aidodo.kr/account/?all=1'], 'skip_http_redirect': ['true']}"
+  },
+  {
+   "name": "3: redirect_to = 계정 페이지 ?all=1",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?all=1"
+  },
+  {
+   "name": "3: Authorization Bearer 내 세션·apikey",
+   "ok": true,
+   "detail": "{'auth': 'Bearer mock-access-token', 'apikey': 'sb_publishable_qqJ_3RECSH-rzaYL_Nmh9A_0VFYF9-m'}"
+  },
+  {
+   "name": "3: mock Google 이동",
+   "ok": true,
+   "detail": "https://accounts.google.com/mock-link?state=qa"
+  },
+  {
+   "name": "3: sessionStorage 연결 표시",
+   "ok": true,
+   "detail": "{\"provider\":\"google\",\"at\":1797687402885}"
+  },
+  {
+   "name": "3 콜백: 대시보드 유지(로그인 화면 아님)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3 콜백: 계정 페이지에 머묾(역할 화면 이동 없음)",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?site=cloud&all=1&tab=inquiries"
+  },
+  {
+   "name": "3 콜백: 성공 안내",
+   "ok": true,
+   "detail": "Google 계정을 연결했습니다. 이제 이 계정으로도 로그인할 수 있습니다."
+  },
+  {
+   "name": "3 콜백: identities 2개로 갱신",
+   "ok": true,
+   "detail": "2개 연결됨"
+  },
+  {
+   "name": "3 콜백: 토큰 파라미터 URL 정리",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?site=cloud&all=1&tab=inquiries"
+  },
+  {
+   "name": "3 콜백: 연결 표시 제거",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "3 콜백: 새 세션으로 SSO 쿠키 발급 시도",
+   "ok": true,
+   "detail": "[{'method': 'POST', 'path': '/v1/auth/session', 'auth': 'Bearer cb-access'}]"
+  },
+  {
+   "name": "4 다른 계정에 이미 연결됨: 대시보드 유지·err 안내",
+   "ok": true,
+   "detail": "이 Google 계정은 이미 다른 AIDODO 계정에 연결되어 있습니다. 다른 Google 계정으로 시도하거나, 그 계정으로 로그인해 주세요."
+  },
+  {
+   "name": "4 다른 계정에 이미 연결됨: URL 정리·표시 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?all=1&tab=inquiries"
+  },
+  {
+   "name": "4 이 계정에 이미 연결됨: 대시보드 유지·err 안내",
+   "ok": true,
+   "detail": "이 Google 계정은 이미 이 계정에 연결되어 있습니다."
+  },
+  {
+   "name": "4 이 계정에 이미 연결됨: URL 정리·표시 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?all=1&tab=inquiries"
+  },
+  {
+   "name": "4 사용자 취소: 대시보드 유지·info 안내",
+   "ok": true,
+   "detail": "Google 연결을 취소했습니다. 필요하면 다시 시도해 주세요."
+  },
+  {
+   "name": "4 사용자 취소: URL 정리·표시 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?all=1&tab=inquiries"
+  },
+  {
+   "name": "4 수동 연결 비활성: 대시보드 유지·err 안내",
+   "ok": true,
+   "detail": "계정 연결 기능이 아직 준비 중입니다. 잠시 후 다시 시도해 주세요."
+  },
+  {
+   "name": "4 수동 연결 비활성: URL 정리·표시 제거",
+   "ok": true,
+   "detail": "http://127.0.0.1:8124/account/?all=1&tab=inquiries"
+  },
+  {
+   "name": "5 해제: DELETE 경로·Bearer",
+   "ok": true,
+   "detail": "[{'id': '22222222-2222-4222-8222-222222222222', 'auth': 'Bearer mock-access-token'}]"
+  },
+  {
+   "name": "5 해제: 성공 안내",
+   "ok": true,
+   "detail": "Google 연결을 해제했습니다."
+  },
+  {
+   "name": "5 해제: 1개로 감소·해제 버튼 없음",
+   "ok": true,
+   "detail": "1개 연결됨"
+  },
+  {
+   "name": "5 해제: Google 행이 '연결하기'로 바뀜",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "5 오류: single_identity_not_deletable 안내",
+   "ok": true,
+   "detail": "마지막 하나 남은 로그인 수단은 해제할 수 없습니다."
+  },
+  {
+   "name": "5 오류: manual_linking_disabled 안내",
+   "ok": true,
+   "detail": "계정 연결 기능이 아직 준비 중입니다. 잠시 후 다시 시도해 주세요."
+  },
+  {
+   "name": "5 오류: 버튼 복구",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "6 en: 제목",
+   "ok": true,
+   "detail": "Linked sign-in methods"
+  },
+  {
+   "name": "6 en: 연결하기 문구",
+   "ok": true,
+   "detail": "Link"
+  },
+  {
+   "name": "6 en: 390 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "6 ja: 제목",
+   "ok": true,
+   "detail": "連携済みのログイン方法"
+  },
+  {
+   "name": "6 ja: 연결하기 문구",
+   "ok": true,
+   "detail": "連携する"
+  },
+  {
+   "name": "6 ja: 390 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "6 vi: 제목",
+   "ok": true,
+   "detail": "Phương thức đăng nhập đã liên kết"
+  },
+  {
+   "name": "6 vi: 연결하기 문구",
+   "ok": true,
+   "detail": "Liên kết"
+  },
+  {
+   "name": "6 vi: 390 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "6 zh: 제목",
+   "ok": true,
+   "detail": "已关联的登录方式"
+  },
+  {
+   "name": "6 zh: 연결하기 문구",
+   "ok": true,
+   "detail": "关联"
+  },
+  {
+   "name": "6 zh: 390 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "6 ko: 연결 해제 문구",
+   "ok": true,
+   "detail": "연결 해제"
+  },
+  {
+   "name": "6 en: 연결 해제 문구",
+   "ok": true,
+   "detail": "Unlink"
+  },
+  {
+   "name": "6 ja: 연결 해제 문구",
+   "ok": true,
+   "detail": "連携解除"
+  },
+  {
+   "name": "6 vi: 연결 해제 문구",
+   "ok": true,
+   "detail": "Hủy liên kết"
+  },
+  {
+   "name": "6 zh: 연결 해제 문구",
+   "ok": true,
+   "detail": "解除关联"
+  },
+  {
+   "name": "7 ssoOnly: 연결 관리 안내",
+   "ok": true,
+   "detail": "통합 로그인 상태라 연결된 로그인 수단을 직접 바꿀 수 없습니다. 이메일이나 소셜 계정으로 로그인한 뒤 이용해 주세요."
+  },
+  {
+   "name": "7 ssoOnly: 링크/해제 버튼 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "8 서랍: '연결된 계정' 메뉴",
+   "ok": true,
+   "detail": "연결된 계정"
+  },
+  {
+   "name": "8 서랍: 패널로 이동(뷰포트 안)",
+   "ok": true,
+   "detail": "{'x': 180, 'y': 107.109375, 'width': 380, 'height': 503.78125}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [
+  "/workspace/downloads/account-linked-identities-1440.png",
+  "/workspace/downloads/account-linked-identities-390.png",
+  "/workspace/downloads/account-linked-identities-390-en.png"
+ ]
+}
