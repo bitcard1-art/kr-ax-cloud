@@ -703,6 +703,36 @@
   .bm-boundary h4{margin:0 0 2px;font-size:11.5px;color:var(--ink)}
   .bm-boundary .priv-li{color:#8a4b3a}
   @media(max-width:640px){.bm-boundary-cols{grid-template-columns:1fr}}
+
+  /* ══ 사이트 진입 맥락 배너 (#siteBanner) — ?site=<플랫폼> 으로 들어온 회원에게 어느 서비스 MY 인지 표시 ══ */
+  .site-ctx{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid #c7dbff;border-radius:12px;
+    background:linear-gradient(180deg,#f3f8ff,#fff);margin:0 0 14px;min-width:0}
+  .site-ctx[hidden]{display:none !important}
+  .site-ctx .sc-ico{flex:none;width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+    font-weight:900;font-size:11px;letter-spacing:.02em}
+  .site-ctx .sc-body{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+  .site-ctx b{font-size:13px;color:var(--navy);letter-spacing:-.01em;word-break:break-word}
+  .site-ctx small{font-size:11.5px;color:var(--muted);line-height:1.45;word-break:break-word}
+  .site-ctx .sc-link{flex:none;font-size:11.5px;font-weight:750;border:1px solid #cfd8e6;border-radius:8px;padding:5px 9px;
+    background:#fff;color:#20304d;text-decoration:none;white-space:nowrap}
+  .site-ctx .sc-link:hover{background:#f8fafd;text-decoration:none}
+  @media (max-width:560px){
+    .site-ctx{flex-wrap:wrap;padding:10px 11px}
+    .site-ctx .sc-link{margin-left:43px}
+  }
+  /* 모바일 로그인 첫 화면 — 긴 소개 문구를 접어 로그인 폼이 첫 화면 안에 들어오게 한다 */
+  @media (max-width:700px){
+    #authView{gap:12px}
+    .auth-hero{padding:2px 0 0}
+    .auth-hero h1{font-size:19px;line-height:1.3;margin-bottom:4px}
+    .auth-hero .lead{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hero-points{display:none}
+    .platform-row{display:none}
+    .auth-card{padding:15px 14px 17px}
+    .tabs{margin-bottom:11px}
+    .auth-card .trade-notice{padding:9px 10px;margin-bottom:11px}
+    .field{margin-bottom:10px}
+  }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
@@ -846,6 +876,13 @@
 
     <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
+
+    <!-- 사이트 진입 맥락 배너 — ?site=<플랫폼> 으로 들어온 회원에게 어느 서비스 MY 인지 먼저 보여 준다 -->
+    <div id="siteBanner" class="site-ctx" hidden>
+      <span class="sc-ico" id="siteBannerIco" aria-hidden="true">B</span>
+      <span class="sc-body"><b id="siteBannerTitle"></b><small id="siteBannerSub"></small></span>
+      <a class="sc-link" id="siteBannerLink" href="#" target="_blank" rel="noopener">열기 ↗</a>
+    </div>
 
     <!-- ══ KAMF 가입 기업·매장 전용 MY — owner/kamf 역할 · 캄프 유입(?site=kamf·?mode=owner) 일 때만 표시 ══ -->
     <div id="kamfMy" hidden>
@@ -1417,7 +1454,7 @@
   const SITE_FALLBACK = {
     b2b: ["supplier", "buyer"], cloud: ["client"], bpo: ["client"], pay: ["client", "customer"],
     kamf: ["owner", "customer"], pro: ["expert", "customer"], showcase: ["customer"], geo: ["customer"], aidodo: ["customer"],
-    trade: ["supplier", "buyer"],
+    trade: ["supplier", "buyer"], admin: ["customer"],
   };
   const SITE_INTENT = {
     b2b: { supplier: { ko: "한국 공급사로 입점", en: "List as a Korean supplier" }, buyer: { ko: "해외 바이어로 소싱", en: "Source as an overseas buyer" } },
@@ -1430,6 +1467,7 @@
     geo: { customer: { ko: "GEO 진단 받기", en: "Get a GEO audit" } },
     aidodo: { customer: { ko: "일반 회원으로 시작", en: "Start as a member" } },
     trade: { supplier: { ko: "Trade 공급사(제조사)로 입점", en: "List as a Trade supplier" }, buyer: { ko: "Trade 바이어로 소싱", en: "Source as a Trade buyer" } },
+    admin: { customer: { ko: "통합 계정으로 시작", en: "Start with an AIDODO account" } },
   };
   const SITE_HOST = {
     "b2b.aidodo.kr": "b2b", "kamf.aidodo.kr": "kamf", "pro.aidodo.kr": "pro", "bpo.aidodo.kr": "bpo",
@@ -2215,11 +2253,7 @@
     $$("[data-ph]").forEach((el) => { el.placeholder = t(el.dataset.ph); });
     const langSelectEl = $("#langSelect");
     if (langSelectEl) langSelectEl.value = state.lang;
-    const _tln = $("#tradeLoginNotice");
-    if (_tln && !_tln.hidden && !tmIsTrade()) {
-      const _sp = _tln.querySelector("span:not(.tn-ico)");
-      if (_sp) _sp.innerHTML = t(bmIsB2b() ? "b2bLoginNotice" : bpIsBpo() ? "bpoLoginNotice" : "tradeLoginNotice");
-    }
+    refreshLoginNotice();
     renderSignupRoles();
     if (state.me) renderDash();
   }
@@ -2279,6 +2313,98 @@
 
   // ── 사이트·역할 문맥 ──────────────────────────────────
   // ?site=b2b 로 들어오면 B2B 선택지(공급사 입점/바이어 소싱)를 보여 준다.
+  // 사이트 진입 맥락 — ?site=<플랫폼> 또는 next 주소·호스트로 들어온 서비스. 배너·로그인 안내에 쓴다.
+  const SITE_CTX = {
+    b2b: { ico: "B", href: "https://b2b.aidodo.kr/my/",
+      title: { ko: "AIDODO B2B · 통합 MY", en: "AIDODO B2B · combined MY" },
+      sub: { ko: "b2b.aidodo.kr — 공급(판매)과 바이어(구매)를 한 메뉴에서", en: "b2b.aidodo.kr — supply (sell) and buy in one menu" } },
+    bpo: { ico: "V", href: "https://bpo.aidodo.kr/",
+      title: { ko: "AIDODO AI BPO · 고객사 MY", en: "AIDODO AI BPO · client MY" },
+      sub: { ko: "bpo.aidodo.kr — 위탁 업무 현황 · 계약 트랙 · 정산 상태", en: "bpo.aidodo.kr — outsourced work · contract tracks · settlement" } },
+    trade: { ico: "T", href: "https://trade.aidodo.kr/",
+      title: { ko: "AIDODO Trade · 입점 기업 MY", en: "AIDODO Trade · listing company MY" },
+      sub: { ko: "trade.aidodo.kr — 입점·호가(ASK·BID)·AI 협상·PPR 최종 승인", en: "trade.aidodo.kr — listing · quotes · AI negotiation · PPR approval" } },
+    kamf: { ico: "K", href: "https://kamf.aidodo.kr/",
+      title: { ko: "KAMF · 기업·매장 센터", en: "KAMF · company & store centre" },
+      sub: { ko: "kamf.aidodo.kr — GEO 분석·CS 인박스·판크·캄프 연동·요금제", en: "kamf.aidodo.kr — GEO · CS inbox · PANC · KAMF link · billing" } },
+    pro: { ico: "P", href: "https://pro.aidodo.kr/",
+      title: { ko: "AIDODO PRO · 전문가·의뢰 MY", en: "AIDODO PRO · expert & client MY" },
+      sub: { ko: "pro.aidodo.kr — 상담·일정·정산", en: "pro.aidodo.kr — consultations · schedule · settlement" } },
+    showcase: { ico: "S", href: "https://showcase.aidodo.kr/",
+      title: { ko: "AIDODO Showcase · 내 기록", en: "AIDODO Showcase · my record" },
+      sub: { ko: "showcase.aidodo.kr — 일기·기록·미션", en: "showcase.aidodo.kr — diary · records · missions" } },
+    geo: { ico: "G", href: "https://geo.aidodo.kr/",
+      title: { ko: "AIDODO GEO · AI 검색 진단", en: "AIDODO GEO · AI search audit" },
+      sub: { ko: "geo.aidodo.kr — 진단·인용 점수·처방", en: "geo.aidodo.kr — audit · citation score · fixes" } },
+    pay: { ico: "₩", href: "https://pay.aidodo.kr/",
+      title: { ko: "AIDODO Pay · 정산·결제", en: "AIDODO Pay · settlement & payment" },
+      sub: { ko: "pay.aidodo.kr — 인보이스·정산 계좌·포인트 지갑", en: "pay.aidodo.kr — invoices · settlement account · points wallet" } },
+    axc: { ico: "AX", href: "https://axc.aidodo.kr/",
+      title: { ko: "AIDODO AXC · AX 경영진단", en: "AIDODO AXC · AX diagnosis" },
+      sub: { ko: "axc.aidodo.kr — 자가진단·$149 진단서·특강", en: "axc.aidodo.kr — self-check · $149 report · lecture" } },
+    admin: { ico: "AD", href: "https://cloud.aidodo.kr/admin/",
+      title: { ko: "통합 관리자 콘솔", en: "Admin console" },
+      sub: { ko: "cloud.aidodo.kr/admin/ — 문의·회원·고객사·영업·PPR·TRACE", en: "cloud.aidodo.kr/admin/ — inquiries · members · clients · approvals · TRACE" } },
+  };
+  function siteParamRaw() {
+    try { return String(new URLSearchParams(location.search).get("site") || "").trim().toLowerCase(); } catch { return ""; }
+  }
+  function siteContext() {
+    const raw = siteParamRaw();
+    if (raw === "axc" || raw === "ax-cloud") return "axc";
+    if (raw === "cloud" || raw === "aidodo") return "";
+    if (raw && SITE_CTX[raw]) return raw;
+    if (raw) return "";
+    const next = nextTarget();
+    if (next) {
+      try {
+        const h = new URL(next).hostname.toLowerCase();
+        if (h === "axc.aidodo.kr") return "axc";
+        if (SITE_HOST[h] && SITE_CTX[SITE_HOST[h]]) return SITE_HOST[h];
+      } catch { /* noop */ }
+    }
+    return SITE_CTX[state.site] ? state.site : "";
+  }
+  function siteNoticeHtml(ctx) {
+    const lang = state.lang === "en" ? "en" : "ko";
+    if (ctx === "trade") return t("tradeLoginNotice");
+    if (ctx === "b2b") return t("b2bLoginNotice");
+    if (ctx === "bpo") return t("bpoLoginNotice");
+    const info = SITE_CTX[ctx];
+    if (!info) return "";
+    const title = info.title[lang] || info.title.ko;
+    const sub = info.sub[lang] || info.sub.ko;
+    return lang === "en"
+      ? `<b>Sign in with your AIDODO account to open ${esc(title)}.</b><small>${esc(sub)}</small>`
+      : `<b>${esc(title)} — 통합 계정으로 로그인하세요.</b><small>${esc(sub)}</small>`;
+  }
+  function refreshLoginNotice() {
+    const tln = $("#tradeLoginNotice");
+    if (!tln) return;
+    const ctx = siteContext();
+    const html = siteNoticeHtml(ctx);
+    if (!html) { tln.hidden = true; return; }
+    const sp = tln.querySelector("[data-i18n]");
+    if (sp) { sp.removeAttribute("data-i18n"); sp.innerHTML = html; }
+    const ic = tln.querySelector(".tn-ico");
+    if (ic) ic.textContent = (SITE_CTX[ctx] && SITE_CTX[ctx].ico) || "T";
+    tln.hidden = false;
+  }
+  function renderSiteBanner() {
+    const el = $("#siteBanner");
+    if (!el) return;
+    const ctx = siteContext();
+    const info = SITE_CTX[ctx];
+    if (!info) { el.hidden = true; return; }
+    const lang = state.lang === "en" ? "en" : "ko";
+    const ico = $("#siteBannerIco"); if (ico) ico.textContent = info.ico;
+    const title = $("#siteBannerTitle"); if (title) title.textContent = info.title[lang] || info.title.ko;
+    const sub = $("#siteBannerSub"); if (sub) sub.textContent = info.sub[lang] || info.sub.ko;
+    const link = $("#siteBannerLink");
+    if (link) { link.href = info.href; link.textContent = (lang === "en" ? "Open ↗" : "열기 ↗"); }
+    el.hidden = false;
+  }
+
   function siteParam() {
     let raw = "";
     try { raw = new URLSearchParams(location.search).get("site") || ""; } catch { raw = ""; }
@@ -4147,6 +4273,8 @@
     if (tmIsTrade() && !kmIsForced()) return false;
     // ?site=b2b / ?site=bpo — 각 전용 MY 를 띄운다(명시적 캄프 유입 파라미터가 없으면 KAMF MY 보다 우선).
     if ((bmIsB2b() || bpIsBpo()) && !kmIsForced()) return false;
+    // ?site=kamf 직접 진입 — roles·config.site 와 무관하게 URL 기준으로 KAMF 전용 MY 를 연다.
+    if (siteParamRaw() === "kamf") return true;
     try {
       const p = new URLSearchParams(location.search);
       const mode = String(p.get("mode") || "").toLowerCase();
@@ -6554,6 +6682,7 @@
     renderRole();
     renderRolePanel();
     renderActivityAll();
+    renderSiteBanner();
     kmApplyMode();
   }
 
@@ -7111,23 +7240,21 @@
 
   // ── 시작 ────────────────────────────────────────────
   (async function boot() {
+    // ?lang= 이 있으면 그 언어로 연다(다른 사이트의 ?site=&next=&lang= 패턴과 통일). 없으면 저장된 선택.
     try {
-      const saved = localStorage.getItem(LS.lang);
-      if (saved === "en" || saved === "ko") state.lang = saved;
+      const ql = String(new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+      if (ql) {
+        state.lang = ql.indexOf("ko") === 0 ? "ko" : "en";
+        try { localStorage.setItem(LS.lang, state.lang); } catch { /* ignore */ }
+      } else {
+        const saved = localStorage.getItem(LS.lang);
+        if (saved === "en" || saved === "ko") state.lang = saved;
+      }
     } catch { /* ignore */ }
     applyLang();
     await loadConfig();
     renderSignupRoles();
-    if (tmIsTrade()) { const tln = $("#tradeLoginNotice"); if (tln) tln.hidden = false; }
-    else if (bmIsB2b() || bpIsBpo()) {
-      const tln = $("#tradeLoginNotice");
-      if (tln) {
-        const sp = tln.querySelector("[data-i18n]");
-        if (sp) { sp.removeAttribute("data-i18n"); sp.innerHTML = t(bmIsB2b() ? "b2bLoginNotice" : "bpoLoginNotice"); }
-        const ic = tln.querySelector(".tn-ico"); if (ic) ic.textContent = bmIsB2b() ? "B" : "V";
-        tln.hidden = false;
-      }
-    }
+    refreshLoginNotice();
 
     const recovery = await maybeRecovery();
     if (recovery) return;

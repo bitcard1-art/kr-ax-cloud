@@ -1,0 +1,63 @@
+{
+ "checks": [
+  {
+   "name": "A1 게스트 → 로그인 화면",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 역할 안내(고객사 담당자=pp_ 토큰 / AIDODO 운영자=SSO)",
+   "ok": true,
+   "detail": "고객사 담당자\n운영자가 발급한 <b>포털 토큰(pp_)</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.\nAIDODO 운영자\n상단 <b>통합 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다."
+  },
+  {
+   "name": "A3 게스트 안내 — SSO는 운영자 확인용 · 담당자는 pp_ 토큰",
+   "ok": true,
+   "detail": "통합 로그인(SSO)은 AIDODO 운영자 확인용입니다. 고객사 담당자는 아래에서 운영자가 발급한 포털 토큰(pp_)으로 접속하세요."
+  },
+  {
+   "name": "A4 운영자 SSO 로그인 링크(site=cloud&next=portal)",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=cloud&next=https%3A%2F%2Fcloud.aidodo.kr%2Fportal%2F"
+  },
+  {
+   "name": "A5 관리자 미리보기 카드 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B1 비관리자 계정 → 안내(관리자 권한 없음 · pp_ 토큰)",
+   "ok": true,
+   "detail": "지금 이 브라우저는 통합 계정(staff@example.com)으로 로그인되어 있지만 관리자 권한이 없습니다. 고객사 담당자는 운영자가 발급한 포털 토큰(pp_)으로 접속하세요."
+  },
+  {
+   "name": "B2 비관리자 → 관리자 카드 숨김 · 토큰 폼 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 관리자 → 관리자 미리보기 카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 관리자 → 안내(미리보기 카드에서 선택)",
+   "ok": true,
+   "detail": "통합 로그인 관리자 계정(admin@example.com)으로 로그인되어 있습니다. 아래 관리자 미리보기 카드에서 고객사를 골라 들어가세요."
+  },
+  {
+   "name": "D1 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "D2 390 역할 안내 표시",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

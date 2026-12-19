@@ -1,0 +1,218 @@
+{
+ "checks": [
+  {
+   "name": "A b2b 맥락 배너",
+   "ok": true,
+   "detail": "B\nAIDODO B2B · 통합 MY\nb2b.aidodo.kr — 공급(판매)과 바이어(구매)를 한 메뉴에서\n열기 ↗"
+  },
+  {
+   "name": "A b2b 전용 MY 즉시 표시",
+   "ok": true,
+   "detail": "{'my': True, 'ax': False}"
+  },
+  {
+   "name": "A b2b 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A bpo 맥락 배너",
+   "ok": true,
+   "detail": "V\nAIDODO AI BPO · 고객사 MY\nbpo.aidodo.kr — 위탁 업무 현황 · 계약 트랙 · 정산 상태\n열기 ↗"
+  },
+  {
+   "name": "A bpo 전용 MY 즉시 표시",
+   "ok": true,
+   "detail": "{'my': True, 'ax': False}"
+  },
+  {
+   "name": "A bpo 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A kamf 맥락 배너",
+   "ok": true,
+   "detail": "K\nKAMF · 기업·매장 센터\nkamf.aidodo.kr — GEO 분석·CS 인박스·판크·캄프 연동·요금제\n열기 ↗"
+  },
+  {
+   "name": "A kamf 전용 MY 즉시 표시",
+   "ok": true,
+   "detail": "{'my': True, 'ax': False}"
+  },
+  {
+   "name": "A kamf 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A trade 맥락 배너",
+   "ok": true,
+   "detail": "T\nAIDODO Trade · 입점 기업 MY\ntrade.aidodo.kr — 입점·호가(ASK·BID)·AI 협상·PPR 최종 승인\n열기 ↗"
+  },
+  {
+   "name": "A trade 전용 MY 즉시 표시",
+   "ok": true,
+   "detail": "{'my': True, 'ax': False}"
+  },
+  {
+   "name": "A trade 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A pro 맥락 배너",
+   "ok": true,
+   "detail": "P\nAIDODO PRO · 전문가·의뢰 MY\npro.aidodo.kr — 상담·일정·정산\n열기 ↗"
+  },
+  {
+   "name": "A pro AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A pro 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A showcase 맥락 배너",
+   "ok": true,
+   "detail": "S\nAIDODO Showcase · 내 기록\nshowcase.aidodo.kr — 일기·기록·미션\n열기 ↗"
+  },
+  {
+   "name": "A showcase AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A showcase 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A axc 맥락 배너",
+   "ok": true,
+   "detail": "AX\nAIDODO AXC · AX 경영진단\naxc.aidodo.kr — 자가진단·$149 진단서·특강\n열기 ↗"
+  },
+  {
+   "name": "A axc AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A axc 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A geo 맥락 배너",
+   "ok": true,
+   "detail": "G\nAIDODO GEO · AI 검색 진단\ngeo.aidodo.kr — 진단·인용 점수·처방\n열기 ↗"
+  },
+  {
+   "name": "A geo AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A geo 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A pay 맥락 배너",
+   "ok": true,
+   "detail": "₩\nAIDODO Pay · 정산·결제\npay.aidodo.kr — 인보이스·정산 계좌·포인트 지갑\n열기 ↗"
+  },
+  {
+   "name": "A pay AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A pay 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "A admin 맥락 배너",
+   "ok": true,
+   "detail": "AD\n통합 관리자 콘솔\ncloud.aidodo.kr/admin/ — 문의·회원·고객사·영업·PPR·TRACE\n열기 ↗"
+  },
+  {
+   "name": "A admin AX MY + 배너",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A admin 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B1 ?lang=en → 저장 언어(ko)보다 URL 우선 · EN 제목",
+   "ok": true,
+   "detail": "AIDODO B2B · combined company centre (MY)\nMy B2B company MY — supply (sell) + buyer (buy)\n\nCombined MY for a company sig"
+  },
+  {
+   "name": "B2 ?lang=en → 배너도 EN",
+   "ok": true,
+   "detail": "B\nAIDODO B2B · combined MY\nb2b.aidodo.kr — supply (sell) and buy in one menu\nOpen ↗"
+  },
+  {
+   "name": "B3 ?lang=ko → 저장 언어(en)보다 URL 우선 · KO 제목",
+   "ok": true,
+   "detail": "AIDODO B2B · 통합 기업 센터 (MY)\nB2B 내 기업 MY — 공급(판매) + 바이어(구매)\n\nb2b.aidodo.kr 에 로그인한 기업의 통합 MY입니다. 한 계정·한 메뉴에서 공급(판매·단가표·견적 제"
+  },
+  {
+   "name": "C b2b 390 로그인 입력 첫 화면 안(y<700)",
+   "ok": true,
+   "detail": "{'x': 29, 'y': 421.71875, 'width': 332, 'height': 45}"
+  },
+  {
+   "name": "C b2b 390 소개 목록·칩 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C b2b 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "C cloud 390 로그인 입력 첫 화면 안(y<700)",
+   "ok": true,
+   "detail": "{'x': 29, 'y': 295.125, 'width': 332, 'height': 45}"
+  },
+  {
+   "name": "C cloud 390 소개 목록·칩 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C cloud 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "C bpo 390 로그인 입력 첫 화면 안(y<700)",
+   "ok": true,
+   "detail": "{'x': 29, 'y': 421.71875, 'width': 332, 'height': 45}"
+  },
+  {
+   "name": "C bpo 390 소개 목록·칩 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C bpo 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

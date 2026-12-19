@@ -78,6 +78,11 @@
   .sso-box b{font-size:13px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sso-box small{font-size:11.5px;color:var(--muted);line-height:1.35}
   .sso-box .btn{margin-left:auto;flex:none}
+  .sso-box[hidden],.or-line[hidden],.sso-box .btn[hidden],.sso-box a[hidden]{display:none !important}
+  .sso-box.guest{border-color:#c3d4f2;background:linear-gradient(180deg,#f5f9ff,#fff)}
+  .sso-box.nonadmin{border-color:#f0c58e;background:linear-gradient(180deg,#fffaf4,#fff)}
+  .sso-box.nonadmin .sso-ico{background:#8a5a10}
+  #loginAlert a.btn{margin-left:8px;display:inline-flex;text-decoration:none;vertical-align:middle}
   .or-line{display:flex;align-items:center;gap:10px;margin:14px 0 12px;color:#8a98ae;font-size:11.5px;font-weight:700}
   .or-line::before,.or-line::after{content:"";height:1px;background:var(--line);flex:1}
   .dot{width:7px;height:7px;border-radius:50%;background:#c8d1de;display:inline-block;flex:none}
@@ -1204,6 +1209,7 @@
         <span class="sso-ico" aria-hidden="true">SSO</span>
         <span class="sso-body"><b id="ssoWho">—</b><small id="ssoMsg">통합 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.</small></span>
         <button class="btn btn-primary btn-sm" id="ssoEnter" type="button">바로 들어가기</button>
+        <a class="btn btn-primary btn-sm" id="ssoLogin" href="#" hidden>SSO 로그인 화면으로 이동 →</a>
       </div>
       <div class="or-line" id="orLine" hidden><span>또는 관리자 키</span></div>
       <form id="loginForm" autocomplete="off">
@@ -2972,6 +2978,7 @@
     const a = $("#loginAlert");
     if (msg) { a.className = "alert show " + kind; a.textContent = msg; }
     else { a.className = "alert"; a.textContent = ""; }
+    a.onclick = null;
   }
 
   async function probeApi() {
@@ -3021,59 +3028,96 @@
     } catch { return null; }
   }
 
-  async function ssoAdminSession() {
+  // 통합 로그인(SSO) 상태 — 세 갈래를 분리한다:
+  //   admin   : 통합 로그인 관리자 세션 있음 → 키 없이 바로 들어가기
+  //   nonadmin: 실제 로그인은 했지만 관리자 권한 없음 → "관리자 계정이 아닙니다" + 관리자 계정으로 로그인 버튼
+  //   guest   : 로그인 자체를 하지 않음 → 오류가 아니라 로그인 화면으로 보내는 버튼
+  function adminLoginUrl() {
+    const here = location.origin + location.pathname + location.search;
+    const lang = (document.documentElement.lang || "ko").indexOf("en") === 0 ? "en" : "ko";
+    return "https://cloud.aidodo.kr/account/?site=admin&next=" + encodeURIComponent(here) + "&lang=" + lang;
+  }
+  function showLoginGo(msg, label) {
+    showLogin(msg);
+    const a = $("#loginAlert");
+    if (!a) return;
+    a.className = "alert show err";
+    a.innerHTML = esc(msg) + ' <a class="btn btn-primary btn-sm" id="loginGo" href="' + esc(adminLoginUrl()) + '">' + esc(label || "통합 로그인 화면으로 이동 →") + "</a>";
+  }
+  async function ssoSessionState() {
     const base = state.api.replace(/\/$/, "");
+    let authedUser = null;
     try {
-      const r = await fetch(base + "/v1/account/session?probe=1", {
-        credentials: "include", cache: "no-store",
-      });
+      const r = await fetch(base + "/v1/account/session?probe=1", { credentials: "include", cache: "no-store" });
       if (r.ok) {
         const d = await r.json().catch(() => null);
-        if (d && d.authenticated && d.user && d.user.isAdmin) return d.user;
+        if (d && d.authenticated && d.user) {
+          if (d.user.isAdmin) return { kind: "admin", user: d.user };
+          authedUser = d.user;
+        }
       }
     } catch { /* fall through to localStorage */ }
 
     const local = readLocalSsoSession();
-    if (!local || !local.access_token) return null;
-    try {
-      const r = await fetch(base + "/v1/auth/session", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + local.access_token,
-        },
-        body: JSON.stringify({
-          refresh_token: local.refresh_token || "",
-          site: location.host,
-        }),
-      });
-      if (r.ok) {
-        const d = await r.json().catch(() => null);
-        if (d && d.authenticated && d.user && d.user.isAdmin) {
-          state.bearerToken = local.access_token;
-          return d.user;
+    if (local && local.access_token) {
+      try {
+        const r = await fetch(base + "/v1/auth/session", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + local.access_token },
+          body: JSON.stringify({ refresh_token: local.refresh_token || "", site: location.host }),
+        });
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d && d.authenticated && d.user) {
+            if (d.user.isAdmin) { state.bearerToken = local.access_token; return { kind: "admin", user: d.user }; }
+            authedUser = d.user;
+          }
         }
-      }
-    } catch { /* ignore */ }
-    return null;
+      } catch { /* ignore */ }
+    }
+    return authedUser ? { kind: "nonadmin", user: authedUser } : { kind: "guest", user: null };
   }
 
   async function refreshSsoBox() {
     const box = $("#ssoBox");
     if (!box) return;
-    const user = await ssoAdminSession();
-    if (!user) {
-      box.hidden = true;
-      $("#orLine").hidden = true;
-      return;
-    }
+    const st = await ssoSessionState();
+    state.ssoKind = st.kind;
+    const enter = $("#ssoEnter"), login = $("#ssoLogin");
+    const who = $("#ssoWho"), msg = $("#ssoMsg"), orLine = $("#orLine");
     box.hidden = false;
-    $("#orLine").hidden = false;
-    $("#ssoWho").textContent = user.email || "통합 로그인 관리자";
+    box.classList.remove("guest", "nonadmin");
+    if (st.kind === "admin") {
+      who.textContent = st.user.email || "통합 로그인 관리자";
+      msg.textContent = "통합 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.";
+      if (enter) { enter.hidden = false; enter.textContent = "바로 들어가기"; }
+      if (login) login.hidden = true;
+    } else if (st.kind === "nonadmin") {
+      box.classList.add("nonadmin");
+      who.textContent = st.user.email || "통합 로그인 계정";
+      msg.textContent = "로그인은 되어 있지만 관리자 권한이 없는 계정입니다. 관리자 계정으로 다시 로그인하거나 관리자 키를 입력하세요.";
+      if (enter) enter.hidden = true;
+      if (login) { login.hidden = false; login.textContent = "관리자 계정으로 로그인 →"; login.href = adminLoginUrl(); }
+    } else {
+      box.classList.add("guest");
+      who.textContent = "통합 로그인(SSO)";
+      msg.textContent = "아직 로그인하지 않았습니다. 관리자 계정으로 로그인하면 키 없이 바로 들어갑니다.";
+      if (enter) { enter.hidden = false; enter.textContent = "SSO로 바로 들어가기 →"; }
+      if (login) login.hidden = true;
+    }
+    if (orLine) orLine.hidden = false;
   }
 
   async function ssoEnter() {
+    if (state.ssoKind === "guest") {
+      showLoginGo("아직 통합 로그인 전입니다. 관리자 계정으로 로그인하면 이 관리자 화면으로 바로 돌아옵니다.", "통합 로그인 화면으로 이동 →");
+      return;
+    }
+    if (state.ssoKind === "nonadmin") {
+      showLoginGo("이 계정은 관리자 권한이 없습니다. 관리자 계정으로 다시 로그인하거나 관리자 키로 접속하세요.", "관리자 계정으로 로그인 →");
+      return;
+    }
     const btn = $("#ssoEnter");
     btn.disabled = true;
     try {
@@ -3084,7 +3128,7 @@
       await enterApp();
     } catch (err) {
       if (err.status === 401) {
-        showLogin("관리자 권한이 있는 통합 로그인 계정이 아닙니다. 관리자 키로 접속하거나 관리자 계정으로 다시 로그인하세요.");
+        showLoginGo("관리자 권한이 있는 통합 로그인 계정이 아닙니다. 관리자 계정으로 다시 로그인하거나 관리자 키로 접속하세요.", "관리자 계정으로 로그인 →");
         refreshSsoBox();
       } else if (err.status === 503) {
         showLogin("플랫폼 API가 아직 구성되지 않았습니다 (platform_store_not_configured).");
@@ -10951,8 +10995,7 @@
     // 키가 없으면: 통합 로그인 관리자 세션이 있는지 보고, 있으면 키를 다시 받지 않고 그대로 들어간다.
     showLogin("");
     await refreshSsoBox();
-    const box = $("#ssoBox");
-    if (box && !box.hidden) {
+    if (state.ssoKind === "admin") {
       await ssoEnter();
     }
   }

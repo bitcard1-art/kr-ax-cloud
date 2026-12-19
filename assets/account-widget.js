@@ -315,6 +315,8 @@
     ".aw-nm{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}",
     ".aw-rb{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;",
     "background:var(--aw-acc-bg);color:var(--aw-acc);border:1px solid transparent;white-space:nowrap;}",
+    ".aw-my{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;",
+    "background:var(--aw-soft);color:var(--aw-fg);border:1px solid var(--aw-bd);white-space:nowrap;}",
     ".aw-cv{width:11px;height:11px;flex:0 0 auto;opacity:.7;transition:transform .18s;}",
     ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
     "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
@@ -728,6 +730,7 @@
     btn.innerHTML =
       '<span class="aw-av" aria-hidden="true">' + esc(user.initials || initialsOf(user.name, user.email)) + "</span>" +
       '<span class="aw-nm">' + esc(shortName(user.name || user.email || "", nameMax)) + "</span>" +
+      (siteKey === "b2b" ? '<span class="aw-my">B2B MY</span>' : "") +
       '<span class="aw-rb"></span>' + CARET;
     btn.addEventListener("click", function (ev) {
       ev.preventDefault();

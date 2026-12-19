@@ -1,0 +1,83 @@
+{
+ "checks": [
+  {
+   "name": "A1 게스트 → SSO 박스 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 게스트 → 'SSO로 바로 들어가기' 버튼",
+   "ok": true,
+   "detail": "SSO로 바로 들어가기 →"
+  },
+  {
+   "name": "A3 게스트 → 자동 오류 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A4 게스트 클릭 → '관리자 계정이 아닙니다' 오류 아님",
+   "ok": true,
+   "detail": "아직 통합 로그인 전입니다. 관리자 계정으로 로그인하면 이 관리자 화면으로 바로 돌아옵니다. 통합 로그인 화면으로 이동 →"
+  },
+  {
+   "name": "A5 게스트 → 로그인 화면으로 바로 보내는 버튼",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=admin&next=http%3A%2F%2F127.0.0.1%3A8135%2Fadmin%2F&lang=ko"
+  },
+  {
+   "name": "A6 next 는 현재 admin URL 인코딩",
+   "ok": true,
+   "detail": "('http://127.0.0.1:8135/admin/', 'https://cloud.aidodo.kr/account/?site=admin&next=http%3A%2F%2F127.0.0.1%3A8135%2Fadmin%2F&lang=ko')"
+  },
+  {
+   "name": "A7 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B1 비관리자 → SSO 박스에 '관리자 권한이 없는 계정' 안내",
+   "ok": true,
+   "detail": "SSO\nuser@example.com\n로그인은 되어 있지만 관리자 권한이 없는 계정입니다. 관리자 계정으로 다시 로그인하거나 관리자 키를 입력하세요.\n관리자 계정으로 로그인 →"
+  },
+  {
+   "name": "B2 비관리자 → 바로 들어가기 버튼 숨김 · 관리자 계정 로그인 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B3 비관리자 → 자동 오류 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B4 비관리자 → 관리자 키 폼은 그대로",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C1 관리자 → 자동으로 관리자 콘솔 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 관리자 → 상단 who 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D1 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "D2 390 게스트 버튼 링크 표시",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}
