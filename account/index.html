@@ -2620,13 +2620,17 @@
     const fallback = ROLE_FALLBACK[code];
     const lang = state.lang === "en" ? "en" : "ko";
     /* 역할 표기 통일(2026-12-19): owner=사장님, customer=손님 — KAMF MY·전체 MY·계정 메뉴가 같은 이름을 쓴다. */
-    const PATCH = { owner: { ko: "사장님", en: "Store owner" }, customer: { ko: "손님", en: "Guest" } };
+    const PATCH = {
+      owner: { ko: "사장님", en: "Store owner", scope: { ko: "내 매장 정보·예약/문의·사전 문진·자동 CRM", en: "My store info · bookings/enquiries · pre-visit intake · automatic CRM" } },
+      customer: { ko: "손님", en: "Guest", scope: { ko: "내 예약·문의·쇼케이스 기록·진단 이력", en: "My bookings, enquiries, showcase record and audit history" } },
+    };
     const patched = PATCH[code] ? PATCH[code][lang] : "";
+    const patchedScope = PATCH[code] ? PATCH[code].scope[lang] : "";
     return {
       code,
       label: patched || (fromApi?.label?.[lang]) || (fallback ? fallback[lang] : code),
       home: fromApi?.home || fallback?.home || "https://cloud.aidodo.kr/account/",
-      scope: (fromApi?.scope?.[lang]) || (fallback?.scope ? fallback.scope[lang] : ""),
+      scope: patchedScope || (fromApi?.scope?.[lang]) || (fallback?.scope ? fallback.scope[lang] : ""),
       icon: (fallback?.icon || code.slice(0, 2).toUpperCase()),
     };
   }
@@ -4016,6 +4020,7 @@
       sumGeo: "우리 회사 AI 검색 최적화 점수",
       sumGeoUnit: "{score}점 · {grade}등급",
       sumGeoWait: "진단 전",
+      sumGeoBusy: "실측 중… (10~30초 걸립니다)",
       sumGeoRun: "AI 검색 최적화 진단 탭에서 실측합니다",
       sumConsent: "캄프 동의 상태",
       sumCs: "문의 처리 대기",
@@ -4101,7 +4106,7 @@
       csUnlinkedBody: "캄프 기업 동의(개통)가 완료되면 cs.aidodo.kr 기업 AI 고객센터가 열리고, 손님·거래처 문의가 이 문의함으로 들어옵니다. 아래 위젯 코드를 자사 홈페이지에 붙이면 문의가 바로 접수됩니다.",
       csStep1: "아래 위젯 코드를 복사해 자사 홈페이지 </body> 앞에 붙입니다.",
       csStep2: "캄프 기업 동의(개통)를 완료하면 cs.aidodo.kr 기업 AI 고객센터가 열립니다.",
-      csStep3: "들어온 문의는 이 인박스에서 AI 답변 초안과 함께 확인하고, 예외 건은 대표가 승인합니다.",
+      csStep3: "들어온 문의는 이 문의함에서 AI 답변 초안과 함께 확인하고, 예외 건은 대표가 승인합니다.",
       csOpenCs: "cs.aidodo.kr 열기 ↗",
       csWidgetTitle: "자사 홈페이지 상담 위젯 설치 코드",
       csWidgetSub: "한 줄이면 우측 하단에 상담 버튼이 생깁니다. 테넌트 개통 후 작동합니다.",
@@ -4284,6 +4289,7 @@
       sumGeo: "Our AI search optimisation score",
       sumGeoUnit: "{score} pts · grade {grade}",
       sumGeoWait: "Not measured",
+      sumGeoBusy: "Measuring… (takes 10–30 s)",
       sumGeoRun: "Run it in the AI search optimisation tab",
       sumConsent: "KAMF consent",
       sumCs: "Enquiries awaiting",
@@ -4677,7 +4683,7 @@
     const sc = g?.score || null;
     const hasScore = sc && sc.available && typeof sc.value === "number";
     const scoreMain = hasScore ? kt("sumGeoUnit", { score: sc.value, grade: sc.grade || "—" }) : (g ? "—" : kt("sumGeoWait"));
-    const scoreSub = hasScore ? kt("geoScorePass", { pass: (sc.breakdown || []).filter((x) => x.status === "pass").length, total: (sc.breakdown || []).length }) : (KM.geoBusy ? kt("loading") : kt("sumGeoRun"));
+    const scoreSub = hasScore ? kt("geoScorePass", { pass: (sc.breakdown || []).filter((x) => x.status === "pass").length, total: (sc.breakdown || []).length }) : (KM.geoBusy ? kt("sumGeoBusy") : kt("sumGeoRun"));
     const c = kmConsentState();
     const csMain = KM.csState === "linked" ? kt("csLinked", { n: KM.csPending || 0 }) : kt("csUnlinked");
     box.innerHTML = `
