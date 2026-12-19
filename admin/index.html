@@ -7167,10 +7167,13 @@
     const st = wf.data.stats || {};
     if (note) note.textContent = "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · " + (wf.data.scope === "all" ? "운영자 전체" : "공개 범위");
     if (cnt) {
-      const bt = st.by_type || {};
-      const bst = st.by_status || {};
-      cnt.innerHTML = "전체 <b>" + num(wf.data.total != null ? wf.data.total : allItems.length) + "건</b> 중 <b>" + num(items.length) + "건</b> 표시"
-        + (bt.consult != null || bt.record != null ? " · 🏛️ 협의 안건 " + num(bt.consult || 0) + "건 (협의중 " + num(bst.consulting || 0) + " · 합의완료 " + num(bst.agreed || 0) + " · 의장 승인 요청 " + num(bst.approval_requested || 0) + " · 이관 " + num(bst.handed_over || 0) + ") · 📋 처리 기록 " + num(bt.record || 0) + "건" : "")
+      const consults = allItems.filter((it) => it && it.entry_type === "consult");
+      const cst = {};
+      consults.forEach((it) => { const k = (it.consult && it.consult.status) || it.status || "consulting"; cst[k] = (cst[k] || 0) + 1; });
+      const recN = allItems.length - consults.length - allItems.filter((it) => it.is_test && it.entry_type !== "consult").length;
+      cnt.innerHTML = "전체 <b>" + num(allItems.length) + "건</b> 중 <b>" + num(items.length) + "건</b> 표시"
+        + " · 🏛️ 협의 안건 " + num(consults.length) + "건 (협의중 " + num(cst.consulting || 0) + " · 합의완료 " + num(cst.agreed || 0) + " · 의장 승인 요청 " + num(cst.approval_requested || 0) + " · 이관 " + num(cst.handed_over || 0) + ")"
+        + " · 📋 처리 기록 " + num(Math.max(0, recN)) + "건"
         + (hiddenTest ? " · 테스트 " + num(hiddenTest) + "건 숨김" : "")
         + (wf.at ? " · 갱신 " + esc(fmtTime(new Date(wf.at).toISOString())) : "");
     }
@@ -7213,11 +7216,14 @@
     set("ovfInSub", "문의 접수 " + (inqTotal != null ? num(inqTotal) + "건" : "—") + " · CS 상담 " + (csTotal != null ? num(csTotal) + "건" : "—") + " · 통합 TRACE 인입 " + (loaded ? num(rows.length) + "건" : "—"));
 
     set("ovfCollab", loaded ? num(collab) + "건" : "—");
-    const wfByType = (wfData && wfData.stats && wfData.stats.by_type) || null;
-    const wfBySt = (wfData && wfData.stats && wfData.stats.by_status) || {};
+    const wfItems = (wfData && Array.isArray(wfData.items)) ? wfData.items : null;
+    const wfConsults = wfItems ? wfItems.filter((it) => it && it.entry_type === "consult") : [];
+    const wfCst = {};
+    wfConsults.forEach((it) => { const k = (it.consult && it.consult.status) || it.status || "consulting"; wfCst[k] = (wfCst[k] || 0) + 1; });
+    const wfRecN = wfItems ? wfItems.filter((it) => it && it.entry_type !== "consult" && !it.is_test).length : 0;
     set("ovfCollabSub", loaded
       ? "본부 간 협업 기록 " + num(collab) + "건 · 업무 영역 " + areaN + "종 · 모듈 " + moduleN + "종"
-        + (wfByType ? " · 🏛️ 도도 광장 협의 " + num(wfByType.consult || 0) + "건 (협의중 " + num(wfBySt.consulting || 0) + " · 합의완료 " + num(wfBySt.agreed || 0) + " · 의장 승인 요청 " + num(wfBySt.approval_requested || 0) + ") · 기록 " + num(wfByType.record || 0) + "건" : "")
+        + (wfItems ? " · 🏛️ 도도 광장 협의 " + num(wfConsults.length) + "건 (협의중 " + num(wfCst.consulting || 0) + " · 합의완료 " + num(wfCst.agreed || 0) + " · 의장 승인 요청 " + num(wfCst.approval_requested || 0) + ") · 기록 " + num(wfRecN) + "건" : "")
       : "—");
 
     set("ovfTrace", loaded ? num(stats.total != null ? stats.total : rows.length) + "건" : "—");
