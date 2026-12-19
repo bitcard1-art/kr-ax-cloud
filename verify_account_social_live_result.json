@@ -1,0 +1,224 @@
+{
+ "checks": [
+  {
+   "name": "auth/v1/settings 응답 수신",
+   "ok": true,
+   "detail": "['https://gpuqbakwiktozqaidzck.supabase.co/auth/v1/settings']"
+  },
+  {
+   "name": "1440: 버튼 3종 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 버튼 문구",
+   "ok": true,
+   "detail": "['Google로 계속하기', '카카오로 계속하기', '네이버로 계속하기']"
+  },
+  {
+   "name": "1440: data-ready = auth/v1/settings 실측",
+   "ok": true,
+   "detail": "{'google': '0', 'kakao': '0', 'naver': '0'} vs {'google': '0', 'kakao': '0', 'naver': '0'}"
+  },
+  {
+   "name": "1440: 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "1440: 버튼 폭 동일·세로 배치",
+   "ok": true,
+   "detail": "[[863, 666, 374, 42], [863, 716, 374, 42], [863, 766, 374, 42]]"
+  },
+  {
+   "name": "1440: Google 미연결 클릭 → 안내·이동 없음",
+   "ok": true,
+   "detail": "아직 연동 설정 중입니다. 이메일로 로그인하거나 잠시 후 다시 시도해 주세요."
+  },
+  {
+   "name": "1440: Kakao 미연결 클릭 → 안내·이동 없음",
+   "ok": true,
+   "detail": "아직 연동 설정 중입니다. 이메일로 로그인하거나 잠시 후 다시 시도해 주세요."
+  },
+  {
+   "name": "1440: Naver 미연결 클릭 → 안내·이동 없음",
+   "ok": true,
+   "detail": "아직 연동 설정 중입니다. 이메일로 로그인하거나 잠시 후 다시 시도해 주세요."
+  },
+  {
+   "name": "회원가입 탭: 소셜 영역 보임·안내 초기화",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "재설정 탭: 소셜 영역 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "언어 선택 5종(ko·en·ja·vi·zh)",
+   "ok": true,
+   "detail": "['ko', 'en', 'ja', 'vi', 'zh']"
+  },
+  {
+   "name": "lang en: 소셜 문구",
+   "ok": true,
+   "detail": "['Or continue with', 'Continue with Google', 'Continue with Kakao', 'Continue with Naver']"
+  },
+  {
+   "name": "lang en: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "lang ja: 소셜 문구",
+   "ok": true,
+   "detail": "['またはソーシャルログイン', 'Google で続ける', 'Kakao で続ける', 'Naver で続ける']"
+  },
+  {
+   "name": "lang ja: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "lang vi: 소셜 문구",
+   "ok": true,
+   "detail": "['Hoặc tiếp tục với', 'Tiếp tục với Google', 'Tiếp tục với Kakao', 'Tiếp tục với Naver']"
+  },
+  {
+   "name": "lang vi: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "lang zh: 소셜 문구",
+   "ok": true,
+   "detail": "['或使用快捷登录', '使用 Google 继续', '使用 Kakao 继续', '使用 Naver 继续']"
+  },
+  {
+   "name": "lang zh: 가로 넘침 없음",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "1440: 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440: 페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "auth/v1/settings 응답 수신",
+   "ok": true,
+   "detail": "['https://gpuqbakwiktozqaidzck.supabase.co/auth/v1/settings']"
+  },
+  {
+   "name": "390: 버튼 3종 보임",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "390: 라벨 한 줄",
+   "ok": true,
+   "detail": "[17, 17, 17]"
+  },
+  {
+   "name": "390: 버튼 뷰포트 안",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: Google 미연결 클릭 → 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: Kakao 미연결 클릭 → 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: Naver 미연결 클릭 → 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390 ja: 넘침 0·버튼 높이 유지",
+   "ok": true,
+   "detail": "0 [42, 42, 42]"
+  },
+  {
+   "name": "390 vi: 넘침 0·버튼 높이 유지",
+   "ok": true,
+   "detail": "0 [42, 42, 42]"
+  },
+  {
+   "name": "390 zh: 넘침 0·버튼 높이 유지",
+   "ok": true,
+   "detail": "0 [42, 42, 42]"
+  },
+  {
+   "name": "390 en: 넘침 0·버튼 높이 유지",
+   "ok": true,
+   "detail": "0 [42, 42, 42]"
+  },
+  {
+   "name": "390: 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390: 페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "콜백(#access_token, type 없음): afterAuth → /v1/auth/session",
+   "ok": true,
+   "detail": "{'auth': 'Bearer fake-access', 'body': '{\"refresh_token\":\"fake-refresh\",\"site\":\"kamf\"}'}"
+  },
+  {
+   "name": "콜백: ?redirect= 대상(kamf ?mode=owner)으로 이동",
+   "ok": true,
+   "detail": "https://kamf.aidodo.kr/?mode=owner"
+  },
+  {
+   "name": "취소 콜백: 로그인 화면 + 안내",
+   "ok": true,
+   "detail": "로그인을 취소했습니다. 필요하시면 다시 시도해 주세요."
+  },
+  {
+   "name": "취소 콜백: URL 정리(error 제거·site 유지)",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=kamf"
+  },
+  {
+   "name": "취소 콜백: 페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [
+  "/workspace/downloads/account-social-1440.png",
+  "/workspace/downloads/account-social-1440-note.png",
+  "/workspace/downloads/account-social-390.png",
+  "/workspace/downloads/account-social-390-note.png"
+ ],
+ "settings": {
+  "google": false,
+  "kakao": false,
+  "naver": false,
+  "email": true
+ }
+}

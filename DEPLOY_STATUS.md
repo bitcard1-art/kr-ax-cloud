@@ -1,3 +1,16 @@
+## 2026-12-19 (7) — 🔐 통합회원 간편 로그인 자리(Google · 카카오 · 네이버) — auth/v1/settings 연동
+
+- **커밋 `129a6cb`** — `account/index.html`: 로그인·회원가입 탭 아래 `또는 간편 로그인` 구분선 + **Google로 계속하기 · 카카오로 계속하기 · 네이버로 계속하기** 버튼 3종. 비밀번호 재설정 탭에서는 숨김.
+- **자동 작동** — 페이지 로드 때 `GET auth/v1/settings` 의 `external.google` · `external.kakao` 를 읽어 `data-ready` 로 반영. Google · Kakao 는 `supabase.auth.signInWithOAuth({ provider, options: { redirectTo } })`(supabase-js UMD 는 클릭 때만 로드, 실패 시 같은 `/auth/v1/authorize` 주소로 대체). `redirectTo` 는 현재 URL 의 `?site=` · `?redirect=`(·`next`·`return_to`) 를 보존한 `https://cloud.aidodo.kr/account/…`. Supabase 에서 제공자를 켜는 순간 코드 수정 없이 바로 작동한다.
+- **미연결 안내** — 아직 꺼진 제공자는 누르면 깨진 OAuth 화면 대신 버튼 아래 `아직 연동 설정 중입니다. 이메일로 로그인하거나 잠시 후 다시 시도해 주세요.` 안내(이동 없음).
+- **Naver 자리** — `data-provider="naver"`. 서버 `/v1/account/config` 의 `oauth.naver` 플래그(또는 `external.naver`)가 켜지면 `https://api.aidodo.kr/v1/account/oauth/naver/start?redirect_to=…&site=…` 로 보낸다.
+- **OAuth 복귀 콜백** — `#access_token=`(암시적 흐름, `type` 없음)도 세션으로 인식하도록 `parseRecovery` 보완, `?code=`(PKCE) 교환 유지. 콜백 처리 뒤 URL 에서 인증 파라미터만 지우고 `?site=`·`?redirect=` 는 남긴 채 기존 `afterAuth()`(SSO 쿠키 `.aidodo.kr` 발급 → 프로필·역할 동기화 → `redirect` 이동)로 이어진다. `nextTarget()` 이 `?redirect=` 도 같은 허용목록(`*.aidodo.kr`)으로 인정. 동의 취소(`#error=access_denied`)는 로그인 화면 + 안내.
+- **5개국어** — 언어 선택에 `ja · vi · zh` 추가(계정 페이지는 그동안 ko·en 만 있었다). 간편 로그인 문구·안내는 5개국어 번역, 나중 키는 사전에 없으면 en → ko 순서로 넘어간다(`t()`·부속 사전 fallback 보완).
+- **검증(라이브, Playwright)** — `verify_account_social_live.py` 41/41: 1440×900 · 390×844 버튼 3종·가로 넘침 0·콘솔 에러 0·페이지 에러 0, `data-ready` = `auth/v1/settings` 실측(google=false·kakao=false·naver=false·email=true), 미연결 3종 클릭 → 안내·이동 없음, 회원가입 탭 노출·재설정 탭 숨김, 5개국어 문구, (모의) 암시적 콜백 → `/v1/auth/session` → `?redirect=` 이동, 취소 콜백 안내.
+- **스크린샷**: `downloads/account-social-1440.png` · `downloads/account-social-390.png` · `downloads/account-social-1440-note.png` · `downloads/account-social-390-note.png` · `downloads/account-social-390-ja.png` · `-vi.png` · `-zh.png`
+
+---
+
 ## 2026-12-19 (6) — 계정: 사장님 권한 판별·역할 표기 통일 · KAMF MY 바로가기·권한 안내 · 상태/용어
 
 - **역할 표기 통일** — `roleInfo()`가 API 라벨보다 `사장님`(owner) / `손님`(customer) 과 범위 문구를 쓴다(전체 MY·역할 카드·역할 신청·사이드 서랍·계정 위젯 라벨도 `손님`·`손님 모드`, en: Guest).
