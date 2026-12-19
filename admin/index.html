@@ -694,6 +694,42 @@
   .ut-cchain{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#6b7a94;margin:0 0 10px}
   .ut-cchain span.i{background:#faf7ff;border:1px solid #ded2f5;border-radius:999px;padding:2px 9px;font-weight:700;color:#4b2f9e;white-space:nowrap}
 
+  /* ── ♻️ 도도 광장 → RSI 자기개선 루프 (어드민 #rsi · #trace) ── */
+  .rsi-item{border-top:1px solid var(--line-2);background:#fff;padding:13px 16px;min-width:0}
+  .rsi-item:first-child{border-top:0}
+  .rsi-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+  .rsi-b{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .rsi-b.awaiting_chair{background:#f1effb;color:#463a8c;border-color:#d9cbf5}
+  .rsi-b.applied{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-b.hold{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .rsi-b.rejected{background:var(--danger-soft);color:var(--danger);border-color:#f3c9c4}
+  .rsi-b.proposed{background:var(--accent-soft);color:#1e4ba8;border-color:#c7dbff}
+  .rsi-b.score{background:#f4f0fa;color:#5b3e86;border-color:#ded2f5}
+  .rsi-b.step{background:#eaf6f4;color:#0f5f58;border-color:#bfe6e0}
+  .rsi-b.chair{background:#f1effb;color:#463a8c;border-color:#d9cbf5}
+  .rsi-b.demo{background:#f1f4f9;color:#7a88a0;border-color:#e6ebf3}
+  .rsi-t{font-size:14px;font-weight:750;color:var(--ink);overflow-wrap:anywhere;line-height:1.45}
+  .rsi-s{font-size:12.4px;color:#33415c;line-height:1.55;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+  .rsi-crit{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .rsi-crit span{font-size:10.8px;font-weight:700;color:#5b3e86;background:#f1ecff;border-radius:999px;padding:2px 8px;overflow-wrap:anywhere}
+  .rsi-meta{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:11.6px;color:var(--muted);margin-top:7px}
+  .rsi-meta b{color:#33415c}
+  .rsi-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+  .rsi-act input{min-height:32px;padding:5px 8px;font-size:12px;border:1px solid #cfd8e6;border-radius:8px;min-width:0;flex:1 1 150px}
+  .rsi-flow{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#6b7a94;margin:0 0 10px}
+  .rsi-flow span.i{background:#eaf6f4;border:1px solid #bfe6e0;border-radius:999px;padding:2px 9px;font-weight:700;color:#0f5f58;white-space:nowrap}
+  .rsi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+  .rsi-strip .cell{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 10px;min-width:0}
+  .rsi-strip .cell .k{font-size:10.8px;font-weight:750;color:#7a88a0}
+  .rsi-strip .cell .v{font-size:19px;font-weight:800;color:var(--ink);line-height:1.2}
+  .rsi-strip .cell.hot .v{color:#8a3f08}
+  .rsi-strip .cell.ok .v{color:#0a6a48}
+  @media (max-width:719px){
+    .rsi-item{padding:12px 12px}
+    .rsi-act .btn{flex:1 1 auto}
+    .rsi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
   /* ── 🧭 AIDODO 5단계 전체 흐름 (overview) ─────────── */
   .ovf{margin-bottom:18px}
   .ovf-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 8px}
@@ -1458,6 +1494,7 @@
       <div class="side-grp">
         <p class="side-h">감사 · 생태계 <i>Audit &amp; Ecosystem</i></p>
         <button class="nav-btn" data-view="trace" type="button"><span>🧭 TRACE 통합 상황판</span><span class="count zero" id="navTrace">0</span></button>
+        <button class="nav-btn" data-view="rsi" type="button"><span>♻️ RSI 자기개선 (도도 광장)</span><span class="count zero" id="navRsi">0</span></button>
         <button class="nav-btn" data-view="geo" type="button"><span>TRACE · GEO 경영관리</span></button>
         <button class="nav-btn" data-view="eco" type="button"><span>플랫폼 생태계</span></button>
         <button class="nav-btn" data-view="role" type="button"><span>역할 전환 미리보기</span><span class="count zero">6+1</span></button>
@@ -2198,6 +2235,17 @@
           <div class="ut-list" id="wfList"><div class="ut-empty">불러오는 중…</div></div>
         </div>
 
+        <!-- ♻️ 도도 광장 → RSI 자기개선 연결 현황 (합리적 판단 → RSI 반영) -->
+        <div class="panel" id="wfRsiPanel">
+          <div class="panel-head">
+            <h3>♻️ 도도 광장 → RSI 자기개선 연결</h3>
+            <span class="tiny muted" id="wfRsiNote">—</span>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="#rsi" id="wfRsiGo">♻️ RSI 뷰 열기 ↗</a>
+          </div>
+          <div class="panel-body" id="wfRsiBody"><div class="ut-empty">불러오는 중…</div></div>
+        </div>
+
         <!-- TRACE × PAY — 건별 실행 기록과 정산 예정·수수료를 한 줄에서 대조 (앱리스 4단계) -->
         <div class="stats" id="tpStats">
           <div class="stat hot">
@@ -2253,6 +2301,56 @@
             </select>
           </div>
           <div class="panel-body tight" id="traceTable"></div>
+        </div>
+      </section>
+
+      <!-- ♻️ 도도 광장 → RSI 자기개선 루프 (#rsi) -->
+      <section id="view-rsi" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>♻️ RSI 자기개선 — 도도 광장 의견·판단 → 개선 후보 → 게이트 → 환류</h2>
+            <p>🏛️ 도도 광장의 협의 안건·의견 스레드·합의/이관 결과와 통합 TRACE의 <b>판단(Judgment)·피드백(Feedback)</b>에서 합리적 판단 기준으로 <b>RSI 개선 후보</b>를 뽑아 기존 <b>RSI 1~9단계</b> 루프로 잇습니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(A4·A5)</b>을 거치고, 저위험 개선은 자동으로 반영됩니다. 처리 결과(적용·보류·반려·효과 측정)는 도도 광장 안건과 통합 TRACE Result/Feedback으로 환류됩니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/#rsi" target="_blank" rel="noopener">♻️ 도도 오피스 RSI ↗</a>
+            <button class="btn btn-ghost btn-sm" id="rsiScanBtn" type="button">지금 스캔</button>
+            <button class="btn btn-ghost btn-sm" id="rsiRefreshBtn" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats" id="rsiStats">
+          <div class="stat blue"><div class="k">RSI 개선 후보</div><div class="v" id="rsiStatTotal">—</div><div class="s">합리적 판단으로 등록</div></div>
+          <div class="stat hot"><div class="k">의장 승인 대기</div><div class="v" id="rsiStatChair">—</div><div class="s">A4·A5 · 의장 PPR 승인선</div></div>
+          <div class="stat green"><div class="k">적용·반영</div><div class="v" id="rsiStatApplied">—</div><div class="s" id="rsiStatAppliedSub">저위험 자동 + 의장 승인</div></div>
+          <div class="stat"><div class="k">효과 측정 · 환류</div><div class="v" id="rsiStatMeasured">—</div><div class="s" id="rsiStatFeedback">환류 —</div></div>
+        </div>
+
+        <div class="panel" id="rsiPanel">
+          <div class="panel-head">
+            <h3>♻️ 도도 광장 협의 → 합리적 판단 → RSI 반영</h3>
+            <span class="tiny muted" id="rsiNote">—</span>
+            <div class="spacer"></div>
+            <a class="btn btn-ghost btn-sm" href="#trace" id="rsiGoTrace">🧭 TRACE 상황판 ↗</a>
+          </div>
+          <div class="panel-body">
+            <div class="rsi-flow" aria-hidden="true">
+              <span class="i">🏛️ 도도 광장 협의·의견·합의</span>→<span class="i">⚖️ 합리적 판단 기준</span>→<span class="i">♻️ RSI 개선 후보</span>→<span class="i">🛡️ 저위험 자동 / 의장 PPR 승인선(A4·A5)</span>→<span class="i">✅ 적용·반영</span>→<span class="i">📈 효과 측정</span>→<span class="i">🔄 도도 광장·통합 TRACE 환류</span>
+            </div>
+            <div class="ut-toolbar" id="rsiFilters">
+              <label class="ut-field ut-q"><span>키워드</span><input class="input" id="rsiQ" type="search" placeholder="후보 제목·근거·출처 검색" autocomplete="off" aria-label="RSI 후보 검색"></label>
+              <label class="ut-field"><span>상태</span><select id="rsiStatus" class="input" aria-label="RSI 상태 필터"><option value="">전체 상태</option></select></label>
+              <label class="ut-field"><span>RSI 단계</span><select id="rsiStep" class="input" aria-label="RSI 단계 필터"><option value="">전체 단계</option></select></label>
+              <label class="ut-check"><input type="checkbox" id="rsiShowTest"><span>테스트 건 표시</span></label>
+            </div>
+            <div class="tiny muted" id="rsiCountNote" style="margin:10px 0 0">—</div>
+          </div>
+          <div class="ut-list" id="rsiList"><div class="ut-empty">불러오는 중…</div></div>
+        </div>
+
+        <div class="panel" id="rsiMetaPanel">
+          <div class="panel-head"><h3>♻️ RSI 1~9단계 · 합리적 판단 기준 · 의장 고유 권한</h3><span class="tiny muted" id="rsiMetaNote">—</span></div>
+          <div class="panel-body" id="rsiMetaBody"><div class="ut-empty">불러오는 중…</div></div>
         </div>
       </section>
 
@@ -3128,6 +3226,10 @@
       data: null, meta: null, at: 0, loading: false, error: "", notReady: false, loadedOnce: false,
       filters: { q: "", type: "", division: "", kind: "", status: "", showTest: false },
       open: {},
+    },
+    rsi: {
+      meta: null, data: null, summary: null, at: 0, loading: false, error: "",
+      filters: { q: "", status: "", step: "", showTest: false },
     },
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
@@ -7180,6 +7282,158 @@
     el.innerHTML = items.length
       ? items.map(wfRowHtml).join("")
       : '<div class="ut-empty"><b>조건에 맞는 업무 처리 기록이 없습니다</b>필터를 넓혀 보세요.</div>';
+  }
+
+  // ── ♻️ 도도 광장 → RSI 자기개선 루프 (GET /v1/dodo/rsi/* · POST /v1/admin/rsi/*) ──
+  const RSI_STATUS_KO = { proposed: "개선 후보", awaiting_chair: "의장 승인 대기", applied: "적용·반영", hold: "보류", rejected: "반려" };
+  function rsiStepLabel(p) {
+    const st = p && p.step;
+    if (!st) return "공통";
+    return Number(st.step) > 0 ? "RSI " + st.step + "단계 · " + (st.name || st.code || "") : "공통 · " + (st.name || "운영·지침");
+  }
+  async function loadRsiMeta() {
+    try {
+      const m = await api("/v1/dodo/rsi/meta");
+      state.rsi.meta = m;
+      const st = $("#rsiStatus"), sp = $("#rsiStep");
+      if (st) st.innerHTML = '<option value="">전체 상태</option>' + (m.statuses || []).map((s) => '<option value="' + esc(s.code) + '">' + esc(s.label) + '</option>').join("");
+      if (sp) sp.innerHTML = '<option value="">전체 단계</option>' + (m.steps || []).map((s) => '<option value="' + esc(s.step) + '">' + esc(s.step === 0 ? "공통 · " + s.name : "RSI " + s.step + "단계 · " + s.name) + '</option>').join("");
+      const body = $("#rsiMetaBody");
+      if (body) {
+        body.innerHTML =
+          '<div class="ut-sec"><h4>합리적 판단 기준 (0~100 · 기준선 ' + esc(m.threshold) + '점 이상 + 2가지 이상 근거, 또는 명시적 상정)</h4><div class="ut-chiprow">' +
+          (m.criteria || []).map((c) => '<span class="ut-chip blue" title="' + esc(c.desc || "") + '">' + esc(c.label) + ' · ' + esc(c.weight) + '점</span>').join("") + '</div></div>' +
+          '<div class="ut-sec"><h4>RSI 1~9단계 (기존 학습 루프 직결)</h4><div class="ut-chiprow">' +
+          (m.steps || []).filter((s) => s.step > 0).map((s) => '<span class="ut-chip">' + esc(s.step + "단계 · " + s.name) + '</span>').join("") + '</div></div>' +
+          '<div class="ut-sec"><h4>🛡️ 의장 고유 권한 — 반드시 의장 PPR 승인선(awaiting_chair)</h4><div class="ut-chiprow">' +
+          (m.chair_rules || []).map((r) => '<span class="ut-chip warn">' + esc(r.label) + ' · ' + esc(r.level) + '</span>').join("") + '</div></div>';
+        const note = $("#rsiMetaNote");
+        if (note) note.textContent = "기준선 " + m.threshold + "점 · v" + (m.apiVersion || "");
+      }
+    } catch (err) {
+      const body = $("#rsiMetaBody");
+      if (body) body.innerHTML = '<div class="ut-empty">RSI 안내를 불러오지 못했습니다 — ' + esc(err.message) + '</div>';
+    }
+  }
+  async function loadRsi(force) {
+    const r = state.rsi;
+    if (r.loading) return;
+    if (!force && r.at && Date.now() - r.at < 15000) return;
+    r.loading = true;
+    try {
+      const f = r.filters || {};
+      const qs = new URLSearchParams({ limit: "200" });
+      if (f.q) qs.set("q", f.q);
+      if (f.status) qs.set("status", f.status);
+      if (f.step !== "" && f.step !== undefined && f.step !== null) qs.set("step", f.step);
+      if (f.showTest) qs.set("include_test", "1");
+      const [d, s] = await Promise.all([
+        api("/v1/dodo/rsi/proposals?" + qs.toString()),
+        api("/v1/dodo/rsi/summary" + (f.showTest ? "?include_test=1" : "")),
+      ]);
+      r.data = d || null;
+      r.summary = s || null;
+      r.error = "";
+      r.at = Date.now();
+    } catch (err) {
+      r.error = err.message || "RSI 후보를 불러오지 못했습니다";
+      r.at = Date.now();
+    } finally {
+      r.loading = false;
+    }
+    renderRsi();
+  }
+  function rsiCardHtml(p) {
+    const crit = (p.criteria || []).filter((c) => c.hit);
+    const src = p.source || {};
+    const badges = [
+      '<span class="rsi-b ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_KO[p.status] || p.status) + '</span>',
+      '<span class="rsi-b score">합리성 ' + esc(p.score) + '점</span>',
+      '<span class="rsi-b step">' + esc(rsiStepLabel(p)) + '</span>',
+    ];
+    if (p.authority && p.authority.requires_chair) badges.push('<span class="rsi-b chair">🛡️ 의장 승인선 ' + esc(p.authority.level) + ' · ' + esc((p.authority.matched || []).map((m) => m.label).join(", ")) + '</span>');
+    if (p.applied_mode === "auto" && p.status === "applied") badges.push('<span class="rsi-b applied">A2 자동 반영</span>');
+    if (src.kind) badges.push('<span class="rsi-b">' + esc((((state.rsi.meta || {}).source_kinds || []).find((k) => k.code === src.kind) || {}).label || src.kind) + '</span>');
+    if (src.consult_root_id) badges.push('<span class="rsi-b">🏛️ TRACE-' + esc(src.consult_root_id) + '</span>');
+    if (src.unified_trace_id) badges.push('<span class="rsi-b">통합 TRACE ' + esc(src.unified_trace_id) + '</span>');
+    if (p.is_test) badges.push('<span class="rsi-b demo">테스트</span>');
+    if (p.visibility === "demo") badges.push('<span class="rsi-b demo">데모</span>');
+    const act = [];
+    if (["awaiting_chair", "proposed", "hold"].includes(p.status)) {
+      act.push('<button class="btn btn-primary btn-sm" type="button" data-rsi-decide="approve" data-rsi-id="' + esc(p.id) + '">' + (p.status === "awaiting_chair" ? "🛡️ 의장 승인·반영" : "적용·반영") + '</button>');
+      if (p.status !== "hold") act.push('<button class="btn btn-ghost btn-sm" type="button" data-rsi-decide="hold" data-rsi-id="' + esc(p.id) + '">보류</button>');
+      act.push('<button class="btn btn-ghost btn-sm" type="button" data-rsi-decide="reject" data-rsi-id="' + esc(p.id) + '">반려</button>');
+    }
+    if (p.status === "applied") {
+      act.push('<input id="rsiM-' + esc(p.id) + '" data-rsi-metric="' + esc(p.id) + '" placeholder="측정 지표 (예: 1차 해결률)" maxlength="120" aria-label="측정 지표">');
+      act.push('<input id="rsiV-' + esc(p.id) + '" data-rsi-measured="' + esc(p.id) + '" placeholder="측정값 (예: 50% → 80%)" maxlength="200" aria-label="측정값">');
+      act.push('<button class="btn btn-primary btn-sm" type="button" data-rsi-measure="' + esc(p.id) + '">📈 효과 측정 기록</button>');
+    }
+    if (src.unified_trace_id) act.push('<button class="btn btn-ghost btn-sm" type="button" data-ut-jump="' + esc(src.unified_trace_id) + '">🧭 TRACE 보기</button>');
+    const fb = p.feedback || {};
+    const fbBits = [];
+    if (fb.consult_event_logged) fbBits.push("🏛️ 도도 광장 안건 반영" + (fb.trace_log_id ? " (TRACE-" + fb.trace_log_id + ")" : ""));
+    if (fb.unified_recorded) fbBits.push("🧭 통합 TRACE Result/Feedback 기록");
+    if (!fbBits.length) fbBits.push("환류 대기");
+    const effect = p.effect || {};
+    const effTxt = effect.status === "measured" ? "📈 " + (effect.metric || "") + ": " + (effect.measured || "") : effect.expected ? "기대: " + effect.expected : "";
+    const timeline = (p.timeline || []).slice(-4).map((t) => fmtTime(t.at) + " · " + (t.text || t.type || "")).join("  /  ");
+    return '<div class="rsi-item" data-rsi-item="' + esc(p.id) + '">' +
+      '<div class="rsi-badges">' + badges.join("") + '</div>' +
+      '<div class="rsi-t">' + esc(p.title || "(제목 없음)") + '</div>' +
+      (p.summary ? '<div class="rsi-s">' + esc(p.summary) + '</div>' : "") +
+      (crit.length ? '<div class="rsi-crit">' + crit.map((c) => '<span>' + esc(c.label) + (c.note ? " · " + esc(c.note) : "") + '</span>').join("") + '</div>' : "") +
+      (p.authority && p.authority.reasons && p.authority.reasons.length ? '<div class="rsi-meta"><span><b>게이트</b> ' + esc(p.authority.level + " · " + p.authority.decision + " — " + p.authority.reasons.join(" / ")) + '</span></div>' : "") +
+      '<div class="rsi-meta">' + (src.division_name ? '<span><b>' + esc(src.division_name) + '</b>' + (src.employee_name ? " · " + esc(src.employee_name) : "") + '</span>' : "") + (src.origin_title ? '<span>출처: ' + esc(src.origin_title) + '</span>' : "") + '<span>' + esc(fmtTime(p.created_at)) + '</span>' + (p.status_note ? '<span>' + esc(p.status_note) + '</span>' : "") + '</div>' +
+      '<div class="rsi-meta"><span><b>환류</b> ' + esc(fbBits.join(" · ")) + '</span>' + (effTxt ? '<span>' + esc(effTxt) + '</span>' : "") + '</div>' +
+      (timeline ? '<div class="rsi-meta"><span>이력: ' + esc(timeline) + '</span></div>' : "") +
+      (act.length ? '<div class="rsi-act">' + act.join("") + '</div>' : "") +
+      '</div>';
+  }
+  function renderRsi() {
+    const r = state.rsi;
+    const s = r.summary || {};
+    const bs = s.by_status || {};
+    const sett = (sel, v) => { const el = $(sel); if (el) el.textContent = String(v ?? 0); };
+    sett("#rsiStatTotal", s.total ?? 0);
+    sett("#rsiStatChair", s.awaiting_chair ?? 0);
+    sett("#rsiStatApplied", s.applied ?? 0);
+    sett("#rsiStatMeasured", s.measured ?? 0);
+    if ($("#rsiStatAppliedSub")) $("#rsiStatAppliedSub").textContent = "자동 반영 " + (s.auto_applied ?? 0) + " · 의장 승인 " + Math.max(0, (s.applied ?? 0) - (s.auto_applied ?? 0));
+    if ($("#rsiStatFeedback")) $("#rsiStatFeedback").textContent = "환류 " + (s.closed_loop ?? 0) + "건 · 후보 " + (bs.proposed ?? 0) + " · 보류 " + (bs.hold ?? 0) + " · 반려 " + (bs.rejected ?? 0);
+    const nav = $("#navRsi");
+    if (nav) { nav.textContent = String((s.awaiting_chair ?? 0) || (s.total ?? 0)); nav.classList.toggle("zero", !(s.total ?? 0)); }
+    const note = $("#rsiNote");
+    if (note) note.textContent = "GET /v1/dodo/rsi/proposals · 합리적 판단 자동 추출 + 명시적 상정 · 기준선 " + (s.threshold ?? (r.meta && r.meta.threshold) ?? "—") + "점";
+    const cnt = $("#rsiCountNote");
+    if (cnt) cnt.innerHTML = "전체 <b>" + num(r.data ? r.data.total : (s.total ?? 0)) + "건</b>" + (r.at ? " · 갱신 " + esc(fmtTime(new Date(r.at).toISOString())) : "") + " · 🔎 합리적 판단 기준 + 🛡️ 의장 고유 권한은 승인 대기로";
+    const el = $("#rsiList");
+    if (el) {
+      if (r.error && !r.data) el.innerHTML = '<div class="ut-empty"><b>RSI 후보를 불러오지 못했습니다</b>' + esc(r.error) + '</div>';
+      else if (!r.data) el.innerHTML = '<div class="ut-empty">불러오는 중…</div>';
+      else if (!(r.data.items || []).length) el.innerHTML = '<div class="ut-empty"><b>아직 도도 광장에서 추출된 RSI 개선 후보가 없습니다</b>도도 광장 협의 안건에 의견이 모이거나 합의·이관되면 합리적 판단 기준으로 자동 추출되고, 협의 안건 상세의 「♻️ RSI 개선 상정」으로 직접 올릴 수도 있습니다.</div>';
+      else el.innerHTML = r.data.items.map(rsiCardHtml).join("");
+    }
+    // #trace 뷰 요약 스트립 — 도도 광장 협의 → 합리적 판단 → RSI 반영
+    const body = $("#wfRsiBody");
+    if (body) {
+      if (r.error && !r.data) body.innerHTML = '<div class="ut-empty">RSI 연결 현황을 불러오지 못했습니다 — ' + esc(r.error) + '</div>';
+      else {
+        const strip = '<div class="rsi-strip">' +
+          '<div class="cell"><div class="k">RSI 개선 후보</div><div class="v">' + num(s.total ?? 0) + '</div></div>' +
+          '<div class="cell hot"><div class="k">의장 승인 대기</div><div class="v">' + num(s.awaiting_chair ?? 0) + '</div></div>' +
+          '<div class="cell ok"><div class="k">적용·반영</div><div class="v">' + num(s.applied ?? 0) + '</div></div>' +
+          '<div class="cell"><div class="k">효과 측정 / 환류</div><div class="v">' + num(s.measured ?? 0) + ' / ' + num(s.closed_loop ?? 0) + '</div></div>' +
+          '</div>';
+        const recent = ((r.data && r.data.items) || []).slice(0, 4);
+        const list = recent.length
+          ? recent.map((p) => '<div class="ut-ap-item" style="cursor:pointer" data-rsi-jump="' + esc(p.id) + '"><div class="ut-top"><span class="rsi-b ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_KO[p.status] || p.status) + '</span><span class="rsi-b score">합리성 ' + esc(p.score) + '점</span><span class="rsi-b step">' + esc(rsiStepLabel(p)) + '</span><span class="ut-id">' + esc(p.id) + '</span></div><div class="t">' + esc(p.title || "") + '</div><div class="s">' + esc([p.source && p.source.consult_root_id ? "🏛️ TRACE-" + p.source.consult_root_id : "", p.source && p.source.unified_trace_id ? "통합 TRACE " + p.source.unified_trace_id : "", (p.criteria || []).filter((c) => c.hit).map((c) => c.label).join(" · ")].filter(Boolean).join(" · ")) + '</div></div>').join("")
+          : '<div class="ut-empty" style="padding:16px 8px">도도 광장 협의에서 추출된 RSI 개선 후보가 아직 없습니다.</div>';
+        body.innerHTML = strip + list;
+        const note2 = $("#wfRsiNote");
+        if (note2) note2.textContent = "후보 " + num(s.total ?? 0) + " · 의장 승인 대기 " + num(s.awaiting_chair ?? 0) + " · 환류 " + num(s.closed_loop ?? 0) + "건";
+      }
+    }
   }
 
   // ── 🧭 AIDODO 5단계 전체 흐름 (overview) ──────────────────────────
@@ -11676,14 +11930,15 @@
       const ab = anchor.getBoundingClientRect();
       side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
-    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "trace", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
     const langWrap = $("#adminLangWrap");
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs" && v !== "overview";
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); loadUnifiedTrace().catch(() => {}); loadDodoQueue().catch(() => {}); loadWorklog().catch(() => {}); }
+    if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); loadUnifiedTrace().catch(() => {}); loadDodoQueue().catch(() => {}); loadWorklog().catch(() => {}); loadRsiMeta().catch(() => {}); loadRsi(true).catch(() => {}); }
+    if (v === "rsi") { loadRsiMeta().catch(() => {}); loadRsi(true).catch(handleErr); }
     if (v === "boardroom") loadBoardroom().catch(handleErr);
     if (v === "geo") loadGeo().catch(handleErr);
     if (v === "cs") loadCs().catch(handleErr);
@@ -11704,7 +11959,7 @@
   //   "실시간 돌아가는 상황이 어드민에서 파악할 수 있게" — 열린 탭을 20초마다 조용히 다시 읽고,
   //   입력 중(포커스가 input/select에 있거나 모달이 열려 있거나 탭이 숨겨졌을 때)는 건드리지 않는다.
   const AUTO_POLL_MS = 20000;
-  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "trace"];
+  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "trace", "rsi"];
   function liveClockText(d) {
     try { return (d || new Date()).toLocaleTimeString("ko-KR", { hour12: false }); } catch (e) { return "—"; }
   }
@@ -11820,7 +12075,8 @@
       else if (v === "mining") await loadMining();
       else if (v === "outreach") await loadOutreach();
       else if (v === "sales") { await loadSaleAx({ skipDetail: true }); await loadSales(); }
-      else if (v === "trace") { await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true); }
+      else if (v === "trace") { await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true); await loadRsi(true); }
+      else if (v === "rsi") { await loadRsi(true); }
     } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
     state.live.lastAt = new Date();
     renderLiveBar();
@@ -12083,7 +12339,7 @@
         if (tr && tr.dataset.trace) openTrace(tr.dataset.trace);
       });
     });
-    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); await loadTraceCompare(); await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true).catch(() => {}); toast("새로고침했습니다.", "ok"); });
+    $("#traceRefresh").addEventListener("click", async () => { await loadOverview(); await loadTrace(); await loadTracePay(); await loadTraceCompare(); await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true).catch(() => {}); await loadRsi(true).catch(() => {}); toast("새로고침했습니다.", "ok"); });
     // 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 — 필터·펼치기·승인선
     (function bindUtBoard() {
       const qEl = $("#utQ");
@@ -12161,6 +12417,62 @@
       }
       const wfR = $("#wfRefresh");
       if (wfR) wfR.addEventListener("click", () => loadWorklog(true).then(() => toast("도도 광장 기록을 다시 읽었습니다.", "ok")).catch(() => {}));
+      // ♻️ 도도 광장 → RSI 자기개선 루프
+      const rsiQ = $("#rsiQ");
+      if (rsiQ) {
+        let rt = null;
+        rsiQ.addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(() => { state.rsi.filters.q = rsiQ.value.trim(); loadRsi(true).catch(() => {}); }, 300); });
+        rsiQ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(rt); state.rsi.filters.q = rsiQ.value.trim(); loadRsi(true).catch(() => {}); } });
+      }
+      const rsiSt = $("#rsiStatus");
+      if (rsiSt) rsiSt.addEventListener("change", () => { state.rsi.filters.status = rsiSt.value || ""; loadRsi(true).catch(() => {}); });
+      const rsiSp = $("#rsiStep");
+      if (rsiSp) rsiSp.addEventListener("change", () => { state.rsi.filters.step = rsiSp.value === "" ? "" : rsiSp.value; loadRsi(true).catch(() => {}); });
+      const rsiT = $("#rsiShowTest");
+      if (rsiT) rsiT.addEventListener("change", () => { state.rsi.filters.showTest = rsiT.checked; loadRsi(true).catch(() => {}); });
+      if ($("#rsiRefreshBtn")) $("#rsiRefreshBtn").addEventListener("click", () => loadRsiMeta().then(() => loadRsi(true)).then(() => toast("RSI 후보를 다시 읽었습니다.", "ok")).catch(handleErr));
+      if ($("#rsiScanBtn")) $("#rsiScanBtn").addEventListener("click", async () => {
+        const btn = $("#rsiScanBtn");
+        btn.disabled = true; btn.textContent = "스캔 중…";
+        try {
+          const res = await api("/v1/admin/rsi/scan", { method: "POST", body: { consult_limit: 60, trace_limit: 80 } });
+          toast("도도 광장·통합 TRACE 스캔 — 새 후보 " + (res.created_total ?? 0) + "건", "ok");
+          await Promise.all([loadRsi(true), loadWorklog(true)]);
+        } catch (err) { handleErr(err); } finally { btn.disabled = false; btn.textContent = "지금 스캔"; }
+      });
+      if ($("#rsiList")) $("#rsiList").addEventListener("click", async (e) => {
+        const j = e.target.closest("[data-ut-jump]");
+        if (j && j.dataset.utJump) { utJumpTo(j.dataset.utJump); return; }
+        const dec = e.target.closest("[data-rsi-decide]");
+        if (dec) {
+          dec.disabled = true;
+          try {
+            const res = await api("/v1/admin/rsi/proposals/" + encodeURIComponent(dec.dataset.rsiId) + "/decide", { method: "POST", body: { decision: dec.dataset.rsiDecide } });
+            toast("RSI 후보 → " + ((res.item && res.item.status_label) || dec.dataset.rsiDecide), "ok");
+            await Promise.all([loadRsi(true), loadWorklog(true)]);
+          } catch (err) { handleErr(err); } finally { dec.disabled = false; }
+          return;
+        }
+        const ms = e.target.closest("[data-rsi-measure]");
+        if (ms) {
+          const id = ms.dataset.rsiMeasure;
+          const card = ms.closest("[data-rsi-item]");
+          const metric = (card && card.querySelector('[data-rsi-metric="' + id + '"]') || {}).value || "";
+          const measured = (card && card.querySelector('[data-rsi-measured="' + id + '"]') || {}).value || "";
+          if (!metric.trim() || !measured.trim()) { toast("측정 지표와 측정값을 적어 주세요.", "err"); return; }
+          ms.disabled = true;
+          try {
+            await api("/v1/admin/rsi/proposals/" + encodeURIComponent(id) + "/measure", { method: "POST", body: { metric: metric.trim(), measured: measured.trim() } });
+            toast("효과 측정을 기록했습니다.", "ok");
+            await Promise.all([loadRsi(true), loadWorklog(true)]);
+          } catch (err) { handleErr(err); } finally { ms.disabled = false; }
+          return;
+        }
+      });
+      if ($("#wfRsiBody")) $("#wfRsiBody").addEventListener("click", (e) => {
+        const item = e.target.closest("[data-rsi-jump]");
+        if (item) location.hash = "#rsi";
+      });
       // overview 5단계 → trace 필터 점프
       const gc = $("#ovfGoCollab");
       if (gc) gc.addEventListener("click", () => utOpenFilter({ area: "collaboration" }));
