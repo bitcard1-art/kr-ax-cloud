@@ -1,0 +1,322 @@
+{
+ "checks": [
+  {
+   "name": "A1 B2B MY 표시 · AX/KAMF/Trade MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A2 dash-head 숨김 · admin 밴드 없음",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A3 탭 3개(통합·공급·바이어)",
+   "ok": true,
+   "detail": "①\n통합 현황\n②\n공급 (판매·견적·수주)\n③\n바이어 (구매·RFQ·발주)"
+  },
+  {
+   "name": "A4 요약 4카드",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A5 통합 현황 — 공급·바이어 두 카드 동시 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A6 공급 카드: 내 단가표·맞는 RFQ 수치",
+   "ok": true,
+   "detail": "①\n통합 현황\n공급과 바이어를 한 메뉴에서\n공급 · 판매\n\n내 단가표(SKU·MOQ·내부 하한가) · 내 업종 바이어 RFQ · 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\n응답 검토\n1\n1차 검토 중\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 202"
+  },
+  {
+   "name": "A7 바이어 카드: 내 구매 RFQ 수치",
+   "ok": true,
+   "detail": "내 공급 견적\n1\n등록 단가표 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n내 구매 RFQ\n2\n내가 접수한 견적 요청\n진행(공급/바이어)\n2 / 2\n새·검토 RFQ / 내 RFQ"
+  },
+  {
+   "name": "A8 통합 현황에 공급 RFQ·바이어 RFQ 모두 노출",
+   "ok": true,
+   "detail": "①\n통합 현황\n공급과 바이어를 한 메뉴에서\n공급 · 판매\n\n내 단가표(SKU·MOQ·내부 하한가) · 내 업종 바이어 RFQ · 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\n응답 검토\n1\n1차 검토 중\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 2026-12-17 17:02\n접수\nK-Beauty & Cosmetics · ID\n수**** · 2000 개 · 2026-12-16 16:00\n검토 중\n공급 화면 보기 →\nb2b 데스크"
+  },
+  {
+   "name": "A9 b2b.aidodo.kr 데스크 바로가기",
+   "ok": true,
+   "detail": "https://b2b.aidodo.kr/my/?lang=ko"
+  },
+  {
+   "name": "A10 1440 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "B1 공급 탭 — 내 단가표(하한가 포함)",
+   "ok": true,
+   "detail": "②\n공급 (판매·견적·수주)\nb2b 데스크에서 관리 →\n내 단가표 (내부 하한가 포함)\n공급사 전용\nDEMO\n\n하한가·목표마진은 공급사에게만 표시됩니다\n\nQA-COS-001\nDEMO\n수분 크림 50ml Moisture Barrier Cream 50ml\nMOQ 3,000\n공개 단가(FOB) 3,000 → $2.40 · 10,000 → $1.95 · 30,00"
+  },
+  {
+   "name": "B2 공급사 전용 배지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B3 바이어 RFQ 매칭 목록(연락처 비공개)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B4 공급 경계 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B5 탭 전환 후 URL 해시",
+   "ok": true,
+   "detail": "http://127.0.0.1:8131/account/?site=b2b&stay=1#bm-supply"
+  },
+  {
+   "name": "B6 1440 공급 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "C1 바이어 탭 — 내 견적 요청 2건 + 진행 단계",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C2 공개 단가 밴드 — 하한가 없음 배지",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C3 공급사 하한가(1.58) 미노출",
+   "ok": true,
+   "detail": "③\n바이어 (구매·RFQ·발주)\nb2b 데스크에서 관리 →\n내 견적 요청 (구매 RFQ)\n2건\n\n내가 접수한 요청만 보입니다\n\n견적 회신\n베트남\nK-Beauty & Cosmetics\n1000 개 · 세럼 견적 요청합니다.\n접수 2026-12-18 09:00\n1\n접수\n2\n검토\n3\n견적\n4\n성사\n접수\n인도네시아\nK-Beauty & Cosmetics\n500 개 · 선크림 샘플 문의\n접수 2026-12-15 09:00\n1\n접수\n2\n검토\n3\n견적\n4\n성사\n공개 단가 밴드\n하한가 없음\n\nMOQ 와 구간 최저가만 — 공급사 하한가·마진은 표시되"
+  },
+  {
+   "name": "C4 바이어 경계 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C5 샘플·선적 섹션",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "C6 1440 바이어 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "C7 요약 카드 클릭 → 공급 탭 전환",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D 390 overview 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "D 390 overview 배지/필 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D 390 supply 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "D 390 supply 배지/필 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D 390 buy 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "D 390 buy 배지/필 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "D 390 통합 현황 2열→1열",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "E1 EN 제목·탭",
+   "ok": true,
+   "detail": "①\nOverview\n②\nSupply (sell · quote · order)\n③\nBuyer (buy · RFQ · order) || AIDODO B2B · combined company centre (MY)\nMy B2B company MY — supply (sell) + buyer (buy)\n\nCombined MY for a company signed in to b2b.aidodo.kr. See and handle "
+  },
+  {
+   "name": "E2 EN 공급·바이어 라벨",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F1 buyer 역할 없음 → 추가 버튼(해외 바이어)",
+   "ok": true,
+   "detail": "①\n통합 현황\n공급과 바이어를 한 메뉴에서\n공급 · 판매\n\n내 단가표(SKU·MOQ·내부 하한가) · 내 업종 바이어 RFQ · 견적 제출·수주 상태\n\n내 단가표\n1\n등록된 SKU\n맞는 바이어 RFQ\n2\n내 업종 기준\n새 RFQ\n1\n아직 응답 전\n응답 검토\n1\n1차 검토 중\nK-Beauty & Cosmetics · VN\n바**** · 5000 개 · 2026-12-17 17:02\n접수\nK-Beauty & Cosmetics · ID\n수**** · 2000 개 · 2026-12-16 16:00\n검토 중\n공급 화면 보기 →\nb2b 데스크"
+  },
+  {
+   "name": "F2 supply 쪽은 정상 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "F3 역할 추가 후 양쪽 카드 표시",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "name": "G1 BPO MY 표시 · 다른 MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G2 탭 3개",
+   "ok": true,
+   "detail": "①\n위탁 업무 현황\n②\n계약 트랙 (A · B)\n③\n정산·계약 상태"
+  },
+  {
+   "name": "G3 요약 4카드",
+   "ok": true,
+   "detail": "BPO 요청·문의\n2\n내 이메일로 접수된 내역\n진행 중\n1\n접수·검토·견적\n성사·완료\n1\n계약 전환\nBPO 인보이스\n1\n발행 건수"
+  },
+  {
+   "name": "G4 위탁 업무 현황 — BPO 요청 2건",
+   "ok": true,
+   "detail": "①\n위탁 업무 현황\nbpo.aidodo.kr에서 위탁 상담 접수 →\n접수된 BPO 요청·문의\n2건\n\n내 계정 이메일로 접수된 BPO 문의만 표시됩니다. 상태는 BPO 데스크의 접수 원장 값입니다.\n\nCS · 고객응대 위탁\n2026-12-15 10:00 · QA 제조 · KR · 1 · bpo.aidodo.kr\n검토 중\n해외영업 · 바이어 발굴\n2026-12"
+  },
+  {
+   "name": "G5 상태 배지(검토 중·성사)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G6 bpo.aidodo.kr · 고객사 포털 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G7 1440 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "G8 트랙 A 월정액 안내",
+   "ok": true,
+   "detail": "②\n계약 트랙 (A · B)\n\n해외 영업·바이어 발굴은 제조사 사정에 따라 계약 구조를 달리합니다. 아래 금액은 제안 범위이며 최종 조건은 계약서로 확정합니다.\n\n트랙 A\n표준 월정액 BPO\n월 운영비 150만~300만 원 + 세팅비 200만~500만 원(1회) + 성사 수수료 FOB 5~7%\n발굴·발송·응대가 매달 돌아가는 월정액 구조 — 성사와 무관하게"
+  },
+  {
+   "name": "G9 트랙 B 순마진 50:50 안내",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G10 1440 트랙 탭 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "G11 정산 계좌 등록됨 표시",
+   "ok": true,
+   "detail": "③\n정산·계약 상태\n고객사 포털 →\n정산 계좌\n등록됨\n정산 계좌 등록 →\nBPO 인보이스\n건수\n1\n1건\n합계\n₩990,000\n인보이스는 발행·정산이 끝난 청구만 표시됩니다.\n정산·계약 상태\n계약 상태\n접수 2건 · 진행 중 1건 · 성사 1건\n\nBPO 계약·정산 명세·승인 대기함은 고객사 포털(cloud.aidodo.kr/portal/)과 pay.aidod"
+  },
+  {
+   "name": "G12 BPO 인보이스 1건 · 금액",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "G13 계약 상태 안내 · 포털 링크",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "H 390 work 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 work 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H 390 tracks 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 tracks 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H 390 settle 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "H 390 settle 배지 카드 경계 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "H4 EN 제목·탭",
+   "ok": true,
+   "detail": "①\nOutsourced work\n②\nContract tracks (A · B)\n③\nSettlement & contract || AIDODO AI BPO · client centre (MY)\nMy BPO outsourcing centre\n\nBPO requests and their status, contract tracks (Track A monthly retainer · Track B 50:50 net margi"
+  },
+  {
+   "name": "I1 site=cloud → B2B/BPO MY 숨김 · AX MY 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "I2 site=trade → Trade MY 표시 · B2B/BPO MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "I3 site=kamf → KAMF MY 표시 · B2B/BPO MY 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "I4 admin + site=b2b → 관리자 미리보기 표시",
+   "ok": true,
+   "detail": "관리자 미리보기"
+  },
+  {
+   "name": "I5 admin 밴드 숨김 · dash-head 숨김",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "J b2b 비로그인 → B2B 통합 MY 로그인 안내",
+   "ok": true,
+   "detail": "B\nB2B 통합 MY로 이동하려면 통합 계정으로 로그인하세요.\nb2b.aidodo.kr 에 로그인한 기업의 통합 화면(공급 판매 + 바이어 구매)입니다. 로그인하면 내 B2B MY가 바로 열립니다."
+  },
+  {
+   "name": "J bpo 비로그인 → BPO MY 로그인 안내",
+   "ok": true,
+   "detail": "V\nBPO MY로 이동하려면 통합 계정으로 로그인하세요.\nAI BPO 고객사 전용 화면(위탁 업무 현황·계약 트랙·정산 상태)입니다. 로그인하면 BPO MY가 바로 열립니다."
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [],
+ "expected_console": [
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+ ],
+ "ok": true
+}

@@ -47,9 +47,9 @@
   var ACCOUNT_TAB = function (tab) { return ACCOUNT_URL + "?tab=" + tab; };
   var SITES = {
     aidodo: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
-    b2b: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    b2b: { space: { href: "https://cloud.aidodo.kr/account/?site=b2b&stay=1", key: "spaceB2b" } },
     cloud: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
-    bpo: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
+    bpo: { space: { href: "https://cloud.aidodo.kr/account/?site=bpo&stay=1", key: "spaceBpo" } },
     pay: { space: { href: ACCOUNT_TAB("invoices"), key: "spaceInvoice" } },
     kamf: { space: { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" } },
     pro: { space: { href: ACCOUNT_TAB("inquiries"), key: "spaceInq" } },
@@ -57,6 +57,9 @@
   };
   // 사이트별 추가 바로가기(역할에 맞는 화면) — pay 는 인보이스·정산 계좌를 바로 연다.
   var SITE_EXTRAS = {
+    b2b: [
+      { href: "https://b2b.aidodo.kr/my/", key: "b2bDesk" }
+    ],
     cloud: [
       { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" }
     ],
@@ -69,14 +72,24 @@
   // 6역할 + 관리자 — roles.js(src/roles.js)와 같은 정의. 관리자는 전부 테스트한다.
   var ROLES = ["supplier", "buyer", "owner", "customer", "expert", "client"];
   var ROLE_HOME = {
-    supplier: "https://b2b.aidodo.kr/supplier/",
-    buyer: "https://b2b.aidodo.kr/buyer/",
+    supplier: "https://b2b.aidodo.kr/my/?section=supply",
+    buyer: "https://b2b.aidodo.kr/my/?section=buy",
     client: "https://cloud.aidodo.kr/portal/",
     owner: "https://kamf.aidodo.kr/?mode=owner",
     expert: "https://pro.aidodo.kr/",
     customer: "https://cloud.aidodo.kr/account/",
     admin: "https://cloud.aidodo.kr/admin/"
   };
+
+  // 서비스별 전용 MY — 공급/바이어를 쪼개지 않고 한 줄(통합 MY)로 모은다.
+  var SERVICE_MY = [
+    { href: "https://cloud.aidodo.kr/account/?site=b2b&stay=1", key: "spaceB2b" },
+    { href: "https://cloud.aidodo.kr/account/?site=bpo&stay=1", key: "spaceBpo" },
+    { href: "https://cloud.aidodo.kr/account/?site=trade&stay=1", key: "spaceTrade" },
+    { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" },
+    { href: "https://cloud.aidodo.kr/portal/", key: "portal" },
+    { href: "https://cloud.aidodo.kr/admin/", key: "admin", adminOnly: true }
+  ];
 
   /* ---------- 문구 (5개국어) ---------- */
   var L = {
@@ -88,7 +101,9 @@
       settings: "계정 설정", admin: "관리자 콘솔", portal: "고객사 포털", roleTest: "역할 전환 테스트",
       modeOwner: "사장님 모드", modeGuest: "고객 모드", logout: "로그아웃",
       owner: "사장님", customer: "고객", expert: "전문가", client: "의뢰인", adminRole: "관리자",
-      supplier: "B2B 공급사", buyer: "해외 바이어", myRoles: "내 역할", roleOpen: "전용 화면 열기",
+      supplier: "B2B 공급(판매)", buyer: "B2B 바이어(구매)", myRoles: "내 역할", roleOpen: "전용 화면 열기",
+      serviceMy: "서비스 MY", spaceB2b: "B2B 통합 MY (공급+바이어)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+      roleOpenSupply: "B2B 통합 MY · 공급 ↗", roleOpenBuy: "B2B 통합 MY · 바이어 ↗", b2bDesk: "b2b 데스크 · 공급+바이어 ↗",
       loading: "확인 중"
     },
     en: {
@@ -99,7 +114,9 @@
       settings: "Account settings", admin: "Admin console", portal: "Customer portal", roleTest: "Role test",
       modeOwner: "Owner mode", modeGuest: "Customer mode", logout: "Sign out",
       owner: "Owner", customer: "Customer", expert: "Expert", client: "Client", adminRole: "Admin",
-      supplier: "B2B supplier", buyer: "Overseas buyer", myRoles: "My roles", roleOpen: "Open role screen",
+      supplier: "B2B supplier (sell)", buyer: "B2B buyer (buy)", myRoles: "My roles", roleOpen: "Open role screen",
+      serviceMy: "Service MY", spaceB2b: "B2B combined MY (supply + buy)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+      roleOpenSupply: "B2B combined MY · supply ↗", roleOpenBuy: "B2B combined MY · buyer ↗", b2bDesk: "b2b desk · supply + buy ↗",
       loading: "Checking"
     },
     vi: {
@@ -110,7 +127,9 @@
       settings: "Cài đặt tài khoản", admin: "Bảng quản trị", portal: "Cổng khách hàng", roleTest: "Kiểm thử vai trò",
       modeOwner: "Chế độ chủ quán", modeGuest: "Chế độ khách", logout: "Đăng xuất",
       owner: "Chủ quán", customer: "Khách", expert: "Chuyên gia", client: "Khách thuê", adminRole: "Quản trị",
-      supplier: "Nhà cung cấp B2B", buyer: "Người mua nước ngoài", myRoles: "Vai trò của tôi", roleOpen: "Mở màn hình vai trò",
+      supplier: "Nhà cung cấp B2B (bán)", buyer: "Người mua B2B (mua)", myRoles: "Vai trò của tôi", roleOpen: "Mở màn hình vai trò",
+      serviceMy: "MY dịch vụ", spaceB2b: "MY B2B hợp nhất (cung + mua)", spaceBpo: "MY BPO", spaceTrade: "MY Trade",
+      roleOpenSupply: "MY B2B hợp nhất · cung ↗", roleOpenBuy: "MY B2B hợp nhất · mua ↗", b2bDesk: "bàn B2B · cung + mua ↗",
       loading: "Đang kiểm tra"
     },
     ja: {
@@ -121,7 +140,9 @@
       settings: "アカウント設定", admin: "管理コンソール", portal: "顧客ポータル", roleTest: "ロール切替テスト",
       modeOwner: "オーナーモード", modeGuest: "お客様モード", logout: "ログアウト",
       owner: "オーナー", customer: "お客様", expert: "専門家", client: "依頼者", adminRole: "管理者",
-      supplier: "B2B サプライヤー", buyer: "海外バイヤー", myRoles: "マイロール", roleOpen: "専用画面を開く",
+      supplier: "B2B サプライヤー（販売）", buyer: "B2B バイヤー（購入）", myRoles: "マイロール", roleOpen: "専用画面を開く",
+      serviceMy: "サービス MY", spaceB2b: "B2B 統合 MY（供給＋購入）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+      roleOpenSupply: "B2B 統合 MY · 供給 ↗", roleOpenBuy: "B2B 統合 MY · バイヤー ↗", b2bDesk: "b2b デスク · 供給＋購入 ↗",
       loading: "確認中"
     },
     zh: {
@@ -132,7 +153,9 @@
       settings: "帳戶設定", admin: "管理主控台", portal: "客戶入口網站", roleTest: "角色切換測試",
       modeOwner: "老闆模式", modeGuest: "顧客模式", logout: "登出",
       owner: "老闆", customer: "顧客", expert: "專家", client: "委託人", adminRole: "管理員",
-      supplier: "B2B 供應商", buyer: "海外買家", myRoles: "我的角色", roleOpen: "開啟專屬畫面",
+      supplier: "B2B 供應商（銷售）", buyer: "B2B 買家（採購）", myRoles: "我的角色", roleOpen: "開啟專屬畫面",
+      serviceMy: "服務 MY", spaceB2b: "B2B 統合 MY（供應＋採購）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+      roleOpenSupply: "B2B 統合 MY · 供應 ↗", roleOpenBuy: "B2B 統合 MY · 買家 ↗", b2bDesk: "b2b 洽談台 · 供應＋採購 ↗",
       loading: "確認中"
     }
   };
@@ -472,13 +495,19 @@
     // 계정 설정은 항상 대시보드로 — 역할 전용 화면으로 튕기지 않게 ?stay=1
     frag.appendChild(menuLink(ACCOUNT_URL + "?stay=1", t("settings")));
 
-    if (user.isAdmin) {
-      frag.appendChild(menuLink(ADMIN_URL, t("admin"), "aw-item", function (a) {
-        a.appendChild(el("span", "aw-tag", "ADMIN"));
-      }));
-      // 관리자는 고객사 포털도 같은 계정으로 들어간다(포털 화면이 관리자 미리보기 모드로 열린다).
-      frag.appendChild(menuLink(PORTAL_URL, t("portal")));
-    }
+    // 서비스별 전용 MY — B2B 공급/바이어를 쪼개지 않고 통합 MY 하나로 모은다.
+    frag.appendChild(el("div", "aw-sep"));
+    frag.appendChild(el("div", "aw-sec", t("serviceMy")));
+    SERVICE_MY.forEach(function (x) {
+      if (x.adminOnly && !user.isAdmin) return;
+      if (x.adminOnly) {
+        frag.appendChild(menuLink(x.href, t(x.key), "aw-item", function (a) {
+          a.appendChild(el("span", "aw-tag", "ADMIN"));
+        }));
+      } else {
+        frag.appendChild(menuLink(x.href, t(x.key)));
+      }
+    });
 
     // 복수 역할 회원 — 역할별 전용 화면으로 바로 (관리자는 아래 테스트 그리드를 쓴다).
     var mine = Array.isArray(s.roles) ? s.roles.filter(function (r) { return ROLE_HOME[r] && r !== "admin"; }) : [];
@@ -511,9 +540,11 @@
       frag.appendChild(grid);
 
       // 각 역할 전용 화면으로 바로 가는 줄 — 테스트 그리드 아래.
+      // B2B 공급사·바이어는 같은 통합 MY(섹션만 선택)로 열려 두 줄로 쪼개지지 않는다.
       var openRow = el("div", "aw-sub");
       ROLES.forEach(function (role) {
-        openRow.appendChild(menuLink(ROLE_HOME[role], roleLabel(role) + " ↗", "aw-item"));
+        var lbl = role === "supplier" ? t("roleOpenSupply") : role === "buyer" ? t("roleOpenBuy") : roleLabel(role) + " ↗";
+        openRow.appendChild(menuLink(ROLE_HOME[role], lbl, "aw-item"));
       });
       frag.appendChild(openRow);
 
