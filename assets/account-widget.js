@@ -189,6 +189,13 @@
       var q = normLang(new URLSearchParams(location.search).get("lang"));
       if (q) return q;
     } catch (e) { /* ignore */ }
+    var doc = document.documentElement;
+    var hl = normLang(doc.getAttribute("lang")) || normLang(doc.getAttribute("data-lang"));
+    /* KAMF 페이지는 페이지 언어(한국어 기본)를 먼저 따른다 — 다른 사이트에 저장된 언어값이
+       한국어 기본 화면을 영어로 바꾸지 않게 (2026-12-19). */
+    var kamfHost = null;
+    try { kamfHost = document.querySelector('[data-aidodo-account][data-site="kamf"]'); } catch (e) { /* ignore */ }
+    if (kamfHost && hl) return hl;
     var keys = ["aidodo.lang", "aidodo-lang", "showcase.lang", "aidodo-kamf-lang", "aidodo-b2b-lang", "aidodo-pay-lang", "aidodo-oss-lang"];
     for (var i = 0; i < keys.length; i++) {
       try {
@@ -196,8 +203,6 @@
         if (v) return v;
       } catch (e) { /* ignore */ }
     }
-    var doc = document.documentElement;
-    var hl = normLang(doc.getAttribute("lang")) || normLang(doc.getAttribute("data-lang"));
     if (hl) return hl;
     return normLang(navigator.language || navigator.userLanguage) || "ko";
   }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AIDODO 통합 회원 · 마이페이지</title>
-<meta name="description" content="AIDODO 통합 회원(SSO) — 한 번 가입으로 aidodo.kr · axc · cloud · b2b · bpo · pay · kamf · pro · showcase · geo · trade 11대 플랫폼의 내 접수 내역과 프로필을 한 곳에서 관리하고, 쇼케이스·KAMF 활동 포인트를 계좌 정산 또는 생태계 크레딧으로 바꿉니다.">
+<meta name="description" content="AIDODO 통합 회원 — 한 번 가입으로 aidodo.kr · axc · cloud · b2b · bpo · pay · kamf · pro · showcase · geo · trade 11대 플랫폼의 내 접수 내역과 프로필을 한 곳에서 관리하고, 쇼케이스·KAMF 활동 포인트를 계좌 정산 또는 생태계 크레딧으로 바꿉니다.">
 <style>
   :root{
     --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
@@ -362,6 +362,7 @@
   .role-opt .ro-body{min-width:0;display:grid;gap:1px}
   .role-opt .ro-t{font-size:13px;font-weight:750;letter-spacing:-.01em}
   .role-opt .ro-s{font-size:11.5px;color:var(--muted);line-height:1.45}
+  .role-opt .ro-e{display:block;font-size:11.8px;color:var(--teal-ink,#0E5B52);font-weight:680;margin-top:3px;line-height:1.45}
   .check-row{display:flex;align-items:flex-start;gap:8px;margin:2px 0 12px;font-size:12.5px;color:var(--muted);line-height:1.45}
   .check-row input{margin:1px 0 0;width:15px;height:15px;accent-color:var(--accent);flex:none}
   .role-panel{margin:0 0 20px}
@@ -918,6 +919,8 @@
           <input class="input" id="signupPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="8자 이상" data-ph="pwHint8">
           <div class="hint" data-i18n="signupPwHint">8자 이상. 영문·숫자를 섞으면 더 안전합니다.</div>
         </div>
+        <label class="check-row" style="margin-top:2px"><input type="checkbox" id="signupTerms"><span data-i18n="signupTermsText">이용약관 및 개인정보처리방침에 동의합니다 (필수)</span></label>
+        <p class="hint" style="margin:-6px 0 10px"><a href="/terms.html" target="_blank" rel="noopener" data-i18n="bizTerms">이용약관</a> · <a href="/privacy.html" target="_blank" rel="noopener" data-i18n="bizPrivacy">개인정보처리방침</a></p>
         <button class="btn btn-primary" id="signupSubmit" type="submit" data-i18n="createAccount">회원가입</button>
         <p class="auth-foot" data-i18n="signupFoot">가입 후 확인 메일의 링크를 누르면 로그인할 수 있습니다.</p>
       </form>
@@ -978,15 +981,15 @@
     <div id="kamfMy" hidden>
       <div class="km-top">
         <div class="km-top-main">
-          <span class="km-kicker" id="kmKicker">KAMF · 기업·매장 센터 (MY)</span>
-          <h1 id="kmH1">KAMF 내 기업·매장 센터</h1>
+          <span class="km-kicker" id="kmKicker">KAMF MY · 캄프 사장님 MY</span>
+          <h1 id="kmH1">KAMF MY</h1>
           <p class="lead" id="kmLead"></p>
         </div>
         <div class="km-top-side">
-          <span class="pill km-pill" id="kmRolePill">KAMF 기업 회원</span>
+          <span class="pill km-pill" id="kmRolePill">KAMF 사장님 회원</span>
           <span class="pill neutral" id="kmConsentPill">—</span>
           <button type="button" class="btn btn-ghost btn-sm" id="kmRefresh">새로고침</button>
-          <a class="btn btn-ghost btn-sm" id="kmOwnerLink" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">캄프 사장님 화면 ↗</a>
+          <a class="btn btn-ghost btn-sm" id="kmOwnerLink" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">사장님 관리 콘솔 열기 ↗</a>
         </div>
       </div>
       <div class="km-stat-row" id="kmSummary"></div>
@@ -1146,7 +1149,7 @@
         </div>
         <div class="rows" id="actNoteRows" data-act-owner="records"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
         <div class="links act-linkgrid">
-          <a class="link-card" href="https://kamf.aidodo.kr/?mode=owner"><span class="ico">K</span><span data-i18n="actKamf">KAMF 매장·예약<small>사장님 관리 화면</small></span></a>
+          <a class="link-card" href="https://kamf.aidodo.kr/kamf-owner/"><span class="ico">K</span><span data-i18n="actKamf">KAMF 매장·예약<small>사장님 관리 화면</small></span></a>
           <a class="link-card" href="https://pro.aidodo.kr/"><span class="ico">P</span><span data-i18n="actPro">PRO 상담<small>내 상담·일정</small></span></a>
         </div>
         <p class="space-note" data-i18n="actRecNote">예약·상담은 각 서비스의 내 화면에 있습니다. 여기서는 쇼케이스에 남긴 기록만 모아 보여 드립니다.</p>
@@ -1413,7 +1416,7 @@
           <!-- 로그인 기기 -->
           <div class="space-panel" data-space-panel="sessions" hidden>
             <div class="rows" id="sessionRows"></div>
-            <p class="space-note" data-i18n="sessionsNote">통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.</p>
+            <p class="space-note" data-i18n="sessionsNote">통합 로그인 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.</p>
             <p class="space-note" data-i18n="delAccountNote">계정을 더 쓰지 않으시면 <a href="/account/delete/">계정 삭제 요청</a>에서 접수할 수 있습니다. 삭제되는 정보와 남겨야 하는 정보, 처리 기간을 그 페이지에서 안내합니다.</p>
           </div>
         </div>
@@ -1446,7 +1449,7 @@
               <a class="link-card" href="https://pay.aidodo.kr/"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
               <div class="link-card duo">
                 <a class="duo-main" href="https://kamf.aidodo.kr/"><span class="ico">K</span><span>KAMF<small>kamf.aidodo.kr</small></span></a>
-                <a class="duo-btn" href="https://kamf.aidodo.kr/?mode=owner" data-i18n="kamfOwnerBtn">사장님 관리 화면</a>
+                <a class="duo-btn" href="https://kamf.aidodo.kr/kamf-owner/" data-i18n="kamfOwnerBtn">사장님 관리 화면</a>
               </div>
               <a class="link-card" href="https://pro.aidodo.kr/"><span class="ico">P</span><span>AIDODO PRO<small>pro.aidodo.kr</small></span></a>
               <a class="link-card" href="https://showcase.aidodo.kr/"><span class="ico">S</span><span>AIDODO Showcase<small>showcase.aidodo.kr</small></span></a>
@@ -1462,7 +1465,7 @@
 
 <footer class="foot">
   <div class="foot-inner">
-    <span data-i18n="footBrand">AIDODO 통합 회원 · SSO</span>
+    <span data-i18n="footBrand">AIDODO 통합 회원</span>
     <span class="muted" data-i18n="footMuted">계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.</span>
     <span class="spacer"></span>
     <span class="tiny muted"><a href="https://cloud.aidodo.kr/">cloud.aidodo.kr</a></span>
@@ -1484,6 +1487,7 @@
   <div class="modal">
     <h2 id="rolePickTitle" data-i18n="rolePickTitle">어느 역할로 들어갈까요?</h2>
     <p class="lead" data-i18n="rolePickLead">이 계정에는 역할이 여러 개 있습니다. 역할마다 보는 화면과 데이터가 다릅니다.</p>
+    <p class="lead small" id="rolePickHelp" style="margin:8px 0 0"></p>
     <div class="role-pick" id="rolePickList" role="radiogroup" aria-label="들어갈 역할"></div>
     <div class="modal-foot">
       <button type="button" class="btn btn-ghost btn-sm" id="rolePickStay" data-i18n="rolePickStay">이 화면에 머무르기</button>
@@ -1531,12 +1535,12 @@
       scope: { ko: "내 견적 요청·샘플·선적 추적만 (공급사 내부 하한가는 표시되지 않습니다)", en: "Own quotes, samples and shipments (supplier floor price is never shown)" } },
     client: { ko: "고객사", en: "Client company", home: "https://cloud.aidodo.kr/portal/", icon: "CL",
       scope: { ko: "우리 회사 포털(처리량·승인 대기·월간 리포트)만", en: "Own company portal only" } },
-    owner: { ko: "매장 사장님", en: "Store owner", home: "https://kamf.aidodo.kr/?mode=owner", icon: "OW",
+    owner: { ko: "매장 사장님", en: "Store owner", home: "https://kamf.aidodo.kr/kamf-owner/", icon: "OW",
       scope: { ko: "내 매장 AI 동의·예약·리뷰만", en: "Own store's AI consent, bookings and reviews" } },
     expert: { ko: "전문가", en: "Expert", home: "https://pro.aidodo.kr/", icon: "EX",
       scope: { ko: "내 상담·일정·정산만", en: "Own consultations, schedule and settlements" } },
     customer: { ko: "일반 회원", en: "Member", home: "https://cloud.aidodo.kr/account/", icon: "ME",
-      scope: { ko: "내 쇼케이스 기록·KAMF 손님 예약·GEO 진단 이력", en: "Own showcase record, guest bookings and GEO audits" } },
+      scope: { ko: "내 쇼케이스 기록·KAMF 손님 예약·AI 검색 최적화 진단 이력", en: "Own showcase record, guest bookings and AI search optimisation audits" } },
     admin: { ko: "통합 관리자", en: "Admin", home: "https://cloud.aidodo.kr/admin/", icon: "AD",
       scope: { ko: "11개 플랫폼 전체 + 모든 역할 화면 전환 테스트", en: "All eleven platforms plus role preview for every role" } },
   };
@@ -1554,7 +1558,7 @@
     bpo: { client: { ko: "AI BPO 고객사로 시작", en: "Start as an AI BPO client" } },
     pay: { client: { ko: "정산받는 고객사로 시작", en: "Start as a client company" }, customer: { ko: "결제 이용자로 시작", en: "Start as a payer" } },
     showcase: { customer: { ko: "내 쇼케이스를 시작", en: "Start my showcase" } },
-    geo: { customer: { ko: "GEO 진단 받기", en: "Get a GEO audit" } },
+    geo: { customer: { ko: "AI 검색 최적화 진단 받기", en: "Get an AI search optimisation audit" } },
     aidodo: { customer: { ko: "일반 회원으로 시작", en: "Start as a member" } },
     trade: { supplier: { ko: "Trade 공급사(제조사)로 입점", en: "List as a Trade supplier" }, buyer: { ko: "Trade 바이어로 소싱", en: "Source as a Trade buyer" } },
     admin: { customer: { ko: "통합 계정으로 시작", en: "Start with an AIDODO account" } },
@@ -1622,7 +1626,10 @@
       member: "통합 회원",
       roleAdmin: "관리자",
       signupRole: "가입 역할",
-      signupRoleHint: "이 사이트에 맞는 역할로 시작합니다. 한 계정에 역할을 더하거나 로그인한 뒤 전환할 수 있습니다.",
+      signupRoleHint: "매장을 운영하시면 ‘매장 사장님’(내 매장 관리·예약·AI 응대), 둘러보시면 ‘KAMF 손님’(매장 찾기·예약 내역)을 고르세요. 한 계정에 역할을 더하거나 로그인 뒤 바꿀 수 있습니다.",
+      signupTermsText: "이용약관 및 개인정보처리방침에 동의합니다 (필수)",
+      signupTermsReq: "이용약관 및 개인정보처리방침에 동의해 주세요.",
+      rolePickHelp: "사장님은 내 매장 관리·예약·AI 응대를, 손님은 매장 찾기·예약 내역을 봅니다. 역할마다 보는 화면이 다릅니다.",
       loginBoot: "로그인 후 내 역할 전용 화면으로 바로 이동합니다 (고객사 포털 · B2B 데스크 · 사장님 화면 등). 이 화면에 머무르려면 체크를 해제하세요.",
       myRoles: "내 역할",
       myRolesNote: "역할마다 보는 화면과 데이터가 다릅니다",
@@ -1697,7 +1704,7 @@
       tradeLoginNotice: "<b>Trade MY로 이동하려면 통합 계정으로 로그인하세요.</b><small>AIDODO Trade 입점 기업 전용 화면(입점·호가·AI 협상·PPR 승인)입니다. 로그인하면 Trade MY가 바로 열립니다.</small>",
       b2bLoginNotice: "<b>B2B 통합 MY로 이동하려면 통합 계정으로 로그인하세요.</b><small>b2b.aidodo.kr 에 로그인한 기업의 통합 화면(공급 판매 + 바이어 구매)입니다. 로그인하면 내 B2B MY가 바로 열립니다.</small>",
       bpoLoginNotice: "<b>BPO MY로 이동하려면 통합 계정으로 로그인하세요.</b><small>AI BPO 고객사 전용 화면(위탁 업무 현황·계약 트랙·정산 상태)입니다. 로그인하면 BPO MY가 바로 열립니다.</small>",
-      ssoFailed: "로그인은 되었지만 다른 사이트로 이어지는 통합 로그인(SSO) 연결에 실패했습니다. 이 화면에서 접수 내역·프로필은 그대로 쓸 수 있습니다.",
+      ssoFailed: "로그인은 되었지만 다른 사이트로 이어지는 통합 로그인 연결에 실패했습니다. 이 화면에서 접수 내역·프로필은 그대로 쓸 수 있습니다.",
       portalTitle: "고객사 포털",
       proSub: "AX 패키지",
       pwHint8: "8자 이상",
@@ -1734,7 +1741,7 @@
       errRateLimit: "메일 발송 한도(시간당 2통)를 넘었습니다. 잠시 후 다시 시도해 주세요.",
       errMailSend: "확인 메일을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.",
       errSamePassword: "기존 비밀번호와 다른 값을 입력해 주세요.",
-      footBrand: "AIDODO 통합 회원 · SSO",
+      footBrand: "AIDODO 통합 회원",
       footMuted: "계정 인증은 Supabase Auth, 접수 내역은 AIDODO API 가 본인 이메일로만 조회합니다.",
       walletKicker: "Showcase · Pro · KAMF 연계",
       walletTitle: "포인트 지갑 · 정산 센터",
@@ -1755,7 +1762,7 @@
       wAcctShort: "미등록",
       wCashLink: "정산·계좌 안내 · pay.aidodo.kr →",
       wCreditTitle: "정산 ② 생태계 크레딧 즉시 전환",
-      wCredit1: "<span class=\"dom\">pro.aidodo.kr</span> 전문가 PANC 상담 크레딧 — 10초·10분 단위 상담에 바로 사용",
+      wCredit1: "<span class=\"dom\">pro.aidodo.kr</span> 전문가 AI 비서 명함 상담 크레딧 — 10초·10분 단위 상담에 바로 사용",
       wCredit2: "<span class=\"dom\">kamf.aidodo.kr</span> 실방문 검증 매장 할인 크레딧",
       wCredit3: "계좌 정산보다 즉시 반영되고, 전환한 크레딧은 현금으로 되돌릴 수 없습니다.",
       wCreditLink: "전문가 상담 둘러보기 · pro.aidodo.kr →",
@@ -1887,13 +1894,13 @@
       sessMeta: "{device} · 마지막 사용 {last} · 만료 {exp}",
       sessEmptyT: "활성 세션이 없습니다",
       sessEmptyB: "로그인하면 기기별 세션이 여기에 쌓입니다.",
-      sessionsNote: "통합 로그인(SSO) 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.",
+      sessionsNote: "통합 로그인 세션은 30일 동안 유지됩니다. 낯선 기기가 보이면 비밀번호를 바꾸고 이 화면에서 로그아웃한 뒤 다시 로그인하세요.",
       delAccountNote: "계정을 더 쓰지 않으시면 <a href=\"/account/delete/\">계정 삭제 요청</a>에서 접수할 수 있습니다. 삭제되는 정보와 남겨야 하는 정보, 처리 기간을 그 페이지에서 안내합니다.",
 
       /* ── 내 활동 한눈에 (5대 대시보드) ── */
       actTitle: "내 활동 한눈에",
       actTabRequests: "신청·진행",
-      actTabGeo: "GEO 진단",
+      actTabGeo: "AI 검색 최적화 진단",
       actTabDelegation: "피클 위임",
       actTabRecords: "예약·상담·일기",
       actTabSettle: "정산·세금계산서",
@@ -1915,9 +1922,9 @@
       actReqActiveEmptyT: "진행 중인 신청이 없습니다",
       actReqActiveEmptyB: "지난 접수 내역은 아래 '내 공간 > 접수 내역'에서 볼 수 있습니다.",
       actCountN: "{n}건",
-      actGeoEmptyT: "연결된 GEO 진단 기록이 아직 없습니다",
+      actGeoEmptyT: "연결된 AI 검색 최적화 진단 기록이 아직 없습니다",
       actGeoEmptyB: "아래에서 무료 진단이나 AI 인용 시험을 바로 실행할 수 있습니다.",
-      actGeoAudit: "무료 GEO 진단<small>geo.aidodo.kr</small>",
+      actGeoAudit: "무료 AI 검색 최적화 진단<small>geo.aidodo.kr</small>",
       actGeoVis: "AI 인용 시험<small>ChatGPT·Gemini·Perplexity</small>",
       actGeoNote: "진단은 로그인 없이도 실행되어 결과가 이 계정에 자동 저장되지는 않습니다. 도메인별 진단·인용 결과는 geo.aidodo.kr에서 바로 확인하세요.",
       actKeys: "내 위임 키",
@@ -2021,7 +2028,10 @@
       member: "Unified member",
       roleAdmin: "Admin",
       signupRole: "Sign-up role",
-      signupRoleHint: "Start with the role that fits this site. You can add more roles to the same account, or switch after signing in.",
+      signupRoleHint: "Running a store? Pick ‘Store owner’ (manage my store, bookings, AI replies). Just browsing? Pick ‘KAMF guest’ (find stores, my bookings). You can add roles or switch after signing in.",
+      signupTermsText: "I agree to the Terms of Service and Privacy Policy (required)",
+      signupTermsReq: "Please agree to the Terms of Service and Privacy Policy.",
+      rolePickHelp: "Store owners manage My store, bookings and AI replies; guests find stores and check their bookings. Each role sees its own screen.",
       loginBoot: "Go straight to the screen for my role after signing in (customer portal, B2B desk, owner console…). Clear this to stay on this page.",
       myRoles: "My roles",
       myRolesNote: "Each role sees its own screens and data",
@@ -2133,7 +2143,7 @@
       errRateLimit: "The hourly email limit (2/hour) has been reached. Please try again later.",
       errMailSend: "Could not send the confirmation email. Please try again shortly.",
       errSamePassword: "Choose a password different from the current one.",
-      footBrand: "AIDODO unified account · SSO",
+      footBrand: "AIDODO unified account",
       footMuted: "Accounts are verified by Supabase Auth; the AIDODO API only returns inquiries filed with your own email.",
       walletKicker: "Showcase · Pro · KAMF linked",
       walletTitle: "Points wallet · payout centre",
@@ -2154,7 +2164,7 @@
       wAcctShort: "Not registered",
       wCashLink: "Payout and account guide · pay.aidodo.kr →",
       wCreditTitle: "Payout 2 · Instant ecosystem credit",
-      wCredit1: "<span class=\"dom\">pro.aidodo.kr</span> Expert PANC consultation credit — spend it on per-second or 10-minute sessions",
+      wCredit1: "<span class=\"dom\">pro.aidodo.kr</span> Expert AI assistant card consultation credit — spend it on per-second or 10-minute sessions",
       wCredit2: "<span class=\"dom\">kamf.aidodo.kr</span> Discount credit for stores verified by a real visit",
       wCredit3: "Credit lands instantly, but converted credit cannot be turned back into cash.",
       wCreditLink: "Browse expert consultations · pro.aidodo.kr →",
@@ -2286,13 +2296,13 @@
       sessMeta: "{device} · last used {last} · expires {exp}",
       sessEmptyT: "No active sessions",
       sessEmptyB: "Sessions appear here per device once you sign in.",
-      sessionsNote: "Single sign-on sessions last 30 days. If a device looks unfamiliar, change your password, sign out here and sign in again.",
+      sessionsNote: "Unified sign-in sessions last 30 days. If a device looks unfamiliar, change your password, sign out here and sign in again.",
       delAccountNote: "If you no longer use the account, you can request deletion at <a href=\"/account/delete/\">Account deletion</a>. That page explains what is deleted, what must be kept and how long it takes.",
 
       /* ── At a glance (five dashboards) ── */
       actTitle: "My activity at a glance",
       actTabRequests: "Requests",
-      actTabGeo: "GEO audit",
+      actTabGeo: "AI search optimisation audit",
       actTabDelegation: "Pickle delegation",
       actTabRecords: "Bookings & notes",
       actTabSettle: "Payouts & tax",
@@ -2314,9 +2324,9 @@
       actReqActiveEmptyT: "Nothing in progress",
       actReqActiveEmptyB: "Past requests are listed under My space › Requests below.",
       actCountN: "{n}",
-      actGeoEmptyT: "No GEO audit is linked to this account yet",
+      actGeoEmptyT: "No AI search optimisation audit is linked to this account yet",
       actGeoEmptyB: "Run a free audit or an AI citation test below.",
-      actGeoAudit: "Free GEO audit<small>geo.aidodo.kr</small>",
+      actGeoAudit: "Free AI search optimisation audit<small>geo.aidodo.kr</small>",
       actGeoVis: "AI citation test<small>ChatGPT · Gemini · Perplexity</small>",
       actGeoNote: "Audits run without signing in, so results are not stored on this account automatically. Check a domain's audit and citation results at geo.aidodo.kr.",
       actKeys: "My delegation keys",
@@ -2474,8 +2484,8 @@
       title: { ko: "AIDODO Trade · 입점 기업 MY", en: "AIDODO Trade · listing company MY" },
       sub: { ko: "trade.aidodo.kr — 입점·호가(ASK·BID)·AI 협상·PPR 최종 승인", en: "trade.aidodo.kr — listing · quotes · AI negotiation · PPR approval" } },
     kamf: { ico: "K", href: "https://kamf.aidodo.kr/",
-      title: { ko: "KAMF · 기업·매장 센터", en: "KAMF · company & store centre" },
-      sub: { ko: "kamf.aidodo.kr — GEO 분석·CS 인박스·판크·캄프 연동·요금제", en: "kamf.aidodo.kr — GEO · CS inbox · PANC · KAMF link · billing" } },
+      title: { ko: "KAMF MY · 캄프 사장님 MY", en: "KAMF MY · owner MY" },
+      sub: { ko: "kamf.aidodo.kr — 내 매장 관리·AI 검색 최적화·문의함·AI 비서 명함·요금제", en: "kamf.aidodo.kr — my store · AI search optimisation · inbox · AI assistant card · billing" } },
     pro: { ico: "P", href: "https://pro.aidodo.kr/",
       title: { ko: "AIDODO PRO · 전문가·의뢰 MY", en: "AIDODO PRO · expert & client MY" },
       sub: { ko: "pro.aidodo.kr — 상담·일정·정산", en: "pro.aidodo.kr — consultations · schedule · settlement" } },
@@ -2568,6 +2578,20 @@
       } catch { /* noop */ }
     }
     return SITE_HOST[String(location.hostname || "").toLowerCase()] || "cloud";
+  }
+
+  const ROLE_EASY = {
+    owner: { ko: "매장을 운영하는 사장님 — 내 매장 관리·예약·AI 응대", en: "For a store owner — manage my store, bookings and AI replies" },
+    customer: { ko: "매장을 찾는 손님 — 매장 검색·예약 내역", en: "For a guest — find stores and see my bookings" },
+    supplier: { ko: "제품을 파는 한국 공급사", en: "A Korean supplier selling products" },
+    buyer: { ko: "물건을 사는 해외 바이어", en: "An overseas buyer sourcing products" },
+    client: { ko: "AX Cloud·BPO를 쓰는 고객사", en: "A client company using AX Cloud or BPO" },
+    expert: { ko: "상담·일정·정산을 관리하는 전문가", en: "An expert managing consultations, schedule and settlement" },
+  };
+  function roleEasyLine(role) {
+    const e = ROLE_EASY[String(role || "").toLowerCase()];
+    const lang = state.lang === "en" ? "en" : "ko";
+    return e ? e[lang] : "";
   }
 
   function roleInfo(role) {
@@ -3693,7 +3717,7 @@
               <span class="ab-body"><span class="ab-title">${esc(t("portalOpen"))}</span><span class="ab-sub">${esc(t("portalOpenDesc"))}</span></span>
               <span class="ab-go" aria-hidden="true">→</span>
             </a>
-            <a class="ab-card" href="https://kamf.aidodo.kr/?mode=owner" data-kamf-owner-entry target="_blank" rel="noopener">
+            <a class="ab-card" href="https://kamf.aidodo.kr/kamf-owner/" data-kamf-owner-entry target="_blank" rel="noopener">
               <span class="ab-ico" aria-hidden="true">KM</span>
               <span class="ab-body"><span class="ab-title">${esc(t("kamfOwnerOpen"))}</span><span class="ab-sub">${esc(t("kamfOwnerDesc"))}</span></span>
               <span class="ab-go" aria-hidden="true">→</span>
@@ -3854,12 +3878,13 @@
     const overlay = $("#rolePickOverlay");
     const list = $("#rolePickList");
     if (!overlay || !list) return;
+    const hp = $("#rolePickHelp"); if (hp) hp.textContent = t("rolePickHelp");
     list.innerHTML = roles
       .map((role) => {
         const info = roleInfo(role);
         return `<button type="button" class="role-opt" role="radio" aria-checked="false" data-pick-role="${esc(role)}">
           <span class="ro-ico" aria-hidden="true">${esc(info.icon)}</span>
-          <span class="ro-body"><span class="ro-t">${esc(info.label)}</span><span class="ro-s">${esc(info.scope)}</span></span></button>`;
+          <span class="ro-body"><span class="ro-t">${esc(info.label)}</span><span class="ro-s">${esc(info.scope)}</span><span class="ro-e">${esc(roleEasyLine(role))}</span></span></button>`;
       })
       .join("");
     list.querySelectorAll("[data-pick-role]").forEach((btn) => {
@@ -3891,7 +3916,7 @@
         const on = opt.role === state.signupRole;
         return `<button type="button" class="role-opt" role="radio" aria-checked="${on ? "true" : "false"}" data-sign-role="${esc(opt.role)}">
           <span class="ro-ico" aria-hidden="true">${esc(info.icon)}</span>
-          <span class="ro-body"><span class="ro-t">${esc(intent)}</span><span class="ro-s">${esc(info.scope)}</span></span></button>`;
+          <span class="ro-body"><span class="ro-t">${esc(intent)}</span><span class="ro-s">${esc(info.scope)}</span><span class="ro-e">${esc(roleEasyLine(opt.role))}</span></span></button>`;
       })
       .join("");
     wrap.querySelectorAll("[data-sign-role]").forEach((btn) => {
@@ -3931,21 +3956,21 @@
 
   const KM_T = {
     ko: {
-      kicker: "KAMF · 기업·매장 센터 (MY)",
-      h1: "{company} KAMF 기업·매장 센터",
-      lead: "캄프에 가입·동의한 기업·매장 전용 MY입니다. GEO 분석 · CS 인박스 · 판크·피클 가이드 · 사전조율 · 캄프 연동 · 요금제·결제를 이 한 곳에서 확인하고 처리합니다.",
-      rolePill: "KAMF 기업 회원",
+      kicker: "KAMF MY · 캄프 사장님 MY",
+      h1: "{company} · KAMF MY",
+      lead: "캄프에 가입·동의한 사장님 전용 MY입니다. 내 매장 관리 · AI 검색 최적화 진단 · 문의함 · AI 비서 명함·피클 가이드 · 사전조율 · 캄프 연동 · 요금제·결제를 이 한 곳에서 확인하고 처리합니다.",
+      rolePill: "KAMF 사장님 회원",
       adminPreview: "관리자 미리보기",
-      ownerLink: "캄프 사장님 화면 ↗",
+      ownerLink: "사장님 관리 콘솔 열기 ↗",
       refresh: "새로고침",
       refreshed: "새로고침했습니다",
-      footNote: "<b>안내</b> GEO 점수·AI 인용 현황은 실측값이고, 동의 후 점수(동의 후 예상)는 예상값(projected)입니다. 결제·계약·확정은 사람이 확인한 뒤에만 진행됩니다.",
+      footNote: "<b>안내</b> AI 검색 최적화 점수·AI 인용 현황은 실측값이고, 동의 후 점수(동의 후 예상)는 예상값(projected)입니다. 결제·계약·확정은 사람이 확인한 뒤에만 진행됩니다.",
       loading: "불러오는 중…",
       noCompany: "회원 정보에 회사명이 없습니다 — '캄프 연동 관리'에서 회사·매장명을 입력해 주세요.",
-      sumGeo: "우리 회사 GEO 점수",
+      sumGeo: "우리 회사 AI 검색 최적화 점수",
       sumGeoUnit: "{score}점 · {grade}등급",
       sumGeoWait: "진단 전",
-      sumGeoRun: "GEO 분석 탭에서 실측합니다",
+      sumGeoRun: "AI 검색 최적화 진단 탭에서 실측합니다",
       sumConsent: "캄프 동의 상태",
       sumCs: "CS 처리 대기",
       sumCsSub: "손님·거래처 문의 인박스",
@@ -3959,28 +3984,28 @@
       consentActiveSub: "AI 고객센터·전용 AI 페이지 열림",
       consentPendingSub: "관리자 검증이 끝나면 개통됩니다",
       consentNoneSub: "동의·개통하면 점수가 오릅니다",
-      consentUnknownSub: "GEO 진단으로 확인합니다",
+      consentUnknownSub: "AI 검색 최적화 진단으로 확인합니다",
       csLinked: "{n}건 대기",
       csUnlinked: "연동 전",
-      tabGeo: "우리 회사 GEO 분석",
+      tabGeo: "우리 회사 AI 검색 최적화 진단",
       tabCs: "CS 들어온 내역",
-      tabPanc: "판크·피클 가이드",
+      tabPanc: "AI 비서 명함·피클 가이드",
       tabCollab: "사전조율·협업",
       tabLink: "캄프 연동 관리",
       tabBilling: "내 요금제·결제",
-      /* ① GEO */
-      geoTitle: "우리 회사 GEO 분석",
+      /* ① AI 검색 최적화 */
+      geoTitle: "우리 회사 AI 검색 최적화 진단",
       geoSub: "AI 검색(ChatGPT·Gemini·Perplexity·Claude 등)이 우리 회사를 얼마나 읽고 인용하는지 실측합니다. 무료 1회 조회와 달리, 가입 기업은 동의 전후 점수·AI 비서 6종 준비도·키워드별 인용 현황·부족한 항목 보완까지 여기서 이어서 봅니다.",
       geoTarget: "진단 대상",
-      geoRerun: "GEO 다시 진단",
+      geoRerun: "AI 검색 최적화 다시 진단",
       geoOpen: "geo.aidodo.kr 열기 ↗",
-      geoLoading: "우리 회사 GEO를 실측하는 중… (홈페이지를 읽고 AI 비서 6종을 점검합니다 · 10~30초)",
-      geoErr: "GEO 진단을 불러오지 못했습니다.",
+      geoLoading: "우리 회사 AI 검색 최적화를 실측하는 중… (홈페이지를 읽고 AI 비서 6종을 점검합니다 · 10~30초)",
+      geoErr: "AI 검색 최적화 진단을 불러오지 못했습니다.",
       geoRate: "진단 요청이 잠시 많습니다 — 잠시 뒤 다시 시도해 주세요.",
       geoRetry: "다시 시도",
-      geoScore: "GEO 종합 점수",
+      geoScore: "AI 검색 최적화 종합 점수",
       geoScorePass: "{pass}/{total} 항목 통과",
-      geoReadiness: "기업 GEO 준비도",
+      geoReadiness: "기업 AI 검색 최적화 준비도",
       geoStoreReadiness: "매장 AI 페이지 준비도",
       geoConsent: "동의 상태",
       geoTransition: "동의 전 → 동의 후",
@@ -3995,7 +4020,7 @@
       geoGaps: "부족한 항목 · 원클릭 보완",
       geoGapsSub: "점수를 깎은 항목만 모았습니다. 버튼을 누르면 보완 화면으로 이동합니다.",
       geoNoGaps: "모든 항목을 통과했습니다 — 부족한 항목이 없습니다.",
-      geoFixGeo: "GEO에서 보완 ↗",
+      geoFixGeo: "AI 검색 최적화에서 보완 ↗",
       geoFixLink: "연동 관리에서 채우기",
       geoFixCs: "AI 고객센터 열기 ↗",
       geoAgents: "AI 비서 6종 준비도",
@@ -4051,38 +4076,38 @@
       stApprove: "승인",
       stReject: "반려",
       stTransfer: "영업이관",
-      /* ③ 판크·피클 */
-      pancTitle: "판크(PANC) 명함 안내 & 판크·피클 활용 가이드",
-      pancSub: "우리 회사 AI 페르소나 명함(판크)을 만들고, 내 피클(AI 비서)과 묶어 실무에 쓰는 방법입니다.",
-      pancCardTitle: "우리 회사 판크(PANC) 명함",
-      pancCardBody: "판크는 실존 사업자 신원이 보증된 AI 페르소나 명함입니다. 거래처·손님이 명함 링크로 들어오면 판크가 우리 회사 소개와 1차 질문 응대를 맡고, 사람이 정할 일은 나에게 승인 요청을 보냅니다.",
-      pancCreate: "판크 명함 만들기 · 관리 ↗",
+      /* ③ AI 비서 명함·피클 */
+      pancTitle: "AI 비서 명함 안내 & AI 비서 명함·피클 활용 가이드",
+      pancSub: "우리 회사 AI 페르소나 명함(AI 비서 명함)을 만들고, 내 피클(AI 비서)과 묶어 실무에 쓰는 방법입니다.",
+      pancCardTitle: "우리 회사 AI 비서 명함",
+      pancCardBody: "AI 비서 명함는 실존 사업자 신원이 보증된 AI 페르소나 명함입니다. 거래처·손님이 명함 링크로 들어오면 AI 비서 명함이 우리 회사 소개와 1차 질문 응대를 맡고, 사람이 정할 일은 나에게 승인 요청을 보냅니다.",
+      pancCreate: "AI 비서 명함 만들기 · 관리 ↗",
       pancStep1: "panc.krsys.net 에서 우리 회사 명함을 만들고 이 계정과 같은 이메일로 연결합니다.",
       pancStep2: "회사 소개·담당자·업무 범위를 확인하고 공개할 내용만 켭니다.",
-      pancStep3: "명함 링크를 거래처·홈페이지·서명에 붙이면 판크가 24시간 1차 응대를 맡습니다.",
-      pancStatusLbl: "판크 연결",
+      pancStep3: "명함 링크를 거래처·홈페이지·서명에 붙이면 AI 비서 명함이 24시간 1차 응대를 맡습니다.",
+      pancStatusLbl: "AI 비서 명함 연결",
       pancStatusNone: "아직 연결 정보가 없습니다 — 위 주소에서 명함을 만든 뒤 이 계정과 같은 이메일로 연결하세요.",
       pancStatusHint: "명함 주소: panc.krsys.net",
-      pancGuideTitle: "피클 × 판크 실무 활용 가이드",
+      pancGuideTitle: "피클 × AI 비서 명함 실무 활용 가이드",
       pancG1T: "① 손님·거래처 1차 응대",
-      pancG1B: "판크 명함을 공유하면 손님·거래처의 질문에 판크가 우리 회사 정보로 먼저 답합니다. 답할 수 없는 내용은 내게 넘어옵니다.",
+      pancG1B: "AI 비서 명함을 공유하면 손님·거래처의 질문에 AI 비서 명함이 우리 회사 정보로 먼저 답합니다. 답할 수 없는 내용은 내게 넘어옵니다.",
       pancG2T: "② 상대 AI 비서와 사전조율",
-      pancG2B: "상대 회사 피클·판크가 일정·조건을 먼저 맞춥니다. \"우리 회사 판크로 거래처와 사전조율해줘\"라고 피클에게 말하면 됩니다.",
+      pancG2B: "상대 회사 피클·AI 비서 명함이 일정·조건을 먼저 맞춥니다. \"우리 회사 AI 비서 명함으로 거래처와 사전조율해줘\"라고 피클에게 말하면 됩니다.",
       pancG3T: "③ CS 예외 승인",
       pancG3B: "할인·보상·특수 요청처럼 AI가 정할 수 없는 건은 'CS 들어온 내역' 탭의 승인 대기로 올라옵니다. 대표가 승인·반려·영업이관을 고릅니다.",
       pancG4T: "④ 회사 소개·카탈로그 전달",
-      pancG4B: "'캄프 연동 관리'에 넣은 회사 소개와 제품 카탈로그를 판크·피클이 거래처에 바로 전달합니다.",
-      pancHint: "연결 순서: ① 판크 명함 만들기 → ② 캄프 연동 관리에 회사 소개·카탈로그 등록 → ③ 피클에게 판크 연결을 말하기.",
-      pancOpen: "판크 명함 열기 ↗",
+      pancG4B: "'캄프 연동 관리'에 넣은 회사 소개와 제품 카탈로그를 AI 비서 명함·피클이 거래처에 바로 전달합니다.",
+      pancHint: "연결 순서: ① AI 비서 명함 만들기 → ② 캄프 연동 관리에 회사 소개·카탈로그 등록 → ③ 피클에게 AI 비서 명함 연결을 말하기.",
+      pancOpen: "AI 비서 명함 열기 ↗",
       pancGuideLink: "피클 연동 안내 (AIDODO) ↗",
       /* ④ 사전조율·협업 */
       colTitle: "사전조율 · 협업 내용",
-      colSub: "외부 AI 비서나 거래처 판크·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.",
+      colSub: "외부 AI 비서나 거래처 AI 비서 명함·피클과 사전에 맞춘 조율·미팅·협업 이력을 한곳에서 보고 승인합니다.",
       colHistory: "최근 사전조율·협업 이력",
-      colEmpty: "아직 사전조율·협업 이력이 없습니다. 판크 명함을 공유하거나 아래에서 조율을 요청하면 여기에 쌓입니다.",
+      colEmpty: "아직 사전조율·협업 이력이 없습니다. AI 비서 명함을 공유하거나 아래에서 조율을 요청하면 여기에 쌓입니다.",
       colReqTitle: "사전조율 요청하기",
       colReqPartner: "거래처 · 상대",
-      colReqPartnerPh: "예: ○○기업 구매팀 · 상대 판크 이름",
+      colReqPartnerPh: "예: ○○기업 구매팀 · 상대 AI 비서 명함 이름",
       colReqTopic: "안건",
       colReqTopicPh: "예: 단체 예약 20명 견적·일정 조율",
       colReqWhen: "희망 일시",
@@ -4090,7 +4115,7 @@
       colReqMemo: "메모",
       colReqMemoPh: "조건·요청사항을 적어 주세요",
       colReqSave: "요청 기록",
-      colReqSaved: "요청을 기록했습니다 — 이 기기에 보관되며, 판크·피클 연결 시 함께 전달됩니다.",
+      colReqSaved: "요청을 기록했습니다 — 이 기기에 보관되며, AI 비서 명함·피클 연결 시 함께 전달됩니다.",
       colReqNeed: "상대와 안건을 입력해 주세요.",
       colStatusReq: "요청됨",
       colStatusOk: "확정",
@@ -4100,7 +4125,7 @@
       colFromMine: "내가 요청",
       colConfirm: "확정",
       colHold: "보류",
-      colOpenPanc: "판크에서 조율 시작 ↗",
+      colOpenPanc: "AI 비서 명함에서 조율 시작 ↗",
       colLoadErr: "일부 이력을 불러오지 못했습니다.",
       colNote: "이력은 내 피클 위임 실행 로그(/v1/delegation/actions)와 내 접수 내역, 그리고 이 화면에서 기록한 요청을 합쳐 보여줍니다.",
       /* ⑤ 연동 관리 */
@@ -4155,7 +4180,7 @@
       billPlanPilotL1: "입점 · 기본 AI 응대",
       billPlanPilotL2: "첫 3개월 결제 없음 (매장 1곳, VAT 별도)",
       billPlanPilotL3: "파일럿 뒤 계속할지 결정",
-      billPlanGeoN: "GEO AI 인용 추적 구독",
+      billPlanGeoN: "AI 검색 최적화 인용 추적 구독",
       billPlanGeoP: "월 99,000원",
       billPlanGeoP2: "회원 79,000원 · 첫 달 69,000원",
       billPlanGeoL1: "16항목 실측 진단 · AI 6종 인용 시험 무료",
@@ -4169,26 +4194,26 @@
       billInvNote: "통합 회원 인보이스(/v1/account/invoices)의 실제 값입니다.",
       billPayLink: "pay.aidodo.kr에서 결제·영수증 보기 ↗",
       billNote: "원화 금액은 부가세(VAT) 별도입니다. 접수는 문의이고 최종 금액·일정·계약은 사람의 회신으로 확정합니다. AIDODO는 비수탁 — 결제 대금을 보관하지 않습니다.",
-      billGeoFree: "GEO 진단(16항목 실측 진단 · AI 6종 인용 시험)은 무료입니다 — geo.aidodo.kr에서 바로 실행하세요 →",
-      previewCard: "KAMF 기업 MY 미리보기",
+      billGeoFree: "AI 검색 최적화 진단(16항목 실측 진단 · AI 6종 인용 시험)은 무료입니다 — geo.aidodo.kr에서 바로 실행하세요 →",
+      previewCard: "KAMF MY 미리보기",
       previewCardSub: "캄프 가입 기업·매장 전용 화면",
     },
     en: {
-      kicker: "KAMF · Company & Store Centre (MY)",
-      h1: "{company} — KAMF company & store centre",
-      lead: "The dedicated MY for companies and stores that joined and consented on KAMF. Check and handle GEO analysis, the CS inbox, PANC & Pickle guides, pre-arrangement, KAMF setup and your plan & billing in one place.",
-      rolePill: "KAMF member",
+      kicker: "KAMF MY · Owner MY",
+      h1: "{company} — KAMF MY",
+      lead: "The dedicated MY for store owners who joined and consented on KAMF. Check and handle my store, AI search optimisation, the inbox, AI assistant card & Pickle guide, pre-arrangement, KAMF setup and your plan & billing in one place.",
+      rolePill: "KAMF owner member",
       adminPreview: "Admin preview",
-      ownerLink: "KAMF owner screen ↗",
+      ownerLink: "Open owner console ↗",
       refresh: "Refresh",
       refreshed: "Refreshed",
-      footNote: "<b>Note</b> GEO scores and AI citation results are measured values; the post-consent score is a projection. Payment, contracts and confirmations happen only after a person reviews them.",
+      footNote: "<b>Note</b> AI search optimisation scores and AI citation results are measured values; the post-consent score is a projection. Payment, contracts and confirmations happen only after a person reviews them.",
       loading: "Loading…",
       noCompany: "No company name in your profile — enter it in 'KAMF setup'.",
-      sumGeo: "Our GEO score",
+      sumGeo: "Our AI search optimisation score",
       sumGeoUnit: "{score} pts · grade {grade}",
       sumGeoWait: "Not measured",
-      sumGeoRun: "Run it in the GEO analysis tab",
+      sumGeoRun: "Run it in the AI search optimisation tab",
       sumConsent: "KAMF consent",
       sumCs: "CS awaiting",
       sumCsSub: "Customer & partner inbox",
@@ -4202,27 +4227,27 @@
       consentActiveSub: "AI customer centre & AI page open",
       consentPendingSub: "Opens once the review completes",
       consentNoneSub: "Consent to raise the score",
-      consentUnknownSub: "Check with the GEO audit",
+      consentUnknownSub: "Check with the AI search optimisation audit",
       csLinked: "{n} awaiting",
       csUnlinked: "Not linked",
-      tabGeo: "Our GEO analysis",
+      tabGeo: "Our AI search optimisation",
       tabCs: "CS inbox",
-      tabPanc: "PANC & Pickle guide",
+      tabPanc: "AI assistant card & Pickle guide",
       tabCollab: "Pre-arrangement & collab",
       tabLink: "KAMF setup",
       tabBilling: "Plan & billing",
-      geoTitle: "Our company GEO analysis",
+      geoTitle: "Our company AI search optimisation",
       geoSub: "Measured view of how AI search (ChatGPT, Gemini, Perplexity, Claude and more) reads and cites our company. Unlike the one-off free check, members see the pre/post-consent score, the readiness of six AI assistants, citations by keyword and one-click fixes for gaps.",
       geoTarget: "Audit target",
-      geoRerun: "Run GEO again",
+      geoRerun: "Run AI search optimisation again",
       geoOpen: "Open geo.aidodo.kr ↗",
-      geoLoading: "Measuring our GEO… (reading the website and checking six AI assistants · 10–30s)",
-      geoErr: "Could not load the GEO audit.",
+      geoLoading: "Measuring our AI search optimisation… (reading the website and checking six AI assistants · 10–30s)",
+      geoErr: "Could not load the AI search optimisation audit.",
       geoRate: "Too many audit requests right now — please try again shortly.",
       geoRetry: "Try again",
-      geoScore: "Overall GEO score",
+      geoScore: "Overall AI search optimisation score",
       geoScorePass: "{pass}/{total} checks passed",
-      geoReadiness: "Company GEO readiness",
+      geoReadiness: "Company AI search optimisation readiness",
       geoStoreReadiness: "Store AI page readiness",
       geoConsent: "Consent status",
       geoTransition: "Before → after consent",
@@ -4237,7 +4262,7 @@
       geoGaps: "Gaps · one-click fixes",
       geoGapsSub: "Only the checks that lost points. A button takes you straight to the fix.",
       geoNoGaps: "All checks passed — no gaps.",
-      geoFixGeo: "Fix in GEO ↗",
+      geoFixGeo: "Fix in AI search optimisation ↗",
       geoFixLink: "Fill in KAMF setup",
       geoFixCs: "Open AI customer centre ↗",
       geoAgents: "Six AI assistants readiness",
@@ -4292,36 +4317,36 @@
       stApprove: "Approved",
       stReject: "Rejected",
       stTransfer: "Transferred to sales",
-      pancTitle: "PANC card & PANC·Pickle guide",
-      pancSub: "Create our company's AI persona card (PANC) and use it together with my Pickle (AI assistant) in daily work.",
-      pancCardTitle: "Our company PANC card",
-      pancCardBody: "PANC is an AI persona card backed by a verified real business identity. When customers or partners open the card link, PANC introduces our company and answers first questions; anything that needs a person comes to me for approval.",
-      pancCreate: "Create · manage PANC card ↗",
+      pancTitle: "AI assistant card & AI assistant card·Pickle guide",
+      pancSub: "Create our company's AI persona card (AI assistant card) and use it together with my Pickle (AI assistant) in daily work.",
+      pancCardTitle: "Our company AI assistant card",
+      pancCardBody: "AI assistant card is an AI persona card backed by a verified real business identity. When customers or partners open the card link, AI assistant card introduces our company and answers first questions; anything that needs a person comes to me for approval.",
+      pancCreate: "Create · manage AI assistant card ↗",
       pancStep1: "Create our company card at panc.krsys.net and link it with the same email as this account.",
       pancStep2: "Check the company introduction, contact and scope, and switch on only what should be public.",
-      pancStep3: "Put the card link on your website, signature and replies — PANC handles first responses 24/7.",
-      pancStatusLbl: "PANC link",
+      pancStep3: "Put the card link on your website, signature and replies — AI assistant card handles first responses 24/7.",
+      pancStatusLbl: "AI assistant card link",
       pancStatusNone: "No link information yet — create the card at the address above and link it with this account's email.",
       pancStatusHint: "Card address: panc.krsys.net",
-      pancGuideTitle: "Pickle × PANC in practice",
+      pancGuideTitle: "Pickle × AI assistant card in practice",
       pancG1T: "① First response to customers & partners",
-      pancG1B: "Share the PANC card and PANC answers questions from our company information first. Anything it cannot answer comes to me.",
+      pancG1B: "Share the AI assistant card and AI assistant card answers questions from our company information first. Anything it cannot answer comes to me.",
       pancG2T: "② Pre-arrangement with other AI assistants",
-      pancG2B: "The other company's Pickle or PANC agrees on schedule and terms first. Just tell Pickle: \"pre-arrange with this partner using our PANC card\".",
+      pancG2B: "The other company's Pickle or AI assistant card agrees on schedule and terms first. Just tell Pickle: \"pre-arrange with this partner using our AI assistant card\".",
       pancG3T: "③ CS exception approval",
       pancG3B: "Discounts, compensation or special requests the AI cannot decide come to the approval queue in the CS inbox tab. The owner chooses approve, reject or transfer to sales.",
       pancG4T: "④ Company intro & catalogue delivery",
-      pancG4B: "PANC and Pickle pass on the company introduction and product catalogue stored in KAMF setup straight to partners.",
-      pancHint: "Order: ① create the PANC card → ② add company intro and catalogue in KAMF setup → ③ tell Pickle to connect PANC.",
-      pancOpen: "Open PANC card ↗",
+      pancG4B: "AI assistant card and Pickle pass on the company introduction and product catalogue stored in KAMF setup straight to partners.",
+      pancHint: "Order: ① create the AI assistant card → ② add company intro and catalogue in KAMF setup → ③ tell Pickle to connect AI assistant card.",
+      pancOpen: "Open AI assistant card ↗",
       pancGuideLink: "Pickle integration guide (AIDODO) ↗",
       colTitle: "Pre-arrangement & collaboration",
-      colSub: "See and approve arrangements, meetings and collaboration agreed in advance with outside AI assistants or partners' PANC/Pickle.",
+      colSub: "See and approve arrangements, meetings and collaboration agreed in advance with outside AI assistants or partners' AI assistant card/Pickle.",
       colHistory: "Recent pre-arrangement & collaboration",
-      colEmpty: "No pre-arrangement or collaboration history yet. Share the PANC card or request an arrangement below and it will collect here.",
+      colEmpty: "No pre-arrangement or collaboration history yet. Share the AI assistant card or request an arrangement below and it will collect here.",
       colReqTitle: "Request a pre-arrangement",
       colReqPartner: "Partner",
-      colReqPartnerPh: "e.g. ○○ Corp purchasing team · partner PANC name",
+      colReqPartnerPh: "e.g. ○○ Corp purchasing team · partner AI assistant card name",
       colReqTopic: "Topic",
       colReqTopicPh: "e.g. group booking for 20 — quote and schedule",
       colReqWhen: "Preferred time",
@@ -4329,7 +4354,7 @@
       colReqMemo: "Memo",
       colReqMemoPh: "Terms and requests",
       colReqSave: "Record request",
-      colReqSaved: "Request recorded — kept on this device and passed on once PANC/Pickle is linked.",
+      colReqSaved: "Request recorded — kept on this device and passed on once AI assistant card/Pickle is linked.",
       colReqNeed: "Enter a partner and a topic.",
       colStatusReq: "Requested",
       colStatusOk: "Confirmed",
@@ -4339,7 +4364,7 @@
       colFromMine: "My request",
       colConfirm: "Confirm",
       colHold: "Hold",
-      colOpenPanc: "Start arranging on PANC ↗",
+      colOpenPanc: "Start arranging on AI assistant card ↗",
       colLoadErr: "Some history could not be loaded.",
       colNote: "History combines my Pickle delegated run log (/v1/delegation/actions), my inquiries and requests recorded on this screen.",
       linkTitle: "KAMF setup",
@@ -4392,7 +4417,7 @@
       billPlanPilotL1: "Onboarding · basic AI response",
       billPlanPilotL2: "No payment for 3 months (one store, VAT excl.)",
       billPlanPilotL3: "Decide after the pilot whether to continue",
-      billPlanGeoN: "GEO AI citation tracking",
+      billPlanGeoN: "AI search optimisation AI citation tracking",
       billPlanGeoP: "KRW 99,000/mo",
       billPlanGeoP2: "Members 79,000 · first month 69,000",
       billPlanGeoL1: "16-item measured audit · 6-AI citation test free",
@@ -4406,7 +4431,7 @@
       billInvNote: "Actual values from the unified member invoices (/v1/account/invoices).",
       billPayLink: "View payments & receipts on pay.aidodo.kr ↗",
       billNote: "KRW amounts exclude VAT. Submissions are enquiries; final price, schedule and contract are confirmed by a human reply. AIDODO is non-custodial — it never holds payment funds.",
-      billGeoFree: "GEO audit (16-item measured audit · 6-AI citation test) is free — run it at geo.aidodo.kr →",
+      billGeoFree: "AI search optimisation audit (16-item measured audit · 6-AI citation test) is free — run it at geo.aidodo.kr →",
       previewCard: "KAMF company MY preview",
       previewCardSub: "Dedicated screen for KAMF companies & stores",
     },
@@ -4541,7 +4566,7 @@
     consent: { ko: "기업/사장님 동의·개통", en: "Company/owner consent" },
     jsonld: { ko: "구조화 데이터 (JSON-LD)", en: "Structured data (JSON-LD)" },
     ai_manager: { ko: "AI 매니저 (예약·문의·CS)", en: "AI manager (booking · CS)" },
-    multilingual_mcp: { ko: "다국어 · MCP 연결", en: "Multilingual · MCP" },
+    multilingual_mcp: { ko: "다국어 · 외부 AI 연결", en: "Multilingual · external AI link" },
     menu_service: { ko: "업종·서비스·메뉴 안내", en: "Category · service · menu" },
     website: { ko: "홈페이지", en: "Website" },
     company_info: { ko: "기업 정보", en: "Company info" },
@@ -4603,6 +4628,7 @@
   function kmRender() {
     const root = $("#kamfMy");
     if (!root || !state.me) return;
+    try { document.title = "KAMF MY · 캄프 사장님 MY — AIDODO 통합 회원"; } catch (e) {}
     const name = kmCompany() || "—";
     const h1 = $("#kmH1"); if (h1) h1.textContent = kt("h1", { company: name });
     const lead = $("#kmLead"); if (lead) lead.textContent = kt("lead");
@@ -4859,7 +4885,7 @@
   function kmGapActionHtml(it) {
     const key = String(it.key || "");
     if (key === "website" || key === "homepage") return `<button type="button" class="km-btn sm" data-km-go="link">${esc(kt("geoFixLink"))}</button>`;
-    if (key === "consent") return `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>`;
+    if (key === "consent") return `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>`;
     if (key === "ai_center") return `<a class="km-btn sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("geoFixCs"))}</a>`;
     const u = "https://geo.aidodo.kr/#diagnose";
     return `<a class="km-btn sm" href="${u}" target="_blank" rel="noopener">${esc(kt("geoFixGeo"))}</a>`;
@@ -4987,7 +5013,7 @@
           ${typeof up.to_value === "number" ? `<span class="km-badge orange">${esc(kt("geoGain", { n: up.delta || (up.to_value - (rd?.value || 0)) }))}</span><span class="km-txt">${esc(kt("geoTransitionNone", { n: up.to_value }))}</span>` : ""}`}
         ${(up.message && (en ? up.message.en : up.message.ko)) ? `<span class="km-txt">${esc(en ? up.message.en : up.message.ko)}</span>` : ""}
         ${Array.isArray(up.opens) && up.opens.length ? `<div class="km-actions">${up.opens.slice(0, 4).map((x) => `<span class="km-badge neutral">${esc(x)}</span>`).join("")}</div>` : ""}
-        ${st !== "active" ? `<div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a></div>` : ""}
+        ${st !== "active" ? `<div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a></div>` : ""}
       </div>
     </div>`;
 
@@ -5102,15 +5128,15 @@
       draft: { ko: "안녕하세요, 토요일 18:00 4인석 예약 가능합니다. 주차는 매장 뒤편 2대 무료입니다. 예약 확정을 원하시면 성함·연락처를 회신해 주세요. (사장님 승인 후 발송됩니다.)",
         en: "Hello — a table for four at 18:00 on Saturday is available. Two parking spaces behind the store are free. Reply with your name and number to confirm. (Sent after owner approval.)" },
       ppr: { ko: "일반 응대 · 예약 가능", en: "Routine · booking possible" } },
-    { id: "demo-ppr-1", kind: "ppr", site: { ko: "거래처 문의 · 판크", en: "Partner enquiry · PANC" }, name: "○○기업 구매팀", contact: "buyer@****.co.kr", at: "12-18 09:15",
+    { id: "demo-ppr-1", kind: "ppr", site: { ko: "거래처 문의 · AI 비서 명함", en: "Partner enquiry · AI assistant card" }, name: "○○기업 구매팀", contact: "buyer@****.co.kr", at: "12-18 09:15",
       q: { ko: "단체 20명 예약 시 10% 할인(초대 손님 2명 무상)이 가능한지 문의드립니다.", en: "We would like to book for 20 — could you offer 10% off (and two complimentary guests)?" },
       draft: { ko: "일반 응대 범위를 넘는 할인 요청이라 대표님 승인으로 올렸습니다. 승인 / 반려 / 영업이관 중 하나를 골라 주세요.",
         en: "This discount is beyond routine responses, so it has been sent to the owner for approval. Choose approve, reject or transfer to sales." },
       ppr: { ko: "예외 할인 · 승인 필요", en: "Exception discount · approval needed" } },
     { id: "demo-ppr-2", kind: "ppr", site: { ko: "거래처 문의 · 이메일", en: "Partner enquiry · email" }, name: "△△여행사", contact: "team@****.kr", at: "12-17 16:20",
       q: { ko: "주말 단체 투어 30명 견적과 케이터링 조율이 가능한지 문의드립니다.", en: "Could you quote a weekend group tour for 30 and arrange catering?" },
-      draft: { ko: "금액·조건 협의가 필요한 단체 건입니다. 영업이관을 고르면 담당자(판크)에게 넘어가 사전조율을 이어 갑니다.",
-        en: "This group booking needs price and terms. Choosing transfer to sales hands it to the owner's PANC for pre-arrangement." },
+      draft: { ko: "금액·조건 협의가 필요한 단체 건입니다. 영업이관을 고르면 담당자(AI 비서 명함)에게 넘어가 사전조율을 이어 갑니다.",
+        en: "This group booking needs price and terms. Choosing transfer to sales hands it to the owner's AI assistant card for pre-arrangement." },
       ppr: { ko: "단체·제휴 · 영업이관 후보", en: "Group/partnership · sales transfer candidate" } },
   ];
   function kmDecisionBadge(id) {
@@ -5162,7 +5188,7 @@
           <div class="km-step"><span class="n">2</span><span>${esc(kt("csStep2"))}</span></div>
           <div class="km-step"><span class="n">3</span><span>${esc(kt("csStep3"))}</span></div>
         </div>
-        <div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>
+        <div class="km-actions"><a class="km-btn sm primary" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>
           <a class="km-btn sm" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("csOpenCs"))}</a></div>
       </div>`;
     }
@@ -5405,14 +5431,14 @@
     const v = kmProfileValues();
     const c = kmConsentState();
     const cat = kmLocal().catalog || [];
-    const head = kmPhead("⑤", kt("linkTitle"), `<a class="km-btn" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("linkOpenOwner"))}</a>`);
+    const head = kmPhead("⑤", kt("linkTitle"), `<a class="km-btn" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("linkOpenOwner"))}</a>`);
     const consentMsg = c === "active" ? kt("linkConsentActive") : c === "verified_pending" ? kt("linkConsentPending") : kt("linkConsentNone");
     const matchMsg = KM.matched ? kt("linkMatched", { name: KM.matched.name }) : (KM.matchedChecked ? kt("linkNoMatch") : "");
     const body = `<p class="lead">${esc(kt("linkSub"))}</p>
       <div class="km-card soft" style="margin-bottom:14px">
         <div class="km-actions"><span class="km-lbl">${esc(kt("linkConsent"))}</span>${kmConsentBadge(c)}${matchMsg ? `<span class="tiny muted">${esc(matchMsg)}</span>` : ""}</div>
         <div class="km-txt">${esc(consentMsg)}</div>
-        <div class="km-actions">${c !== "active" ? `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/?mode=owner" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>` : ""}
+        <div class="km-actions">${c !== "active" ? `<a class="km-btn sm primary" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("geoConsentCta"))}</a>` : ""}
           <button type="button" class="km-btn sm" data-km-act="geo-rerun-link">↻ ${esc(kt("geoRerun"))}</button></div>
       </div>
       <form class="km-form" id="kmLinkForm" novalidate autocomplete="off" onsubmit="return false">
@@ -7133,6 +7159,12 @@
     }
     if (password.length < 8) {
       showAlert("err", esc(t("errWeakPw")));
+      return;
+    }
+    const termsChk = $("#signupTerms");
+    if (termsChk && !termsChk.checked) {
+      showAlert("err", esc(t("signupTermsReq")));
+      termsChk.focus();
       return;
     }
     state.busy = true;
