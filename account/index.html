@@ -742,13 +742,87 @@
     .auth-card .trade-notice{padding:9px 10px;margin-bottom:11px}
     .field{margin-bottom:10px}
   }
+
+  /* ── ☰ 접힘형 사이드 서랍 — portal·admin 과 같은 톤. 기본 접힘, 헤더 ☰ → 왼쪽에서 열린다 ── */
+  .nav-toggle{flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;padding:0}
+  .nav-toggle:hover{background:rgba(255,255,255,.14)}
+  .nav-toggle:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  .nav-toggle svg{width:19px;height:19px}
+  .side-veil{position:fixed;inset:0;z-index:55;background:rgba(11,23,48,.48)}
+  .side-veil[hidden]{display:none}
+  nav.side{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(300px,86vw);
+    display:flex;flex-direction:column;padding:0 12px 20px;background:#fff;border-right:1px solid var(--line);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:#cbd6e6 transparent;
+    box-shadow:0 24px 60px -28px rgba(15,30,61,.5);
+    transform:translateX(-102%);visibility:hidden;
+    transition:transform .22s ease,visibility .22s ease}
+  nav.side::-webkit-scrollbar{width:6px}
+  nav.side::-webkit-scrollbar-thumb{background:#d2dbe9;border-radius:999px}
+  body.nav-open nav.side{transform:none;visibility:visible}
+  body.nav-open{overflow:hidden}
+  .side-head{position:sticky;top:0;z-index:2;flex:none;display:flex;align-items:center;gap:9px;
+    margin:0 -12px 8px;padding:0 12px 0 16px;height:58px;background:#fff;border-bottom:1px solid var(--line)}
+  .side-head .brand-mark{width:26px;height:26px;border-radius:8px;font-size:12px;flex:none}
+  .side-head b{font-size:13.5px;font-weight:750;letter-spacing:-.01em;color:var(--navy);line-height:1.2;min-width:0}
+  .side-head b small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:9px;border:1px solid var(--line);
+    background:#fff;color:var(--muted);font-size:14px;line-height:1;display:grid;place-items:center;padding:0}
+  .side-x:hover{background:var(--surface);color:var(--navy)}
+  .side-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .side-grp{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .side-grp + .side-grp{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+  .side-h{margin:0 0 3px;padding:0 10px;display:flex;align-items:baseline;gap:6px;
+    font-size:10.3px;font-weight:800;letter-spacing:.09em;color:#8a97ab;line-height:1.5;white-space:nowrap;overflow:hidden}
+  .side-h i{font-style:normal;font-size:9.4px;font-weight:700;letter-spacing:.04em;color:#b0bac9;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  nav.side .nav-btn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:transparent;
+    border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:600;color:#3b4a66;text-align:left;text-decoration:none;line-height:1.35}
+  nav.side .nav-btn:hover{background:#eef2f9;text-decoration:none}
+  nav.side .nav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  nav.side .nav-btn.on{background:var(--accent-soft);border-color:#cfe0ff;color:var(--navy);font-weight:750}
+  nav.side .nav-btn .n{flex:none;min-width:18px;font-size:11px;font-weight:800;color:#8a97ab;letter-spacing:0}
+  nav.side .nav-btn.on .n{color:var(--accent)}
+  nav.side .nav-btn .lb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav.side .nav-btn .ext{margin-left:auto;flex:none;font-size:10.3px;font-weight:700;color:var(--grey);white-space:nowrap}
+  nav.side .nav-btn.danger{color:#a53126}
+  nav.side .nav-btn.danger:hover{background:var(--danger-soft)}
+  nav.side .nav-btn.plat{padding:7px 10px;font-size:12.8px;gap:8px}
+  .side-note{margin:2px 10px 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .side-foot{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+  .side-foot a{color:var(--accent);font-weight:650}
+  #actPanel,#profilePanel,#space{scroll-margin-top:74px}
+  @media (prefers-reduced-motion:reduce){ nav.side{transition:none} }
+  @media (max-width:560px){
+    .top-inner{gap:8px;padding:0 12px}
+    .top-inner .brand{min-width:0}
+    .top-inner .brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .top-inner .brand-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .top-right{gap:6px}
+    .who{max-width:92px}
+  }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
 
+<!-- ☰ 접힘형 사이드 서랍 — 기본 접힘. 헤더 ☰ / 베일 / ✕ / ESC 로 여닫는다 (portal·admin 과 같은 톤) -->
+<div class="side-veil" id="sideVeil" hidden></div>
+<nav class="side" id="sideNav" aria-label="마이페이지 메뉴" aria-hidden="true">
+  <div class="side-head">
+    <div class="brand-mark">A</div>
+    <b id="sideTitle">마이페이지<small id="sideSub">AIDODO 통합 회원</small></b>
+    <button class="side-x" id="navClose" type="button" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <div class="side-body" id="sideBody"></div>
+  <div class="side-foot" id="sideFoot"></div>
+</nav>
+
 <header class="top">
   <div class="top-inner">
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="sideNav" aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="https://cloud.aidodo.kr/">
       <div class="brand-mark">A</div>
       <div class="brand-name">AIDODO <small data-i18n="brandSub">통합 회원 · 마이페이지</small></div>
@@ -1117,7 +1191,7 @@
     <div class="grid">
       <!-- 프로필 -->
       <div>
-        <div class="panel">
+        <div class="panel" id="profilePanel">
           <div class="me-head">
             <div class="avatar" id="avatar">A</div>
             <div style="min-width:0">
@@ -1590,6 +1664,29 @@
       quickLinks: "바로가기",
       viewAllMy: "전체 서비스 MY 보기 →",
       backSiteMy: "← 이 사이트 MY만 보기",
+      sideTitle: "마이페이지",
+      sideSub: "AIDODO 통합 회원",
+      sideMenuOpen: "메뉴 열기",
+      sideMenuClose: "메뉴 닫기",
+      sideGrpSite: "이 서비스 메뉴",
+      sideGrpHintSite: "This service menu",
+      sideGrpAll: "내 MY",
+      sideGrpHintAll: "My page",
+      sideGrpMove: "이동",
+      sideGrpHintMove: "Go to",
+      sideGrpAccount: "계정",
+      sideGrpHintAccount: "Account",
+      sideGrpPlatforms: "11대 플랫폼 바로가기",
+      sideGrpHintPlatforms: "11 platforms",
+      sideBackSite: "해당 사이트로 돌아가기",
+      sideAccountSet: "계정 설정",
+      sideInq: "내 문의",
+      sideAct: "내 활동",
+      sideProfile: "프로필",
+      sideSettle: "정산",
+      sideDevices: "로그인 기기",
+      sideGuestNote: "로그인하면 내 문의·활동·정산 메뉴가 여기에 열립니다.",
+      sideHome: "AIDODO 홈",
       portalSub: "승인·TRACE",
       kamfOwnerBtn: "사장님 관리 화면",
       tradeMyBtn: "Trade MY",
@@ -1963,6 +2060,29 @@
       quickLinks: "Quick links",
       viewAllMy: "View all services MY →",
       backSiteMy: "← This site's MY only",
+      sideTitle: "My page",
+      sideSub: "AIDODO account",
+      sideMenuOpen: "Open menu",
+      sideMenuClose: "Close menu",
+      sideGrpSite: "This service menu",
+      sideGrpHintSite: "이 서비스 메뉴",
+      sideGrpAll: "My page",
+      sideGrpHintAll: "내 MY",
+      sideGrpMove: "Go to",
+      sideGrpHintMove: "이동",
+      sideGrpAccount: "Account",
+      sideGrpHintAccount: "계정",
+      sideGrpPlatforms: "11 platforms",
+      sideGrpHintPlatforms: "11대 플랫폼 바로가기",
+      sideBackSite: "Back to the site",
+      sideAccountSet: "Account settings",
+      sideInq: "My inquiries",
+      sideAct: "My activity",
+      sideProfile: "Profile",
+      sideSettle: "Payouts",
+      sideDevices: "Signed-in devices",
+      sideGuestNote: "Sign in to see your inquiries, activity and payouts here.",
+      sideHome: "AIDODO home",
       portalSub: "Approvals · TRACE",
       kamfOwnerBtn: "Owner console",
       tradeMyBtn: "Trade MY",
@@ -2277,6 +2397,7 @@
     if (langSelectEl) langSelectEl.value = state.lang;
     refreshLoginNotice();
     renderSignupRoles();
+    renderSideNav();
     if (state.me) renderDash();
   }
 
@@ -2753,6 +2874,8 @@
     $("#authView").classList.remove("hidden");
     $("#logoutBtn").classList.add("hidden");
     $("#whoBox").classList.add("hidden");
+    closeSideNav();
+    renderSideNav();
     setTab(tab);
   }
 
@@ -4504,6 +4627,7 @@
     });
     try { history.replaceState(null, "", location.pathname + location.search + "#km-" + tab); } catch { /* noop */ }
     kmLoadTab(tab);
+    renderSideNav();
   }
   function kmLoadTab(tab) {
     if (tab === "geo") kmEnsureGeo();
@@ -4548,6 +4672,7 @@
     if (onT) tmRender();
     if (onB2b) bmRender();
     if (onBpo) bpRender();
+    renderSideNav();
   }
   function renderMySwitch(anyDedicated, ctx, showAll) {
     const bar = $("#mySwitchBar"), btn = $("#mySwitchBtn"), lab = $("#msCtx");
@@ -5886,6 +6011,7 @@
     });
     try { history.replaceState(null, "", location.pathname + location.search + "#tm-" + tab); } catch { /* noop */ }
     tmRender();
+    renderSideNav();
   }
 
   /* ── Trade MY 진입·모드 ── */
@@ -6412,6 +6538,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
     });
     try { history.replaceState(null, "", location.pathname + location.search + "#bm-" + tab); } catch { /* noop */ }
+    renderSideNav();
   }
   function bmTabFromUrl() {
     try {
@@ -6717,6 +6844,7 @@
       b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false");
     });
     try { history.replaceState(null, "", location.pathname + location.search + "#bp-" + tab); } catch { /* noop */ }
+    renderSideNav();
   }
   function bpTabFromUrl() {
     try {
@@ -7361,6 +7489,178 @@
     await dropSso();
     clearSession();
     showAuth("login");
+  });
+
+  // ── ☰ 접힘형 사이드 서랍 — 헤더 ☰ / 베일 / ✕ / ESC / 항목 클릭에서 닫힌다 (portal·admin 과 같은 톤) ──
+  //   · 전용 MY(?site=kamf·trade·b2b·bpo): 그 서비스의 탭 메뉴 + 전체 서비스 MY 보기 + 해당 사이트로 돌아가기 + 계정 설정/로그아웃
+  //   · 통합 MY(?all=1 · 일반 진입): 내 문의·활동·프로필·정산·로그인 기기 + 11대 플랫폼 바로가기 + 계정 설정/로그아웃
+  const SIDE_PLATFORMS = [
+    { ico: "A", name: "AIDODO", host: "aidodo.kr", href: "https://aidodo.kr/" },
+    { ico: "AX", name: "AXC", host: "axc.aidodo.kr", href: "https://axc.aidodo.kr/" },
+    { ico: "C", name: "AX Cloud", host: "cloud.aidodo.kr", href: "https://cloud.aidodo.kr/" },
+    { ico: "B", name: "AIDODO B2B", host: "b2b.aidodo.kr", href: "https://b2b.aidodo.kr/" },
+    { ico: "V", name: "AI BPO", host: "bpo.aidodo.kr", href: "https://bpo.aidodo.kr/" },
+    { ico: "₩", name: "AIDODO Pay", host: "pay.aidodo.kr", href: "https://pay.aidodo.kr/" },
+    { ico: "K", name: "KAMF", host: "kamf.aidodo.kr", href: "https://kamf.aidodo.kr/" },
+    { ico: "P", name: "AIDODO PRO", host: "pro.aidodo.kr", href: "https://pro.aidodo.kr/" },
+    { ico: "S", name: "AIDODO Showcase", host: "showcase.aidodo.kr", href: "https://showcase.aidodo.kr/" },
+    { ico: "G", name: "AIDODO GEO", host: "geo.aidodo.kr", href: "https://geo.aidodo.kr/" },
+    { ico: "T", name: "AIDODO Trade", host: "trade.aidodo.kr", href: "https://trade.aidodo.kr/" },
+  ];
+  const SIDE_SITE = {
+    kamf: { root: "#kamfMy", meta: KM_TAB_META, cur: () => KM.tab, mod: "km", lbl: (k) => kt(k) },
+    trade: { root: "#tradeMy", meta: TM_TAB_META, cur: () => TM.tab, mod: "tm", lbl: (k) => tt(k) },
+    b2b: { root: "#b2bMy", meta: BM_TAB_META, cur: () => BM.tab, mod: "bm", lbl: (k) => bt(k) },
+    bpo: { root: "#bpoMy", meta: BP_TAB_META, cur: () => BP.tab, mod: "bp", lbl: (k) => bpt(k) },
+  };
+
+  function sideIsOpen() { return document.body.classList.contains("nav-open"); }
+  function sideMode() {
+    if (!state.me) return { kind: "guest" };
+    for (const site of ["kamf", "trade", "b2b", "bpo"]) {
+      const el = $(SIDE_SITE[site].root);
+      if (el && !el.hidden) return { kind: "site", site };
+    }
+    return { kind: "all" };
+  }
+  function sideGroup(key, hintKey, items) {
+    if (!items || !items.length) return "";
+    return `<div class="side-grp"><p class="side-h">${esc(t(key))}<i>${esc(t(hintKey))}</i></p>${items.join("")}</div>`;
+  }
+  function sidePlatformLinks() {
+    return SIDE_PLATFORMS.map((p) =>
+      `<a class="nav-btn plat" href="${esc(p.href)}" target="_blank" rel="noopener" data-side-plat="${esc(p.host)}">` +
+      `<span class="n">${esc(p.ico)}</span><span class="lb">${esc(p.name)}</span><span class="ext">${esc(p.host)} ↗</span></a>`
+    );
+  }
+  function renderSideNav() {
+    const body = $("#sideBody"), foot = $("#sideFoot"), head = $("#sideTitle"), toggle = $("#navToggle");
+    if (!body) return;
+    const lang = state.lang === "en" ? "en" : "ko";
+    const mode = sideMode();
+    const site = mode.kind === "site" ? mode.site : "";
+    const info = site ? SITE_CTX[site] : null;
+    const open = sideIsOpen();
+    if (head) head.innerHTML = `${esc(t("sideTitle"))}<small>${esc(info ? (info.title[lang] || info.title.ko) : t("sideSub"))}</small>`;
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", t(open ? "sideMenuClose" : "sideMenuOpen"));
+    }
+    const closeBtn = $("#navClose"); if (closeBtn) closeBtn.setAttribute("aria-label", t("sideMenuClose"));
+    let html = "";
+    if (mode.kind === "site") {
+      const cfg = SIDE_SITE[site];
+      const cur = cfg.cur();
+      const tabs = cfg.meta.map(([id, n, key]) =>
+        `<button type="button" class="nav-btn${cur === id ? " on" : ""}" data-side-tab="${cfg.mod}:${esc(id)}"${cur === id ? ' aria-current="page"' : ""}>` +
+        `<span class="n">${esc(n)}</span><span class="lb">${esc(cfg.lbl(key))}</span></button>`);
+      html += sideGroup("sideGrpSite", "sideGrpHintSite", tabs);
+      let siteHref = info ? info.href : "#";
+      let siteHost = "";
+      if (info) { try { const u = new URL(info.href); siteHref = u.origin + "/"; siteHost = u.hostname.replace(/^www\./, ""); } catch { /* noop */ } }
+      html += sideGroup("sideGrpMove", "sideGrpHintMove", [
+        `<button type="button" class="nav-btn" data-side-act="all"><span class="lb">${esc(t("viewAllMy"))}</span></button>`,
+        `<a class="nav-btn" href="${esc(siteHref)}" target="_blank" rel="noopener" data-side-link="site"><span class="lb">${esc(t("sideBackSite"))}</span><span class="ext">${esc(siteHost)} ↗</span></a>`,
+      ]);
+      html += sideGroup("sideGrpAccount", "sideGrpHintAccount", [
+        `<button type="button" class="nav-btn" data-side-act="account"><span class="lb">${esc(t("sideAccountSet"))}</span></button>`,
+        `<button type="button" class="nav-btn danger" data-side-act="logout"><span class="lb">${esc(t("logout"))}</span></button>`,
+      ]);
+    } else if (mode.kind === "all") {
+      html += sideGroup("sideGrpAll", "sideGrpHintAll", [
+        `<button type="button" class="nav-btn" data-side-act="inq"><span class="lb">${esc(t("sideInq"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="activity"><span class="lb">${esc(t("sideAct"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="profile"><span class="lb">${esc(t("sideProfile"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="settle"><span class="lb">${esc(t("sideSettle"))}</span></button>`,
+        `<button type="button" class="nav-btn" data-side-act="devices"><span class="lb">${esc(t("sideDevices"))}</span></button>`,
+      ]);
+      html += sideGroup("sideGrpPlatforms", "sideGrpHintPlatforms", sidePlatformLinks());
+      html += sideGroup("sideGrpAccount", "sideGrpHintAccount", [
+        `<button type="button" class="nav-btn" data-side-act="account"><span class="lb">${esc(t("sideAccountSet"))}</span></button>`,
+        `<button type="button" class="nav-btn danger" data-side-act="logout"><span class="lb">${esc(t("logout"))}</span></button>`,
+      ]);
+    } else {
+      html += sideGroup("sideGrpPlatforms", "sideGrpHintPlatforms", sidePlatformLinks());
+      html += `<p class="side-note">${esc(t("sideGuestNote"))}</p>`;
+    }
+    body.innerHTML = html;
+    if (foot) {
+      foot.innerHTML = `<a href="https://aidodo.kr/" target="_blank" rel="noopener">${esc(t("sideHome"))} ↗</a> · ` +
+        `<a href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">AX Cloud ↗</a>`;
+    }
+  }
+  function openSideNav() {
+    const side = $("#sideNav"), veil = $("#sideVeil"), btn = $("#navToggle");
+    if (!side) return;
+    renderSideNav();
+    document.body.classList.add("nav-open");
+    if (veil) veil.hidden = false;
+    side.setAttribute("aria-hidden", "false");
+    if (btn) { btn.setAttribute("aria-expanded", "true"); btn.setAttribute("aria-label", t("sideMenuClose")); }
+    const cur = side.querySelector(".nav-btn.on") || side.querySelector(".nav-btn");
+    if (cur) { try { cur.focus({ preventScroll: true }); } catch { /* noop */ } }
+  }
+  function closeSideNav() {
+    if (!sideIsOpen()) { const v = $("#sideVeil"); if (v) v.hidden = true; return; }
+    document.body.classList.remove("nav-open");
+    const veil = $("#sideVeil"); if (veil) veil.hidden = true;
+    const side = $("#sideNav"); if (side) side.setAttribute("aria-hidden", "true");
+    const btn = $("#navToggle"); if (btn) { btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", t("sideMenuOpen")); }
+    const cur = document.activeElement;
+    if (side && cur && side.contains(cur) && btn) { try { btn.focus({ preventScroll: true }); } catch { /* noop */ } }
+  }
+  function sideScrollTo(sel) {
+    const el = $(sel);
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch { el.scrollIntoView(); }
+  }
+  function sideGoSection(act) {
+    if (act === "activity") {
+      const p = $("#actPanel");
+      if (p && p.hidden) initActivity();
+      setAct("requests");
+      sideScrollTo("#actPanel");
+    } else if (act === "inq") { setSpace("inquiries"); sideScrollTo("#space"); }
+    else if (act === "settle") { setSpace("payouts"); sideScrollTo("#space"); }
+    else if (act === "devices") { setSpace("sessions"); sideScrollTo("#space"); }
+    else if (act === "profile") { sideScrollTo("#profilePanel"); }
+  }
+  function sideGoAccount() {
+    if (!state.me) return;
+    if (!state.showAll) setAllMode(true);
+    ensureUnifiedLoaded();
+    sideScrollTo("#profilePanel");
+    setTimeout(() => sideScrollTo("#profilePanel"), 140);
+  }
+
+  const sideNavEl = $("#sideNav"), sideVeilEl = $("#sideVeil"), navToggleEl = $("#navToggle"), navCloseEl = $("#navClose");
+  if (navToggleEl) navToggleEl.addEventListener("click", () => (sideIsOpen() ? closeSideNav() : openSideNav()));
+  if (navCloseEl) navCloseEl.addEventListener("click", closeSideNav);
+  if (sideVeilEl) sideVeilEl.addEventListener("click", closeSideNav);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sideIsOpen()) closeSideNav(); });
+  if (sideNavEl) sideNavEl.addEventListener("click", (e) => {
+    const tabBtn = e.target.closest ? e.target.closest("[data-side-tab]") : null;
+    if (tabBtn) {
+      const [mod, id] = String(tabBtn.getAttribute("data-side-tab") || "").split(":");
+      if (mod === "km") kmShowTab(id);
+      else if (mod === "tm") tmShowTab(id);
+      else if (mod === "bm") bmShowTab(id);
+      else if (mod === "bp") bpShowTab(id);
+      closeSideNav();
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { window.scrollTo(0, 0); }
+      return;
+    }
+    const actBtn = e.target.closest ? e.target.closest("[data-side-act]") : null;
+    if (actBtn) {
+      const act = actBtn.getAttribute("data-side-act");
+      closeSideNav();
+      if (act === "logout") { const lo = $("#logoutBtn"); if (lo) lo.click(); }
+      else if (act === "account") sideGoAccount();
+      else if (act === "all") { setAllMode(true); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { window.scrollTo(0, 0); } }
+      else sideGoSection(act);
+      return;
+    }
+    if (e.target.closest && e.target.closest("a")) closeSideNav();
   });
 
   // ── 시작 ────────────────────────────────────────────
