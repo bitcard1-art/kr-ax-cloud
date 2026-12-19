@@ -1,3 +1,15 @@
+## 2026-12-20 (1) — 🖥️ 어드민 `#trace` 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장(본부 간 협의) · 전체 5단계 흐름 상황판
+
+- **요청**: 이영도 의장 — "Admin 에서 내가 확인, 볼수 있게 만들고" · "도도광장은 부서간, 본분간 협의 공간을 만들어야지!"
+- **커밋**: `f3bd3f4`(통합 TRACE 상황판·5단계 흐름·도도 광장) → `29efe4b`(협의 표시·폴백 배지·검증 스크립트) → `513ceef`(overview 협의 현황) → `6160fc2`(협의 집계 정확화) — `admin/index.html` 만 수정, `cloud.aidodo.kr/admin/` 배포.
+- **`overview` — 🧭 AIDODO 5단계 전체 흐름(`#ovFlow`)**: 인입 창구(문의·CS·TRACE 인입) → 본부 실행·부서 협업(협업 기록·영역·🏛️ 도도 광장 협의 현황·기록) → 통합 TRACE 6단계(진행·승인 대기·종결·차단) → 자율 게이트 A0~A5·의장 PPR 승인선(A4·A5·A0~A3·도도 오피스 결재 큐) → 가르미×에듀·RSI(TRACE Feedback 기록). 값은 `/v1/platform/overview`·`/v1/admin/cs/summary`·`/v1/admin/trace/unified`·`/v1/admin/trace/dodo/queue`·`/v1/dodo/worklog` 실응답만 사용(하드코딩 없음). 카드 버튼으로 `#trace` 필터 점프.
+- **`#trace` — 🧭 통합 TRACE 6단계 상황판(`#utPanel`)**: `GET /v1/admin/trace/unified?limit=500` 실데이터. 통계 카드(전체·진행 중·사람 승인 대기·종결·차단, 클릭 필터) · 필터(키워드·인입 사이트·업무 영역·상태·자율 게이트 A0~A5/자동/사람 승인 · 테스트·시뮬레이션 건 기본 숨김 토글) · 카드마다 상태·게이트 배지·담당(모듈)·6단계 진행바(상황·판단·근거·실행·결과·피드백)·판단 요약 · **펼쳐 보기**: `GET /v1/admin/trace/unified/:traceId` → 6단계 처리 과정(행위자·요약·payload) · 판단 근거(증거 목록·신뢰도·대안·미결) · 자율 게이트·PPR 승인 상태(사유·검토자·도도 오피스 결재 문서·PPR 히스토리) · 연결 원장.
+- **🛡️ 자율 게이트 A0~A5 · 의장 PPR 승인선(`#utApprovePanel`)**: 승인 대기(A4·A5·`requires_human`) ↔ 승인 결과(종결·반려) 2열, `GET /v1/admin/trace/dodo/queue` 결재 대기 큐 표시, 항목 클릭 시 해당 TRACE로 점프. 네비 `navTrace` 배지 = 승인 대기 건수.
+- **🏛️ 도도 광장(`#wfPanel`)**: `GET /v1/dodo/worklog`(TRACE 원장 trace_logs + 통합 TRACE 직결, admin). ① 협의 안건 — 주관 본부 ↔ 협조 본부, 협의 상태(협의중·합의완료·이관·의장 승인 요청), 안건·판단 근거·요청 결과, 주고받은 협의 의견 스레드(의견·검토·조건·산출물) + 이벤트 이력 + 의장 승인 상신 문서 ② 업무 처리·산출물 기록 — 주관·협조, 처리 내용, 결과·공유 포인트. 구분(협의/기록)·본부·유형·상태·키워드·테스트 필터. 통합 TRACE 목록·상세에서도 협의 안건이면 `consult.trace_id`로 결합해 주관↔협조·협의 상태·의견 수를 표시(미결합 시 outcome 기반 폴백 배지). API 미배포 시 통합 TRACE 폴백 안내(구현 포함).
+- **기존 유지**: `☰` 좌측 서랍 · TRACE×PAY 대조 · PPR 비교 · 기록 조회 표 · 20초 자동 갱신(`trace` 뷰 추가).
+- **라이브 검증**: `verify_admin_trace_live.py` **30/30** (1440×900 · 390×844) — 5단계 카드 실데이터, `#trace` 카드·6단계 진행바·게이트 배지, 상태/게이트 A4/협업 영역/키워드/테스트 토글 필터, 상세 펼치기, 승인선 패널, 도도 광장 카드(worklog 200), 가로 넘침 0, 콘솔·페이지 에러 0.
+- **스크린샷**: `downloads/admin-flow-live-{1440|390}.png` · `admin-trace-live-{1440|390}.png` · `admin-trace-live-detail-{1440|390}.png` · `admin-plaza-live-{1440|390}.png` (목 협의 스레드: `admin-plaza-consult-{1440|390}.png`).
+
 ## 2026-12-19 (9) — 🦶 공용 푸터 정리(운영 법인 + AX Cloud 한 줄 · ko/en) · 모바일 잘림 방지
 
 - **공용 푸터(aidodo-official)**: 전 플랫폼 요금표 벽·실증·브랜드 구분 문단 제거 → 운영 법인 + AX Cloud 한 줄 안내(ko/en). `<html lang>` 에 맞춰 전환, 모바일 잘림 방지 스타일.

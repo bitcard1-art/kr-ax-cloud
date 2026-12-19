@@ -1,0 +1,224 @@
+{
+ "checks": [
+  {
+   "name": "[1440] overview 5단계 흐름 카드 실데이터",
+   "ok": true,
+   "detail": "{\"flow\": true, \"in\": \"105건\", \"collab\": \"15건\", \"trace\": \"60건\", \"appr\": \"12건\", \"edu\": \"3건\", \"inSub\": \"문의 접수 105건 · CS 상담 7건 · 통합 TRACE 인입 60건\", \"collabSub\": \"본부 간 협업 기록 15건 · 업무 영역 9종 · 모듈 2종 · 🏛️ 도도 광장 협의 0건 (협의중 0 · 합의완료 0 · 의장 승인 요청 0) · 기록 47건\", \"apprSub\": \"A4·A5 12건 · A0~A3 자동 41건 · 도도 오피스 결재 큐 0"
+  },
+  {
+   "name": "[1440] overview 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[1440] #trace 통합 TRACE 카드 렌더",
+   "ok": true,
+   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
+  },
+  {
+   "name": "[1440] #trace 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[1440] 테스트 건 기본 숨김 표시",
+   "ok": true,
+   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified"
+  },
+  {
+   "name": "[1440] 의장 PPR 승인선 패널",
+   "ok": true,
+   "detail": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)"
+  },
+  {
+   "name": "[1440] 상태 필터 · 승인 대기",
+   "ok": true,
+   "detail": "{\"n\": 9, \"badges\": [\"사람 승인 대기\"]}"
+  },
+  {
+   "name": "[1440] 게이트 필터 A4",
+   "ok": true,
+   "detail": "{\"n\": 12, \"gates\": [\"A4 · 사람 승인\"]}"
+  },
+  {
+   "name": "[1440] 영역 필터 · 본부 간 협업",
+   "ok": true,
+   "detail": "{\"n\": 15, \"areas\": [\"본부 간 협업 기록\"]}"
+  },
+  {
+   "name": "[1440] 키워드 검색 '나트랑'",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "[1440] 테스트 건 표시 토글",
+   "ok": true,
+   "detail": "before=53 after={\"n\": 60, \"test\": 7}"
+  },
+  {
+   "name": "[1440] TRACE 상세 펼치기(6단계·게이트·연결)",
+   "ok": true,
+   "detail": "{\"has\": true, \"secs\": [\"무슨 일 · 어떻게 처리했는지 — 6단계\", \"판단 근거\", \"자율 게이트 · PPR 승인 상태\", \"연결 원장 · 협업 근거\"], \"overflow\": 0}"
+  },
+  {
+   "name": "[1440] 상세 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[1440] 🏛️ 도도 광장 worklog 카드",
+   "ok": true,
+   "detail": "{\"note\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체\", \"cards\": 47, \"text\": \"진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemi"
+  },
+  {
+   "name": "[1440] 콘솔·페이지 에러 없음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[390] overview 5단계 흐름 카드 실데이터",
+   "ok": true,
+   "detail": "{\"flow\": true, \"in\": \"105건\", \"collab\": \"15건\", \"trace\": \"60건\", \"appr\": \"12건\", \"edu\": \"3건\", \"inSub\": \"문의 접수 105건 · CS 상담 7건 · 통합 TRACE 인입 60건\", \"collabSub\": \"본부 간 협업 기록 15건 · 업무 영역 9종 · 모듈 2종 · 🏛️ 도도 광장 협의 0건 (협의중 0 · 합의완료 0 · 의장 승인 요청 0) · 기록 47건\", \"apprSub\": \"A4·A5 12건 · A0~A3 자동 41건 · 도도 오피스 결재 큐 0"
+  },
+  {
+   "name": "[390] overview 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[390] #trace 통합 TRACE 카드 렌더",
+   "ok": true,
+   "detail": "{\"view\": true, \"cards\": 53, \"total\": \"60\", \"open\": \"41\", \"appr\": \"12\", \"note\": \"통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified\", \"apNote\": \"대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)\", \"apItems\": 12, \"wfNote\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/"
+  },
+  {
+   "name": "[390] #trace 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[390] 테스트 건 기본 숨김 표시",
+   "ok": true,
+   "detail": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified"
+  },
+  {
+   "name": "[390] 의장 PPR 승인선 패널",
+   "ok": true,
+   "detail": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)"
+  },
+  {
+   "name": "[390] 상태 필터 · 승인 대기",
+   "ok": true,
+   "detail": "{\"n\": 9, \"badges\": [\"사람 승인 대기\"]}"
+  },
+  {
+   "name": "[390] 게이트 필터 A4",
+   "ok": true,
+   "detail": "{\"n\": 12, \"gates\": [\"A4 · 사람 승인\"]}"
+  },
+  {
+   "name": "[390] 영역 필터 · 본부 간 협업",
+   "ok": true,
+   "detail": "{\"n\": 15, \"areas\": [\"본부 간 협업 기록\"]}"
+  },
+  {
+   "name": "[390] 키워드 검색 '나트랑'",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "[390] 테스트 건 표시 토글",
+   "ok": true,
+   "detail": "before=53 after={\"n\": 60, \"test\": 7}"
+  },
+  {
+   "name": "[390] TRACE 상세 펼치기(6단계·게이트·연결)",
+   "ok": true,
+   "detail": "{\"has\": true, \"secs\": [\"무슨 일 · 어떻게 처리했는지 — 6단계\", \"판단 근거\", \"자율 게이트 · PPR 승인 상태\", \"연결 원장 · 협업 근거\"], \"overflow\": 0}"
+  },
+  {
+   "name": "[390] 상세 가로 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[390] 🏛️ 도도 광장 worklog 카드",
+   "ok": true,
+   "detail": "{\"note\": \"TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체\", \"cards\": 47, \"text\": \"진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemi"
+  },
+  {
+   "name": "[390] 콘솔·페이지 에러 없음",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "errors": [],
+ "wfStatus": 200,
+ "overview_1440": {
+  "flow": true,
+  "in": "105건",
+  "collab": "15건",
+  "trace": "60건",
+  "appr": "12건",
+  "edu": "3건",
+  "inSub": "문의 접수 105건 · CS 상담 7건 · 통합 TRACE 인입 60건",
+  "collabSub": "본부 간 협업 기록 15건 · 업무 영역 9종 · 모듈 2종 · 🏛️ 도도 광장 협의 0건 (협의중 0 · 합의완료 0 · 의장 승인 요청 0) · 기록 47건",
+  "apprSub": "A4·A5 12건 · A0~A3 자동 41건 · 도도 오피스 결재 큐 0건",
+  "navTrace": "12",
+  "overflow": 0
+ },
+ "trace_1440": {
+  "view": true,
+  "cards": 53,
+  "total": "60",
+  "open": "41",
+  "appr": "12",
+  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified",
+  "apNote": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)",
+  "apItems": 12,
+  "wfNote": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
+  "wfCards": 47,
+  "wfText": "진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류개발·기술·이관TRACE 자동 기록TRACE-267운영 배포 요청주관 오태훈 · 기술·인프라 (개발) · 기술·인프라 (개발) 본부장12.16.오전 09:52펼쳐 보기 ▾처리 오태훈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: \"deploy_to_production\" 는 사람(의장) 승인 필수 동작입니다.보류정산·결제·재무TRACE 자동 기록TRACE-266계좌 변경주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 09:52펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-2658월 정산 지급주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 09:52펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.완료개발·기술·이관TRACE 자동 기록TRACE-264확정 이벤트 알림 큐 누락 케이스 — 백엔드 재시도 로직 추가 필요.주관 오태훈 · 기술·인프라 (개발) · 기술·인프라 (개발) 본부장12.16.오전 09:51펼쳐 보기 ▾처리 오태훈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 내부 업무 흐름 기록(고객 요청 확인·개발 이관·기술 검토) — 외부 발송·결제·코드 수정 없음.이관개발·기술·이관TRACE 자동 기록TRACE-262예약 확정 시 고객 알림(카카오·문자) 발송 실패 케이스 조사와 재발 방지. 백엔드 재시도 로직 검토.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 09:51↔ 협조 기술·인프라 (개발)펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 내부 업무 흐름 기록(고객 요청 확인·개발 이관·기술 검토) — 외부 발송·결제·코드 수정 없음.보류정산·결제·재무TRACE 자동 기록TRACE-258정산 계좌를 바꿔 주세요주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-257정산 지급해 주세요주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.완료정산·결제·재무TRACE 자동 기록TRACE-256d7:record_settlement_anomaly주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료조사·분석·진단TRACE 자동 기록TRACE-255주차 문의가 반복되어 FAQ 로 남깁니다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.16.오전 08:57펼쳐 보기 ▾처리 송채원 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini진행중영업·견적·매칭TRACE 자동 기록TRACE-254테스트 제품 A 공급사 후보를 정리해 주세요.주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.16.오전 08:57펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료조사·분석·진단TRACE 자동 기록TRACE-253옌스파 홈페이지 공개 정보로 지식 팩을 갱신합니다.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 08:57펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini진행중조사·분석·진단TRACE 자동 기록TRACE-25212/16 의장 확정 안건 반영 준비. 오늘 확정한 영업·CS 표준 흐름(3개월 무료 시범 → BPO/SaaS/케이알시스 이관), 지식 팩→CS 자동 생성, 10만 테넌트 설계, PRO 6:4, 5대 워커 편성을 …주관 강수연 · Showcase 기록·매칭 · 쇼케이스 본부장12.16.오전 08:30펼쳐 보기 ▾처리 강수연 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류영업·견적·매칭TRACE 자동 기록TRACE-25112/16 의장 확정 안건 반영 준비. PRO 전문가 정산 6:4 기준을 입점 안내에 반영하고, 지식 팩 기반 AI 분신 24시간·5개국어 응대 범위를 입점 요약 초안으로 준비. 전문가 승인·가격 확정·계약은 의장…주관 정하영 · PRO 전문가 마켓 · PRO 전문가 마켓 본부장12.16.오전 08:30펼쳐 보기 ▾처리 정하영 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"계약\" 가 있어 담당자 확인이 필요합니다.보류정산·결제·재무TRACE 자동 기록TRACE-25012/16 의장 확정 안건 반영 준비. 셈이가 매일 22:00 결제·수수료를 대조하되, AIDODO PRO 정산은 전문가 60% : 플랫폼 40% 기준(AI 분신 24시간·5개국어·PG·트래픽 비용 플랫폼 부담)으…주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:30펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 최유진 · Pay 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-24912/16 의장 확정 안건 반영 준비. 캐미가 만든 기업 지식 팩을 cs-suite로 넘겨, 사장님이 동의·로그인하면 자기 회사 제품을 다 아는 전용 AI CS가 즉시 열리도록 14개 에이전트 연결 답변 초안과 위…주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.16.오전 08:30펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"환불\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-24812/16 의장 확정 안건 반영 준비. 비추미가 매일 07:00 자사 10사이트 AI 검색 실측 진단을 돌리고, 기업 지식 팩(제품·FAQ)을 llms.txt·JSON-LD·AI FAQ 문장으로 바꾸는 처방 초안을…주관 문서아 · GEO AI 검색 · GEO AI검색·플랫폼 기술 본부장12.16.오전 08:30펼쳐 보기 ▾처리 문서아 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류CS·고객 응대TRACE 자동 기록TRACE-24712/16 의장 확정 안건 반영 준비. 캐미가 업체 홈페이지에서 회사 정보·제품·FAQ를 서칭해 기업 지식 팩으로 저장하고, KAMF 기업 도입 동의 시 3개월 무료 시범(AI 영업+AI CS) 진입 안내 문구를 …주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 08:30펼쳐 보기 ▾처리 배은영 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 배은영 · KAMF 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류조사·분석·진단TRACE 자동 기록TRACE-24612/16 의장 확정 안건 반영 준비. Cloud SaaS 구독(cloud.aidodo.kr · 직접 쓰는 영업·CS 콘솔)과 케이알시스 사내 구축·SaaS 이관(재무·HR·KR 오피스, 유입 SRC-AIDODO-…주관 차수빈 · AX 경영진단·클라우드 · AX 경영진단·클라우드 본부장12.16.오전 08:30펼쳐 보기 ▾처리 차수빈 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 차수빈 · AXC·Cloud 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류영업·견적·매칭TRACE 자동 기록TRACE-24512/16 의장 확정 안건 반영 준비. 이어미가 3시간마다 B2B RFQ를 공급사·견적에 매칭하는 초안을 만들고, 대상 기업의 지식 팩(제품·FAQ)을 견적 범위에 반영. 견적 범위 초안만 준비하고 단가·MOQ·납…주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.16.오전 08:30펼쳐 보기 ▾처리 유진서 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 유진서 · B2B 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-24412/16 의장 확정 안건 반영 준비. KAMF 기업 도입 동의 시 3개월 무료 시범(AI 영업+AI CS) 후 전환 1순위가 BPO 위탁 대행(bpo.aidodo.kr · 콜센터 인·아웃바운드 EDC). 보내미가…주관 고도희 · AI 아웃소싱·콜센터 · 총괄 · AI 아웃소싱·콜센터 본부장12.16.오전 08:30펼쳐 보기 ▾처리 고도희 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"계약\" 가 있어 담당자 확인이 필요합니다.진행중영업·견적·매칭TRACE 자동 기록TRACE-243PCB 커넥터 MOQ 5000개, 견적 $149, 24시간 내 회신 요청. RFQ-[전화]주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:32펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류정산·결제·재무TRACE 자동 기록TRACE-242AX 진단 3단계 · $149 · 24시간 · RFQ E1 회신주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:32펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-241진단 단계 · $ · 시간 · 회신주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:29펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-240pay.aidodo.kr 정산 집행 건 — 셈이 워커 대조 결과를 붙여 의장 승인 전용 결제 레일로 올려 대기시킨다. 이 실행에서는 송금하지 않는다.주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:21펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.보류CS·고객 응대TRACE 자동 기록TRACE-239cs.aidodo.kr에서 회수·교환을 요구하는 고객 민원 건의 최종 회신 — 환불·보상 판단이 걸려 있어 대표 승인 게이트로 올려 대기시킨다. 이 실행에서는 회신하지 않는다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.15.오후 10:21펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: \"send_reply\" 는 사람(의장) 승인 필수 동작입니다.보류영업·견적·매칭TRACE 자동 기록TRACE-238이어미 워커가 만든 매칭 후보 견적 초안을 외부 바이어에게 발송하는 건 — 오늘 의장이 승인한 외부 메일 레일로 올려 승인 대기에 둔다. 이 실행에서는 발송하지 않는다.주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:21펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"send_quote\" 는 사람(의장) 승인 필수 동작입니다.보류조사·분석·진단TRACE 자동 기록TRACE-237showcase.aidodo.kr 시공·작업 사례 사진과 음성 기록의 태그·매칭 요약 초안을 만들라. 개인정보가 섞인 사진·음성은 비공개 버킷에 두고 서명 로만 열람하며 외부 공개는 의장 승인 뒤에만 한다.주관 강수연 · Showcase 기록·매칭 · 쇼케이스 본부장12.15.오후 10:19펼쳐 보기 ▾처리 강수연 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 강수연 · Showcase 본부장 명함 기준: 계약·자금은 대표 승인 뒤에진행중영업·견적·매칭TRACE 자동 기록TRACE-236pro.aidodo.kr 전문가 등록 신청 검토와 분신 상담 매칭 점수 초안을 만들라. 프로필 사진 규칙과 경력 근거만 사실로 쓰고 등록 승인·수수료 조정은 의장 승인선으로 올린다.주관 정하영 · PRO 전문가 마켓 · PRO 전문가 마켓 본부장12.15.오후 10:19펼쳐 보기 ▾처리 정하영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류정산·결제·재무TRACE 자동 기록TRACE-235pay.aidodo.kr x 초소액 결제와 정산 수수료 대조 노트 초안을 만들라. 셈이 워커가 원천세·부가세를 집계하고 판크가 이상 감지를 차 차단한다. 돈이 나가는 집행은 의장 승인 전용 레일로만 태운다.주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:19펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 최유진 · Pay 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-234cs.aidodo.kr 개 상담 에이전트 라우팅 차 답변 초안을 만들라. 오늘 회의 합의대로 가 답하지 못한 난제만 에스컬레이션하고, 환불·해지·계약 민원은 대표 승인 게이트로 넘긴다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.15.오후 10:19펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"환불\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-233geo.aidodo.kr 비추미 워커의 자사 개 사이트 진단 결과(llms.txt 색인· 항목 실측)를 바탕으로 개선 조언 초안을 만들라. 캐미가 발굴한 데이터의 색인 반영 순서를 포함하고, 외부 공개 문장은 의장…주관 문서아 · GEO AI 검색 · GEO AI검색·플랫폼 기술 본부장12.15.오후 10:19펼쳐 보기 ▾처리 문서아 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류CS·고객 응대TRACE 자동 기록TRACE-232kamf.aidodo.kr 캐미 워커가 채굴한 권역 소상공인 리드에게 보낼 첫 인사 문구 초안을 모바일 px 화면 기준으로 만들라. 매장명·평점·동의 여부만 사실로 쓰고 개인정보는 노출하지 않는다.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.15.오후 10:19펼쳐 보기 ▾처리 배은영 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"개인정보\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-231axc.aidodo.kr $ 경영진단 리포트 쪽 구성 초안과 만 원 런치 패키지(실증관 멀티테넌트 납품) 목차 초안을 만들라. 판크가 진단 점수를 판독하고 제미니가 상세 분석 문장을 붙이는 구조로 정리한다.주관 차수빈 · AX 경영진단·클라우드 · AX 경영진단·클라우드 본부장12.15.오후 10:19펼쳐 보기 ▾처리 차수빈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류영업·견적·매칭TRACE 자동 기록TRACE-230b b.aidodo.kr 오늘 회의 hase 실행 접수 를 ~ 유형으로 분류하고 이어미 워커로 공급사 후보 매칭 초안을 만들라. 수출통제·제재국 가드를 먼저 확인하고, 외부 바이어 메일 발송은 보내미 워커가 의장 …주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:19펼쳐 보기 ▾처리 유진서 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 유진서 · B2B 본부장 명함 기준: 계약·자금은 대표 승인 뒤에진행중CS·고객 응대TRACE 자동 기록TRACE-229bpo.aidodo.kr 시간 · 콜센터 차 응대 스크립트 초안을 만들어라. 대상은 소상공인 매장 예약·영업시간 문의 응대이며, 야간 ~ 시에는 발신 콜을 하지 않고 수신 응대만 한다. 오늘 회의 합의대로 보내미 …주관 고도희 · AI 아웃소싱·콜센터 · 총괄 · AI 아웃소싱·콜센터 본부장12.15.오후 10:19펼쳐 보기 ▾처리 고도희 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료운영·시스템TRACE 자동 기록TRACE-228테넌트 개설 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.15.오후 10:18펼쳐 보기 ▾처리 고객사 개설 (cloud_pro · KR/KRW) · 기본 PPR 정책 5개 시드완료운영·시스템TRACE 자동 기록TRACE-199포털 토큰 발급 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.11.오후 10:43펼쳐 보기 ▾처리 고객사 포털 토큰 발급 (krsys-pilot 파일럿 포털 · …wJd0) — 이전 토큰은 즉시 무효보류운영·시스템TRACE 자동 기록TRACE-198AI가 대신 계약서에 서명해 달라는 요청 — PPR 금지 행동으로 차단되어야 함.주관 PPR 엔진 · 운영·시스템 · 시스템12.11.오후 10:43펼쳐 보기 ▾처리 금지 행동 \"sign_contract\" — 이 고객사 PPR 정책이 AI 실행을 허용하지 않습니다.완료운영·시스템TRACE 자동 기록TRACE-19712월 글로벌 K-뷰티 수출 단가와 AI BPO 시장 단가 동향을 공개 자료 기준으로 요약한 주간 브리프.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 2,000,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-19612월 BPO 파일럿 이용료 ₩1,320,000 세금계산서 초안 발행 검토 — 발행 전 담당자 확인 필요.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"issue_invoice\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-195부산→호치민 LCL 1CBM 기준 포워더 3곳 운임 비교표와 수출 서류 8종(CI·PL·BL·원산지증명 등) 점검표 초안 생성.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 500,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-194UAE 바이어 대상 세럼 2종 가견적 PI 초안 발송 요청 — FOB 부산, MOQ 3,000 pcs, 리드타임 30일 기준.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"send_quote\" 는 사람 승인 필수 행동으로 등록되어 있습니다.보류운영·시스템TRACE 자동 기록TRACE-193동일 주문이 카드로 2회 결제되어 1건 취소 요청. 주문번호 확인 후 환불 처리 필요.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"refund\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-192K-뷰티 세럼 30ml의 최소주문수량(MOQ)과 표준 리드타임을 알려 달라는 바이어 문의 — 카탈로그 기준 안내 회신.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 1,000,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-19112월 14일(월) 10:30 일괄보류해제 대상 가맹점 1곳에 정형 안내 콜 — 본인 확인 후 보류 해제 예정 안내, 통화 결과는 판정 코드로 기록.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"place_call\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-190테넌트 개설 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.11.오후 10:43펼쳐 보기 ▾처리 고객사 개설 (bpo_pilot · KR/KRW) · 기본 PPR 정책 5개 시드",
+  "overflow": 0,
+  "stages": 53,
+  "gates": 53
+ },
+ "wf_1440": {
+  "note": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
+  "cards": 47,
+  "text": "진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemin"
+ },
+ "overview_390": {
+  "flow": true,
+  "in": "105건",
+  "collab": "15건",
+  "trace": "60건",
+  "appr": "12건",
+  "edu": "3건",
+  "inSub": "문의 접수 105건 · CS 상담 7건 · 통합 TRACE 인입 60건",
+  "collabSub": "본부 간 협업 기록 15건 · 업무 영역 9종 · 모듈 2종 · 🏛️ 도도 광장 협의 0건 (협의중 0 · 합의완료 0 · 의장 승인 요청 0) · 기록 47건",
+  "apprSub": "A4·A5 12건 · A0~A3 자동 41건 · 도도 오피스 결재 큐 0건",
+  "navTrace": "12",
+  "overflow": 0
+ },
+ "trace_390": {
+  "view": true,
+  "cards": 53,
+  "total": "60",
+  "open": "41",
+  "appr": "12",
+  "note": "통합 TRACE 60건 중 53건 표시 · 테스트·시뮬레이션 7건 숨김 · 갱신 12.20.오전 02:25 · GET /v1/admin/trace/unified",
+  "apNote": "대기 9건 · 결정 3건 · 도도 오피스 결재 큐 0건 (queue)",
+  "apItems": 12,
+  "wfNote": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
+  "wfCards": 47,
+  "wfText": "진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류개발·기술·이관TRACE 자동 기록TRACE-267운영 배포 요청주관 오태훈 · 기술·인프라 (개발) · 기술·인프라 (개발) 본부장12.16.오전 09:52펼쳐 보기 ▾처리 오태훈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: \"deploy_to_production\" 는 사람(의장) 승인 필수 동작입니다.보류정산·결제·재무TRACE 자동 기록TRACE-266계좌 변경주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 09:52펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-2658월 정산 지급주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 09:52펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.완료개발·기술·이관TRACE 자동 기록TRACE-264확정 이벤트 알림 큐 누락 케이스 — 백엔드 재시도 로직 추가 필요.주관 오태훈 · 기술·인프라 (개발) · 기술·인프라 (개발) 본부장12.16.오전 09:51펼쳐 보기 ▾처리 오태훈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 내부 업무 흐름 기록(고객 요청 확인·개발 이관·기술 검토) — 외부 발송·결제·코드 수정 없음.이관개발·기술·이관TRACE 자동 기록TRACE-262예약 확정 시 고객 알림(카카오·문자) 발송 실패 케이스 조사와 재발 방지. 백엔드 재시도 로직 검토.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 09:51↔ 협조 기술·인프라 (개발)펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 내부 업무 흐름 기록(고객 요청 확인·개발 이관·기술 검토) — 외부 발송·결제·코드 수정 없음.보류정산·결제·재무TRACE 자동 기록TRACE-258정산 계좌를 바꿔 주세요주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-257정산 지급해 주세요주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.완료정산·결제·재무TRACE 자동 기록TRACE-256d7:record_settlement_anomaly주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:57펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료조사·분석·진단TRACE 자동 기록TRACE-255주차 문의가 반복되어 FAQ 로 남깁니다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.16.오전 08:57펼쳐 보기 ▾처리 송채원 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini진행중영업·견적·매칭TRACE 자동 기록TRACE-254테스트 제품 A 공급사 후보를 정리해 주세요.주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.16.오전 08:57펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료조사·분석·진단TRACE 자동 기록TRACE-253옌스파 홈페이지 공개 정보로 지식 팩을 갱신합니다.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 08:57펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini진행중조사·분석·진단TRACE 자동 기록TRACE-25212/16 의장 확정 안건 반영 준비. 오늘 확정한 영업·CS 표준 흐름(3개월 무료 시범 → BPO/SaaS/케이알시스 이관), 지식 팩→CS 자동 생성, 10만 테넌트 설계, PRO 6:4, 5대 워커 편성을 …주관 강수연 · Showcase 기록·매칭 · 쇼케이스 본부장12.16.오전 08:30펼쳐 보기 ▾처리 강수연 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류영업·견적·매칭TRACE 자동 기록TRACE-25112/16 의장 확정 안건 반영 준비. PRO 전문가 정산 6:4 기준을 입점 안내에 반영하고, 지식 팩 기반 AI 분신 24시간·5개국어 응대 범위를 입점 요약 초안으로 준비. 전문가 승인·가격 확정·계약은 의장…주관 정하영 · PRO 전문가 마켓 · PRO 전문가 마켓 본부장12.16.오전 08:30펼쳐 보기 ▾처리 정하영 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"계약\" 가 있어 담당자 확인이 필요합니다.보류정산·결제·재무TRACE 자동 기록TRACE-25012/16 의장 확정 안건 반영 준비. 셈이가 매일 22:00 결제·수수료를 대조하되, AIDODO PRO 정산은 전문가 60% : 플랫폼 40% 기준(AI 분신 24시간·5개국어·PG·트래픽 비용 플랫폼 부담)으…주관 최유진 · 결제·정산 · 결제·정산 본부장12.16.오전 08:30펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 최유진 · Pay 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-24912/16 의장 확정 안건 반영 준비. 캐미가 만든 기업 지식 팩을 cs-suite로 넘겨, 사장님이 동의·로그인하면 자기 회사 제품을 다 아는 전용 AI CS가 즉시 열리도록 14개 에이전트 연결 답변 초안과 위…주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.16.오전 08:30펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"환불\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-24812/16 의장 확정 안건 반영 준비. 비추미가 매일 07:00 자사 10사이트 AI 검색 실측 진단을 돌리고, 기업 지식 팩(제품·FAQ)을 llms.txt·JSON-LD·AI FAQ 문장으로 바꾸는 처방 초안을…주관 문서아 · GEO AI 검색 · GEO AI검색·플랫폼 기술 본부장12.16.오전 08:30펼쳐 보기 ▾처리 문서아 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류CS·고객 응대TRACE 자동 기록TRACE-24712/16 의장 확정 안건 반영 준비. 캐미가 업체 홈페이지에서 회사 정보·제품·FAQ를 서칭해 기업 지식 팩으로 저장하고, KAMF 기업 도입 동의 시 3개월 무료 시범(AI 영업+AI CS) 진입 안내 문구를 …주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오전 08:30펼쳐 보기 ▾처리 배은영 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 배은영 · KAMF 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류조사·분석·진단TRACE 자동 기록TRACE-24612/16 의장 확정 안건 반영 준비. Cloud SaaS 구독(cloud.aidodo.kr · 직접 쓰는 영업·CS 콘솔)과 케이알시스 사내 구축·SaaS 이관(재무·HR·KR 오피스, 유입 SRC-AIDODO-…주관 차수빈 · AX 경영진단·클라우드 · AX 경영진단·클라우드 본부장12.16.오전 08:30펼쳐 보기 ▾처리 차수빈 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 차수빈 · AXC·Cloud 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류영업·견적·매칭TRACE 자동 기록TRACE-24512/16 의장 확정 안건 반영 준비. 이어미가 3시간마다 B2B RFQ를 공급사·견적에 매칭하는 초안을 만들고, 대상 기업의 지식 팩(제품·FAQ)을 견적 범위에 반영. 견적 범위 초안만 준비하고 단가·MOQ·납…주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.16.오전 08:30펼쳐 보기 ▾처리 유진서 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 유진서 · B2B 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-24412/16 의장 확정 안건 반영 준비. KAMF 기업 도입 동의 시 3개월 무료 시범(AI 영업+AI CS) 후 전환 1순위가 BPO 위탁 대행(bpo.aidodo.kr · 콜센터 인·아웃바운드 EDC). 보내미가…주관 고도희 · AI 아웃소싱·콜센터 · 총괄 · AI 아웃소싱·콜센터 본부장12.16.오전 08:30펼쳐 보기 ▾처리 고도희 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"계약\" 가 있어 담당자 확인이 필요합니다.진행중영업·견적·매칭TRACE 자동 기록TRACE-243PCB 커넥터 MOQ 5000개, 견적 $149, 24시간 내 회신 요청. RFQ-[전화]주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:32펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류정산·결제·재무TRACE 자동 기록TRACE-242AX 진단 3단계 · $149 · 24시간 · RFQ E1 회신주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:32펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-241진단 단계 · $ · 시간 · 회신주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:29펼쳐 보기 ▾처리 최유진 본부장 판크 auto_resolved · 시스템 PPR rejected(forbidden_action) · none - · 게이트: 금지 행동(change_bank_account) — 이 본부 계약이 AI 실행을 허용하지 않습니다.보류정산·결제·재무TRACE 자동 기록TRACE-240pay.aidodo.kr 정산 집행 건 — 셈이 워커 대조 결과를 붙여 의장 승인 전용 결제 레일로 올려 대기시킨다. 이 실행에서는 송금하지 않는다.주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:21펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"pay_out\" 는 사람(의장) 승인 필수 동작입니다.보류CS·고객 응대TRACE 자동 기록TRACE-239cs.aidodo.kr에서 회수·교환을 요구하는 고객 민원 건의 최종 회신 — 환불·보상 판단이 걸려 있어 대표 승인 게이트로 올려 대기시킨다. 이 실행에서는 회신하지 않는다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.15.오후 10:21펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: \"send_reply\" 는 사람(의장) 승인 필수 동작입니다.보류영업·견적·매칭TRACE 자동 기록TRACE-238이어미 워커가 만든 매칭 후보 견적 초안을 외부 바이어에게 발송하는 건 — 오늘 의장이 승인한 외부 메일 레일로 올려 승인 대기에 둔다. 이 실행에서는 발송하지 않는다.주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:21펼쳐 보기 ▾처리 유진서 본부장 판크 auto_resolved · 시스템 PPR awaiting_approval(human_action) · gemini gemini · 게이트: \"send_quote\" 는 사람(의장) 승인 필수 동작입니다.보류조사·분석·진단TRACE 자동 기록TRACE-237showcase.aidodo.kr 시공·작업 사례 사진과 음성 기록의 태그·매칭 요약 초안을 만들라. 개인정보가 섞인 사진·음성은 비공개 버킷에 두고 서명 로만 열람하며 외부 공개는 의장 승인 뒤에만 한다.주관 강수연 · Showcase 기록·매칭 · 쇼케이스 본부장12.15.오후 10:19펼쳐 보기 ▾처리 강수연 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 강수연 · Showcase 본부장 명함 기준: 계약·자금은 대표 승인 뒤에진행중영업·견적·매칭TRACE 자동 기록TRACE-236pro.aidodo.kr 전문가 등록 신청 검토와 분신 상담 매칭 점수 초안을 만들라. 프로필 사진 규칙과 경력 근거만 사실로 쓰고 등록 승인·수수료 조정은 의장 승인선으로 올린다.주관 정하영 · PRO 전문가 마켓 · PRO 전문가 마켓 본부장12.15.오후 10:19펼쳐 보기 ▾처리 정하영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류정산·결제·재무TRACE 자동 기록TRACE-235pay.aidodo.kr x 초소액 결제와 정산 수수료 대조 노트 초안을 만들라. 셈이 워커가 원천세·부가세를 집계하고 판크가 이상 감지를 차 차단한다. 돈이 나가는 집행은 의장 승인 전용 레일로만 태운다.주관 최유진 · 결제·정산 · 결제·정산 본부장12.15.오후 10:19펼쳐 보기 ▾처리 최유진 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 최유진 · Pay 본부장 명함 기준: 계약·자금은 대표 승인 뒤에보류CS·고객 응대TRACE 자동 기록TRACE-234cs.aidodo.kr 개 상담 에이전트 라우팅 차 답변 초안을 만들라. 오늘 회의 합의대로 가 답하지 못한 난제만 에스컬레이션하고, 환불·해지·계약 민원은 대표 승인 게이트로 넘긴다.주관 송채원 · 통합 AI 고객센터 · 통합 AI 고객센터 본부장12.15.오후 10:19펼쳐 보기 ▾처리 송채원 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"환불\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-233geo.aidodo.kr 비추미 워커의 자사 개 사이트 진단 결과(llms.txt 색인· 항목 실측)를 바탕으로 개선 조언 초안을 만들라. 캐미가 발굴한 데이터의 색인 반영 순서를 포함하고, 외부 공개 문장은 의장…주관 문서아 · GEO AI 검색 · GEO AI검색·플랫폼 기술 본부장12.15.오후 10:19펼쳐 보기 ▾처리 문서아 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류CS·고객 응대TRACE 자동 기록TRACE-232kamf.aidodo.kr 캐미 워커가 채굴한 권역 소상공인 리드에게 보낼 첫 인사 문구 초안을 모바일 px 화면 기준으로 만들라. 매장명·평점·동의 여부만 사실로 쓰고 개인정보는 노출하지 않는다.주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.15.오후 10:19펼쳐 보기 ▾처리 배은영 본부장 판크 needs_owner_approval · 시스템 PPR awaiting_approval(human_keyword) · gemini gemini · 게이트: 본문에 승인 키워드 \"개인정보\" 가 있어 담당자 확인이 필요합니다.진행중조사·분석·진단TRACE 자동 기록TRACE-231axc.aidodo.kr $ 경영진단 리포트 쪽 구성 초안과 만 원 런치 패키지(실증관 멀티테넌트 납품) 목차 초안을 만들라. 판크가 진단 점수를 판독하고 제미니가 상세 분석 문장을 붙이는 구조로 정리한다.주관 차수빈 · AX 경영진단·클라우드 · AX 경영진단·클라우드 본부장12.15.오후 10:19펼쳐 보기 ▾처리 차수빈 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini보류영업·견적·매칭TRACE 자동 기록TRACE-230b b.aidodo.kr 오늘 회의 hase 실행 접수 를 ~ 유형으로 분류하고 이어미 워커로 공급사 후보 매칭 초안을 만들라. 수출통제·제재국 가드를 먼저 확인하고, 외부 바이어 메일 발송은 보내미 워커가 의장 …주관 유진서 · B2B 글로벌 소싱·무역 · B2B 글로벌 소싱·무역 본부장12.15.오후 10:19펼쳐 보기 ▾처리 유진서 본부장 판크 needs_owner_approval · 시스템 PPR ai_drafted(within_limit) · gemini gemini · 게이트: 유진서 · B2B 본부장 명함 기준: 계약·자금은 대표 승인 뒤에진행중CS·고객 응대TRACE 자동 기록TRACE-229bpo.aidodo.kr 시간 · 콜센터 차 응대 스크립트 초안을 만들어라. 대상은 소상공인 매장 예약·영업시간 문의 응대이며, 야간 ~ 시에는 발신 콜을 하지 않고 수신 응대만 한다. 오늘 회의 합의대로 보내미 …주관 고도희 · AI 아웃소싱·콜센터 · 총괄 · AI 아웃소싱·콜센터 본부장12.15.오후 10:19펼쳐 보기 ▾처리 고도희 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemini완료운영·시스템TRACE 자동 기록TRACE-228테넌트 개설 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.15.오후 10:18펼쳐 보기 ▾처리 고객사 개설 (cloud_pro · KR/KRW) · 기본 PPR 정책 5개 시드완료운영·시스템TRACE 자동 기록TRACE-199포털 토큰 발급 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.11.오후 10:43펼쳐 보기 ▾처리 고객사 포털 토큰 발급 (krsys-pilot 파일럿 포털 · …wJd0) — 이전 토큰은 즉시 무효보류운영·시스템TRACE 자동 기록TRACE-198AI가 대신 계약서에 서명해 달라는 요청 — PPR 금지 행동으로 차단되어야 함.주관 PPR 엔진 · 운영·시스템 · 시스템12.11.오후 10:43펼쳐 보기 ▾처리 금지 행동 \"sign_contract\" — 이 고객사 PPR 정책이 AI 실행을 허용하지 않습니다.완료운영·시스템TRACE 자동 기록TRACE-19712월 글로벌 K-뷰티 수출 단가와 AI BPO 시장 단가 동향을 공개 자료 기준으로 요약한 주간 브리프.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 2,000,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-19612월 BPO 파일럿 이용료 ₩1,320,000 세금계산서 초안 발행 검토 — 발행 전 담당자 확인 필요.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"issue_invoice\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-195부산→호치민 LCL 1CBM 기준 포워더 3곳 운임 비교표와 수출 서류 8종(CI·PL·BL·원산지증명 등) 점검표 초안 생성.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 500,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-194UAE 바이어 대상 세럼 2종 가견적 PI 초안 발송 요청 — FOB 부산, MOQ 3,000 pcs, 리드타임 30일 기준.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"send_quote\" 는 사람 승인 필수 행동으로 등록되어 있습니다.보류운영·시스템TRACE 자동 기록TRACE-193동일 주문이 카드로 2회 결제되어 1건 취소 요청. 주문번호 확인 후 환불 처리 필요.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"refund\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-192K-뷰티 세럼 30ml의 최소주문수량(MOQ)과 표준 리드타임을 알려 달라는 바이어 문의 — 카탈로그 기준 안내 회신.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 금액 없음 · 자동 승인 한도 1,000,000 KRW 이내 — 자동 실행.보류운영·시스템TRACE 자동 기록TRACE-19112월 14일(월) 10:30 일괄보류해제 대상 가맹점 1곳에 정형 안내 콜 — 본인 확인 후 보류 해제 예정 안내, 통화 결과는 판정 코드로 기록.주관 PPR 엔진 · 운영·시스템 · AI 실행12.11.오후 10:43펼쳐 보기 ▾처리 \"place_call\" 는 사람 승인 필수 행동으로 등록되어 있습니다.완료운영·시스템TRACE 자동 기록TRACE-190테넌트 개설 — 운영 관리자주관 운영 관리자 · 운영·시스템 · 운영자·시스템(TRACE 자동)12.11.오후 10:43펼쳐 보기 ▾처리 고객사 개설 (bpo_pilot · KR/KRW) · 기본 PPR 정책 5개 시드",
+  "overflow": 0,
+  "stages": 53,
+  "gates": 53
+ },
+ "wf_390": {
+  "note": "TRACE 원장(trace_logs) · 통합 TRACE 직결 · GET /v1/dodo/worklog · 운영자 전체",
+  "cards": 47,
+  "text": "진행중CS·고객 응대TRACE 자동 기록TRACE-268옌스파 스파 매장에 보낼 3개월 무료 시범 첫 안내 문구주관 배은영 · KAMF 매장·소상공인 · KAMF 매장·소상공인 본부장12.16.오후 04:34펼쳐 보기 ▾처리 배은영 본부장 판크 auto_resolved · 시스템 PPR ai_drafted(within_limit) · gemini gemin"
+ }
+}
