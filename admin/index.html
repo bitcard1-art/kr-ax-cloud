@@ -1556,7 +1556,7 @@
               <div class="s" id="ovfCollabSub">—</div>
               <div class="foot">
                 <button class="btn btn-ghost btn-sm" id="ovfGoCollab" type="button">협업 기록 보기</button>
-                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/#worklog" target="_blank" rel="noopener" title="도도 광장 — 본부 간 협의 · 업무 처리 기록 바로 열기">🏛️ 도도 광장 ↗</a>
               </div>
             </section>
             <section class="ovf-step s3">
@@ -2122,7 +2122,7 @@
             <h3>🧭 통합 TRACE 6단계 상황판</h3>
             <span class="tiny muted" id="utNote">—</span>
             <div class="spacer"></div>
-            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/#worklog" target="_blank" rel="noopener" title="도도 광장 — 본부 간 협의 · 업무 처리 기록 바로 열기">🏛️ 도도 광장 ↗</a>
             <button class="btn btn-ghost btn-sm" id="utRefresh" type="button">새로고침</button>
           </div>
           <div class="panel-body">
@@ -2178,7 +2178,7 @@
           <div class="panel-head">
             <h3>🏛️ 도도 광장 — 본부 간 협의 · 업무 처리 기록</h3><div class="spacer"></div>
             <span class="tiny muted" id="wfNote">—</span>
-            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener">🏛️ 도도 광장 열기 ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/#worklog" target="_blank" rel="noopener" title="도도 광장 — 본부 간 협의 · 업무 처리 기록 바로 열기">🏛️ 도도 광장 열기 ↗</a>
             <button class="btn btn-ghost btn-sm" id="wfRefresh" type="button">새로고침</button>
           </div>
           <div class="panel-body" id="wfFiltersBody">
@@ -7149,7 +7149,7 @@
     if (wf.notReady) {
       if (note) note.textContent = "공유 조회 API 미연결 — 통합 TRACE로 대체";
       if (cnt) cnt.textContent = "";
-      el.innerHTML = '<div class="ut-empty"><b>🏛️ 도도 광장 공유 조회 API(/v1/dodo/worklog)가 아직 이 서버에 배포되지 않았습니다</b>위 통합 TRACE 6단계 상황판이 전 직원 기록·협업 내역을 그대로 보여 줍니다. 도도 광장 화면은 <a href="https://aidodo.kr/office/" target="_blank" rel="noopener">aidodo.kr/office ↗</a> 에서 열 수 있습니다.</div>';
+      el.innerHTML = '<div class="ut-empty"><b>🏛️ 도도 광장 공유 조회 API(/v1/dodo/worklog)가 아직 이 서버에 배포되지 않았습니다</b>위 통합 TRACE 6단계 상황판이 전 직원 기록·협업 내역을 그대로 보여 줍니다. 도도 광장 화면은 <a href="https://aidodo.kr/office/#worklog" target="_blank" rel="noopener">aidodo.kr/office/#worklog ↗</a> 에서 열 수 있습니다.</div>';
       $$("#wfFilters select, #wfFilters input").forEach((x) => { x.disabled = true; });
       return;
     }
