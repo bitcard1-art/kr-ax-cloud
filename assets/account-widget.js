@@ -81,15 +81,93 @@
     admin: "https://cloud.aidodo.kr/admin/"
   };
 
-  // 서비스별 전용 MY — 공급/바이어를 쪼개지 않고 한 줄(통합 MY)로 모은다.
-  var SERVICE_MY = [
-    { href: "https://cloud.aidodo.kr/account/?site=b2b&stay=1", key: "spaceB2b" },
-    { href: "https://cloud.aidodo.kr/account/?site=bpo&stay=1", key: "spaceBpo" },
-    { href: "https://cloud.aidodo.kr/account/?site=trade&stay=1", key: "spaceTrade" },
-    { href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" },
-    { href: "https://cloud.aidodo.kr/portal/", key: "portal" },
-    { href: "https://cloud.aidodo.kr/admin/", key: "admin", adminOnly: true }
-  ];
+  // ── 통합회원 메뉴 단일 정본 (2026-12-21, 이영도 님 확정) ─────────────────
+  //  위젯 드롭다운(이 파일)과 /account/ 페이지(☰ 서랍 · 상단 메뉴 밴드)가
+  //  이 목록 하나만 보고 그린다 — 항목·라벨·순서·노출 조건이 여기가 유일한 정본이다.
+  //    1) 기본          : 내 문의 · 계정 설정
+  //    2) 서비스 MY(5)  : B2B 통합 MY (공급+바이어) · BPO MY · Trade MY ·
+  //                       KAMF 내 기업·매장 센터 · 고객사 포털  (중복 없이 1번씩)
+  //    3) 관리자 전용   : 통합 관리자 콘솔 · KAMF 사장님 관리 · 역할 전환 테스트
+  //                       → bitcard1@gmail.com (서버 isAdmin)일 때만 DOM 에 렌더링한다.
+  //  /account/ 페이지는 이 파일을 <script src="/assets/account-widget.js"> 로 불러
+  //  window.AIDODO_ACCOUNT_MENU 만 읽는다(호스트 [data-aidodo-account] 가 없으면 위젯은 그리지 않는다).
+  var ADMIN_ACCOUNT_EMAIL = "bitcard1@gmail.com";
+  var ACCOUNT_MENU = {
+    version: "20261221",
+    adminEmail: ADMIN_ACCOUNT_EMAIL,
+    groups: [
+      { id: "basic", labelKey: "grpBasic", items: [
+        { id: "inquiries", href: ACCOUNT_URL + "?tab=inquiries&stay=1", key: "spaceInq" },
+        { id: "settings", href: ACCOUNT_URL + "?stay=1", key: "settings" }
+      ] },
+      { id: "serviceMy", labelKey: "serviceMy", items: [
+        { id: "b2b", href: "https://cloud.aidodo.kr/account/?site=b2b&stay=1", key: "spaceB2b" },
+        { id: "bpo", href: "https://cloud.aidodo.kr/account/?site=bpo&stay=1", key: "spaceBpo" },
+        { id: "trade", href: "https://cloud.aidodo.kr/account/?site=trade&stay=1", key: "spaceTrade" },
+        { id: "kamf", href: "https://cloud.aidodo.kr/account/?site=kamf&stay=1", key: "spaceKamf" },
+        { id: "portal", href: "https://cloud.aidodo.kr/portal/", key: "portal" }
+      ] },
+      { id: "admin", labelKey: "adminSection", adminOnly: true, items: [
+        { id: "adminConsole", href: ADMIN_URL, key: "adminConsole", tag: "ADMIN" },
+        { id: "kamfOwner", href: "https://kamf.aidodo.kr/kamf-owner/", key: "kamfOwnerOpen" },
+        { id: "roleTest", action: "roleTest", key: "roleTest" }
+      ] },
+      { id: "session", labelKey: "", items: [
+        { id: "logout", action: "logout", key: "logout" }
+      ] }
+    ],
+    labels: {
+      ko: {
+        grpBasic: "기본", spaceInq: "내 문의", settings: "계정 설정", serviceMy: "서비스 MY",
+        spaceB2b: "B2B 통합 MY (공급+바이어)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+        spaceKamf: "KAMF 내 기업·매장 센터", portal: "고객사 포털",
+        adminSection: "관리자 전용", adminConsole: "통합 관리자 콘솔", kamfOwnerOpen: "KAMF 사장님 관리",
+        roleTest: "역할 전환 테스트", logout: "로그아웃"
+      },
+      en: {
+        grpBasic: "Basics", spaceInq: "My inquiries", settings: "Account settings", serviceMy: "Service MY",
+        spaceB2b: "B2B combined MY (supply + buy)", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+        spaceKamf: "KAMF company & store centre", portal: "Customer portal",
+        adminSection: "Admin only", adminConsole: "Admin console", kamfOwnerOpen: "KAMF owner console",
+        roleTest: "Role test", logout: "Sign out"
+      },
+      vi: {
+        grpBasic: "Cơ bản", spaceInq: "Yêu cầu của tôi", settings: "Cài đặt tài khoản", serviceMy: "MY dịch vụ",
+        spaceB2b: "MY B2B hợp nhất (cung + mua)", spaceBpo: "MY BPO", spaceTrade: "MY Trade",
+        spaceKamf: "Trung tâm doanh nghiệp · cửa hàng KAMF", portal: "Cổng khách hàng",
+        adminSection: "Chỉ quản trị viên", adminConsole: "Bảng quản trị hợp nhất", kamfOwnerOpen: "Quản lý chủ quán KAMF",
+        roleTest: "Kiểm thử vai trò", logout: "Đăng xuất"
+      },
+      ja: {
+        grpBasic: "基本", spaceInq: "私の相談", settings: "アカウント設定", serviceMy: "サービス MY",
+        spaceB2b: "B2B 統合 MY（供給＋購入）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+        spaceKamf: "KAMF 企業・店舗センター", portal: "顧客ポータル",
+        adminSection: "管理者専用", adminConsole: "統合管理コンソール", kamfOwnerOpen: "KAMF オーナー管理",
+        roleTest: "ロール切替テスト", logout: "ログアウト"
+      },
+      zh: {
+        grpBasic: "基本", spaceInq: "我的詢問", settings: "帳戶設定", serviceMy: "服務 MY",
+        spaceB2b: "B2B 統合 MY（供應＋採購）", spaceBpo: "BPO MY", spaceTrade: "Trade MY",
+        spaceKamf: "KAMF 企業・門市中心", portal: "客戶入口網站",
+        adminSection: "管理員專用", adminConsole: "整合管理主控台", kamfOwnerOpen: "KAMF 老闆管理",
+        roleTest: "角色切換測試", logout: "登出"
+      }
+    },
+    label: function (key, lang) {
+      var l = normLang(lang) || "ko";
+      return (this.labels[l] && this.labels[l][key]) || this.labels.en[key] || this.labels.ko[key] || key;
+    },
+    // 관리자 전용 메뉴는 대표 계정(bitcard1@gmail.com)이면서 서버가 isAdmin 으로 확인한 세션에만 허용한다.
+    isAdmin: function (session) {
+      var u = (session && session.user) || {};
+      var email = String(u.email || "").trim().toLowerCase();
+      if (email !== ADMIN_ACCOUNT_EMAIL) return false;
+      if (u.isAdmin === true) return true;
+      return String(u.role || "").toLowerCase() === "admin" &&
+        Array.isArray(session && session.roles) && session.roles.indexOf("admin") >= 0;
+    }
+  };
+  try { window.AIDODO_ACCOUNT_MENU = ACCOUNT_MENU; } catch (e) { /* ignore */ }
 
   // 로그인 후 위젯 버튼·메뉴에 쓰는 "<플랫폼> MY" 표기 — 로그인 전 "로그인" → 로그인 후 "<플랫폼> MY" 흐름.
   var SITE_MY_LABEL = {
@@ -317,7 +395,7 @@
 
   /* ---------- 스타일 ---------- */
   var CSS = [
-    ":host{all:initial;display:inline-flex;align-items:center;vertical-align:middle;",
+    ":host{all:initial;display:inline-flex;align-items:center;vertical-align:middle;min-width:0;max-width:100%;",
     "font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;",
     "font-size:13px;line-height:1;color:#0F1C2E;--aw-bg:#FFFFFF;--aw-bd:#D7DFE9;--aw-fg:#0F1C2E;",
     "--aw-mut:#5A6B80;--aw-soft:#F3F6FA;--aw-acc:#8A6412;--aw-acc-bg:rgba(184,134,11,.13);",
@@ -326,8 +404,8 @@
     "--aw-mut:#A8B8C9;--aw-soft:rgba(255,255,255,.08);--aw-acc:#F2C75C;--aw-acc-bg:rgba(242,199,92,.16);",
     "--aw-av1:#F2C75C;--aw-av2:#B8860B;--aw-sh:0 18px 44px rgba(0,0,0,.45);}",
     "*,*::before,*::after{box-sizing:border-box;}",
-    ".aw-root{display:inline-flex;align-items:center;gap:0;position:relative;}",
-    ".aw-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;",
+    ".aw-root{display:inline-flex;align-items:center;gap:0;position:relative;min-width:0;max-width:100%;}",
+    ".aw-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;min-width:0;max-width:100%;overflow:hidden;",
     "border:1px solid var(--aw-bd);border-radius:999px;background:var(--aw-bg);color:var(--aw-fg);",
     "font:inherit;font-weight:700;letter-spacing:.01em;cursor:pointer;text-decoration:none;",
     "box-shadow:0 1px 2px rgba(15,28,46,.06);transition:border-color .15s,background .15s,color .15s;white-space:nowrap;}",
@@ -342,14 +420,18 @@
     ".aw-rb{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;",
     "background:var(--aw-acc-bg);color:var(--aw-acc);border:1px solid transparent;white-space:nowrap;}",
     ".aw-my{font-size:10px;font-weight:800;letter-spacing:.03em;padding:2px 6px;border-radius:999px;",
-    "background:var(--aw-soft);color:var(--aw-fg);border:1px solid var(--aw-bd);white-space:nowrap;}",
+    "background:var(--aw-soft);color:var(--aw-fg);border:1px solid var(--aw-bd);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;}",
     ".aw-cv{width:11px;height:11px;flex:0 0 auto;opacity:.7;transition:transform .18s;}",
     ".aw-btn[aria-expanded='true'] .aw-cv{transform:rotate(180deg);}",
-    "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}}",
+    // 760px 이하 — 폭이 좁아도 헤더 오른쪽 끝이 뷰포트 밖으로 잘리지 않게(이름·역할 배지 숨김 + 버튼·칩 축소/말줄임)
+    "@media (max-width:760px){.aw-nm{display:none;}.aw-rb{display:none;}",
+    ".aw-btn{padding:0 8px;gap:5px;}",
+    ".aw-av{width:20px;height:20px;font-size:9.5px;}",
+    ".aw-my{font-size:9.5px;padding:2px 5px;max-width:96px;}}",
     // 390px 좁은 헤더에서 가로 넘침이 생기지 않게 — 게스트는 아이콘만(문구는 aria-label 로 남긴다), 회원은 이니셜+캐럿만
-    "@media (max-width:430px){.aw-btn{height:32px;padding:0 8px;gap:6px;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:none;}}",
+    "@media (max-width:430px){.aw-btn{height:32px;padding:0 8px;gap:4px;}.aw-av{width:20px;height:20px;font-size:10px;}.aw-lbl{display:none;}}",
     // cloud 헤더는 '로그인' 글자 라벨을 390px에서도 유지한다(다른 사이트는 기존 아이콘 유지 — 좁은 헤더 넘침 방지)
-    "@media (max-width:430px){:host([data-aidodo-site='cloud']) .aw-btn{padding:0 9px;gap:0;}:host([data-aidodo-site='cloud']) .aw-lbl{display:inline;font-size:12px;letter-spacing:0;}:host([data-aidodo-site='cloud']) .aw-ico{display:none;}}"
+    "@media (max-width:430px){:host([data-aidodo-site='cloud']) .aw-btn{padding:0 8px;gap:4px;}:host([data-aidodo-site='cloud']) .aw-lbl{display:inline;font-size:12px;letter-spacing:0;}:host([data-aidodo-site='cloud']) .aw-ico{display:none;}}"
   ].join("");
 
   var MENU_CSS = [
@@ -358,7 +440,8 @@
     ".aw-menu{position:fixed;z-index:2147483000;min-width:232px;max-width:min(300px,calc(100vw - 16px));",
     "padding:8px;border:1px solid #D7DFE9;border-radius:14px;background:#fff;color:#0F1C2E;",
     "box-shadow:0 18px 44px rgba(15,28,46,.18);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;",
-    "font-size:13px;line-height:1.35;text-align:left;overflow:auto;max-height:min(70vh,520px);",
+    "font-size:13px;line-height:1.35;text-align:left;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;",
+    "max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);",
     "--aw-bd:#D7DFE9;--aw-soft:#F3F6FA;--aw-acc:#8A6412;--aw-acc-bg:rgba(184,134,11,.13);--aw-mut:#5A6B80;}",
     ".aw-menu[data-theme='dark']{background:#12202F;color:#F2F6FB;border-color:rgba(255,255,255,.22);",
     "--aw-bd:rgba(255,255,255,.18);--aw-soft:rgba(255,255,255,.08);--aw-acc:#F2C75C;--aw-acc-bg:rgba(242,199,92,.16);--aw-mut:#A8B8C9;}",
@@ -386,7 +469,11 @@
     "border:1px solid var(--aw-bd);border-radius:9px;text-decoration:none;color:inherit;font-size:11.5px;font-weight:750;}",
     ".aw-quick a:hover{background:var(--aw-soft);}",
     ".aw-out{color:#B42318;}",
-    ".aw-menu[data-theme='dark'] .aw-out{color:#FF9B8A;}"
+    ".aw-menu[data-theme='dark'] .aw-out{color:#FF9B8A;}",
+    ".aw-roletest[hidden]{display:none !important;}",
+    ".aw-roletest{padding:2px 0 4px;}",
+    ".aw-roletest-toggle .aw-sp::after{content:'▾';margin-left:auto;font-size:11px;opacity:.65;}",
+    ".aw-roletest-toggle[aria-expanded='true'] .aw-sp::after{content:'▴';}"
   ].join("");
 
   /* ---------- 위젯 렌더 ---------- */
@@ -456,28 +543,40 @@
     closeMenu(false);
   }
 
-  function placeMenu() {
+  function placeMenu(ev) {
     if (!state.open || !menuEl) return;
+    // 메뉴 안부 스크롤은 재배치 대상이 아니다(스크롤 중 깜박임 방지)
+    if (ev && ev.target && (ev.target === menuEl || ev.target === portalRoot)) return;
     var btn = activeRoot && activeRoot.querySelector(".aw-btn");
     if (!btn) return;
     var r = btn.getBoundingClientRect();
     var vw = window.innerWidth || 390;
     var vh = window.innerHeight || 800;
     menuEl.style.visibility = "hidden";
+    menuEl.style.maxHeight = "none";
+    menuEl.style.minWidth = "";
+    menuEl.style.width = "auto";
+    menuEl.style.left = "0px";
+    menuEl.style.top = "0px";
+    menuEl.style.maxWidth = Math.max(200, Math.min(300, vw - 16)) + "px";
     menuEl.hidden = false;
-    var mw = Math.min(300, Math.max(232, menuEl.offsetWidth || 232));
-    var mh = menuEl.offsetHeight || 240;
+    // 자연 너비를 재고 고정폭(width)으로 잠근다 — left 와 shrink-to-fit 이 서로 물려 너비가 흘러가던 문제 방지
+    var mw = Math.min(menuEl.offsetWidth || 232, vw - 16);
+    if (mw < 232 && vw - 16 >= 232) mw = 232;
     var left = Math.round(r.right - mw);
     if (left + mw > vw - 8) left = Math.round(vw - 8 - mw);
     if (left < 8) left = 8;
+    var wanted = Math.min(menuEl.scrollHeight || 240, Math.max(200, vh - 76));
     var top = Math.round(r.bottom + 8);
-    if (top + mh > vh - 8) {
-      var above = Math.round(r.top - 8 - mh);
-      top = above >= 8 ? above : Math.max(8, vh - 8 - mh);
+    if (top + wanted > vh - 8) {
+      var above = Math.round(r.top - 8 - wanted);
+      top = above >= 8 ? above : Math.max(8, Math.round(vh - 8 - wanted));
     }
+    menuEl.style.width = Math.round(mw) + "px";
     menuEl.style.left = left + "px";
     menuEl.style.top = top + "px";
-    menuEl.style.minWidth = Math.round(mw) + "px";
+    // 뷰포트 아래로 나가지 않게 실제 가용 높이로 제한 — 넘치면 메뉴 안부 스크롤로 맨 아래 항목까지 보인다.
+    menuEl.style.maxHeight = Math.max(160, Math.round(vh - 8 - top)) + "px";
     menuEl.style.visibility = "visible";
   }
 
@@ -505,110 +604,102 @@
     return a;
   }
 
+  function buildRoleTestBlock() {
+    // 관리자 전용 — '역할 전환 테스트' 를 누르면 펼쳐지는 그리드(기본은 접힘).
+    var s = state.session || {};
+    var user = s.user || {};
+    var box = el("div", "aw-roletest");
+    box.hidden = true;
+    var grid = el("div", "aw-sub");
+    var current = testRole() || user.role || "";
+    ROLES.forEach(function (role) {
+      var b = menuButton("aw-role", roleLabel(role, true), function () {
+        var next = testRole() === role ? "" : role;
+        setTestRole(next);
+        renderMenuItems();
+        applyBadge();
+        placeMenu();
+      }, "menuitemradio");
+      b.setAttribute("aria-checked", role === current ? "true" : "false");
+      b.dataset.role = role;
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+
+    // 각 역할 전용 화면으로 바로 가는 줄 — B2B 공급사·바이어는 같은 통합 MY(섹션만 선택)로 연다.
+    var openRow = el("div", "aw-sub");
+    ROLES.forEach(function (role) {
+      var lbl = role === "supplier" ? t("roleOpenSupply") : role === "buyer" ? t("roleOpenBuy") : roleLabel(role, true) + " ↗";
+      openRow.appendChild(menuLink(ROLE_HOME[role], lbl, "aw-item"));
+    });
+    box.appendChild(openRow);
+
+    if (siteKey === "kamf") {
+      var quick = el("div", "aw-quick");
+      var mo = document.createElement("a");
+      mo.href = "https://kamf.aidodo.kr/?mode=owner";
+      mo.textContent = t("modeOwner");
+      var mg = document.createElement("a");
+      mg.href = "https://kamf.aidodo.kr/?mode=guest";
+      mg.textContent = t("modeGuest");
+      quick.appendChild(mo);
+      quick.appendChild(mg);
+      box.appendChild(quick);
+    }
+    return box;
+  }
+
   function buildMenu() {
     var s = state.session || {};
     var user = s.user || {};
+    var admin = ACCOUNT_MENU.isAdmin(s);   // bitcard1@gmail.com + 서버 isAdmin 만 true
     var frag = document.createDocumentFragment();
 
     var id = el("div", "aw-id");
     id.appendChild(el("b", null, shortName(user.name || user.email || "", nameMax) || "AIDODO"));
-    id.appendChild(el("span", null, roleLabel(testRole() || memberActiveRole(s.roles) || user.role || (s.roles || [])[0], user.isAdmin)));
+    var roleNow = (admin ? testRole() : "") || memberActiveRole(s.roles) || user.role || (s.roles || [])[0];
+    if (!admin) {
+      // 관리자가 아닌 계정에는 '관리자' 역할 배지를 절대 보여 주지 않는다.
+      if (roleNow === "admin") roleNow = (s.roles || []).filter(function (r) { return r !== "admin"; })[0] || "customer";
+    }
+    id.appendChild(el("span", null, roleLabel(roleNow, admin)));
     frag.appendChild(id);
 
-    var sp = site().space || SITES.aidodo.space;
-    var myLabel = siteMyLabel();
-
-    // 일반 회원 — 기본은 심플하게: 현재 사이트의 <플랫폼> MY + 계정 설정 + 로그아웃 (+ 전체 서비스 보기 1개).
-    //   서비스 MY 4~5개·역할 그리드를 주르륵 나열하지 않는다("필요할 때만 연결").
-    if (!user.isAdmin) {
-      frag.appendChild(menuLink(sp.href, myLabel || t(sp.key || "mySpace"), "aw-item aw-site-my"));
-      frag.appendChild(menuLink(ACCOUNT_URL + "?stay=1", t("settings")));
-      if (siteKey !== "cloud" && siteKey !== "aidodo") {
-        frag.appendChild(menuLink(ACCOUNT_URL + "?all=1&stay=1", t("allServices")));
-      }
-      frag.appendChild(el("div", "aw-sep"));
-      frag.appendChild(menuButton("aw-item aw-out", t("logout"), function () { doLogout(); }));
-      return frag;
-    }
-
-    // 관리자 — 전체 메뉴(서비스 MY · 역할 전환 테스트) 그대로
-    frag.appendChild(menuLink(sp.href, t(sp.key || "mySpace")));
-    (SITE_EXTRAS[siteKey] || []).forEach(function (extra) {
-      frag.appendChild(menuLink(extra.href, t(extra.key)));
+    // 통합회원 메뉴 단일 정본 — /account/ 페이지의 ☰ 서랍·상단 메뉴 밴드와 같은 ACCOUNT_MENU 를 그대로 그린다.
+    var first = true;
+    ACCOUNT_MENU.groups.forEach(function (g) {
+      if (g.adminOnly && !admin) return;   // 관리자 전용 그룹은 관리자 계정이 아니면 DOM 에 아예 만들지 않는다
+      if (!first) frag.appendChild(el("div", "aw-sep"));
+      first = false;
+      if (g.labelKey) frag.appendChild(el("div", "aw-sec", ACCOUNT_MENU.label(g.labelKey, lang)));
+      g.items.forEach(function (item) {
+        if (item.action === "logout") {
+          var lo = menuButton("aw-item aw-out", ACCOUNT_MENU.label(item.key, lang), function () { doLogout(); });
+          lo.setAttribute("data-menu-id", item.id);
+          frag.appendChild(lo);
+          return;
+        }
+        if (item.action === "roleTest") {
+          // 관리자 전용 — 누르면 아래 역할 테스트 그리드가 펄쳐진다.
+          var rtBtn = menuButton("aw-item aw-sp aw-roletest-toggle", ACCOUNT_MENU.label(item.key, lang), function () {
+            var box = menuEl && menuEl.querySelector(".aw-roletest");
+            if (!box) return;
+            box.hidden = !box.hidden;
+            rtBtn.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+            placeMenu();
+          });
+          rtBtn.setAttribute("aria-expanded", "false");
+          rtBtn.setAttribute("data-menu-id", item.id);
+          frag.appendChild(rtBtn);
+          return;
+        }
+        var a = menuLink(item.href, ACCOUNT_MENU.label(item.key, lang));
+        a.setAttribute("data-menu-id", item.id);
+        if (item.tag) a.appendChild(el("span", "aw-tag", item.tag));
+        frag.appendChild(a);
+      });
+      if (g.id === "admin" && admin) frag.appendChild(buildRoleTestBlock());
     });
-    // 계정 설정은 항상 대시보드로 — 역할 전용 화면으로 튕기지 않게 ?stay=1
-    frag.appendChild(menuLink(ACCOUNT_URL + "?stay=1", t("settings")));
-
-    // 서비스별 전용 MY — B2B 공급/바이어를 쪼개지 않고 통합 MY 하나로 모은다.
-    frag.appendChild(el("div", "aw-sep"));
-    frag.appendChild(el("div", "aw-sec", t("serviceMy")));
-    SERVICE_MY.forEach(function (x) {
-      if (x.adminOnly && !user.isAdmin) return;
-      if (x.adminOnly) {
-        frag.appendChild(menuLink(x.href, t(x.key), "aw-item", function (a) {
-          a.appendChild(el("span", "aw-tag", "ADMIN"));
-        }));
-      } else {
-        frag.appendChild(menuLink(x.href, t(x.key)));
-      }
-    });
-
-    // 복수 역할 회원 — 역할별 전용 화면으로 바로 (관리자는 아래 테스트 그리드를 쓴다).
-    var mine = Array.isArray(s.roles) ? s.roles.filter(function (r) { return ROLE_HOME[r] && r !== "admin"; }) : [];
-    if (!s.canTestAllRoles && mine.length > 1) {
-      frag.appendChild(el("div", "aw-sep"));
-      frag.appendChild(el("div", "aw-sec", t("myRoles")));
-      var roleGrid = el("div", "aw-sub");
-      mine.forEach(function (role) {
-        roleGrid.appendChild(menuLink(ROLE_HOME[role], roleLabel(role), "aw-item"));
-      });
-      frag.appendChild(roleGrid);
-    }
-
-    if (s.canTestAllRoles) {
-      frag.appendChild(el("div", "aw-sep"));
-      frag.appendChild(el("div", "aw-sec", t("roleTest")));
-      var grid = el("div", "aw-sub");
-      var current = testRole() || user.role || "";
-      ROLES.forEach(function (role) {
-        var b = menuButton("aw-role", roleLabel(role), function () {
-          var next = testRole() === role ? "" : role;
-          setTestRole(next);
-          renderMenuItems();
-          applyBadge();
-        }, "menuitemradio");
-        b.setAttribute("aria-checked", role === current ? "true" : "false");
-        b.dataset.role = role;
-        grid.appendChild(b);
-      });
-      frag.appendChild(grid);
-
-      // 각 역할 전용 화면으로 바로 가는 줄 — 테스트 그리드 아래.
-      // B2B 공급사·바이어는 같은 통합 MY(섹션만 선택)로 열려 두 줄로 쪼개지지 않는다.
-      var openRow = el("div", "aw-sub");
-      ROLES.forEach(function (role) {
-        var lbl = role === "supplier" ? t("roleOpenSupply") : role === "buyer" ? t("roleOpenBuy") : roleLabel(role) + " ↗";
-        openRow.appendChild(menuLink(ROLE_HOME[role], lbl, "aw-item"));
-      });
-      frag.appendChild(openRow);
-
-      if (siteKey === "kamf") {
-        var quick = el("div", "aw-quick");
-        var mo = document.createElement("a");
-        mo.href = "https://kamf.aidodo.kr/?mode=owner";
-        mo.textContent = t("modeOwner");
-        var mg = document.createElement("a");
-        mg.href = "https://kamf.aidodo.kr/?mode=guest";
-        mg.textContent = t("modeGuest");
-        quick.appendChild(mo);
-        quick.appendChild(mg);
-        frag.appendChild(quick);
-      }
-    }
-
-    frag.appendChild(el("div", "aw-sep"));
-    var out = menuButton("aw-item aw-out", t("logout"), function () { doLogout(); });
-    frag.appendChild(out);
     return frag;
   }
 
@@ -644,12 +735,15 @@
 
   function applyBadge() {
     if (state.status !== "member") return;
-    var user = (state.session && state.session.user) || {};
-    var role = testRole() || memberActiveRole(state.session.roles) || user.role || (state.session.roles || [])[0] || "customer";
+    var s = state.session || {};
+    var user = s.user || {};
+    var admin = ACCOUNT_MENU.isAdmin(s);
+    var role = (admin ? testRole() : "") || memberActiveRole(s.roles) || user.role || (s.roles || [])[0] || "customer";
+    if (!admin && role === "admin") role = (s.roles || []).filter(function (r) { return r !== "admin"; })[0] || "customer";
     instances.forEach(function (inst) {
       var badge = inst.root.querySelector(".aw-rb");
       if (badge) {
-        badge.textContent = roleLabel(role, user.isAdmin);
+        badge.textContent = roleLabel(role, admin);
         badge.hidden = false;
       }
     });
@@ -860,6 +954,7 @@
     if (state.busy) return;
     state.busy = true;
     closeMenu(false);
+    try { sessionStorage.removeItem(ROLE_KEY); } catch (e) { /* ignore */ }
     sessionFetch(API + "/v1/auth/logout", { method: "POST" }).then(function () {
       state.busy = false;
       try { localStorage.removeItem("aidodo.sso.session"); } catch (e) { /* 다른 도메인·무시 */ }

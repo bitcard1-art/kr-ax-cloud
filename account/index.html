@@ -244,6 +244,31 @@
     .admin-band .ab-grid{grid-template-columns:1fr}
     .admin-band .ab-title{white-space:normal}
   }
+  /* 통합회원 메뉴 밴드 — 위젯 드롭다운과 같은 단일 정본(window.AIDODO_ACCOUNT_MENU)을 그대로 그린다.
+     기본(내 문의·계정 설정) · 서비스 MY 5종 · 관리자 전용(bitcard1@gmail.com 만 DOM 에 삽입) */
+  .acct-band{display:grid;gap:13px;padding:16px 18px;border:1px solid #d7dfe9;border-radius:16px;margin:0 0 20px;
+    background:linear-gradient(180deg,#f7faff,#fff);box-shadow:0 8px 22px rgba(15,28,46,.06)}
+  .acct-band[hidden]{display:none !important}
+  .acct-band .am-grp{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .acct-band .am-h{margin:0;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted,#5a6b80)}
+  .acct-band .am-gtag,nav.side .am-gtag{font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:#0b1730;color:#fff}
+  .acct-band .am-items{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+  .acct-band .am-item{display:inline-flex;align-items:center;gap:7px;min-width:0;min-height:36px;padding:8px 12px;border:1px solid #d7dfe9;border-radius:10px;
+    background:#fff;color:#0f1c2e;text-decoration:none;font:inherit;font-size:13px;font-weight:750;letter-spacing:-.01em;cursor:pointer}
+  .acct-band .am-item:hover{border-color:var(--navy,#0f1e3d);background:#f4f7fb}
+  .acct-band .am-item:focus-visible{outline:2px solid var(--accent,#8a6412);outline-offset:2px}
+  .acct-band .am-ico{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#eef3fa;color:#16324f;font-size:10px;font-weight:800}
+  .acct-band .am-t{min-width:0;white-space:nowrap}
+  .acct-band .am-tag{margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.05em;padding:2px 5px;border-radius:999px;background:rgba(184,134,11,.13);color:#8a6412}
+  .acct-band .am-grp[data-acct-group="admin"] .am-item{border-color:#b9cdf0;background:#f4f8ff}
+  .acct-band .am-grp[data-acct-group="admin"] .am-ico{background:#0b1730;color:#fff}
+  @media (max-width:560px){
+    .acct-band{padding:13px}
+    .acct-band .am-items{gap:7px}
+    .acct-band .am-item{flex:1 1 100%}
+    .acct-band .am-t{white-space:normal}
+  }
+  nav.side .side-h .am-gtag{margin-right:4px;vertical-align:1px}
   /* KAMF 카드 — 홈 링크 + 사장님 관리 화면(?mode=owner) 버튼을 함께 */
   .link-card.duo{flex-direction:column;align-items:stretch;padding:9px 10px;gap:7px}
   .link-card.duo .duo-main{display:flex;align-items:center;gap:9px;min-width:0;width:100%;text-decoration:none;color:inherit;font:inherit}
@@ -1079,7 +1104,7 @@
         <span class="pill neutral" id="confirmPill"></span></span>
     </div>
 
-    <!-- 관리자 전용 진입 밴드 — isAdmin 일 때만 renderRole() 이 채운다 -->
+    <!-- 통합회원 메뉴 밴드 — 위젯 드롭다운과 같은 단일 정본. 로그인한 회원에게만 renderRole() 이 채운다 -->
     <div id="adminBand" hidden></div>
 
     <!-- 사이트 전용 MY 상단 전환 바 — "기본은 심플하게, 필요할 때만 연결" (전체 서비스 MY 보기 → 통합 MY) -->
@@ -1544,7 +1569,6 @@
           <!-- 인보이스 · 청구 -->
           <div class="space-panel" data-space-panel="invoices" hidden>
             <div class="space-bar">
-              <label class="checkline" id="invAllWrap" hidden><input type="checkbox" id="invAll"> <span data-i18n="invAll">관리자: 전체 회원 인보이스 보기</span></label>
               <span class="spacer"></span>
               <span class="tiny muted" id="invCount"></span>
             </div>
@@ -1646,6 +1670,9 @@
   </div>
 </div>
 
+<!-- 통합회원 메뉴 단일 정본(window.AIDODO_ACCOUNT_MENU) — 위젯 드롭다운과 이 페이지가 같은 목록을 쓴다.
+     호스트 [data-aidodo-account] 가 없으면 위젯은 그리지 않고 메뉴 정본만 노출한다. -->
+<script src="/assets/account-widget.js?v=20261221menu"></script>
 <script>
 (() => {
   "use strict";
@@ -4062,9 +4089,17 @@
     return role === "admin" || roles.includes("admin");
   }
 
+  const ADMIN_ACCOUNT_EMAIL = "bitcard1@gmail.com";
+  function isAdminAccountEmail(email) {
+    return String(email || "").trim().toLowerCase() === ADMIN_ACCOUNT_EMAIL;
+  }
+
   async function resolveAdmin(me) {
+    // 관리자 전용 UI 는 대표 계정(bitcard1@gmail.com)이면서 app_metadata 가 admin 일 때만 연다.
+    const meEmail = String(me?.user?.email || "").trim().toLowerCase();
+    if (!isAdminAccountEmail(meEmail)) return false;
     const apiMeta = me?.user?.app_metadata;
-    if (apiMeta && typeof apiMeta === "object" && (apiMeta.role || apiMeta.roles)) return metaIsAdmin(apiMeta);
+    if (apiMeta && typeof apiMeta === "object" && (apiMeta.role || apiMeta.roles)) return metaIsAdmin(apiMeta) && isAdminAccountEmail(meEmail);
     const token = await accessToken();
     if (!token) return false;
     try {
@@ -4076,9 +4111,101 @@
       state.authMeta = user?.app_metadata || null;
       // 같은 응답의 identities 를 연결된 로그인 수단 목록에 그대로 쓴다 — /auth/v1/user 를 두 번 부르지 않게.
       applyAuthUser(user);
-      return metaIsAdmin(state.authMeta);
+      return metaIsAdmin(state.authMeta) && isAdminAccountEmail(user?.email || meEmail);
     } catch {
       return false;
+    }
+  }
+
+  // ── 통합회원 메뉴 단일 정본 — /assets/account-widget.js 의 window.AIDODO_ACCOUNT_MENU ──
+  //  위젯 드롭다운과 이 페이지(☰ 서랍 · 상단 메뉴 밴드)가 같은 목록·라벨·순서를 그린다.
+  //  1) 기본(내 문의·계정 설정)  2) 서비스 MY 5종  3) 관리자 전용(bitcard1@gmail.com 만 DOM 에 삽입)
+  const ACCT_MENU_ICON = { inquiries: "✉", settings: "⚙", b2b: "B", bpo: "V", trade: "T", kamf: "K", portal: "PP", adminConsole: "AD", kamfOwner: "KM", roleTest: "RT", logout: "↩" };
+  function acctMenuSpec() {
+    try { return (window.AIDODO_ACCOUNT_MENU && Array.isArray(window.AIDODO_ACCOUNT_MENU.groups)) ? window.AIDODO_ACCOUNT_MENU : null; } catch { return null; }
+  }
+  function acctMenuLabel(key) {
+    const spec = acctMenuSpec();
+    if (spec && typeof spec.label === "function") { try { const v = spec.label(key, state.lang); if (v) return v; } catch { /* noop */ } }
+    return t(key);
+  }
+  function acctMenuGroups(includeSession) {
+    const spec = acctMenuSpec();
+    if (!spec) return [];
+    const isAdmin = state.isAdmin === true;   // 서버·이메일로 확인된 대표 계정만 true
+    return spec.groups.filter((g) => {
+      if (g.adminOnly && !isAdmin) return false;   // 관리자 전용 그룹은 비관리자 DOM 에 아예 만들지 않는다
+      if (g.id === "session" && !includeSession) return false;
+      return true;
+    });
+  }
+  function acctFocusRoleTest() {
+    if (!state.showAll) setAllMode(true);
+    ensureUnifiedLoaded();
+    const rp = $("#rolePanel");
+    if (rp) { rp.hidden = false; renderRolePanel(); }
+    const go = () => { try { (rp || $("#rolePanel")).scrollIntoView({ behavior: "smooth", block: "start" }); } catch { if (rp) rp.scrollIntoView(); } };
+    setTimeout(go, 60);
+    setTimeout(go, 200);
+  }
+  function renderAcctMenuBand() {
+    const bandSlot = $("#adminBand");
+    if (!bandSlot) return;
+    if (!state.me) { bandSlot.innerHTML = ""; bandSlot.hidden = true; return; }
+    const groups = acctMenuGroups(false);
+    if (!groups.length) { bandSlot.innerHTML = ""; bandSlot.hidden = true; return; }
+    const parts = groups.map((g) => {
+      const items = g.items.map((it) => {
+        const label = esc(acctMenuLabel(it.key));
+        const ic = esc(ACCT_MENU_ICON[it.id] || "•");
+        if (it.action === "roleTest") {
+          return `<button type="button" class="am-item" data-acct-menu="${esc(it.id)}" data-acct-action="roletest"><span class="am-ico" aria-hidden="true">${ic}</span><span class="am-t">${label}</span></button>`;
+        }
+        const tag = it.tag ? `<span class="am-tag">${esc(it.tag)}</span>` : "";
+        return `<a class="am-item" href="${esc(it.href)}" data-acct-menu="${esc(it.id)}"><span class="am-ico" aria-hidden="true">${ic}</span><span class="am-t">${label}</span>${tag}</a>`;
+      }).join("");
+      const gt = g.id === "admin" ? `<span class="am-gtag">ADMIN</span>` : "";
+      return `<div class="am-grp" data-acct-group="${esc(g.id)}"><p class="am-h">${gt}${esc(acctMenuLabel(g.labelKey))}</p><div class="am-items">${items}</div></div>`;
+    }).join("");
+    bandSlot.className = "acct-band";
+    bandSlot.innerHTML = parts;
+    bandSlot.hidden = false;
+    if (!bandSlot.dataset.acctBound) {
+      bandSlot.dataset.acctBound = "1";
+      bandSlot.addEventListener("click", (ev) => {
+        const b = ev.target && ev.target.closest ? ev.target.closest("[data-acct-action='roletest']") : null;
+        if (!b) return;
+        ev.preventDefault();
+        acctFocusRoleTest();
+      });
+    }
+  }
+  // '전체 회원 인보이스 보기' — 관리자에게만 DOM 에 만든다(비관리자에게는 노드 자체가 없다).
+  function syncInvAllControl(on) {
+    const panel = document.querySelector('.space-panel[data-space-panel="invoices"] .space-bar');
+    const existing = $("#invAllWrap");
+    if (on && panel) {
+      if (!existing) {
+        const lab = document.createElement("label");
+        lab.className = "checkline";
+        lab.id = "invAllWrap";
+        lab.innerHTML = `<input type="checkbox" id="invAll"> <span data-i18n="invAll">${esc(t("invAll"))}</span>`;
+        panel.insertBefore(lab, panel.querySelector(".spacer") || panel.firstChild);
+        const cb = lab.querySelector("#invAll");
+        cb.addEventListener("change", () => {
+          space.invoicesAll = !!cb.checked;
+          space.loaded.invoices = false;
+          loadInvoicesTab().then(() => { space.loaded.invoices = true; }).catch((err) => {
+            if (err.status === 403) { space.invoicesAll = false; cb.checked = false; spaceMsg("#invCount", t("invAdminOnly")); }
+            else spaceFail("invoices", err);
+          });
+        });
+      } else {
+        const sp = existing.querySelector("span");
+        if (sp) sp.textContent = t("invAll");
+      }
+    } else if (!on && existing) {
+      existing.remove();
     }
   }
 
@@ -4087,7 +4214,6 @@
     const on = !!state.isAdmin;
     const badgeSlot = $("#roleBadgeSlot");
     const linkSlot = $("#adminLinks");
-    const bandSlot = $("#adminBand");
     if (badgeSlot) {
       const current = state.me ? activeRoleNow() : "";
       const info = current ? roleInfo(current) : null;
@@ -4103,44 +4229,9 @@
           </a>`
         : "";
     }
-    // 관리자가 아니면 밴드는 DOM 에도 남지 않는다(innerHTML 비우고 hidden).
-    if (bandSlot) {
-      if (on) {
-        bandSlot.className = "admin-band";
-        bandSlot.innerHTML = `
-          <div class="ab-head">
-            <span class="ab-tag">${esc(t("adminBandTag"))}</span>
-            <b>${esc(t("adminBandTitle"))}</b>
-            <small>${esc(t("adminBandSub"))}</small>
-          </div>
-          <div class="ab-grid">
-            <a class="ab-card" href="https://cloud.aidodo.kr/admin/" data-admin-entry>
-              <span class="ab-ico" aria-hidden="true">AD</span>
-              <span class="ab-body"><span class="ab-title">${esc(t("adminOpen"))}</span><span class="ab-sub">${esc(t("adminOpenDesc"))}</span></span>
-              <span class="ab-go" aria-hidden="true">→</span>
-            </a>
-            <a class="ab-card" href="https://cloud.aidodo.kr/portal/" data-portal-entry>
-              <span class="ab-ico" aria-hidden="true">PP</span>
-              <span class="ab-body"><span class="ab-title">${esc(t("portalOpen"))}</span><span class="ab-sub">${esc(t("portalOpenDesc"))}</span></span>
-              <span class="ab-go" aria-hidden="true">→</span>
-            </a>
-            <a class="ab-card" href="https://kamf.aidodo.kr/kamf-owner/" data-kamf-owner-entry target="_blank" rel="noopener">
-              <span class="ab-ico" aria-hidden="true">KM</span>
-              <span class="ab-body"><span class="ab-title">${esc(t("kamfOwnerOpen"))}</span><span class="ab-sub">${esc(t("kamfOwnerDesc"))}</span></span>
-              <span class="ab-go" aria-hidden="true">→</span>
-            </a>
-            <a class="ab-card" href="/account/?site=kamf&stay=1" data-kamf-my-entry>
-              <span class="ab-ico" aria-hidden="true">MY</span>
-              <span class="ab-body"><span class="ab-title">${esc(kt("previewCard"))}</span><span class="ab-sub">${esc(kt("previewCardSub"))}</span></span>
-              <span class="ab-go" aria-hidden="true">→</span>
-            </a>
-          </div>`;
-        bandSlot.hidden = false;
-      } else {
-        bandSlot.innerHTML = "";
-        bandSlot.hidden = true;
-      }
-    }
+    // 통합회원 메뉴 밴드 — 로그인한 모든 회원에게 같은 정본을 그린다(관리자 전용 그룹은 on 일 때만 DOM 에 들어간다).
+    renderAcctMenuBand();
+    syncInvAllControl(on);
   }
 
   // 포인트 지갑 · 정산 · 세무 · 인보이스 · 기기 탭은 모두 서버 API 의 실제 값을 그린다.
@@ -4150,7 +4241,8 @@
   // 서버(/v1/account/me)가 준 역할만 그린다. 화면이 역할을 만들지 않는다.
   function myRoles() {
     const me = state.me || {};
-    const roles = Array.isArray(me.roles) ? me.roles.slice() : [];
+    // 'admin' 역할은 대표 계정(서버·이메일로 확인된 state.isAdmin)만 — 서버 응답에 섞여도 비관리자에게는 버린다.
+    const roles = (Array.isArray(me.roles) ? me.roles : []).filter((r) => r !== "admin" || state.isAdmin === true);
     if (state.isAdmin && !roles.includes("admin")) roles.unshift("admin");
     return roles;
   }
@@ -5263,9 +5355,8 @@
     const anyDedicated = on || onT || onB2b || onBpo;
     if (ax) ax.hidden = anyDedicated;
     if (dh) dh.classList.toggle("hidden", anyDedicated);
-    // 전용 MY 화면에서는 관리자 전용 바로가기 밴드가 맨 위를 차지하지 않도록 숨긴다.
-    if (ab && anyDedicated) ab.hidden = true;
-    if (ab && showAll && state.isAdmin) ab.hidden = false;
+    // 통합회원 메뉴 밴드 — 통합(허브) 화면에서는 항상, 전용 MY 화면에서는 숨긴다.
+    if (ab) ab.hidden = anyDedicated || !state.me;
     // 사이트 문맥(?site=…)으로 들어온 경우 기본은 심플 모드 — 복잡한 허브(바로가기 카드)는 접어 둔다.
     const dv = $("#dashView");
     const simpleCtx = !showAll && (anyDedicated || !!ctx);
@@ -8779,15 +8870,7 @@
     }
   });
 
-  // ── 인보이스: 관리자 전체 보기 ───────────────────────
-  $("#invAll").addEventListener("change", () => {
-    space.invoicesAll = !!$("#invAll").checked;
-    space.loaded.invoices = false;
-    loadInvoicesTab().then(() => { space.loaded.invoices = true; }).catch((err) => {
-      if (err.status === 403) { space.invoicesAll = false; $("#invAll").checked = false; spaceMsg("#invCount", t("invAdminOnly")); }
-      else spaceFail("invoices", err);
-    });
-  });
+  // ── 인보이스: 관리자 전체 보기 — '관리자에게만' syncInvAllControl() 이 동적으로 만든다 ──
 
   // ── 새로고침·로그아웃 ────────────────────────────────
   $("#refreshBtn").addEventListener("click", async () => {
@@ -8871,64 +8954,33 @@
       `<span class="n">${esc(p.ico)}</span><span class="lb">${esc(p.name)}</span><span class="ext">${esc(p.host)} ↗</span></a>`
     );
   }
+  function acctSideItemHtml(it) {
+    const label = esc(acctMenuLabel(it.key));
+    const ic = `<span class="n" aria-hidden="true">${esc(ACCT_MENU_ICON[it.id] || "•")}</span>`;
+    if (it.action === "logout") return `<button type="button" class="nav-btn danger" data-side-act="logout" data-acct-menu="logout">${ic}<span class="lb">${label}</span></button>`;
+    if (it.action === "roleTest") return `<button type="button" class="nav-btn" data-side-act="roletest" data-acct-menu="roleTest">${ic}<span class="lb">${label}</span></button>`;
+    const tag = it.tag ? `<span class="ext">${esc(it.tag)}</span>` : "";
+    return `<a class="nav-btn" href="${esc(it.href)}" data-acct-menu="${esc(it.id)}">${ic}<span class="lb">${label}</span>${tag}</a>`;
+  }
   function renderSideNav() {
     const body = $("#sideBody"), foot = $("#sideFoot"), head = $("#sideTitle"), toggle = $("#navToggle");
     if (!body) return;
-    const lang = state.lang !== "ko" ? "en" : "ko";
-    const mode = sideMode();
-    const site = mode.kind === "site" ? mode.site : "";
-    const info = site ? SITE_CTX[site] : null;
     const open = sideIsOpen();
-    if (head) head.innerHTML = `${esc(t("sideTitle"))}<small>${esc(info ? (info.title[lang] || info.title.ko) : t("sideSub"))}</small>`;
+    if (head) head.innerHTML = `${esc(t("sideTitle"))}<small>${esc(t("sideSub"))}</small>`;
     if (toggle) {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       toggle.setAttribute("aria-label", t(open ? "sideMenuClose" : "sideMenuOpen"));
     }
     const closeBtn = $("#navClose"); if (closeBtn) closeBtn.setAttribute("aria-label", t("sideMenuClose"));
     let html = "";
-    if (mode.kind === "site") {
-      const cfg = SIDE_SITE[site];
-      const cur = cfg.cur();
-      const tabs = cfg.meta.map(([id, n, key]) =>
-        `<button type="button" class="nav-btn${cur === id ? " on" : ""}" data-side-tab="${cfg.mod}:${esc(id)}"${cur === id ? ' aria-current="page"' : ""}>` +
-        `<span class="n">${esc(n)}</span><span class="lb">${esc(cfg.lbl(key))}</span></button>`);
-      html += sideGroup("sideGrpSite", "sideGrpHintSite", tabs);
-      if (site === "kamf") {
-        const qBase = "https://kamf.aidodo.kr/?mode=owner";
-        const qLinks = [
-          [qBase + "#edit", "🏪", kt("qStore")],
-          [qBase + "#reserve", "📅", kt("qReserve")],
-          [qBase + "#intake", "🧾", kt("qIntake")],
-          [qBase + "#crm", "🗂️", kt("qCrm")],
-        ].map(([href, ic, lb]) => `<a class="nav-btn" href="${esc(href)}" target="_blank" rel="noopener"><span class="n" aria-hidden="true">${ic}</span><span class="lb">${esc(lb)}</span></a>`);
-        html += `<div class="side-grp"><p class="side-h">${esc(kt("sideQuick"))}</p>${qLinks.join("")}</div>`;
-      }
-      let siteHref = info ? info.href : "#";
-      let siteHost = "";
-      if (info) { try { const u = new URL(info.href); siteHref = u.origin + "/"; siteHost = u.hostname.replace(/^www\./, ""); } catch { /* noop */ } }
-      html += sideGroup("sideGrpMove", "sideGrpHintMove", [
-        `<button type="button" class="nav-btn" data-side-act="all"><span class="lb">${esc(t("viewAllMy"))}</span></button>`,
-        `<a class="nav-btn" href="${esc(siteHref)}" target="_blank" rel="noopener" data-side-link="site"><span class="lb">${esc(t("sideBackSite"))}</span><span class="ext">${esc(siteHost)} ↗</span></a>`,
-      ]);
-      html += sideGroup("sideGrpAccount", "sideGrpHintAccount", [
-        `<button type="button" class="nav-btn" data-side-act="account"><span class="lb">${esc(t("sideAccountSet"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="identities"><span class="lb">${esc(t("sideIdentities"))}</span></button>`,
-        `<button type="button" class="nav-btn danger" data-side-act="logout"><span class="lb">${esc(t("logout"))}</span></button>`,
-      ]);
-    } else if (mode.kind === "all") {
-      html += sideGroup("sideGrpAll", "sideGrpHintAll", [
-        `<button type="button" class="nav-btn" data-side-act="inq"><span class="lb">${esc(t("sideInq"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="activity"><span class="lb">${esc(t("sideAct"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="profile"><span class="lb">${esc(t("sideProfile"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="identities"><span class="lb">${esc(t("sideIdentities"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="settle"><span class="lb">${esc(t("sideSettle"))}</span></button>`,
-        `<button type="button" class="nav-btn" data-side-act="devices"><span class="lb">${esc(t("sideDevices"))}</span></button>`,
-      ]);
-      html += sideGroup("sideGrpPlatforms", "sideGrpHintPlatforms", sidePlatformLinks());
-      html += sideGroup("sideGrpAccount", "sideGrpHintAccount", [
-        `<button type="button" class="nav-btn" data-side-act="account"><span class="lb">${esc(t("sideAccountSet"))}</span></button>`,
-        `<button type="button" class="nav-btn danger" data-side-act="logout"><span class="lb">${esc(t("logout"))}</span></button>`,
-      ]);
+    if (state.me) {
+      // 위젯 드롭다운과 같은 단일 정본 — 기본 · 서비스 MY 5종 · 관리자 전용(관리자만 DOM) · 로그아웃
+      acctMenuGroups(true).forEach((g) => {
+        const label = g.labelKey ? acctMenuLabel(g.labelKey) : "";
+        const gt = g.id === "admin" ? `<span class="am-gtag">ADMIN</span>` : "";
+        const h = label ? `<p class="side-h">${gt}${esc(label)}</p>` : "";
+        html += `<div class="side-grp" data-acct-group="${esc(g.id)}">${h}${g.items.map(acctSideItemHtml).join("")}</div>`;
+      });
     } else {
       html += sideGroup("sideGrpPlatforms", "sideGrpHintPlatforms", sidePlatformLinks());
       html += `<p class="side-note">${esc(t("sideGuestNote"))}</p>`;
@@ -9014,6 +9066,7 @@
       const act = actBtn.getAttribute("data-side-act");
       closeSideNav();
       if (act === "logout") { const lo = $("#logoutBtn"); if (lo) lo.click(); }
+      else if (act === "roletest") acctFocusRoleTest();
       else if (act === "account") sideGoAccount();
       else if (act === "all") { setAllMode(true); try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch { window.scrollTo(0, 0); } }
       else sideGoSection(act);
