@@ -3835,6 +3835,8 @@
     let hv = String(location.hash || "").replace(/^#/, "");
     if (hv === "settlement" || hv === "settlements-pay") hv = "settlements";
     if (hv === "trace-pay" || hv === "paytrace" || hv === "tracepay") hv = "trace";
+    // 🛰️ 24시 자동화 워커 보드 — #workers · #geomsumi 로 들어와도 에이전트 지도(워커 보드)가 열린다.
+    if (hv === "workers" || hv === "worker" || hv === "geomsumi") hv = "agentmap";
     return hv && $("#view-" + hv) ? hv : "";
   }
 
@@ -12732,7 +12734,13 @@
     if (v === "db") loadDbView().catch(handleErr);
     if (v === "mining") loadMining().catch(handleErr);
     if (v === "outreach") loadOutreach().catch(handleErr);
-    if (v === "agentmap") loadAgentMap().catch(handleErr);
+    if (v === "agentmap") {
+      loadAgentMap().catch(handleErr);
+      const h = String(location.hash || "").replace(/^#/, "");
+      if (h === "workers" || h === "worker" || h === "geomsumi") {
+        setTimeout(() => { const wk = $("#amWorkers"); if (wk) wk.scrollIntoView({ block: "center" }); }, 1200);
+      }
+    }
     if (v === "members") loadMembersView().catch(handleErr);
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
