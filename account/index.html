@@ -1573,7 +1573,7 @@
                 <a class="duo-main" href="https://bpo.aidodo.kr/"><span class="ico">V</span><span>AI BPO<small>bpo.aidodo.kr</small></span></a>
                 <a class="duo-btn" href="/account/?site=bpo&stay=1" data-i18n="bpoMyBtn">BPO MY</a>
               </div>
-              <a class="link-card" href="https://pay.aidodo.kr/"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
+              <a class="link-card" href="https://pay.aidodo.kr/#payhub"><span class="ico">₩</span><span>AIDODO Pay<small>pay.aidodo.kr</small></span></a>
               <div class="link-card duo">
                 <a class="duo-main" href="https://kamf.aidodo.kr/"><span class="ico">K</span><span>KAMF<small>kamf.aidodo.kr</small></span></a>
                 <a class="duo-btn" href="https://kamf.aidodo.kr/kamf-owner/" data-i18n="kamfOwnerBtn">사장님 관리 화면</a>
@@ -6074,7 +6074,7 @@
   function kmRenderBilling() {
     const sec = $('#kmPanels [data-km-panel="billing"]');
     if (!sec) return;
-    const head = kmPhead("⑥", kt("billTitle"), `<a class="km-btn" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a>`);
+    const head = kmPhead("⑥", kt("billTitle"), `<a class="km-btn" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a>`);
     const cur = kmLocal().plan || "pilot";
     const plans = [
       { id: "free", n: kt("billPlanFreeN"), p: kt("billPlanFreeP"), p2: "", l: [kt("billPlanFreeL1"), kt("billPlanFreeL2")] },
@@ -6111,7 +6111,7 @@
         <h3>${esc(kt("billReceiptsTitle"))}</h3>
         <p class="km-sub">${esc(kt("billInvNote"))}</p>
         ${invHtml}
-        <div class="km-actions" style="margin-top:10px"><a class="km-btn" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a></div>
+        <div class="km-actions" style="margin-top:10px"><a class="km-btn" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">${esc(kt("billPayLink"))}</a></div>
       </div>
       <p class="km-note">${esc(kt("billNote"))}</p>`;
     sec.innerHTML = head + `<div class="km-pbody">${body}</div>`;
@@ -6511,7 +6511,7 @@
       <div class="km-pbody"><div class="km-card hot"><h3>💳 ${esc(tt("payTitle"))}</h3>
         <div class="tm-meta">${esc(tt("payNonCustody"))}</div>
         <div class="tm-meta">${esc(tt("payFee"))}</div>
-        <div class="tm-row"><a class="km-btn blue" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(tt("payLink"))}</a></div></div>`;
+        <div class="tm-row"><a class="km-btn blue" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">${esc(tt("payLink"))}</a></div></div>`;
     if (!negs.length) h += `<div class="km-empty" style="margin-top:10px"><b>${esc(tt("payNoDeal"))}</b></div>`;
     negs.forEach((n) => {
       const terms = n.terms || {};
@@ -7336,7 +7336,7 @@
             <h3>${esc(bpt("settleContract"))}</h3>
             <div class="tm-row"><span class="tm-pill">${esc(bpt("settleInq", { n: inq.length, m: active, w: won }))}</span></div>
             <p class="tm-note" style="margin:0">${esc(bpt("settleContractText"))}</p>
-            <div class="bm-actions"><a class="km-btn blue" href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">${esc(bpt("portalBtn"))}</a><a class="km-btn" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">${esc(bpt("payLink"))}</a><a class="km-btn" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">${esc(bpt("bpoBtn"))}</a></div>
+            <div class="bm-actions"><a class="km-btn blue" href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">${esc(bpt("portalBtn"))}</a><a class="km-btn" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">${esc(bpt("payLink"))}</a><a class="km-btn" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">${esc(bpt("bpoBtn"))}</a></div>
           </div>
         </div>
         <div class="km-sec">
