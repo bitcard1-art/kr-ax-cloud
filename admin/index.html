@@ -9624,7 +9624,7 @@
     if (nav) {
       // 사이드바 배지 — '검색 가능' 이 아니라 통합 DB 정본 총합(Overture·실시간·G2B 포함·중복 없음)을 보여 준다.
       const n = Number(_uniTotal != null ? _uniTotal : (tot.records_all || tot.searchable_all || tot.searchable || 0));
-      nav.textContent = n >= 1e8 ? (Math.round(n / 1e7) / 10).toFixed(1) + "억" : (n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0));
+      nav.textContent = n >= 1e8 ? (Math.floor(n / 1e6) / 100).toFixed(2) + "억" : (n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0));
       nav.className = "count" + (n ? "" : " zero");
       nav.title = "통합 DB 정본 총합 " + num(n) + "건 (Overture + 실시간 매장·리드 + 국내 중소기업 + 공공기관 + G2B · 중복 없이 한 번만)";
     }
