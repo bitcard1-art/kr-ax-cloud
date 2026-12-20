@@ -726,7 +726,7 @@
   .rsi-strip .cell.ok .v{color:#0a6a48}
   /* ♻️ 5대 RSI 영역 보드 · 개선 전→조치→개선 후 실측 여정 */
   #rsiStats{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .rsi-domains{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+  .rsi-domains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
   .rsi-dom{border:1px solid var(--line);border-top:3px solid #c9d5e8;border-radius:12px;background:#fff;padding:11px 12px;min-width:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:5px}
   .rsi-dom:hover{border-color:#9db8ee;background:#f8fbff}
   .rsi-dom.on{border-color:#2f6fed;box-shadow:0 0 0 1px #2f6fed inset;background:#f5f9ff}
@@ -2426,8 +2426,8 @@
       <section id="view-rsi" class="hidden">
         <div class="page-head">
           <div>
-            <h2>♻️ RSI 자기개선 — 5대 영역(교육 · 품질개발 · CS · 프로세스 · 영업데이터) 개선 전 → 조치 → 개선 후 실측</h2>
-            <p>🎓 가르미×에듀 · 🧪 상시 QA(검수미) · 💬 판크·도리 CS·온톨로지 복기 · 🏛️ 도도 광장·자정 공지·오전 1시 회의 · 📈 캐미·캐리·영실이·보내미 — <b>5개 재귀적 자기 개선(RSI) 루프</b>의 <b>발견·개선 전(before_state) → 실행한 조치(action_taken) → 개선 후 실측 결과(after_state · verified_result)</b>를 한 화면에서 봅니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(A4·A5)</b>을 거치고, 저위험 개선은 자동 반영·환류됩니다.</p>
+            <h2>♻️ RSI 자기개선 — 5대 영역(교육 · 품질개발 · CS · 프로세스 · 영업데이터) + 🤝 협업 개선 전 → 조치 → 개선 후 실측</h2>
+            <p>🎓 가르미×에듀 · 🧪 상시 QA(검수미) · 💬 판크·도리 CS·온톨로지 복기 · 🏛️ 도도 광장·자정 공지·오전 1시 회의 · 📈 캐미·캐리·영실이·보내미 · 🤝 협업 누락·지연·정체(협조 미응답·장기 정체·핑퐁) — <b>재귀적 자기 개선(RSI) 루프</b>의 <b>발견·개선 전(before_state) → 실행한 조치(action_taken) → 개선 후 실측 결과(after_state · verified_result)</b>를 한 화면에서 봅니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(A4·A5)</b>을 거치고, 저위험 개선은 자동 반영·환류됩니다. <b>① RSI 승인 목록</b>과 <b>② 실수 노트 &amp; 일일 버전 기록(직원 61명 명함·워커 6명)</b> 탭으로 나뉩니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -7951,7 +7951,7 @@
     const d = rsiDomainMeta(v.domain);
     const before = (v.before_state && v.before_state.text) || "";
     const action = (v.action_taken && v.action_taken.text) || "";
-    const after = (v.after_state && v.after_state.text) || "";
+    const after = (v.after_state && v.after_state.text) || ((v.verified_result && v.verified_result.summary) || "");
     return '<div class="rsi-ver-row ' + st + '">' +
       '<div class="vh"><span class="rsi-ver-badge">' + esc(v.version) + '</span>' +
       '<span class="rsi-b ' + (v.status === "rolled_back" ? "rejected" : "applied") + '">' + esc(v.status === "rolled_back" ? "롤백" : "승격") + '</span>' +
