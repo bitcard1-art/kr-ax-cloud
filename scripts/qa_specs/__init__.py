@@ -407,8 +407,13 @@ def eval_ui_rules(slug: str, state: str, vp: str, ev: dict, ctx: dict | None = N
                 out.append(_check(slug, rule, not nc, ("☰ 잘림: " + " | ".join(nc[:3])) if nc else "☰ 헤더 토글 좌우 잘림 0"))
             elif kind == "cs_widget":
                 cw = ev.get("csWidget") or {}
-                ok = bool(cw.get("host") and cw.get("script"))
-                out.append(_check(slug, rule, ok, f"cs 위젯 host={cw.get('host')} script={cw.get('script')}"))
+                if rule.get("expect_absent"):
+                    # 현행 정본(trade): cs.aidodo.kr/widget.js 미탑재 — 붙으면 이중 상담 위젯이므로 FAIL
+                    present = bool(cw.get("host") or cw.get("script"))
+                    out.append(_check(slug, rule, not present, f"cs 위젯 미탑재(현행 정본) host={cw.get('host')} script={cw.get('script')}"))
+                else:
+                    ok = bool(cw.get("host") and cw.get("script"))
+                    out.append(_check(slug, rule, ok, f"cs 위젯 host={cw.get('host')} script={cw.get('script')}"))
             elif kind == "flag":
                 key = rule.get("flag") or rule["id"]
                 val = extra.get(key)

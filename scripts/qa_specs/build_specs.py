@@ -34,8 +34,11 @@ SITES = {
     "cs": {"host": "cs.aidodo.kr", "name": "CS 도리 고객센터", "langs": 5, "doc": "memory/topics/aidodo-platforms/docs/customer-center.md"},
 }
 
-# 위젯(#aidodoAccount) 미탑재 도메인 — 정적 로그인 링크만 있고 세션은 API 로 승계(주의 WARN 으로 표기)
+# 위젯(#aidodoAccount) 미탑재 정본 도메인 — 2026-12-21 의장 확정("기존대로 하자"):
+# 상단 통합회원 위젯 대신 정적 로그인 링크(cloud.aidodo.kr/account/?…next=) + API 세션 승계가 현행 정상 기준.
 NO_WIDGET = {"trade", "cs"}
+# CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 미탑재 정본 — cs(상담 사이트 자체) · trade(자체 AI 상담 #aiFab·#aiPanel 사용)
+NO_CS_WIDGET = {"cs", "trade"}
 
 # 사이트별 도도 광장·TRACE·허브 링크 기대 호스트(연동)
 HUB_HOSTS = ["aidodo.kr", "kamf.aidodo.kr", "job.aidodo.kr", "pay.aidodo.kr", "pro.aidodo.kr", "trade.aidodo.kr",
@@ -82,14 +85,19 @@ def common_rules(slug: str, info: dict) -> list:
                        f"CRITICAL {info['name']} {'비로그인' if st == 'guest' else ('직원' if st == 'worker' else '사장님')} — 관리자 전용 메뉴 0",
                        states=[st], viewports=["1440"], flag=f"admin_menu_clean_{st}", expect=True, level="FAIL"))
     if no_w:
-        rules.append(R("widget_gap", "통합 로그인", "integration", "selector",
-                       f"{info['name']} 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
-                       states=["owner"], viewports=["1440"], selector="#aidodoAccount", min_count=1,
-                       visible=False, exist_only=True, level="WARN"))
-    if slug != "cs":
+        # 현행 정본: 상단 #aidodoAccount 위젯 미탑재(정적 링크·API 세션 승계) — 미탑재가 정상, 위젯이 붙으면 정본 이탈로 FAIL
+        rules.append(R("no_account_widget", "통합 로그인", "integration", "selector_absent",
+                       f"{info['name']} 상단 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션 승계 현행 정본",
+                       states=["owner"], viewports=["1440"], selector="#aidodoAccount", exist_only=True, level="FAIL"))
+    if slug not in NO_CS_WIDGET:
         rules.append(R("cs_widget", "CS 상담 AI 위젯", "integration", "cs_widget",
                        f"{info['name']} CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
-                       states=["guest"], viewports=["1440"], level="WARN" if slug == "trade" else "FAIL"))
+                       states=["guest"], viewports=["1440"], level="FAIL"))
+    elif slug != "cs":
+        # 현행 정본: trade 는 cs 위젯 미탑재, 자체 AI 상담(#aiFab·#aiPanel — ai_consult 규칙) 사용
+        rules.append(R("cs_widget_absent", "CS 상담 AI 위젯", "integration", "cs_widget",
+                       f"{info['name']} CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 미탑재 — 자체 AI 상담 위젯 현행 정본",
+                       states=["guest"], viewports=["1440"], expect_absent=True, level="FAIL"))
     return rules
 
 

@@ -230,11 +230,11 @@
    "level": "FAIL"
   },
   {
-   "id": "widget_gap",
+   "id": "no_account_widget",
    "feature": "통합 로그인",
    "layer": "integration",
-   "kind": "selector",
-   "label": "CS 도리 고객센터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
+   "kind": "selector_absent",
+   "label": "CS 도리 고객센터 상단 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션 승계 현행 정본",
    "states": [
     "owner"
    ],
@@ -242,10 +242,8 @@
     "1440"
    ],
    "selector": "#aidodoAccount",
-   "min_count": 1,
-   "visible": false,
    "exist_only": true,
-   "level": "WARN"
+   "level": "FAIL"
   },
   {
    "id": "brand",

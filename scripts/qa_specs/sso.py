@@ -153,9 +153,12 @@ def build_sso_checks(base_results: list, login_infos: dict) -> dict:
             bad_g.append(f"{slug}:{sess}")
     checks.append(_mk_check("sso:matrix_guest_unauth", "비로그인 13개 도메인 — 세션 미인증(누출 0)",
                             not bad_g, ("인증됨: " + "; ".join(bad_g[:4])) if bad_g else "13/13 비인증"))
-    # 3) 위젯 상태 (위젯 탑재 11개 도메인 + 미탑재 trade/cs 는 정적 링크)
-    widget_sites = [s for s in hosts if s not in ("trade", "cs")]
-    no_widget = [s for s in hosts if s in ("trade", "cs")]
+    # 3) 위젯 상태 — 위젯 탑재 도메인 + 위젯 미탑재 정본 도메인(trade·cs: 스펙 allow_no_widget, 정적 링크·API 세션 승계)
+    def _no_widget(slug: str) -> bool:
+        sp = specs.get(slug) or {}
+        return any(r.get("kind") == "widget_state" and r.get("allow_no_widget") for r in sp.get("rules", []))
+    widget_sites = [s for s in hosts if not _no_widget(s)]
+    no_widget = [s for s in hosts if _no_widget(s)]
     # guest: 로그인 진입 링크 + next=
     bad_entry = []
     for slug in hosts:
@@ -178,8 +181,8 @@ def build_sso_checks(base_results: list, login_infos: dict) -> dict:
             if not (w.get("visible") and w.get("memberBtn") and sess.get("authenticated") and
                     ((badge_word in (w.get("badge") or "")) or (st == "worker" and ("손님" in (w.get("badge") or "") or "직원" in (w.get("badge") or ""))))):
                 bad_w.append(f"{slug}:vis={w.get('visible')},btn={w.get('memberBtn')},badge={w.get('badge')!r}")
-        checks.append(_mk_check(f"sso:widget_{st}", f"위젯 탑재 11개 도메인 — {'사장님' if st == 'owner' else '직원'} 로그인 시 #aidodoAccount 위젯 상태({badge_word})",
-                                not bad_w, ("불일치: " + "; ".join(bad_w[:6])) if bad_w else f"11/11 위젯 {badge_word} 배지·로그인 메뉴 확인 · 미탑재 {','.join(no_widget)}는 세션 승계만(별도 WARN)"))
+        checks.append(_mk_check(f"sso:widget_{st}", f"위젯 탑재 {len(widget_sites)}개 도메인 — {'사장님' if st == 'owner' else '직원'} 로그인 시 #aidodoAccount 위젯 상태({badge_word})",
+                                not bad_w, ("불일치: " + "; ".join(bad_w[:6])) if bad_w else f"{len(widget_sites)}/{len(widget_sites)} 위젯 {badge_word} 배지·로그인 메뉴 확인 · 미탑재 {','.join(no_widget)}는 현행 정본(정적 링크·API 세션 승계)"))
     # guest widget
     bad_gw = []
     for slug in widget_sites:
@@ -190,8 +193,8 @@ def build_sso_checks(base_results: list, login_infos: dict) -> dict:
         static_ok = bool(any("next=" in u for u in links))
         if not (vis_ok or (not w.get("visible") and static_ok)):
             bad_gw.append(f"{slug}:vis={w.get('visible')},link={(w.get('guestLink') or '')[:40]} static_next={static_ok}")
-    checks.append(_mk_check("sso:widget_guest", "위젯 탑재 11개 도메인 — 비로그인 시 통합회원 로그인 진입(next=)",
-                            not bad_gw, ("불일치: " + "; ".join(bad_gw[:5])) if bad_gw else "11/11 게스트 로그인 진입 확인(위젯 또는 정적 계정 링크 next= — kamf는 위젯 숨김·정적 링크)"))
+    checks.append(_mk_check("sso:widget_guest", f"위젯 탑재 {len(widget_sites)}개 도메인 — 비로그인 시 통합회원 로그인 진입(next=)",
+                            not bad_gw, ("불일치: " + "; ".join(bad_gw[:5])) if bad_gw else f"{len(widget_sites)}/{len(widget_sites)} 게스트 로그인 진입 확인(위젯 또는 정적 계정 링크 next= — kamf는 위젯 숨김·정적 링크)"))
     # 4) CRITICAL — 비관리자(guest/worker/owner) 관리자 전용 메뉴 격리 (13개 도메인 위젯 메뉴 감사)
     for st in ("guest", "worker", "owner"):
         leaks = []

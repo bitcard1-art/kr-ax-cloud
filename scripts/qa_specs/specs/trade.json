@@ -230,11 +230,11 @@
    "level": "FAIL"
   },
   {
-   "id": "widget_gap",
+   "id": "no_account_widget",
    "feature": "통합 로그인",
    "layer": "integration",
-   "kind": "selector",
-   "label": "Trade 글로벌 AI 무역장터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
+   "kind": "selector_absent",
+   "label": "Trade 글로벌 AI 무역장터 상단 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션 승계 현행 정본",
    "states": [
     "owner"
    ],
@@ -242,24 +242,23 @@
     "1440"
    ],
    "selector": "#aidodoAccount",
-   "min_count": 1,
-   "visible": false,
    "exist_only": true,
-   "level": "WARN"
+   "level": "FAIL"
   },
   {
-   "id": "cs_widget",
+   "id": "cs_widget_absent",
    "feature": "CS 상담 AI 위젯",
    "layer": "integration",
    "kind": "cs_widget",
-   "label": "Trade 글로벌 AI 무역장터 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "label": "Trade 글로벌 AI 무역장터 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 미탑재 — 자체 AI 상담 위젯 현행 정본",
    "states": [
     "guest"
    ],
    "viewports": [
     "1440"
    ],
-   "level": "WARN"
+   "expect_absent": true,
+   "level": "FAIL"
   },
   {
    "id": "headoard",
