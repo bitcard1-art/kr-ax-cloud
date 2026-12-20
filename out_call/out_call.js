@@ -668,7 +668,8 @@
 
   function csQueueToItem(c) {
     var holder = c.holder && c.holder.name ? c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') : null;
-    var target = (holder ? holder + ' · ' : '') + (c.customerName || c.receiptNo);
+    var cname = c.customerName && !/^\d{2,3}-?\*+/.test(String(c.customerName)) ? c.customerName : c.receiptNo;
+    var target = (holder ? holder + ' · ' : '') + cname;
     var st = c.callState || null;
     var status = 'scheduled';
     if (st && st.completed) status = (st.lastOutcome === 'no_answer') ? 'no_answer' : (st.lastOutcome === 'refused' ? 'refused' : 'connected');
@@ -727,7 +728,7 @@
         '<div class="cs-q-meta">' +
           '<span>연락처 <b>' + esc(c.contact || '—') + '</b></span>' +
           '<span>유입 <b>' + esc(c.sourceLabel || c.source || '–') + '</b></span>' +
-          '<span>대상 <b>' + esc(c.holder ? (c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') + ' 명함') : (c.customerName || '–')) + '</b></span>' +
+          '<span>대상 <b>' + esc(c.holder ? (c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') + ' 명함') : (item ? item.target : (c.customerName || '–'))) + '</b></span>' +
           stLine + '</div>' +
         '<div class="cs-q-script" aria-label="자동 생성 대본 미리보기">' + csScriptPreview(c.script) + '</div>' +
         '<div class="cs-q-actions">' +
