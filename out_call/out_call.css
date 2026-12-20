@@ -362,3 +362,27 @@ p { margin: 0; }
   .tenant-fld span { display: none; }
   .bulk-form input[type='number'] { width: 100%; }
 }
+
+/* ───────────── CS 민원·판크 회신 대기열 (api.aidodo.kr/v1/out-call/cs-queue) ───────────── */
+.cs-queue-card { margin-top: 14px; }
+.cs-queue-note { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.cs-queue-msg { font-size: 12px; font-weight: 700; color: var(--info); margin: 0 0 8px; }
+.cs-queue-msg:empty { display: none; }
+.cs-queue-msg.warn { color: var(--warning); }
+.cs-queue-msg.ok { color: #166534; }
+.cs-queue-msg.bad { color: var(--danger); }
+.cs-queue-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.cs-q-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface-alt); min-width: 0; }
+.cs-q-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.cs-q-receipt { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--text); }
+.cs-q-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-default); margin-bottom: 6px; }
+.cs-q-meta b { color: var(--text); }
+.cs-q-script { background: var(--surface); border: 1px dashed var(--border-strong); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--text-default); margin: 6px 0; white-space: pre-wrap; word-break: keep-all; }
+.cs-q-script .cs-q-line { display: block; margin-bottom: 3px; }
+.cs-q-script .cs-q-line b { color: var(--text); }
+.cs-q-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cs-q-actions .btn { padding: 5px 9px; font-size: 11.5px; }
+@media (max-width: 560px) {
+  .cs-queue-list { grid-template-columns: 1fr; }
+  .cs-q-meta { font-size: 11.5px; }
+}

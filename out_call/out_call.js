@@ -59,8 +59,13 @@
   });
 
   /* ───────────────────────── 캠페인 정의 ───────────────────────── */
-  var CAMP_ORDER = ['edc', 'renewal', 'inspection', 'happycall', 'sales'];
+  var CAMP_ORDER = ['cs_callback', 'edc', 'renewal', 'inspection', 'happycall', 'sales'];
   var CAMPAIGNS = {
+    cs_callback: {
+      id: 'cs_callback', tag: 'd6 · 통합 AI 고객센터', name: 'CS 민원·판크 회신',
+      desc: 'cs.aidodo.kr · 판크 명함으로 접수된 민원·개선 요청에 AI가 전화로 회신 — 명함 주인 인계 오프닝 + 최신 처리 결과 안내 후 도도 광장 TRACE 기록',
+      retry: '30·60·120분 최대 3회', window: '09:00–18:00 KST', guard: '민원·대표 승인 건은 안내만 · 원본 번호 비노출(마스킹)', live: true,
+    },
     edc: {
       id: 'edc', tag: '핵심 1호 · 실시간 EDC API', name: 'EDC 가맹점 결제 재확인',
       desc: '결제 단말기 가맹점 재확인 — 정보 불일치 · 결제 반려 · 중복거래 가맹점 확인 콜',
@@ -179,6 +184,19 @@
 
   /* ───────────────────────── 발신 스크립트 ───────────────────────── */
   var SCRIPTS = {
+    cs_callback: {
+      title: 'CS 민원·판크 회신 — 자동 생성 대본(명함 주인 인계 + 최신 처리 결과)',
+      notice: '안녕하세요. {명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터(d6) AI 상담원입니다. — 건별 대본은 cs-queue 응답으로 자동 생성됩니다.',
+      meta: 'd6 통합 AI 고객센터 · cs-queue 자동 대본',
+      steps: [
+        { t: '오프닝 — 명함 건 인계', d: '“{명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터(d6) AI 상담원입니다” + 접수번호 안내', req: true },
+        { t: 'AI 고지', d: '“이 통화는 AI 상담원이 안내하는 전화이며, 통화 내용은 상담 기록으로 남습니다”', req: true },
+        { t: '문의 내용 확인', d: '접수된 민원·개선 요청 요약을 그대로 읽어 확인', req: true },
+        { t: '최신 처리 현황 안내', d: '티켓 처리 메모·최신 답변·진행 상태(대표 승인 대기 등)를 근거로만 안내', req: true },
+        { t: '마무리 · TRACE 기록', d: '추가 의견 청취 후 통화 결과를 CS 접수 대화와 도도 광장 TRACE(d6)에 기록', req: false },
+      ],
+      branches: ['안내 완료 — 최신 처리 결과 전달', '재통화 예약 — 다음 통화 시각 기록', '부재중 — 재발신 대기(30·60·120분)', '수신 거부 — 추가 발신 중단', '대표 승인 대기 — 확정 후 재안내'],
+    },
     edc: {
       title: 'EDC 중복거래·결제 반려 재확인 — 6단계',
       notice: '안녕하십니까? 케이알시스 EDC입니다. 이 통화는 AI가 확인하는 전화이며, 확인 내용은 녹취됩니다.',
@@ -263,6 +281,12 @@
       { id: 'PPR-2602', title: '천안시청 상하수도 갱신 약정 안내 문구 변경', reason: '약정 안내 — 담당자 승인 필요', at: '16:35', status: 'pending' },
     ],
     pprSeq: 2,
+    // CS 민원·판크 회신 대기열 (api.aidodo.kr/v1/out-call/cs-queue)
+    csMode: 'idle',
+    csChannel: null,
+    csItems: [],
+    csMessage: '',
+    csMessageCls: '',
   };
 
   function buildInitialItems() {
@@ -391,7 +415,7 @@
       var camp = CAMPAIGNS[it.campaign] || { name: it.campaign };
       var att = (it.attempts || 0) + '/' + (it.maxAttempts || 3);
       return '<tr data-id="' + esc(it.id) + '" tabindex="0">' +
-        '<td class="td-target">' + esc(it.target) + (it.live ? ' <span class="badge blue" style="font-size:10px">EDC</span>' : '') + '</td>' +
+        '<td class="td-target">' + esc(it.target) + (it.live ? ' <span class="badge blue" style="font-size:10px">' + (it.campaign === 'cs_callback' ? 'CS' : 'EDC') + '</span>' : '') + '</td>' +
         '<td class="td-num hide-sm">' + esc(it.contact) + '</td>' +
         '<td class="td-src">' + esc(camp.name) + '</td>' +
         '<td class="td-src"><b>' + esc(it.subtype) + '</b><br><span class="td-sub">' + esc(it.detail || '') + '</span></td>' +
@@ -459,6 +483,21 @@
       html += '<div class="d-block"><h4>통화 결과 · 구조화 추출</h4>' +
         '<p class="d-summary"><b>요약</b> · ' + esc(it.summary || '—') + '</p>' +
         '<p class="d-summary" style="margin-top:4px"><b>다음 액션</b> · ' + esc(it.nextAction || '—') + '</p></div>';
+    }
+
+    if (it.csScript) {
+      var cst = it.cs && it.cs.callState;
+      html += '<div class="d-block"><h4>CS 회신 큐 연동 (d6 통합 AI 고객센터)</h4><div class="d-kv">' +
+        '<div><span>접수번호</span><b>' + esc(it.cs.receiptNo) + '</b></div>' +
+        '<div><span>연결 상태</span><b>' + esc(csChannelLabel(state.csChannel)) + '</b></div>' +
+        '<div><span>원본 번호 보관</span><b>' + (it.cs.phoneAvailable ? '암호문 보관(마스킹만 표시)' : '없음(마스킹 번호만)') + '</b></div>' +
+        '<div><span>발신 이력</span><b>' + (cst ? (cst.attemptCount + '회 · ' + (cst.lastStatus || '–')) : '없음') + '</b></div>' +
+        '<div><span>TRACE 기록</span><b>' + (cst && cst.recorded ? 'd6 결과 기록됨' : '미기록') + '</b></div>' +
+        '</div></div>';
+      html += '<div class="d-block"><h4>자동 생성 통화 대본 — ' + esc(it.csScript.holder ? (it.csScript.holder.name + (it.csScript.holder.title ? ' ' + it.csScript.holder.title : '') + ' 명함 건') : (it.csScript.receiptNo || '')) + '</h4>' +
+        (it.csScript.lines || []).map(function (l) {
+          return '<div class="d-script-step"><b>' + esc(l.label || l.role) + '</b>' + esc(l.text) + '</div>';
+        }).join('') + '</div>';
     }
 
     html += '<div class="d-block"><h4>발신 상태머신</h4><ul class="timeline">' + STATE_FLOW.map(function (st, i) {
@@ -600,6 +639,195 @@
     }
   });
 
+  /* ───────────────────────── CS 민원·판크 회신 큐 (api.aidodo.kr/v1/out-call/cs-queue) ───────────────────────── */
+  var OUT_CALL_API = 'https://api.aidodo.kr/v1/out-call';
+  var CS_API = 'https://api.aidodo.kr/v1/cs-suite';
+
+  function csChannelLabel(ch) {
+    if (!ch) return '연결 상태 확인 중';
+    return ch.live ? 'Twilio 실발신 준비' : '시뮬레이션 모드';
+  }
+
+  function setCsPill(mode, detail) {
+    var el = $('pillCs');
+    if (!el) return;
+    if (mode === 'live') {
+      el.className = 'pill ok';
+      el.innerHTML = '<b>CS 회신 큐</b> Twilio 실발신 준비 · 대기 ' + esc(detail || '0') + '건';
+    } else if (mode === 'mock') {
+      el.className = 'pill warn';
+      el.innerHTML = '<b>CS 회신 큐</b> 시뮬레이션 모드 · 대기 ' + esc(detail || '0') + '건';
+    } else if (mode === 'loading') {
+      el.className = 'pill';
+      el.innerHTML = '<b>CS 회신 큐</b> 확인 중…';
+    } else {
+      el.className = 'pill bad';
+      el.innerHTML = '<b>CS 회신 큐</b> 연결 안 됨';
+    }
+  }
+
+  function csQueueToItem(c) {
+    var holder = c.holder && c.holder.name ? c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') : null;
+    var target = (holder ? holder + ' · ' : '') + (c.customerName || c.receiptNo);
+    var st = c.callState || null;
+    var status = 'scheduled';
+    if (st && st.completed) status = (st.lastOutcome === 'no_answer') ? 'no_answer' : (st.lastOutcome === 'refused' ? 'refused' : 'connected');
+    else if (c.status === 'needs_owner_approval') status = 'ppr';
+    return {
+      id: c.receiptNo, campaign: 'cs_callback', target: target,
+      contact: c.contact || '—',
+      subtype: (c.category || '문의') + ' · ' + (c.sourceLabel || c.source || 'CS'),
+      detail: (c.summary || '').slice(0, 180),
+      status: status, attempts: (st && st.attemptCount) || 0, maxAttempts: 3,
+      nextRetry: st && st.lastStatus ? ('마지막 발신 ' + st.lastStatus) : (c.status === 'needs_owner_approval' ? '대표 승인 대기 · 회신 대기' : '회신 대기'),
+      summary: (st && st.summary) || (c.statusLabel ? ('민원 상태: ' + c.statusLabel) : ''),
+      nextAction: st && st.lastOutcome ? st.lastOutcome : '',
+      live: true, source: 'CS 회신 큐 (cs-queue)', cs: c, csScript: c.script || null,
+    };
+  }
+
+  function csScriptPreview(script) {
+    if (!script || !Array.isArray(script.lines)) return '';
+    var lines = script.lines.slice(0, 4);
+    return lines.map(function (l) {
+      return '<span class="cs-q-line"><b>' + esc(l.label || l.role) + '</b> ' + esc(l.text) + '</span>';
+    }).join('');
+  }
+
+  function renderCsQueue() {
+    var list = $('csQueueList');
+    if (!list) return;
+    var ch = state.csChannel;
+    $('csQueueMode').textContent = ch ? csChannelLabel(ch) + (ch.live ? '' : ' — TWILIO_* 키 미설정') : (state.csMode === 'error' ? '연결 안 됨' : (state.csMode === 'snapshot' ? '시연 모드' : '확인 중…'));
+    $('csQueueCount').textContent = state.csMode === 'snapshot' ? '시연 모드' : (state.csItems.length + '건 대기 · d6 통합 AI 고객센터');
+    var msg = $('csQueueMsg');
+    if (msg) {
+      msg.className = 'cs-queue-msg' + (state.csMessageCls ? ' ' + state.csMessageCls : '');
+      msg.textContent = state.csMessage || '';
+    }
+    if (!state.csItems.length) {
+      list.innerHTML = '';
+      $('csQueueEmpty').hidden = !(state.csMode === 'live' || state.csMode === 'mock');
+      return;
+    }
+    $('csQueueEmpty').hidden = true;
+    list.innerHTML = state.csItems.map(function (c) {
+      var item = findItem(c.receiptNo);
+      var sm = item ? (STATUS_META[item.status] || { label: item.status, cls: 'muted' }) : { label: c.statusLabel || c.status, cls: 'muted' };
+      var modeBadge = state.csMode === 'live'
+        ? '<span class="badge ok">Twilio 실발신 준비</span>'
+        : '<span class="badge warn">시뮬레이션 모드</span>';
+      var st = c.callState || null;
+      var stLine = st
+        ? '<span>시도 <b>' + esc(st.attemptCount || 0) + '회</b></span><span>마지막 <b>' + esc(st.lastStatus || '–') + '</b></span>' + (st.recorded ? '<span>TRACE <b>기록됨</b></span>' : '')
+        : '<span>시도 <b>0회</b></span><span>회신 대기</span>';
+      return '<article class="cs-q-item" data-cs-item="' + esc(c.receiptNo) + '">' +
+        '<div class="cs-q-head"><span class="cs-q-receipt">' + esc(c.receiptNo) + '</span>' +
+          '<span class="badge ' + sm.cls + '">' + esc(sm.label) + '</span>' + modeBadge + '</div>' +
+        '<div class="cs-q-meta">' +
+          '<span>연락처 <b>' + esc(c.contact || '—') + '</b></span>' +
+          '<span>유입 <b>' + esc(c.sourceLabel || c.source || '–') + '</b></span>' +
+          '<span>대상 <b>' + esc(c.holder ? (c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') + ' 명함') : (c.customerName || '–')) + '</b></span>' +
+          stLine + '</div>' +
+        '<div class="cs-q-script" aria-label="자동 생성 대본 미리보기">' + csScriptPreview(c.script) + '</div>' +
+        '<div class="cs-q-actions">' +
+          '<button class="btn btn-primary btn-sm" type="button" data-cs-call="' + esc(c.receiptNo) + '">☎ 발신 요청</button>' +
+          '<button class="btn btn-outline btn-sm" type="button" data-cs-open="' + esc(c.receiptNo) + '">상세 · 전체 대본</button>' +
+          '<button class="btn btn-outline btn-sm" type="button" data-cs-sim="' + esc(c.receiptNo) + '">시뮬레이터로 보기</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function loadCsQueue() {
+    setCsPill('loading');
+    var allow = location.hostname === 'cloud.aidodo.kr' || urlParams.get('csLive') === '1';
+    if (!allow) {
+      state.csMode = 'snapshot';
+      renderCsQueue();
+      return Promise.resolve(false);
+    }
+    return fetch(OUT_CALL_API + '/cs-queue?tenant=krsys', { credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok) throw new Error((j && j.message) || 'cs-queue 응답 오류');
+        state.csChannel = j.channel || null;
+        state.csItems = Array.isArray(j.items) ? j.items : [];
+        state.csMode = state.csChannel && state.csChannel.live ? 'live' : 'mock';
+        var mapped = state.csItems.map(csQueueToItem);
+        var others = state.items.filter(function (it) { return it.campaign !== 'cs_callback'; });
+        state.items = mapped.concat(others);
+        setCsPill(state.csMode, state.csItems.length);
+        renderCsQueue();
+        refreshUi();
+        return true;
+      })
+      .catch(function (err) {
+        state.csMode = 'error';
+        state.csMessage = 'CS 회신 큐 연결 실패 — ' + String(err && err.message || err).slice(0, 120);
+        state.csMessageCls = 'bad';
+        setCsPill('error');
+        renderCsQueue();
+        return false;
+      });
+  }
+
+  function postCsCall(receiptNo) {
+    state.csMessage = '발신 요청 중 — ' + receiptNo + ' …';
+    state.csMessageCls = '';
+    renderCsQueue();
+    return fetch(CS_API + '/api/v1/auth/demo-login?tenant=krsys', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'omit', body: JSON.stringify({}),
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var token = j && j.data && j.data.token;
+        if (!token) throw new Error('CS 콘솔 토큰 없음');
+        return fetch(OUT_CALL_API + '/cs-queue/call', {
+          method: 'POST', credentials: 'omit',
+          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ receiptNo: receiptNo, tenant: 'krsys' }),
+        });
+      })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, json: j || {} }; }); })
+      .then(function (out) {
+        var j = out.json;
+        if (j.ok && j.simulated) {
+          state.csMessage = (j.message || 'TWILIO_* 키 미설정(시뮬레이션 모드)') + ' — ' + receiptNo + ' 대본 준비 완료(실발신 없음)';
+          state.csMessageCls = 'warn';
+        } else if (j.ok && j.dialed) {
+          state.csMessage = 'Twilio 실제 발신 요청 완료 — ' + receiptNo + ' · CallSid ' + (j.callSid || '–') + ' · 상태 ' + (j.status || '–');
+          state.csMessageCls = 'ok';
+        } else {
+          state.csMessage = (j.message || j.error || '발신 요청 실패') + (out.status ? ' (HTTP ' + out.status + ')' : '');
+          state.csMessageCls = 'bad';
+        }
+      })
+      .catch(function (err) {
+        state.csMessage = '발신 요청 실패 — ' + String(err && err.message || err).slice(0, 140);
+        state.csMessageCls = 'bad';
+      })
+      .then(function () { return loadCsQueue(); });
+  }
+
+  $('csQueueList').addEventListener('click', function (e) {
+    var callBtn = e.target.closest('[data-cs-call]');
+    if (callBtn) { postCsCall(callBtn.getAttribute('data-cs-call')); return; }
+    var openBtn = e.target.closest('[data-cs-open]');
+    if (openBtn) { openDrawer(openBtn.getAttribute('data-cs-open')); return; }
+    var simBtn = e.target.closest('[data-cs-sim]');
+    if (simBtn) {
+      var rid = simBtn.getAttribute('data-cs-sim');
+      $('simCampaign').value = 'cs_callback';
+      fillTargets();
+      $('simTarget').value = rid;
+      renderScriptPanel();
+      updateGuardMini();
+      var t = $('sim');
+      if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  $('btnRefreshCs').addEventListener('click', function () { loadCsQueue(); });
+
   /* ───────────────────────── 스크립트 패널 ───────────────────────── */
   function renderScriptPanel() {
     var cid = $('simCampaign').value || 'edc';
@@ -704,6 +932,7 @@
 
   function resolveOutcome(cid, it, chosen) {
     if (chosen && chosen !== 'auto') return chosen;
+    if (cid === 'cs_callback') return 'completed';
     if (cid === 'edc') return 'agreed';
     if (cid === 'renewal') return 'agreed';
     if (cid === 'inspection') return 'reserved';
@@ -829,6 +1058,24 @@
         turns.push({ who: 'system', text: '목표 달성: 해피콜 완료 — 만족도 5/5' });
         turns.push({ who: 'ai', text: '감사합니다. 추가 문의는 대표번호로 연락 주세요. 좋은 하루 되세요.' });
         resultLabel = '해피콜 완료'; jsonResult = '해피콜 완료(HAPPYCALL)'; summary = '해피콜 완료 — 만족도 5/5'; nextAction = '품질 검수 완료';
+      } else if (cid === 'cs_callback') {
+        var csScript = it.csScript || {};
+        var csLines = (csScript.spokenLines && csScript.spokenLines.length) ? csScript.spokenLines : [{ text: SCRIPTS.cs_callback.notice }];
+        turns.push({ who: 'system', text: 'cs-queue 자동 대본 — ' + ((csScript.holder && csScript.holder.name) ? (csScript.holder.name + ' 명함 건') : it.id) });
+        turns.push({ who: 'ai', text: csLines[0].text });
+        turns.push({ who: 'caller', text: '네, 듣고 있습니다.' });
+        if (csLines.length > 1) turns.push({ who: 'ai', text: csLines.slice(1).map(function (l) { return l.text; }).join(' ') });
+        if (outcome === 'reserved' || outcome === 'callback_requested') {
+          turns.push({ who: 'caller', text: '지금은 통화가 어려워요. 내일 오전 10시에 다시 전화 주세요.' });
+          turns.push({ who: 'system', text: '재통화 약속(CALLBACK) — 내일 10:00 재통화 예약' });
+          turns.push({ who: 'ai', text: '알겠습니다. 내일 오전 10시에 다시 연락드리겠습니다. 감사합니다.' });
+          resultLabel = '통화 완료 · 재통화 예약'; jsonResult = '재통화 예약(CALLBACK)'; summary = '재통화 예약 — 내일 10:00'; nextAction = '내일 10:00 재통화';
+        } else {
+          turns.push({ who: 'caller', text: '네, 확인했습니다. 고맙습니다.' });
+          turns.push({ who: 'system', text: '통화 결과 → CS 접수 대화 + 도도 광장 TRACE(d6) 기록' });
+          turns.push({ who: 'ai', text: '감사합니다. 통화 내용은 AIDODO 통합 고객센터와 도도 광장 기록에 남기겠습니다.' });
+          resultLabel = '통화 완료 · 안내 전달'; jsonResult = '통화 완료(COMPLETED)'; summary = '통화 완료 — 최신 처리 현황 안내'; nextAction = 'CS 접수 대화·TRACE(d6) 기록';
+        }
       } else {
         // sales
         turns.push({ who: 'ai', text: '안녕하세요, 케이알시스 AIDODO 영업팀 AI입니다. ' + name + ' 담당자님께 ' + it.subtype + ' 안내드리려고 연락드렸습니다.' });
@@ -865,6 +1112,7 @@
   }
 
   function statusFromOutcome(outcome, it, plan) {
+    if (it.campaign === 'cs_callback' && (outcome === 'completed' || outcome === 'agreed')) return 'connected';
     if (outcome === 'no_answer') return plan.retry && plan.retry.exhausted ? 'exhausted' : 'no_answer';
     if (outcome === 'refused') return 'refused';
     if (outcome === 'transfer') return 'ppr';
@@ -1085,6 +1333,7 @@
     renderGuardGrid();
     renderPprList();
     renderSimLog();
+    renderCsQueue();
   }
 
   /* ───────────────────────── 부트 ───────────────────────── */
@@ -1095,4 +1344,5 @@
   initScrollSpy();
   refreshUi();
   loadEdcLive();
+  loadCsQueue();
 })();

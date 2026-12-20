@@ -19,7 +19,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
-    <link rel="stylesheet" href="./out_call.css?v=20261216a" />
+    <link rel="stylesheet" href="./out_call.css?v=20261220a" />
   </head>
   <body>
     <div class="app">
@@ -67,6 +67,7 @@
             <span class="tb-crumb" id="tenantCrumb">테넌트 krsys · 주식회사 케이알시스</span>
           </div>
           <div class="topbar-right">
+            <span class="pill" id="pillCs"><b>CS 회신 큐</b> 확인 중…</span>
             <span class="pill" id="pillEdc"><b>EDC API</b> 확인 중…</span>
             <label class="tenant-fld" for="tenantSelect">
               <span>테넌트</span>
@@ -134,6 +135,18 @@
             <div class="mini-stats" id="miniStats" aria-label="상태별 집계"></div>
 
             <div class="camp-grid" id="campCards" aria-label="캠페인 유형별 요약"></div>
+
+            <!-- CS 민원·판크 회신 대기열 — api.aidodo.kr/v1/out-call/cs-queue 라이브 -->
+            <div class="card cs-queue-card" id="csQueueCard" aria-label="CS 민원·판크 회신 대기열">
+              <div class="card-head">
+                <h3>CS 민원·판크 회신 대기열 — <span id="csQueueMode">확인 중…</span></h3>
+                <span class="card-side"><span id="csQueueCount">api.aidodo.kr/v1/out-call/cs-queue</span> <button class="btn btn-outline btn-sm" type="button" id="btnRefreshCs">↻ CS 큐 새로고침</button></span>
+              </div>
+              <p class="cs-queue-note" id="csQueueNote">cs.aidodo.kr · 판크 명함으로 접수된 민원 중 전화번호가 있는 미해결 건을 회신 대기열로 읽어옵니다. 대본은 명함 주인·문의 요약·최신 처리 결과로 자동 생성됩니다.</p>
+              <p class="cs-queue-msg" id="csQueueMsg" role="status"></p>
+              <div id="csQueueList" class="cs-queue-list"></div>
+              <p class="empty" id="csQueueEmpty" hidden>지금 대기 중인 CS 민원 회신 건이 없습니다.</p>
+            </div>
 
             <div class="callout">
               <b>발신 표준 4요소</b> — ① 캠페인·발신 큐 &amp; 재시도 정책(간격·최대 시도·발신 허용 시간대·DNC) ② 실전 아웃바운드 시나리오 4종+ (EDC 가맹점 재확인 1호) ③ 통화 후 구조화 추출(통화 결과·요약·다음 액션) ④ PPR 안전 가드레일(대규모 일괄 발신·약정 안내는 담당자 승인 대기).
@@ -439,7 +452,7 @@
             <a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a> ·
             <a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a> ·
             <a href="https://github.com/vocodedev/vocode-core" target="_blank" rel="noopener">vocodedev/vocode-core</a>
-            · EDC 라이브 큐: <code>api.aidodo.kr/v1/edc</code> (테넌트 krsys-edc) · 시연 데이터(가상). 실제 발신 없음.
+            · EDC 라이브 큐: <code>api.aidodo.kr/v1/edc</code> (테넌트 krsys-edc) · CS 회신 큐: <code>api.aidodo.kr/v1/out-call/cs-queue</code> · 시연 데이터(가상). 실제 발신 없음.
           </p>
         </footer>
       </div>
@@ -458,6 +471,6 @@
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
 
-    <script src="./out_call.js?v=20261216a"></script>
+    <script src="./out_call.js?v=20261220a"></script>
   </body>
 </html>
