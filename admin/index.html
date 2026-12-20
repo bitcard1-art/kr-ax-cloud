@@ -1588,7 +1588,7 @@
             </section>
             <section class="ovf-step s2">
               <div class="no">2단계 · 협업</div>
-              <div class="tt">본부 실행 · 부서 협업<small>판크 56명 · 연계 처리</small></div>
+              <div class="tt">본부 실행 · 부서 협업<small>판크 61명 · 연계 처리</small></div>
               <div class="v" id="ovfCollab">—</div>
               <div class="s" id="ovfCollabSub">—</div>
               <div class="foot">
@@ -1808,13 +1808,13 @@
           <aside class="am-detail hidden" id="amDetail" aria-live="polite"></aside>
         </div>
 
-        <!-- 🛰️ 24시 자동화 워커 17기 — 판크 인격(52석)과 층 분리 -->
+        <!-- 🛰️ 24시 자동화 워커 17기 — 판크 인격(65석)과 층 분리 -->
         <div class="wk-band" id="amWorkers">
           <div class="wk-head">
             <span class="wk-kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span>
             <b>판단은 본부가, 24시간 실행은 워커가 맡습니다</b>
             <span class="wk-api">GET /v1/admin/divisions/status</span>
-            <span class="wk-note">위 9대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>50명</b>은 판크(PPR) 판단 인격이고, 이 여섯 무리 <b>17기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육을 반복하는 <b>실행 엔진</b>입니다 — 좌석(52석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
+            <span class="wk-note">위 13대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>63명</b>은 판크(PPR) 판단 인격이고, 이 여섯 무리 <b>17기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육을 반복하는 <b>실행 엔진</b>입니다 — 좌석(65석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
           </div>
           <div class="wk-cards" id="amWkCards"><div class="wk-loading">워커 상태를 불러오는 중…</div></div>
         </div>
@@ -3083,8 +3083,8 @@
       <section id="view-boardroom" class="hidden">
         <div class="page-head">
           <div>
-            <h2>💬 10대 본부장 회의 단톡방</h2>
-            <p>의장(이영도 대표) · 고도희 총괄 · 9본부장 <b>11인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 기술·인프라(개발) 데스크 오태훈 본부장도 함께 있습니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
+            <h2>💬 12대 본부장 회의 단톡방</h2>
+            <p>의장(이영도 대표) · 고도희 총괄 · 11본부장 <b>13인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 제11본부 기술·인프라 오태훈, 제12본부 글로벌 고용·체류(Job) 윤지호, 제13본부 인사·조직관리(HR) 한지원 본부장도 함께 있습니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -3112,7 +3112,7 @@
               <button class="btn btn-ghost btn-sm br-wide-btn" id="brWide" type="button" aria-pressed="false" title="좌우 패널을 접고 단톡방을 전체 폭으로 봅니다">⤢ 크게 보기</button>
             </div>
             <div class="br-people" id="brPeople"></div>
-            <div class="br-body" id="brBody"><div class="br-empty"><b>10대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
+            <div class="br-body" id="brBody"><div class="br-empty"><b>12대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
             <div class="br-composer">
               <div class="br-input-row">
                 <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다. (🎙로 말해도 됩니다)"></textarea>
@@ -8476,7 +8476,7 @@
   // 병원 비유: 안내 데스크(cs.aidodo.kr) → 진료과(플랫폼 상담 AI) → 담당 의사(판크 본부장).
   // 판크 URL 은 aidodo.kr 조직도 · cs.aidodo.kr 및 panc.krsys.net 라이브 제목으로 확인한 실제 값.
   const CS_DOCTORS = {
-    go: { name: "고도희", roleKo: "본부장 · 총괄 대표", roleEn: "Director & CEO", divKo: "AI 아웃소싱·콜센터 본부", divEn: "AI Outsourcing & Contact Center Division", dom: "bpo.aidodo.kr", domUrl: "https://bpo.aidodo.kr/", focusKo: "AI 아웃소싱·BPO", focusEn: "AI outsourcing · BPO", deptKo: "BPO 상담 AI", deptEn: "BPO AI", yrs: 25, panc: "https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" },
+    go: { name: "고도희", roleKo: "본부장 · 총괄 대표", roleEn: "Director & CEO", divKo: "AI 아웃소싱·콜센터 본부", divEn: "AI Outsourcing & Contact Center Division", dom: "bpo.aidodo.kr", domUrl: "https://bpo.aidodo.kr/", focusKo: "AI 아웃소싱·BPO · 전체 AI 도구 체계 통합 설명·안내", focusEn: "AI outsourcing · BPO · integrated guide to the AI tool system", deptKo: "BPO 상담 AI", deptEn: "BPO AI", yrs: 25, panc: "https://panc.krsys.net/c/cmxodpv39001cds6zdq51phbe" },
     yoo: { name: "유진서", roleKo: "본부장", roleEn: "Director", divKo: "B2B 글로벌 소싱·무역 본부", divEn: "B2B Global Sourcing & Trade Division", dom: "b2b.aidodo.kr", domUrl: "https://b2b.aidodo.kr/", focusKo: "글로벌 소싱·무역", focusEn: "Global sourcing · trade", deptKo: "B2B 상담 AI", deptEn: "B2B AI", yrs: 27, panc: "https://panc.krsys.net/c/cmxof3c51009uds6z7w5ejdz4" },
     cha: { name: "차수빈", roleKo: "본부장", roleEn: "Director", divKo: "AX 경영진단·클라우드 본부", divEn: "AX Diagnosis & Cloud Division", dom: "axc · cloud.aidodo.kr", domUrl: "https://cloud.aidodo.kr/", focusKo: "AX 진단·클라우드", focusEn: "AX diagnosis · cloud", deptKo: "AX·클라우드 상담 AI", deptEn: "AX · Cloud AI", yrs: 24, panc: "https://panc.krsys.net/c/cmxof678i00azds6zze3tceve" },
     bae: { name: "배은영", roleKo: "본부장", roleEn: "Director", divKo: "KAMF 매장·소상공인 본부", divEn: "KAMF Stores & Small Business Division", dom: "kamf.aidodo.kr", domUrl: "https://kamf.aidodo.kr/", focusKo: "KAMF 매장·소상공인", focusEn: "KAMF stores · small business", deptKo: "KAMF 상담 AI", deptEn: "KAMF AI", yrs: 22, panc: "https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" },
@@ -8734,7 +8734,7 @@
   const ROLE_ORDER_ALL = ["supplier", "buyer", "client", "owner", "expert", "customer", "admin"];
   const ROLE_ICON = { supplier: "SU", buyer: "BU", client: "CL", owner: "OW", expert: "EX", customer: "ME", admin: "AD" };
   // ── 💬 10대 본부장 회의 단톡방 (Executive Boardroom) ──────────────
-  // 의장 포함 11인(d10 오태훈 기술·인프라 개발 데스크 포함) · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
+  // 의장 포함 13인(오태훈·윤지호·한지원 포함) · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
   // · 고도희 총괄 결론 정리 → 합의안 · 의장 승인 대기 카드.
   const BR_SCHEDULE_FALLBACK = "예약 회의 · 13:00 (Asia/Ho_Chi_Minh)";
 
@@ -8866,7 +8866,7 @@
     if (!box) return;
     const d = state.br.detail;
     if (!d) {
-      box.innerHTML = '<div class="br-empty"><b>10대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
+      box.innerHTML = '<div class="br-empty"><b>12대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
       return;
     }
     const who = brWho();
@@ -9128,9 +9128,9 @@
 
   function brNewMeeting() {
     openModal({
-      title: "새 안건 회의 소집 — 10대 본부장 단톡방",
+      title: "새 안건 회의 소집 — 12대 본부장 단톡방",
       body:
-        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 11인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 9본부장(기술·인프라 개발 데스크 오태훈 포함)이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
+        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 13인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 11본부장(제11본부 오태훈 · 제12본부 윤지호 · 제13본부 한지원 포함)이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
         '<div class="field"><label for="brNewTitle">안건 제목</label><input id="brNewTitle" class="input" maxlength="120" placeholder="예: KAMF 매장 예약 자동화 범위"></div>' +
         '<div class="field"><label for="brNewAgenda">안건 내용 (의장 발언)</label><textarea id="brNewAgenda" class="input" rows="5" maxlength="2000" placeholder="무엇을 정할지, 어떤 선을 지킬지 적어 주세요."></textarea></div>' +
         '<label class="tiny" style="display:flex;gap:7px;align-items:flex-start;color:#44536e"><input type="checkbox" id="brNewConclude" style="margin-top:2px"><span>발언 뒤 <b>고도희 총괄 결론 정리</b>까지 한 번에 실행</span></label>',
