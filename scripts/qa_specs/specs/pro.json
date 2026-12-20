@@ -1,0 +1,450 @@
+{
+ "slug": "pro",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "pro.aidodo.kr",
+ "name": "PRO 전문가 마켓",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md"
+ ],
+ "role_matrix": {
+  "guest": "마켓·입점안내·과금미터 공개, /v1/pro/me/families 401",
+  "worker": "세션 승계·손님",
+  "owner": "세션 승계·사장님, families 200"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "PRO 전문가 마켓 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "PRO 전문가 마켓 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "PRO 전문가 마켓 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "PRO 전문가 마켓 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "PRO 전문가 마켓 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "PRO 전문가 마켓 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "PRO 전문가 마켓 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "PRO 전문가 마켓 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "PRO 전문가 마켓 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "PRO 전문가 마켓 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL PRO 전문가 마켓 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL PRO 전문가 마켓 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL PRO 전문가 마켓 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "PRO 전문가 마켓 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "market_view",
+   "feature": "전문가 마켓",
+   "layer": "spec",
+   "kind": "text",
+   "label": "PRO — AI 분신 마켓·전문가",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "AI 분신 마켓",
+    "전문가"
+   ]
+  },
+  {
+   "id": "apply_form",
+   "feature": "입점 신청",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "PRO — 입점 자격·신청서(#applyForm·#twinForm)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#applyForm",
+    "#apply-form",
+    "#sideDrawer"
+   ],
+   "exist_only": true,
+   "visible": false,
+   "min_count": 1
+  },
+  {
+   "id": "market_search",
+   "feature": "전문가 마켓",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "PRO — 마켓 검색 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#mktSearchForm",
+    "#mktSearch"
+   ]
+  },
+  {
+   "id": "amateur_meter",
+   "feature": "과금 미터",
+   "layer": "spec",
+   "kind": "text",
+   "label": "PRO — 아마추어 대화 초당 0.1원 과금 미터",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "아마추어 대화",
+    "초당 0.1원",
+    "테스트 포인트"
+   ]
+  },
+  {
+   "id": "amateur_meter_dom",
+   "feature": "과금 미터",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "PRO — #amMeter 존재",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#view-amMeter",
+    "#meterForm",
+    "#amChat"
+   ],
+   "exist_only": true,
+   "visible": false,
+   "min_count": 1
+  },
+  {
+   "id": "families",
+   "feature": "내 서랍",
+   "layer": "spec",
+   "kind": "text",
+   "label": "PRO — 내 서랍·가족 보관함(통합 로그인 후 열림)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "내 서랍",
+    "가족 보관함",
+    "통합 로그인"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "pro.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://pro.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "pro.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://pro.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_pro_health",
+   "feature": "API",
+   "layer": "integration",
+   "label": "PRO — GET /v1/pro/health",
+   "method": "GET",
+   "path": "/v1/pro/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_pro_experts",
+   "feature": "API",
+   "layer": "integration",
+   "label": "PRO — GET /v1/pro/experts 전문가 목록",
+   "method": "GET",
+   "path": "/v1/pro/experts",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok",
+    "experts"
+   ],
+   "json_nonempty_list": [
+    "experts"
+   ]
+  },
+  {
+   "id": "api_meter_config",
+   "feature": "API",
+   "layer": "integration",
+   "label": "PRO — GET /v1/pro/amateur-meter/config 초당 0.1원",
+   "method": "GET",
+   "path": "/v1/pro/amateur-meter/config",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_equals": {
+    "ok": true,
+    "metering.rateKrwPerSec": 0.1
+   }
+  },
+  {
+   "id": "api_families_guard",
+   "feature": "권한 가드",
+   "layer": "integration",
+   "label": "PRO — GET /v1/pro/me/families 비로그인 401",
+   "method": "GET",
+   "path": "/v1/pro/me/families",
+   "auth": "guest",
+   "expect_status": [
+    401
+   ],
+   "json_equals": {
+    "ok": false
+   }
+  },
+  {
+   "id": "api_families_owner",
+   "feature": "권한 가드",
+   "layer": "integration",
+   "label": "PRO — GET /v1/pro/me/families 사장님 세션 200",
+   "method": "GET",
+   "path": "/v1/pro/me/families",
+   "auth": "owner",
+   "expect_status": [
+    200
+   ],
+   "json_equals": {
+    "ok": true,
+    "authenticated": true
+   }
+  }
+ ]
+}

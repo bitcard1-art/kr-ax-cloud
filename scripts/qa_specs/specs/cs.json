@@ -1,0 +1,396 @@
+{
+ "slug": "cs",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "cs.aidodo.kr",
+ "name": "CS 도리 고객센터",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/docs/customer-center.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/docs/customer-center.md"
+ ],
+ "role_matrix": {
+  "guest": "도리 상담·접수 공개, 16 에이전트·12개 플랫폼 링크",
+  "worker": "세션 승계·손님",
+  "owner": "세션 승계·사장님"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "CS 도리 고객센터 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "CS 도리 고객센터 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "CS 도리 고객센터 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "CS 도리 고객센터 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "CS 도리 고객센터 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "CS 도리 고객센터 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "CS 도리 고객센터 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "CS 도리 고객센터 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "CS 도리 고객센터 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "CS 도리 고객센터 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL CS 도리 고객센터 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL CS 도리 고객센터 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL CS 도리 고객센터 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "widget_gap",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "selector",
+   "label": "CS 도리 고객센터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "selector": "#aidodoAccount",
+   "min_count": 1,
+   "visible": false,
+   "exist_only": true,
+   "level": "WARN"
+  },
+  {
+   "id": "brand",
+   "feature": "정체성",
+   "layer": "spec",
+   "kind": "text",
+   "label": "CS — 도리·고도리·도도·16개 상담 에이전트·5개국어",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "도리",
+    "고도리",
+    "도도",
+    "16개 상담 에이전트",
+    "5개국어"
+   ]
+  },
+  {
+   "id": "views",
+   "feature": "고객센터 뷰",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "CS — 상담·에이전트·TRACE·법인·GEO 뷰",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#view-consult",
+    "#view-agents",
+    "#view-trace",
+    "#view-corp",
+    "#view-geo"
+   ],
+   "exist_only": true,
+   "visible": false
+  },
+  {
+   "id": "chat",
+   "feature": "도리 상담",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "CS — 상담 입력·대화 로그·접수 버튼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#chatLog",
+    "#chatInput",
+    "#openIntake"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "admin_link",
+   "feature": "관리자 연계",
+   "layer": "integration",
+   "kind": "link",
+   "label": "CS — 통합 관리자(#cs) 링크",
+   "states": [
+    "guest"
+   ],
+   "path_contains": "cloud.aidodo.kr/admin/#cs"
+  },
+  {
+   "id": "site_links",
+   "feature": "플랫폼 연계",
+   "layer": "integration",
+   "kind": "link_hosts",
+   "label": "CS — 12개 플랫폼 링크",
+   "states": [
+    "guest"
+   ],
+   "hosts": [
+    "aidodo.kr",
+    "kamf.aidodo.kr",
+    "job.aidodo.kr",
+    "pay.aidodo.kr",
+    "pro.aidodo.kr",
+    "trade.aidodo.kr",
+    "cloud.aidodo.kr",
+    "b2b.aidodo.kr",
+    "bpo.aidodo.kr",
+    "axc.aidodo.kr",
+    "geo.aidodo.kr",
+    "showcase.aidodo.kr"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "cs.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://cs.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "cs.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://cs.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_cs_suite",
+   "feature": "API",
+   "layer": "integration",
+   "label": "CS — GET /v1/cs-suite/health",
+   "method": "GET",
+   "path": "/v1/cs-suite/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "expect_text": [
+    "cs-suite"
+   ]
+  },
+  {
+   "id": "api_dodo_plaza",
+   "feature": "도도 광장 연계",
+   "layer": "integration",
+   "label": "CS — 도도 광장 worklog/meta(승인 정본 직결)",
+   "method": "GET",
+   "path": "/v1/dodo/worklog/meta",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

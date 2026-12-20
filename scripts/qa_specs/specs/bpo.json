@@ -1,0 +1,406 @@
+{
+ "slug": "bpo",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "bpo.aidodo.kr",
+ "name": "AI BPO",
+ "langs": 2,
+ "doc": "memory/topics/aidodo-platforms/docs/bpo-service.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/docs/bpo-service.md"
+ ],
+ "role_matrix": {
+  "guest": "9대 업무·트랙 공개, 위탁 문의",
+  "worker": "위젯 손님·세션 승계",
+  "owner": "위젯 사장님·세션 승계"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "AI BPO 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "AI BPO 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AI BPO 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AI BPO 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AI BPO 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AI BPO 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AI BPO 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AI BPO 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AI BPO 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AI BPO 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AI BPO 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AI BPO 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AI BPO 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "AI BPO CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "desks_9",
+   "feature": "9대 업무 콘솔",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "BPO — 01~09 데스크 콘솔 카드",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#desk-01",
+    "#desk-02",
+    "#desk-03",
+    "#desk-04",
+    "#desk-05",
+    "#desk-06",
+    "#desk-07",
+    "#desk-08",
+    "#desk-09"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "desks_text",
+   "feature": "9대 업무 콘솔",
+   "layer": "spec",
+   "kind": "text",
+   "label": "BPO — 위탁 가능 9대 업무",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "9대 업무"
+   ]
+  },
+  {
+   "id": "desk_names",
+   "feature": "9대 업무 콘솔",
+   "layer": "spec",
+   "kind": "text",
+   "label": "BPO — 아웃바운드·인바운드·해외영업·수출입·재무·리서치·영업·규제·조달",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "아웃바운드",
+    "인바운드",
+    "해외영업",
+    "수출입",
+    "재무",
+    "리서치",
+    "AI 영업",
+    "규제",
+    "조달"
+   ]
+  },
+  {
+   "id": "tracks",
+   "feature": "수익 모델",
+   "layer": "spec",
+   "kind": "text",
+   "label": "BPO — 트랙 A 월정액·트랙 B 순마진 50:50",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "트랙 A",
+    "트랙 B",
+    "50:50",
+    "월정액",
+    "순마진"
+   ]
+  },
+  {
+   "id": "pilot_price",
+   "feature": "파일럿 가격",
+   "layer": "spec",
+   "kind": "text",
+   "label": "BPO — 2주 파일럿 99만~150만 원",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "99만",
+    "150만"
+   ]
+  },
+  {
+   "id": "inquiry_form",
+   "feature": "위탁 문의",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "BPO — 위탁 문의 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#rfqForm",
+    "#submitBtn"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "bpo.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://bpo.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "bpo.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://bpo.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_bpo_suite",
+   "feature": "API",
+   "layer": "integration",
+   "label": "BPO — GET /v1/bpo-suite/health",
+   "method": "GET",
+   "path": "/v1/bpo-suite/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_bpo_calls",
+   "feature": "API",
+   "layer": "integration",
+   "label": "BPO — GET /v1/bpo/calls 콜센터 큐",
+   "method": "GET",
+   "path": "/v1/bpo/calls",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

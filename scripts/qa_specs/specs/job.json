@@ -1,0 +1,547 @@
+{
+ "slug": "job",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "job.aidodo.kr",
+ "name": "Job 글로벌 고용·체류",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md"
+ ],
+ "role_matrix": {
+  "guest": "1단계 공개(사례27·채용관54·정착가이드·AI모의면접) + 리뷰 게이트·POST 401",
+  "worker": "리뷰 작성 폼 열림",
+  "owner": "리뷰 작성 폼 열림 · 2단계 잠금 유지"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "Job 글로벌 고용·체류 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "Job 글로벌 고용·체류 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "Job 글로벌 고용·체류 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "Job 글로벌 고용·체류 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Job 글로벌 고용·체류 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Job 글로벌 고용·체류 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Job 글로벌 고용·체류 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Job 글로벌 고용·체류 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Job 글로벌 고용·체류 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Job 글로벌 고용·체류 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Job 글로벌 고용·체류 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Job 글로벌 고용·체류 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Job 글로벌 고용·체류 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "Job 글로벌 고용·체류 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "stage1",
+   "feature": "1단계",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Job — 1단계 운영 표기",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "1단계"
+   ]
+  },
+  {
+   "id": "stage2_lock",
+   "feature": "2단계 잠금",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Job — 2단계 오픈 예정 잠금 카드 문구",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "tokens": [
+    "2단계 오픈 예정"
+   ]
+  },
+  {
+   "id": "stage2_lock_ui",
+   "feature": "2단계 잠금",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Job — 잠금 카드(#connect) 노출",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "selector": "#connect",
+   "visible": true
+  },
+  {
+   "id": "career_halls_54",
+   "feature": "채용관",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Job — 대기업·외국계 공식 채용관 54개",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "54개",
+    "채용관"
+   ]
+  },
+  {
+   "id": "career_dom",
+   "feature": "채용관",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Job — 채용관 목록(#careers·#careerList)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#careers",
+    "#careerList"
+   ]
+  },
+  {
+   "id": "cases_27",
+   "feature": "국가별 사례",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Job — 국가별 사례 27건",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "27건",
+    "국가별 사례"
+   ]
+  },
+  {
+   "id": "official_channels",
+   "feature": "공식 채널",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Job — 공식 채널 목록(#channelList)",
+   "states": [
+    "guest"
+   ],
+   "selector": "#channelList",
+   "visible": true
+  },
+  {
+   "id": "settle_guide",
+   "feature": "정착 가이드",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Job — 도시별 방값·의료·정착 가이드",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#settle",
+    "#settleCities",
+    "#settleHousing",
+    "#settleMedical"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "settle_text",
+   "feature": "정착 가이드",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Job — 방값·의료 문구",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "방값",
+    "의료"
+   ]
+  },
+  {
+   "id": "interview",
+   "feature": "AI 모의면접",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Job — AI 모의 사전면접 UI",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#interview",
+    "#ivBtn"
+   ]
+  },
+  {
+   "id": "review_gate_guest",
+   "feature": "리뷰 게이트",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Job 비로그인 — 리뷰 로그인 게이트",
+   "states": [
+    "guest"
+   ],
+   "selector": "#reviewGate",
+   "visible": true
+  },
+  {
+   "id": "review_form_hidden_guest",
+   "feature": "리뷰 게이트",
+   "layer": "spec",
+   "kind": "selector_absent",
+   "label": "Job 비로그인 — 리뷰 작성 폼 숨김",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#reviewForm"
+   ]
+  },
+  {
+   "id": "review_form_login",
+   "feature": "리뷰 게이트",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Job 로그인 — 리뷰 작성 폼 열림",
+   "states": [
+    "owner",
+    "worker"
+   ],
+   "selector": "#reviewForm",
+   "visible": true
+  },
+  {
+   "id": "company_search",
+   "feature": "기업 검색",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Job — 기업 탐색 검색 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#compSearch",
+    "#compSearchBtn"
+   ]
+  },
+  {
+   "id": "principles",
+   "feature": "원칙",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Job — 운영 원칙 목록(#principleList)",
+   "states": [
+    "guest"
+   ],
+   "selector": "#principleList",
+   "visible": true
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "job.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://job.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "job.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://job.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_job_health",
+   "feature": "API",
+   "layer": "integration",
+   "label": "Job — GET /v1/job/health",
+   "method": "GET",
+   "path": "/v1/job/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_job_cases",
+   "feature": "API",
+   "layer": "integration",
+   "label": "Job — GET /v1/job/cases 국가별 사례 27건",
+   "method": "GET",
+   "path": "/v1/job/cases?limit=1",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_equals": {
+    "ok": true,
+    "total": 27
+   }
+  },
+  {
+   "id": "api_job_connect_lock",
+   "feature": "2단계 잠금 API",
+   "layer": "integration",
+   "label": "Job — POST /v1/job/connect 2단계 잠금(403)",
+   "method": "POST",
+   "path": "/v1/job/connect",
+   "auth": "guest",
+   "body": {},
+   "expect_status": [
+    403
+   ],
+   "json_equals": {
+    "ok": false,
+    "error": "stage2_locked"
+   }
+  },
+  {
+   "id": "api_job_review_guard",
+   "feature": "리뷰 권한",
+   "layer": "integration",
+   "label": "Job — POST /v1/job/reviews 비로그인 401 차단",
+   "method": "POST",
+   "path": "/v1/job/reviews",
+   "auth": "guest",
+   "body": {},
+   "expect_status": [
+    401,
+    400,
+    422
+   ],
+   "json_equals": {
+    "ok": false
+   },
+   "accept_429": true
+  }
+ ]
+}

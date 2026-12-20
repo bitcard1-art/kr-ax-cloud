@@ -1,0 +1,425 @@
+{
+ "slug": "cloud",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "cloud.aidodo.kr",
+ "name": "AX Cloud · 통합회원·관리자",
+ "langs": 2,
+ "doc": "memory/topics/aidodo-platforms/docs/integrated-account-sso.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/docs/integrated-account-sso.md",
+  "memory/topics/aidodo-platforms/docs/dodo-office.md"
+ ],
+ "role_matrix": {
+  "guest": "랜딩·계정 진입만, admin API 401",
+  "worker": "통합회원 손님 — admin 메뉴 0·admin API 401",
+  "owner": "통합회원 사장님 — admin 메뉴 0·admin API 401 (관리자는 bitcard1@gmail.com 만)"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "AX Cloud · 통합회원·관리자 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "AX Cloud · 통합회원·관리자 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AX Cloud · 통합회원·관리자 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AX Cloud · 통합회원·관리자 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AX Cloud · 통합회원·관리자 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AX Cloud · 통합회원·관리자 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AX Cloud · 통합회원·관리자 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AX Cloud · 통합회원·관리자 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AX Cloud · 통합회원·관리자 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AX Cloud · 통합회원·관리자 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AX Cloud · 통합회원·관리자 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AX Cloud · 통합회원·관리자 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AX Cloud · 통합회원·관리자 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "AX Cloud · 통합회원·관리자 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "landing",
+   "feature": "AX Cloud",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Cloud — AX Cloud 랜딩(요금·도입·계산기·FAQ)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "AX Cloud",
+    "요금",
+    "도입",
+    "계산기",
+    "FAQ"
+   ]
+  },
+  {
+   "id": "plans",
+   "feature": "요금제",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Cloud — 요금제 처리량(월 1,500건·4,000건)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "월 1,500건",
+    "월 4,000건"
+   ]
+  },
+  {
+   "id": "calculator",
+   "feature": "계산기",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Cloud — 요금·인건비 비교 계산기",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#calc",
+    "#calcVol",
+    "#calcCost"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "inquiry_form",
+   "feature": "도입 문의",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Cloud — 도입 문의 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#rfqForm",
+    "#submitBtn"
+   ]
+  },
+  {
+   "id": "lineup",
+   "feature": "제품 라인업",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "Cloud — 제품 라인업·도입 사례·FAQ 섹션",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#lineup",
+    "#cases",
+    "#faq"
+   ],
+   "min_count": 1
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "cloud.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://cloud.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "cloud.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://cloud.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_account_config",
+   "feature": "통합회원 API",
+   "layer": "integration",
+   "label": "Cloud — GET /v1/account/config",
+   "method": "GET",
+   "path": "/v1/account/config",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_overview_guard",
+   "feature": "관리자 가드",
+   "layer": "integration",
+   "label": "Cloud — GET /v1/platform/overview 비로그인 401",
+   "method": "GET",
+   "path": "/v1/platform/overview",
+   "auth": "guest",
+   "expect_status": [
+    401
+   ],
+   "json_equals": {
+    "ok": false
+   }
+  },
+  {
+   "id": "api_overview_guard_owner",
+   "feature": "관리자 가드",
+   "layer": "integration",
+   "label": "Cloud — GET /v1/platform/overview 사장님(비관리자) 401",
+   "method": "GET",
+   "path": "/v1/platform/overview",
+   "auth": "owner",
+   "expect_status": [
+    401
+   ],
+   "json_equals": {
+    "ok": false
+   }
+  },
+  {
+   "id": "api_overview_guard_worker",
+   "feature": "관리자 가드",
+   "layer": "integration",
+   "label": "Cloud — GET /v1/platform/overview 직원(비관리자) 401",
+   "method": "GET",
+   "path": "/v1/platform/overview",
+   "auth": "worker",
+   "expect_status": [
+    401
+   ],
+   "json_equals": {
+    "ok": false
+   }
+  },
+  {
+   "id": "api_admin_trace_guard",
+   "feature": "관리자 가드",
+   "layer": "integration",
+   "label": "Cloud — GET /v1/admin/trace/unified 사장님 401",
+   "method": "GET",
+   "path": "/v1/admin/trace/unified?limit=1",
+   "auth": "owner",
+   "expect_status": [
+    401
+   ]
+  }
+ ]
+}

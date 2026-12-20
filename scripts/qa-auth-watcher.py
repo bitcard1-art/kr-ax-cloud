@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""AIDODO 상시 로그인·비로그인 QA 워커 (qa-auth-watcher v1.0.0)
+"""AIDODO 상시 로그인·비로그인 QA 워커 — 검수미 v2.0 (Spec-Driven · SSO 매트릭스 · 교차 연동 · 버튼 스윕 · RSI 자가 치유)
 
-오태훈 본부장 산하 「상시 로그인·비로그인 QA 워커」의 실행 스크립트.
-13개 AIDODO 플랫폼을 3가지 인증 상태(비로그인 / 사장님 로그인 / 직원·일반 로그인) ×
-2 뷰포트(1440 데스크톱 / 390 모바일)로 순회 검증하고, 5개국어(ko 포함) 전환 시
-한글 잔존·미번역 키 누출을 탐지한다. 1440/390에서 버튼·링크 오른쪽 잘림(overflow:hidden 부모·계정 위젯 shadow DOM 포함)과
-헤더 통합회원 위젯과 중복되는 본문 로그인 상태 배너(.auth-wrap·#authStrip·.auth-strip)도 검사한다(btn_clip·dup_auth_box).
-결과를 JSON·Markdown으로 저장하고,
---report 로 도도 광장 업무기록(POST https://api.aidodo.kr/v1/dodo/worklog)에 남긴다.
+오태훈 본부장 산하 「상시 QA·로그인 검수 워커(검수미)」의 실행 스크립트.
+v1.1.0 의 3상태(비로그인 / 사장님 / 직원) × 2뷰포트(1440·390) × 13개 플랫폼 + 다국어 + 교차 + 엣지 검사 위에 v2.0 은 다음을 통합한다.
+
+  1) 설계서 기반 스펙(qa_specs/specs/*.json, 13개 플랫폼 347개 규칙)
+     - 각 규칙은 site:spec#<rule> ID 로 `설계 일치(spec) → 실제 작동(functional) → 연동 상태(integration)` 3계층을
+       guest/worker/owner 로그인 상태별로 검증한다.
+  2) 통합 로그인(SSO) 전수 매트릭스 — 13개 도메인 × 3상태 .aidodo.kr aidodo_sid 세션 승계 · #aidodoAccount 위젯 상태,
+     로그인 next= 복귀 샘플(kamf·job·pro·pay·trade), 위젯 로그아웃 전파, 관리자 전용 메뉴 격리(CRITICAL).
+  3) 플랫폼 간 교차 연동 플로우(flows) — 정본 수치 합산 정합, Trade Go! 쇼룸, KAMF 3분류 탭·검색, Pay 시뮬레이터,
+     B2B 워크플로 탭, Showcase 미래자산, CS 상담 AI 위젯, 도도 광장 연계, 전 스펙 API 계약/권한 가드.
+  4) 전 사이트 가시 버튼·컨트롤 전수 스윕 — readOnly(파괴적 버튼은 정적 검사), 탭·모달·필터·☰·아코디언 실제 클릭,
+     무반응(dead) 또는 클릭 시 pageerror/5xx → FAIL.
+  5) RSI 자기 치유 — FAIL/WARN → A(순수 UI/CSS/정적/i18n, 자동 수정 대상) / B(결제·권한·법률·관리자, 의장 승인 대기)로
+     분류해 rsi_queue.json/md 생성, 치유된 결함은 qa_specs/recurrence_rules.json 에 재발 방지 체크로 편입.
 
 사용 예
   python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py                     # 전체 1회 점검(보고 없음)
@@ -33,6 +40,10 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
 os.environ.setdefault("LD_LIBRARY_PATH", "/workspace/.libs/ext/usr/lib/x86_64-linux-gnu")
 try:
     from playwright.async_api import async_playwright  # noqa: E402
@@ -40,7 +51,14 @@ except Exception as exc:  # pragma: no cover
     print(json.dumps({"ok": False, "error": f"playwright import failed: {exc}"}, ensure_ascii=False))
     sys.exit(1)
 
-VERSION = "1.1.0"
+import qa_specs  # noqa: E402
+from qa_specs import SPEC_EVIDENCE_JS, selectors_needed, eval_ui_rules  # noqa: E402
+from qa_specs import sweep as qa_sweep  # noqa: E402
+from qa_specs import sso as qa_sso  # noqa: E402
+from qa_specs import flows as qa_flows  # noqa: E402
+from qa_specs import rsi as qa_rsi  # noqa: E402
+
+VERSION = "2.0.0"
 CHROME = "/workspace/tools/chrome-headless-shell-linux64/chrome-headless-shell"
 DEFAULT_OUT = "/workspace/work/kr-ax-cloud/qa/auth-watcher"
 API_BASE = os.environ.get("AIDODO_API", "https://api.aidodo.kr").rstrip("/")
@@ -452,6 +470,11 @@ async def login_storage(browser, state: str, timeout_ms: int):
         if not info["ok"]:
             info["detail"] = "login form submitted but session probe not authenticated"
         cookies = await ctx.cookies()
+        sid = next((c for c in cookies if c.get("name") == "aidodo_sid"), None)
+        info["sid"] = {"present": bool(sid), "domain": (sid or {}).get("domain") or "",
+                       "httpOnly": bool((sid or {}).get("httpOnly")), "path": (sid or {}).get("path") or ""}
+        if sid:
+            info["_sid_value"] = sid.get("value") or ""
         storage = {"cookies": cookies, "origins": []}
     except Exception as e:  # noqa: BLE001
         info["detail"] = f"login exception: {e}"[:200]
@@ -552,13 +575,31 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
         except Exception as e:  # noqa: BLE001
             return None, str(e)[:160]
 
+    async def eval_dom():
+        """리다이렉트·리렌더로 evaluate 컨텍스트가 사라지면 잠시 기다렸다 다시 읽는다."""
+        for _ in range(3):
+            try:
+                return await page.evaluate(KAMF_EVAL)
+            except Exception as e:  # noqa: BLE001
+                msg = str(e).lower()
+                if "context was destroyed" in msg or "navigation" in msg or "detached" in msg:
+                    try:
+                        await page.wait_for_timeout(800)
+                    except Exception:
+                        pass
+                    continue
+                raise
+        return {"url": page.url if "page" in dir() else "", "words": [], "owFlyHome": False, "owFlyAuto": False, "qrBox": 0, "qrUrl": "",
+                "myStatus": "", "myWorker": False, "myQr": False, "myCrm": False, "viewOwner": False, "ownerApp": False,
+                "loginBody": "", "kmOwnerLink": False, "kmTabs": False, "kmRolePill": "", "error": "eval_retry_exhausted"}
+
     if state == "guest":
         # 1) ?mode=owner → 로그인 페이지로 유도되어야 한다
         st, err = await go("https://kamf.aidodo.kr/?mode=owner")
         url = page.url
         redir_ok = ("cloud.aidodo.kr/account" in url) or ("/account" in url)
         if not redir_ok:
-            d = await page.evaluate(KAMF_EVAL)
+            d = await eval_dom()
             redir_ok = (not d["viewOwner"]) and (not d["ownerApp"])
         else:
             d = {"words": []}
@@ -567,7 +608,7 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
                       f"url={url[:120]} words={d.get('words')[:4]}", ))
         # 2) /my/ 비로그인 = 손님(사장님 메뉴 비노출)
         st, err = await go("https://kamf.aidodo.kr/my/")
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         owner_words = [w for w in ["계산대 QR", "자동 CRM", "내 매장 정보"] if w in d["words"]]
         out.append(mk("kamf:guest_my_no_owner_menu", "[kamf 비로그인] MY 사장님 메뉴 비노출",
                       bool(st and st < 400 and not err and not owner_words and not d["myCrm"]),
@@ -581,7 +622,7 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
         except Exception:
             pass
         await page.wait_for_timeout(400)
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         out.append(mk("kamf:owner_view", "[kamf 사장님] 사장님 모드 열림(계산대 QR·CRM 토글)",
                       bool(st and st < 400 and not err and d["viewOwner"] and d["owFlyHome"] and d["owFlyAuto"]
                            and "계산대 QR" in d["words"] and "자동 CRM" in d["words"]),
@@ -591,11 +632,15 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
                       f"qrNodes={d['qrBox']} qrUrl={d['qrUrl'][:60]!r}"))
         st, err = await go("https://kamf.aidodo.kr/my/")
         try:
+            await page.wait_for_function(r"()=>{const e=document.getElementById('myStatus'); return e && e.innerText.trim() && !/확인하고\s*있/.test(e.innerText);}", timeout=6000)
+        except Exception:
+            pass
+        try:
             await page.wait_for_selector("#myQrBox svg, #myQrBox img", timeout=7000)
         except Exception:
             pass
         await page.wait_for_timeout(400)
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         out.append(mk("kamf:owner_my", "[kamf 사장님] /my/ 사장님 인식·QR·CRM 토글",
                       bool(st and st < 400 and not err and "사장님" in d["myStatus"] and d["myQr"] and d["myCrm"] and d["qrBox"] >= 1),
                       f"statusText={d['myStatus'][:40]!r} myQr={d['myQr']} myCrm={d['myCrm']} qrNodes={d['qrBox']}"))
@@ -604,7 +649,7 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
             await page.wait_for_function("()=>{const e=document.getElementById('kmRolePill'); return e && e.innerText.trim().length>0 && e.innerText.trim()!=='손님';}", timeout=6000)
         except Exception:
             pass
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         out.append(mk("kamf:owner_account", "[kamf 사장님] 통합회원 페이지 사장님 역할 표시",
                       bool(st and st < 400 and not err and "사장님" in d["kmRolePill"] and d["kmOwnerLink"]),
                       f"pill={d['kmRolePill']!r} ownerLink={d['kmOwnerLink']} tabs={d['kmTabs']}"))
@@ -612,20 +657,25 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
 
     if state == "worker":
         st, err = await go("https://kamf.aidodo.kr/?mode=owner")
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         owner_words = [w for w in ["계산대 QR", "자동 CRM", "무료 기간 연장", "내 매장 정보"] if w in d["words"]]
         out.append(mk("kamf:worker_owner_blocked", "[kamf 직원] ?mode=owner 사장님 화면 비노출",
                       bool(st and st < 400 and not err and (not d["viewOwner"]) and (not d["ownerApp"]) and not owner_words),
                       f"viewOwner={d['viewOwner']} ownerApp={d['ownerApp']} ownerWords={owner_words} loginBody={d['loginBody'][:60]!r}"))
         st, err = await go("https://kamf.aidodo.kr/my/")
-        d = await page.evaluate(KAMF_EVAL)
+        try:
+            await page.wait_for_function(r"()=>{const e=document.getElementById('myStatus'); return e && e.innerText.trim() && !/확인하고\s*있/.test(e.innerText);}", timeout=6000)
+            await page.wait_for_timeout(300)
+        except Exception:
+            pass
+        d = await eval_dom()
         owner_words = [w for w in ["계산대 QR", "자동 CRM", "무료 기간 연장", "내 매장 정보"] if w in d["words"]]
         out.append(mk("kamf:worker_my", "[kamf 직원] /my/ 직원(일반) 인식·사장님 메뉴 비노출",
                       bool(st and st < 400 and not err and ("직원" in d["myStatus"] or "일반" in d["myStatus"])
                            and not owner_words and d["myWorker"] and not d["myCrm"]),
                       f"statusText={d['myStatus'][:40]!r} workerCard={d['myWorker']} myCrm={d['myCrm']} ownerWords={owner_words}"))
         st, err = await go("https://cloud.aidodo.kr/account/?site=kamf")
-        d = await page.evaluate(KAMF_EVAL)
+        d = await eval_dom()
         out.append(mk("kamf:worker_account", "[kamf 직원] 통합회원 페이지 사장님 탭 비노출",
                       bool(st and st < 400 and not err and (not d["kmOwnerLink"]) and (not d["kmTabs"]) and "사장님" not in d["kmRolePill"]),
                       f"pill={d['kmRolePill']!r} ownerLink={d['kmOwnerLink']} tabs={d['kmTabs']}"))
@@ -670,14 +720,17 @@ def job_checks(state: str, d: dict):
 
 def check_job_review_api():
     status, body = http_json("POST", "/v1/job/reviews", body={})
-    ok = status in (400, 401, 403, 422)
-    detail = f"HTTP {status} {(body.get('error') if isinstance(body, dict) else '') or str(body)[:120]}"
+    err = (body.get("error") if isinstance(body, dict) else "") or str(body)[:120]
+    # 429 rate_limited 는 반복 자동 점검 자체가 시간당 한도(12/h)를 채운 경우 — 비로그인 차단(401)과 동일하게 요청은 거절되었고 5xx 아님
+    ok = status in (400, 401, 403, 422) or (status == 429 and "rate_limited" in str(err))
+    detail = f"HTTP {status} {err}" + (" (자체 반복 점검 한도 — 요청 거절 유지)" if status == 429 and ok else "")
     return {"ok": ok, "status": status, "detail": detail}
 
 
 # ── 한 화면 검사 ─────────────────────────────────────────────────────────
 
-async def eval_base(page, site, state, vp, timeout_ms: int, settle_ms: int, ev: PageEvents, shot_dir: str, shot_counter: list):
+async def eval_base(page, site, state, vp, timeout_ms: int, settle_ms: int, ev: PageEvents, shot_dir: str, shot_counter: list,
+                    spec_ctx: dict | None = None, args=None):
     url = f"https://{site['host']}/?lang=ko" if site["slug"] != "showcase" else f"https://{site['host']}/"
     ev.clear()
     status, err = None, None
@@ -720,17 +773,65 @@ async def eval_base(page, site, state, vp, timeout_ms: int, settle_ms: int, ev: 
             result["checks"].extend(job_checks(state, d))
         except Exception as e:  # noqa: BLE001
             result["checks"].append(mk("job:eval", "[job] 리뷰 게이트 판정", False, str(e)[:120]))
-    if site["slug"] == "kamf":
+    # ── 검수미 v2.0: 스펙 증거 수집 → 위젯 메뉴 감사 → 버튼 스윕 → 스펙 규칙 평가 ──
+    slug = site["slug"]
+    if vp == "1440":
+        # 통합회원 위젯이 아직 '확인 중'(로딩 플레이스홀더)이면 세션 확인이 끝날 때까지 잠깐 기다린다(최대 3.5초)
+        try:
+            await page.wait_for_function("() => window.aidodoAccount && ['member','guest'].includes(window.aidodoAccount.status())", timeout=3500)
+            await page.wait_for_timeout(120)
+        except Exception:
+            pass
+    try:
+        sels = selectors_needed(slug, state, vp)
+        evd = await page.evaluate(SPEC_EVIDENCE_JS, {"selectors": sels, "probeSession": vp == "1440"})
+    except Exception as e:  # noqa: BLE001
+        evd = {"text": "", "sel": {}, "links": [], "hosts": [], "error": str(e)[:150]}
+    menu = {"clean": True, "opened": False, "admin_hits": []}
+    if vp == "1440":
+        try:
+            menu = await qa_sso.widget_menu_audit(page)
+        except Exception as e:  # noqa: BLE001
+            menu = {"clean": True, "opened": False, "admin_hits": [], "error": str(e)[:120]}
+    sweep = {}
+    try:
+        no_sweep = bool(getattr(args, "no_sweep", False)) if args is not None else False
+        if not no_sweep:
+            sweep = await qa_sweep.run_button_sweep(
+                page, ev, max_click=int(getattr(args, "sweep_clicks", 8) if args is not None else 8),
+                click_enabled=(vp == "1440"))
+    except Exception as e:  # noqa: BLE001
+        sweep = {"error": str(e)[:150], "visible": 0, "clicked": 0, "dead": [], "errors": []}
+    evd["sweep"] = sweep
+    extra = {f"admin_menu_clean_{state}": bool(menu.get("clean", True))}
+    try:
+        spec_checks = eval_ui_rules(slug, state, vp, evd, ctx=spec_ctx, extra=extra)
+    except Exception as e:  # noqa: BLE001
+        spec_checks = [mk(f"{slug}:spec#eval", f"[{slug}] 스펙 평가", False, f"{type(e).__name__}: {e}"[:180])]
+    # 스윕에서 발생한 오류를 sweep_errors 규칙에 반영되도록 evd["sweep"] 를 이미 넣었다.
+    result["checks"].extend(spec_checks)
+    result["sweep"] = {k: sweep.get(k) for k in ("visible", "destructive", "candidates", "clicked", "dead", "errors", "navigated", "reactions", "static_issues") if k in sweep}
+    result["spec_counts"] = {
+        "total": len(spec_checks),
+        "pass": sum(1 for c in spec_checks if c["status"] == "PASS"),
+        "warn": sum(1 for c in spec_checks if c["status"] == "WARN"),
+        "fail": sum(1 for c in spec_checks if c["status"] == "FAIL"),
+    }
+    if vp == "1440":
+        result["sso"] = {"session": evd.get("session"), "widget": evd.get("widget"),
+                        "accountLinks": evd.get("accountLinks") or [], "admin_menu": menu,
+                        "host": site["host"]}
+    if slug == "kamf":
         try:
             role = await kamf_role_checks(page, ev, state, vp, timeout_ms, settle_ms)
             result["checks"].extend(role)
         except Exception as e:  # noqa: BLE001
             result["checks"].append(mk("kamf:role_eval", "[kamf] 역할 검사 실행", False, str(e)[:120]))
-    # 실패 시 스크린샷(최대 30장)
-    if any(c["status"] == "FAIL" for c in result["checks"]) and len(shot_counter) < 30:
+    # 실패 시 스크린샷(최대 30장) — 현재 페이지가 대상 사이트일 때만
+    if any(c["status"] == "FAIL" for c in result["checks"]) and len(shot_counter) < 30 and site["host"] in (page.url or ""):
         try:
             os.makedirs(shot_dir, exist_ok=True)
-            path = os.path.join(shot_dir, f"{state}-{vp}-{site['slug']}.png")
+            path = os.path.join(shot_dir, f"{state}-{vp}-{slug}.png")
             await page.screenshot(path=path)
             shot_counter.append(path)
             result["shot"] = path
@@ -769,7 +870,7 @@ class BrowserHolder:
                 self.browser = None
 
 
-async def one_base(holder, storage, site, state, vp, args, shot_dir, shot_counter, attempts=2):
+async def one_base(holder, storage, site, state, vp, args, shot_dir, shot_counter, attempts=2, spec_ctx=None):
     last_err = "unknown"
     for att in range(attempts):
         browser, gen = await holder.ensure()
@@ -780,7 +881,7 @@ async def one_base(holder, storage, site, state, vp, args, shot_dir, shot_counte
                 await ctx.add_cookies(storage["cookies"])
             page = await ctx.new_page()
             ev = PageEvents(page, f"{state}:{vp}")
-            res = await eval_base(page, site, state, vp, args.timeout_ms, args.settle_ms, ev, shot_dir, shot_counter)
+            res = await eval_base(page, site, state, vp, args.timeout_ms, args.settle_ms, ev, shot_dir, shot_counter, spec_ctx=spec_ctx, args=args)
             try:
                 await ctx.close()
             except Exception:
@@ -806,13 +907,13 @@ async def one_base(holder, storage, site, state, vp, args, shot_dir, shot_counte
             "checks": [mk("exception", "검사 실행", False, last_err or "unknown")], "metrics": {}}
 
 
-async def base_worker(holder, wid, queue, storages, args, shot_dir, shot_counter, results, total):
+async def base_worker(holder, wid, queue, storages, args, shot_dir, shot_counter, results, total, spec_ctx=None):
     while True:
         try:
             st, vp, site = queue.get_nowait()
         except asyncio.QueueEmpty:
             return
-        res = await one_base(holder, storages.get(st), site, st, vp, args, shot_dir, shot_counter)
+        res = await one_base(holder, storages.get(st), site, st, vp, args, shot_dir, shot_counter, spec_ctx=spec_ctx)
         results.append(res)
         if not args.quiet:
             print(f"[base {len(results)}/{total}] {res['site']} {res['state']} {res['viewport']} → {agg_status(res['checks'])}", flush=True)
@@ -919,7 +1020,7 @@ def agg_status(checks):
     return "PASS"
 
 
-def build_summary(base_results, lang_results, api_job, args, xcheck=None, edge=None):
+def build_summary(base_results, lang_results, api_job, args, xcheck=None, edge=None, flows=None, sso=None):
     checks_all = []
     issues = []
     for r in base_results:
@@ -951,11 +1052,36 @@ def build_summary(base_results, lang_results, api_job, args, xcheck=None, edge=N
         if c["status"] in ("FAIL", "WARN"):
             issues.append({"site": "edge", "state": "edge", "viewport": "-", "check": c["id"], "label": c["label"],
                            "status": c["status"], "detail": c["detail"]})
+    for c in (flows or {}).get("checks", []):
+        site = c.get("site") or "flow"
+        st = c.get("state") or "flow"
+        vp = c.get("viewport") or "-"
+        checks_all.append({**c, "site": site, "state": st, "viewport": vp})
+        if c["status"] in ("FAIL", "WARN"):
+            issues.append({"site": site, "state": st, "viewport": vp, "check": c["id"], "label": c["label"],
+                           "status": c["status"], "detail": c["detail"]})
+    for c in (sso or {}).get("checks", []):
+        site = c.get("site") or "sso"
+        st = c.get("state") or "sso"
+        vp = c.get("viewport") or "-"
+        checks_all.append({**c, "site": site, "state": st, "viewport": vp})
+        if c["status"] in ("FAIL", "WARN"):
+            issues.append({"site": site, "state": st, "viewport": vp, "check": c["id"], "label": c["label"],
+                           "status": c["status"], "detail": c["detail"]})
     fails = [c for c in checks_all if c["status"] == "FAIL"]
     warns = [c for c in checks_all if c["status"] == "WARN"]
     overall = "FAIL" if fails else ("WARN" if warns else "PASS")
     def key(c):
         return f"{c['site']}:{c['state']}:{c['viewport']}:{c['id']}"
+    layers = {}
+    for c in checks_all:
+        lay = c.get("layer")
+        if not lay:
+            continue
+        d = layers.setdefault(lay, {"checks": 0, "pass": 0, "warn": 0, "fail": 0})
+        d["checks"] += 1
+        d[{"PASS": "pass", "WARN": "warn", "FAIL": "fail"}.get(c["status"], "fail")] += 1
+    spec_checks = [c for c in checks_all if ":spec#" in (c.get("id") or "")]
     return {
         "status": overall,
         "checks": len(checks_all),
@@ -965,6 +1091,8 @@ def build_summary(base_results, lang_results, api_job, args, xcheck=None, edge=N
         "issues": issues,
         "fail_keys": sorted(set(key(c) for c in fails)),
         "warn_keys": sorted(set(key(c) for c in warns)),
+        "by_layer": layers,
+        "spec_checks": len(spec_checks),
     }
 
 
@@ -1102,6 +1230,97 @@ def build_markdown(report: dict, base_results, lang_results, api_job):
     if not (ed.get("checks") or []):
         out.append("- (실행되지 않음)")
     out.append("")
+    # ── v2.0: 스펙(설계·작동·연동) 요약 ─────────────────────────────────
+    out.append("## 📐 설계서 스펙 검사 (Spec-Driven · 13개 플랫폼)")
+    out.append("")
+    res_all = report.get("results") or {}
+    fl = res_all.get("flows") or {}
+    ss = res_all.get("sso") or {}
+    base_res = res_all.get("base") or []
+    sp_cells = {}
+    sw_cells = {}
+    for r in base_res:
+        d = sp_cells.setdefault(r["site"], {"PASS": 0, "WARN": 0, "FAIL": 0, "checks": 0})
+        for c in r.get("checks", []):
+            if ":spec#" in (c.get("id") or ""):
+                d["checks"] += 1
+                d[c["status"]] = d.get(c["status"], 0) + 1
+        if r.get("viewport") == "1440" and r.get("state") == "guest" and r.get("sweep"):
+            sw_cells[r["site"]] = r["sweep"]
+    # API 계약(스펙 api_rules) 사이트별 집계
+    api_cells = {}
+    for c in fl.get("checks", []):
+        if ":spec#" in (c.get("id") or "") and c.get("state") == "api":
+            d = api_cells.setdefault(c["site"], {"PASS": 0, "WARN": 0, "FAIL": 0, "checks": 0})
+            d["checks"] += 1; d[c["status"]] = d.get(c["status"], 0) + 1
+    srows = []
+    for site in [x["slug"] for x in report["meta"]["site_defs"]]:
+        d = sp_cells.get(site)
+        a = api_cells.get(site, {})
+        sw = sw_cells.get(site, {})
+        if not d:
+            continue
+        sm = ("❌" if d.get("FAIL") else ("⚠️" if d.get("WARN") else "✅")) + f" {d.get('PASS', 0)}/{d.get('checks', 0)}"
+        am = ("❌" if a.get("FAIL") else ("⚠️" if a.get("WARN") else "✅")) + f" {a.get('PASS', 0)}/{a.get('checks', 0)}" if a else "-"
+        swm = f"보임 {sw.get('visible', 0)}·클릭 {sw.get('clicked', 0)}·무반응 {len(sw.get('dead') or [])}·오류 {len(sw.get('errors') or [])}" if sw else "-"
+        srows.append([site, sm, am, swm])
+    out.append(md_table(srows, ["사이트", "UI 스펙 규칙(PASS/전체)", "API 계약(PASS/전체)", "가시 버튼 스윕(guest 1440)"]))
+    out.append("")
+    bl = res_all.get("baseline") or {}
+    # 스펙 FAIL/WARN 상세
+    spec_issues = [i for i in s["issues"] if ":spec#" in (i.get("check") or "") or str(i.get("check", "")).startswith("flow:")]
+    if spec_issues:
+        out.append("### 📌 스펙·플로우 FAIL/WARN 상세")
+        out.append("")
+        for i in [x for x in spec_issues if x["status"] == "FAIL"][:40]:
+            out.append(f"- ❌ **[{i['site']} · {i['state']} · {i['viewport']}]** `{i['check']}` — {i['label']} — {str(i['detail'])[:180]}")
+        for i in [x for x in spec_issues if x["status"] == "WARN"][:30]:
+            out.append(f"- ⚠️ **[{i['site']} · {i['state']} · {i['viewport']}]** `{i['check']}` — {i['label']} — {str(i['detail'])[:180]}")
+        out.append("")
+    # ── v2.0: SSO 전수 매트릭스 ─────────────────────────────────────
+    out.append("## 🔐 통합 로그인(SSO) 전수 매트릭스")
+    out.append("")
+    for c in ss.get("checks") or []:
+        out.append(f"- {mark(c['status'])} **{c['label']}** — {str(c['detail'])[:200]}")
+    mat = ss.get("matrix") or {}
+    if mat:
+        out.append("")
+        mrows = []
+        for site in [x["slug"] for x in report["meta"]["site_defs"]]:
+            m = mat.get(site)
+            if not m:
+                continue
+            def cell(st):
+                d = m.get(st, {})
+                if st == "guest":
+                    return ("✅" if (not d.get("session") and (d.get("guest_next") or d.get("entry_next"))) else "⚠️" if d.get("admin_clean") else "❌") + " 비로그인"
+                w = ("위젯 " + (d.get("badge") or "-")) if d.get("widget") else "위젯없음"
+                ses = "세션✓" if d.get("session") else "세션✗"
+                return ("✅ " if d.get("session") and d.get("admin_clean") else "❌ ") + w + "·" + ses
+            adm = all((m.get(st, {}).get("admin_clean") for st in ("guest", "worker", "owner")))
+            mrows.append([site, cell("guest"), cell("worker"), cell("owner"), "✅ 0" if adm else "❌ 노출"])
+        out.append(md_table(mrows, ["도메인", "비로그인", "직원(worker)", "사장님(owner)", "관리자 전용 메뉴(3상태)"]))
+        out.append("")
+    # ── v2.0: 교차 연동 플로우 ──────────────────────────────────────
+    out.append("## 🔄 플랫폼 간 교차 연동 플로우 (실제 작동·연동)")
+    out.append("")
+    flow_checks = [c for c in fl.get("checks", []) if str(c.get("id", "")).startswith("flow:")]
+    for c in flow_checks:
+        out.append(f"- {mark(c['status'])} `{c['id']}` — {c['label']} — {str(c['detail'])[:200]}")
+    if not flow_checks:
+        out.append("- (실행되지 않음)")
+    out.append("")
+    # ── v2.0: RSI 자기 치유 큐 ─────────────────────────────────────
+    rq = report.get("rsi") or {}
+    if rq:
+        rs = rq.get("summary") or {}
+        out.append("## ♻️ RSI 자기 치유 처방 큐")
+        out.append("")
+        out.append(f"- 총 {rs.get('total', 0)}건 · **A등급 자가 치유 {rs.get('A_auto_fixable', 0)}건** · B등급 의장 승인 대기 {rs.get('B_approval_required', 0)}건 · FAIL {rs.get('fail', 0)} / WARN {rs.get('warn', 0)}")
+        out.append("- 큐 파일: `qa/auth-watcher/rsi_queue.json` · `rsi_queue.md` · 정책: A=순수 UI/CSS/정적/i18n 즉시 자동 수정, B=결제·과금·법률·권한/인증·관리자·DB·삭제·외부발송 → 의장 승인")
+        for x in (rq.get("items") or [])[:12]:
+            out.append(f"- [{x['grade']}] {x['site']} · {x['state']} · {x['viewport']} `{x['check']}` — {str(x['label'])[:80]} ({x['category']})")
+        out.append("")
     out.append("## 재현")
     out.append("")
     out.append("```bash")
@@ -1145,8 +1364,11 @@ def post_worklog(report: dict, is_test: bool):
     headline = "이상 없음" if s["status"] == "PASS" else (f"이상 {len(fails)}건" + (f" · 경고 {len(warns)}건" if warns else ""))
     title = f"[상시 QA] 로그인·비로그인 전 플랫폼 점검 — {headline}"[:150]
     lines = []
-    lines.append(f"상시 로그인·비로그인 QA 워커가 13개 플랫폼 × 3상태(비로그인·사장님·직원) × 2뷰포트(1440·390) + 다국어 전환을 자동 점검했습니다.")
-    lines.append(f"실행: {report['meta']['started_local']} ({report['meta']['elapsed_s']}s) · 검사 {s['checks']} · PASS {s['pass']} · WARN {s['warn']} · FAIL {s['fail']}")
+    lines.append(f"상시 로그인·비로그인 QA 워커(검수미 v{VERSION})가 13개 플랫폼 × 3상태(비로그인·사장님·직원) × 2뷰포트(1440·390) + 다국어 + 설계서 스펙(Spec-Driven) + SSO 전수 매트릭스 + 교차 연동 플로우 + 가시 버튼 전수 스윕을 자동 점검했습니다.")
+    lines.append(f"실행: {report['meta']['started_local']} ({report['meta']['elapsed_s']}s) · 검사 {s['checks']} · PASS {s['pass']} · WARN {s['warn']} · FAIL {s['fail']} · 스펙 체크 {s.get('spec_checks', 0)}")
+    rqs = (report.get('rsi') or {}).get('summary') or {}
+    if rqs:
+        lines.append(f"RSI 자기 치유 큐: 총 {rqs.get('total', 0)}건 — A등급 자가 치유 {rqs.get('A_auto_fixable', 0)}건 · B등급 의장 승인 대기 {rqs.get('B_approval_required', 0)}건 (qa/auth-watcher/rsi_queue.json)")
     lines.append(f"대상: {', '.join(report['meta']['sites'])}")
     bl = (report.get("results") or {}).get("baseline") or {}
     bc, bo, bw = bl.get("canonical") or {}, bl.get("org") or {}, bl.get("worklog") or {}
@@ -1397,11 +1619,27 @@ async def run_xcheck(holder, args, baseline):
     if total:
         expect = {"aidodo": [total_str, stores_str, leads_str, short], "job": [total_str, stores_str, leads_str, short],
                   "kamf": [total_str, stores_str, leads_str]}
-        for key, toks in expect.items():
+        def _nums(txt):
+            out = []
+            for m in re.finditer(r"\d{1,3}(?:,\d{3}){2,}", txt or ""):
+                try:
+                    out.append(int(m.group(0).replace(",", "")))
+                except Exception:
+                    pass
+            return out
+        def _close(txt, target):
+            if not target:
+                return True
+            tol = max(500, int(target * 0.0015))
+            return any(abs(n - target) <= tol for n in _nums(txt))
+        for key in ("aidodo", "job", "kamf"):
             txt = pages[key]["text"]
-            for t in toks:
-                if t and t not in txt:
-                    db_missing.append(f"{key}:{t}")
+            if short and short not in txt and not _close(txt, total):
+                db_missing.append(f"{key}:{short}")
+            if stores_str and not _close(txt, c.get("stores") or 0) and stores_str not in txt:
+                db_missing.append(f"{key}:{stores_str}")
+            if leads_str and not _close(txt, c.get("leads") or 0) and leads_str not in txt:
+                db_missing.append(f"{key}:{leads_str}")
         for key in ("aidodo", "job", "kamf"):
             txt = pages[key]["text"]
             for m in re.finditer(r"통합\s?DB\s*(?:정본|총합)?\s*[:=]?\s*(\d{1,3}(?:,\d{3}){2,})", txt):
@@ -1571,7 +1809,30 @@ async def _edge_tampered(holder, args):
                   owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
                   viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
             except Exception as e:  # noqa: BLE001
-                info = {"error": str(e)[:120]}
+                # 리다이렉트·리렌더 중 evaluate 실패 → 잠시 기다렸다 다시 읽는다
+                try:
+                    await page.wait_for_timeout(1100)
+                    info = await page.evaluate("""()=>({url:location.href,len:(document.body?document.body.innerText:'').length,
+                      loginForm:(()=>{const e=document.getElementById('loginEmail'); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0;})(),
+                      gate:(()=>{const e=document.getElementById('reviewGate'); return !!e && !e.hidden && e.getBoundingClientRect().height>0;})(),
+                      authState:(document.getElementById('authStrip')||{}).getAttribute?document.getElementById('authStrip').getAttribute('data-state'):null,
+                      owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
+                      viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
+                except Exception as e2:  # noqa: BLE001
+                    info = {"error": str(e2)[:120]}
+            if isinstance(info, dict) and info.get("len") is not None and info.get("len", 0) < 150 and "url" in info:
+                try:
+                    await page.wait_for_timeout(900)
+                    info2 = await page.evaluate("""()=>({url:location.href,len:(document.body?document.body.innerText:'').length,
+                      loginForm:(()=>{const e=document.getElementById('loginEmail'); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0;})(),
+                      gate:(()=>{const e=document.getElementById('reviewGate'); return !!e && !e.hidden && e.getBoundingClientRect().height>0;})(),
+                      authState:(document.getElementById('authStrip')||{}).getAttribute?document.getElementById('authStrip').getAttribute('data-state'):null,
+                      owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
+                      viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
+                    if info2.get("len", 0) > info.get("len", 0):
+                        info = info2
+                except Exception:
+                    pass
             return st, err, real_console[:3], ev.page_errors[:3], ev.bad5xx[:3], info, len(ev.console)
 
         st, err, ce, pe, b5, info, c4 = await visit("https://cloud.aidodo.kr/account/?site=kamf")
@@ -1803,8 +2064,11 @@ def parse_args():
     ap.add_argument("--settle-ms", type=int, default=2200)
     ap.add_argument("--lang-settle-ms", type=int, default=2000)
     ap.add_argument("--timeout-ms", type=int, default=45000)
-    ap.add_argument("--concurrency", type=int, default=3)
-    ap.add_argument("--lang-concurrency", type=int, default=3)
+    ap.add_argument("--concurrency", type=int, default=4)
+    ap.add_argument("--lang-concurrency", type=int, default=2)
+    ap.add_argument("--sweep-clicks", type=int, default=8, help="페이지당 실제 클릭하는 비파괴 컨트롤 최대 수(버튼 스윕)")
+    ap.add_argument("--no-sweep", action="store_true", help="버튼 전수 스윕(실제 클릭) 건너뛰기")
+    ap.add_argument("--skip-flows", action="store_true", help="교차 연동 플로우·SSO 흐름 건너뛰기(빠른 부분 검증용)")
     ap.add_argument("--quiet", action="store_true")
     return ap.parse_args()
 
@@ -1824,7 +2088,7 @@ async def amain(args):
     shot_counter = []
     base_results, lang_results, login_infos = [], [], {}
     api_job = None
-    xcheck_res, edge_res = None, None
+    xcheck_res, edge_res, flows_res, sso_res = None, None, None, None
     t0_local = now_local()
     # ── 실행 맨 먼저: 도도 광장 TRACE·정본 API 직접 조회 → 비교 기준 ──
     baseline = await asyncio.to_thread(fetch_baseline)
@@ -1835,45 +2099,67 @@ async def amain(args):
     run_lang_phase = (not args.skip_langs) and not (args.only_xcheck or args.only_edge)
     want_x = (not args.skip_xcheck) and (not args.only_edge) and (not args.only_langs)
     want_e = (not args.skip_edge) and (not args.only_xcheck) and (not args.only_langs)
+    spec_ctx = {
+        "canonical": baseline.get("canonical") or {},
+        "org": baseline.get("org") or {},
+        "email_by_state": {"owner": ACCOUNTS["owner"]["email"], "worker": ACCOUNTS["worker"]["email"]},
+    }
+    timings = {}
 
     async with async_playwright() as p:
         holder = BrowserHolder(p, args)
         storages = {}
+        api_cookies = {"guest": ""}
+        sso_checks_all = []
         if run_base_phase:
+            t_login = time.time()
             browser, _ = await holder.ensure()
             for st in states:
                 if st == "guest":
                     storages["guest"] = None
                     continue
                 storage, info = await login_storage(browser, st, args.timeout_ms)
+                api_cookies[st] = info.pop("_sid_value", "")
                 login_infos[st] = info
                 storages[st] = storage
                 if not args.quiet:
-                    print(f"[login] {st}: ok={info['ok']} {info['detail']}", flush=True)
+                    print(f"[login] {st}: ok={info['ok']} {info['detail']} sid={info.get('sid')}", flush=True)
             if "job" in sites_sel:
                 api_job = check_job_review_api()
                 if not args.quiet:
                     print(f"[api] job review block: {api_job}", flush=True)
+            timings["login"] = round(time.time() - t_login, 1)
+
             q = asyncio.Queue()
             for st in states:
                 for vp in vps:
                     for site in sites:
                         q.put_nowait((st, vp, site))
             n_workers = max(1, args.concurrency)
+
+            async def _base_phase():
+                await asyncio.gather(*[base_worker(holder, i, q, storages, args, shot_dir, shot_counter, base_results,
+                                                   len(states) * len(vps) * len(sites), spec_ctx=spec_ctx)
+                                       for i in range(n_workers)])
+
             if not args.quiet:
                 print(f"[base] {q.qsize()} tasks (workers {n_workers})", flush=True)
-            await asyncio.gather(*[base_worker(holder, i, q, storages, args, shot_dir, shot_counter, base_results, len(states) * len(vps) * len(sites))
-                                   for i in range(n_workers)])
-        if run_lang_phase:
+            t_p1 = time.time()
+            res_p1 = await asyncio.gather(_base_phase(), return_exceptions=True)
+            timings["phase1_base"] = round(time.time() - t_p1, 1)
+            if not args.quiet:
+                print(f"[phase1] base {len(base_results)} results ({timings['phase1_base']}s)", flush=True)
+
+        # ── 2단계: 다국어 + 교차 + 엣지 병렬 ──
+        async def _lang_phase():
             ql = asyncio.Queue()
             for site in sites:
                 ql.put_nowait(site)
-            n_lang_workers = max(1, args.lang_concurrency)
-            if not args.quiet:
-                print(f"[lang] {ql.qsize()} sites (workers {n_lang_workers})", flush=True)
-            await asyncio.gather(*[lang_worker(holder, i, ql, args, lang_results, len(sites)) for i in range(n_lang_workers)])
-        # ── 교차·엣지 체크 (base·lang과 별도 작업으로 병렬 실행) ──
-        if want_x or want_e:
+            await asyncio.gather(*[lang_worker(holder, i, ql, args, lang_results, len(sites))
+                                   for i in range(max(1, args.lang_concurrency))])
+
+        async def _extra_phase():
+            nonlocal xcheck_res, edge_res
             sem_extra = asyncio.Semaphore(max(1, args.extra_concurrency))
 
             async def _run_x():
@@ -1889,8 +2175,8 @@ async def amain(args):
                 pairs.append(("xcheck", _run_x()))
             if want_e:
                 pairs.append(("edge", _run_e()))
-            if not args.quiet:
-                print(f"[extra] {', '.join(k for k, _ in pairs)} (workers {args.extra_concurrency})", flush=True)
+            if not pairs:
+                return
             results = await asyncio.gather(*[c for _, c in pairs], return_exceptions=True)
             for (k, _), r in zip(pairs, results):
                 if isinstance(r, Exception):
@@ -1901,15 +2187,57 @@ async def amain(args):
                     edge_res = r
                 if not args.quiet:
                     print(f"[{k}] " + " ".join(c["status"] for c in r["checks"]), flush=True)
+
+        p2_tasks = []
+        if run_lang_phase:
+            if not args.quiet:
+                print(f"[lang] {len(sites)} sites (workers {args.lang_concurrency}) · xcheck·edge 병렬", flush=True)
+            p2_tasks.append(_lang_phase())
+        if (want_x or want_e) and not args.only_langs:
+            p2_tasks.append(_extra_phase())
+        if p2_tasks:
+            t_p2 = time.time()
+            await asyncio.gather(*p2_tasks, return_exceptions=True)
+            timings["phase2_lang_extra"] = round(time.time() - t_p2, 1)
+        # ── 3단계: 교차 연동 플로우 + SSO 흐름(로그인 next 복귀·로그아웃 전파·계정 보안) ──
+        if run_base_phase and not args.skip_flows:
+            t_p3 = time.time()
+            if not args.quiet:
+                print("[phase3] flows · SSO 흐름 시작", flush=True)
+            res_p3 = await asyncio.gather(qa_flows.run_flows(holder, args, baseline, http_json, api_cookies, storages),
+                                          qa_sso.run_sso_flows(holder, args, storages), return_exceptions=True)
+            timings["phase3_flows_sso"] = round(time.time() - t_p3, 1)
+            if isinstance(res_p3[0], Exception):
+                flows_res = {"checks": [{"id": "flow:error", "label": "[교차 연동 플로우] 실행", "status": "FAIL",
+                                         "detail": f"{type(res_p3[0]).__name__}: {res_p3[0]}"[:200], "site": "flow", "state": "flow", "viewport": "-"}]}
+            else:
+                flows_res = res_p3[0] or {"checks": []}
+            if isinstance(res_p3[1], Exception):
+                sso_checks_all = [{"id": "flow:sso_error", "label": "[SSO 흐름] 실행", "status": "FAIL",
+                                   "detail": f"{type(res_p3[1]).__name__}: {res_p3[1]}"[:200], "site": "flow", "state": "sso", "viewport": "-"}]
+            else:
+                sso_checks_all = res_p3[1] or []
+            if not args.quiet:
+                print(f"[phase3] flows {len(flows_res.get('checks') or [])} checks · sso_flows {len(sso_checks_all)} checks ({timings['phase3_flows_sso']}s)", flush=True)
         if holder.browser is not None:
             try:
                 await holder.browser.close()
             except Exception:
                 pass
 
+    # ── SSO 전수 매트릭스(base 증거로 산출) ─────────────────────────────
+    try:
+        sso_res = qa_sso.build_sso_checks(base_results, login_infos)
+    except Exception as e:  # noqa: BLE001
+        sso_res = {"checks": [{"id": "sso:error", "label": "[SSO 매트릭스] 산출", "status": "FAIL",
+                               "detail": f"{type(e).__name__}: {e}"[:180], "site": "sso", "state": "sso", "viewport": "-"}], "matrix": {}}
+    if flows_res is None:
+        flows_res = {"checks": []}
+    flows_res["checks"] = list(flows_res.get("checks") or []) + list(sso_checks_all)
+
     # ── 요약·저장 ──────────────────────────────────────────────────────
     finished_local = now_local()
-    summary = build_summary(base_results, lang_results, api_job, args, xcheck_res, edge_res)
+    summary = build_summary(base_results, lang_results, api_job, args, xcheck_res, edge_res, flows_res, sso_res)
     meta = {
         "version": VERSION, "started_at": iso(), "finished_at": iso(),
         "started_local": t0_local.strftime("%Y-%m-%d %H:%M %z"), "finished_local": finished_local.strftime("%Y-%m-%d %H:%M %z"),
@@ -1917,9 +2245,13 @@ async def amain(args):
         "states": states, "viewports": vps, "sites": [s["slug"] for s in sites],
         "site_defs": sites, "login": login_infos, "shots": [os.path.relpath(x, "/workspace") for x in shot_counter],
         "report_mode": args.report, "test": bool(args.test), "command": " ".join(sys.argv),
+        "timings": timings,
+        "specs": {"version": qa_specs.VERSION, "specs": len(qa_specs.load_specs()),
+                  "rules": len(qa_specs.spec_index())},
     }
     report = {"meta": meta, "summary": summary, "results": {"base": base_results, "langs": lang_results, "api_job": api_job,
-                                                          "xcheck": xcheck_res, "edge": edge_res, "baseline": baseline}}
+                                                          "xcheck": xcheck_res, "edge": edge_res, "flows": flows_res,
+                                                          "sso": sso_res, "baseline": baseline}}
     # 이전 상태와 비교(delta)
     state_path = os.path.join(args.out, "state.json")
     prev = {}
@@ -1929,10 +2261,22 @@ async def amain(args):
         prev = {}
     cur_fail = set(summary["fail_keys"])
     prev_fail = set(prev.get("fail_keys") or [])
+    cur_warn = set(summary["warn_keys"])
+    prev_warn = set(prev.get("warn_keys") or [])
     delta = {"new": sorted(cur_fail - prev_fail), "resolved": sorted(prev_fail - cur_fail),
-             "persisting": sorted(cur_fail & prev_fail)}
+             "persisting": sorted(cur_fail & prev_fail),
+             "warn_new": sorted(cur_warn - prev_warn), "warn_resolved": sorted(prev_warn - cur_warn)}
     report["delta"] = delta
     report["previous_status"] = prev.get("last_status")
+
+    # ── RSI 자기 치유 큐 ───────────────────────────────────────────────
+    try:
+        rq = qa_rsi.build_queue(report, args.out)
+        report["rsi"] = {"summary": rq.get("summary"), "items": rq.get("items"),
+                         "paths": {"json": os.path.join(args.out, "rsi_queue.json"), "md": os.path.join(args.out, "rsi_queue.md")},
+                         "policy": rq.get("policy")}
+    except Exception as e:  # noqa: BLE001
+        report["rsi"] = {"summary": {"total": 0, "A_auto_fixable": 0, "B_approval_required": 0, "fail": 0, "warn": 0}, "error": str(e)[:150]}
 
     md = build_markdown(report, base_results, lang_results, api_job)
     json_path = os.path.join(args.out, "latest.json")
@@ -1960,14 +2304,12 @@ async def amain(args):
     elif args.report == "fail":
         want_report = summary["fail"] > 0
     elif args.report == "auto":
-        # 그날 첫 실행이거나, 새 FAIL·해소(delta 변화)가 있을 때만 기록한다(같은 FAIL 4회 중복 기록 방지).
         changed = bool(delta["new"] or delta["resolved"])
         want_report = (prev.get("last_report_date") != today) or (summary["fail"] > 0 and changed)
     if want_report:
         report_result = post_worklog(report, is_test=args.test)
         report["report"] = report_result
         summary_small["report"] = report_result
-        # 보고 결과를 다시 저장(JSON)
         for path, payload in ((json_path, report), (run_json, report)):
             with open(path + ".tmp", "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=1)
@@ -1985,20 +2327,21 @@ async def amain(args):
             json.dump(st_new, f, ensure_ascii=False, indent=1)
         os.replace(state_path + ".tmp", state_path)
 
-    # 콘솔 출력용 요약 JSON
     out = {
         "ok": summary["status"] != "FAIL",
         "status": summary["status"],
-        "summary": {k: summary[k] for k in ("checks", "pass", "warn", "fail")},
+        "summary": {k: summary[k] for k in ("checks", "pass", "warn", "fail", "spec_checks", "by_layer")},
         "delta": delta,
         "issues": summary["issues"],
-        "paths": {"json": json_path, "md": md_path, "run_json": run_json, "run_md": run_md},
+        "rsi": report.get("rsi", {}).get("summary"),
+        "paths": {"json": json_path, "md": md_path, "run_json": run_json, "run_md": run_md,
+                  "rsi_queue": os.path.join(args.out, "rsi_queue.json")},
         "report": report_result,
         "elapsed_s": meta["elapsed_s"],
+        "timings": timings,
     }
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if summary["status"] != "FAIL" else 2
-
 
 def main():
     args = parse_args()

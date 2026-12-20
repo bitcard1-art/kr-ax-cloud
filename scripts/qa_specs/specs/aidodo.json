@@ -1,0 +1,556 @@
+{
+ "slug": "aidodo",
+ "host": "aidodo.kr",
+ "name": "AIDODO 대표 허브",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md",
+  "memory/topics/aidodo-platforms/docs/dodo-office.md",
+  "memory/topics/aidodo-platforms/docs/edu-self-education.md"
+ ],
+ "role_matrix": {
+  "guest": "허브 공개(11대 플랫폼·13도메인·조직도·정본·목적검색) + 통합 로그인 진입",
+  "worker": "위젯 손님 배지·세션 승계",
+  "owner": "위젯 사장님 배지·세션 승계"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "AIDODO 대표 허브 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "AIDODO 대표 허브 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AIDODO 대표 허브 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AIDODO 대표 허브 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO 대표 허브 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO 대표 허브 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO 대표 허브 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO 대표 허브 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO 대표 허브 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO 대표 허브 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO 대표 허브 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO 대표 허브 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO 대표 허브 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "AIDODO 대표 허브 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "platforms_11",
+   "feature": "허브 정체성",
+   "layer": "spec",
+   "kind": "text",
+   "label": "허브 — 11대 핵심 플랫폼·통합 고객센터 표기",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "11대 핵심 플랫폼",
+    "통합 고객센터"
+   ]
+  },
+  {
+   "id": "domains_13",
+   "feature": "허브 정체성",
+   "layer": "spec",
+   "kind": "text",
+   "label": "허브 — 13개 도메인 표기",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "13개 도메인"
+   ]
+  },
+  {
+   "id": "platform_links_12",
+   "feature": "허브 정체성",
+   "layer": "integration",
+   "kind": "link_hosts",
+   "label": "허브 → 12개 플랫폼 전부 링크",
+   "states": [
+    "guest"
+   ],
+   "hosts": [
+    "kamf.aidodo.kr",
+    "job.aidodo.kr",
+    "pay.aidodo.kr",
+    "pro.aidodo.kr",
+    "trade.aidodo.kr",
+    "cloud.aidodo.kr",
+    "b2b.aidodo.kr",
+    "bpo.aidodo.kr",
+    "axc.aidodo.kr",
+    "geo.aidodo.kr",
+    "showcase.aidodo.kr",
+    "cs.aidodo.kr"
+   ]
+  },
+  {
+   "id": "platform_cards",
+   "feature": "허브 정체성",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "허브 — 플랫폼 카드 DOM(i-axc…i-pay)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#i-axc",
+    "#i-cloud",
+    "#i-kamf",
+    "#i-pay",
+    "#i-job",
+    "#i-trade",
+    "#i-pro",
+    "#i-geo",
+    "#i-showcase",
+    "#i-b2b",
+    "#i-bpo"
+   ],
+   "exist_only": true,
+   "visible": false,
+   "min_count": 1
+  },
+  {
+   "id": "apps_link",
+   "feature": "허브 기능",
+   "layer": "functional",
+   "kind": "link",
+   "label": "허브 — 앱 다운로드(/apps/) 링크",
+   "states": [
+    "guest"
+   ],
+   "path_contains": "aidodo.kr/apps/"
+  },
+  {
+   "id": "office_link",
+   "feature": "허브 기능",
+   "layer": "integration",
+   "kind": "link",
+   "label": "허브 — 도도 광장(/office/) 링크",
+   "states": [
+    "guest"
+   ],
+   "path_contains": "aidodo.kr/office"
+  },
+  {
+   "id": "knowledge_center",
+   "feature": "허브 기능",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "허브 — 지식센터(#knowledge) 섹션",
+   "states": [
+    "guest"
+   ],
+   "selector": "#knowledge",
+   "visible": true
+  },
+  {
+   "id": "knowledge_text",
+   "feature": "허브 기능",
+   "layer": "spec",
+   "kind": "text",
+   "label": "허브 — 지식센터 문구",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "지식센터"
+   ]
+  },
+  {
+   "id": "org_section",
+   "feature": "조직도",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "허브 — 조직도(#organization·#org-workers·13본부)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#organization",
+    "#org-workers",
+    "#org-d1",
+    "#org-d13"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "org_numbers",
+   "feature": "조직도",
+   "layer": "integration",
+   "kind": "text",
+   "label": "허브 — 조직 정본 수치(13개 본부·65석·전문 데스크)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "{divisions}개 본부",
+    "{seats}석",
+    "전문 데스크"
+   ]
+  },
+  {
+   "id": "stats_canonical",
+   "feature": "정본 수치",
+   "layer": "integration",
+   "kind": "text",
+   "label": "허브 — 통합 DB 정본 수치 표시",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "{total_short}",
+    "통합 DB"
+   ]
+  },
+  {
+   "id": "goal_search",
+   "feature": "목적 검색",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "허브 — 목적 검색 폼(#goalForm·#goalInput·#chips)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#goalForm",
+    "#goalInput"
+   ],
+   "visible": true
+  },
+  {
+   "id": "faq_section",
+   "feature": "FAQ",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "허브 — FAQ 12문항 섹션",
+   "states": [
+    "guest"
+   ],
+   "selector": "#hub-faq",
+   "visible": true
+  },
+  {
+   "id": "forbidden_legacy",
+   "feature": "금지 문구",
+   "layer": "spec",
+   "kind": "forbidden",
+   "label": "허브 — 구 표기(9대·10대 플랫폼, 1.1x억) 차단",
+   "states": [
+    "guest"
+   ],
+   "patterns": [
+    "9대\\s*플랫폼",
+    "10대\\s*플랫폼",
+    "1\\.1(?!\\d)\\s*억"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_ontology_audit",
+   "feature": "온톨로지 복기",
+   "layer": "integration",
+   "label": "POST /v1/ontology/audit — 정본 문장 감사(비저장)",
+   "method": "POST",
+   "path": "/v1/ontology/audit",
+   "auth": "guest",
+   "body": {
+    "text": "AIDODO 통합 DB는 116,018,319건입니다."
+   },
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "api_stats",
+   "feature": "정본 API",
+   "layer": "integration",
+   "label": "허브 — GET /v1/public/stats 정본",
+   "method": "GET",
+   "path": "/v1/public/stats",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok",
+    "unified_total",
+    "unified"
+   ]
+  },
+  {
+   "id": "api_facts",
+   "feature": "정본 API",
+   "layer": "integration",
+   "label": "허브 — GET /v1/ontology/facts 조직 정본",
+   "method": "GET",
+   "path": "/v1/ontology/facts",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok",
+    "organization"
+   ]
+  },
+  {
+   "id": "api_worklog_meta",
+   "feature": "도도 광장",
+   "layer": "integration",
+   "label": "허브 — 도도 광장 worklog/meta",
+   "method": "GET",
+   "path": "/v1/dodo/worklog/meta",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

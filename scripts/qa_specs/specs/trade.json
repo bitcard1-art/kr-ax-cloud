@@ -1,0 +1,526 @@
+{
+ "slug": "trade",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "trade.aidodo.kr",
+ "name": "Trade 글로벌 AI 무역장터",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/docs/trade-ai-market.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/docs/trade-ai-market.md"
+ ],
+ "role_matrix": {
+  "guest": "호가창·표준 공개, Go! → site=trade&next=?go=1 로그인 유도, my-showroom 401",
+  "worker": "세션 승계·손님",
+  "owner": "세션 승계·사장님, ?go=1 쇼룸·my-showroom 200"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "Trade 글로벌 AI 무역장터 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "Trade 글로벌 AI 무역장터 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "Trade 글로벌 AI 무역장터 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "Trade 글로벌 AI 무역장터 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Trade 글로벌 AI 무역장터 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Trade 글로벌 AI 무역장터 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "Trade 글로벌 AI 무역장터 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Trade 글로벌 AI 무역장터 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Trade 글로벌 AI 무역장터 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "Trade 글로벌 AI 무역장터 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Trade 글로벌 AI 무역장터 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Trade 글로벌 AI 무역장터 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL Trade 글로벌 AI 무역장터 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "widget_gap",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "selector",
+   "label": "Trade 글로벌 AI 무역장터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "selector": "#aidodoAccount",
+   "min_count": 1,
+   "visible": false,
+   "exist_only": true,
+   "level": "WARN"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "Trade 글로벌 AI 무역장터 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "headoard",
+   "feature": "호가창",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Trade — 거래소형 호가창·AI 협상 체결판",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "호가창",
+    "AI 협상",
+    "체결판"
+   ]
+  },
+  {
+   "id": "market_dom",
+   "feature": "호가창",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Trade — 호가창 DOM(#market·#supplyList·#demandList)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#market",
+    "#supplyList",
+    "#demandList"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "go_showroom",
+   "feature": "Go! 쇼룸",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Trade — 로그인 한 번으로 0원 AI 무역 쇼룸(Go!)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "Go!",
+    "쇼룸",
+    "0원"
+   ]
+  },
+  {
+   "id": "go_link_next",
+   "feature": "Go! 쇼룸",
+   "layer": "integration",
+   "kind": "link",
+   "label": "Trade — Go! 로그인 링크가 next=?go=1 유지",
+   "states": [
+    "guest"
+   ],
+   "path_contains": "go%3D1"
+  },
+  {
+   "id": "go_login_link",
+   "feature": "Go! 쇼룸",
+   "layer": "integration",
+   "kind": "link",
+   "label": "Trade — 통합회원 로그인 링크(site=trade&next=)",
+   "states": [
+    "guest"
+   ],
+   "href_regex": "cloud\\.aidodo\\.kr/account/\\?site=trade.*next="
+  },
+  {
+   "id": "fee_terms",
+   "feature": "수수료·비수탁",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Trade — 오픈테스트 무료·FOB 2~3% 예정·비수탁",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "FOB 2~3%",
+    "비수탁",
+    "오픈테스트"
+   ]
+  },
+  {
+   "id": "trust_layer",
+   "feature": "안전거래",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Trade — KYB·TRACE·NCNDA·Sponsored 분리",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "KYB",
+    "TRACE",
+    "NCNDA",
+    "Sponsored"
+   ]
+  },
+  {
+   "id": "ai_consult",
+   "feature": "AI 상담",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Trade — AI 상담 위젯(#aiFab·#aiPanel)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#aiFab",
+    "#aiPanel"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "search_form",
+   "feature": "장터 검색",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Trade — 장터 검색 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#heroSearch",
+    "#heroSearchBtn"
+   ]
+  },
+  {
+   "id": "pickle_entry",
+   "feature": "피클 연동",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Trade — 피클 연동 진입",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "피클"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "trade.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://trade.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "trade.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://trade.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_trade_health",
+   "feature": "API",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/health",
+   "method": "GET",
+   "path": "/v1/trade/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_market_health",
+   "feature": "API",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/market/health",
+   "method": "GET",
+   "path": "/v1/trade/market/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_standards",
+   "feature": "AI 표준",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/standards 5개국어",
+   "method": "GET",
+   "path": "/v1/trade/standards",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_listings",
+   "feature": "호가 API",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/listings",
+   "method": "GET",
+   "path": "/v1/trade/listings?limit=1",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_showroom_guard",
+   "feature": "권한 가드",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/my-showroom 비로그인 401",
+   "method": "GET",
+   "path": "/v1/trade/my-showroom",
+   "auth": "guest",
+   "expect_status": [
+    401
+   ],
+   "json_equals": {
+    "ok": false,
+    "authenticated": false
+   }
+  },
+  {
+   "id": "api_showroom_owner",
+   "feature": "권한 가드",
+   "layer": "integration",
+   "label": "Trade — GET /v1/trade/my-showroom 사장님 세션 200",
+   "method": "GET",
+   "path": "/v1/trade/my-showroom",
+   "auth": "owner",
+   "expect_status": [
+    200
+   ],
+   "json_equals": {
+    "ok": true,
+    "authenticated": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "rules": [
+  {
+   "id": "recur_geo_rail_toggle_390_clip",
+   "site": "geo",
+   "feature": "UI 표준 · 헤더 ☰",
+   "layer": "functional",
+   "kind": "no_clip",
+   "label": "[재발 방지] geo.aidodo.kr 390px — ☰ rail-toggle 좌우 잘림 0(로그인 위젯 포함)",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-21 05:02:57 +0700",
+   "note": "2026-12-21 검수미 v2.0 첫 실행에서 A등급으로 포착(worker 390 ☰ 왼쪽 -21px 잘림) → geo assets/geo.css @media(max-width:430px) 헤더 피클 버튼 숨김으로 치유, 재검증 PASS"
+  }
+ ],
+ "version": "2.0.0",
+ "updated_at": "2026-12-21 05:02:57 +0700"
+}

@@ -1,0 +1,435 @@
+{
+ "slug": "pay",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "pay.aidodo.kr",
+ "name": "AIDODO Pay",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md"
+ ],
+ "role_matrix": {
+  "guest": "비수탁 결제 구조 공개·시뮬레이터",
+  "worker": "위젯 손님·세션 승계",
+  "owner": "위젯 사장님·세션 승계"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "AIDODO Pay 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "AIDODO Pay 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AIDODO Pay 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AIDODO Pay 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO Pay 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO Pay 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AIDODO Pay 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO Pay 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO Pay 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AIDODO Pay 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO Pay 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO Pay 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AIDODO Pay 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "AIDODO Pay CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "fee_05",
+   "feature": "수수료·비수탁",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Pay — 0.5% 오케스트레이션 수수료·비수탁",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "0.5%",
+    "비수탁"
+   ]
+  },
+  {
+   "id": "kr_entity",
+   "feature": "한국 법인 단일",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Pay — 한국 법인 단일·Airwallex·센트비",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "한국 법인",
+    "Airwallex",
+    "센트비"
+   ]
+  },
+  {
+   "id": "x402_catalog",
+   "feature": "x402",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Pay — x402 카탈로그($0.10·$0.05)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "x402",
+    "$0.10",
+    "$0.05"
+   ]
+  },
+  {
+   "id": "guardrails",
+   "feature": "가드레일",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Pay — 가드레일(개인키 0·긴급정지·PQC 3중)",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "가드레일",
+    "개인키",
+    "긴급정지",
+    "PQC"
+   ]
+  },
+  {
+   "id": "payhub",
+   "feature": "PAY HUB",
+   "layer": "integration",
+   "kind": "selector",
+   "label": "Pay — #payhub 섹션",
+   "states": [
+    "guest"
+   ],
+   "selector": "#payhub",
+   "visible": true
+  },
+  {
+   "id": "payhub_text",
+   "feature": "PAY HUB",
+   "layer": "integration",
+   "kind": "text",
+   "label": "Pay — PAY HUB 13개 도메인 문구",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "PAY HUB",
+    "13개 도메인"
+   ]
+  },
+  {
+   "id": "tabs",
+   "feature": "시뮬레이터",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Pay — B2B 정산·x402 탭",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#tabB2B",
+    "#tabMicro"
+   ]
+  },
+  {
+   "id": "calculator",
+   "feature": "시뮬레이터",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "Pay — 수수료 시뮬레이터 입력·결과",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#simAmount",
+    "#simFee"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "invoices_text",
+   "feature": "정산·인보이스",
+   "layer": "spec",
+   "kind": "text",
+   "label": "Pay — 인보이스·세금계산서·정산 계좌",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "인보이스",
+    "세금계산서",
+    "정산 계좌"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "pay.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://pay.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "pay.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://pay.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_x402_catalog",
+   "feature": "x402 API",
+   "layer": "integration",
+   "label": "Pay — GET /v1/x402/catalog",
+   "method": "GET",
+   "path": "/v1/x402/catalog",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_x402_health",
+   "feature": "x402 API",
+   "layer": "integration",
+   "label": "Pay — GET /v1/x402/health",
+   "method": "GET",
+   "path": "/v1/x402/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

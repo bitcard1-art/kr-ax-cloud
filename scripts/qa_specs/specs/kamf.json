@@ -1,0 +1,496 @@
+{
+ "slug": "kamf",
+ "host": "kamf.aidodo.kr",
+ "name": "KAMF 소상공인",
+ "langs": 5,
+ "doc": "memory/topics/aidodo-platforms/docs/kamf-store-directory.md",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/docs/kamf-store-directory.md"
+ ],
+ "role_matrix": {
+  "guest": "3분류 검색·지도만, ?mode=owner → 통합로그인 유도, 사장님 화면 비노출",
+  "worker": "일반회원 — 사장님 화면·CRM·QR 비노출",
+  "owner": "?mode=owner 사장님 모드(계산대 QR·자동 CRM 토글)·/my/ 사장님 MY"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "KAMF 소상공인 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "KAMF 소상공인 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "KAMF 소상공인 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "KAMF 소상공인 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "KAMF 소상공인 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "KAMF 소상공인 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "KAMF 소상공인 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "KAMF 소상공인 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "KAMF 소상공인 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "KAMF 소상공인 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL KAMF 소상공인 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL KAMF 소상공인 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL KAMF 소상공인 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "KAMF 소상공인 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "search_3tabs",
+   "feature": "3분류 통합검색",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "KAMF — 소상공인·중소기업·공공기관 3분류 탭",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#secTab-local",
+    "#secTab-enterprise",
+    "#secTab-public"
+   ]
+  },
+  {
+   "id": "search_3tabs_text",
+   "feature": "3분류 통합검색",
+   "layer": "spec",
+   "kind": "text",
+   "label": "KAMF — 3분류 탭 라벨",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "동네 매장",
+    "기업",
+    "지자체·공공"
+   ]
+  },
+  {
+   "id": "search_bar",
+   "feature": "3분류 통합검색",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "KAMF — 검색 입력·지역/업종 필터",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#dirSearch",
+    "#ikSido",
+    "#ikCat"
+   ]
+  },
+  {
+   "id": "map_panel",
+   "feature": "지도·매장 디렉토리",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "KAMF — 지도 패널·매장 카드",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#dfMapWrap",
+    "#dirGrid"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "infinite_scroll",
+   "feature": "지도·매장 디렉토리",
+   "layer": "spec",
+   "kind": "selector_absent",
+   "label": "KAMF — 더보기 버튼 제거(순수 무한 스크롤·센티널만)",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "button#ikMore",
+    "#ikMore button",
+    "#ikMore a",
+    "button#ikGpMore",
+    "#ikGpMore button"
+   ]
+  },
+  {
+   "id": "db_counts",
+   "feature": "정본 DB 수치",
+   "layer": "integration",
+   "kind": "text",
+   "label": "KAMF — 국내 중소기업·공공기관 정본 수치",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "국내 중소기업",
+    "{kr_companies}",
+    "공공기관",
+    "{public_institutions}"
+   ]
+  },
+  {
+   "id": "plan_text",
+   "feature": "요금·무료",
+   "layer": "spec",
+   "kind": "text",
+   "label": "KAMF — 첫 3개월 무료·월 29,000원 표기",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "첫 3개월 무료",
+    "29,000"
+   ]
+  },
+  {
+   "id": "flywheel_dom",
+   "feature": "5단계 플라이휠",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "KAMF — QR·CRM·쿠폰(플라이휠) UI 존재",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#qrModal",
+    "#view-crm",
+    "#qrBody",
+    "#crmBody"
+   ],
+   "exist_only": true,
+   "visible": false
+  },
+  {
+   "id": "flywheel_coupon",
+   "feature": "5단계 플라이휠",
+   "layer": "spec",
+   "kind": "text",
+   "label": "KAMF — 쿠폰 지갑 문구",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "쿠폰"
+   ]
+  },
+  {
+   "id": "owner_login_entry",
+   "feature": "사장님 로그인",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "KAMF — 사장님 로그인 버튼",
+   "states": [
+    "guest"
+   ],
+   "selector": "#ownerLoginBtn",
+   "visible": true
+  },
+  {
+   "id": "owner_view_hidden_guest",
+   "feature": "역할 분리",
+   "layer": "spec",
+   "kind": "selector_absent",
+   "label": "KAMF 비로그인 — 사장님 화면 비노출",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#view-owner",
+    "#ownerApp"
+   ]
+  },
+  {
+   "id": "owner_view_hidden_worker",
+   "feature": "역할 분리",
+   "layer": "spec",
+   "kind": "selector_absent",
+   "label": "KAMF 직원 — 사장님 화면 비노출",
+   "states": [
+    "worker"
+   ],
+   "selectors": [
+    "#view-owner",
+    "#ownerApp"
+   ]
+  },
+  {
+   "id": "pickle_entry",
+   "feature": "피클 연동",
+   "layer": "spec",
+   "kind": "text",
+   "label": "KAMF — 피클 연동 진입",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "피클"
+   ]
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "kamf.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://kamf.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "kamf.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://kamf.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_places_search",
+   "feature": "검색 API",
+   "layer": "integration",
+   "label": "KAMF — GET /v1/kamf/places-search 라이브",
+   "method": "GET",
+   "path": "/v1/kamf/places-search?q=%ED%95%9C%EC%8B%9D&limit=1",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  },
+  {
+   "id": "api_kamf_health",
+   "feature": "검색 API",
+   "layer": "integration",
+   "label": "KAMF — GET /v1/kamf/health",
+   "method": "GET",
+   "path": "/v1/kamf/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

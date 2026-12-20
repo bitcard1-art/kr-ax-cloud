@@ -1,0 +1,422 @@
+{
+ "slug": "b2b",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "b2b.aidodo.kr",
+ "name": "B2B 글로벌 소싱",
+ "langs": 2,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md"
+ ],
+ "role_matrix": {
+  "guest": "7개 업종·워크플로·안전거래 공개, 문의 폼",
+  "worker": "위젯 손님·세션 승계",
+  "owner": "위젯 사장님·세션 승계, b2b /my/ 링크"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "B2B 글로벌 소싱 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "B2B 글로벌 소싱 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "B2B 글로벌 소싱 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "B2B 글로벌 소싱 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "B2B 글로벌 소싱 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "B2B 글로벌 소싱 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "B2B 글로벌 소싱 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "B2B 글로벌 소싱 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "B2B 글로벌 소싱 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "B2B 글로벌 소싱 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL B2B 글로벌 소싱 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL B2B 글로벌 소싱 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL B2B 글로벌 소싱 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "B2B 글로벌 소싱 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "two_tabs",
+   "feature": "수입·수출 워크플로",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "B2B — 수입업체/수출업체 워크플로 탭",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#wfTabBuyer",
+    "#wfTabSeller"
+   ]
+  },
+  {
+   "id": "workflow_steps",
+   "feature": "수입·수출 워크플로",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "B2B — 5단계 워크플로 스텝",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#wf-buyer-step-1",
+    "#wf-buyer-step-5",
+    "#wf-seller-step-1"
+   ],
+   "exist_only": true,
+   "visible": false,
+   "min_count": 1
+  },
+  {
+   "id": "seven_industries",
+   "feature": "7개 업종",
+   "layer": "spec",
+   "kind": "text",
+   "label": "B2B — 7개 전용 업종",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "7개 업종"
+   ]
+  },
+  {
+   "id": "safety",
+   "feature": "안전거래",
+   "layer": "spec",
+   "kind": "text",
+   "label": "B2B — 안전거래·비수탁·NCNDA",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "안전거래",
+    "비수탁",
+    "NCNDA"
+   ]
+  },
+  {
+   "id": "fee_5to7",
+   "feature": "수수료",
+   "layer": "spec",
+   "kind": "text",
+   "label": "B2B — 성사 시 FOB 5~7%",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "FOB 5~7%"
+   ]
+  },
+  {
+   "id": "pre_negotiation",
+   "feature": "사전 조율",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "B2B — AI 사전 조율 UI",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#pre-negotiation",
+    "#pnLab"
+   ],
+   "exist_only": true,
+   "visible": false,
+   "min_count": 1
+  },
+  {
+   "id": "inquiry_form",
+   "feature": "RFQ·문의",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "B2B — RFQ·문의 폼",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#rfqForm",
+    "#submitBtn"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "my_link",
+   "feature": "통합 MY",
+   "layer": "integration",
+   "kind": "link",
+   "label": "B2B — 공급+바이어 통합 MY 로그인 링크",
+   "states": [
+    "guest"
+   ],
+   "href_regex": "cloud\\.aidodo\\.kr/account/\\?site=b2b.*next=.*b2b\\.aidodo\\.kr(%2F|/)my"
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "b2b.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://b2b.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "b2b.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://b2b.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_presets",
+   "feature": "API",
+   "layer": "integration",
+   "label": "B2B — GET /v1/b2b/pre-negotiation/presets 7개 업종",
+   "method": "GET",
+   "path": "/v1/b2b/pre-negotiation/presets",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_equals": {
+    "ok": true,
+    "count": 7
+   }
+  },
+  {
+   "id": "api_suites_health",
+   "feature": "API",
+   "layer": "integration",
+   "label": "B2B — 세일즈·EDC 스위트 헬스",
+   "method": "GET",
+   "path": "/v1/sales-suite/health",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "json_has": [
+    "ok"
+   ]
+  }
+ ]
+}

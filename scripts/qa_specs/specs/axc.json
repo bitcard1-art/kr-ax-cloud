@@ -1,0 +1,373 @@
+{
+ "slug": "axc",
+ "version": "2.0.0",
+ "updated": "2026-12-21",
+ "host": "axc.aidodo.kr",
+ "name": "AXC AX 경영진단",
+ "langs": 2,
+ "doc": "memory/topics/aidodo-platforms/TOPIC.md",
+ "source_docs": [
+  "memory/topics/aidodo-platforms/TOPIC.md"
+ ],
+ "role_matrix": {
+  "guest": "무료 자가진단·$149 진단서·패키지 공개",
+  "worker": "위젯 손님·세션 승계",
+  "owner": "위젯 사장님·세션 승계"
+ },
+ "rules": [
+  {
+   "id": "drawer",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "drawer",
+   "label": "AXC AX 경영진단 전 화면 ☰ 접힘형 서랍 토글",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "lang_single",
+   "feature": "UI 표준",
+   "layer": "spec",
+   "kind": "lang_select",
+   "label": "AXC AX 경영진단 단일 언어 드롭다운(중복 없음)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "min_options": 2,
+   "max_count": 1,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_buttons",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AXC AX 경영진단 가시 버튼·탭 전수 작동 스윕",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 0,
+   "level": "FAIL"
+  },
+  {
+   "id": "sweep_errors",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "label": "AXC AX 경영진단 클릭 시 JS 예외·5xx 0",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "max_dead": 99,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_guest_entry",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AXC AX 경영진단 비로그인 통합회원 로그인 진입(next= 원래 페이지 복귀)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_owner_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AXC AX 경영진단 사장님 로그인 시 .aidodo.kr 세션 승계·위젯 상태(사장님)",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "사장님",
+   "email": "qa-kamf-owner-1219@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "sso_worker_session",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "widget_state",
+   "label": "AXC AX 경영진단 직원 로그인 시 .aidodo.kr 세션 승계·위젯 상태(손님)",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "badge": "손님",
+   "email": "qa-kamf-worker-1220@aidodo.kr",
+   "allow_no_widget": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_guest",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AXC AX 경영진단 비로그인 세션 probe 미인증",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": false,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_owner",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AXC AX 경영진단 사장님 세션 probe 인증 일치",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "session_worker",
+   "feature": "통합 로그인",
+   "layer": "integration",
+   "kind": "session",
+   "label": "AXC AX 경영진단 직원 세션 probe 인증 일치",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "authenticated": true,
+   "match_email": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_guest",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AXC AX 경영진단 비로그인 — 관리자 전용 메뉴 0",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_guest",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_worker",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AXC AX 경영진단 직원 — 관리자 전용 메뉴 0",
+   "states": [
+    "worker"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_worker",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "admin_menu_hidden_owner",
+   "feature": "보안·관리자 격리",
+   "layer": "integration",
+   "kind": "flag",
+   "label": "CRITICAL AXC AX 경영진단 사장님 — 관리자 전용 메뉴 0",
+   "states": [
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "flag": "admin_menu_clean_owner",
+   "expect": true,
+   "level": "FAIL"
+  },
+  {
+   "id": "cs_widget",
+   "feature": "CS 상담 AI 위젯",
+   "layer": "integration",
+   "kind": "cs_widget",
+   "label": "AXC AX 경영진단 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "hero",
+   "feature": "정체성",
+   "layer": "spec",
+   "kind": "text",
+   "label": "AXC — 작가 리노의 AX 경영진단·24시간 AI 명함",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "AX 경영진단",
+    "작가 리노",
+    "24시간 AI 명함"
+   ]
+  },
+  {
+   "id": "report_149",
+   "feature": "진단 상품",
+   "layer": "spec",
+   "kind": "text",
+   "label": "AXC — 4쪽 진단서 $149·Gumroad",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "$149",
+    "4쪽",
+    "Gumroad"
+   ]
+  },
+  {
+   "id": "packages",
+   "feature": "패키지",
+   "layer": "spec",
+   "kind": "text",
+   "label": "AXC — 40만·80만·150만 원 패키지·특강",
+   "states": [
+    "guest"
+   ],
+   "tokens": [
+    "40만",
+    "80만",
+    "150만",
+    "특강"
+   ]
+  },
+  {
+   "id": "self_check",
+   "feature": "무료 자가진단",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "AXC — 무료 자가진단 체크리스트",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#check",
+    "#checklist"
+   ],
+   "min_count": 1
+  },
+  {
+   "id": "documents",
+   "feature": "진단서",
+   "layer": "spec",
+   "kind": "selector",
+   "label": "AXC — 진단서·자료 섹션(#documents)",
+   "states": [
+    "guest"
+   ],
+   "selector": "#documents",
+   "visible": false,
+   "exist_only": true
+  }
+ ],
+ "api_rules": [
+  {
+   "id": "asset_robots",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "axc.aidodo.kr robots.txt 200",
+   "method": "GET",
+   "path": "https://axc.aidodo.kr/robots.txt",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "FAIL"
+  },
+  {
+   "id": "asset_sitemap",
+   "feature": "발견성 자산",
+   "layer": "integration",
+   "label": "axc.aidodo.kr sitemap.xml 200",
+   "method": "GET",
+   "path": "https://axc.aidodo.kr/sitemap.xml",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ],
+   "level": "WARN"
+  },
+  {
+   "id": "api_axc_main",
+   "feature": "페이지",
+   "layer": "integration",
+   "label": "AXC — axc.aidodo.kr 200",
+   "method": "GET",
+   "path": "https://axc.aidodo.kr/",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ]
+  },
+  {
+   "id": "api_axc_en",
+   "feature": "다국어 페이지",
+   "layer": "integration",
+   "label": "AXC — /en/ 200",
+   "method": "GET",
+   "path": "https://axc.aidodo.kr/en/",
+   "auth": "guest",
+   "expect_status": [
+    200
+   ]
+  }
+ ]
+}
