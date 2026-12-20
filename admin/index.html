@@ -1186,6 +1186,57 @@
   .ot-pipe .stage[data-stage="youngsil"] .big{color:#5b2ea8}
   .ot-pipe .stage[data-stage="bonaemi"] .big{color:#a2440f}
   .ot-pipe .stage:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:1;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:1px solid #dbe4f1;color:#5b6b86}
+  /* 🧭 AIDODO 영업 5축 — 개요 요약 · 실행 화면 5축 패널 */
+  .ovfive{margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px 12px;box-shadow:var(--shadow-sm)}
+  .ovfive-line{font-size:12.3px;font-weight:700;color:#33415c;line-height:1.55;margin:0 0 9px;word-break:keep-all}
+  .ovfive-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .ovfive-c{border:1px solid #e6e9f0;border-radius:11px;background:#fbfcfe;padding:9px 10px;min-width:0;display:flex;flex-direction:column;gap:2px;border-top:3px solid #2f6fed}
+  .ovfive-c:nth-child(2){border-top-color:#0f8a5f}
+  .ovfive-c:nth-child(3){border-top-color:#b4530a}
+  .ovfive-c:nth-child(4){border-top-color:#0f6bb0}
+  .ovfive-c:nth-child(5){border-top-color:#5b3fb0}
+  .ovfive-c span{font-size:10.8px;font-weight:800;color:#7a88a0;letter-spacing:.01em}
+  .ovfive-c b{font-size:18px;font-weight:800;color:#14203a;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ovfive-c small{font-size:10.6px;color:#5f6f88;line-height:1.4;overflow-wrap:anywhere}
+  .ovfive-foot{margin-top:9px;display:flex;gap:7px;flex-wrap:wrap}
+  .ax5-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .ax5-card{border:1px solid #e6e9f0;border-radius:12px;background:#fbfcfe;padding:11px 12px;min-width:0;display:flex;flex-direction:column;gap:4px;border-top:3px solid #2f6fed}
+  .ax5-card.a2{border-top-color:#0f8a5f}
+  .ax5-card.a3{border-top-color:#b4530a}
+  .ax5-card.a4{border-top-color:#0f6bb0}
+  .ax5-card.a5{border-top-color:#5b3fb0}
+  .ax5-card .k{font-size:10.8px;font-weight:800;color:#7a88a0;letter-spacing:.02em}
+  .ax5-card .t{font-size:13px;font-weight:800;color:#1d2b45;line-height:1.3;letter-spacing:-.01em}
+  .ax5-card .d{font-size:11.2px;color:#5b6b86;line-height:1.5;overflow-wrap:anywhere;word-break:keep-all}
+  .ax5-card .v{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#17408f;line-height:1.45;overflow-wrap:anywhere}
+  .ax5-inbound{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ax5-in{border:1px solid #e6e9f0;border-radius:11px;background:#fff;padding:10px 11px;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .ax5-in .k{font-size:11px;font-weight:800;color:#7a88a0}
+  .ax5-in .v{font-size:19px;font-weight:800;color:#14203a;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+  .ax5-in .s{font-size:11px;color:#5b6b86;line-height:1.4;overflow-wrap:anywhere}
+  .ax5-in .go{align-self:flex-start;margin-top:3px}
+  @media (max-width:1180px){ .ovfive-grid,.ax5-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:900px){ .ax5-inbound{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:640px){
+    .ovfive-grid,.ax5-grid,.ax5-inbound{grid-template-columns:1fr}
+  }
+  /* 💳 Pay 관제 · 🌐 Job 관제 */
+  .pg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pg-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pg-box{border:1px solid #e6e9f0;border-radius:11px;background:#fbfcfe;padding:10px 12px;min-width:0}
+  .pg-box b{display:block;font-size:12px;color:#1d2b45;margin-bottom:3px}
+  .pg-box span{display:block;font-size:11.2px;color:#5b6b86;line-height:1.5;overflow-wrap:anywhere}
+  .pg-steps{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#33415c;font-weight:700}
+  .pg-steps .i{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .jb-review{border:1px solid #e6e9f0;border-radius:12px;background:#fbfcfe;padding:11px 12px;margin-bottom:9px;min-width:0}
+  .jb-review .top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+  .jb-review .top b{font-size:13px;color:#1d2b45;overflow-wrap:anywhere}
+  .jb-review .top .sp{margin-left:auto}
+  .jb-review p{margin:3px 0;font-size:12.3px;color:#33415c;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+  .jb-review .ft{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  .jb-review.blocked{opacity:.72;background:#f8f9fb}
+  @media (max-width:900px){ .pg-grid{grid-template-columns:1fr} }
+  @media (max-width:640px){ .pg-kv{grid-template-columns:1fr} }
   /* 💬 보내미 SNS 대기 큐 카드 */
   .ot-snscards{display:grid;gap:10px}
   .ot-snscard{border:1px solid #e6e9f0;border-radius:12px;background:#fbfcfe;padding:11px 12px;min-width:0;display:grid;gap:8px}
@@ -1598,8 +1649,7 @@
       <div class="side-grp">
         <p class="side-h">DB · 자동 실행 <i>Data &amp; Automation</i></p>
         <button class="nav-btn" data-view="db" type="button"><span>📊 통합 DB 활용</span><span class="count zero" id="navDb">0</span></button>
-        <button class="nav-btn" data-view="mining" type="button"><span>⛏️ 24시 데이터 발굴 에이전트</span><span class="count zero" id="navMining">0</span></button>
-        <button class="nav-btn" data-view="outreach" type="button"><span>🎯 영실이(영업 실행)</span><span class="count zero" id="navOutreach">0</span></button>
+        <button class="nav-btn" data-view="outreach" type="button"><span>🧭 AIDODO 영업 5축 · 실행</span><span class="count zero" id="navOutreach">0</span></button>
       </div>
       <div class="side-grp">
         <p class="side-h">회원 · 정산 · 마켓 <i>Members &amp; Market</i></p>
@@ -1607,6 +1657,8 @@
         <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
         <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
         <button class="nav-btn" data-view="trade" type="button"><span>🌐 Trade 무역장터</span><span class="count zero" id="navTrade">0</span></button>
+        <button class="nav-btn" data-view="pay" type="button"><span>💳 Pay 결제·송금 관제</span><span class="count zero" id="navPay">0</span></button>
+        <button class="nav-btn" data-view="job" type="button"><span>🌐 Job 고용·리뷰 관제</span><span class="count zero" id="navJob">0</span></button>
       </div>
       <div class="side-grp">
         <p class="side-h">감사 · 생태계 <i>Audit &amp; Ecosystem</i></p>
@@ -1746,6 +1798,25 @@
           </div>
         </div>
 
+        <!-- 🧭 AIDODO 영업 5축 — 한눈에 보는 요약 1줄 + 핵심 수치 -->
+        <div class="ovfive" id="ovFive" aria-label="AIDODO 영업 5축 요약">
+          <div class="ovf-head">
+            <h3>🧭 AIDODO 영업 5축</h3>
+            <span class="tiny muted" id="ovFiveMeta">요약 1줄 · 핵심 수치</span>
+          </div>
+          <p class="ovfive-line" id="ovFiveLine">1축 입구 통합 → 2축 3가지 수익 모델 → 3축 PPR 승인선(A0~A5) → 4축 수주 → Pay 원장·자동 온보딩 → 5축 무인 운영·RSI 환류</p>
+          <div class="ovfive-grid">
+            <div class="ovfive-c"><span>1축 · 입구 통합</span><b id="ov5In">—</b><small id="ov5InSub">아웃바운드+인바운드 · 적격 판별</small></div>
+            <div class="ovfive-c"><span>2축 · 수익 모델</span><b id="ov5Model">—</b><small id="ov5ModelSub">즉시형 · 성과·중개형 · 도입·구축형</small></div>
+            <div class="ovfive-c"><span>3축 · PPR 승인선</span><b id="ov5Ppr">—</b><small id="ov5PprSub">A0~A3 자동 · A4~A5 의장 결재</small></div>
+            <div class="ovfive-c"><span>4축 · Pay · 온보딩</span><b id="ov5Pay">—</b><small id="ov5PaySub">Pay 원장 기록 · cloud/kamf/cs 활성화</small></div>
+            <div class="ovfive-c"><span>5축 · 무인 · RSI</span><b id="ov5Rsi">—</b><small id="ov5RsiSub">셈이·비추미·검수미 → 실수 노트 → 가르미 환류</small></div>
+          </div>
+          <div class="ovfive-foot">
+            <button class="btn btn-ghost btn-sm" data-view="outreach" type="button">🧭 AIDODO 영업 5축 · 실행 열기 →</button>
+          </div>
+        </div>
+
         <!-- 🗺️ AIDODO 전체 상황판 — 4대 축 요약 (통합 DB 자산 · 발굴·보강·발송 · CS 안내 데스크 · 영업·PPR·도도 오피스) -->
         <div class="ovb" id="ovBoard" aria-label="AIDODO 전체 상황판">
           <div class="ovb-head">
@@ -1788,8 +1859,8 @@
                 <div class="ovb-m"><div class="k" data-ov="a2Match">이어미 · 셈이</div><div class="v" id="ovbMatch">—</div><div class="s" id="ovbMatchSub">—</div></div>
               </div>
               <div class="ovb-card-foot">
-                <button class="btn btn-ghost btn-sm" data-view="mining" type="button" data-ov="a2BtnMining">데이터 발굴 보기</button>
-                <button class="btn btn-ghost btn-sm" data-view="outreach" type="button" data-ov="a2BtnOutreach">영실이·보내미</button>
+                <button class="btn btn-ghost btn-sm" data-view="mining" type="button" data-ov="a2BtnMining">⛏️ 데이터 발굴 상세</button>
+                <button class="btn btn-ghost btn-sm" data-view="outreach" type="button" data-ov="a2BtnOutreach">🧭 AIDODO 영업 5축 · 실행</button>
                 <button class="btn btn-ghost btn-sm" data-view="agentmap" type="button" data-ov="a2BtnWorkers">🛰️ 워커 보드 보기</button>
               </div>
             </section>
@@ -1916,7 +1987,7 @@
             <div class="am-layer" data-l="3">
               <div class="am-layer-head">
                 <span class="ic">⚙️</span><b>③ 24시 자율 발굴 · 영업 실행</b><span class="n" id="amL3n">—</span>
-                <span class="s">워커 풀이 도는 발굴 파이프라인과 케이알시스 5축 영업 실행 — 발굴 DB → 견적 → 승인선.</span>
+                <span class="s">워커 풀이 도는 발굴 파이프라인과 AIDODO 영업 5축 실행 — 입구 통합 → 수익 모델 → PPR 승인선 → Pay·온보딩 → RSI 환류.</span>
               </div>
               <div class="am-bigs" id="amL3"><div class="am-loading">불러오는 중…</div></div>
             </div>
@@ -2262,6 +2333,115 @@
         <div class="panel">
           <div class="panel-head"><h3>KYB 입점 신청 · 초대 대기열</h3><div class="spacer"></div><span class="tiny muted" id="tradePartnerNote">—</span></div>
           <div class="panel-body tight" id="tradePartners"><div class="empty"><span>불러오는 중…</span></div></div>
+        </div>
+      </section>
+
+      <!-- 5-3. 💳 Pay 결제·송금 관제 -->
+      <section id="view-pay" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>💳 Pay 결제·송금 관제<span class="wk-tag">비수탁 · 13개 도메인 지출 버킷</span></h2>
+            <p>pay.aidodo.kr 결제 오케스트레이션의 <b>13개 도메인(12+1 플랫폼) 지출 버킷 한도·긴급정지(Emergency Freeze)</b>, <b>캄프 외국인 근로자 송금·복지 사전신청</b>, <b>PRO 초당 0.1원 테스트 포인트 원장</b>, <b>법인 설립 후 실결제 전환 준비 상태</b>를 실응답으로 봅니다. 비수탁·개인키 0 원칙이며 실제 자금 이동은 아직 없습니다(참조 구현·시범).</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">pay.aidodo.kr ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://pay.aidodo.kr/#guardrails" target="_blank" rel="noopener">가드레일 콘솔 ↗</a>
+            <button class="btn btn-ghost btn-sm" id="payRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats six">
+          <div class="stat blue"><div class="k">13개 도메인 지출 버킷</div><div class="v" id="payPlatforms">—</div><div class="s" id="payPlatformsSub">정상 — · 정지 —</div></div>
+          <div class="stat"><div class="k">긴급정지 (Emergency Freeze)</div><div class="v" id="payFreeze">—</div><div class="s" id="payFreezeSub">기본 해제 · 시뮬레이터</div></div>
+          <div class="stat green"><div class="k">캄프 송금·복지 사전신청</div><div class="v" id="payWelfareCount">—</div><div class="s">외국인 근로자 급여·본국 송금</div></div>
+          <div class="stat"><div class="k">PRO 초당 0.1원</div><div class="v" id="payProRate">—</div><div class="s" id="payProRateSub">테스트 포인트 전용</div></div>
+          <div class="stat hot"><div class="k">TRACE × PAY 원장</div><div class="v" id="payLedger">—</div><div class="s" id="payLedgerSub">—</div></div>
+          <div class="stat"><div class="k">실결제 전환</div><div class="v" id="payReady">—</div><div class="s" id="payReadySub">—</div></div>
+        </div>
+
+        <div class="panel" id="payGuardPanel">
+          <div class="panel-head"><h3>🧱 13개 도메인 / 12+1 플랫폼 지출 버킷 — 한도 · 긴급정지</h3><div class="spacer"></div><span class="tiny muted" id="payGuardMeta">—</span></div>
+          <div class="panel-body tight">
+            <p class="mg-note" id="payGuardNote">불러오는 중…</p>
+            <div class="tbl-wrap" id="payGuardTable"><div class="empty"><b>불러오는 중…</b><span>GET /v1/platform/pay/overview</span></div></div>
+          </div>
+        </div>
+
+        <div class="pg-grid" id="payInfoGrid">
+          <div class="panel" id="payEmergencyPanel">
+            <div class="panel-head"><h3>🛑 긴급정지 · 수금 금고(Treasury) · 해외송금 레일</h3><div class="spacer"></div><span class="tiny muted" id="payEmergencyMeta">—</span></div>
+            <div class="panel-body" id="payEmergencyBody"><div class="empty"><span>불러오는 중…</span></div></div>
+          </div>
+          <div class="panel" id="payX402Panel">
+            <div class="panel-head"><h3>⚡ x402 · 법인 설립 후 실결제 전환 준비</h3><div class="spacer"></div><span class="tiny muted" id="payX402Meta">—</span></div>
+            <div class="panel-body" id="payX402Body"><div class="empty"><span>불러오는 중…</span></div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel" id="payWelfarePanel">
+            <div class="panel-head"><h3>🏭 캄프 외국인 근로자 송금·복지 사전신청</h3><div class="spacer"></div><span class="tiny muted" id="payWelfareMeta">—</span></div>
+            <div class="panel-body tight" id="payWelfareBody"><div class="empty"><span>불러오는 중…</span></div></div>
+          </div>
+          <div class="panel" id="payProPanel">
+            <div class="panel-head"><h3>⏱️ PRO 초당 0.1원 · 테스트 포인트 원장</h3><div class="spacer"></div><span class="tiny muted" id="payProMeta">—</span></div>
+            <div class="panel-body" id="payProBody"><div class="empty"><span>불러오는 중…</span></div></div>
+          </div>
+        </div>
+
+        <div class="panel" id="payLedgerPanel">
+          <div class="panel-head"><h3>🧾 TRACE × PAY 원장 · PG 준비 상태</h3><div class="spacer"></div><span class="tiny muted" id="payLedgerMeta">—</span></div>
+          <div class="panel-body" id="payLedgerBody"><div class="empty"><span>불러오는 중…</span></div></div>
+        </div>
+      </section>
+
+      <!-- 5-4. 🌐 Job 고용·리뷰 관제 -->
+      <section id="view-job" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>🌐 Job 고용·리뷰 관제<span class="wk-tag">1단계 오픈 · 2단계 잠금</span></h2>
+            <p>job.aidodo.kr 글로벌 고용·체류 사례 허브의 <b>회원 리뷰 목록·신고·차단</b>, <b>1단계 오픈 · 2단계(<code>JOB_STAGE2_ENABLED</code>) 잠금 상태</b>, <b>모의 사전면접·사례 DB(27건)</b> 현황을 봅니다. AIDODO는 법률 자문·유료 직업알선·비자 대행을 하지 않습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://job.aidodo.kr/" target="_blank" rel="noopener">job.aidodo.kr ↗</a>
+            <button class="btn btn-ghost btn-sm" id="jobRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats six">
+          <div class="stat blue"><div class="k">사례 DB</div><div class="v" id="jobCases">—</div><div class="s" id="jobCasesSub">국가·비자별 노동·체류·출입국</div></div>
+          <div class="stat"><div class="k">모의 사전면접</div><div class="v" id="jobInterview">—</div><div class="s" id="jobInterviewSub">트랙 · 질문</div></div>
+          <div class="stat green"><div class="k">1단계 오픈</div><div class="v" id="jobStage1">—</div><div class="s">사례·공식 창구·리뷰·조회</div></div>
+          <div class="stat hot"><div class="k">2단계 (JOB_STAGE2_ENABLED)</div><div class="v" id="jobStage2">—</div><div class="s" id="jobStage2Sub">—</div></div>
+          <div class="stat"><div class="k">회원 리뷰</div><div class="v" id="jobReviews">—</div><div class="s" id="jobReviewsSub">—</div></div>
+          <div class="stat"><div class="k">신고 · 차단</div><div class="v" id="jobReports">—</div><div class="s" id="jobReportsSub">—</div></div>
+        </div>
+
+        <div class="panel" id="jobStagePanel">
+          <div class="panel-head"><h3>🔒 1단계 오픈 · 2단계(JOB_STAGE2_ENABLED) 잠금 상태</h3><div class="spacer"></div><span class="tiny muted" id="jobStageMeta">—</span></div>
+          <div class="panel-body" id="jobStageBody"><div class="empty"><span>불러오는 중…</span></div></div>
+        </div>
+
+        <div class="panel" id="jobReviewPanel">
+          <div class="panel-head">
+            <h3>💬 회원 리뷰 목록 · 신고·차단 관리</h3>
+            <div class="spacer"></div>
+            <input class="input" id="jobReviewQ" type="search" placeholder="제목·내용·비자 검색" style="max-width:180px" aria-label="리뷰 검색">
+            <select class="input select-sm" id="jobReviewSort" aria-label="정렬">
+              <option value="recent">최신순</option>
+              <option value="reports">신고 많은 순</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="jobReviewSearch" type="button">검색</button>
+            <span class="tiny muted" id="jobReviewMeta">—</span>
+          </div>
+          <div class="panel-body" id="jobReviewList"><div class="empty"><b>불러오는 중…</b><span>GET /v1/job/admin/reviews</span></div></div>
+        </div>
+
+        <div class="panel" id="jobMetaPanel">
+          <div class="panel-head"><h3>🧭 모의 사전면접 · 사례 DB(27건) 현황</h3><div class="spacer"></div><span class="tiny muted" id="jobMetaMeta">—</span></div>
+          <div class="panel-body" id="jobMetaBody"><div class="empty"><span>불러오는 중…</span></div></div>
         </div>
       </section>
 
@@ -2749,6 +2929,7 @@
           </div>
           <div class="spacer"></div>
           <div class="actions">
+            <button class="btn btn-ghost btn-sm" data-view="outreach" type="button">🧭 AIDODO 영업 5축 · 실행 →</button>
             <span class="mg-badge" id="mgBadge"><span class="dot"></span><span id="mgBadgeText">확인 중…</span></span>
             <button class="btn btn-ghost btn-sm" id="mgRefresh" type="button">새로고침</button>
             <button class="btn btn-dark btn-sm" id="mgToggle" type="button">일시중지</button>
@@ -2916,8 +3097,8 @@
       <section id="view-outreach" class="hidden">
         <div class="page-head">
           <div>
-            <h2>🎯 영실이(영업 실행)<span class="wk-tag">보내미 · BONAEMI 1~5</span></h2>
-            <p><b>캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행·초안) → 보내미(발송·반송·수신거부)</b> 4단 파이프라인. 통합 DB(<b>국내 기업 · 해외 중소기업</b>) · 24시 발굴 리드 · <b>캐리 보강 리드(이메일·SNS)</b>에서 초안을 만듭니다 — 이메일은 4단계 안내문, SNS 는 <b>플랫폼별 짧은 DM 초안</b>(별도 대기 큐, 자동 게시 없음). 기본은 <b>승인 후 발송</b>이며 같은 주소·같은 SNS 링크로는 두 번 보내지 않습니다.</p>
+            <h2>🧭 AIDODO 영업 5축 · 실행<span class="wk-tag">아웃바운드 4단 · 인바운드 · 승인·발송</span></h2>
+            <p><b>1축 입구 통합</b>(아웃바운드 캐미→캐리→영실이→보내미 + 인바운드 고도리·도리·판크·도도 MCP) → <b>2축 3가지 수익 모델 자동 분류</b>(즉시형 · 성과·중개형 · 도입·구축형) → <b>3축 PPR 승인선(A0~A5)</b>(A0~A3 자동 · A4~A5 만 도도 광장 → 의장 결재함) → <b>4축 수주 → Pay 원장 &amp; 자동 온보딩</b>(cloud·kamf·cs 활성화) → <b>5축 무인 운영 &amp; RSI 환류</b>(셈이·비추미·검수미 실측 → 실수 노트 → 가르미 교육 환류). 아래에서 아웃바운드 4단 파이프라인과 대기 초안 승인·발송을 한 화면에 처리합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -2927,10 +3108,71 @@
           </div>
         </div>
 
+        <!-- 🧭 AIDODO 영업 5축 — 입구 통합 → 3가지 수익 모델 → PPR 승인선 → Pay 원장·온보딩 → 무인 운영·RSI -->
+        <div class="panel" id="ax5Panel">
+          <div class="panel-head">
+            <h3>🧭 AIDODO 영업 5축 <span class="mg-worker-badge" id="ax5Meta">입구 → 수익 모델 → 승인선 → Pay·온보딩 → RSI</span></h3>
+            <div class="spacer"></div>
+            <button class="btn btn-ghost btn-sm" data-view="mining" type="button">⛏️ 데이터 발굴 상세(캐미) →</button>
+            <button class="btn btn-ghost btn-sm" data-view="sales" type="button">영업 5단계 콘솔 →</button>
+          </div>
+          <div class="panel-body">
+            <div class="ax5-grid" id="ax5Grid">
+              <div class="ax5-card a1">
+                <span class="k">1축 · 입구 통합 (인입·적격 판별)</span>
+                <span class="t">아웃바운드 + 인바운드 통합</span>
+                <span class="d">아웃바운드(<b>캐미→캐리→영실이→보내미</b>) + 인바운드(<b>고도리·도리·판크·도도 MCP</b>) → 담당 본부 배정 &amp; 법률/비수탁 경계(Job 2단계 등) 1차 필터</span>
+                <span class="v" id="ax5In">—</span>
+              </div>
+              <div class="ax5-card a2">
+                <span class="k">2축 · 3가지 수익 모델 자동 분류</span>
+                <span class="t">즉시형 · 성과·중개형 · 도입·구축형</span>
+                <span class="d">① 즉시형(AXC $149 · KAMF 월 2.9만 · GEO 월 9.9만 · PRO 0.1원/6:4) ② 성과·중개형(Trade FOB 2~3% · B2B 5~7% · BPO 50:50) ③ 도입·구축형(Cloud·BPO 파일럿 99~150만 · 맞춤형 가견적)</span>
+                <span class="v" id="ax5Model">—</span>
+              </div>
+              <div class="ax5-card a3">
+                <span class="k">3축 · PPR 승인선(A0~A5)</span>
+                <span class="t">표준은 자동, 예외만 의장 결재</span>
+                <span class="d">표준(A0~A3) 자동, 할인·예외·최종 계약·대량 발송(A4~A5)만 <b>도도 광장 → 의장 결재함</b> 승인</span>
+                <span class="v" id="ax5Ppr">—</span>
+              </div>
+              <div class="ax5-card a4">
+                <span class="k">4축 · 수주 → Pay 원장 &amp; 자동 온보딩</span>
+                <span class="t">Pay 허브 원장 기록 + 자동 활성화</span>
+                <span class="d"><b>Pay 허브 원장</b> 기록 + <b>cloud</b>·<b>kamf</b>·<b>cs</b> 자동 활성화</span>
+                <span class="v" id="ax5Pay">—</span>
+              </div>
+              <div class="ax5-card a5">
+                <span class="k">5축 · 무인 운영 &amp; RSI 환류</span>
+                <span class="t">실측 → 실수 노트 → 가르미 교육</span>
+                <span class="d"><b>셈이</b>·<b>비추미</b>·<b>검수미</b> 실측 → <b>실수 노트</b> → <b>가르미</b> 교육 환류</span>
+                <span class="v" id="ax5Rsi">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🔗 인바운드 상담·견적·Pay — 고도리·도리·판크·도도 MCP 인입 -->
+        <div class="panel" id="ax5InboundPanel">
+          <div class="panel-head">
+            <h3>🔗 인바운드 상담 · 견적 · Pay <span class="mg-worker-badge">고도리 · 도리 · 판크 · 도도 MCP</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="ax5InboundMeta">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="ax5-inbound" id="ax5Inbound">
+              <div class="ax5-in"><span class="k">문의 접수</span><span class="v" id="ax5Inq">—</span><span class="s">13개 도메인 통합 문의</span><button class="btn btn-ghost btn-sm go" data-view="inquiries" type="button">문의 접수 →</button></div>
+              <div class="ax5-in"><span class="k">CS 상담</span><span class="v" id="ax5Cs">—</span><span class="s" id="ax5CsSub">AI 1차 처리율 —</span><button class="btn btn-ghost btn-sm go" data-view="cs" type="button">CS 관제 →</button></div>
+              <div class="ax5-in"><span class="k">영업기회 · 견적</span><span class="v" id="ax5Sales">—</span><span class="s" id="ax5SalesSub">—</span><button class="btn btn-ghost btn-sm go" data-view="sales" type="button">영업 5단계 →</button></div>
+              <div class="ax5-in"><span class="k">Pay 원장</span><span class="v" id="ax5PayIn">—</span><span class="s" id="ax5PayInSub">수주 → Pay 원장 · cloud/kamf/cs 온보딩</span><button class="btn btn-ghost btn-sm go" data-view="pay" type="button">Pay 관제 →</button></div>
+            </div>
+          </div>
+        </div>
+
         <!-- 🔗 4단 파이프라인 현황 — 캐미(수집) → 캐리(연락처·SNS 추출·분류) → 영실이(영업 실행·초안) → 보내미(발송·반송·수신거부) -->
         <div class="panel" id="otPipePanel">
           <div class="panel-head">
-            <h3>🔗 4단 파이프라인 현황 <span class="mg-worker-badge" id="otPipeBadge">캐미 → 캐리 → 영실이 → 보내미</span></h3>
+            <h3>🔗 아웃바운드 4단 파이프라인 <span class="mg-worker-badge" id="otPipeBadge">캐미 → 캐리 → 영실이 → 보내미</span></h3>
             <div class="spacer"></div>
             <span class="tiny muted" id="otPipeMeta">GET /v1/platform/outreach/status · /v1/platform/mining/status</span>
           </div>
@@ -3215,7 +3457,7 @@
               <li><b>kamf.aidodo.kr/my/</b> — 5단계 플라이휠(매장 QR·쿠폰 지갑·무료기간 연장·자동 CRM) · 사장님·직원 뷰 분리 · 외국인 근로자 송금 복지</li>
               <li><b>aidodo.kr/office/</b> — 🏛️ 도도 광장: 본부 간 협의·업무 처리 기록·통합 TRACE·RSI</li>
               <li><b>aidodo.kr/edu/</b> — 🎓 AI 자아 교육: 판크 명함 61장 시험·처방 · 매일 06:00 가르미×에듀</li>
-              <li><b>cs.aidodo.kr</b> — 통합 AI 고객센터: 안내 데스크 → 플랫폼 상담 AI → 판크 본부장 3층 구조 · 14개 상담 에이전트</li>
+              <li><b>cs.aidodo.kr</b> — 통합 AI 고객센터: 안내 데스크 → 플랫폼 상담 AI → 판크 본부장 3층 구조 · 16개 상담 에이전트</li>
               <li><b>api.aidodo.kr</b> — 서울 Lightsail(HTTPS) 단일 정본 · Render 서비스 중지(2026-12-20) · 통합 DB 정본 <b>1.16억+</b> · 조직 <b>13개 본부 + 2 전문 데스크 · 65석 · 판크 61명</b></li>
             </ul>
           </div>
@@ -3285,7 +3527,7 @@
           <a class="eco-card" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">cs.aidodo.kr <span class="badge b-executed">통합 고객센터</span></div>
             <div class="u">https://cs.aidodo.kr/</div>
-            <div class="d">통합 AI 고객센터 — 3층 구조(안내 데스크 → 플랫폼 상담 AI → 판크 본부장) · 14개 상담 에이전트</div>
+            <div class="d">통합 AI 고객센터 — 3층 구조(안내 데스크 → 플랫폼 상담 AI → 판크 본부장) · 16개 상담 에이전트</div>
           </a>
           <a class="eco-card" href="https://aidodo.kr/office/" target="_blank" rel="noopener">
             <div class="t">🏛️ 도도 광장 <span class="badge b-new">office</span></div>
@@ -3506,8 +3748,10 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
-    ovb: { loading: false, outreach: null, divisions: null, rsiActors: null },
-    outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null },
+    ovb: { loading: false, outreach: null, divisions: null, rsiActors: null, pipeline: null, approvals: null, tracePay: null, rsiSummary: null },
+    outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null, pipeline: null, cs: null, tracePay: null, approvals: null, rsiSummary: null, rsiActors: null, stats: null },
+    pay: { data: null, welfare: null, pg: null, ledger: null, loading: false },
+    job: { health: null, roadmap: null, reviews: null, cases: null, interview: null, loading: false, q: "", sort: "recent" },
     memberOptions: null,
     busy: false,
     // 실시간 자동 갱신 바 — 20초 폴링, 지난 스냅샷과의 증감을 함께 보인다.
@@ -3890,6 +4134,7 @@
     if (hv === "trace-pay" || hv === "paytrace" || hv === "tracepay") hv = "trace";
     // 🛰️ 24시 자동화 워커 보드 — #workers · #geomsumi 로 들어와도 에이전트 지도(워커 보드)가 열린다.
     if (hv === "workers" || hv === "worker" || hv === "geomsumi") hv = "agentmap";
+    if (hv === "sales5" || hv === "fiveaxis" || hv === "영업5축" || hv === "youngsil") hv = "outreach";
     return hv && $("#view-" + hv) ? hv : "";
   }
 
@@ -4467,7 +4712,7 @@
       a1G2bSub: "낙찰업체 {winners} · 수요기관 {orgs}",
       a2Title: "발굴 · 보강 · 발송 · 상시 QA", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
       a2Qa: "검수미 · 상시 QA", a2Edu: "가르미 × 에듀", a2Geo: "비추미 · GEO 진단", a2Match: "이어미 · 셈이",
-      a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미", a2BtnWorkers: "🛰️ 워커 보드 보기",
+      a2BtnMining: "⛏️ 데이터 발굴 상세", a2BtnOutreach: "🧭 AIDODO 영업 5축 · 실행", a2BtnWorkers: "🛰️ 워커 보드 보기",
       a2Chip: "6대 워커 + 상시 QA",
       a2StoreSub: "가동 · 대기 {idle}",
       a2RegionSub: "가동 · 대기 {idle}",
@@ -4500,7 +4745,7 @@
       a1G2bSub: "winners {winners} · buyers {orgs}",
       a2Title: "Mining · Enrich · Outreach · QA", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
       a2Qa: "Geomsumi · Always-on QA", a2Edu: "Gareumi × Edu", a2Geo: "Bichumi · GEO audit", a2Match: "Ieomi · Semi",
-      a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi", a2BtnWorkers: "🛰️ Worker board",
+      a2BtnMining: "⛏️ Mining detail", a2BtnOutreach: "🧭 AIDODO Sales 5 Axes", a2BtnWorkers: "🛰️ Worker board",
       a2Chip: "6 workers + always-on QA",
       a2StoreSub: "active · idle {idle}",
       a2RegionSub: "active · idle {idle}",
@@ -4560,15 +4805,68 @@
         api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
         api("/v1/admin/divisions/status").then((d) => { state.ovb.divisions = d; }).catch(() => null),
         api("/v1/dodo/rsi/actors").then((d) => { state.ovb.rsiActors = d; }).catch(() => null),
+        api("/v1/platform/sales/pipeline?tenant=aidodo").then((d) => { state.ovb.pipeline = d; }).catch(() => null),
+        api("/v1/dodo/approvals").then((d) => { state.ovb.approvals = d; }).catch(() => null),
+        api("/v1/platform/trace/pay/summary").then((d) => { state.ovb.tracePay = d; }).catch(() => null),
+        api("/v1/dodo/rsi/summary").then((d) => { state.ovb.rsiSummary = d; }).catch(() => null),
         refreshLiveStats().catch(() => null),
       ]);
       await loadG2bData().catch(() => null);
       renderOverviewBoard();
+      renderOverviewFive();
       renderOverviewFlow();
       if (typeof renderLiveBar === "function") renderLiveBar();
     } finally {
       state.ovb.loading = false;
     }
+  }
+  // ── 🧭 AIDODO 영업 5축 — overview 한눈에 보는 요약 1줄 + 핵심 수치 ─────────────
+  function renderOverviewFive() {
+    if (!document.getElementById("ovFive")) return;
+    const set = (id, txt, sub) => {
+      const el = document.getElementById(id); if (el) el.textContent = txt;
+      const e2 = document.getElementById(id + "Sub"); if (e2 && sub !== undefined) e2.textContent = sub;
+    };
+    const pub = state.pub.stats || (state.live && state.live.stats) || {};
+    const uni = pub.unified || (state.db.stats && state.db.stats.unified) || null;
+    const cs = (state.cs.data && state.cs.data.cs) || null;
+    const pipe = state.ovb.pipeline || null;
+    const ax = (pipe && pipe.axes) || {};
+    const opp = ax.opportunity || {}, quo = ax.quote || {}, sup = ax.support || {};
+    const ou = state.ovb.outreach || null;
+    const ouCnt = (ou && ou.counts && ou.counts.by_status) || {};
+    const carry = (ou && ou.carry_handoff && ou.carry_handoff.carried) || (uni && uni.carry) || null;
+    const appr = state.ovb.approvals || null;
+    const tp = state.ovb.tracePay || null;
+    const tsum = (tp && tp.summary) || {};
+    const rs = state.ovb.rsiSummary || null;
+    const acts = state.ovb.rsiActors || null;
+    const wkW = {};
+    ((acts && acts.workers) || []).forEach((w) => { wkW[w.key] = w; });
+    const qa = wkW.geomsumi ? (wkW.geomsumi.telemetry || {}) : null;
+    const gr = wkW.gareumi ? (wkW.gareumi.telemetry || {}) : null;
+    const inqTotal = state.overview && state.overview.inquiries ? state.overview.inquiries.total : null;
+    const csTotal = cs ? cs.total : null;
+    const queued = Number(ouCnt.queued || 0);
+    const apprCount = appr && appr.count != null ? Number(appr.count) : null;
+    // 1축 · 입구 통합
+    set("ov5In", (inqTotal != null ? num(inqTotal) + " 문의 · " : "") + (csTotal != null ? num(csTotal) + " CS" : "인입"),
+      "아웃바운드 대기 " + num(queued) + " · 캐리 이메일 " + (carry ? num(carry.email) : "—") + "/SNS " + (carry ? num(carry.sns) : "—"));
+    // 2축 · 3가지 수익 모델
+    set("ov5Model", num(opp.total) + " 기회 · " + num(quo.total) + " 견적",
+      "즉시형 · 성과·중개형 · 도입·구축형 · 승인 견적 " + num(quo.approved));
+    // 3축 · PPR 승인선
+    set("ov5Ppr", (apprCount != null ? num(apprCount) + " 결재 대기" : "결재함"),
+      "A0~A3 자동 · A4~A5 의장 결재 · 대기 초안 " + num(queued) + "건");
+    // 4축 · Pay 원장 · 온보딩
+    set("ov5Pay", num(tsum.count != null ? tsum.count : 0) + " 원장",
+      "수주 → Pay 원장 기록 · cloud/kamf/cs 자동 활성화");
+    // 5축 · 무인 운영 · RSI
+    const rate = qa && qa.checks ? (qa.pass_rate_pct != null ? qa.pass_rate_pct : Math.round((Number(qa.pass) || 0) / Number(qa.checks) * 1000) / 10) : null;
+    set("ov5Rsi", rate != null ? "검수미 " + rate + "%" : (rs ? "RSI " + num(rs.total) : "—"),
+      "가르미 " + (gr ? num(gr.passed) + "/" + num(gr.cards) : "—") + " · RSI 후보 " + (rs ? num(rs.total) : "—") + " · 의장 대기 " + (rs ? num(rs.awaiting_chair || 0) : "—"));
+    const meta = document.getElementById("ovFiveMeta");
+    if (meta) meta.textContent = "갱신 " + liveClockText(new Date()) + " · 한눈에 보는 요약 1줄 + 핵심 수치";
   }
   function renderOverviewBoard() {
     if (!$("#ovBoard")) return;
@@ -4649,7 +4947,8 @@
     } else {
       ovSet("ovbCamiRegion", "—"); ovSet("ovbCamiRegionSub", "—");
     }
-    const carry = daily.all_time_carry || {};
+    const uniCarry = (state.pub.stats && state.pub.stats.unified && state.pub.stats.unified.carry) || null;
+    const carry = uniCarry || daily.all_time_carry || {};
     const carryHas = carry.email !== undefined || carry.sns !== undefined;
     ovSet("ovbCarry", carryHas ? num(carry.email || 0) + " / " + num(carry.sns || 0) : "—");
     ovSet("ovbCarrySub", carryHas ? ovl("a2CarrySub") : "—");
@@ -9093,9 +9392,9 @@
       tierNote: "병원처럼 운영합니다 — 접수는 cs.aidodo.kr 한 곳, 상담·접수는 판크 본부장 이름으로",
       flow: [
         { k: "STEP 1", t: "고객 문의", s: "어느 채널이든 같은 문" },
-        { k: "STEP 2", t: "안내 데스크", s: "cs.aidodo.kr 단일 입구 · 14개 상담 에이전트" },
+        { k: "STEP 2", t: "안내 데스크", s: "cs.aidodo.kr 단일 입구 · 16개 상담 에이전트" },
         { k: "STEP 3", t: "진료과", s: "각 플랫폼 상담 AI" },
-        { k: "STEP 4", t: "담당 의사", s: "판크 본부장 6명" },
+        { k: "STEP 4", t: "담당 의사", s: "판크 본부장 12명" },
         { k: "STEP 5", t: "결과 확인", s: "cs.aidodo.kr" },
       ],
       docTag: "담당 의사", pancLink: "판크 명함 ↗", deptLabel: "진료과", yrsSuffix: "년 차",
@@ -9133,9 +9432,9 @@
       tierNote: "Run like a hospital — one intake at cs.aidodo.kr, consultation under a PANC director's name",
       flow: [
         { k: "STEP 1", t: "Customer enquiry", s: "One entry for every channel" },
-        { k: "STEP 2", t: "Help desk", s: "cs.aidodo.kr single entry · 14 agents" },
+        { k: "STEP 2", t: "Help desk", s: "cs.aidodo.kr single entry · 16 agents" },
         { k: "STEP 3", t: "Department", s: "Platform consultation AI" },
-        { k: "STEP 4", t: "Attending", s: "6 PANC division directors" },
+        { k: "STEP 4", t: "Attending", s: "12 PANC division directors" },
         { k: "STEP 5", t: "Result check", s: "cs.aidodo.kr" },
       ],
       docTag: "Attending", pancLink: "PANC card ↗", deptLabel: "Department", yrsSuffix: " yrs",
@@ -9150,8 +9449,8 @@
     if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? "—" : String(vars[k])));
     return s;
   }
-  const CS_SITE_CODES = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo"];
-  const CS_SITE_NAME = { aidodo: "aidodo.kr", axc: "axc", cloud: "cloud", bpo: "bpo", b2b: "b2b", pro: "pro", showcase: "showcase", kamf: "kamf", pay: "pay", geo: "geo" };
+  const CS_SITE_CODES = ["aidodo", "axc", "cloud", "bpo", "b2b", "pro", "showcase", "kamf", "pay", "geo", "trade", "job"];
+  const CS_SITE_NAME = { aidodo: "aidodo.kr", axc: "axc", cloud: "cloud", bpo: "bpo", b2b: "b2b", pro: "pro", showcase: "showcase", kamf: "kamf", pay: "pay", geo: "geo", trade: "trade", job: "job" };
 
   // ── 🏥 3층 안내 구조 · 담당 의사(판크 본부장) 매핑 (2026-12-18 확정) ──────────
   // 병원 비유: 안내 데스크(cs.aidodo.kr) → 진료과(플랫폼 상담 AI) → 담당 의사(판크 본부장).
@@ -9166,9 +9465,12 @@
     choi: { name: "최유진", roleKo: "본부장", roleEn: "Director", divKo: "결제·정산 본부", divEn: "Payments & Settlement Division", dom: "pay.aidodo.kr", domUrl: "https://pay.aidodo.kr/", focusKo: "결제·정산", focusEn: "Payments · settlement", deptKo: "Pay 상담 AI", deptEn: "Pay AI", yrs: 26, panc: "https://panc.krsys.net/c/cmxohywnm00tdds6zr58ni600" },
     jung: { name: "정하영", roleKo: "본부장", roleEn: "Director", divKo: "PRO 전문가 마켓 본부", divEn: "PRO Expert Market Division", dom: "pro.aidodo.kr", domUrl: "https://pro.aidodo.kr/", focusKo: "전문가 마켓", focusEn: "Expert market", deptKo: "PRO 상담 AI", deptEn: "PRO AI", yrs: 22, panc: "https://panc.krsys.net/c/cmxoi77a700v2ds6z9h2gmp5v" },
     kang: { name: "강수연", roleKo: "본부장", roleEn: "Director", divKo: "쇼케이스 본부", divEn: "Showcase Division", dom: "showcase.aidodo.kr", domUrl: "https://showcase.aidodo.kr/", focusKo: "경험 기록·쇼케이스", focusEn: "Experience record · showcase", deptKo: "Showcase 상담 AI", deptEn: "Showcase AI", yrs: 24, panc: "https://panc.krsys.net/c/cmxoifbva00wtds6z6b7wov72" },
+    marcus: { name: "Marcus Vance", roleKo: "본부장", roleEn: "Director", divKo: "AIDODO Trade 글로벌 AI 무역장터 본부", divEn: "AIDODO Trade Global AI Marketplace Division", dom: "trade.aidodo.kr", domUrl: "https://trade.aidodo.kr/", focusKo: "글로벌 AI 무역장터 · KYB·호가·MCP·아세안 입점", focusEn: "Global AI trade marketplace · KYB · quotes · MCP · ASEAN onboarding", deptKo: "Trade 상담 AI", deptEn: "Trade AI", yrs: null, panc: "https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi" },
+    taehoon: { name: "오태훈", roleKo: "본부장", roleEn: "Director", divKo: "AI 플랫폼·개발·인프라 본부", divEn: "AI Platform · Development · Infrastructure Division", dom: "api.aidodo.kr", domUrl: "https://api.aidodo.kr/health", focusKo: "기술·MCP/API 문의 · API·MCP 서버·데이터 파이프라인·보안 아키텍처·QA", focusEn: "Tech · MCP/API inquiries · API·MCP server, data pipeline, security architecture, QA", deptKo: "기술·MCP/API 문의", deptEn: "Tech · MCP/API inquiries", yrs: 24, panc: "https://panc.krsys.net/c/cmxtnpjr001siiuvemgsn7ne8" },
+    yoon: { name: "윤지호", roleKo: "본부장", roleEn: "Director", divKo: "글로벌 고용·체류(Job) 본부", divEn: "Global Employment & Stay (Job) Division", dom: "job.aidodo.kr", domUrl: "https://job.aidodo.kr/", focusKo: "글로벌 고용·체류 사례·경험 리뷰", focusEn: "Global employment & stay cases · experience reviews", deptKo: "Job 상담 AI", deptEn: "Job AI", yrs: 23, panc: "https://panc.krsys.net/c/cmxvsve8q0gahiuvestz28ykp" },
   };
-  const CS_DOCTOR_MAIN = ["go", "yoo", "cha", "bae", "moon", "song"];
-  const CS_DOCTOR_MORE = ["choi", "jung", "kang"];
+  const CS_DOCTOR_MAIN = ["go", "yoo", "cha", "bae", "moon", "song", "choi", "jung", "kang", "marcus", "taehoon", "yoon"];
+  const CS_DOCTOR_MORE = [];
   const CS_ROUTE_BY_SITE = {
     aidodo: { deptKo: "대표 허브 안내 데스크", deptEn: "Hub help desk", doc: "song" },
     axc: { deptKo: "AX·클라우드 상담 AI", deptEn: "AX · Cloud AI", doc: "cha" },
@@ -9180,6 +9482,9 @@
     kamf: { deptKo: "KAMF 상담 AI", deptEn: "KAMF AI", doc: "bae" },
     pay: { deptKo: "Pay 상담 AI", deptEn: "Pay AI", doc: "choi" },
     geo: { deptKo: "GEO 상담 AI", deptEn: "GEO AI", doc: "moon" },
+    trade: { deptKo: "Trade 상담 AI", deptEn: "Trade AI", doc: "marcus" },
+    job: { deptKo: "Job 상담 AI", deptEn: "Job AI", doc: "yoon" },
+    api: { deptKo: "기술·MCP/API 문의", deptEn: "Tech · MCP/API", doc: "taehoon" },
     cs: { deptKo: "CS 안내 데스크", deptEn: "CS help desk", doc: "song" },
   };
   function csRoute(site) {
@@ -9204,22 +9509,17 @@
       return '<div class="cs-doc" data-cs-doc-card="' + esc(key) + '">'
         + '<div class="cs-doc-top"><span class="cs-doc-tag">' + esc(cl("docTag")) + '</span><span class="spacer"></span>'
         + '<a class="cs-doc-panc" href="' + esc(d.panc) + '" target="_blank" rel="noopener" title="' + esc(d.panc) + '">' + esc(cl("pancLink")) + '</a></div>'
-        + '<div class="cs-doc-name"><b>' + esc(d.name) + '</b><span class="cs-doc-yr">' + esc(d.yrs + cl("yrsSuffix")) + '</span></div>'
+        + '<div class="cs-doc-name"><b>' + esc(d.name) + '</b>' + (d.yrs ? '<span class="cs-doc-yr">' + esc(d.yrs + cl("yrsSuffix")) + '</span>' : '') + '</div>'
         + '<div class="cs-doc-div">' + esc((en ? d.divEn : d.divKo) + " · " + (en ? d.roleEn : d.roleKo)) + '</div>'
         + '<div class="cs-doc-dom"><a href="' + esc(d.domUrl) + '" target="_blank" rel="noopener">' + esc(d.dom) + '</a> · ' + esc(en ? d.focusEn : d.focusKo) + '</div>'
         + '<div class="cs-doc-dept">' + esc(cl("deptLabel")) + ': ' + esc(en ? d.deptEn : d.deptKo) + '</div>'
         + '</div>';
     };
-    const more = CS_DOCTOR_MORE.map((key) => {
-      const d = CS_DOCTORS[key];
-      return '<a href="' + esc(d.panc) + '" target="_blank" rel="noopener">' + esc(d.name + (en ? " Director" : " 본부장")) + '</a> (' + esc(d.dom) + ')';
-    }).join(" · ");
     return '<div class="panel" id="csTierPanel">'
       + '<div class="panel-head"><h3>' + esc(cl("tierTitle")) + '</h3><div class="spacer"></div><span class="tiny muted">' + esc(cl("tierNote")) + '</span></div>'
       + '<div class="panel-body">'
       + '<div class="cs-flow">' + flow + '</div>'
       + '<div class="cs-docs">' + CS_DOCTOR_MAIN.map(card).join("") + '</div>'
-      + '<div class="cs-docs-more">' + esc(cl("docsMoreLabel")) + ': ' + more + '</div>'
       + '<div class="cs-rules" role="note"><span class="k">' + esc(cl("rulesLabel")) + '</span>'
       + '<span>' + esc(cl("rule1")) + '</span><span class="sep" aria-hidden="true">·</span>'
       + '<span>' + esc(cl("rule2")) + '</span><span class="sep" aria-hidden="true">·</span>'
@@ -11570,11 +11870,18 @@
     if (s.status) qs.set("status", s.status);
     if (s.channel) qs.set("channel", s.channel);
     if (s.q) qs.set("q", s.q);
-    const [status, queue, snsq, mining] = await Promise.all([
+    // 🧭 AIDODO 영업 5축 — 아웃바운드(status·mining) + 인바운드(pipeline·CS·Pay) + 승인선(approvals) + RSI
+    const [status, queue, snsq, mining, pipeline, cs, tracePay, approvals, rsiSummary, rsiActors] = await Promise.all([
       api("/v1/platform/outreach/status"),
       api("/v1/platform/outreach/queue?" + qs.toString()),
       api("/v1/platform/outreach/sns-queue?limit=30&offset=0").catch(() => ({ ok: false, rows: [], total: 0 })),
       api("/v1/platform/mining/status").catch(() => null),
+      api("/v1/platform/sales/pipeline?tenant=aidodo").catch(() => null),
+      api("/v1/admin/cs/summary?days=30").catch(() => null),
+      api("/v1/platform/trace/pay/summary").catch(() => null),
+      api("/v1/dodo/approvals").catch(() => null),
+      api("/v1/dodo/rsi/summary").catch(() => null),
+      api("/v1/dodo/rsi/actors").catch(() => null),
     ]);
     s.statusData = status;
     s.rows = queue.rows || [];
@@ -11583,6 +11890,12 @@
     s.snsTotal = snsq.total || 0;
     s.snsSummary = snsq && snsq.ok ? snsq : null;
     s.miningSummary = mining && mining.summary ? mining.summary : null;
+    s.pipeline = pipeline;
+    s.cs = cs;
+    s.tracePay = tracePay;
+    s.approvals = approvals;
+    s.rsiSummary = rsiSummary;
+    s.rsiActors = rsiActors;
     renderOutreach();
   }
 
@@ -11600,9 +11913,15 @@
     }
     const carry = d.carry_handoff || {};
     const cs = carry.by_source || {};
+    const carried = carry.carried || null;
     if ($("#otPipeCarry")) {
-      $("#otPipeCarry").textContent = num(carry.total || 0) + "건 인계";
-      $("#otPipeCarrySub").textContent = "캐리 보강 리드(발굴) " + num(cs.carry_leads || 0) + " · KAMF 매장 " + num(cs.kamf_carry || 0) + " — contact_channel email|sns 행만";
+      if (carried && (carried.total || carried.email || carried.sns)) {
+        $("#otPipeCarry").textContent = num(carried.total || 0) + "건 확보";
+        $("#otPipeCarrySub").textContent = "이메일 " + num(carried.email || 0) + " · SNS " + num(carried.sns || 0) + " · 영실이 큐 인계 " + num(carry.total || 0) + "건 (contact_channel email|sns)";
+      } else {
+        $("#otPipeCarry").textContent = num(carry.total || 0) + "건 인계";
+        $("#otPipeCarrySub").textContent = "캐리 보강 리드(발굴) " + num(cs.carry_leads || 0) + " · KAMF 매장 " + num(cs.kamf_carry || 0) + " — contact_channel email|sns 행만";
+      }
     }
     if ($("#otPipeYoungsil")) {
       $("#otPipeYoungsil").textContent = num(cnt.queued || 0) + "건 대기";
@@ -11613,6 +11932,48 @@
       $("#otPipeBonaemiSub").textContent = "오늘 " + num((d.today && d.today.sent) || 0) + "/" + num((d.today && d.today.cap) || 0) + " · SNS 게시 준비 " + num(cnt.ready || 0) + " · 실패 " + num(cnt.failed || 0) + " · 제외 " + num(cnt.rejected || 0);
     }
     if ($("#otPipeBadge")) $("#otPipeBadge").textContent = ((d.agent && d.agent.label) || "영실이(영업 실행)") + " · " + otModeLabel(cfg.mode);
+  }
+
+  // ── 🧭 AIDODO 영업 5축 · 인바운드 — 실응답으로 5축 카드와 인바운드 카드를 채운다 ──
+  function renderFiveAxis(d) {
+    const s = state.outreach;
+    const set = (id, txt, sub) => {
+      const el = document.getElementById(id); if (el) el.textContent = txt;
+      const e2 = document.getElementById(id + "Sub"); if (e2 && sub !== undefined) e2.textContent = sub;
+    };
+    const m = s.miningSummary || {};
+    const pipe = s.pipeline || {};
+    const ax = pipe.axes || {};
+    const opp = ax.opportunity || {}, quo = ax.quote || {}, sup = ax.support || {};
+    const cnt = (d.counts && d.counts.by_status) || {};
+    const carry = (d.carry_handoff && d.carry_handoff.carried) || null;
+    const csC = (s.cs && s.cs.cs) || null;
+    const tp = (s.tracePay && s.tracePay.summary) || {};
+    const appr = s.approvals || {};
+    const rs = s.rsiSummary || {};
+    const actors = (s.rsiActors && s.rsiActors.workers) || [];
+    const w = {}; actors.forEach((x) => { w[x.key] = x; });
+    const qa = (w.geomsumi && w.geomsumi.telemetry) || {};
+    const gr = (w.gareumi && w.gareumi.telemetry) || {};
+    const inqTotal = (state.overview && state.overview.inquiries && state.overview.inquiries.total != null) ? state.overview.inquiries.total : null;
+    const rate = qa.pass_rate_pct != null ? qa.pass_rate_pct : (qa.checks ? Math.round((Number(qa.pass) || 0) / Number(qa.checks) * 1000) / 10 : null);
+    // 5축 카드
+    if ($("#ax5In")) $("#ax5In").textContent = "캐미 " + num(m.total) + "곳 · 대기 초안 " + num(cnt.queued || 0) + "건" +
+      (carry ? " · 캐리 이메일 " + num(carry.email) + " / SNS " + num(carry.sns) : "");
+    if ($("#ax5Model")) $("#ax5Model").textContent = "영업기회 " + num(opp.total) + " · 견적 " + num(quo.total) + " (승인 " + num(quo.approved) + ") · 수주 " + num(quo.accepted) + " · 지원 대기 " + num(sup.open);
+    if ($("#ax5Ppr")) $("#ax5Ppr").textContent = "의장 결재 대기 " + num(appr.count != null ? appr.count : "—") + " · 대기 초안 " + num(cnt.queued || 0) + " · 승인 " + num(cnt.approved || 0);
+    if ($("#ax5Pay")) $("#ax5Pay").textContent = "Pay 원장 " + num(tp.count != null ? tp.count : 0) + "건 · 온보딩 cloud · kamf · cs";
+    if ($("#ax5Rsi")) $("#ax5Rsi").textContent = "검수미 " + (rate != null ? rate + "%" : "—") + " · 가르미 " + num(gr.passed) + "/" + num(gr.cards) + " · RSI " + num(rs.total != null ? rs.total : "—") + " (의장 대기 " + num(rs.awaiting_chair || 0) + ")";
+    if ($("#ax5Meta")) $("#ax5Meta").textContent = "실응답 · 갱신 " + liveClockText(new Date());
+    // 인바운드 카드
+    if ($("#ax5Inq")) $("#ax5Inq").textContent = inqTotal != null ? num(inqTotal) + "건" : "—";
+    if ($("#ax5Cs")) $("#ax5Cs").textContent = csC ? num(csC.total) + "건" : "—";
+    if ($("#ax5CsSub")) $("#ax5CsSub").textContent = csC ? "AI 1차 처리율 " + (csC.auto_resolved_rate_pct != null ? csC.auto_resolved_rate_pct + "%" : "—") + " · 승인 대기 " + num((csC.by_status && csC.by_status.needs_owner_approval) || 0) : "AI 1차 처리율 —";
+    if ($("#ax5Sales")) $("#ax5Sales").textContent = pipe.axes ? num(opp.total) + " 기회 · " + num(quo.total) + " 견적" : "—";
+    if ($("#ax5SalesSub")) $("#ax5SalesSub").textContent = pipe.axes ? "진행 " + num(opp.open) + " · 승인 견적 " + num(quo.approved) + " · 수주 " + num(quo.accepted) : "—";
+    if ($("#ax5PayIn")) $("#ax5PayIn").textContent = num(tp.count != null ? tp.count : 0) + "건";
+    if ($("#ax5PayInSub")) $("#ax5PayInSub").textContent = "수주 → Pay 원장 · cloud/kamf/cs 온보딩 · 결재 대기 " + num(appr.count != null ? appr.count : "—");
+    if ($("#ax5InboundMeta")) $("#ax5InboundMeta").textContent = "갱신 " + liveClockText(new Date());
   }
 
   // ── 💬 보내미 SNS 대기 큐 — 플랫폼별 DM 미리보기 · 원클릭 복사 · 승인 대기 ──
@@ -11714,6 +12075,7 @@
 
     $$("#otChannelChips .chip").forEach((c) => c.classList.toggle("on", (c.dataset.otchannel || "") === (s.channel || "")));
     renderYoungsilPipeline(d);
+    renderFiveAxis(d);
     renderBonaemi(d);
     renderOutreachQueue();
     renderSnsQueue();
@@ -11721,7 +12083,7 @@
 
   // ── 보내미 5기(BONAEMI 1~5) 워커 배지 — GET /v1/platform/outreach/status ──
   const OT_WK_LABEL = { idle: "대기", generating: "초안 생성", sending: "발송 중", error: "오류" };
-  const OT_SRC_LABEL = { kr_companies: "국내 기업 DB", global_sme: "전 세계 중소기업", mined_leads: "24시 발굴 리드" };
+  const OT_SRC_LABEL = { kr_companies: "국내 기업 DB", global_sme: "전 세계 중소기업", mined_leads: "24시 발굴 리드", carry_leads: "캐리 보강 리드(이메일·SNS)", kamf_carry: "캐리 보강 KAMF 매장" };
   function renderBonaemi(d) {
     const box = $("#otWorkers");
     if (!box) return;
@@ -12075,13 +12437,13 @@
   // 실패한 노드만 '확인 불가'로 표시한다(전체 화면을 깨지 않는다).
   const AM_PLATFORM_VIEW = {
     aidodo: "sales", axc: "sales", cloud: "tenants", bpo: "sales", b2b: "sales",
-    pro: "pro", showcase: "eco", kamf: "eco", pay: "settlements", geo: "geo",
-    trade: "trade", job: "eco",
+    pro: "pro", showcase: "eco", kamf: "eco", pay: "pay", geo: "geo",
+    trade: "trade", job: "job",
   };
   const AM_VIEW_LABEL = {
     overview: "통합 대시보드", agentmap: "에이전트 지도", inquiries: "문의 접수", tenants: "고객사 · 작업",
-    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영실이(영업 실행)", members: "회원 · 매출",
-    settlements: "정산 · 배분", pro: "전문가 마켓", trade: "Trade 무역장터", trace: "TRACE 통합 상황판", geo: "TRACE · GEO 경영관리",
+    sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "데이터 발굴 상세(캐미)", outreach: "AIDODO 영업 5축 · 실행", members: "회원 · 매출",
+    settlements: "정산 · 배분", pro: "전문가 마켓", trade: "Trade 무역장터", pay: "Pay 결제·송금 관제", job: "Job 고용·리뷰 관제", trace: "TRACE 통합 상황판", geo: "TRACE · GEO 경영관리",
     cs: "고객센터 · 예외 승인", eco: "플랫폼 생태계", role: "역할 전환 미리보기",
   };
 
@@ -12282,7 +12644,7 @@
       st: !cs ? "warn" : (csPending ? "warn" : "live"),
       stLabel: !cs ? "확인 불가" : (csPending ? "승인 대기 " + num(csPending) + "건" : "정상"),
       badge: cs ? num(cs.total) + "건" : "",
-      job: "사이트 대화 위젯에서 의도를 분석해 14개 에이전트로 라우팅하고, 확정 답변이 어려운 민원·환불·해지는 예외 승인 큐로 올립니다.",
+      job: "사이트 대화 위젯에서 의도를 분석해 16개 에이전트로 라우팅하고, 확정 답변이 어려운 민원·환불·해지는 예외 승인 큐로 올립니다.",
       input: "사이트 대화 · 상담 접수 폼 (13개 도메인)",
       output: "접수번호 CS-YYYYMMDD-NNNN · 예외 승인 큐 · 문의 원장",
       stats: [["상담 30일", cs ? num(cs.total) : "—"], ["오늘", cs ? num(cs.today) : "—"], ["승인 대기", num(csPending)], ["자동해결률", cs && cs.auto_resolved_rate_pct != null ? cs.auto_resolved_rate_pct + "%" : "—"]],
@@ -12309,53 +12671,28 @@
       };
     });
 
-    // ③ 24시 자율 발굴 · 영업 실행
+    // ③ 24시 자율 발굴 · 영업 실행 — 「AIDODO 영업 5축」 한눈에 보는 요약 1줄 + 핵심 수치 (상세 카드 반복 축소)
+    const otCarried = (ot && ot.carry_handoff && ot.carry_handoff.carried) || null;
     L[3].push({
-      k: "mining", big: true, icon: "⛏️", title: "데이터 발굴 에이전트", src: ["mining"],
-      sub: !mg ? "현황을 읽지 못했습니다" : (mgOn
-        ? "가동 중 · 워커 " + workers.length + "대 병렬 · 주기 " + Math.round((mw.interval_sec || 0) / 60) + "분"
-        : "일시정지 — 「지금 1회 발굴」만 가능"),
-      dom: "GET /v1/platform/mining/status",
-      st: !mg ? "warn" : (mgOn ? "live" : "off"),
-      stLabel: !mg ? "확인 불가" : (mgOn ? "가동 중" : "일시정지"),
-      badge: mg ? num(msum.total) + "건" : "",
-      kpis: [["총 적재", num(msum.total)], ["오늘", num(msum.today)], ["국가·도시", num(msum.countries) + "·" + num(msum.cities)], ["이메일", num(msum.with_email)], ["SNS", num(msum.with_sns)], ["의료", num(msum.medical)]],
-      workers: workers,
-      job: "국가·도시·업종 타깃을 돌며 소상공인·중소기업·공공 연락처를 발굴해 통합 DB에 적재하고, 확인된 이메일·SNS·의료계를 표시해 영업 5축으로 넘깁니다.",
-      input: "타깃 카탈로그(국가·도시·업종) · 워커 배정",
-      output: "통합 DB 적재 → 발굴 리드 → 영업기회 승격",
-      stats: [["워커", num(workers.length) + "대"], ["타깃", covTargets.total != null ? num(covTargets.total) + "개" : "—"], ["일일 상한", num(mw.daily_cap)], ["오늘 적재", num(mw.day && mw.day.stored)]],
-      view: "mining",
-    });
-    L[3].push({
-      k: "sales", big: true, icon: "🎯", title: "영업 실행 · 케이알시스 5축", src: ["pipeline", "sales"],
-      sub: !d.pipeline ? "파이프라인을 읽지 못했습니다" : "기획 → 컨택 → 견적 → 수주·결제 → 지원 · 진행 " + num(opp.open) + "건",
-      dom: "GET /v1/platform/sales/pipeline",
-      st: !d.pipeline ? "warn" : (opp.open ? "live" : "idle"),
-      stLabel: !d.pipeline ? "확인 불가" : (opp.open ? "진행 " + num(opp.open) + "건" : "대기"),
+      k: "fiveaxis", big: true, icon: "🧭", title: "AIDODO 영업 5축", src: ["pipeline", "sales", "outreach", "mining"],
+      sub: "1축 입구 통합 → 2축 3가지 수익 모델 → 3축 PPR 승인선 → 4축 Pay·온보딩 → 5축 RSI 환류",
+      dom: "GET /v1/platform/sales/pipeline · /v1/platform/outreach/status · /v1/platform/mining/status",
+      st: !d.pipeline && !ot ? "warn" : ((opp.open || otCnt.queued) ? "live" : "idle"),
+      stLabel: !d.pipeline && !ot ? "확인 불가" : "영업기회 " + num(opp.open) + " 진행 · 대기 초안 " + num(otCnt.queued || 0) + "건",
       badge: d.pipeline ? "견적 " + num(quo.total) + "건" : "",
-      kpis: [["영업기회", num(opp.total)], ["진행", num(opp.open)], ["견적 초안", num(quo.draft)], ["승인 견적", num(quo.approved)], ["수주", num(quo.accepted)], ["지원 대기", num(sup.open)]],
-      job: "발굴 DB와 상담에서 영업기회를 만들고, 견적 초안을 세워 대표 승인선을 통과시킨 뒤 수주·지원까지 5단계로 관제합니다. 견적 발행과 마감은 사람이 승인합니다.",
-      input: "발굴 리드 · 문의 · CS 상담",
-      output: "견적 · 승인선 · 수주 → 정산",
-      stats: [["영업기회", num(opp.total)], ["견적", num(quo.total)], ["지원 대기", num(sup.open)], ["정체(막힘)", d.sales ? num((d.sales.statuses || {}).blocked || 0) + "건" : "—"]],
-      view: "sales",
-    });
-
-    L[3].push({
-      k: "outreach", big: true, icon: "🎯", title: "영실이(영업 실행)", src: ["outreach"],
-      sub: !ot ? "현황을 읽지 못했습니다" : (otCfg.mode === "auto"
-        ? "완전 자동 발송 중 · 대기 " + num(otCnt.queued || 0) + "건"
-        : "승인 후 발송 · 대기 " + num(otCnt.queued || 0) + "건 · 승인 " + num(otCnt.approved || 0) + "건"),
-      dom: "GET /v1/platform/outreach/status",
-      st: !ot ? "warn" : (otCfg.mode === "auto" ? "live" : (otCnt.queued ? "idle" : "off")),
-      stLabel: !ot ? "확인 불가" : (otCfg.mode === "auto" ? "자동 발송" : "승인 대기"),
-      badge: ot ? "발송 " + num(otCnt.sent || 0) + "건" : "",
-      kpis: [["대기", num(otCnt.queued || 0)], ["승인", num(otCnt.approved || 0)], ["발송", num(otCnt.sent || 0)], ["실패", num(otCnt.failed || 0)], ["오늘", num(ot && ot.today && ot.today.sent)], ["상한", num(otCfg.daily_cap)]],
-      job: "통합 DB·발굴 리드에서 검증된 이메일만 골라 AIDODO 글로벌 비즈니스 그룹 명의의 4단계 안내 초안을 만들고, 승인된 건을 실제로 발송합니다. 회신이 온 건은 영업 5축 기회로 넘길 수 있습니다.",
-      input: "통합 DB 1.16억+ 건 · 24시 발굴 리드 · 어드민 승인",
-      output: "메일·SNS 초안 → 발송 → 영업 5축 기회",
-      stats: [["대기", num(otCnt.queued || 0)], ["승인 대기", num(otCnt.approved || 0)], ["오늘 발송", (ot ? num(ot.today && ot.today.sent) : "—") + " / " + num(otCfg.daily_cap)], ["제외", num(otCnt.rejected || 0)]],
+      kpis: [
+        ["영업기회", num(opp.total)], ["진행", num(opp.open)], ["견적 초안", num(quo.draft)], ["승인 견적", num(quo.approved)],
+        ["대기 초안", num(otCnt.queued || 0)], ["발송", num(otCnt.sent || 0)], ["캐미 누적", num(msum.total)],
+      ],
+      job: "AIDODO 영업 5축 — 1축 입구 통합(아웃바운드 캐미→캐리→영실이→보내미 + 인바운드 고도리·도리·판크·도도 MCP, 담당 본부 배정·법률/비수탁 경계 1차 필터) · 2축 3가지 수익 모델 자동 분류(즉시형 / 성과·중개형 / 도입·구축형) · 3축 PPR 승인선(A0~A3 자동, A4~A5 만 도도 광장 → 의장 결재함) · 4축 수주 → Pay 원장 기록 + cloud/kamf/cs 자동 활성화 · 5축 무인 운영 & RSI 환류(셈이·비추미·검수미 실측 → 실수 노트 → 가르미 교육 환류).",
+      input: "아웃바운드 4단(캐미→캐리→영실이→보내미) + 인바운드(고도리·도리·판크·도도 MCP)",
+      output: "수주 → Pay 원장 · cloud/kamf/cs 온보딩 · RSI 환류",
+      stats: [
+        ["캐리 확보", otCarried ? ("이메일 " + num(otCarried.email) + " · SNS " + num(otCarried.sns)) : "—"],
+        ["대기 초안", num(otCnt.queued || 0) + "건"],
+        ["수주", num(quo.accepted) + "건"],
+        ["지원 대기", num(sup.open) + "건"],
+      ],
       view: "outreach",
     });
 
@@ -12847,6 +13184,296 @@
     if (chk) chk.addEventListener("change", () => { state.trade.includeTest = !!chk.checked; loadTradeView().catch(handleErr); });
   })();
 
+  // ── 💳 Pay 결제·송금 관제 (GET /v1/platform/pay/overview · /v1/kamf/pay-welfare · /v1/platform/trace/pay/config·summary) ──
+  async function loadPayView() {
+    if (state.pay.loading) return;
+    state.pay.loading = true;
+    try {
+      const [overview, welfare, pg, ledger] = await Promise.all([
+        api("/v1/platform/pay/overview"),
+        api("/v1/kamf/pay-welfare?limit=10").catch(() => null),
+        api("/v1/platform/trace/pay/config").catch(() => null),
+        api("/v1/platform/trace/pay/summary").catch(() => null),
+      ]);
+      state.pay.data = overview;
+      state.pay.welfare = welfare;
+      state.pay.pg = pg;
+      state.pay.ledger = ledger;
+      renderPayView();
+    } catch (err) {
+      const el = $("#payGuardTable");
+      if (el) el.innerHTML = '<div class="empty"><b>Pay 관제 데이터를 읽지 못했습니다</b><span>' + esc((err && err.message) || "") + "</span></div>";
+      throw err;
+    } finally {
+      state.pay.loading = false;
+    }
+  }
+  function renderPayView() {
+    const d = state.pay.data || {};
+    const g = d.guardrails || {};
+    const x = d.x402 || {};
+    const pm = d.pro_meter || {};
+    const corp = d.corporate || {};
+    const wf = state.pay.welfare || {};
+    const pgc = state.pay.pg || {};
+    const pg = pgc.pg || {};
+    const ledger = state.pay.ledger || {};
+    const ls = ledger.summary || {};
+    const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const gd = g.platform_budget_defaults || {};
+    const wfCount = wf.count != null ? Number(wf.count) : null;
+    // KPI
+    put("payPlatforms", (g.platform_count != null ? num(g.platform_count) : "—") + "개");
+    put("payPlatformsSub", "정상 " + num(g.active_count != null ? g.active_count : 0) + " · 정지 " + num(g.frozen_count != null ? g.frozen_count : 0));
+    put("payFreeze", g.emergency_freeze ? "ON · 정지" : "OFF · 해제");
+    put("payFreezeSub", "기본 해제 · pay.aidodo.kr 시뮬레이터");
+    put("payWelfareCount", wfCount != null ? num(wfCount) + "건" : "—");
+    put("payProRate", "₩" + (pm.rateKrwPerSec != null ? pm.rateKrwPerSec : "0.1") + "/초");
+    put("payProRateSub", pm.realMoney ? "실결제" : "테스트 포인트 전용 · x402_test_points");
+    put("payLedger", num(ls.count != null ? ls.count : 0) + "건");
+    put("payLedgerSub", "PG " + (pg.connected ? "연결" : "미연결(" + (pg.mode || "queue_only") + ")"));
+    put("payReady", x.ready_for_real_payment ? "전환 가능" : (corp.status || "법인 설립 후"));
+    put("payReadySub", (x.mode || "—") + " · " + (x.network || "—") + " · pay_to " + (x.pay_to_configured ? "설정" : "미설정"));
+    // 13개 도메인 지출 버킷
+    const gmeta = document.getElementById("payGuardMeta");
+    if (gmeta) gmeta.textContent = (g.source || "") + " · 긴급정지 " + (g.emergency_freeze ? "ON" : "OFF") + " · 기본 일일 $" + (gd.dailyLimitUsd != null ? gd.dailyLimitUsd : 0.5) + " / 월간 $" + (gd.monthlyLimitUsd != null ? gd.monthlyLimitUsd : 5);
+    const gnote = document.getElementById("payGuardNote");
+    if (gnote) gnote.innerHTML = esc(g.emergency_freeze_note || "") + " 기본값 — 도메인별 일일 $" + esc(gd.dailyLimitUsd != null ? gd.dailyLimitUsd : "0.5") + " · 월간 $" + esc(gd.monthlyLimitUsd != null ? gd.monthlyLimitUsd : "5") + " · 전역 건당 $" + esc((g.policy && g.policy.maxPerTxUsd) || "0.5") + " · 일일 $" + esc((g.policy && g.policy.dailyLimitUsd) || "2") + " · 월간 $" + esc((g.policy && g.policy.monthlyLimitUsd) || "20") + ".";
+    const gwrap = document.getElementById("payGuardTable");
+    if (gwrap) {
+      const plats = Array.isArray(g.platforms) ? g.platforms : [];
+      gwrap.innerHTML = plats.length
+        ? '<table class="tbl stack-sm"><thead><tr><th>도메인 (12+1 플랫폼)</th><th class="hide-sm">호스트</th><th class="hide-sm">역할</th><th class="num">일일 한도</th><th class="num hide-sm">월간 한도</th><th>긴급정지</th></tr></thead><tbody>' +
+          plats.map((p) => '<tr><td><b>' + esc(p.name) + '</b> <span class="tiny muted mono">' + esc(p.key) + '</span></td>' +
+            '<td class="hide-sm">' + esc(p.host) + '</td><td class="hide-sm">' + esc(p.role) + '</td>' +
+            '<td class="num">$' + Number(p.daily_limit_usd || 0).toFixed(2) + '</td>' +
+            '<td class="num hide-sm">$' + Number(p.monthly_limit_usd || 0).toFixed(2) + '</td>' +
+            '<td>' + (p.freeze ? '<span class="badge b-blocked">긴급정지</span>' : '<span class="badge b-executed">정상</span>') + '</td></tr>').join("") +
+          '</tbody></table>'
+        : '<div class="empty"><b>13개 도메인 정책을 읽지 못했습니다</b><span>GET /v1/platform/pay/overview</span></div>';
+    }
+    // 긴급정지 · 수금 금고 · 송금 레일
+    const eb = document.getElementById("payEmergencyBody");
+    if (eb) {
+      const tr = g.treasury || {};
+      const rm = g.remittance || {};
+      const main = rm.mainRail || {};
+      const supp = Array.isArray(rm.supplementaryRails) ? rm.supplementaryRails : [];
+      eb.innerHTML = '<div class="pg-kv">' +
+        '<div class="pg-box"><b>긴급정지 (Emergency Freeze)</b><span>' + (g.emergency_freeze ? '<span class="badge b-blocked">ON · 정지</span>' : '<span class="badge b-executed">OFF · 해제</span>') + ' 전역·도메인별 개별 스위치 · PQC 2차 승인(' + esc((g.policy && g.policy.pqc && g.policy.pqc.primaryScheme) || "ML-DSA-65") + ')</span></div>' +
+        '<div class="pg-box"><b>수금 금고 (Treasury)</b><span>' + esc(tr.provider || "Safe") + ' ' + esc(tr.threshold || "2-of-3") + ' · 입금 전용(' + (tr.depositOnly ? "예" : "—") + ') · 에이전트 출금 한도 $' + esc(tr.agentWithdrawLimitUsd != null ? tr.agentWithdrawLimitUsd : 0) + ' · PQC 로테이션 ' + esc(tr.pqcRotationDays || 30) + '일 · 개인키 ' + (tr.privateKeyStored ? "있음" : "0") + '</span></div>' +
+        '<div class="pg-box"><b>해외송금 파트너 레일</b><span>' + esc(rm.status || "법인 설립 후 파트너 제휴 대기") + ' · 비수탁(custody ' + (rm.custody ? "있음" : "없음") + ') · 메인 ' + esc((main.nameKo || main.name || "SentBe") + (main.products ? " (" + (main.products || []).join(", ") + ")" : "")) + (supp.length ? " · 보완 " + esc(supp.map((r) => r.nameKo || r.name).join(" · ")) : "") + '</span></div>' +
+        '<div class="pg-box"><b>정책 원칙</b><span>' + esc((rm.principles || []).join(" · ") || "비수탁 · 개인키 0") + '</span></div>' +
+        '</div>';
+    }
+    const em = document.getElementById("payEmergencyMeta");
+    if (em) em.textContent = "비수탁 · 개인키 0 · 시뮬레이터 기본값";
+    // x402 · 실결제 전환
+    const xb = document.getElementById("payX402Body");
+    if (xb) {
+      const prods = Array.isArray(x.products) ? x.products : [];
+      const blockers = Array.isArray(x.blockers) ? x.blockers : [];
+      const stages = Array.isArray(corp.stages) ? corp.stages : [];
+      xb.innerHTML = '<div class="pg-kv">' +
+        '<div class="pg-box"><b>x402 결제 모드</b><span>' + esc(x.mode || "—") + ' · ' + esc(x.network || "—") + (x.testnet ? " (테스트넷)" : " (메인넷)") + ' · settle_before_serve ' + (x.settle_before_serve ? "예" : "아니오") + ' · facilitator ' + esc(x.facilitator || "—") + '</span></div>' +
+        '<div class="pg-box"><b>수신 주소 (X402_PAY_TO)</b><span>' + (x.pay_to_configured ? '<span class="badge b-executed">설정됨</span> 수신 전용 공개 주소' : '<span class="badge b-blocked">미설정</span> 비수탁 수신 주소 없음 — mock 모드') + '</span></div>' +
+        '<div class="pg-box"><b>유료 상품 (USDC)</b><span>' + (prods.length ? prods.map((p) => esc(p.name) + ' $' + Number(p.usd || 0).toFixed(2) + ' <span class="mono tiny">' + esc(p.path) + '</span>').join(" · ") : "—") + '</span></div>' +
+        '<div class="pg-box"><b>PG 준비 상태</b><span>' + (pg.connected ? '<span class="badge b-executed">연결</span>' : '<span class="badge b-awaiting_approval">미연결</span>') + ' ' + esc(pg.label || "참조 구현 · 파트너 계약 전") + '</span></div>' +
+        '</div>' +
+        (blockers.length ? '<p class="mg-note" style="margin-top:9px"><b>실결제 전환 전 남은 것:</b> ' + blockers.map(esc).join(" · ") + '</p>' : '<p class="mg-note" style="margin-top:9px"><b>실결제 전환 조건 충족</b></p>') +
+        '<div class="pg-steps" style="margin-top:8px">' + stages.map((s2) => '<span class="i">' + esc(s2.label || s2.key) + ' · ' + esc(s2.state || "") + '</span>').join('<span aria-hidden="true">→</span>') + '</div>' +
+        '<p class="tiny muted" style="margin-top:7px">' + esc(corp.note || "") + '</p>';
+    }
+    const xm = document.getElementById("payX402Meta");
+    if (xm) xm.textContent = (x.mode || "mock") + " · " + (x.network || "base-sepolia") + " · " + (x.ready_for_real_payment ? "전환 가능" : "법인 설립 후 실결제");
+    // 캄프 송금·복지 사전신청
+    const wb = document.getElementById("payWelfareBody");
+    if (wb) {
+      const items = Array.isArray(wf.items) ? wf.items : [];
+      wb.innerHTML = items.length
+        ? '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr><th>접수번호</th><th>요약</th><th class="hide-sm">고객</th><th>상태</th><th class="hide-sm">접수</th></tr></thead><tbody>' +
+          items.map((it) => '<tr><td class="mono">' + esc(it.receipt_no || "—") + '</td><td>' + esc((it.summary || "").slice(0, 120)) + '</td><td class="hide-sm">' + esc(it.customer_name || "—") + '<br><span class="tiny muted">' + esc(it.customer_contact || "") + '</span></td><td>' + badge({ auto_resolved: "executed", in_progress: "new", needs_owner_approval: "awaiting_approval", approved: "approved", done: "closed" }[it.status] || "closed", it.status || "—") + '</td><td class="hide-sm tiny muted">' + esc(fmtTime(it.created_at)) + '</td></tr>').join("") +
+          '</tbody></table></div>'
+        : '<div class="empty"><b>아직 사전신청이 없습니다</b><span>KAMF MY·사장님 포털의 「💳 Pay 송수신 · 외국인 근로자 복지」 사전신청이 접수되면 여기에 표시됩니다 (GET /v1/kamf/pay-welfare).</span></div>';
+    }
+    const wm = document.getElementById("payWelfareMeta");
+    if (wm) wm.textContent = "GET /v1/kamf/pay-welfare · " + (wfCount != null ? num(wfCount) + "건" : "—");
+    // PRO 초당 0.1원 테스트 포인트
+    const pb = document.getElementById("payProBody");
+    if (pb) {
+      pb.innerHTML = '<div class="pg-kv">' +
+        '<div class="pg-box"><b>초당 0.1원 미터링</b><span>₩' + esc(pm.rateKrwPerSec != null ? pm.rateKrwPerSec : 0.1) + '/초 · 분당 ₩' + esc(pm.rateKrwPerMin != null ? pm.rateKrwPerMin : 6) + ' · 시간당 ₩' + esc(pm.rateKrwPerHour != null ? pm.rateKrwPerHour : 360) + ' · ' + esc(pm.meteringMode || "per_second") + '</span></div>' +
+        '<div class="pg-box"><b>정산 레일</b><span>' + esc(pm.settlementRail || "x402_test_points") + ' · realMoney ' + (pm.realMoney ? "true" : "false") + ' · testPoints ' + (pm.testPoints ? "true" : "false") + '</span></div>' +
+        '<div class="pg-box"><b>초기 지급 · 상한</b><span>' + esc(pm.initialGrantPoints != null ? pm.initialGrantPoints : 100) + 'P 지급 · 최대 잔액 ' + esc(pm.maxBalancePoints != null ? pm.maxBalancePoints : 1000) + 'P</span></div>' +
+        '<div class="pg-box"><b>안내</b><span>' + esc(pm.disclaimer || "실제 결제가 아닌 테스트 포인트입니다.") + '</span></div>' +
+        '</div>';
+    }
+    const pm2 = document.getElementById("payProMeta");
+    if (pm2) pm2.textContent = "GET /v1/pro/amateur-meter/config · x402_test_points";
+    // TRACE × PAY 원장 · PG
+    const lb = document.getElementById("payLedgerBody");
+    if (lb) {
+      const states = Array.isArray(ls.byState) ? ls.byState : [];
+      const rates = Array.isArray(pgc.rates) ? pgc.rates : [];
+      lb.innerHTML = '<div class="pg-kv">' +
+        '<div class="pg-box"><b>원장 요약</b><span>총 ' + num(ls.count || 0) + '건 · gross ₩' + num(ls.gross || 0) + ' · fee ₩' + num(ls.fee || 0) + ' · settlement ₩' + num(ls.settlement || 0) + (states.length ? " · " + states.map((x2) => esc(x2.state || x2.key || "") + " " + num(x2.count || 0)).join(" · ") : "") + '</span></div>' +
+        '<div class="pg-box"><b>PG · 실결제 상태</b><span>' + esc(pg.label || "참조 구현 · 파트너 계약 전 — 실자금 결제 불가(결제·정산 대기 큐로만 기록)") + '</span></div>' +
+        '<div class="pg-box"><b>표준 수수료율</b><span>' + (rates.length ? rates.map((r) => esc(r.label || r.key)).join(" · ") : "—") + '</span></div>' +
+        '<div class="pg-box"><b>안내</b><span>' + esc(pgc.notice || ledger.note || "금액의 최종 원천은 billing_events(정산 엔진)입니다.") + '</span></div>' +
+        '</div>';
+    }
+    const lm = document.getElementById("payLedgerMeta");
+    if (lm) lm.textContent = "GET /v1/platform/trace/pay/config · /summary · 갱신 " + liveClockText(new Date());
+    const nav = document.getElementById("navPay");
+    if (nav) { const n = wfCount || 0; nav.textContent = String(n); nav.className = "count" + (n ? "" : " zero"); }
+  }
+
+  // ── 🌐 Job 고용·리뷰 관제 (GET /v1/job/health · roadmap · cases · interview · admin/reviews) ──
+  async function loadJobView() {
+    if (state.job.loading) return;
+    state.job.loading = true;
+    try {
+      const qs = new URLSearchParams({ limit: "100", sort: state.job.sort || "recent" });
+      if (state.job.q) qs.set("q", state.job.q);
+      const [health, roadmap, reviews, cases, interview] = await Promise.all([
+        api("/v1/job/health"),
+        api("/v1/job/roadmap").catch(() => null),
+        api("/v1/job/admin/reviews?" + qs.toString()).catch((e) => ({ ok: false, error: String((e && e.message) || e), reviews: [], total: 0, stats: {} })),
+        api("/v1/job/cases?limit=1").catch(() => null),
+        api("/v1/job/interview?country=JP&track=it&lang=ko").catch(() => null),
+      ]);
+      state.job.health = health;
+      state.job.roadmap = roadmap;
+      state.job.reviews = reviews;
+      state.job.cases = cases;
+      state.job.interview = interview;
+      renderJobView();
+    } catch (err) {
+      const el = $("#jobReviewList");
+      if (el) el.innerHTML = '<div class="empty"><b>Job 관제 데이터를 읽지 못했습니다</b><span>' + esc((err && err.message) || "") + "</span></div>";
+      throw err;
+    } finally {
+      state.job.loading = false;
+    }
+  }
+  function renderJobView() {
+    const h = state.job.health || {};
+    const rm = state.job.roadmap || {};
+    const rr = state.job.reviews || {};
+    const cs = state.job.cases || {};
+    const iv = state.job.interview || {};
+    const st = rr.stats || {};
+    const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const tracks = Array.isArray(iv.tracks) ? iv.tracks : [];
+    const questions = Array.isArray(iv.questions) ? iv.questions : [];
+    const casesTotal = cs.total != null ? cs.total : h.cases;
+    put("jobCases", casesTotal != null ? num(casesTotal) + "건" : "—");
+    const cmeta = cs.meta || {};
+    const countries = Array.isArray(cmeta.countries) ? cmeta.countries : [];
+    put("jobCasesSub", countries.length ? "국가 " + countries.length + "곳(" + countries.map((x) => x.code).join("·") + ") · 확인 " + (cs.checked_at || h.checked_at || "—") : "국가·비자별 노동·체류·출입국");
+    put("jobInterview", tracks.length ? tracks.length + "트랙" : "—");
+    put("jobInterviewSub", "질문 " + questions.length + "문항 · v" + (iv.interview_version || h.interview_version || "—"));
+    put("jobStage1", h.stage === 1 || h.stage === 2 ? "오픈" : "—");
+    put("jobStage2", h.stage2_enabled ? "오픈" : "잠금 🔒");
+    put("jobStage2Sub", "JOB_STAGE2_ENABLED=" + (h.stage2_enabled ? "true" : "false"));
+    put("jobReviews", num(rr.total != null ? rr.total : st.total || 0) + "건");
+    put("jobReviewsSub", "공개 " + num(st.total || 0) + " · 전체 " + num(st.all_total != null ? st.all_total : rr.total || 0));
+    put("jobReports", num(st.reported_total || 0) + " / " + num(st.blocked_total || 0));
+    put("jobReportsSub", "신고 리뷰 · 차단 리뷰");
+    // 잠금 상태 패널
+    const sb = document.getElementById("jobStageBody");
+    if (sb) {
+      const stages = Array.isArray(rm.stages) ? rm.stages : [];
+      sb.innerHTML = '<div class="pg-steps" style="margin-bottom:9px"><span class="i">1단계 · ' + ((h.stage || rm.stage) >= 1 ? "오픈" : "—") + '</span><span aria-hidden="true">→</span><span class="i">2단계 · ' + (h.stage2_enabled ? "오픈" : "잠금(JOB_STAGE2_ENABLED=false)") + '</span></div>' +
+        '<p class="mg-note" style="margin:0 0 9px">' + esc(h.stage2_note || "2단계 오픈 예정 — 직업알선 법률 검토 완료 후 개시합니다.") + ' · 언어 ' + esc((h.languages || []).join(" · ") || "—") + ' · ' + esc(h.principle || "") + '</p>' +
+        (stages.length ? '<div class="pg-kv">' + stages.map((x) => '<div class="pg-box"><b>' + esc(x.title || x.key) + (x.locked ? ' <span class="badge b-blocked">잠금</span>' : ' <span class="badge b-executed">오픈</span>') + '</b><span>' + esc(x.summary || "") + (Array.isArray(x.items) && x.items.length ? "<br>· " + x.items.map(esc).join("<br>· ") : "") + '</span></div>').join("") + '</div>' : '<div class="empty"><span>로드맵을 읽지 못했습니다</span></div>');
+    }
+    const sm = document.getElementById("jobStageMeta");
+    if (sm) sm.textContent = "GET /v1/job/health · /roadmap · 확인 " + (h.checked_at || "—");
+    // 리뷰 목록
+    const lb = document.getElementById("jobReviewList");
+    if (lb) {
+      const rows = Array.isArray(rr.reviews) ? rr.reviews : [];
+      if (!rr.ok && rr.error) {
+        lb.innerHTML = '<div class="empty"><b>관리자 리뷰 API를 읽지 못했습니다</b><span>' + esc(rr.error) + '</span></div>';
+      } else if (!rows.length) {
+        lb.innerHTML = '<div class="empty"><b>' + (state.job.q ? "검색 결과가 없습니다" : "아직 등록된 회원 리뷰가 없습니다") + '</b><span>job.aidodo.kr에서 통합회원 로그인 후 작성한 경험 리뷰가 여기에 쌓입니다. 신고가 들어오면 [차단]으로 공개 목록에서 숨기고 [해제]로 되돌릴 수 있습니다.</span></div>';
+      } else {
+        lb.innerHTML = rows.map((r) => {
+          const reps = Array.isArray(r.reports) ? r.reports : [];
+          const acts = '<button class="btn ' + (r.blocked ? "btn-ghost" : "btn-dark") + ' btn-sm" type="button" data-jobblock="' + esc(r.id) + '" data-jobblocked="' + (r.blocked ? "1" : "0") + '">' + (r.blocked ? "차단 해제" : "차단") + '</button>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-jobdel="' + esc(r.id) + '">삭제</button>';
+          return '<div class="jb-review' + (r.blocked ? " blocked" : "") + '" data-jobreview="' + esc(r.id) + '">' +
+            '<div class="top"><span class="badge b-' + (r.blocked ? "blocked" : "new") + '">' + (r.blocked ? "차단됨" : "공개") + '</span>' +
+            '<span class="tiny muted">' + esc([r.country, r.visa, r.situation].filter(Boolean).join(" · ")) + '</span>' +
+            '<b>' + esc(r.title || "(제목 없음)") + '</b>' +
+            (r.member_attached ? '<span class="badge b-executed">회원</span>' : '') +
+            (r.is_test ? '<span class="badge b-awaiting_approval">TEST</span>' : '') +
+            '<span class="sp"></span><span class="tiny muted">' + esc(fmtTime(r.created_at)) + '</span></div>' +
+            '<p>' + esc(r.content || "") + '</p>' +
+            '<div class="tiny muted">작성자 ' + esc(r.author_name || "—") + ' · 도움됐어요 ' + num(r.helpful_count || 0) + ' · 신고 ' + num(r.report_count || 0) + (r.blocked_note ? " · 차단 메모: " + esc(r.blocked_note) : "") + '</div>' +
+            (reps.length ? '<div class="tiny muted" style="margin-top:4px">신고 사유: ' + reps.map((x) => esc((x.reason || "(사유 없음)") + " · " + fmtTime(x.at))).join(" ; ") + '</div>' : '') +
+            '<div class="ft">' + acts + '</div></div>';
+        }).join("");
+      }
+    }
+    const rmeta = document.getElementById("jobReviewMeta");
+    if (rmeta) rmeta.textContent = "GET /v1/job/admin/reviews · " + num(rr.total != null ? rr.total : 0) + "건" + (state.job.q ? " · 검색 " + state.job.q : "");
+    // 모의 사전면접 · 사례 DB
+    const mb = document.getElementById("jobMetaBody");
+    if (mb) {
+      const cty = countries.map((x) => '<span class="i">' + esc((x.flag || "") + " " + (x.name || x.code)) + ' ' + num(x.count || 0) + '</span>').join("<span aria-hidden=\"true\">·</span>");
+      const trk = tracks.map((x) => '<span class="i">' + esc(x.label || x.key) + '</span>').join("<span aria-hidden=\"true\">·</span>");
+      mb.innerHTML = '<div class="pg-kv">' +
+        '<div class="pg-box"><b>사례 DB (' + esc(casesTotal != null ? num(casesTotal) + "건" : "—") + ')</b><span>' + (cty || "국가별 사례") + ' · 확인 기준일 ' + esc(cs.checked_at || h.checked_at || "—") + '</span></div>' +
+        '<div class="pg-box"><b>모의 사전면접 (' + esc(iv.interview_version || h.interview_version || "—") + ')</b><span>트랙: ' + (trk || "—") + '</span></div>' +
+        '<div class="pg-box"><b>샘플 질문 (' + esc(iv.country_name || iv.country || "JP") + ' · ' + esc(iv.track_label || iv.track || "it") + ')</b><span>' + (questions[0] && questions[0].question ? esc(questions[0].question) : "—") + '</span></div>' +
+        '<div class="pg-box"><b>원칙</b><span>' + esc(h.principle || "법률 자문·유료 직업알선·비자 대행 없음") + '</span></div>' +
+        '</div>';
+    }
+    const mm = document.getElementById("jobMetaMeta");
+    if (mm) mm.textContent = "GET /v1/job/cases · /interview · /health · 갱신 " + liveClockText(new Date());
+    const nav = document.getElementById("navJob");
+    if (nav) { const n = Number(st.reported_total || 0); nav.textContent = String(n); nav.className = "count" + (n ? "" : " zero"); }
+  }
+  (function bindPayJobViews() {
+    if ($("#payRefresh")) $("#payRefresh").addEventListener("click", () => loadPayView().then(() => toast("Pay 관제를 새로 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#jobRefresh")) $("#jobRefresh").addEventListener("click", () => loadJobView().then(() => toast("Job 관제를 새로 읽었습니다.", "ok")).catch(handleErr));
+    if ($("#jobReviewSearch")) $("#jobReviewSearch").addEventListener("click", () => {
+      state.job.q = ($("#jobReviewQ") && $("#jobReviewQ").value.trim()) || "";
+      state.job.sort = ($("#jobReviewSort") && $("#jobReviewSort").value) || "recent";
+      loadJobView().catch(handleErr);
+    });
+    if ($("#jobReviewSort")) $("#jobReviewSort").addEventListener("change", () => {
+      state.job.sort = $("#jobReviewSort").value || "recent";
+      loadJobView().catch(handleErr);
+    });
+    if ($("#jobReviewQ")) $("#jobReviewQ").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if ($("#jobReviewSearch")) $("#jobReviewSearch").click(); } });
+    document.addEventListener("click", async (e) => {
+      const blk = e.target.closest("[data-jobblock]");
+      if (blk) {
+        const id = blk.getAttribute("data-jobblock");
+        const wasBlocked = blk.getAttribute("data-jobblocked") === "1";
+        try {
+          await api("/v1/job/admin/reviews/" + encodeURIComponent(id) + "/block", { method: "POST", body: { blocked: !wasBlocked, note: wasBlocked ? "" : "관리자 콘솔 차단" } });
+          toast(wasBlocked ? "차단을 해제했습니다." : "리뷰를 차단했습니다. 공개 목록에서 숨겨집니다.", "ok");
+          await loadJobView();
+        } catch (err) { handleErr(err); }
+        return;
+      }
+      const del = e.target.closest("[data-jobdel]");
+      if (del) {
+        const id = del.getAttribute("data-jobdel");
+        if (!window.confirm("이 리뷰를 삭제할까요? 되돌릴 수 없습니다.")) return;
+        try {
+          await api("/v1/job/admin/reviews/" + encodeURIComponent(id), { method: "DELETE" });
+          toast("리뷰를 삭제했습니다.", "ok");
+          await loadJobView();
+        } catch (err) { handleErr(err); }
+      }
+    });
+  })();
+
   function switchView(v) {
     state.view = v;
     if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
@@ -12861,7 +13488,7 @@
       const ab = anchor.getBoundingClientRect();
       side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
-    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "pay", "job", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -12889,6 +13516,8 @@
     if (v === "settlements") loadSettlementsView().catch(handleErr);
     if (v === "pro") loadProView().catch(handleErr);
     if (v === "trade") loadTradeView().catch(handleErr);
+    if (v === "pay") loadPayView().catch(handleErr);
+    if (v === "job") loadJobView().catch(handleErr);
     if (v === "role") loadRolePreview().catch(handleErr);
   }
 
@@ -12896,7 +13525,7 @@
   //   "실시간 돌아가는 상황이 어드민에서 파악할 수 있게" — 열린 탭을 20초마다 조용히 다시 읽고,
   //   입력 중(포커스가 input/select에 있거나 모달이 열려 있거나 탭이 숨겨졌을 때)는 건드리지 않는다.
   const AUTO_POLL_MS = 20000;
-  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "trace", "rsi"];
+  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "pay", "job", "trace", "rsi"];
   function liveClockText(d) {
     try {
       const en = (document.documentElement.lang || "ko").indexOf("en") === 0;
@@ -13034,6 +13663,8 @@
       else if (v === "mining") await loadMining();
       else if (v === "outreach") await loadOutreach();
       else if (v === "sales") { await loadSaleAx({ skipDetail: true }); await loadSales(); }
+      else if (v === "pay") await loadPayView();
+      else if (v === "job") await loadJobView();
       else if (v === "trace") { await loadUnifiedTrace(true); await loadDodoQueue(true); await loadWorklog(true); await loadRsi(true); }
       else if (v === "rsi") { await loadRsi(true); }
     } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
