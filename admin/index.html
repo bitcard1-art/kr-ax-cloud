@@ -1641,10 +1641,11 @@
                 <div class="ovb-title"><b data-ov="a1Title">통합 DB 자산</b><small>DB Assets</small></div>
                 <span class="ovb-chip" id="ovbDbChip">—</span>
               </div>
-              <div class="ovb-metrics c3">
+              <div class="ovb-metrics c4">
                 <div class="ovb-m"><div class="k" data-ov="a1Stores">전체 매장</div><div class="v" id="ovbDbStores">—</div><div class="s" id="ovbDbStoresSub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a1Leads">B2B 리드</div><div class="v" id="ovbDbLeads">—</div><div class="s" id="ovbDbLeadsSub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a1Today">오늘 신규</div><div class="v" id="ovbDbToday">—</div><div class="s" id="ovbDbTodaySub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a1G2b">조달 낙찰 (G2B)</div><div class="v" id="ovbG2b">—</div><div class="s" id="ovbG2bSub">—</div></div>
               </div>
               <div class="ovb-card-foot">
                 <button class="btn btn-ghost btn-sm" data-view="db" type="button" data-ov="a1Btn">통합 DB 보기</button>
@@ -2453,6 +2454,27 @@
           </div>
         </div>
 
+        <!-- 🏛️ 조달청 나라장터 (G2B) — 낙찰정보(15129397) · 사용자정보(15129466) 라이브 요약 -->
+        <div class="panel" id="g2bPanel">
+          <div class="panel-head">
+            <h3>🏛️ 조달청 나라장터 (G2B) <span class="mg-worker-badge" id="g2bBadge">—</span></h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="g2bMeta">GET /v1/g2b/status</span>
+          </div>
+          <div class="panel-body">
+            <p class="mg-note">조달청 <b>낙찰정보(15129397)</b> · <b>사용자정보(15129466)</b> 공개 API 수집 집계입니다. 값은 라이브 <code class="mono">GET /v1/g2b/status</code> · <code class="mono">GET /v1/public/stats</code> 에서 매 갱신마다 다시 읽고, 20초 자동 갱신에 함께 올라옵니다.</p>
+            <div class="stats mg-stats" id="g2bCards">
+              <div class="stat blue"><div class="k">낙찰 내역 <span class="tiny muted">2026년</span></div><div class="v" id="g2bAwards">—</div><div class="s" id="g2bAwardsSub">물품 — · 공사 — · 용역 — · 외자 —</div></div>
+              <div class="stat green"><div class="k">낙찰금액 합계</div><div class="v" id="g2bAmount">—</div><div class="s" id="g2bAmountSub">수집 기간 —</div></div>
+              <div class="stat"><div class="k">낙찰업체 실적 인덱스</div><div class="v" id="g2bWinners">—</div><div class="s">사업자번호별 낙찰 건수·금액·최근일</div></div>
+              <div class="stat"><div class="k">수요기관 <span class="tiny muted">발주기관</span></div><div class="v" id="g2bOrgs">—</div><div class="s" id="g2bOrgsSub">낙찰 실적 보유 —</div></div>
+              <div class="stat"><div class="k">조달업체 <span class="tiny muted">최근 3개년 실시간</span></div><div class="v" id="g2bSuppliers">—</div><div class="s" id="g2bSuppliersSub">사용자정보 15129466</div></div>
+              <div class="stat hot"><div class="k">아카이브 포함 전체</div><div class="v" id="g2bAllSuppliers">—</div><div class="s" id="g2bAllSub">조달업체 — · 수요기관 —</div></div>
+            </div>
+            <p class="tiny muted" id="g2bArchiveNote" style="margin-top:10px;line-height:1.55"></p>
+          </div>
+        </div>
+
         <div class="panel">
           <div class="panel-head">
             <h3>검색 · 필터</h3>
@@ -3239,6 +3261,7 @@
     pro: { status: "", experts: [], consults: null },
     am: { data: null, sel: "", loading: false, at: null, failed: [] },
     db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
+    g2b: { data: null, loading: false },
     mining: {
       data: null,
       daily: null,
@@ -4197,11 +4220,12 @@
     ko: {
       boardTitle: "🗺️ AIDODO 전체 상황판",
       boardMeta: "갱신 {t} · 통합 DB · 발굴·보강·발송 · CS · 영업 한눈에",
-      a1Title: "통합 DB 자산", a1Stores: "전체 통합 DB", a1Leads: "실시간 적재(매장·B2B)", a1Today: "오늘 신규", a1Btn: "통합 DB 보기",
-      a1Chip: "전사 DB · 캄프·B2B·KOTRA·국내기업",
+      a1Title: "통합 DB 자산", a1Stores: "전체 통합 DB", a1Leads: "실시간 적재(매장·B2B)", a1Today: "오늘 신규", a1G2b: "조달 낙찰 (G2B)", a1Btn: "통합 DB 보기",
+      a1Chip: "전사 DB · 캄프·B2B·KOTRA·국내기업·조달청",
       a1StoresSub: "정적 {st} + 실시간 {lv}",
       a1LeadsSub: "캄프 {stores} · B2B {leads}",
       a1TodaySub: "매장 +{stores} · B2B +{leads}",
+      a1G2bSub: "낙찰업체 {winners} · 수요기관 {orgs}",
       a2Title: "발굴 · 보강 · 발송", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
       a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미",
       a2Chip: "24시 파이프라인",
@@ -4224,11 +4248,12 @@
     en: {
       boardTitle: "🗺️ AIDODO Situation Board",
       boardMeta: "Updated {t} · DB · mining·enrich·outreach · CS · sales",
-      a1Title: "Integrated DB assets", a1Stores: "Total integrated DB", a1Leads: "Live stores · B2B", a1Today: "New today", a1Btn: "Open DB",
-      a1Chip: "KAMF · B2B · KOTRA · KR firms",
+      a1Title: "Integrated DB assets", a1Stores: "Total integrated DB", a1Leads: "Live stores · B2B", a1Today: "New today", a1G2b: "G2B awards", a1Btn: "Open DB",
+      a1Chip: "KAMF · B2B · KOTRA · KR firms · G2B",
       a1StoresSub: "static {st} + live {lv}",
       a1LeadsSub: "KAMF {stores} · B2B {leads}",
       a1TodaySub: "stores +{stores} · B2B +{leads}",
+      a1G2bSub: "winners {winners} · buyers {orgs}",
       a2Title: "Mining · Enrich · Outreach", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
       a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi",
       a2Chip: "24h pipeline",
@@ -4285,6 +4310,7 @@
         api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
         refreshLiveStats().catch(() => null),
       ]);
+      await loadG2bData().catch(() => null);
       renderOverviewBoard();
       renderOverviewFlow();
       if (typeof renderLiveBar === "function") renderLiveBar();
@@ -4318,6 +4344,16 @@
     const hasTodayL = newLeads !== undefined && newLeads !== null;
     ovSet("ovbDbToday", (hasTodayS || hasTodayL) ? "+" + num((Number(newStores) || 0) + (Number(newLeads) || 0)) : "—");
     ovSet("ovbDbTodaySub", (hasTodayS || hasTodayL) ? ovl("a1TodaySub", { stores: hasTodayS ? ovShort(newStores) : "—", leads: hasTodayL ? ovShort(newLeads) : "—" }) : "—");
+
+    // ①-b 조달청 나라장터(G2B) — /v1/public/stats.g2b(또는 /v1/g2b/status) 라이브 요약
+    const g2b = state.g2b.data || (state.live.stats && state.live.stats.g2b) || null;
+    if (g2b) {
+      ovSet("ovbG2b", g2b.awards == null ? "—" : num(g2b.awards) + "건");
+      ovSet("ovbG2bSub", ovl("a1G2bSub", { winners: num(g2b.award_winners), orgs: num(g2b.demand_orgs) }));
+    } else {
+      ovSet("ovbG2b", "—");
+      ovSet("ovbG2bSub", "—");
+    }
 
     // ② 발굴 · 보강 · 발송 — /v1/public/stats agents + daily-stats 캐리 누적 + /v1/platform/outreach/status
     const pubAgents = (state.live.stats && state.live.stats.agents) || {};
@@ -9546,6 +9582,93 @@
     return st;
   }
 
+  // ── 🏛️ 조달청 나라장터 (G2B) 요약 — /v1/public/stats.g2b(60초 캐시) 우선, 없으면 /v1/g2b/status 직접 ──
+  //   낙찰 내역(304,456건) · 낙찰업체 실적 인덱스(105,269곳) · 수요기관(24,226곳) · 조달업체(103,553곳)
+  //   · 아카이브 포함 전체 고유 수(896,657 / 88,146) — 하드코딩 없이 매 갱신마다 라이브 응답을 그대로 그린다.
+  function g2bFromStatus(st) {
+    const s = (st && st.stats) || {};
+    return {
+      version: (st && st.version) || null,
+      updated_at: (st && st.fetchedAt) || null,
+      awards: s.awards ?? null,
+      award_winners: s.award_winners ?? null,
+      demand_orgs: s.demand_orgs ?? null,
+      suppliers: s.suppliers ?? null,
+      award_summary: s.award_summary || null,
+      archive: s.archive || null,
+    };
+  }
+  async function loadG2bData(force = false) {
+    const live = state.live && state.live.stats && state.live.stats.g2b;
+    if (live && !force) { state.g2b.data = live; return live; }
+    if (state.g2b.loading && !force) return state.g2b.data;
+    state.g2b.loading = true;
+    try {
+      const st = await api("/v1/g2b/status");
+      state.g2b.data = g2bFromStatus(st);
+      return state.g2b.data;
+    } finally {
+      state.g2b.loading = false;
+    }
+  }
+  function g2bYmd(v) {
+    const s = String(v || "");
+    return /^\d{8}/.test(s) ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : "—";
+  }
+  function g2bAmountText(krw) {
+    const n = Number(krw);
+    if (krw === null || krw === undefined || krw === "" || !Number.isFinite(n)) return "—";
+    if (n >= 1e12) return (n / 1e12).toFixed(2) + "조 원";
+    if (n >= 1e8) return Math.round(n / 1e8).toLocaleString("ko-KR") + "억 원";
+    return num(n) + "원";
+  }
+  function g2bTimeText(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    try { return d.toLocaleString("ko-KR", { hour12: false, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return String(iso); }
+  }
+  function renderG2bPanel() {
+    if (!$("#g2bCards")) return;
+    const g = state.g2b.data;
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    const badge = $("#g2bBadge");
+    if (!g) {
+      ["g2bAwards", "g2bAmount", "g2bWinners", "g2bOrgs", "g2bSuppliers", "g2bAllSuppliers"].forEach((id) => set(id, "—"));
+      if (badge) badge.textContent = "집계 불가";
+      return;
+    }
+    const sum = g.award_summary || {};
+    const cat = sum.byCategory || {};
+    const arch = g.archive || {};
+    const union = arch.union || {};
+    set("g2bAwards", g.awards == null ? "—" : num(g.awards) + "건");
+    set("g2bAwardsSub", "물품 " + num(cat["물품"] ?? null) + " · 공사 " + num(cat["공사"] ?? null) + " · 용역 " + num(cat["용역"] ?? null) + " · 외자 " + num(cat["외자"] ?? null));
+    set("g2bAmount", g2bAmountText(sum.amountKrw));
+    set("g2bAmountSub", "수집 기간 " + g2bYmd(sum.range && sum.range.begin) + " ~ " + g2bYmd(sum.range && sum.range.end));
+    set("g2bWinners", g.award_winners == null ? "—" : num(g.award_winners) + "곳");
+    set("g2bOrgs", g.demand_orgs == null ? "—" : num(g.demand_orgs) + "곳");
+    set("g2bOrgsSub", sum.orgs != null ? "낙찰 실적 보유 " + num(sum.orgs) + "곳" : "발주기관");
+    set("g2bSuppliers", g.suppliers == null ? "—" : num(g.suppliers) + "곳");
+    set("g2bAllSuppliers", union.suppliers == null ? "—" : num(union.suppliers) + "곳");
+    set("g2bAllSub", "조달업체 " + num(union.suppliers ?? null) + " · 수요기관 " + num(union.demand_orgs ?? null));
+    if (badge) badge.textContent = "v" + (g.version || "—") + " · 갱신 " + g2bTimeText(g.updated_at);
+    const meta = $("#g2bMeta");
+    if (meta) meta.textContent = "GET /v1/g2b/status · GET /v1/public/stats.g2b";
+    const note = $("#g2bArchiveNote");
+    if (note) {
+      const parts = [];
+      if (arch.shards != null) parts.push("아카이브 " + num(arch.shards) + "샤드(Storage g2b/archive · 메모리 비적재)");
+      if (arch.suppliers) parts.push("조달업체 " + num(arch.suppliers.count) + "곳(" + num(arch.suppliers.shards) + "샤드)");
+      if (arch.demand_orgs) parts.push("수요기관 " + num(arch.demand_orgs.count) + "곳(" + num(arch.demand_orgs.shards) + "샤드)");
+      if (arch.awards) parts.push("낙찰 " + num(arch.awards.count) + "건(" + num(arch.awards.shards) + "샤드)");
+      if (sum.recent != null) parts.push("최근 낙찰 스냅샷 " + num(sum.recent) + "건");
+      if (sum.collected_at) parts.push("수집 " + g2bTimeText(sum.collected_at));
+      note.textContent = parts.join(" · ");
+      note.title = "아카이브 포함 전체 고유 수(중복 제거) — 조달업체 " + num(union.suppliers ?? null) + "곳 · 수요기관 " + num(union.demand_orgs ?? null) + "곳";
+    }
+  }
+
   function dbFillFilters(f) {
     $("#dbCountryLabel").textContent = f.country_label || "국가";
     const cSel = $("#dbCountry");
@@ -9587,6 +9710,9 @@
     if (!state.db.facets[fs]) await dbLoadFacets(fs);
     else dbFillFilters(state.db.facets[fs]);
     await dbSearch();
+    await refreshLiveStats().catch(() => {});
+    await loadG2bData().catch(() => null);
+    renderG2bPanel();
   }
 
   async function dbSearch({ quiet = false, retry = true } = {}) {
@@ -9628,6 +9754,9 @@
   // 자동 갱신 — 카드 수치와 현재 결과 목록만 조용히 다시 읽는다(입력·선택 상태 유지, 로딩 깜박임 없음).
   async function dbAutoRefresh() {
     await dbLoadStats(true);
+    await refreshLiveStats().catch(() => {});
+    await loadG2bData().catch(() => null);
+    renderG2bPanel();
     if (!state.db.busy) await dbSearch({ quiet: true });
   }
 
