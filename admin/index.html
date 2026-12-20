@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>AX Cloud · 통합 관리자</title>
-<meta name="description" content="AIDODO 10대 프로젝트 통합 관리자 — 문의 원장, 고객사(테넌트), 영업 5축(카탈로그 32종·사업성·견적·승인), TRACE 감사 로그, TRACE · GEO 경영관리.">
+<meta name="description" content="AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터) 통합 관리자 — 문의 원장, 고객사(테넌트), 영업 5축(카탈로그 32종·사업성·견적·승인), TRACE 감사 로그, TRACE · GEO 경영관리, RSI 자기개선, 도도 광장.">
 <style>
   :root{
     --navy:#0f1e3d; --navy-2:#16294f; --ink:#14203a; --muted:#5b6b86;
@@ -1325,7 +1325,7 @@
     .am-flow span{font-size:10px}
   }
 
-  /* ── 🛰️ 24시 자동화 워커 17기 6장 (판크 인격과 층 분리) ──────────── */
+  /* ── 🛰️ 24시 자동화 워커 9종 (판크 인격과 층 분리) ──────────── */
   .wk-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0b6b60;background:#e4faf6;border:1px solid #b7ece4;border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap;vertical-align:middle}
   .wk-band{margin-top:16px;border-radius:var(--radius);background:linear-gradient(135deg,#0f2038,#17324f 60%,#123a48);color:#e7eefb;padding:14px 16px 15px;box-shadow:var(--shadow);min-width:0}
   .wk-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:11px;min-width:0}
@@ -1347,7 +1347,7 @@
   @media (max-width:1180px){.wk-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:760px){.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-api{display:none}.wk-tag{margin-left:0;margin-top:6px}}
 
-  /* ── 💬 10대 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
+  /* ── 💬 13개 본부 본부장 회의 단톡방 (Executive Boardroom) ────────────── */
   .br-badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
   .br-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#3b4a66;white-space:nowrap}
   .br-chip .dot{width:6px;height:6px;flex:none}
@@ -1498,11 +1498,11 @@
   <div class="login-wrap">
     <div class="brand">
       <div class="brand-mark">AX</div>
-      <div class="brand-name">AX Cloud <small>AIDODO 10대 프로젝트 · 통합 관리자</small></div>
+      <div class="brand-name">AX Cloud <small>AIDODO 13개 도메인 · 통합 관리자</small></div>
     </div>
     <div class="card login-card">
       <h1>관리자 로그인</h1>
-      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 10대 프로젝트의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE·GEO 경영관리를 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
+      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터)의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE·GEO 경영관리·RSI 자기개선·도도 광장을 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
       <div id="loginAlert" class="alert err" role="alert"></div>
       <div class="sso-box" id="ssoBox" hidden>
         <span class="sso-ico" aria-hidden="true">SSO</span>
@@ -1528,7 +1528,7 @@
       </details>
       <div class="api-status"><span id="apiDot" class="dot"></span><span id="apiText">API 연결 확인 중…</span></div>
       <div class="login-note">
-        <b>운영자 전용</b> — 키를 잃어버렸다면 Render 서비스 <code class="mono">b2b-aidodo-api</code>의 환경변수에서 확인·재설정합니다.
+        <b>운영자 전용</b> — 키를 잃어버렸다면 서울 Lightsail 서버(<code class="mono">api.aidodo.kr</code>)의 환경변수에서 확인·재설정합니다.
         재설정하면 이전 키로는 즉시 접속할 수 없습니다.
       </div>
     </div>
@@ -1571,7 +1571,7 @@
     <nav class="side" id="sideNav" aria-label="Main" aria-hidden="true">
       <div class="side-head">
         <div class="brand-mark">AX</div>
-        <b>관리자 메뉴<small>통합 관리자 · 10개 프로젝트</small></b>
+        <b>관리자 메뉴<small>통합 관리자 · 13개 도메인</small></b>
         <button class="side-x" id="navClose" type="button" aria-label="메뉴 닫기">✕</button>
       </div>
       <div class="side-grp">
@@ -1641,6 +1641,8 @@
         <span class="lb-item" id="liveWorkers"><strong>캐미-매장</strong> —/5 가동</span>
         <span class="lb-item" id="liveRegion"><strong>캐미-권역</strong> —/16 가동</span>
         <span class="lb-item" id="liveSend"><strong>보내미</strong> —/5 가동</span>
+        <span class="lb-item" id="liveQa"><strong>검수미 QA</strong> —</span>
+        <span class="lb-item" id="liveEdu"><strong>가르미 교육</strong> —</span>
         <span class="lb-item" id="liveDelta">증감 —</span>
         <span class="lb-spacer"></span>
         <span class="lb-item" id="liveTotals">발굴 — · 매장 —</span>
@@ -1651,7 +1653,7 @@
         <div class="page-head">
           <div>
             <h2>통합 대시보드</h2>
-            <p>aidodo.kr · axc · b2b · bpo · cloud · kamf · pro · showcase · pay · geo — AIDODO 10대 프로젝트의 문의 접수와 고객사 작업 현황입니다.</p>
+            <p>aidodo.kr · axc · b2b · trade · cloud · bpo · pay · kamf · pro · showcase · geo · job · cs — AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터)의 문의 접수와 고객사 작업 현황입니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -1664,7 +1666,7 @@
           <div class="stat blue">
             <div class="k">전체 문의 접수</div>
             <div class="v" id="stInq">—</div>
-            <div class="s" id="stInqSub">10대 프로젝트 통합</div>
+            <div class="s" id="stInqSub">13개 도메인 통합</div>
           </div>
           <div class="stat">
             <div class="k">전체 고객사</div>
@@ -1734,7 +1736,7 @@
             </section>
             <section class="ovf-step s5">
               <div class="no">5단계 · 자기개선</div>
-              <div class="tt">가르미×에듀 · RSI<small>매일 06:00 · 피드백 환류</small></div>
+              <div class="tt">가르미×에듀 · RSI<small>매일 00·01·06·09시 · 피드백 환류</small></div>
               <div class="v" id="ovfEdu">—</div>
               <div class="s" id="ovfEduSub">—</div>
               <div class="foot">
@@ -1768,11 +1770,11 @@
                 <button class="btn btn-ghost btn-sm" data-view="db" type="button" data-ov="a1Btn">통합 DB 보기</button>
               </div>
             </section>
-            <!-- ② 발굴 · 보강 · 발송 (캐미 · 캐리 · 영실이 · 보내미) -->
+            <!-- ② 24시 자동화 워커 — 6대 워커(캐미·캐리·영실이·보내미·가르미·검수미) + 비추미·이어미·셈이 -->
             <section class="ovb-card a2" data-axis="pipeline">
               <div class="ovb-card-head">
                 <span class="ovb-no" aria-hidden="true">②</span>
-                <div class="ovb-title"><b data-ov="a2Title">발굴 · 보강 · 발송</b><small>CAMI · CARRY · YOUNGSIL · BONAEMI</small></div>
+                <div class="ovb-title"><b data-ov="a2Title">발굴 · 보강 · 발송 · 상시 QA</b><small>CAMI · CARRY · YOUNGSIL · BONAEMI · GAREUMI · GEOMSUMI + BICHUMI·IEOMI·SEMI</small></div>
                 <span class="ovb-chip" id="ovbPipeChip">—</span>
               </div>
               <div class="ovb-metrics c4">
@@ -1780,10 +1782,15 @@
                 <div class="ovb-m"><div class="k" data-ov="a2Region">캐미-권역</div><div class="v" id="ovbCamiRegion">—</div><div class="s" id="ovbCamiRegionSub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a2Carry">캐리 누적</div><div class="v" id="ovbCarry">—</div><div class="s" id="ovbCarrySub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a2Send">영실이·보내미</div><div class="v" id="ovbSend">—</div><div class="s" id="ovbSendSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Qa">검수미 · 상시 QA</div><div class="v" id="ovbQa">—</div><div class="s" id="ovbQaSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Edu">가르미 × 에듀</div><div class="v" id="ovbEdu">—</div><div class="s" id="ovbEduSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Geo">비추미 · GEO 진단</div><div class="v" id="ovbGeo">—</div><div class="s" id="ovbGeoSub">—</div></div>
+                <div class="ovb-m"><div class="k" data-ov="a2Match">이어미 · 셈이</div><div class="v" id="ovbMatch">—</div><div class="s" id="ovbMatchSub">—</div></div>
               </div>
               <div class="ovb-card-foot">
                 <button class="btn btn-ghost btn-sm" data-view="mining" type="button" data-ov="a2BtnMining">데이터 발굴 보기</button>
                 <button class="btn btn-ghost btn-sm" data-view="outreach" type="button" data-ov="a2BtnOutreach">영실이·보내미</button>
+                <button class="btn btn-ghost btn-sm" data-view="agentmap" type="button" data-ov="a2BtnWorkers">🛰️ 워커 보드 보기</button>
               </div>
             </section>
             <!-- ③ 고객센터(CS) 안내 데스크 -->
@@ -1900,7 +1907,7 @@
             <div class="am-flow"><span id="amF1">MCP 도구 · 사이트 대화 → 전담 에이전트 라우팅</span></div>
             <div class="am-layer" data-l="2">
               <div class="am-layer-head">
-                <span class="ic">🛰️</span><b>② 10대 플랫폼 전담 에이전트</b><span class="n" id="amL2n">—</span>
+                <span class="ic">🛰️</span><b>② 11대 핵심 플랫폼 전담 에이전트</b><span class="n" id="amL2n">—</span>
                 <span class="s">GET /v1/cs/catalog 실시간 — 등록된 에이전트의 이름·역할·담당 도메인과 최근 30일 상담 건수입니다.</span>
               </div>
               <div class="am-nodes" id="amL2"><div class="am-loading">불러오는 중…</div></div>
@@ -1925,13 +1932,13 @@
           <aside class="am-detail hidden" id="amDetail" aria-live="polite"></aside>
         </div>
 
-        <!-- 🛰️ 24시 자동화 워커 17기 — 판크 인격(65석)과 층 분리 -->
+        <!-- 🛰️ 24시 자동화 워커 9종 — 6대 워커(캐미·캐리·영실이·보내미·가르미·검수미) + 비추미·이어미·셈이 · 판크 인격(13개 본부 + 2 전문 데스크 · 65석 · 판크 61명)과 층 분리 -->
         <div class="wk-band" id="amWorkers">
           <div class="wk-head">
             <span class="wk-kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span>
             <b>판단은 본부가, 24시간 실행은 워커가 맡습니다</b>
-            <span class="wk-api">GET /v1/admin/divisions/status</span>
-            <span class="wk-note">위 13대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>63명</b>은 판크(PPR) 판단 인격이고, 이 일곱 무리 <b>17기 + 단일 워커 5</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육·상시 QA를 반복하는 <b>실행 엔진</b>입니다 — 좌석(65석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
+            <span class="wk-api">GET /v1/admin/divisions/status · /v1/dodo/rsi/actors</span>
+            <span class="wk-note">위 <b>13개 본부 + 2 전문 데스크</b>(글로벌 규제·인증 · 해외 공공조달·입찰) · <b>65석</b> · <b>판크 61명</b>은 판크(PPR) 판단 인격이고, 이 <b>아홉 무리 — 6대 워커(캐미·캐리·영실이·보내미·가르미·검수미) + 비추미·이어미·셈이</b> — 는 승인선 밖에서 수집·보강·발송 초안·진단·매칭·정산 집계·교육·상시 QA를 반복하는 <b>실행 엔진</b>입니다 — 좌석(65석)이 아니라 프로세스로 셉니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
           </div>
           <div class="wk-cards" id="amWkCards"><div class="wk-loading">워커 상태를 불러오는 중…</div></div>
         </div>
@@ -2542,7 +2549,7 @@
         <div class="page-head">
           <div>
             <h2 id="geoTitle">TRACE · GEO 경영관리</h2>
-            <p id="geoLead">GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 10개 사이트의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.</p>
+            <p id="geoLead">GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 도메인의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -2560,7 +2567,7 @@
         <div class="page-head">
           <div>
             <h2 id="csTitle">고객센터 · 예외 승인 (CS)</h2>
-            <p id="csLead">cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 10개 프로젝트의 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료 처리합니다.</p>
+            <p id="csLead">cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 전 플랫폼 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료 처리합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -3047,7 +3054,7 @@
         <div class="page-head">
           <div>
             <h2>회원 · 매출</h2>
-            <p>10대 사이트 공통 통합 회원과 인보이스, 외부 연동(KAMF·쇼케이스·GEO) 현황입니다. 모두 실제 API 값을 그립니다.</p>
+            <p>13개 도메인 공통 통합 회원과 인보이스, 외부 연동(KAMF·쇼케이스·GEO) 현황입니다. 모두 실제 API 값을 그립니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -3192,15 +3199,33 @@
       <section id="view-eco" class="hidden">
         <div class="page-head">
           <div>
-            <h2>플랫폼 생태계</h2>
-            <p>AIDODO 10대 프로젝트 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">b2b-aidodo-api</span>) 위에서 돕니다.</p>
+            <h2>플랫폼 생태계 <span class="badge b-new">13개 도메인</span></h2>
+            <p>AIDODO <b>13개 도메인</b>(대표 허브 aidodo.kr + <b>11대 핵심 플랫폼</b> AXC·B2B·Trade·Cloud·BPO·Pay·KAMF·PRO·Showcase·GEO·Job + 통합 고객센터 cs.aidodo.kr)의 라이브 사이트와 고객 포털로 바로 이동합니다. 모두 같은 API(<span class="mono">api.aidodo.kr</span> · 서울 Lightsail) 위에서 돕니다.</p>
           </div>
         </div>
+
+        <div class="panel" id="ecoStatus">
+          <div class="panel-head"><h3>🔄 플랫폼 연동 현황 — 13개 도메인 · 2026-12-20 기준</h3><div class="spacer"></div><span class="tiny muted">정본 · /v1/ontology/facts · /v1/public/stats</span></div>
+          <div class="panel-body">
+            <ul style="margin:0;padding-left:18px;font-size:12.6px;line-height:1.75;color:#3b4a66">
+              <li><b>trade.aidodo.kr</b> — 글로벌 AI 무역장터 라이브 · 거래소형 호가창·실시간 AI 협상 · 입점·매칭 무료 · 성사 시 FOB 2~3%(비수탁)</li>
+              <li><b>job.aidodo.kr</b> — 글로벌 고용·체류 사례 DB·경험 리뷰·AI 모의 사전면접 — <b>1단계 오픈</b>, 2단계(기업-구직자 직접 연결)는 법률 검토 전까지 <b>잠금</b></li>
+              <li><b>pay.aidodo.kr/#payhub</b> — 중앙 입출금 허브 · 12개 플랫폼 매트릭스 · 5개국어(ko/en/ja/zh/vi) · 비수탁 x402 에이전트 결제 가드레일·PQC 3중 방어 · 인가받은 소액해외송금 파트너(센트비·한패스·GME) 예정 후보</li>
+              <li><b>pro.aidodo.kr/#amMeter</b> — 아마추어 대화 초당 0.1원 과금 · 전문가 상담 정산 전문가 60% · 플랫폼 40%</li>
+              <li><b>kamf.aidodo.kr/my/</b> — 5단계 플라이휠(매장 QR·쿠폰 지갑·무료기간 연장·자동 CRM) · 사장님·직원 뷰 분리 · 외국인 근로자 송금 복지</li>
+              <li><b>aidodo.kr/office/</b> — 🏛️ 도도 광장: 본부 간 협의·업무 처리 기록·통합 TRACE·RSI</li>
+              <li><b>aidodo.kr/edu/</b> — 🎓 AI 자아 교육: 판크 명함 61장 시험·처방 · 매일 06:00 가르미×에듀</li>
+              <li><b>cs.aidodo.kr</b> — 통합 AI 고객센터: 안내 데스크 → 플랫폼 상담 AI → 판크 본부장 3층 구조 · 14개 상담 에이전트</li>
+              <li><b>api.aidodo.kr</b> — 서울 Lightsail(HTTPS) 단일 정본 · Render 서비스 중지(2026-12-20) · 통합 DB 정본 <b>1.16억+</b> · 조직 <b>13개 본부 + 2 전문 데스크 · 65석 · 판크 61명</b></li>
+            </ul>
+          </div>
+        </div>
+
         <div class="eco-grid">
           <a class="eco-card" href="https://aidodo.kr/" target="_blank" rel="noopener">
-            <div class="t">aidodo.kr <span class="badge b-executed">1호 실증</span></div>
+            <div class="t">aidodo.kr <span class="badge b-executed">1호 실증 · 대표 허브</span></div>
             <div class="u">https://aidodo.kr/</div>
-            <div class="d">케이알시스 자체 실증 사례 · AX 진단·특강 (KO/EN)</div>
+            <div class="d">케이알시스 자체 실증 사례 · AX 진단·특강 (KO/EN) · 도도 광장(/office/) · AI 자아 교육(/edu/)</div>
           </a>
           <a class="eco-card" href="https://axc.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">axc.aidodo.kr <span class="badge b-new">AX 진단</span></div>
@@ -3212,10 +3237,15 @@
             <div class="u">https://b2b.aidodo.kr/</div>
             <div class="d">글로벌 크로스보더 B2B AI 소싱 데스크 · 7대 업종 · 24시간 영·국문 접수</div>
           </a>
+          <a class="eco-card" href="https://trade.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">trade.aidodo.kr <span class="badge b-new">무역장터</span></div>
+            <div class="u">https://trade.aidodo.kr/</div>
+            <div class="d">AIDODO Trade — 글로벌 AI 무역장터 · 거래소형 호가·AI 협상 · 입점 무료 · 성사 FOB 2~3%</div>
+          </a>
           <a class="eco-card" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">cloud.aidodo.kr <span class="badge b-awaiting_approval">사내 AX</span></div>
             <div class="u">https://cloud.aidodo.kr/</div>
-            <div class="d">AX Cloud · 사내 AI 운영(승인선 PPR + TRACE) 도입 패키지</div>
+            <div class="d">AX Cloud · 사내 AI 운영(승인선 PPR + TRACE) 도입 패키지 · 통합 로그인 /account/</div>
           </a>
           <a class="eco-card" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">bpo.aidodo.kr <span class="badge b-quoted">BPO</span></div>
@@ -3223,19 +3253,19 @@
             <div class="d">AIDODO AI BPO · 업무 단위 AI 운영 위탁</div>
           </a>
           <a class="eco-card" href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">
-            <div class="t">pay.aidodo.kr <span class="badge b-new">결제</span></div>
-            <div class="u">https://pay.aidodo.kr/</div>
-            <div class="d">AIDODO Pay — 비수탁 결제 오케스트레이션</div>
+            <div class="t">pay.aidodo.kr <span class="badge b-new">결제 · #payhub</span></div>
+            <div class="u">https://pay.aidodo.kr/#payhub</div>
+            <div class="d">AIDODO Pay — 비수탁 결제 오케스트레이션 · 12플랫폼 중앙 입출금 허브 · 5개국어 · x402 가드레일·PQC 3중 방어 · 송금 파트너(센트비·한패스·GME) 예정</div>
           </a>
           <a class="eco-card" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">kamf.aidodo.kr <span class="badge b-executed">매장</span></div>
-            <div class="u">https://kamf.aidodo.kr/</div>
-            <div class="d">KAMF — 매장 AI 매니저 · 국내 256개 시군구 · 해외 95개 도시</div>
+            <div class="u">https://kamf.aidodo.kr/ · /my/</div>
+            <div class="d">KAMF — 매장 AI 매니저 · 국내 256개 시군구 · 해외 95개 도시 · /my/ 5단계 플라이휠·송금 복지</div>
           </a>
-          <a class="eco-card" href="https://pro.aidodo.kr/" target="_blank" rel="noopener">
-            <div class="t">pro.aidodo.kr <span class="badge b-quoted">전문가</span></div>
-            <div class="u">https://pro.aidodo.kr/</div>
-            <div class="d">AIDODO PRO — 전문가 AI 분신 상담·마켓</div>
+          <a class="eco-card" href="https://pro.aidodo.kr/#amMeter" target="_blank" rel="noopener">
+            <div class="t">pro.aidodo.kr <span class="badge b-quoted">전문가 · #amMeter</span></div>
+            <div class="u">https://pro.aidodo.kr/#amMeter</div>
+            <div class="d">AIDODO PRO — 전문가 AI 분신 상담·마켓 · 아마추어 대화 초당 0.1원 과금</div>
           </a>
           <a class="eco-card" href="https://showcase.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">showcase.aidodo.kr <span class="badge b-new">기록</span></div>
@@ -3247,26 +3277,46 @@
             <div class="u">https://geo.aidodo.kr/</div>
             <div class="d">AIDODO GEO — AI 검색 실측 진단·llms.txt 생성</div>
           </a>
+          <a class="eco-card" href="https://job.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">job.aidodo.kr <span class="badge b-new">고용·체류</span></div>
+            <div class="u">https://job.aidodo.kr/</div>
+            <div class="d">AIDODO Job — 글로벌 고용·체류 사례·경험 리뷰·AI 모의 사전면접 (1단계 오픈 · 2단계 잠금)</div>
+          </a>
+          <a class="eco-card" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">
+            <div class="t">cs.aidodo.kr <span class="badge b-executed">통합 고객센터</span></div>
+            <div class="u">https://cs.aidodo.kr/</div>
+            <div class="d">통합 AI 고객센터 — 3층 구조(안내 데스크 → 플랫폼 상담 AI → 판크 본부장) · 14개 상담 에이전트</div>
+          </a>
+          <a class="eco-card" href="https://aidodo.kr/office/" target="_blank" rel="noopener">
+            <div class="t">🏛️ 도도 광장 <span class="badge b-new">office</span></div>
+            <div class="u">https://aidodo.kr/office/</div>
+            <div class="d">본부 간 협의·업무 처리 기록·통합 TRACE·RSI 자기개선 · 결재함</div>
+          </a>
+          <a class="eco-card" href="https://aidodo.kr/edu/" target="_blank" rel="noopener">
+            <div class="t">🎓 AI 자아 교육 <span class="badge b-new">edu</span></div>
+            <div class="u">https://aidodo.kr/edu/</div>
+            <div class="d">판크 명함 61장 모의고사·처방 · 매일 06:00 가르미×에듀 시험·재학습</div>
+          </a>
           <a class="eco-card" href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">
             <div class="t">고객 포털 /portal/ <span class="badge b-executed">고객용</span></div>
             <div class="u">https://cloud.aidodo.kr/portal/</div>
             <div class="d">고객사 담당자가 포털 토큰으로 접속해 승인 대기·PPR·TRACE를 다룹니다</div>
           </a>
-          <a class="eco-card" href="https://b2b-aidodo-api.onrender.com/health" target="_blank" rel="noopener">
+          <a class="eco-card" href="https://api.aidodo.kr/health" target="_blank" rel="noopener">
             <div class="t">API 상태 <span class="badge b-executed">운영</span></div>
-            <div class="u">b2b-aidodo-api.onrender.com</div>
-            <div class="d">/health · /v1/platform · /v1/admin/trace/geo · /v1/portal — Render 서비스</div>
+            <div class="u">api.aidodo.kr · 서울 Lightsail</div>
+            <div class="d">/health · /v1/platform · /v1/admin/trace/geo · /v1/portal — 2026-12-20 Render → 서울 Lightsail 이관 · HTTPS</div>
           </a>
         </div>
       </section>
 
       <!-- 8. 역할 전환 미리보기 — 대표님 전용(테스트) -->
-      <!-- 💬 10대 본부장 회의 단톡방 -->
+      <!-- 💬 13개 본부 본부장 회의 단톡방 -->
       <section id="view-boardroom" class="hidden">
         <div class="page-head">
           <div>
-            <h2>💬 12대 본부장 회의 단톡방</h2>
-            <p>의장(이영도 대표) · 고도희 총괄 · 11본부장 <b>13인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 제11본부 기술·인프라 오태훈, 제12본부 글로벌 고용·체류(Job) 윤지호, 제13본부 인사·조직관리(HR) 한지원 본부장도 함께 있습니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
+            <h2>💬 13개 본부 · 본부장 회의 단톡방</h2>
+            <p><b>13개 본부 + 2 전문 데스크 · 65석 · 판크 61명</b> 조직입니다. 의장(이영도 대표) · 고도희 총괄 · 11본부장 <b>13인이 한 방</b>에서 판크(PPR) × 제미니 실행 AI 결합을 논의합니다. 제11본부 기술·인프라 오태훈(상시 QA 검수미 포함), 제12본부 글로벌 고용·체류(Job) 윤지호, 제13본부 인사·조직관리(HR) 한지원 본부장도 함께 있습니다. 의장이 말을 걸면 본부장들이 바로 이어서 답합니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -3294,7 +3344,7 @@
               <button class="btn btn-ghost btn-sm br-wide-btn" id="brWide" type="button" aria-pressed="false" title="좌우 패널을 접고 단톡방을 전체 폭으로 봅니다">⤢ 크게 보기</button>
             </div>
             <div class="br-people" id="brPeople"></div>
-            <div class="br-body" id="brBody"><div class="br-empty"><b>12대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
+            <div class="br-body" id="brBody"><div class="br-empty"><b>13개 본부 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div></div>
             <div class="br-composer">
               <div class="br-input-row">
                 <textarea id="brInput" class="input" rows="2" disabled placeholder="의장으로서 발언을 입력하세요 — 본부장들이 바로 이어서 답합니다. (🎙로 말해도 됩니다)"></textarea>
@@ -3359,18 +3409,21 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>AIDODO 통합 관리자 — 문의 원장 · 고객사 · 승인선 · TRACE · GEO</span>
+      <span>AIDODO 통합 관리자 — 13개 도메인 · 문의 원장 · 고객사 · 승인선 · TRACE · GEO · RSI</span>
       <span class="spacer"></span>
       <a href="https://aidodo.kr/" target="_blank" rel="noopener">aidodo.kr ↗</a>
       <a href="https://axc.aidodo.kr/" target="_blank" rel="noopener">axc.aidodo.kr ↗</a>
       <a href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">b2b.aidodo.kr ↗</a>
+      <a href="https://trade.aidodo.kr/" target="_blank" rel="noopener">trade.aidodo.kr ↗</a>
       <a href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">cloud.aidodo.kr ↗</a>
       <a href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">bpo.aidodo.kr ↗</a>
       <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">pay.aidodo.kr ↗</a>
       <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">kamf.aidodo.kr ↗</a>
-      <a href="https://pro.aidodo.kr/" target="_blank" rel="noopener">pro.aidodo.kr ↗</a>
+      <a href="https://pro.aidodo.kr/#amMeter" target="_blank" rel="noopener">pro.aidodo.kr ↗</a>
       <a href="https://showcase.aidodo.kr/" target="_blank" rel="noopener">showcase.aidodo.kr ↗</a>
       <a href="https://geo.aidodo.kr/" target="_blank" rel="noopener">geo.aidodo.kr ↗</a>
+      <a href="https://job.aidodo.kr/" target="_blank" rel="noopener">job.aidodo.kr ↗</a>
+      <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr ↗</a>
       <a href="https://cloud.aidodo.kr/portal/" target="_blank" rel="noopener">고객 포털 ↗</a>
     <!-- 사업자 정보 · 이용약관 · 개인정보처리방침 (AIDODO 공통) -->
     <div class="biz" id="biz-info" aria-label="사업자 정보">
@@ -3393,9 +3446,9 @@
   "use strict";
 
   const DEFAULT_API = "https://api.aidodo.kr";
-  // api.aidodo.kr 이 응답하지 않을 때(도메인·TLS 장애) 화면이 멈추지 않게 두는 예비 주소.
-  // 이 주소로 붙으면 SSO 쿠키가 가지 않아 관리자 계정 자동 진입만 숨고, 키 입력은 그대로 동작한다.
-  const FALLBACK_API = "https://b2b-aidodo-api.onrender.com";
+  // 2026-12-20 Render 서비스 중지 · api.aidodo.kr 서울 Lightsail(HTTPS) 단일 정본 — 예비 주소도 같은 정본을 쓴다.
+  // (도메인·TLS 장애 시 상태 표시만 경고하고 키 입력 화면은 그대로 동작한다.)
+  const FALLBACK_API = DEFAULT_API;
   const SS = { key: "krx.admin.key", api: "krx.admin.api" };
 
   const state = {
@@ -3453,12 +3506,12 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
-    ovb: { loading: false, outreach: null },
+    ovb: { loading: false, outreach: null, divisions: null, rsiActors: null },
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null },
     memberOptions: null,
     busy: false,
     // 실시간 자동 갱신 바 — 20초 폴링, 지난 스냅샷과의 증감을 함께 보인다.
-    live: { stats: null, snap: null, lastAt: null, delta: null, busy: false },
+    live: { stats: null, snap: null, lastAt: null, delta: null, busy: false, qa: null, qaAt: 0 },
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -3900,7 +3953,7 @@
     $("#navMembers").className = "count" + (d.total ? "" : " zero");
     const rows = d.members || [];
     if (!rows.length) {
-      $("#memberList").innerHTML = '<div class="empty"><b>아직 가입한 회원이 없습니다</b>10대 사이트 어디서든 회원가입하면 여기에 모입니다.</div>';
+      $("#memberList").innerHTML = '<div class="empty"><b>아직 가입한 회원이 없습니다</b>13개 도메인 어디서든 회원가입하면 여기에 모입니다.</div>';
       return;
     }
     $("#memberList").innerHTML = '<table class="tbl stack-sm"><thead><tr>' +
@@ -4412,13 +4465,18 @@
       a1LeadsSub: "캄프 {stores} · B2B {leads}",
       a1TodaySub: "매장 +{stores} · B2B +{leads}",
       a1G2bSub: "낙찰업체 {winners} · 수요기관 {orgs}",
-      a2Title: "발굴 · 보강 · 발송", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
-      a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미",
-      a2Chip: "24시 파이프라인",
+      a2Title: "발굴 · 보강 · 발송 · 상시 QA", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
+      a2Qa: "검수미 · 상시 QA", a2Edu: "가르미 × 에듀", a2Geo: "비추미 · GEO 진단", a2Match: "이어미 · 셈이",
+      a2BtnMining: "데이터 발굴 보기", a2BtnOutreach: "영실이·보내미", a2BtnWorkers: "🛰️ 워커 보드 보기",
+      a2Chip: "6대 워커 + 상시 QA",
       a2StoreSub: "가동 · 대기 {idle}",
       a2RegionSub: "가동 · 대기 {idle}",
       a2CarrySub: "이메일 / SNS 누적 보강",
       a2SendSub: "대기/발송 · 오늘 {sent}/{cap}",
+      a2QaSub: "검사 {checks} · PASS {pass} · FAIL {fail} · 통과율 {rate}%",
+      a2EduSub: "명함 {passed}/{cards} · 평균 {avg}점",
+      a2GeoSub: "{n}곳 실측 · 평균 {avg}점 · llms {llms}/{n}",
+      a2MatchSub: "이어미 매칭 초안 {drafted}건 · 셈이 매일 22:00 정산",
       a3Title: "고객센터(CS) 안내 데스크", a3Total: "전체 접수", a3Auto: "AI 1차 처리율", a3Pending: "대표 최종 승인 대기", a3Btn: "CS·예외승인 보기",
       a3Chip: "원장 연결", a3ChipOff: "집계 불가",
       a3TotalSub: "최근 {days}일 · 오늘 {today}",
@@ -4440,13 +4498,18 @@
       a1LeadsSub: "KAMF {stores} · B2B {leads}",
       a1TodaySub: "stores +{stores} · B2B +{leads}",
       a1G2bSub: "winners {winners} · buyers {orgs}",
-      a2Title: "Mining · Enrich · Outreach", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
-      a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi",
-      a2Chip: "24h pipeline",
+      a2Title: "Mining · Enrich · Outreach · QA", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
+      a2Qa: "Geomsumi · Always-on QA", a2Edu: "Gareumi × Edu", a2Geo: "Bichumi · GEO audit", a2Match: "Ieomi · Semi",
+      a2BtnMining: "Open mining", a2BtnOutreach: "Youngsil·Bonaemi", a2BtnWorkers: "🛰️ Worker board",
+      a2Chip: "6 workers + always-on QA",
       a2StoreSub: "active · idle {idle}",
       a2RegionSub: "active · idle {idle}",
       a2CarrySub: "email / SNS contacts enriched",
       a2SendSub: "queued/sent · today {sent}/{cap}",
+      a2QaSub: "checks {checks} · PASS {pass} · FAIL {fail} · pass rate {rate}%",
+      a2EduSub: "cards {passed}/{cards} · avg {avg}",
+      a2GeoSub: "{n} sites · avg {avg} · llms {llms}/{n}",
+      a2MatchSub: "Ieomi match drafts {drafted} · Semi settles 22:00 daily",
       a3Title: "CS help desk", a3Total: "All tickets", a3Auto: "AI first-pass rate", a3Pending: "Awaiting final approval", a3Btn: "Open CS · exceptions",
       a3Chip: "ledger connected", a3ChipOff: "unavailable",
       a3TotalSub: "last {days}d · today {today}",
@@ -4495,6 +4558,8 @@
         loadCs().catch(() => null),
         loadMiningDaily().catch(() => null),
         api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
+        api("/v1/admin/divisions/status").then((d) => { state.ovb.divisions = d; }).catch(() => null),
+        api("/v1/dodo/rsi/actors").then((d) => { state.ovb.rsiActors = d; }).catch(() => null),
         refreshLiveStats().catch(() => null),
       ]);
       await loadG2bData().catch(() => null);
@@ -4556,7 +4621,7 @@
     // ①-b 조달청 나라장터(G2B) — /v1/public/stats.g2b(또는 /v1/g2b/status) 라이브 요약
     const g2b = state.g2b.data || (state.live.stats && state.live.stats.g2b) || null;
     if (g2b) {
-      ovSet("ovbG2b", g2b.awards == null ? "—" : num(g2b.awards) + "건");
+      ovSet("ovbG2b", g2b.awards == null ? "—" : num(g2b.awards) + (state.geo.lang === "en" ? "" : "건"));
       ovSet("ovbG2bSub", ovl("a1G2bSub", { winners: num(g2b.award_winners), orgs: num(g2b.demand_orgs) }));
     } else {
       ovSet("ovbG2b", "—");
@@ -4597,6 +4662,41 @@
     } else {
       ovSet("ovbSend", "—"); ovSet("ovbSendSub", "—");
     }
+
+    // ②-b 6대 워커(캐미·캐리·영실이·보내미·가르미·검수미) + 비추미·이어미·셈이 — /v1/dodo/rsi/actors + /v1/admin/divisions/status
+    const acts = state.ovb.rsiActors || null;
+    const wkW = {};
+    ((acts && acts.workers) || []).forEach((w) => { wkW[w.key] = w; });
+    const gs = wkW.geomsumi || null;
+    if (gs) {
+      const t = gs.telemetry || {};
+      const checks = Number(t.checks || 0), pass = Number(t.pass || 0), fail = Number(t.fail || 0);
+      const rate = (t.pass_rate_pct != null && t.pass_rate_pct !== "") ? t.pass_rate_pct : (checks ? Math.round((pass / checks) * 1000) / 10 : 0);
+      ovSet("ovbQa", rate + "%");
+      ovSet("ovbQaSub", ovl("a2QaSub", { checks: num(checks), pass: num(pass), fail: num(fail), rate }));
+    } else { ovSet("ovbQa", "—"); ovSet("ovbQaSub", "—"); }
+    const gr = wkW.gareumi || null;
+    if (gr) {
+      const t = gr.telemetry || {};
+      ovSet("ovbEdu", num(t.passed) + "/" + num(t.cards));
+      ovSet("ovbEduSub", ovl("a2EduSub", { passed: num(t.passed), cards: num(t.cards), avg: t.avg_score != null ? t.avg_score : "—" }));
+    } else { ovSet("ovbEdu", "—"); ovSet("ovbEduSub", "—"); }
+    const dvO = state.ovb.divisions || null;
+    const wsO = ((dvO && dvO.workers && dvO.workers.workers) || []).reduce((a, w) => { a[w.key] = w; return a; }, {});
+    const bc = wsO.bichumi || null;
+    if (bc) {
+      const sm = (bc.last_result && bc.last_result.summary) || {};
+      const tot = sm.total != null ? sm.total : null;
+      ovSet("ovbGeo", tot != null ? (state.geo.lang === "en" ? num(tot) : num(tot) + "곳") : "—");
+      ovSet("ovbGeoSub", ovl("a2GeoSub", { n: num(tot), avg: sm.avg_score != null ? sm.avg_score : "—", llms: num(sm.llms_ok) }));
+    } else { ovSet("ovbGeo", "—"); ovSet("ovbGeoSub", "—"); }
+    const ie = wsO.ieomi || null, se = wsO.semi || null;
+    if (ie || se) {
+      const lr = (ie && ie.last_result) || {};
+      const drafted = Number(lr.drafted || 0);
+      ovSet("ovbMatch", drafted ? (state.geo.lang === "en" ? num(drafted) : num(drafted) + "건") : "—");
+      ovSet("ovbMatchSub", ovl("a2MatchSub", { drafted: num(drafted) }));
+    } else { ovSet("ovbMatch", "—"); ovSet("ovbMatchSub", "—"); }
 
     // ③ 고객센터(CS) — /v1/admin/cs/summary?days=30
     const csd = state.cs.data || {};
@@ -5250,11 +5350,11 @@
   }
 
   // ── 영업 5축 워크벤치 (⑤ 기회·사업성 → ① 견적·PPR 승인 → ② 접점 → ③ 지원 → ④ 티켓) ──
-  // AIDODO 10대 프로젝트가 기본 카탈로그, KRSYS 엔터프라이즈 6종은 별도 운영 그룹으로 남긴다.
+  // AIDODO 11대 핵심 플랫폼이 기본 카탈로그, KRSYS 엔터프라이즈 6종은 별도 운영 그룹으로 남긴다.
   const AX_CATEGORY_GROUPS = [
     {
       id: "aidodo",
-      label: "AIDODO 10대 프로젝트",
+      label: "AIDODO 11대 핵심 플랫폼",
       categories: [
         "aidodo.kr · AX 진단·특강",
         "b2b.aidodo.kr · B2B 무역·소싱",
@@ -6830,6 +6930,7 @@
     aidodo: "고도리 (aidodo.kr)", axc: "AXC 진단", cloud: "AX Cloud", bpo: "AI BPO", b2b: "B2B 무역",
     kamf: "KAMF 매장", pro: "PRO 마켓", showcase: "Showcase", pay: "PAY", geo: "GEO", trade: "Trade 무역장터",
     cs: "도리 CS (cs.aidodo.kr)", office: "도도 오피스 (판크·피클)", krsys: "케이알시스", edu: "에듀",
+    job: "Job 글로벌 고용·체류 (job.aidodo.kr)",
   };
   const UT_AREA_LABEL = {
     cs_chat: "CS 챗 상담", cs_consultation: "CS 상담·문의", collaboration: "본부 간 협업 기록", sales: "영업·견적",
@@ -8126,7 +8227,7 @@
     set("ovfApproveSub", loaded ? "A4·A5 " + num(a45) + "건 · A0~A3 자동 " + num(auto) + "건 · 도도 오피스 결재 큐 " + (q.ok === false ? "—" : num(q.count != null ? q.count : 0)) + "건" : "—");
 
     set("ovfEdu", loaded ? num(fb) + "건" : "—");
-    set("ovfEduSub", loaded ? "TRACE Feedback 기록 " + num(fb) + "건 · 매일 06:00 가르미×에듀 전 직원 시험·오답 재학습·RSI 루프로 환류" : "—");
+    set("ovfEduSub", loaded ? "TRACE Feedback 기록 " + num(fb) + "건 · 매일 00:00 공지 마감 → 01:00 전체 회의 → 06:00 가르미×에듀 시험·재학습 → 09:05 대표 보고 · RSI 환류" : "—");
 
     const navT = $("#navTrace");
     if (navT) { navT.textContent = loaded ? String(awaiting) : "0"; navT.className = "count" + (awaiting ? "" : " zero"); }
@@ -8723,7 +8824,7 @@
   // ── TRACE · GEO 경영관리 ─────────────────────────
   const GEO_L = {
     ko: {
-      lead: "GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 10개 사이트의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.",
+      lead: "GEO 실측 진단, MCP 툴 호출, GEO 접수 전환, 자사 도메인의 llms.txt·GEO 점수를 한 화면에서 봅니다. 원장에 기록된 실측값만 그리고, 2차 영역은 ‘미측정’으로 구분합니다.",
       refresh: "새로고침", remeasure: "사이트 다시 측정",
       kpiAudit: "GEO 실측 진단 누적", kpiAuditSub: "수집 시작 {since}",
       kpi30: "최근 30일 진단", kpi30Sub: "점수 측정 {n}건 · 평균 {avg}",
@@ -8749,7 +8850,7 @@
       na: "—",
     },
     en: {
-      lead: "Measured GEO audits, MCP tool calls, GEO inquiries and the llms.txt and GEO score of the ten own sites, on one screen. Only values recorded in the ledgers are drawn; phase-2 areas are marked not measured.",
+      lead: "Measured GEO audits, MCP tool calls, GEO inquiries and the llms.txt and GEO score of the own domains, on one screen. Only values recorded in the ledgers are drawn; phase-2 areas are marked not measured.",
       refresh: "Refresh", remeasure: "Re-measure sites",
       kpiAudit: "Measured GEO audits", kpiAuditSub: "Collecting since {since}",
       kpi30: "Audits, last 30 days", kpi30Sub: "{n} scored · avg {avg}",
@@ -8964,7 +9065,7 @@
   const CS_L = {
     ko: {
       title: "고객센터 · 예외 승인 (CS)",
-      lead: "cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 10개 프로젝트의 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료합니다.",
+      lead: "cs.aidodo.kr 통합 AI 고객센터의 상담 원장입니다. 전 플랫폼 상담을 한 화면에서 보고, 민원·환불·해지·계약·예외 견적처럼 AI가 임의로 처리하지 않는 건만 직접 승인/완료합니다.",
       refresh: "새로고침", openSite: "cs.aidodo.kr 열기 ↗", openKamf: "KAMF 사장님 ↗",
       kpiTotal: "상담 접수", kpiTotalSub: "최근 {days}일 · 전체 {total}",
       kpiToday: "오늘 접수", kpiTodaySub: "7일 {n}건",
@@ -9004,7 +9105,7 @@
     },
     en: {
       title: "Customer center · Exception approval (CS)",
-      lead: "The consultation ledger of the cs.aidodo.kr AI customer center. See all ten projects in one screen and approve or close only the cases AI must not decide alone — complaints, refunds, cancellations, contracts and exception quotes.",
+      lead: "The consultation ledger of the cs.aidodo.kr AI customer center. See consultations across all platforms in one screen and approve or close only the cases AI must not decide alone — complaints, refunds, cancellations, contracts and exception quotes.",
       refresh: "Refresh", openSite: "Open cs.aidodo.kr ↗", openKamf: "KAMF owner ↗",
       kpiTotal: "Consultations", kpiTotalSub: "Last {days} days · all {total}",
       kpiToday: "Today", kpiTodaySub: "7 days {n}",
@@ -9313,7 +9414,7 @@
   };
   const ROLE_ORDER_ALL = ["supplier", "buyer", "client", "owner", "expert", "customer", "admin"];
   const ROLE_ICON = { supplier: "SU", buyer: "BU", client: "CL", owner: "OW", expert: "EX", customer: "ME", admin: "AD" };
-  // ── 💬 10대 본부장 회의 단톡방 (Executive Boardroom) ──────────────
+  // ── 💬 13개 본부 본부장 회의 단톡방 (Executive Boardroom) ──────────────
   // 의장 포함 13인(오태훈·윤지호·한지원 포함) · 예약 13:00(Asia/Ho_Chi_Minh) · 의장 발언 → 본부장 즉시 응답
   // · 고도희 총괄 결론 정리 → 합의안 · 의장 승인 대기 카드.
   const BR_SCHEDULE_FALLBACK = "예약 회의 · 13:00 (Asia/Ho_Chi_Minh)";
@@ -9446,7 +9547,7 @@
     if (!box) return;
     const d = state.br.detail;
     if (!d) {
-      box.innerHTML = '<div class="br-empty"><b>12대 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
+      box.innerHTML = '<div class="br-empty"><b>13개 본부 본부장이 기다리고 있습니다</b>왼쪽에서 회의를 고르거나 <b>+ 새 안건 회의 소집</b>으로 회의를 열면 본부장들이 발언합니다.</div>';
       return;
     }
     const who = brWho();
@@ -9708,9 +9809,9 @@
 
   function brNewMeeting() {
     openModal({
-      title: "새 안건 회의 소집 — 12대 본부장 단톡방",
+      title: "새 안건 회의 소집 — 13개 본부 본부장 단톡방",
       body:
-        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 13인</b>이 한 방에 모입니다. 소집하면 고도희 총괄과 11본부장(제11본부 오태훈 · 제12본부 윤지호 · 제13본부 한지원 포함)이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
+        '<div class="alert info show" style="margin-bottom:12px">의장님이 안건을 올리면 <b>의장 포함 13인</b>이 한 방에 모입니다 — 13개 본부 + 2 전문 데스크 · 65석 · 판크 61명. 소집하면 고도희 총괄과 11본부장(제11본부 오태훈 · 제12본부 윤지호 · 제13본부 한지원 포함)이 각자 본부 관점에서 차례로 발언합니다(Gemini, 20~40초).</div>' +
         '<div class="field"><label for="brNewTitle">안건 제목</label><input id="brNewTitle" class="input" maxlength="120" placeholder="예: KAMF 매장 예약 자동화 범위"></div>' +
         '<div class="field"><label for="brNewAgenda">안건 내용 (의장 발언)</label><textarea id="brNewAgenda" class="input" rows="5" maxlength="2000" placeholder="무엇을 정할지, 어떤 선을 지킬지 적어 주세요."></textarea></div>' +
         '<label class="tiny" style="display:flex;gap:7px;align-items:flex-start;color:#44536e"><input type="checkbox" id="brNewConclude" style="margin-top:2px"><span>발언 뒤 <b>고도희 총괄 결론 정리</b>까지 한 번에 실행</span></label>',
@@ -9937,7 +10038,7 @@
     owner: "내 매장 AI 동의·예약·리뷰만",
     expert: "내 상담·일정·정산만",
     customer: "내 쇼케이스 기록·KAMF 손님 예약·GEO 진단 이력",
-    admin: "10개 플랫폼 전체 + 모든 역할 화면 전환 테스트",
+    admin: "13개 도메인 전체 + 모든 역할 화면 전환 테스트",
   };
 
   async function loadRolePreview() {
@@ -10359,7 +10460,7 @@
       }
       const r = await api("/v1/db/search?" + dbQuery());
       if (seq !== d.seq) return;
-      // 170만 행 실시간 원장이 잠시 바쁘면(전 후보 타임아웃) 한 번은 스스로 다시 시도한다.
+      // 발굴 리드 527만+ 행 실시간 원장이 잠시 바쁘면(전 후보 타임아웃) 한 번은 스스로 다시 시도한다.
       if (r.timeout && retry) {
         d.busy = false;
         if (!quiet) $("#dbResults").innerHTML = '<div class="empty"><b>다시 시도 중…</b><span>실시간 원장이 바빠 한 번 더 조회합니다.</span></div>';
@@ -10546,7 +10647,7 @@
     const d = state.db;
     // 라벨은 화면에서 고른 소스를 우선한다(발굴 리드 · 글로벌 처럼 같은 API 소스를 나눠 쓰는 선택지가 있다).
     const label = DB_SOURCE_LABEL[d.source] || DB_SOURCE_LABEL[r.source] || r.source;
-    // 실시간 발굴 리드의 조건 검색은 총계를 세지 않는다(170만 행 count 는 statement timeout) — '건+'로 표시.
+    // 실시간 발굴 리드의 조건 검색은 총계를 세지 않는다(527만+ 행 count 는 statement timeout) — '건+'로 표시.
     const known = r.total != null && r.total_exact !== false;
     const rowsLen = (r.rows || []).length;
     $("#dbResultTitle").textContent = label + (known ? " · " + num(r.total) + "건" : " · " + num(r.offset + rowsLen) + "건+");
@@ -10563,12 +10664,12 @@
     const rows = r.rows || [];
     d.rows = rows;
     if (!rows.length && r.timeout) {
-      // 170만 행 실시간 원장이 바쁠 때 = '결과 없음'이 아니라 '잠시 지연'
+      // 발굴 리드 527만+ 행 실시간 원장이 바쁠 때 = '결과 없음'이 아니라 '잠시 지연'
       $("#dbResults").innerHTML = '<div class="empty"><b>조회가 잠시 지연됐습니다</b><span>실시간 원장(발굴 리드)이 지금 적재·집계로 바쁩니다 — 잠시 후 [검색]을 다시 눌러 주세요.</span></div>';
       return;
     }
     if (!rows.length) {
-      $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요. 실시간 원장은 170만 건이라 조건이 넓으면 조회가 늦어질 수 있습니다.</span></div>';
+      $("#dbResults").innerHTML = '<div class="empty"><b>조건에 맞는 결과가 없습니다</b><span>국가·업종을 넓히거나 키워드를 짧게 바꿔 보세요. 실시간 원장(발굴 리드 527만+)이 조건이 넓으면 조회가 늦어질 수 있습니다.</span></div>';
       return;
     }
     $("#dbResults").innerHTML = '<div class="tbl-wrap"><table class="tbl stack-sm"><thead><tr>' +
@@ -11975,11 +12076,12 @@
   const AM_PLATFORM_VIEW = {
     aidodo: "sales", axc: "sales", cloud: "tenants", bpo: "sales", b2b: "sales",
     pro: "pro", showcase: "eco", kamf: "eco", pay: "settlements", geo: "geo",
+    trade: "trade", job: "eco",
   };
   const AM_VIEW_LABEL = {
     overview: "통합 대시보드", agentmap: "에이전트 지도", inquiries: "문의 접수", tenants: "고객사 · 작업",
     sales: "영업 5단계 · AI 관제", db: "통합 DB 활용", mining: "24시간 데이터 발굴", outreach: "영실이(영업 실행)", members: "회원 · 매출",
-    settlements: "정산 · 배분", pro: "전문가 마켓", trace: "TRACE 통합 상황판", geo: "TRACE · GEO 경영관리",
+    settlements: "정산 · 배분", pro: "전문가 마켓", trade: "Trade 무역장터", trace: "TRACE 통합 상황판", geo: "TRACE · GEO 경영관리",
     cs: "고객센터 · 예외 승인", eco: "플랫폼 생태계", role: "역할 전환 미리보기",
   };
 
@@ -12145,27 +12247,29 @@
       href: "https://api.aidodo.kr/health", hrefLabel: "API 상태 열기",
     });
     L[1].push({
-      k: "visitor", icon: "👥", title: "사람 방문자 · 10개 사이트", src: ["overview", "cs"],
+      k: "visitor", icon: "👥", title: "사람 방문자 · 13개 도메인", src: ["overview", "cs"],
       sub: "사이트 방문 · 문의·상담 접수",
-      dom: "aidodo.kr 외 9개 사이트",
+      dom: "aidodo.kr 외 12개 도메인",
+      // 13개 도메인 = 대표 허브 aidodo.kr + 11대 핵심 플랫폼 + 통합 고객센터 cs.aidodo.kr
       st: !ov ? "warn" : "live", stLabel: !ov ? "확인 불가" : "운영 중",
       badge: ov ? "문의 " + num(ov.inquiries && ov.inquiries.total) : "",
-      job: "열 개 사이트로 들어온 방문자의 문의·상담·진단 신청이 접수 원장(b2b_rfq_inquiries)과 CS 상담 원장에 쌓입니다.",
+      job: "13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터)으로 들어온 방문자의 문의·상담·진단 신청이 접수 원장(b2b_rfq_inquiries)과 CS 상담 원장에 쌓입니다.",
       input: "웹 폼 · 사이트 대화 위젯 · GEO 무료 진단",
       output: "문의 접수 → 영업기회 · CS 상담 → 담당 에이전트",
-      stats: [["문의 접수", ov ? num(ov.inquiries && ov.inquiries.total) : "—"], ["사이트", "10곳"], ["CS 상담 30일", cs ? num(cs.total) : "—"]],
+      stats: [["문의 접수", ov ? num(ov.inquiries && ov.inquiries.total) : "—"], ["도메인", "13곳"], ["CS 상담 30일", cs ? num(cs.total) : "—"]],
       view: "inquiries",
     });
     const godori = agents.find((a) => a.id === "manager") || null;
     L[1].push({
       k: "godori", icon: "🧑‍💼",
       title: (godori && godori.name_ko) || "고도리 (GoDori)", src: ["catalog", "cs"],
-      sub: (godori && godori.scope_ko) || "AIDODO 영업대표 · 10대 플랫폼 통합 안내",
+      // 카탈로그 API 문구가 아직 "10대 플랫폼"이면 화면 표시만 11대 핵심 플랫폼으로 정합화한다.
+      sub: (godori && godori.scope_ko) ? String(godori.scope_ko).replace(/10대 플랫폼/g, "11대 핵심 플랫폼") : "AIDODO 영업대표 · 11대 핵심 플랫폼 통합 안내",
       dom: "aidodo.kr 대문",
       st: !cs ? "warn" : (byAgent.manager ? "live" : "idle"),
       stLabel: !cs ? "확인 불가" : (byAgent.manager ? "응대 " + num(byAgent.manager) + "건" : "대기"),
       badge: "영업대표",
-      job: "10대 플랫폼의 도입·제휴·견적을 한 창구에서 안내·조율하고, 회사 규모·가장 급한 업무·희망 시점을 받아 담당 에이전트로 연결합니다.",
+      job: "11대 핵심 플랫폼의 도입·제휴·견적을 한 창구에서 안내·조율하고, 회사 규모·가장 급한 업무·희망 시점을 받아 담당 에이전트로 연결합니다.",
       input: "aidodo.kr 대문 방문 · 도입·제휴 문의",
       output: "담당 에이전트 라우팅 · 영업기회 생성",
       stats: [["최근 30일 상담", num(byAgent.manager || 0)], ["CS 원장 전체", cs ? num(cs.total) : "—"], ["오늘", cs ? num(cs.today) : "—"]],
@@ -12179,13 +12283,13 @@
       stLabel: !cs ? "확인 불가" : (csPending ? "승인 대기 " + num(csPending) + "건" : "정상"),
       badge: cs ? num(cs.total) + "건" : "",
       job: "사이트 대화 위젯에서 의도를 분석해 14개 에이전트로 라우팅하고, 확정 답변이 어려운 민원·환불·해지는 예외 승인 큐로 올립니다.",
-      input: "사이트 대화 · 상담 접수 폼 (10개 사이트)",
+      input: "사이트 대화 · 상담 접수 폼 (13개 도메인)",
       output: "접수번호 CS-YYYYMMDD-NNNN · 예외 승인 큐 · 문의 원장",
       stats: [["상담 30일", cs ? num(cs.total) : "—"], ["오늘", cs ? num(cs.today) : "—"], ["승인 대기", num(csPending)], ["자동해결률", cs && cs.auto_resolved_rate_pct != null ? cs.auto_resolved_rate_pct + "%" : "—"]],
       view: "cs",
     });
 
-    // ② 10대 플랫폼 전담 에이전트 — GET /v1/cs/catalog 실시간
+    // ② 11대 핵심 플랫폼 전담 에이전트 — GET /v1/cs/catalog 실시간
     L[2] = agents.filter((a) => a.id !== "manager").map((a) => {
       const t = byAgent[a.id] || 0;
       const dom = (a.platform && a.platform.dom) || "cs.aidodo.kr";
@@ -12249,7 +12353,7 @@
       badge: ot ? "발송 " + num(otCnt.sent || 0) + "건" : "",
       kpis: [["대기", num(otCnt.queued || 0)], ["승인", num(otCnt.approved || 0)], ["발송", num(otCnt.sent || 0)], ["실패", num(otCnt.failed || 0)], ["오늘", num(ot && ot.today && ot.today.sent)], ["상한", num(otCfg.daily_cap)]],
       job: "통합 DB·발굴 리드에서 검증된 이메일만 골라 AIDODO 글로벌 비즈니스 그룹 명의의 4단계 안내 초안을 만들고, 승인된 건을 실제로 발송합니다. 회신이 온 건은 영업 5축 기회로 넘길 수 있습니다.",
-      input: "통합 DB 12,800여 건 · 24시 발굴 리드 · 어드민 승인",
+      input: "통합 DB 1.16억+ 건 · 24시 발굴 리드 · 어드민 승인",
       output: "메일·SNS 초안 → 발송 → 영업 5축 기회",
       stats: [["대기", num(otCnt.queued || 0)], ["승인 대기", num(otCnt.approved || 0)], ["오늘 발송", (ot ? num(ot.today && ot.today.sent) : "—") + " / " + num(otCfg.daily_cap)], ["제외", num(otCnt.rejected || 0)]],
       view: "outreach",
@@ -12265,7 +12369,7 @@
       badge: proSum ? num(proSum.approved || 0) + "명" : "",
       job: "전문가의 AI 분신이 24시간 1차 소견을 무료로 주고 유료 상담으로 이어집니다. 입점 심사와 상담 과금 상태를 관제합니다.",
       input: "전문가 입점 신청 · 상담 종료 과금 이벤트",
-      output: "마켓 게시 · 정산(플랫폼 수수료 15%)",
+      output: "마켓 게시 · 정산(전문가 60% · 플랫폼 40%)",
       stats: [["게시 중", num(proSum && proSum.approved)], ["심사 대기", num(proPending)], ["일시정지", num(proSum && proSum.suspended)]],
       view: "pro",
     });
@@ -12424,13 +12528,13 @@
     renderWorkerBand();
   }
 
-  /* 🛰️ 24시 자동화 워커 17기 — 캐미 12권역 · 보내미 · 비추미 · 이어미 · 셈이 · 가르미 (좌석 아님) */
+  /* 🛰️ 24시 자동화 워커 9종 — 6대 워커(캐미·캐리·영실이·보내미·가르미·검수미) + 비추미·이어미·셈이 (좌석 아님) */
   // 가르미(GAREUMI) — 판크 명함 교육·시험 엔진(work/gareumi).
   //   아직 API registry(/v1/admin/divisions/status)에 없어 지도에서 직접 한 장 붙인다. 상시 워커가 아니라 사람이 도는 CLI 루프라 '가동 중'으로 표기하지 않는다.
   const AM_GAREUMI = {
     key: "gareumi", name: "가르미", code: "GAREUMI · 1", role: "교육",
-    state: "수동 실행 · 상시 워커 아님",
-    sub: "판크 명함 7장 교육 · KO/EN 시험 · CS/실대화 자동 재학습",
+    state: "불러오는 중…",
+    sub: "판크 명함 61장 교육·시험 · 매일 06:00 · 온톨로지 복기",
   };
   // 검수미(GEOMSUMI) — 상시 QA 워커(오태훈 본부 산하 · 매일 23:45·05:45·12:30·18:30 실행).
   //   /v1/dodo/rsi/actors 의 workers[geomsumi].telemetry(검사 수·PASS·WARN·FAIL·통과율)로 실시간 수치를 붙인다.
@@ -12459,7 +12563,7 @@
       "</div>";
     if (!defs.length) {
       box.innerHTML = amPending("divisions")
-        ? '<div class="wk-card am-wait"><div class="nm">워커 17기 불러오는 중…</div><div class="sub"><span class="am-spin" aria-hidden="true"></span> 본부·워커 현황 응답 대기 — 위쪽 지도는 먼저 그려졌습니다</div></div>'
+        ? '<div class="wk-card am-wait"><div class="nm">워커 9종 불러오는 중…</div><div class="sub"><span class="am-spin" aria-hidden="true"></span> 본부·워커 현황 응답 대기 — 위쪽 지도는 먼저 그려졌습니다</div></div>'
         : '<div class="wk-card"><div class="nm">워커 상태를 읽지 못했습니다</div><div class="sub">GET /v1/admin/divisions/status — 관리자 키 또는 SSO 세션을 확인하세요.</div></div>';
       return;
     }
@@ -12511,8 +12615,48 @@
       const sub = [sched, last].filter(Boolean).join(" · ") || (w.detail || "");
       return card({ name: w.name, code: w.code, role: w.role, on: Boolean(x && x.enabled && x.started), state: st, sub });
     });
-    // registry 에 가르미가 들어오면(API 배포 뒤) 두 장이 되지 않도록 그때는 붙이지 않는다.
-    if (!defs.some((w) => w.key === "gareumi")) cards.push(card(AM_GAREUMI));
+    // 가르미(GAREUMI · 61장 교육·시험) — /v1/dodo/rsi/actors workers[gareumi].telemetry 실지표
+    if (!defs.some((w) => w.key === "gareumi")) {
+      const actsG = d.rsiActors || ((state.rsi && state.rsi.summary && state.rsi.summary.actors) || null);
+      const gr = ((actsG && actsG.workers) || []).find((w) => w.key === "gareumi" || w.code === "gareumi") || null;
+      if (!gr && amPending("rsiActors")) {
+        cards.push(card(AM_GAREUMI));
+      } else {
+        const t = (gr && gr.telemetry) || {};
+        cards.push(card({
+          name: "가르미", code: "GAREUMI · 1", role: "교육",
+          on: Boolean(gr && Number(t.cards || 0)),
+          state: gr ? ("통과 " + num(t.passed) + "/" + num(t.cards) + " · 평균 " + (t.avg_score != null ? t.avg_score : "—") + "점") : "확인 불가",
+          sub: "판크 명함 61장 교육·시험 · 매일 06:00 · 온톨로지 복기 flag " + num(t.ontology_flagged || 0) + "장",
+        }));
+      }
+    }
+    // 캐리(CARRY · 보강) · 영실이(YOUNGSIL · 영업 실행) — 6대 워커 중 areas — /v1/dodo/rsi/actors 실지표
+    const actsC = d.rsiActors || ((state.rsi && state.rsi.summary && state.rsi.summary.actors) || null);
+    const wl = (actsC && actsC.workers) || [];
+    const byK = (k) => wl.find((w) => w.key === k || w.code === k) || null;
+    if (!defs.some((w) => w.key === "carry")) {
+      const cw = byK("carry");
+      if (!cw && amPending("rsiActors")) {
+        cards.push(card({ name: "캐리", code: "CARRY · 1", role: "보강", on: false, state: "불러오는 중…", sub: "연락처·SNS 추출·분류" }));
+      } else {
+        const t = (cw && cw.telemetry) || {};
+        cards.push(card({ name: "캐리", code: "CARRY · 1", role: "보강", on: Boolean(cw && cw.telemetry),
+          state: cw ? ("이메일·SNS 보강 · 인계 " + num(t.handoff_total || 0) + "건") : "확인 불가",
+          sub: "캐리 리드 " + num(t.carry_leads || 0) + " · KAMF 캐리 " + num(t.kamf_carry || 0) }));
+      }
+    }
+    if (!defs.some((w) => w.key === "youngsil")) {
+      const ys = byK("youngsil");
+      if (!ys && amPending("rsiActors")) {
+        cards.push(card({ name: "영실이", code: "YOUNGSIL · 1", role: "영업 실행", on: false, state: "불러오는 중…", sub: "영업 실행·초안" }));
+      } else {
+        const t = (ys && ys.telemetry) || {};
+        cards.push(card({ name: "영실이", code: "YOUNGSIL · 1", role: "영업 실행", on: Boolean(ys && ys.telemetry),
+          state: ys ? ("대기 " + num(t.queued || 0) + "건 · 오늘 발송 " + num(t.sent_today || 0) + "/" + num(t.daily_cap || 0)) : "확인 불가",
+          sub: "영업 실행·초안 · 승인선 통과 후 발송" }));
+      }
+    }
     // 검수미(GEOMSUMI · 상시 QA) — 가르미처럼 registry 에 이미 있으면 두 장이 되지 않도록 가드한다.
     if (!defs.some((w) => w.key === "geomsumi")) {
       const acts = d.rsiActors || ((state.rsi && state.rsi.summary && state.rsi.summary.actors) || null);
@@ -12754,7 +12898,10 @@
   const AUTO_POLL_MS = 20000;
   const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "trace", "rsi"];
   function liveClockText(d) {
-    try { return (d || new Date()).toLocaleTimeString("ko-KR", { hour12: false }); } catch (e) { return "—"; }
+    try {
+      const en = (document.documentElement.lang || "ko").indexOf("en") === 0;
+      return (d || new Date()).toLocaleTimeString(en ? "en-US" : "ko-KR", { hour12: false });
+    } catch (e) { return "—"; }
   }
   async function refreshLiveStats() {
     if (state.live.busy) return;
@@ -12788,6 +12935,25 @@
     if ($("#liveUpdated"))
       $("#liveUpdated").textContent = l.lastAt ? "마지막 갱신 " + liveClockText(l.lastAt) + " · " + Math.round(AUTO_POLL_MS / 1000) + "초 자동" : "가동 워커 확인 중…";
     if (!s) return;
+    // 6대 워커 + 상시 QA — 검수미(GEOMSUMI) · 가르미(GAREUMI) 지표 (/v1/dodo/rsi/actors)
+    const qaW = (l.qa && Array.isArray(l.qa.workers)) ? l.qa.workers : [];
+    const gsW = qaW.find((w) => w.key === "geomsumi") || null;
+    const grW = qaW.find((w) => w.key === "gareumi") || null;
+    if ($("#liveQa")) {
+      if (gsW) {
+        const t = gsW.telemetry || {};
+        const rate = t.pass_rate_pct != null ? t.pass_rate_pct : (t.checks ? Math.round((Number(t.pass) || 0) / Number(t.checks) * 1000) / 10 : "—");
+        $("#liveQa").innerHTML = "<strong>검수미 QA</strong>" + esc(" " + rate + "% · PASS " + num(t.pass) + "/" + num(t.checks) + (t.fail ? " · FAIL " + num(t.fail) : ""));
+        $("#liveQa").title = "GEOMSUMI · 상시 QA — /v1/dodo/rsi/actors";
+      } else { $("#liveQa").innerHTML = "<strong>검수미 QA</strong> 확인 중"; }
+    }
+    if ($("#liveEdu")) {
+      if (grW) {
+        const t = grW.telemetry || {};
+        $("#liveEdu").innerHTML = "<strong>가르미 교육</strong>" + esc(" " + num(t.passed) + "/" + num(t.cards) + " 통과 · 평균 " + (t.avg_score != null ? t.avg_score : "—") + "점");
+        $("#liveEdu").title = "GAREUMI · 가르미 학습·재교육·시험 워커 — /v1/dodo/rsi/actors";
+      } else { $("#liveEdu").innerHTML = "<strong>가르미 교육</strong> 확인 중"; }
+    }
     const collect = s.collect || {};
     const cw = Array.isArray(collect.workers) ? collect.workers : [];
     const cRun = cw.filter((w) => w.active === true || w.status === "collecting" || w.status === "enriching").length;
@@ -12874,14 +13040,26 @@
     state.live.lastAt = new Date();
     renderLiveBar();
   }
+  async function loadLiveQa() {
+    const now = Date.now();
+    if (state.live.qa && now - (state.live.qaAt || 0) < 60000) return state.live.qa;
+    try {
+      const d = await api("/v1/dodo/rsi/actors");
+      state.live.qa = d; state.live.qaAt = now;
+      renderLiveBar();
+      return d;
+    } catch (e) { return state.live.qa; }
+  }
   function startAutoPolling() {
     if (state.live.timer) return;
     state.live.timer = setInterval(() => {
       if (document.hidden) return;
       refreshLiveStats().catch(() => {});
+      loadLiveQa().catch(() => {});
       autoRefreshView().catch(() => {});
     }, AUTO_POLL_MS);
     refreshLiveStats().catch(() => {});
+    loadLiveQa().catch(() => {});
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -13473,6 +13651,7 @@
       if (savedLang === "en" || savedLang === "ko") state.geo.lang = savedLang;
     } catch (e) { /* ignore */ }
     if ($("#adminLang")) $("#adminLang").value = state.geo.lang;
+    document.documentElement.lang = state.geo.lang;
     const savedApi = sessionStorage.getItem(SS.api);
     state.api = savedApi || DEFAULT_API;
     $("#apiInput").value = state.api;
