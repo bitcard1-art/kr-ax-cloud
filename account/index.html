@@ -4379,6 +4379,7 @@
       qWelfare: "Pay 급여·송금 복지",
       qWelfareSub: "관심 표시 · 근로기준법 가이드",
       qFamilyCopied: "본국 가족 캄프 초대 링크를 복사했습니다",
+      bannerWorkerSub: "kamf.aidodo.kr — 직원·손님 화면: 쿠폰 지갑·Pay 급여·송금 복지·본국 가족 캄프 초대",
       ownerAskSummary: "사장님이신가요? 사장님 권한 추가하기",
       adminPreview: "관리자 미리보기",
       qStore: "내 매장 정보",
@@ -4661,6 +4662,7 @@
       qWelfare: "Pay payroll & remittance welfare",
       qWelfareSub: "Mark interest · labor guide",
       qFamilyCopied: "Family invite link copied",
+      bannerWorkerSub: "kamf.aidodo.kr — employee/guest view: coupon wallet · Pay payroll & remittance welfare · family invite to KAMF",
       ownerAskSummary: "Are you the store owner? Add the owner role",
       adminPreview: "Admin preview",
       qStore: "My store info",
@@ -5195,6 +5197,10 @@
     const rf = $("#kmRefresh"); if (rf) rf.textContent = kt("refresh");
     const ol = $("#kmOwnerLink"); if (ol) { ol.hidden = !owner; ol.textContent = kt("ownerLink"); }
     const cp = $("#kmConsentPill"); if (cp) cp.hidden = !owner;
+    if (!owner && siteContext() === "kamf") {
+      const bt = $("#siteBannerTitle"); if (bt) bt.textContent = kt("kickerWorker");
+      const bs = $("#siteBannerSub"); if (bs) bs.textContent = kt("bannerWorkerSub");
+    }
     const fn = $("#kmFootNote"); if (fn) fn.innerHTML = owner ? kt("footNote") : "";
     kmRenderGate();
     kmRenderQuick();
