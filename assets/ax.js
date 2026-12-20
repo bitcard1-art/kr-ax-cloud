@@ -24,6 +24,9 @@
   };
   var KO = {};
   var ATTR_KO = {};
+  /* apply() 가 초기화 시점(?lang=en|ko)에 바로 renderCeo() 를 부르므로, 버튼·출력 노드는 함수 선언보다 먼저 잡아 둔다(호이스팅 undefined 참조 방지). */
+  var ceoBtns = Array.prototype.slice.call(document.querySelectorAll(".ceo-qbtn"));
+  var ceoAnswerText = document.getElementById("ceoAnswerText");
 
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
   nodes.forEach(function (el) { KO[el.getAttribute("data-i18n")] = el.innerHTML; });
@@ -340,11 +343,8 @@
   });
 
   /* ---------- CEO daily control preview ---------- */
-  var ceoBtns = Array.prototype.slice.call(document.querySelectorAll(".ceo-qbtn"));
-  var ceoAnswerText = document.getElementById("ceoAnswerText");
-
   function renderCeo() {
-    if (!ceoBtns.length || !ceoAnswerText) return;
+    if (!ceoBtns || !ceoBtns.length || !ceoAnswerText) return;
     var active = ceoBtns[0];
     ceoBtns.forEach(function (b) {
       if (b.getAttribute("aria-pressed") === "true") active = b;

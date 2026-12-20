@@ -1334,7 +1334,7 @@
   .wk-note{flex:1 1 100%;font-size:11.4px;color:#a9bcd8;line-height:1.55}
   .wk-note b{color:#e7eefb}
   .wk-api{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.2px;color:#8ba3c2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:1px 9px;white-space:nowrap}
-  .wk-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;min-width:0}
+  .wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;min-width:0}
   .wk-card{border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.05);padding:9px 10px;min-width:0}
   .wk-card .nm{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.4px;font-weight:800;color:#f2f7ff}
   .wk-card .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.4px;font-weight:700;color:#34d3c0;background:rgba(52,211,192,.12);border:1px solid rgba(52,211,192,.32);border-radius:5px;padding:0 5px;letter-spacing:.02em}
@@ -1931,7 +1931,7 @@
             <span class="wk-kicker">24시 자동화 워커 · 발굴 · 실행 엔진</span>
             <b>판단은 본부가, 24시간 실행은 워커가 맡습니다</b>
             <span class="wk-api">GET /v1/admin/divisions/status</span>
-            <span class="wk-note">위 13대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>63명</b>은 판크(PPR) 판단 인격이고, 이 여섯 무리 <b>17기</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육을 반복하는 <b>실행 엔진</b>입니다 — 좌석(65석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
+            <span class="wk-note">위 13대 본부 + 두 전문 데스크(글로벌 규제·인증 · 해외 공공조달·입찰) <b>63명</b>은 판크(PPR) 판단 인격이고, 이 일곱 무리 <b>17기 + 단일 워커 5</b>는 승인선 밖에서 수집·발송 초안·진단·매칭·집계·교육·상시 QA를 반복하는 <b>실행 엔진</b>입니다 — 좌석(65석)이 아니라 프로세스로 셈니다. 되돌릴 수 없는 발송·결제·계약·공개는 의장 승인선을 통과합니다.</span>
           </div>
           <div class="wk-cards" id="amWkCards"><div class="wk-loading">워커 상태를 불러오는 중…</div></div>
         </div>
@@ -12017,6 +12017,7 @@
     ["tracegeo", "/v1/admin/trace/geo", "TRACE · GEO"],
     ["outreach", "/v1/platform/outreach/status", "영업 실행"],
     ["divisions", "/v1/admin/divisions/status", "본부 · 워커"],
+    ["rsiActors", "/v1/dodo/rsi/actors", "RSI 워커 지표"],
     ["mcp", null, "MCP 도구"],
   ];
   function amPending(...keys) {
@@ -12429,6 +12430,13 @@
     state: "수동 실행 · 상시 워커 아님",
     sub: "판크 명함 7장 교육 · KO/EN 시험 · CS/실대화 자동 재학습",
   };
+  // 검수미(GEOMSUMI) — 상시 QA 워커(오태훈 본부 산하 · 매일 23:45·05:45·12:30·18:30 실행).
+  //   /v1/dodo/rsi/actors 의 workers[geomsumi].telemetry(검사 수·PASS·WARN·FAIL·통과율)로 실시간 수치를 붙인다.
+  const AM_GEOMSUMI = {
+    key: "geomsumi", name: "검수미", code: "GEOMSUMI · 1", role: "상시 QA",
+    state: "불러오는 중…",
+    sub: "오태훈 본부 산하 · 매일 23:45·05:45·12:30·18:30 실행",
+  };
   function renderWorkerBand() {
     const box = $("#amWkCards");
     if (!box) return;
@@ -12503,6 +12511,27 @@
     });
     // registry 에 가르미가 들어오면(API 배포 뒤) 두 장이 되지 않도록 그때는 붙이지 않는다.
     if (!defs.some((w) => w.key === "gareumi")) cards.push(card(AM_GAREUMI));
+    // 검수미(GEOMSUMI · 상시 QA) — 가르미처럼 registry 에 이미 있으면 두 장이 되지 않도록 가드한다.
+    if (!defs.some((w) => w.key === "geomsumi")) {
+      const acts = d.rsiActors || ((state.rsi && state.rsi.summary && state.rsi.summary.actors) || null);
+      const gs = ((acts && acts.workers) || []).find((w) => w.key === "geomsumi" || w.code === "geomsumi") || null;
+      if (!gs && amPending("rsiActors")) {
+        cards.push(card(AM_GEOMSUMI));
+      } else {
+        const t = (gs && gs.telemetry) || {};
+        const checks = Number(t.checks || 0), pass = Number(t.pass || 0), fail = Number(t.fail || 0), warn = Number(t.warn || 0);
+        const rate = (t.pass_rate_pct != null && t.pass_rate_pct !== "") ? t.pass_rate_pct : (checks ? Math.round((pass / checks) * 1000) / 10 : null);
+        let atStr = "";
+        if (gs && gs.telemetry_at) {
+          try { atStr = new Date(gs.telemetry_at).toLocaleString("ko-KR", { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }); } catch (e) { atStr = ""; }
+        }
+        const st = gs ? ("검사 " + num(checks) + " · PASS " + num(pass) + " · FAIL " + num(fail) + (warn ? " · WARN " + num(warn) : "")) : "확인 불가";
+        const sub = gs
+          ? ("통과율 " + (rate != null ? rate + "%" : "—") + " · 매일 23:45·05:45·12:30·18:30 실행" + (atStr ? " · 최신 " + atStr : ""))
+          : "매일 23:45·05:45·12:30·18:30 실행 · 오태훈 본부 산하 상시 QA";
+        cards.push(card({ name: "검수미", code: "GEOMSUMI · 1", role: "상시 QA", on: Boolean(gs && checks), state: st, sub }));
+      }
+    }
     box.innerHTML = cards.join("");
   }
 
