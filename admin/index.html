@@ -2397,7 +2397,7 @@
         <div class="page-head">
           <div>
             <h2>📊 통합 DB 활용</h2>
-            <p>카드의 큰 숫자는 <b>기존 정적 DB + 24시 발굴 리드(mined_leads)</b>를 합산한 값이고, 맨 위 <b>통합 DB 총합</b>이 같은 자료를 두 번 세지 않고 한 번에 더한 <b>지금 쓸 수 있는 전체 보유량</b>입니다. 수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 943개 도시(1~5차) 발굴 리드. Overture 전 세계 원천(2026-12-16.0 · 9,902만 행)은 Supabase 적재분을 먼저 찾고, 결과가 부족하거나 미적재 도시면 S3 원천을 실시간(overture_s3_live)으로 조회합니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
+            <p>카드의 큰 숫자는 <b>기존 정적 DB + 24시 발굴 리드(mined_leads)</b>를 합산한 값이고, 맨 위 <b>통합 DB 총합</b>은 같은 자료를 두 번 세지 않고 Overture 전 세계 원천(9,902만 행) · 실시간 매장(kamf_place_scores) · 발굴 리드(mined_leads) · 국내 중소기업 · 공공기관 · G2B 낙찰 내역까지 한 번에 더한 <b>지금 쓸 수 있는 전체 보유량(단일 정본 · 60초 실시간 갱신)</b>입니다. 수집을 마친 4대 DB 와 <b>실시간 발굴 리드(mined_leads)</b>를 여기서 바로 씁니다 — 소상공인(KAMF 매장 디렉토리 + 실시간 수집) · 전 세계 중소기업 · 국내 기업 · KOTRA 바이어/인콰이어리 · 국내 전국/국민연금 + 글로벌 943개 도시(1~5차) 발굴 리드. Overture 전 세계 원천(2026-12-16.0 · 9,902만 행)은 Supabase 적재분을 먼저 찾고, 결과가 부족하거나 미적재 도시면 S3 원천을 실시간(overture_s3_live)으로 조회합니다. 조건으로 걸러 보고, 그대로 CSV 로 내려 영업·매칭에 쓰면 됩니다. 행의 <b>[샘플 만들기]</b>를 누르면 그 기업의 AI 고객센터 시범 샘플 URL과 제안 문구가 바로 만들어집니다 — <b>DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동</b>.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
@@ -2410,7 +2410,7 @@
           <div class="stat total">
             <div class="k">통합 DB 총합 <span class="db-chip">중복 없이 한 번만 셈</span></div>
             <div class="v" id="dbGrandTotal">—</div>
-            <div class="s" id="dbGrandSub">소상공인 + 전 세계 중소기업 + 국내 기업 + KOTRA 바이어 + 수입 인콰이어리</div>
+            <div class="s" id="dbGrandSub">Overture + 실시간 매장·리드 + 국내 중소기업 + 공공기관 + G2B (60초마다 실시간)</div>
           </div>
           <div class="stat blue">
             <div class="k" style="flex-wrap:wrap">소상공인 DB <span class="tiny muted" style="font-weight:700;white-space:nowrap">정적+실시간</span></div>
@@ -3261,6 +3261,7 @@
     pro: { status: "", experts: [], consults: null },
     am: { data: null, sel: "", loading: false, at: null, failed: [] },
     db: { stats: null, facets: {}, source: "global_sme", country: "", sector: "", q: "", hasEmail: false, limit: 25, offset: 0, total: 0, busy: false },
+    pub: { stats: null },
     g2b: { data: null, loading: false },
     mining: {
       data: null,
@@ -4305,6 +4306,7 @@
     try {
       await Promise.all([
         dbLoadStats().catch(() => null),
+        pubLoadStats(true).catch(() => null),
         loadCs().catch(() => null),
         loadMiningDaily().catch(() => null),
         api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
@@ -4333,11 +4335,32 @@
     const todayRow = daily.today_row || {};
     const hasAll = dTotals.records_all !== null && dTotals.records_all !== undefined;
     const hasLive = dLive.combined_total !== null && dLive.combined_total !== undefined;
+    // 단일 정본 실시간 통합 DB 총합(/v1/public/stats.unified_total) — #view-db·aidodo.kr·kamf·job 과 같은 값
+    const pub = state.pub.stats || {};
+    const uni = pub.unified || (state.db.stats && state.db.stats.unified) || null;
+    const uniTotal = pub.unified_total != null ? pub.unified_total : (uni ? uni.total : null);
+    const ub = (uni && uni.breakdown) || {};
+    const livePart = [ub.stores, ub.leads, ub.kr_companies, ub.public_institutions].filter((v) => v != null).reduce((a, v) => a + Number(v || 0), 0);
     ovSet("ovbDbChip", ovl("a1Chip"));
-    ovSet("ovbDbStores", hasAll ? num(dTotals.records_all) : "—");
-    ovSet("ovbDbStoresSub", hasAll ? ovl("a1StoresSub", { st: ovShort(dTotals.records), lv: ovShort(dTotals.live_records) }) : "—");
-    ovSet("ovbDbLeads", hasLive ? num(dLive.combined_total) : "—");
-    ovSet("ovbDbLeadsSub", hasLive ? ovl("a1LeadsSub", { stores: ovShort(dStores.total), leads: ovShort(dMined.total) }) : "—");
+    if (uniTotal != null) {
+      ovSet("ovbDbStores", num(uniTotal));
+      const koSub = "Overture " + ovShort(ub.overture_rows) + " + DB·실시간 " + ovShort(livePart) + " + G2B " + ovShort(ub.g2b_awards);
+      const enSub = "Overture " + ovShort(ub.overture_rows) + " + DB·live " + ovShort(livePart) + " + G2B " + ovShort(ub.g2b_awards);
+      ovSet("ovbDbStoresSub", state.geo.lang === "en" ? enSub : koSub);
+      const el = document.getElementById("ovbDbStoresSub");
+      if (el) el.title = (state.geo.lang === "en"
+        ? "Unified integrated DB total " + num(uniTotal) + " = "
+        : "통합 DB 정본 총합 " + num(uniTotal) + " = ") +
+        "Overture " + num(ub.overture_rows) + " + stores " + num(ub.stores) + " + leads " + num(ub.leads) +
+        " + KR companies " + num(ub.kr_companies) + " + public " + num(ub.public_institutions) + " + G2B awards " + num(ub.g2b_awards);
+    } else {
+      ovSet("ovbDbStores", hasAll ? num(dTotals.records_all) : "—");
+      ovSet("ovbDbStoresSub", hasAll ? ovl("a1StoresSub", { st: ovShort(dTotals.records), lv: ovShort(dTotals.live_records) }) : "—");
+    }
+    const liveCombined = (uni && uni.live && uni.live.combined_total != null) ? uni.live.combined_total : dLive.combined_total;
+    const hasLiveNow = liveCombined !== null && liveCombined !== undefined;
+    ovSet("ovbDbLeads", hasLiveNow ? num(liveCombined) : "—");
+    ovSet("ovbDbLeadsSub", hasLiveNow ? ovl("a1LeadsSub", { stores: ovShort(dStores.total), leads: ovShort(dMined.total) }) : "—");
     const newStores = todayRow.new_stores;
     const newLeads = todayRow.new_leads !== undefined && todayRow.new_leads !== null ? todayRow.new_leads : dMined.today;
     const hasTodayS = newStores !== undefined && newStores !== null;
@@ -9471,9 +9494,21 @@
     return h;
   }
 
+  // 단일 정본 공개 실시간 통계 — /v1/public/stats (aidodo.kr·kamf·job 과 같은 60초 캐시 원본)
+  async function pubLoadStats(force = false) {
+    if (state.pub.stats && !force) return state.pub.stats;
+    const p = await api("/v1/public/stats");
+    state.pub.stats = p;
+    return p;
+  }
+
   async function dbLoadStats(force = false) {
-    if (state.db.stats && !force) return state.db.stats;
+    if (state.db.stats && !force) {
+      if (!state.pub.stats) await pubLoadStats(true).catch(() => null);
+      return state.db.stats;
+    }
     const st = await api("/v1/db/stats");
+    if (force || !state.pub.stats) await pubLoadStats(true).catch(() => null);
     state.db.stats = st;
     const src = st.sources || {};
     const smb = src.smb || {}, g = src.global_sme || {}, k = src.kr_companies || {}, b = src.kotra_buyers || {}, q = src.kotra_inquiries || {};
@@ -9558,26 +9593,40 @@
     }
     const tot = st.totals || {};
     const liveAt = live.fetched_at ? new Date(live.fetched_at) : new Date();
+    const _pub = state.pub.stats || {};
+    const _uni = st.unified || _pub.unified || null;
+    const _ub = (_uni && _uni.breakdown) || null;
+    const _uniTotal = _uni && _uni.total != null ? _uni.total : (_pub.unified_total != null ? _pub.unified_total : null);
     $("#dbStatsMeta").textContent = "실시간 기준 · " + liveAt.toLocaleTimeString("ko-KR", { hour12: false }) +
-      " · 총 " + num(tot.records_all || tot.records) + "건 (정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + ")" +
+      " · 통합 총합 " + num(_uniTotal != null ? _uniTotal : (tot.records_all || tot.records)) + "건" +
+      " (정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + ")" +
       " · 검색 가능 " + num(tot.searchable_all || tot.searchable) + " · 이메일 " + num(tot.with_email_all || tot.with_email);
-    // 맨 위 통합 총합 — 서버가 정적+실시간을 같은 행 두 번 없이 더한 records_all 을 그대로 쓴다.
-    const grand = n0(tot.records_all);
+    // 맨 위 통합 총합 — 단일 정본 unified_total( Overture + 실시간 매장·리드 + 국내 중소기업 + 공공기관 + G2B )
+    const grand = n0(_uniTotal != null ? _uniTotal : tot.records_all);
     if ($("#dbGrandTotal")) $("#dbGrandTotal").textContent = grand == null ? "—" : num(grand);
     if ($("#dbGrandSub")) {
       const sub = $("#dbGrandSub");
-      sub.innerHTML = "소상공인 " + num(smbSum) + " + 전 세계 " + num(globalSum) + " + 국내 " + num(krSum) +
-        " + KOTRA " + num(b.total) + " + 수입 인콰이어리 " + num(q.total) +
-        "<br>정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + " (발굴 리드 " + num(mined.total) + " · 수집 매장 " + num(smbLive) + " 포함)";
-      sub.title = "통합 DB 총합 " + num(grand) + "건 = 소상공인 DB(기존+실시간 수집) + 전 세계 중소기업(기존+발굴) + 국내 기업(기존+발굴) + KOTRA 바이어 + 수입 인콰이어리. 발굴 리드와 수집 매장은 각 카드 안에 한 번씩만 들어 있어 두 번 세지 않습니다.";
+      if (_ub) {
+        sub.innerHTML = "Overture " + num(_ub.overture_rows) + " + 실시간 매장 " + num(_ub.stores) + " + 발굴 리드 " + num(_ub.leads) +
+          " + 국내 중소기업 " + num(_ub.kr_companies) + " + 공공기관 " + num(_ub.public_institutions) + " + G2B 낙찰 " + num(_ub.g2b_awards) +
+          "<br>기존 정적 DB " + num(tot.records) + " + 실시간 적재 " + num(tot.live_records) + " (참고 — 중복 가능해 총합에 따로 더하지 않음) · 60초마다 실시간 자동 반영";
+        sub.title = "통합 DB 정본 총합 " + num(grand) + "건 = Overture 원천 " + num(_ub.overture_rows) + " + 실시간 적재 매장(kamf_place_scores) " + num(_ub.stores) +
+          " + 발굴 리드(mined_leads) " + num(_ub.leads) + " + 국내 중소기업(kr_companies) " + num(_ub.kr_companies) + " + 공공기관 " + num(_ub.public_institutions) + " + G2B 낙찰 내역 " + num(_ub.g2b_awards) +
+          ". /v1/public/stats·/v1/db/stats·/v1/kamf/stats 공통 값(중복 제외 기준)입니다.";
+      } else {
+        sub.innerHTML = "소상공인 " + num(smbSum) + " + 전 세계 " + num(globalSum) + " + 국내 " + num(krSum) +
+          " + KOTRA " + num(b.total) + " + 수입 인콰이어리 " + num(q.total) +
+          "<br>정적 " + num(tot.records) + " + 실시간 " + num(tot.live_records) + " (발굴 리드 " + num(mined.total) + " · 수집 매장 " + num(smbLive) + " 포함)";
+        sub.title = "통합 DB 총합 " + num(grand) + "건 = 소상공인 DB(기존+실시간 수집) + 전 세계 중소기업(기존+발굴) + 국내 기업(기존+발굴) + KOTRA 바이어 + 수입 인콰이어리. 발굴 리드와 수집 매장은 각 카드 안에 한 번씩만 들어 있어 두 번 세지 않습니다.";
+      }
     }
     const nav = $("#navDb");
     if (nav) {
-      // 사이드바 배지 — '검색 가능' 이 아니라 통합 DB 전체 보유량(정적+실시간·중복 없음)을 보여 준다.
-      const n = Number(tot.records_all || tot.searchable_all || tot.searchable || 0);
-      nav.textContent = n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0);
+      // 사이드바 배지 — '검색 가능' 이 아니라 통합 DB 정본 총합(Overture·실시간·G2B 포함·중복 없음)을 보여 준다.
+      const n = Number(_uniTotal != null ? _uniTotal : (tot.records_all || tot.searchable_all || tot.searchable || 0));
+      nav.textContent = n >= 1e8 ? (Math.round(n / 1e7) / 10).toFixed(1) + "억" : (n >= 10000 ? (Math.round(n / 10000) + "만") : num(n || 0));
       nav.className = "count" + (n ? "" : " zero");
-      nav.title = "통합 DB 전체 " + num(n) + "건 (정적 + 실시간 · 중복 없이 한 번만)";
+      nav.title = "통합 DB 정본 총합 " + num(n) + "건 (Overture + 실시간 매장·리드 + 국내 중소기업 + 공공기관 + G2B · 중복 없이 한 번만)";
     }
     return st;
   }
