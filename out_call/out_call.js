@@ -668,7 +668,7 @@
 
   function csQueueToItem(c) {
     var holder = c.holder && c.holder.name ? c.holder.name + (c.holder.title ? ' ' + c.holder.title : '') : null;
-    var cname = c.customerName && !/^\d{2,3}-?\*+/.test(String(c.customerName)) ? c.customerName : c.receiptNo;
+    var cname = c.customerName && !/^\d{1,3}-?\*{2,}/.test(String(c.customerName)) ? c.customerName : c.receiptNo;
     var target = (holder ? holder + ' · ' : '') + cname;
     var st = c.callState || null;
     var status = 'scheduled';
