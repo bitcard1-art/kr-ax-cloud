@@ -2453,7 +2453,7 @@
         </div>
 
         <div class="panel" id="rsiDomainPanel">
-          <div class="panel-head"><h3>♻️ 5대 RSI — 영역별 · 직원(명함)별 · 워커별</h3><span class="tiny muted" id="rsiDomainNote">—</span></div>
+          <div class="panel-head"><h3>♻️ 5대 RSI + 🤝 협업 — 영역별 · 직원(명함)별 · 워커별</h3><span class="tiny muted" id="rsiDomainNote">—</span></div>
           <div class="panel-body">
             <div class="rsi-tabs" id="rsiBoardTabs" role="tablist">
               <button type="button" class="rsi-tab on" data-rsi-board="domains">♻️ 영역별 (5대 RSI)</button>
@@ -7709,8 +7709,10 @@
       '<div class="rsi-dom-h"><span class="ic">' + esc(d.icon || "") + '</span><span class="tt">' + esc(d.label || d.code) + '<small>' + esc(d.sub || "") + '</small></span></div>' +
       '<span class="st ' + st + '">' + esc(d.status_label || (d.total ? "가동" : "유입 대기")) + '</span>' +
       '<div class="ds">' + esc(d.desc || "") + '</div>' +
-      '<div class="nums"><span>전체 <b>' + num(d.total || 0) + '</b></span><span>적용 <b>' + num(d.applied || 0) + '</b></span>' +
-        '<span>검증 <b>' + num(d.verified || 0) + '</b>' + (d.verification_rate ? ' (' + esc(d.verification_rate) + '%)' : '') + '</span><span>최근 7일 <b>' + num(d.recent_7d || 0) + '</b></span></div>' +
+      '<div class="nums"><span>RSI <b>' + num(d.total || 0) + '</b></span><span>적용 <b>' + num(d.applied || 0) + '</b></span>' +
+        '<span>검증 <b>' + num(d.verified || 0) + '</b>' + (d.verification_rate ? ' (' + esc(d.verification_rate) + '%)' : '') + '</span>' +
+        '<span>실수 <b>' + num(d.mistakes || 0) + '</b> · 버전 <b>' + num(d.versions || 0) + '</b></span>' +
+        '<span>최근 7일 <b>' + num(d.recent_7d || 0) + '</b></span></div>' +
       '<div class="foot">' + (d.last_at ? "최근 활동 " + esc(fmtTime(d.last_at)) : "감지된 개선 항목 없음 — 유입 대기") + '</div>' +
       '</button>';
   }
@@ -7779,8 +7781,15 @@
     // 5대 RSI 영역 보드
     const domEl = $("#rsiDomains");
     if (domEl) {
-      const doms = s.domains || [];
-      domEl.innerHTML = doms.length ? doms.map(rsiDomainCardHtml).join("") : '<div class="ut-empty">5대 RSI 영역 정보를 불러오지 못했습니다.</div>';
+      const nbD = s.notebook || {};
+      const mkBy = (nbD.mistakes || {}).by_domain || {};
+      const vBy = (nbD.versions || {}).by_domain || {};
+      const doms = (s.domains || []).map((d) => {
+        const mk = mkBy[d.code] || 0; const vv = vBy[d.code] || 0;
+        if (!d.total && mk) return Object.assign({}, d, { mistakes: mk, versions: vv, status: vv ? "verified" : "open", status_label: vv ? "가동·검증 완료" : "가동·실수 감지" });
+        return Object.assign({}, d, { mistakes: mk, versions: vv });
+      });
+      domEl.innerHTML = doms.length ? doms.map(rsiDomainCardHtml).join("") : '<div class="ut-empty">RSI 영역 정보를 불러오지 못했습니다.</div>';
     }
     const dnote = $("#rsiDomainNote");
     if (dnote) dnote.textContent = "영역 " + (s.domains || []).length + " · 직원(명함) " + (s.actors ? (s.actors.employee_total || 0) : 0) + " · 워커 " + (s.actors ? (s.actors.worker_total || 0) : 0) + " · 갱신 " + (r.at ? fmtTime(new Date(r.at).toISOString()) : "—");
