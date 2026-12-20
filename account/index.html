@@ -3165,7 +3165,7 @@
     return url.href;
   }
 
-  // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 10대 플랫폼 위젯이 이 쿠키를 본다.
+  // 로그인/회원가입 직후 — .aidodo.kr SSO 쿠키(aidodo_sid) 발급. 13개 도메인(11대 핵심 플랫폼) 위젯이 이 쿠키를 본다.
   async function establishSso(site) {
     // access_token 이 만료됐으면 먼저 Supabase refresh 로 갱신한다 — 안 그러면 /v1/auth/session 이 401 을 돌려주고 next 복귀가 조용히 실패한다.
     const token = await accessToken();
@@ -8295,24 +8295,57 @@
   }
 
   /* 이메일 입력 정규화 — 브라우저 자동완성·재입력으로 같은 주소가 두 번 붙어 들어온 경우
-     (예: a@b.kr + a@b.kr → a@b.kra@b.kr) 를 하나로 합치고 공백·보이지 않는 문자를 제거한다. */
+     (예: a@b.kr + a@b.kr → a@b.kra@b.kr) 를 하나로 합치고 공백·보이지 않는 문자를 제거한다.
+     input 이벤트마다 즉시 정규화해 기존 값이 남아 중복으로 이어 붙는 현상을 막는다. */
+  const EMAIL_OK_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
   function normalizeEmailInput(raw) {
     let v = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "").trim();
     if (!v) return "";
+    // 1) 같은 주소 전체가 2번 이상 반복된 경우 하나로 합친다 (a@b.kra@b.kr → a@b.kr).
     for (let len = Math.floor(v.length / 2); len >= 5; len--) {
       if (v.length % len !== 0) continue;
       const unit = v.slice(0, len);
-      if (unit.repeat(v.length / len) === v && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(unit)) { v = unit; break; }
+      if (unit.repeat(v.length / len) === v && EMAIL_OK_RE.test(unit)) { v = unit; break; }
+    }
+    // 2) 앞쪽 주소 전체가 뒤에 다시 붙은 경우(중복 입력) 앞의 유효한 주소 하나만 남긴다.
+    //    예: a@b.kr + @b.kr → a@b.kr@b.kr, a@b.kr + a@b.kr 일부 겹침
+    if ((v.match(/@/g) || []).length > 1) {
+      for (let len = Math.ceil(v.length / 2); len >= 5; len--) {
+        const head = v.slice(0, len);
+        const tail = v.slice(len);
+        if (!EMAIL_OK_RE.test(head)) continue;
+        if (!tail || head.indexOf(tail) >= 0 || tail.indexOf(head) >= 0) { v = head; break; }
+        if (tail[0] !== "@" && tail.indexOf("@") < 0) { v = head; break; }
+      }
+      // 3) 그래도 '@'가 2개 이상이면 첫 번째 유효한 주소 패턴만 떼어 낸다.
+      if ((v.match(/@/g) || []).length > 1) {
+        const m = v.match(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}/);
+        if (m && EMAIL_OK_RE.test(m[0])) v = m[0].replace(/[@.]+$/, "");
+      }
     }
     return v;
+  }
+  function applyEmailFix(el) {
+    const raw = el.value;
+    if (!raw) return;
+    const fixed = normalizeEmailInput(raw);
+    if (fixed === raw) return;
+    const pos = el.selectionStart;
+    const atEnd = pos === null || pos >= raw.length;
+    el.value = fixed;
+    try {
+      if (atEnd) el.setSelectionRange(fixed.length, fixed.length);
+      else el.setSelectionRange(Math.min(pos, fixed.length), Math.min(pos, fixed.length));
+    } catch (e) { /* selection 미지원 타입 무시 */ }
   }
   ["loginEmail", "signupEmail", "resetEmail"].forEach((id) => {
     const el = $("#" + id);
     if (!el) return;
-    el.addEventListener("change", () => {
-      const fixed = normalizeEmailInput(el.value);
-      if (fixed && fixed !== el.value) el.value = fixed;
-    });
+    el.addEventListener("input", (e) => { if (!e.isComposing) applyEmailFix(el); });
+    el.addEventListener("change", () => applyEmailFix(el));
+    el.addEventListener("blur", () => applyEmailFix(el));
+    // 자동완성으로 기존 값 위에 새 값이 겹쳐 들어오는 경우 — 포커스 시 전체 선택으로 교체되게 한다.
+    el.addEventListener("focus", () => { try { if (el.value) el.select(); } catch (e) {} });
   });
 
   // ── 로그인 ──────────────────────────────────────────
@@ -8322,8 +8355,14 @@
     const email = normalizeEmailInput($("#loginEmail").value);
     if (email !== $("#loginEmail").value) $("#loginEmail").value = email;
     const password = $("#loginPassword").value;
-    if (!email || !password) {
+    if (!email || !EMAIL_OK_RE.test(email)) {
       showAlert("err", esc(t("errEmail")));
+      $("#loginEmail")?.focus();
+      return;
+    }
+    if (!password) {
+      showAlert("err", esc(t("errCreds")));
+      $("#loginPassword")?.focus();
       return;
     }
     state.busy = true;
