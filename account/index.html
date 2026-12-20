@@ -600,8 +600,20 @@
   .km-note b{color:#33415c}
   /* KAMF MY 바로가기(내 매장 정보·예약/문의·사전 문진·자동 CRM) · 권한 안내 */
   .km-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-  .km-quick a{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;min-width:0}
-  .km-quick a:hover{border-color:#e0b98a;background:#fffaf4}
+  .km-quick a,.km-quick button{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;min-width:0;font:inherit;text-align:left;cursor:pointer}
+  .km-quick a:hover,.km-quick button:hover{border-color:#e0b98a;background:#fffaf4}
+  .km-worker .km-quick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:640px){.km-worker .km-quick{grid-template-columns:minmax(0,1fr)}}
+  .km-ask-owner{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+  .km-ask-owner summary{cursor:pointer;font-weight:750;color:var(--muted)}
+  .km-ask-owner h3{margin:10px 0 4px;font-size:13.5px;color:var(--ink)}
+  .km-ask-owner p{margin:0 0 8px;line-height:1.55}
+  .km-ask-owner .km-steps{display:grid;gap:6px;margin-bottom:8px}
+  .km-ask-owner .km-step{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:#33443F}
+  .km-ask-owner .km-step .n{width:20px;height:20px;border-radius:50%;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+  .km-ask-owner .km-actions{display:flex;flex-wrap:wrap;gap:6px}
+  .km-ask-owner .km-btn{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:12px;font-weight:750;color:var(--ink);text-decoration:none;cursor:pointer}
+  .km-ask-owner .km-btn.primary{background:var(--ink,#16241F);color:#fff;border-color:transparent}
   .km-quick .ic{width:30px;height:30px;border-radius:9px;background:#fff3e2;color:#8a4e10;display:grid;place-items:center;font-size:15px;flex:none}
   .km-quick b{display:block;font-size:12.5px;letter-spacing:-.01em;line-height:1.3}
   .km-quick small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:2px}
@@ -4357,6 +4369,17 @@
       rolePill: "손님",
       roleOwner: "사장님",
       roleGuest: "손님",
+      roleWorker: "직원 · 손님 (일반 회원)",
+      kickerWorker: "KAMF MY · 직원·손님 (일반 회원)",
+      leadWorker: "직원·근로자(일반 회원)로 로그인되었습니다. 쿠폰 지갑, 본국 가족 캄프 초대, Pay 급여·본국 송금 복지 안내를 이 화면에서 바로 씁니다. 사장님 전용 메뉴(내 매장 정보·자동 CRM·요금제)는 열리지 않습니다.",
+      qWallet: "내 쿠폰 지갑",
+      qWalletSub: "QR 찍고 받은 쿠폰 보기",
+      qFamily: "본국 가족 캄프 초대",
+      qFamilySub: "가족에게 보낼 링크 복사",
+      qWelfare: "Pay 급여·송금 복지",
+      qWelfareSub: "관심 표시 · 근로기준법 가이드",
+      qFamilyCopied: "본국 가족 캄프 초대 링크를 복사했습니다",
+      ownerAskSummary: "사장님이신가요? 사장님 권한 추가하기",
       adminPreview: "관리자 미리보기",
       qStore: "내 매장 정보",
       qStoreSub: "상호·주소·메뉴·영업시간",
@@ -4628,6 +4651,17 @@
       rolePill: "Guest",
       roleOwner: "Owner",
       roleGuest: "Guest",
+      roleWorker: "Employee · guest (member)",
+      kickerWorker: "KAMF MY · Employee & guest (member)",
+      leadWorker: "Signed in as an employee/worker (member). Use the coupon wallet, the family invite to KAMF and the Pay payroll & remittance welfare guide right here. Owner-only menus (my store info, automatic CRM, plans) stay closed.",
+      qWallet: "My coupon wallet",
+      qWalletSub: "Coupons from store QRs",
+      qFamily: "Invite family to KAMF",
+      qFamilySub: "Copy the link for family back home",
+      qWelfare: "Pay payroll & remittance welfare",
+      qWelfareSub: "Mark interest · labor guide",
+      qFamilyCopied: "Family invite link copied",
+      ownerAskSummary: "Are you the store owner? Add the owner role",
       adminPreview: "Admin preview",
       qStore: "My store info",
       qStoreSub: "Name, address, menu, hours",
@@ -5085,6 +5119,17 @@
   function kmRenderQuick() {
     const box = $("#kmQuick");
     if (!box) return;
+    if (!kmIsOwner()) {
+      /* 직원·손님(일반 회원) 뷰 — 사장님 전용 메뉴(내 매장 정보·예약·사전 문진·자동 CRM·요금제)는 열지 않는다. */
+      box.setAttribute("data-km-role", "worker");
+      const cell = (ic, tKey, sKey) => `<span class="ic" aria-hidden="true">${ic}</span><span style="min-width:0"><b>${esc(kt(tKey))}</b><small>${esc(kt(sKey))}</small></span>`;
+      box.innerHTML =
+        `<a href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener" data-km-quick="qWallet">${cell("🎟️", "qWallet", "qWalletSub")}</a>` +
+        `<button type="button" data-km-copy-family data-km-quick="qFamily">${cell("✉️", "qFamily", "qFamilySub")}</button>` +
+        `<a href="https://kamf.aidodo.kr/my/#payWelfare" target="_blank" rel="noopener" data-km-quick="qWelfare">${cell("🏭", "qWelfare", "qWelfareSub")}</a>`;
+      return;
+    }
+    box.setAttribute("data-km-role", "owner");
     const base = "https://kamf.aidodo.kr/?mode=owner";
     const items = [
       ["🏪", "qStore", "qStoreSub", base + "#edit"],
@@ -5102,7 +5147,9 @@
     if (!box) return;
     if (!state.me || kmIsOwner()) { box.hidden = true; box.innerHTML = ""; return; }
     box.hidden = false;
-    box.innerHTML = `<h3><span aria-hidden="true">🔑</span>${esc(kt("gateT"))}</h3>` +
+    /* 직원·손님 뷰에서는 사장님 메뉴를 기본으로 접어 둔다 — 펼쳤을 때만 사장님 권한 안내를 본다. */
+    box.innerHTML = `<details class="km-ask-owner"><summary>${esc(kt("ownerAskSummary"))}</summary>` +
+      `<h3><span aria-hidden="true">🔑</span>${esc(kt("gateT"))}</h3>` +
       `<p>${esc(kt("gateP"))}</p>` +
       `<div class="km-steps">` +
         `<div class="km-step"><span class="n">1</span><span>${esc(String(kt("gateS1")).replace(/<\/?b>/g, ""))}</span></div>` +
@@ -5114,7 +5161,7 @@
         `<a class="km-btn" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">${esc(kt("gateStore"))} ↗</a>` +
         `<a class="km-btn" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">${esc(kt("gateConsent"))} ↗</a>` +
         `<a class="km-btn" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">${esc(kt("gateOpen"))}</a>` +
-      `</div>`;
+      `</div></details>`;
     const btn = $("#kmAddRoleBtn");
     if (btn) btn.addEventListener("click", kmAddOwnerRole);
   }
@@ -5137,17 +5184,24 @@
   function kmRender() {
     const root = $("#kamfMy");
     if (!root || !state.me) return;
-    try { document.title = "KAMF MY · 캄프 사장님 MY — AIDODO 통합 회원"; } catch (e) {}
+    const owner = kmIsOwner();
+    root.classList.toggle("km-worker", !owner);
+    try { document.title = owner ? "KAMF MY · 캄프 사장님 MY — AIDODO 통합 회원" : "KAMF MY · 직원·손님 — AIDODO 통합 회원"; } catch (e) {}
     const name = kmCompany() || "—";
     const h1 = $("#kmH1"); if (h1) h1.textContent = kt("h1", { company: name });
-    const lead = $("#kmLead"); if (lead) lead.textContent = kt("lead");
-    const kick = $("#kmKicker"); if (kick) kick.textContent = kt("kicker");
-    const pill = $("#kmRolePill"); if (pill) pill.textContent = kmIsOwner() ? (state.isAdmin && kmIsForced() ? kt("adminPreview") : kt("roleOwner")) : kt("roleGuest");
+    const lead = $("#kmLead"); if (lead) lead.textContent = owner ? kt("lead") : kt("leadWorker");
+    const kick = $("#kmKicker"); if (kick) kick.textContent = owner ? kt("kicker") : kt("kickerWorker");
+    const pill = $("#kmRolePill"); if (pill) pill.textContent = owner ? (state.isAdmin && kmIsForced() ? kt("adminPreview") : kt("roleOwner")) : kt("roleWorker");
     const rf = $("#kmRefresh"); if (rf) rf.textContent = kt("refresh");
-    const ol = $("#kmOwnerLink"); if (ol) ol.textContent = kt("ownerLink");
-    const fn = $("#kmFootNote"); if (fn) fn.innerHTML = kt("footNote");
+    const ol = $("#kmOwnerLink"); if (ol) { ol.hidden = !owner; ol.textContent = kt("ownerLink"); }
+    const cp = $("#kmConsentPill"); if (cp) cp.hidden = !owner;
+    const fn = $("#kmFootNote"); if (fn) fn.innerHTML = owner ? kt("footNote") : "";
     kmRenderGate();
     kmRenderQuick();
+    const tabsNav = $("#kmTabs"); if (tabsNav) tabsNav.hidden = !owner;
+    const sumBox = $("#kmSummary"); if (sumBox) sumBox.hidden = !owner;
+    const panBox = $("#kmPanels"); if (panBox) panBox.hidden = !owner;
+    if (!owner) return;
     kmRenderTabs();
     kmRenderSummary();
     kmRenderGeo();
@@ -5252,8 +5306,10 @@
     KM.local = null;
     KM.tab = kmTabFromUrl();
     kmRender();
-    kmLoadMatched();
-    kmShowTab(KM.tab);
+    if (kmIsOwner()) {
+      kmLoadMatched();
+      kmShowTab(KM.tab);
+    }
   }
   async function kmRefreshAll() {
     KM.local = null; KM.geo = null; KM.geoAt = 0; KM.matched = null; KM.matchedChecked = false;
@@ -6138,6 +6194,14 @@
   });
   const kmRootEl = $("#kamfMy");
   if (kmRootEl) kmRootEl.addEventListener("click", (ev) => {
+    const famBtn = ev.target.closest("[data-km-copy-family]");
+    if (famBtn) {
+      const link = "https://kamf.aidodo.kr/?lang=" + encodeURIComponent(state.lang || "ko") + "&ref=family";
+      const done = () => { toast(kt("qFamilyCopied")); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done).catch(() => { try { window.prompt(kt("qFamily"), link); } catch { /* noop */ } });
+      else { try { window.prompt(kt("qFamily"), link); } catch { /* noop */ } }
+      return;
+    }
     const go = ev.target.closest("[data-km-go]");
     if (go) kmShowTab(go.getAttribute("data-km-go"));
   });
@@ -8224,11 +8288,33 @@
     });
   }
 
+  /* 이메일 입력 정규화 — 브라우저 자동완성·재입력으로 같은 주소가 두 번 붙어 들어온 경우
+     (예: a@b.kr + a@b.kr → a@b.kra@b.kr) 를 하나로 합치고 공백·보이지 않는 문자를 제거한다. */
+  function normalizeEmailInput(raw) {
+    let v = String(raw || "").replace(/[\s\u200B-\u200D\uFEFF]+/g, "").trim();
+    if (!v) return "";
+    for (let len = Math.floor(v.length / 2); len >= 5; len--) {
+      if (v.length % len !== 0) continue;
+      const unit = v.slice(0, len);
+      if (unit.repeat(v.length / len) === v && /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(unit)) { v = unit; break; }
+    }
+    return v;
+  }
+  ["loginEmail", "signupEmail", "resetEmail"].forEach((id) => {
+    const el = $("#" + id);
+    if (!el) return;
+    el.addEventListener("change", () => {
+      const fixed = normalizeEmailInput(el.value);
+      if (fixed && fixed !== el.value) el.value = fixed;
+    });
+  });
+
   // ── 로그인 ──────────────────────────────────────────
   $("#loginForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (state.busy) return;
-    const email = $("#loginEmail").value.trim();
+    const email = normalizeEmailInput($("#loginEmail").value);
+    if (email !== $("#loginEmail").value) $("#loginEmail").value = email;
     const password = $("#loginPassword").value;
     if (!email || !password) {
       showAlert("err", esc(t("errEmail")));
@@ -8255,7 +8341,8 @@
     ev.preventDefault();
     if (state.busy) return;
     const name = $("#signupName").value.trim();
-    const email = $("#signupEmail").value.trim();
+    const email = normalizeEmailInput($("#signupEmail").value);
+    if (email !== $("#signupEmail").value) $("#signupEmail").value = email;
     const password = $("#signupPassword").value;
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
       showAlert("err", esc(t("errEmail")));
@@ -8335,7 +8422,8 @@
   $("#resetForm").addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (state.busy) return;
-    const email = $("#resetEmail").value.trim();
+    const email = normalizeEmailInput($("#resetEmail").value);
+    if (email !== $("#resetEmail").value) $("#resetEmail").value = email;
     if (!email) {
       showAlert("err", esc(t("errEmail")));
       return;
