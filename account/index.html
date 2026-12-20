@@ -2628,6 +2628,7 @@
       socialOr: "またはソーシャルログイン",
       socialGroupAria: "ソーシャルログイン",
       socialGoogle: "Google で続ける",
+      loginBoot: "ログイン後、自分の役割専用画面へ自動で移動します（顧客ポータル・B2Bデスク・オーナー画面など）。この画面に留まるにはチェックを外してください。",
       socialKakao: "Kakao で続ける",
       socialNaver: "Naver で続ける",
       socialNotReady: "まだ連携を設定中です。メールでログインするか、しばらくしてからもう一度お試しください。",
@@ -2674,6 +2675,7 @@
       socialOr: "Hoặc tiếp tục với",
       socialGroupAria: "Đăng nhập nhanh",
       socialGoogle: "Tiếp tục với Google",
+      loginBoot: "Sau khi đăng nhập, tự động chuyển đến màn hình dành riêng cho vai trò của bạn (cổng khách hàng · bàn B2B · màn hình chủ cửa hàng…). Bỏ chọn để ở lại trang này.",
       socialKakao: "Tiếp tục với Kakao",
       socialNaver: "Tiếp tục với Naver",
       socialNotReady: "Tính năng đăng nhập này đang được thiết lập. Vui lòng đăng nhập bằng email hoặc thử lại sau giây lát.",
@@ -2720,6 +2722,7 @@
       socialOr: "或使用快捷登录",
       socialGroupAria: "快捷登录",
       socialGoogle: "使用 Google 继续",
+      loginBoot: "登录后自动前往我的角色专用页面（客户门户·B2B 工作台·老板画面等）。想留在本页面请取消勾选。",
       socialKakao: "使用 Kakao 继续",
       socialNaver: "使用 Naver 继续",
       socialNotReady: "此登录方式仍在配置中。请先使用邮箱登录，或稍后再试。",
@@ -7757,6 +7760,22 @@
     }
   }
 
+  // ?provider=google 등으로 진입하면 이메일 폼을 거치지 않고 곧바로 해당 OAuth 를 시작한다.
+  // 제공자가 아직 꺼져 있으면 안내 문구와 함께 소셜 버튼으로 포커스를 옮긴다.
+  async function maybeAutoProviderOAuth() {
+    let want = "";
+    try { want = String(new URLSearchParams(location.search).get("provider") || "").trim().toLowerCase(); } catch { want = ""; }
+    if (!want || !["google", "kakao", "naver"].includes(want)) return;
+    if (!state.providersLoaded) await loadAuthSettings();
+    const btn = document.querySelector(`#socialAuth button[data-provider="${want}"]`);
+    if (state.providers[want]) {
+      await startSocial(want, btn);
+    } else {
+      if (btn) { try { btn.scrollIntoView({ block: "center" }); } catch { /* noop */ } btn.focus({ preventScroll: true }); }
+      showSocialNote("info", "socialNotReady");
+    }
+  }
+
   // ── 연결된 로그인 수단(Supabase Auth identities) ──────
   // · 목록: GET /auth/v1/user 의 identities (email · google · kakao · naver …)
   // · 추가 연결(linkIdentity): GET /auth/v1/user/identities/authorize?provider=…&redirect_to=…&skip_http_redirect=true
@@ -8166,7 +8185,13 @@
   // 로그인 후 자동 이동 여부 — 기본 켬. 해제하면 이 화면에 머물고 "내 역할" 에서 직접 고른다.
   const bootChk = $("#loginBoot");
   if (bootChk) {
-    bootChk.checked = autoBootEnabled();
+    if (nextTarget()) {
+      // ?next= 로 돌아갈 곳이 정해진 로그인 — 로그인 후 항상 그 주소로 돌아가므로 "역할 화면으로 자동 이동" 체크는 의미가 없다. 숨긴다.
+      const row = bootChk.closest(".check-row");
+      if (row) row.hidden = true;
+    } else {
+      bootChk.checked = autoBootEnabled();
+    }
     bootChk.addEventListener("change", () => {
       try { localStorage.setItem(LS.boot, bootChk.checked ? "1" : "0"); } catch { /* noop */ }
     });
@@ -8917,6 +8942,7 @@
         await enterDash();
       } else {
         showAuth("login");
+        maybeAutoProviderOAuth();
       }
     }
   })();
