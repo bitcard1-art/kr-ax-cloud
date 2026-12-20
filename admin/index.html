@@ -724,10 +724,127 @@
   .rsi-strip .cell .v{font-size:19px;font-weight:800;color:var(--ink);line-height:1.2}
   .rsi-strip .cell.hot .v{color:#8a3f08}
   .rsi-strip .cell.ok .v{color:#0a6a48}
+  /* ♻️ 5대 RSI 영역 보드 · 개선 전→조치→개선 후 실측 여정 */
+  #rsiStats{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .rsi-domains{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+  .rsi-dom{border:1px solid var(--line);border-top:3px solid #c9d5e8;border-radius:12px;background:#fff;padding:11px 12px;min-width:0;text-align:left;font-family:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:5px}
+  .rsi-dom:hover{border-color:#9db8ee;background:#f8fbff}
+  .rsi-dom.on{border-color:#2f6fed;box-shadow:0 0 0 1px #2f6fed inset;background:#f5f9ff}
+  .rsi-dom.verified{border-top-color:#0f8a5f}
+  .rsi-dom.applied{border-top-color:#2f6fed}
+  .rsi-dom.open{border-top-color:#b4530a}
+  .rsi-dom.idle{border-top-color:#c9d5e8;background:#fafbfd}
+  .rsi-dom-h{display:flex;align-items:center;gap:6px;min-width:0}
+  .rsi-dom-h .ic{font-size:18px;line-height:1}
+  .rsi-dom-h .tt{font-size:13.2px;font-weight:800;color:#14203a;line-height:1.25;overflow-wrap:anywhere}
+  .rsi-dom-h .tt small{display:block;font-size:10.3px;font-weight:700;color:#7a88a0;margin-top:1px}
+  .rsi-dom .st{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;width:max-content;border:1px solid transparent}
+  .rsi-dom .st.verified{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-dom .st.applied{background:var(--accent-soft);color:#1e4ba8;border-color:#c7dbff}
+  .rsi-dom .st.open{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .rsi-dom .st.idle{background:#f1f4f9;color:#7a88a0;border-color:#e6ebf3}
+  .rsi-dom .ds{font-size:10.8px;color:#5f6f88;line-height:1.45;overflow-wrap:anywhere}
+  .rsi-dom .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 6px;font-size:10.8px;color:#6b7a94;margin-top:2px}
+  .rsi-dom .nums b{font-size:13px;font-weight:800;color:#14203a;font-variant-numeric:tabular-nums}
+  .rsi-dom .foot{font-size:10.2px;color:#8492a8;margin-top:auto}
+  .rsi-top-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .rsi-top-tab{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:800;color:#33415c;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .rsi-top-tab.on{background:#14203a;color:#fff;border-color:#14203a}
+  .rsi-top-tab .rsi-tab-cnt{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;background:#eef2f9;color:#33415c}
+  .rsi-top-tab.on .rsi-tab-cnt{background:rgba(255,255,255,.2);color:#fff}
+  .rsi-ver-row{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin-bottom:8px;min-width:0}
+  .rsi-ver-row.rolled{border-color:#f3c9c4;background:#fef7f6}
+  .rsi-ver-row .vh{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+  .rsi-ver-badge{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;background:#14203a;color:#fff;white-space:nowrap}
+  .rsi-ver-row.rolled .rsi-ver-badge{background:#b42318}
+  .rsi-ver-row .vt{font-size:13px;font-weight:750;color:#14203a;overflow-wrap:anywhere}
+  .rsi-ver-row .v3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:5px}
+  .rsi-ver-row .v3 div{font-size:11px;line-height:1.5;color:#5f6f88;overflow-wrap:anywhere}
+  .rsi-ver-row .v3 b{display:block;font-size:9.8px;letter-spacing:.03em;color:#8492a8;font-weight:800;margin-bottom:1px}
+  .rsi-ver-row .vm{font-size:10.6px;color:#7a88a0;margin-top:5px;display:flex;gap:6px 10px;flex-wrap:wrap}
+  .rsi-ver-row .vm b{color:#33415c}
+  @media (max-width:719px){ .rsi-ver-row .v3{grid-template-columns:1fr} .rsi-top-tab{flex:1 1 auto;justify-content:center} }
+  .rsi-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .rsi-tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:750;color:#33415c;cursor:pointer;font-family:inherit}
+  .rsi-tab.on{background:#14203a;color:#fff;border-color:#14203a}
+  .rsi-emp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rsi-emp{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;min-width:0;cursor:pointer;font-family:inherit;color:inherit;text-align:left}
+  .rsi-emp:hover{border-color:#9db8ee;background:#f8fbff}
+  .rsi-emp.flagged{border-color:#f0d0a6;background:#fffbf5}
+  .rsi-emp.verified{border-color:#bfe6d0;background:#f4fbf7}
+  .rsi-emp-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rsi-emp-h .nm{font-size:13px;font-weight:800;color:#14203a}
+  .rsi-emp-h .sc{margin-left:auto;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:#eef6ff;color:#1e4ba8;border:1px solid #c7dbff;white-space:nowrap}
+  .rsi-emp-h .sc.low{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .rsi-emp-h .sc.full{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-emp .rl{font-size:10.6px;color:#7a88a0;margin-top:1px;overflow-wrap:anywhere}
+  .rsi-emp .fl{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+  .rsi-emp .fl span{font-size:10px;font-weight:700;border-radius:999px;padding:1px 6px;background:#f1f4f9;border:1px solid #e6ebf3;color:#5f6f88;max-width:100%;overflow-wrap:anywhere}
+  .rsi-emp .fl span.warn{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .rsi-emp .fl span.ok{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-emp .imp{font-size:10.8px;color:#33415c;margin-top:5px;line-height:1.45;overflow-wrap:anywhere}
+  .rsi-wrk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .rsi-wrk{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 12px;min-width:0;display:flex;flex-direction:column;gap:5px}
+  .rsi-wrk .hd{display:flex;align-items:center;gap:6px}
+  .rsi-wrk .hd .tt{font-size:13.4px;font-weight:800;color:#14203a}
+  .rsi-wrk .hd .tt small{display:block;font-size:10.3px;font-weight:700;color:#7a88a0}
+  .rsi-wrk .tel{display:flex;gap:4px;flex-wrap:wrap}
+  .rsi-wrk .tel span{font-size:10.3px;font-weight:700;background:#f4f6fa;border:1px solid #e6ebf3;border-radius:999px;padding:1px 7px;color:#33415c}
+  .rsi-wrk .tel span.bad{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .rsi-wrk .lt{font-size:10.9px;color:#5f6f88;line-height:1.45;overflow-wrap:anywhere}
+  .rsi-journey{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:6px;align-items:stretch;margin-top:10px}
+  .rsi-jstep{border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0;background:#fbfcfe}
+  .rsi-jstep.before{border-color:#e6d7c6;background:#fdf9f4}
+  .rsi-jstep.action{border-color:#c9d9fb;background:#f6f9ff}
+  .rsi-jstep.after{border-color:#bfe6d0;background:#f4fbf7}
+  .rsi-jstep.after.failed{border-color:#f3c9c4;background:#fef6f5}
+  .rsi-jstep .jh{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.6px;font-weight:800;letter-spacing:.02em;color:#7a88a0;margin-bottom:4px}
+  .rsi-jstep.before .jh{color:#8a5a1f}
+  .rsi-jstep.action .jh{color:#1e4ba8}
+  .rsi-jstep.after .jh{color:#0a6a48}
+  .rsi-jstep .jt{font-size:12.2px;line-height:1.55;color:#22304a;overflow-wrap:anywhere;white-space:pre-wrap}
+  .rsi-jstep .jm{font-size:10.6px;color:#7a88a0;margin-top:5px;display:flex;gap:4px 7px;flex-wrap:wrap;align-items:center}
+  .rsi-jstep .jm b{color:#33415c;font-weight:750}
+  .rsi-jstep .empty{font-size:11.5px;color:#98a5b8;font-style:italic}
+  .rsi-jarrow{display:flex;align-items:center;justify-content:center;color:#9fb0c8;font-weight:800;font-size:15px}
+  .rsi-vbadge{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid transparent;white-space:nowrap}
+  .rsi-vbadge.verified{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-vbadge.failed{background:var(--danger-soft);color:var(--danger);border-color:#f3c9c4}
+  .rsi-vbadge.pending{background:#f1f4f9;color:#7a88a0;border-color:#e6ebf3}
+  .rsi-refs{display:flex;gap:4px;flex-wrap:wrap}
+  .rsi-refs span{font-size:10px;font-weight:700;background:#eef2f9;border:1px solid #dde5f0;border-radius:999px;padding:1px 7px;color:#33415c;font-family:ui-monospace,Menlo,Consolas,monospace}
+  .rsi-chks{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .rsi-chks span{font-size:10.2px;font-weight:750;border-radius:999px;padding:1px 7px;border:1px solid transparent}
+  .rsi-chks span.p{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .rsi-chks span.f{background:var(--danger-soft);color:var(--danger);border-color:#f3c9c4}
+  .rsi-metric{font-size:11px;font-weight:750;color:#14203a;background:#fff;border:1px solid #d9e3f1;border-radius:8px;padding:3px 8px;margin-top:5px;width:max-content;max-width:100%;overflow-wrap:anywhere}
+  .rsi-more{margin-top:4px}
+  .rsi-more summary{cursor:pointer;font-size:10.8px;font-weight:750;color:#2f6fed;list-style:none}
+  .rsi-more summary::-webkit-details-marker{display:none}
+  .rsi-more .full{margin-top:5px;padding-top:5px;border-top:1px dashed #d7e0ee;font-size:11.6px;line-height:1.55;color:#33415c;white-space:pre-wrap;overflow-wrap:anywhere}
+  .rsi-rec{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;margin-bottom:7px;cursor:pointer;font-family:inherit;color:inherit}
+  .rsi-rec:hover{border-color:#9db8ee;background:#f8fbff}
+  .rsi-rec .rt{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:3px}
+  .rsi-rec .rtt{font-size:12.8px;font-weight:750;color:var(--ink);overflow-wrap:anywhere}
+  .rsi-rec .r3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:4px}
+  .rsi-rec .r3 div{font-size:10.9px;line-height:1.45;color:#5f6f88;overflow-wrap:anywhere}
+  .rsi-rec .r3 b{display:block;font-size:9.8px;letter-spacing:.03em;color:#8492a8;font-weight:800}
+  @media (max-width:1100px){
+    #rsiStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rsi-domains{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .rsi-emp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rsi-wrk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rsi-journey{grid-template-columns:1fr}
+    .rsi-jarrow{display:none}
+  }
   @media (max-width:719px){
     .rsi-item{padding:12px 12px}
     .rsi-act .btn{flex:1 1 auto}
     .rsi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #rsiStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rsi-domains{grid-template-columns:1fr}
+    .rsi-emp-grid,.rsi-wrk-grid{grid-template-columns:1fr}
+    .rsi-rec .r3{grid-template-columns:1fr}
   }
 
   /* ── 🧭 AIDODO 5단계 전체 흐름 (overview) ─────────── */
@@ -2305,41 +2422,69 @@
         </div>
       </section>
 
-      <!-- ♻️ 도도 광장 → RSI 자기개선 루프 (#rsi) -->
+      <!-- ♻️ AIDODO 5대 RSI 자기개선 루프 (#rsi) -->
       <section id="view-rsi" class="hidden">
         <div class="page-head">
           <div>
-            <h2>♻️ RSI 자기개선 — 도도 광장 의견·판단 → 개선 후보 → 게이트 → 환류</h2>
-            <p>🏛️ 도도 광장의 협의 안건·의견 스레드·합의/이관 결과와 통합 TRACE의 <b>판단(Judgment)·피드백(Feedback)</b>에서 합리적 판단 기준으로 <b>RSI 개선 후보</b>를 뽑아 기존 <b>RSI 1~9단계</b> 루프로 잇습니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(A4·A5)</b>을 거치고, 저위험 개선은 자동으로 반영됩니다. 처리 결과(적용·보류·반려·효과 측정)는 도도 광장 안건과 통합 TRACE Result/Feedback으로 환류됩니다.</p>
+            <h2>♻️ RSI 자기개선 — 5대 영역(교육 · 품질개발 · CS · 프로세스 · 영업데이터) 개선 전 → 조치 → 개선 후 실측</h2>
+            <p>🎓 가르미×에듀 · 🧪 상시 QA(검수미) · 💬 판크·도리 CS·온톨로지 복기 · 🏛️ 도도 광장·자정 공지·오전 1시 회의 · 📈 캐미·캐리·영실이·보내미 — <b>5개 재귀적 자기 개선(RSI) 루프</b>의 <b>발견·개선 전(before_state) → 실행한 조치(action_taken) → 개선 후 실측 결과(after_state · verified_result)</b>를 한 화면에서 봅니다. 요금·수수료·정책·고액·외부 발송·구조 변경은 <b>의장 PPR 승인선(A4·A5)</b>을 거치고, 저위험 개선은 자동 반영·환류됩니다.</p>
           </div>
           <div class="spacer"></div>
           <div class="actions">
             <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/#rsi" target="_blank" rel="noopener">♻️ 도도 오피스 RSI ↗</a>
+            <button class="btn btn-ghost btn-sm" id="rsiBackfillBtn" type="button">원문 백필</button>
             <button class="btn btn-ghost btn-sm" id="rsiScanBtn" type="button">지금 스캔</button>
             <button class="btn btn-ghost btn-sm" id="rsiRefreshBtn" type="button">새로고침</button>
           </div>
         </div>
 
+        <div class="rsi-top-tabs" id="rsiTopTabs" role="tablist" style="margin:0 0 12px">
+          <button type="button" class="rsi-top-tab on" data-rsi-page="approvals">① RSI 승인 목록 <span class="rsi-tab-cnt" id="rsiTabCntApprovals">—</span></button>
+          <button type="button" class="rsi-top-tab" data-rsi-page="notebook">② 실수 노트 &amp; 일일 버전 기록 <span class="rsi-tab-cnt" id="rsiTabCntNotebook">—</span></button>
+        </div>
+
+        <div id="rsiPageApprovals">
         <div class="stats" id="rsiStats">
-          <div class="stat blue"><div class="k">RSI 개선 후보</div><div class="v" id="rsiStatTotal">—</div><div class="s">합리적 판단으로 등록</div></div>
+          <div class="stat blue"><div class="k">전체 개선 제안</div><div class="v" id="rsiStatTotal">—</div><div class="s">5대 영역 · 합리적 판단 + 자동 유입</div></div>
           <div class="stat hot"><div class="k">의장 승인 대기</div><div class="v" id="rsiStatChair">—</div><div class="s">A4·A5 · 의장 PPR 승인선</div></div>
-          <div class="stat green"><div class="k">적용·반영</div><div class="v" id="rsiStatApplied">—</div><div class="s" id="rsiStatAppliedSub">저위험 자동 + 의장 승인</div></div>
-          <div class="stat"><div class="k">효과 측정 · 환류</div><div class="v" id="rsiStatMeasured">—</div><div class="s" id="rsiStatFeedback">환류 —</div></div>
+          <div class="stat green"><div class="k">승인·적용 완료</div><div class="v" id="rsiStatApplied">—</div><div class="s" id="rsiStatAppliedSub">저위험 자동 + 의장 승인</div></div>
+          <div class="stat"><div class="k">실측 효과 검증 완료율</div><div class="v" id="rsiStatRate">—</div><div class="s" id="rsiStatRateSub">검증 — / 적용 —</div></div>
+          <div class="stat"><div class="k">최근 7일 자기개선</div><div class="v" id="rsiStatRecent">—</div><div class="s" id="rsiStatFeedback">환류 —</div></div>
+        </div>
+
+        <div class="panel" id="rsiDomainPanel">
+          <div class="panel-head"><h3>♻️ 5대 RSI — 영역별 · 직원(명함)별 · 워커별</h3><span class="tiny muted" id="rsiDomainNote">—</span></div>
+          <div class="panel-body">
+            <div class="rsi-tabs" id="rsiBoardTabs" role="tablist">
+              <button type="button" class="rsi-tab on" data-rsi-board="domains">♻️ 영역별 (5대 RSI)</button>
+              <button type="button" class="rsi-tab" data-rsi-board="employees">👥 직원(판크 명함)별</button>
+              <button type="button" class="rsi-tab" data-rsi-board="workers">🤖 워커별</button>
+            </div>
+            <div id="rsiBoardDomains"><div class="rsi-domains" id="rsiDomains"><div class="ut-empty">불러오는 중…</div></div></div>
+            <div id="rsiBoardEmployees" class="hidden"><div class="rsi-emp-grid" id="rsiEmployees"><div class="ut-empty">불러오는 중…</div></div></div>
+            <div id="rsiBoardWorkers" class="hidden"><div class="rsi-wrk-grid" id="rsiWorkers"><div class="ut-empty">불러오는 중…</div></div></div>
+          </div>
+        </div>
+
+        <div class="panel" id="rsiRecentPanel">
+          <div class="panel-head"><h3>🆕 최근 7일 자기 개선 사례</h3><span class="tiny muted" id="rsiRecentNote">—</span></div>
+          <div class="panel-body" id="rsiRecentBody"><div class="ut-empty">불러오는 중…</div></div>
         </div>
 
         <div class="panel" id="rsiPanel">
           <div class="panel-head">
-            <h3>♻️ 도도 광장 협의 → 합리적 판단 → RSI 반영</h3>
+            <h3>♻️ 개선 제안 목록 — 개선 전 → 실행한 조치 → 개선 후 실측 결과</h3>
             <span class="tiny muted" id="rsiNote">—</span>
             <div class="spacer"></div>
             <a class="btn btn-ghost btn-sm" href="#trace" id="rsiGoTrace">🧭 TRACE 상황판 ↗</a>
           </div>
           <div class="panel-body">
             <div class="rsi-flow" aria-hidden="true">
-              <span class="i">🏛️ 도도 광장 협의·의견·합의</span>→<span class="i">⚖️ 합리적 판단 기준</span>→<span class="i">♻️ RSI 개선 후보</span>→<span class="i">🛡️ 저위험 자동 / 의장 PPR 승인선(A4·A5)</span>→<span class="i">✅ 적용·반영</span>→<span class="i">📈 효과 측정</span>→<span class="i">🔄 도도 광장·통합 TRACE 환류</span>
+              <span class="i">🎓🧪💬🏛️📈 FAIL·민원·감점 감지 (개선 전)</span>→<span class="i">⚖️ 합리적 판단 기준</span>→<span class="i">♻️ RSI 개선 후보</span>→<span class="i">🛡️ 저위험 자동 / 의장 PPR 승인선(A4·A5)</span>→<span class="i">🛠️ 실행한 조치</span>→<span class="i">✅ 개선 후 실측 검증</span>→<span class="i">🔄 도도 광장·통합 TRACE 환류</span>
             </div>
             <div class="ut-toolbar" id="rsiFilters">
-              <label class="ut-field ut-q"><span>키워드</span><input class="input" id="rsiQ" type="search" placeholder="후보 제목·근거·출처 검색" autocomplete="off" aria-label="RSI 후보 검색"></label>
+              <label class="ut-field ut-q"><span>키워드</span><input class="input" id="rsiQ" type="search" placeholder="제목·개선 전·조치·개선 후·출처 검색" autocomplete="off" aria-label="RSI 후보 검색"></label>
+              <label class="ut-field"><span>영역</span><select id="rsiDomain" class="input" aria-label="RSI 영역 필터"><option value="">전체 영역 (5대 RSI)</option></select></label>
               <label class="ut-field"><span>상태</span><select id="rsiStatus" class="input" aria-label="RSI 상태 필터"><option value="">전체 상태</option></select></label>
               <label class="ut-field"><span>RSI 단계</span><select id="rsiStep" class="input" aria-label="RSI 단계 필터"><option value="">전체 단계</option></select></label>
               <label class="ut-check"><input type="checkbox" id="rsiShowTest"><span>테스트 건 표시</span></label>
@@ -2353,6 +2498,43 @@
           <div class="panel-head"><h3>♻️ RSI 1~9단계 · 합리적 판단 기준 · 의장 고유 권한</h3><span class="tiny muted" id="rsiMetaNote">—</span></div>
           <div class="panel-body" id="rsiMetaBody"><div class="ut-empty">불러오는 중…</div></div>
         </div>
+        </div><!-- /rsiPageApprovals -->
+
+        <div id="rsiPageNotebook" class="hidden">
+          <div class="stats" id="rsiNbStats">
+            <div class="stat blue"><div class="k">누적 실수 노트</div><div class="v" id="rsiNbMistakeTotal">—</div><div class="s" id="rsiNbMistakeSub">오늘 — · 미해결 —</div></div>
+            <div class="stat hot"><div class="k">미해결 실수 (open)</div><div class="v" id="rsiNbMistakeOpen">—</div><div class="s" id="rsiNbMistakeOpenSub">직원 — · 워커 —</div></div>
+            <div class="stat green"><div class="k">일일 버전 승격</div><div class="v" id="rsiNbVersionTotal">—</div><div class="s" id="rsiNbVersionSub">최신 —</div></div>
+            <div class="stat"><div class="k">롤백</div><div class="v" id="rsiNbRollback">—</div><div class="s">검증기 미달 · 이전 버전 롤백</div></div>
+          </div>
+
+          <div class="panel" id="rsiCollabPanel">
+            <div class="panel-head"><h3>🤝 협업 누락·지연·정체 감지 — 도도 광장 TRACE (협조 본부 미응답 · 장기 정체 · 핑퐁)</h3><span class="tiny muted" id="rsiCollabNote">—</span></div>
+            <div class="panel-body" id="rsiCollabBody"><div class="ut-empty">불러오는 중…</div></div>
+          </div>
+
+          <div class="panel" id="rsiNbPanel">
+            <div class="panel-head">
+              <h3>📓 실수 노트 &amp; 🏷 일일 버전 기록 — 직원(판크 명함 61명) · 워커 6명</h3>
+              <span class="tiny muted" id="rsiNbNote">—</span>
+              <div class="spacer"></div>
+              <button class="btn btn-ghost btn-sm" id="rsiNbRefreshBtn" type="button">새로고침</button>
+            </div>
+            <div class="panel-body">
+              <div class="rsi-flow" aria-hidden="true">
+                <span class="i">📓 매일 실수 기록 (직원·워커·영역별)</span>→<span class="i">🛠 조치</span>→<span class="i">✅ 검증기 재시험·재순회 통과 → 날짜 버전 승격 (vYYYY.MM.DD-N)</span>→<span class="i">↩ 미달 시 롤백</span>
+              </div>
+              <div class="rsi-tabs" id="rsiNbTabs" role="tablist">
+                <button type="button" class="rsi-tab on" data-rsi-nb="employees">👥 직원(명함)별 실수</button>
+                <button type="button" class="rsi-tab" data-rsi-nb="workers">🤖 워커별 실수</button>
+                <button type="button" class="rsi-tab" data-rsi-nb="versions">🏷 일일 버전 계보</button>
+              </div>
+              <div id="rsiNbEmployees"><div class="rsi-emp-grid" id="rsiNbEmpList"><div class="ut-empty">불러오는 중…</div></div></div>
+              <div id="rsiNbWorkers" class="hidden"><div class="rsi-wrk-grid" id="rsiNbWrkList"><div class="ut-empty">불러오는 중…</div></div></div>
+              <div id="rsiNbVersions" class="hidden"><div id="rsiNbVerList"><div class="ut-empty">불러오는 중…</div></div></div>
+            </div>
+          </div>
+        </div><!-- /rsiPageNotebook -->
       </section>
 
       <!-- 5-1. TRACE · GEO 경영관리 -->
@@ -3250,8 +3432,9 @@
       open: {},
     },
     rsi: {
-      meta: null, data: null, summary: null, at: 0, loading: false, error: "",
-      filters: { q: "", status: "", step: "", showTest: false },
+      meta: null, data: null, summary: null, mistakes: null, versions: null, collab: null, at: 0, loading: false, error: "", board: "domains",
+      page: "approvals", nb: "employees",
+      filters: { q: "", domain: "", status: "", step: "", showTest: false },
     },
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
@@ -7343,23 +7526,74 @@
       : '<div class="ut-empty"><b>조건에 맞는 업무 처리 기록이 없습니다</b>필터를 넓혀 보세요.</div>';
   }
 
-  // ── ♻️ 도도 광장 → RSI 자기개선 루프 (GET /v1/dodo/rsi/* · POST /v1/admin/rsi/*) ──
+  // ── ♻️ AIDODO 5대 RSI 자기개선 루프 (GET /v1/dodo/rsi/* · POST /v1/admin/rsi/*) ──
   const RSI_STATUS_KO = { proposed: "개선 후보", awaiting_chair: "의장 승인 대기", applied: "적용·반영", hold: "보류", rejected: "반려" };
+  const RSI_DOMAIN_KO = { education: "교육 RSI", qa: "품질·개발 RSI", cs: "CS·상담 RSI", process: "업무 프로세스 RSI", collab: "협업 RSI", sales: "영업·데이터 RSI" };
+  const RSI_DOMAIN_ICON = { education: "🎓", qa: "🧪", cs: "💬", process: "🏛️", collab: "🤝", sales: "📈" };
+  const RSI_VERIFY_KO = { verified: "실측 검증 완료", failed: "실측 검증 실패", pending: "실측 검증 대기" };
   function rsiStepLabel(p) {
     const st = p && p.step;
     if (!st) return "공통";
     return Number(st.step) > 0 ? "RSI " + st.step + "단계 · " + (st.name || st.code || "") : "공통 · " + (st.name || "운영·지침");
   }
+  function rsiDomainMeta(code) {
+    const c = String(code || "process");
+    const all = ((state.rsi.summary || {}).domains || []).concat((state.rsi.meta || {}).domains || []);
+    const m = all.find((x) => x.code === c) || {};
+    return { code: c, icon: m.icon || RSI_DOMAIN_ICON[c] || "♻️", label: m.label || RSI_DOMAIN_KO[c] || c };
+  }
+  function rsiDomainBadge(p) {
+    const d = rsiDomainMeta(p && p.domain);
+    return '<span class="rsi-b" style="background:#eef6ff;color:#1e4ba8;border-color:#c7dbff">' + esc(d.icon + " " + d.label) + '</span>';
+  }
+  function rsiVerifyBadge(st) {
+    const v = ["verified", "failed", "pending"].includes(st) ? st : "pending";
+    return '<span class="rsi-vbadge ' + v + '">' + esc(RSI_VERIFY_KO[v]) + '</span>';
+  }
+  function rsiRichText(txt) {
+    const t = String(txt || "").trim();
+    if (!t) return '<span class="empty">아직 기록 없음</span>';
+    if (t.length <= 300) return '<div class="jt">' + esc(t) + '</div>';
+    return '<div class="jt">' + esc(t.slice(0, 300)) + '…</div><details class="rsi-more"><summary>전문 보기 (' + num(t.length) + '자)</summary><div class="full">' + esc(t) + '</div></details>';
+  }
+  function rsiJourneyHtml(p) {
+    const before = p.before_state || {};
+    const action = p.action_taken || {};
+    const after = p.after_state || {};
+    const vr = p.verified_result || { status: "pending" };
+    const vStat = ["verified", "failed", "pending"].includes(vr.status) ? vr.status : "pending";
+    const bMeta = [before.source || null, before.ref || null, before.observed_at ? fmtTime(before.observed_at) : null].filter(Boolean);
+    const aMeta = [action.by ? "담당 " + action.by : null, action.at ? fmtTime(action.at) : null].filter(Boolean);
+    const refs = (action.refs || []).length ? '<span class="rsi-refs">' + action.refs.map((r) => '<span>' + esc(r) + '</span>').join("") + '</span>' : "";
+    const checks = (after.checks || []).length ? '<div class="rsi-chks">' + after.checks.map((c) => '<span class="' + (c.pass === false ? "f" : "p") + '" title="' + esc(c.detail || "") + '">' + (c.pass === false ? "✕ " : "✓ ") + esc(c.name) + '</span>').join("") + '</div>' : "";
+    const metric = after.metric && (after.metric.before || after.metric.after) ? '<div class="rsi-metric">📊 ' + esc(after.metric.name || "측정값") + ": " + esc(after.metric.before || "—") + " → " + esc(after.metric.after || "—") + '</div>' : "";
+    const vrLine = (vr.summary || vr.verified_at) ? '<div class="jm"><span><b>실측 검증</b> ' + esc(vr.summary || RSI_VERIFY_KO[vStat]) + '</span>' + (vr.verified_at ? '<span>' + esc(fmtTime(vr.verified_at)) + '</span>' : "") + '</div>' : "";
+    return '<div class="rsi-journey">' +
+      '<div class="rsi-jstep before"><div class="jh">① 개선 전 · 발견 원인</div>' + rsiRichText(before.text) +
+        (bMeta.length ? '<div class="jm">' + bMeta.map((x) => '<span>' + esc(x) + '</span>').join("") + '</div>' : "") + '</div>' +
+      '<div class="rsi-jarrow" aria-hidden="true">→</div>' +
+      '<div class="rsi-jstep action"><div class="jh">② 실행한 조치</div>' + rsiRichText(action.text) +
+        ((aMeta.length || refs) ? '<div class="jm">' + aMeta.map((x) => '<span>' + esc(x) + '</span>').join("") + refs + '</div>' : "") + '</div>' +
+      '<div class="rsi-jarrow" aria-hidden="true">→</div>' +
+      '<div class="rsi-jstep after ' + vStat + '"><div class="jh">③ 개선 후 실측 결과 ' + rsiVerifyBadge(vStat) + '</div>' +
+        rsiRichText(after.text || (vStat !== "pending" ? vr.summary : "")) + checks + metric + vrLine + '</div>' +
+      '</div>';
+  }
   async function loadRsiMeta() {
     try {
       const m = await api("/v1/dodo/rsi/meta");
       state.rsi.meta = m;
-      const st = $("#rsiStatus"), sp = $("#rsiStep");
+      const st = $("#rsiStatus"), sp = $("#rsiStep"), sd = $("#rsiDomain");
       if (st) st.innerHTML = '<option value="">전체 상태</option>' + (m.statuses || []).map((s) => '<option value="' + esc(s.code) + '">' + esc(s.label) + '</option>').join("");
       if (sp) sp.innerHTML = '<option value="">전체 단계</option>' + (m.steps || []).map((s) => '<option value="' + esc(s.step) + '">' + esc(s.step === 0 ? "공통 · " + s.name : "RSI " + s.step + "단계 · " + s.name) + '</option>').join("");
+      if (sd) sd.innerHTML = '<option value="">전체 영역 (5대 RSI)</option>' + (m.domains || []).map((d) => '<option value="' + esc(d.code) + '">' + esc((d.icon || "") + " " + d.label + " · " + (d.sub || "")) + '</option>').join("");
       const body = $("#rsiMetaBody");
       if (body) {
         body.innerHTML =
+          '<div class="ut-sec"><h4>♻️ 5대 RSI 영역 (교육 · 품질개발 · CS · 프로세스 · 영업데이터)</h4><div class="ut-chiprow">' +
+          (m.domains || []).map((d) => '<span class="ut-chip blue" title="' + esc(d.desc || "") + '">' + esc((d.icon || "") + " " + d.label + " — " + (d.sub || "")) + '</span>').join("") + '</div></div>' +
+          '<div class="ut-sec"><h4>🤖 워커 6명 — 개체별 RSI 추적</h4><div class="ut-chiprow">' +
+          (m.workers || []).map((w) => '<span class="ut-chip">' + esc((w.icon || "") + " " + w.name + " · " + (w.role || "")) + '</span>').join("") + '</div></div>' +
           '<div class="ut-sec"><h4>합리적 판단 기준 (0~100 · 기준선 ' + esc(m.threshold) + '점 이상 + 2가지 이상 근거, 또는 명시적 상정)</h4><div class="ut-chiprow">' +
           (m.criteria || []).map((c) => '<span class="ut-chip blue" title="' + esc(c.desc || "") + '">' + esc(c.label) + ' · ' + esc(c.weight) + '점</span>').join("") + '</div></div>' +
           '<div class="ut-sec"><h4>RSI 1~9단계 (기존 학습 루프 직결)</h4><div class="ut-chiprow">' +
@@ -7383,15 +7617,22 @@
       const f = r.filters || {};
       const qs = new URLSearchParams({ limit: "200" });
       if (f.q) qs.set("q", f.q);
+      if (f.domain) qs.set("domain", f.domain);
       if (f.status) qs.set("status", f.status);
       if (f.step !== "" && f.step !== undefined && f.step !== null) qs.set("step", f.step);
       if (f.showTest) qs.set("include_test", "1");
-      const [d, s] = await Promise.all([
+      const [d, s, mk, vs, cb] = await Promise.all([
         api("/v1/dodo/rsi/proposals?" + qs.toString()),
         api("/v1/dodo/rsi/summary" + (f.showTest ? "?include_test=1" : "")),
+        api("/v1/dodo/rsi/mistakes?limit=1000").catch(() => null),
+        api("/v1/dodo/rsi/versions?limit=300").catch(() => null),
+        api("/v1/dodo/rsi/collab-watch" + (f.showTest ? "?include_test=1" : "")).catch(() => null),
       ]);
       r.data = d || null;
       r.summary = s || null;
+      r.mistakes = mk || null;
+      r.versions = vs || null;
+      r.collab = cb || null;
       r.error = "";
       r.at = Date.now();
     } catch (err) {
@@ -7407,14 +7648,18 @@
     const src = p.source || {};
     const badges = [
       '<span class="rsi-b ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_KO[p.status] || p.status) + '</span>',
+      rsiDomainBadge(p),
       '<span class="rsi-b score">합리성 ' + esc(p.score) + '점</span>',
       '<span class="rsi-b step">' + esc(rsiStepLabel(p)) + '</span>',
     ];
+    if (p.actor && p.actor.name) badges.push('<span class="rsi-b">' + (p.actor.kind === "worker" ? "🤖 " : "👤 ") + esc(p.actor.name) + (p.actor.role ? " · " + esc(p.actor.role) : "") + '</span>');
     if (p.authority && p.authority.requires_chair) badges.push('<span class="rsi-b chair">🛡️ 의장 승인선 ' + esc(p.authority.level) + ' · ' + esc((p.authority.matched || []).map((m) => m.label).join(", ")) + '</span>');
     if (p.applied_mode === "auto" && p.status === "applied") badges.push('<span class="rsi-b applied">A2 자동 반영</span>');
     if (src.kind) badges.push('<span class="rsi-b">' + esc((((state.rsi.meta || {}).source_kinds || []).find((k) => k.code === src.kind) || {}).label || src.kind) + '</span>');
     if (src.consult_root_id) badges.push('<span class="rsi-b">🏛️ TRACE-' + esc(src.consult_root_id) + '</span>');
     if (src.unified_trace_id) badges.push('<span class="rsi-b">통합 TRACE ' + esc(src.unified_trace_id) + '</span>');
+    if (src.origin_ref) badges.push('<span class="rsi-b">' + esc(src.origin_ref) + '</span>');
+    if (p.occurrences > 1) badges.push('<span class="rsi-b">🔁 재발생 ' + esc(p.occurrences) + '회</span>');
     if (p.is_test) badges.push('<span class="rsi-b demo">테스트</span>');
     if (p.visibility === "demo") badges.push('<span class="rsi-b demo">데모</span>');
     const act = [];
@@ -7428,6 +7673,8 @@
       act.push('<input id="rsiV-' + esc(p.id) + '" data-rsi-measured="' + esc(p.id) + '" placeholder="측정값 (예: 50% → 80%)" maxlength="200" aria-label="측정값">');
       act.push('<button class="btn btn-primary btn-sm" type="button" data-rsi-measure="' + esc(p.id) + '">📈 효과 측정 기록</button>');
     }
+    act.push('<button class="btn btn-ghost btn-sm" type="button" data-rsi-edit="' + esc(p.id) + '">✏️ 개선 기록</button>');
+    if (src.consult_root_id || src.unified_trace_id) act.push('<button class="btn btn-ghost btn-sm" type="button" data-rsi-sync="' + esc(p.id) + '">↻ 원문 동기화</button>');
     if (src.unified_trace_id) act.push('<button class="btn btn-ghost btn-sm" type="button" data-ut-jump="' + esc(src.unified_trace_id) + '">🧭 TRACE 보기</button>');
     const fb = p.feedback || {};
     const fbBits = [];
@@ -7436,17 +7683,78 @@
     if (!fbBits.length) fbBits.push("환류 대기");
     const effect = p.effect || {};
     const effTxt = effect.status === "measured" ? "📈 " + (effect.metric || "") + ": " + (effect.measured || "") : effect.expected ? "기대: " + effect.expected : "";
+    const details = Array.isArray(p.details) && p.details.length
+      ? '<details class="rsi-more" style="margin-top:6px"><summary>감지 상세 ' + num(p.details.length) + '건 보기</summary><div class="full">' +
+        p.details.slice(0, 12).map((d) => "• " + esc([d.site, d.state, d.viewport, d.check, d.label, d.status, d.detail, d.rule_id, d.severity, d.card, d.name].filter(Boolean).join(" · "))).join("\n") + '</div></details>'
+      : "";
     const timeline = (p.timeline || []).slice(-4).map((t) => fmtTime(t.at) + " · " + (t.text || t.type || "")).join("  /  ");
     return '<div class="rsi-item" data-rsi-item="' + esc(p.id) + '">' +
       '<div class="rsi-badges">' + badges.join("") + '</div>' +
       '<div class="rsi-t">' + esc(p.title || "(제목 없음)") + '</div>' +
       (p.summary ? '<div class="rsi-s">' + esc(p.summary) + '</div>' : "") +
+      rsiJourneyHtml(p) +
       (crit.length ? '<div class="rsi-crit">' + crit.map((c) => '<span>' + esc(c.label) + (c.note ? " · " + esc(c.note) : "") + '</span>').join("") + '</div>' : "") +
+      details +
       (p.authority && p.authority.reasons && p.authority.reasons.length ? '<div class="rsi-meta"><span><b>게이트</b> ' + esc(p.authority.level + " · " + p.authority.decision + " — " + p.authority.reasons.join(" / ")) + '</span></div>' : "") +
       '<div class="rsi-meta">' + (src.division_name ? '<span><b>' + esc(src.division_name) + '</b>' + (src.employee_name ? " · " + esc(src.employee_name) : "") + '</span>' : "") + (src.origin_title ? '<span>출처: ' + esc(src.origin_title) + '</span>' : "") + '<span>' + esc(fmtTime(p.created_at)) + '</span>' + (p.status_note ? '<span>' + esc(p.status_note) + '</span>' : "") + '</div>' +
       '<div class="rsi-meta"><span><b>환류</b> ' + esc(fbBits.join(" · ")) + '</span>' + (effTxt ? '<span>' + esc(effTxt) + '</span>' : "") + '</div>' +
       (timeline ? '<div class="rsi-meta"><span>이력: ' + esc(timeline) + '</span></div>' : "") +
       (act.length ? '<div class="rsi-act">' + act.join("") + '</div>' : "") +
+      '</div>';
+  }
+  function rsiDomainCardHtml(d) {
+    const active = (state.rsi.filters || {}).domain === d.code;
+    const st = ["verified", "applied", "open", "idle"].includes(d.status) ? d.status : "idle";
+    return '<button type="button" class="rsi-dom ' + st + (active ? " on" : "") + '" data-rsi-domain="' + esc(d.code) + '" aria-pressed="' + (active ? "true" : "false") + '">' +
+      '<div class="rsi-dom-h"><span class="ic">' + esc(d.icon || "") + '</span><span class="tt">' + esc(d.label || d.code) + '<small>' + esc(d.sub || "") + '</small></span></div>' +
+      '<span class="st ' + st + '">' + esc(d.status_label || (d.total ? "가동" : "유입 대기")) + '</span>' +
+      '<div class="ds">' + esc(d.desc || "") + '</div>' +
+      '<div class="nums"><span>전체 <b>' + num(d.total || 0) + '</b></span><span>적용 <b>' + num(d.applied || 0) + '</b></span>' +
+        '<span>검증 <b>' + num(d.verified || 0) + '</b>' + (d.verification_rate ? ' (' + esc(d.verification_rate) + '%)' : '') + '</span><span>최근 7일 <b>' + num(d.recent_7d || 0) + '</b></span></div>' +
+      '<div class="foot">' + (d.last_at ? "최근 활동 " + esc(fmtTime(d.last_at)) : "감지된 개선 항목 없음 — 유입 대기") + '</div>' +
+      '</button>';
+  }
+  function rsiEmployeeCardHtml(e) {
+    const sc = e.score === null || e.score === undefined ? null : Number(e.score);
+    const scCls = sc === null ? "" : sc >= 100 ? "full" : sc < 100 ? "low" : "";
+    const delta = e.score_delta ? (e.score_delta > 0 ? "▲ +" + e.score_delta : "▼ " + e.score_delta) : "";
+    const flags = [];
+    if (e.ontology_verdict) flags.push('<span class="' + (e.ontology_verdict === "pass" ? "ok" : "warn") + '">온톨로지 복기 ' + esc(e.ontology_verdict) + '</span>');
+    if (e.grade) flags.push('<span>등급 ' + esc(e.grade) + '</span>');
+    if (e.passed === false) flags.push('<span class="warn">시험 미통과</span>');
+    (e.flags || []).slice(0, 3).forEach((f) => flags.push('<span class="warn">' + esc(f) + '</span>'));
+    if (e.total) flags.push('<span class="' + (e.verified ? "ok" : "warn") + '">RSI ' + num(e.total) + ' · 검증 ' + num(e.verified) + '</span>');
+    if (e.last_at) flags.push('<span>' + esc(fmtTime(e.last_at)) + '</span>');
+    const latest = e.latest || null;
+    const imp = latest
+      ? '<div class="imp"><b>최근 개선</b> — ' + esc((latest.before || "—").slice(0, 70)) + ' → ' + esc((latest.action || "—").slice(0, 70)) + ' → ' + esc((latest.after || "—").slice(0, 70)) + '</div>'
+      : (e.checked_at ? '<div class="imp">최근 시험 ' + esc(fmtTime(e.checked_at)) + ' · 아직 RSI 개선 이력 없음</div>' : "");
+    const cls = e.verified ? "verified" : ((e.ontology_verdict && e.ontology_verdict !== "pass") || (e.flags || []).length || e.passed === false ? "flagged" : "");
+    return '<button type="button" class="rsi-emp ' + cls + '" data-rsi-actor-name="' + esc(e.name || "") + '">' +
+      '<div class="rsi-emp-h"><span class="nm">👤 ' + esc(e.name || e.key) + '</span>' + (sc !== null ? '<span class="sc ' + scCls + '">' + esc(sc) + '점 ' + esc(delta) + '</span>' : "") + '</div>' +
+      (e.role ? '<div class="rl">' + esc(e.role) + (e.area ? " · " + esc(e.area) : "") + '</div>' : "") +
+      (flags.length ? '<div class="fl">' + flags.join("") + '</div>' : "") + imp +
+      '</button>';
+  }
+  function rsiWorkerCardHtml(w) {
+    const tel = w.telemetry || {};
+    const telChips = Object.keys(tel).slice(0, 12).map((k) => {
+      const v = tel[k];
+      if (v && typeof v === "object") return "";
+      const bad = /(fail|error|timeout|bounce|fail_count|blocked|missing)/i.test(k) && Number(v) > 0;
+      return '<span class="' + (bad ? "bad" : "") + '">' + esc(k) + ' ' + esc(typeof v === "number" ? num(v) : String(v)) + '</span>';
+    }).filter(Boolean).join("");
+    const latest = w.latest || null;
+    const latestLine = latest
+      ? '<div class="lt"><b>최근 개선</b> (' + esc(RSI_VERIFY_KO[latest.verified] || latest.verified) + ') — ' + esc((latest.before || "—").slice(0, 80)) + ' → ' + esc((latest.action || "—").slice(0, 80)) + ' → ' + esc((latest.after || "—").slice(0, 80)) + '</div>'
+      : '<div class="lt">아직 감지된 FAIL·개선 이력 없음 — 정상 가동 중</div>';
+    return '<div class="rsi-wrk">' +
+      '<div class="hd"><span style="font-size:18px">' + esc(w.icon || "🤖") + '</span><span class="tt">' + esc(w.name || w.code) + '<small>' + esc(w.role || "") + (w.domain ? " · " + esc((RSI_DOMAIN_ICON[w.domain] || "") + " " + (RSI_DOMAIN_KO[w.domain] || w.domain)) : "") + '</small></span></div>' +
+      '<div><span class="rsi-b step">RSI ' + num(w.total || 0) + ' · 적용 ' + num(w.applied || 0) + ' · 검증 ' + num(w.verified || 0) + ' · 최근 7일 ' + num(w.recent_7d || 0) + '</span></div>' +
+      (telChips ? '<div class="tel">' + telChips + '</div>' : "") +
+      (w.summary ? '<div class="lt">' + esc(w.summary) + '</div>' : "") +
+      latestLine +
+      '<div class="lt">' + (w.last_at ? "최근 개선 " + esc(fmtTime(w.last_at)) : "") + (w.telemetry_at ? (w.last_at ? " · " : "") + "지표 갱신 " + esc(fmtTime(w.telemetry_at)) : "") + '</div>' +
       '</div>';
   }
   function renderRsi() {
@@ -7457,42 +7765,303 @@
     sett("#rsiStatTotal", s.total ?? 0);
     sett("#rsiStatChair", s.awaiting_chair ?? 0);
     sett("#rsiStatApplied", s.applied ?? 0);
-    sett("#rsiStatMeasured", s.measured ?? 0);
+    if ($("#rsiStatRate")) $("#rsiStatRate").textContent = String(s.verification_rate ?? 0) + "%";
+    if ($("#rsiStatRecent")) $("#rsiStatRecent").textContent = String(s.recent_7d_count ?? 0) + "건";
     if ($("#rsiStatAppliedSub")) $("#rsiStatAppliedSub").textContent = "자동 반영 " + (s.auto_applied ?? 0) + " · 의장 승인 " + Math.max(0, (s.applied ?? 0) - (s.auto_applied ?? 0));
+    if ($("#rsiStatRateSub")) $("#rsiStatRateSub").textContent = "검증 " + (s.verified_applied ?? 0) + " / 적용 " + (s.applied ?? 0) + " · 실패 " + (s.failed_verification ?? 0) + " · 전체 검증 " + (s.verified ?? 0);
     if ($("#rsiStatFeedback")) $("#rsiStatFeedback").textContent = "환류 " + (s.closed_loop ?? 0) + "건 · 후보 " + (bs.proposed ?? 0) + " · 보류 " + (bs.hold ?? 0) + " · 반려 " + (bs.rejected ?? 0);
     const nav = $("#navRsi");
     if (nav) { nav.textContent = String((s.awaiting_chair ?? 0) || (s.total ?? 0)); nav.classList.toggle("zero", !(s.total ?? 0)); }
     const note = $("#rsiNote");
-    if (note) note.textContent = "GET /v1/dodo/rsi/proposals · 합리적 판단 자동 추출 + 명시적 상정 · 기준선 " + (s.threshold ?? (r.meta && r.meta.threshold) ?? "—") + "점";
+    if (note) note.textContent = "GET /v1/dodo/rsi/proposals · 5대 RSI 영역 · 개선 전→조치→개선 후 실측 · 기준선 " + (s.threshold ?? (r.meta && r.meta.threshold) ?? "—") + "점";
     const cnt = $("#rsiCountNote");
-    if (cnt) cnt.innerHTML = "전체 <b>" + num(r.data ? r.data.total : (s.total ?? 0)) + "건</b>" + (r.at ? " · 갱신 " + esc(fmtTime(new Date(r.at).toISOString())) : "") + " · 🔎 합리적 판단 기준 + 🛡️ 의장 고유 권한은 승인 대기로";
+    if (cnt) cnt.innerHTML = "전체 <b>" + num(r.data ? r.data.total : (s.total ?? 0)) + "건</b>" + ((r.filters && r.filters.domain) ? " · 영역 <b>" + esc(rsiDomainMeta(r.filters.domain).label) + "</b>" : "") + (r.at ? " · 갱신 " + esc(fmtTime(new Date(r.at).toISOString())) : "") + " · ①개선 전 → ②실행한 조치 → ③개선 후 실측 검증";
+    // 5대 RSI 영역 보드
+    const domEl = $("#rsiDomains");
+    if (domEl) {
+      const doms = s.domains || [];
+      domEl.innerHTML = doms.length ? doms.map(rsiDomainCardHtml).join("") : '<div class="ut-empty">5대 RSI 영역 정보를 불러오지 못했습니다.</div>';
+    }
+    const dnote = $("#rsiDomainNote");
+    if (dnote) dnote.textContent = "영역 " + (s.domains || []).length + " · 직원(명함) " + (s.actors ? (s.actors.employee_total || 0) : 0) + " · 워커 " + (s.actors ? (s.actors.worker_total || 0) : 0) + " · 갱신 " + (r.at ? fmtTime(new Date(r.at).toISOString()) : "—");
+    // 직원(명함)별 보드
+    const empEl = $("#rsiEmployees");
+    if (empEl) {
+      const emps = (s.actors && s.actors.employees) || [];
+      empEl.innerHTML = emps.length ? emps.map(rsiEmployeeCardHtml).join("") : '<div class="ut-empty">직원(판크 명함) 명부가 아직 없습니다 — 가르미×에듀 시험 스냅샷 연동 후 표시됩니다.</div>';
+    }
+    // 워커별 보드
+    const wrkEl = $("#rsiWorkers");
+    if (wrkEl) {
+      const wrks = (s.actors && s.actors.workers) || [];
+      wrkEl.innerHTML = wrks.length ? wrks.map(rsiWorkerCardHtml).join("") : '<div class="ut-empty">워커 지표가 아직 없습니다.</div>';
+    }
+    // 보드 탭 표시 상태
+    const board = r.board || "domains";
+    ["domains", "employees", "workers"].forEach((k) => {
+      const box = $("#rsiBoard" + k.charAt(0).toUpperCase() + k.slice(1));
+      if (box) box.classList.toggle("hidden", board !== k);
+    });
+    document.querySelectorAll("#rsiBoardTabs [data-rsi-board]").forEach((b) => b.classList.toggle("on", (b.dataset.rsiBoard || "domains") === board));
+    // 최근 7일 자기 개선 사례
+    const recEl = $("#rsiRecentBody");
+    if (recEl) {
+      const recs = s.recent_7d || [];
+      if (r.error && !r.data) recEl.innerHTML = '<div class="ut-empty">최근 개선 사례를 불러오지 못했습니다 — ' + esc(r.error) + '</div>';
+      else if (!recs.length) recEl.innerHTML = '<div class="ut-empty">최근 7일 동안 기록된 자기 개선 사례가 없습니다.</div>';
+      else recEl.innerHTML = recs.map((x) => '<button type="button" class="rsi-rec" data-rsi-focus="' + esc(x.id) + '">' +
+        '<div class="rt"><span class="rsi-b ' + esc(x.status) + '">' + esc(x.status_label || RSI_STATUS_KO[x.status] || x.status) + '</span>' +
+        '<span class="rsi-b step">' + esc((RSI_DOMAIN_ICON[x.domain] || "") + " " + (x.domain_label || RSI_DOMAIN_KO[x.domain] || x.domain)) + '</span>' + rsiVerifyBadge(x.verified) +
+        (x.updated_at ? '<span class="tiny muted">' + esc(fmtTime(x.updated_at)) + '</span>' : "") + '</div>' +
+        '<div class="rtt">' + esc(x.title || "") + '</div>' +
+        '<div class="r3"><div><b>① 개선 전</b>' + esc((x.before || "—").slice(0, 140)) + '</div><div><b>② 실행한 조치</b>' + esc((x.action || "—").slice(0, 140)) + '</div><div><b>③ 개선 후</b>' + esc((x.after || "—").slice(0, 140)) + '</div></div>' +
+        '</button>').join("");
+      const rnote = $("#rsiRecentNote");
+      if (rnote) rnote.textContent = "최근 7일 " + num(recs.length) + "건 · 클릭하면 제안 카드로 이동";
+    }
     const el = $("#rsiList");
     if (el) {
       if (r.error && !r.data) el.innerHTML = '<div class="ut-empty"><b>RSI 후보를 불러오지 못했습니다</b>' + esc(r.error) + '</div>';
       else if (!r.data) el.innerHTML = '<div class="ut-empty">불러오는 중…</div>';
-      else if (!(r.data.items || []).length) el.innerHTML = '<div class="ut-empty"><b>아직 도도 광장에서 추출된 RSI 개선 후보가 없습니다</b>도도 광장 협의 안건에 의견이 모이거나 합의·이관되면 합리적 판단 기준으로 자동 추출되고, 협의 안건 상세의 「♻️ RSI 개선 상정」으로 직접 올릴 수도 있습니다.</div>';
+      else if (!(r.data.items || []).length) el.innerHTML = '<div class="ut-empty"><b>조건에 맞는 RSI 개선 제안이 없습니다</b>도도 광장 협의 · 상시 QA(검수미) · 가르미×에듀 · 온톨로지 복기 · 영업·데이터 워커의 FAIL이 들어오면 5대 영역별 후보로 자동 등록됩니다. 필터를 넓혀 보세요.</div>';
       else el.innerHTML = r.data.items.map(rsiCardHtml).join("");
     }
-    // #trace 뷰 요약 스트립 — 도도 광장 협의 → 합리적 판단 → RSI 반영
+    // #trace 뷰 요약 스트립
     const body = $("#wfRsiBody");
     if (body) {
       if (r.error && !r.data) body.innerHTML = '<div class="ut-empty">RSI 연결 현황을 불러오지 못했습니다 — ' + esc(r.error) + '</div>';
       else {
         const strip = '<div class="rsi-strip">' +
-          '<div class="cell"><div class="k">RSI 개선 후보</div><div class="v">' + num(s.total ?? 0) + '</div></div>' +
+          '<div class="cell"><div class="k">RSI 개선 제안</div><div class="v">' + num(s.total ?? 0) + '</div></div>' +
           '<div class="cell hot"><div class="k">의장 승인 대기</div><div class="v">' + num(s.awaiting_chair ?? 0) + '</div></div>' +
           '<div class="cell ok"><div class="k">적용·반영</div><div class="v">' + num(s.applied ?? 0) + '</div></div>' +
-          '<div class="cell"><div class="k">효과 측정 / 환류</div><div class="v">' + num(s.measured ?? 0) + ' / ' + num(s.closed_loop ?? 0) + '</div></div>' +
+          '<div class="cell"><div class="k">실측 검증률 / 환류</div><div class="v">' + num(s.verification_rate ?? 0) + '% / ' + num(s.closed_loop ?? 0) + '</div></div>' +
           '</div>';
         const recent = ((r.data && r.data.items) || []).slice(0, 4);
         const list = recent.length
-          ? recent.map((p) => '<div class="ut-ap-item" style="cursor:pointer" data-rsi-jump="' + esc(p.id) + '"><div class="ut-top"><span class="rsi-b ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_KO[p.status] || p.status) + '</span><span class="rsi-b score">합리성 ' + esc(p.score) + '점</span><span class="rsi-b step">' + esc(rsiStepLabel(p)) + '</span><span class="ut-id">' + esc(p.id) + '</span></div><div class="t">' + esc(p.title || "") + '</div><div class="s">' + esc([p.source && p.source.consult_root_id ? "🏛️ TRACE-" + p.source.consult_root_id : "", p.source && p.source.unified_trace_id ? "통합 TRACE " + p.source.unified_trace_id : "", (p.criteria || []).filter((c) => c.hit).map((c) => c.label).join(" · ")].filter(Boolean).join(" · ")) + '</div></div>').join("")
-          : '<div class="ut-empty" style="padding:16px 8px">도도 광장 협의에서 추출된 RSI 개선 후보가 아직 없습니다.</div>';
+          ? recent.map((p) => '<div class="ut-ap-item" style="cursor:pointer" data-rsi-jump="' + esc(p.id) + '"><div class="ut-top"><span class="rsi-b ' + esc(p.status) + '">' + esc(p.status_label || RSI_STATUS_KO[p.status] || p.status) + '</span>' + rsiDomainBadge(p) + '<span class="rsi-b score">합리성 ' + esc(p.score) + '점</span><span class="ut-id">' + esc(p.id) + '</span></div><div class="t">' + esc(p.title || "") + '</div><div class="s">' + esc([p.source && p.source.consult_root_id ? "🏛️ TRACE-" + p.source.consult_root_id : "", p.source && p.source.unified_trace_id ? "통합 TRACE " + p.source.unified_trace_id : "", (p.criteria || []).filter((c) => c.hit).map((c) => c.label).join(" · ")].filter(Boolean).join(" · ")) + '</div></div>').join("")
+          : '<div class="ut-empty" style="padding:16px 8px">아직 RSI 개선 제안이 없습니다.</div>';
         body.innerHTML = strip + list;
         const note2 = $("#wfRsiNote");
-        if (note2) note2.textContent = "후보 " + num(s.total ?? 0) + " · 의장 승인 대기 " + num(s.awaiting_chair ?? 0) + " · 환류 " + num(s.closed_loop ?? 0) + "건";
+        if (note2) note2.textContent = "제안 " + num(s.total ?? 0) + " · 의장 승인 대기 " + num(s.awaiting_chair ?? 0) + " · 실측 검증률 " + num(s.verification_rate ?? 0) + "% · 환류 " + num(s.closed_loop ?? 0) + "건";
       }
     }
+    // 상단 페이지 탭 — ① RSI 승인 목록 / ② 실수 노트 & 일일 버전 기록
+    const page = r.page || "approvals";
+    const pa = $("#rsiPageApprovals"), pn = $("#rsiPageNotebook");
+    if (pa) pa.classList.toggle("hidden", page !== "approvals");
+    if (pn) pn.classList.toggle("hidden", page !== "notebook");
+    document.querySelectorAll("#rsiTopTabs [data-rsi-page]").forEach((b) => b.classList.toggle("on", (b.dataset.rsiPage || "approvals") === page));
+    if ($("#rsiTabCntApprovals")) $("#rsiTabCntApprovals").textContent = String(s.total ?? 0) + "건";
+    const nbk = s.notebook || {};
+    if ($("#rsiTabCntNotebook")) $("#rsiTabCntNotebook").textContent = "실수 " + ((nbk.mistakes && nbk.mistakes.total) ?? 0) + " · 버전 " + ((nbk.versions && nbk.versions.total) ?? 0);
+    renderRsiNotebook();
+  }
+  function rsiEditModal(id) {
+    const p = ((state.rsi.data && state.rsi.data.items) || []).find((x) => x.id === id);
+    if (!p) return;
+    const b = p.before_state || {};
+    const a = p.action_taken || {};
+    const af = p.after_state || {};
+    const vr = p.verified_result || {};
+    const chkTxt = (af.checks || []).map((c) => (c.pass === false ? "✕ " : "✓ ") + c.name).join("\n");
+    const refsTxt = (a.refs || []).join(", ");
+    openModal({
+      title: "✏️ RSI 개선 기록 — 개선 전 → 조치 → 개선 후 실측",
+      body:
+        '<div class="tiny muted" style="margin-bottom:8px">' + esc(p.title || "") + '</div>' +
+        '<div class="field"><label for="rsiEdBefore">① 개선 전 · 발견 원인 (before_state)</label><textarea class="input" id="rsiEdBefore" rows="3" maxlength="1800">' + esc(b.text || "") + '</textarea></div>' +
+        '<div class="field"><label for="rsiEdAction">② 실행한 조치 (action_taken)</label><textarea class="input" id="rsiEdAction" rows="4" maxlength="3000">' + esc(a.text || "") + '</textarea></div>' +
+        '<div class="field"><label for="rsiEdActionBy">담당 (조치한 사람·본부)</label><input class="input" id="rsiEdActionBy" maxlength="120" value="' + esc(a.by || "") + '"></div>' +
+        '<div class="field"><label for="rsiEdRefs">커밋·배포 참조 (쉼표 구분)</label><input class="input" id="rsiEdRefs" maxlength="300" value="' + esc(refsTxt) + '" placeholder="커밋 d648944, sw v139"></div>' +
+        '<div class="field"><label for="rsiEdAfter">③ 개선 후 실측 결과 (after_state)</label><textarea class="input" id="rsiEdAfter" rows="4" maxlength="3000">' + esc(af.text || "") + '</textarea></div>' +
+        '<div class="field"><label for="rsiEdChecks">실측 체크 (한 줄에 하나, 실패는 앞에 ✕ )</label><textarea class="input" id="rsiEdChecks" rows="3" placeholder="라이브 검증 완료&#10;가르미 5/5 PASS">' + esc(chkTxt) + '</textarea></div>' +
+        '<label class="ut-check" style="margin:4px 0 8px"><input type="checkbox" id="rsiEdVerified"' + (af.verified === true ? " checked" : "") + '><span>실측 검증 통과 (verified)</span></label>' +
+        '<div class="field"><label for="rsiEdVrSummary">실측 검증 요약 (verified_result)</label><input class="input" id="rsiEdVrSummary" maxlength="400" value="' + esc(vr.summary || "") + '"></div>',
+      foot:
+        '<button class="btn btn-ghost btn-sm" data-close="1" type="button">취소</button>' +
+        '<button class="btn btn-primary btn-sm" id="rsiEdSave" type="button">저장</button>',
+      onMount: () => {
+        const btn = $("#rsiEdSave");
+        if (btn) btn.addEventListener("click", async () => {
+          const checks = ($("#rsiEdChecks") || {}).value ? $("#rsiEdChecks").value.split("\n").map((s) => s.trim()).filter(Boolean).map((s) => ({ name: s.replace(/^[✓✕]\s*/, ""), pass: !s.startsWith("✕") })) : [];
+          const verified = Boolean($("#rsiEdVerified") && $("#rsiEdVerified").checked);
+          const payload = {
+            before_state: { text: ($("#rsiEdBefore") || {}).value || "" },
+            action_taken: { text: ($("#rsiEdAction") || {}).value || "", by: ($("#rsiEdActionBy") || {}).value || "", refs: (($("#rsiEdRefs") || {}).value || "").split(",").map((s) => s.trim()).filter(Boolean) },
+            after_state: { text: ($("#rsiEdAfter") || {}).value || "", verified, checks },
+            verified_result: { status: verified ? "verified" : (checks.some((c) => !c.pass) ? "failed" : "pending"), summary: ($("#rsiEdVrSummary") || {}).value || "" },
+          };
+          btn.disabled = true;
+          try {
+            await api("/v1/admin/rsi/proposals/" + encodeURIComponent(id) + "/improvement", { method: "POST", body: payload });
+            closeModal();
+            toast("RSI 개선 기록을 저장했습니다.", "ok");
+            await loadRsi(true);
+          } catch (err) { handleErr(err); btn.disabled = false; }
+        });
+      },
+    });
+  }
+
+  function rsiNbEmployCardHtml(x) {
+    const sc = x.score === null || x.score === undefined ? null : Number(x.score);
+    const cls = x.open > 0 ? "flagged" : (x.verified > 0 ? "verified" : "");
+    const flags = [];
+    if (x.open) flags.push('<span class="warn">미해결 ' + x.open + '</span>');
+    if (x.verified) flags.push('<span class="ok">해결·검증 ' + x.verified + '</span>');
+    if (x.versions && x.versions.length) flags.push('<span class="ok">' + esc(x.versions.slice(0, 2).join(" · ")) + '</span>');
+    if (x.latest_day) flags.push('<span>' + esc(x.latest_day) + '</span>');
+    const latest = x.latest;
+    return '<button type="button" class="rsi-emp ' + cls + '" data-rsi-nb-actor="' + esc(x.key || x.name || "") + '" data-rsi-nb-kind="employee">' +
+      '<div class="rsi-emp-h"><span class="nm">👤 ' + esc(x.name || x.key) + '</span>' + (sc !== null ? '<span class="sc ' + (sc >= 100 ? "full" : "low") + '">' + sc + '점</span>' : "") + '</div>' +
+      (x.role ? '<div class="rl">' + esc(x.role) + '</div>' : "") +
+      (flags.length ? '<div class="fl">' + flags.join("") + '</div>' : "") +
+      (latest ? '<div class="imp"><b>최근 실수</b> — ' + esc(latest.title || "") + (latest.detail ? ' · ' + esc(String(latest.detail).slice(0, 90)) : "") + '</div>' : "") +
+      '</button>';
+  }
+  function rsiNbWorkerCardHtml(w) {
+    const tel = w.telemetry || {};
+    const telChips = Object.keys(tel).slice(0, 10).map((k) => {
+      const v = tel[k];
+      if (v && typeof v === "object") return "";
+      const bad = /(fail|error|timeout|bounce|blocked|missing)/i.test(k) && Number(v) > 0;
+      return '<span class="' + (bad ? "bad" : "") + '">' + esc(k) + ' ' + esc(typeof v === "number" ? num(v) : String(v)) + '</span>';
+    }).filter(Boolean).join("");
+    const latest = w.latest;
+    return '<div class="rsi-wrk">' +
+      '<div class="hd"><span style="font-size:18px">' + esc(w.icon || "🤖") + '</span><span class="tt">' + esc(w.name) + '<small>' + esc(w.role || "") + '</small></span></div>' +
+      '<div><span class="rsi-b step">실수 ' + num(w.total || 0) + ' · 미해결 ' + num(w.open || 0) + ' · 해결·검증 ' + num(w.verified || 0) + '</span></div>' +
+      (telChips ? '<div class="tel">' + telChips + '</div>' : "") +
+      (latest ? '<div class="lt"><b>최근 실수</b> — ' + esc(latest.title || "") + ' <span class="tiny muted">' + esc(fmtTime(latest.at)) + '</span></div>' : '<div class="lt">기록된 실수 없음 — 정상 가동</div>') +
+      '</div>';
+  }
+  function rsiNbVersionRowHtml(v) {
+    const st = v.status === "rolled_back" ? "rolled" : "";
+    const actorLbl = v.actor ? ((v.actor.kind === "worker" ? "🤖 " : "👤 ") + v.actor.name) : "—";
+    const d = rsiDomainMeta(v.domain);
+    const before = (v.before_state && v.before_state.text) || "";
+    const action = (v.action_taken && v.action_taken.text) || "";
+    const after = (v.after_state && v.after_state.text) || "";
+    return '<div class="rsi-ver-row ' + st + '">' +
+      '<div class="vh"><span class="rsi-ver-badge">' + esc(v.version) + '</span>' +
+      '<span class="rsi-b ' + (v.status === "rolled_back" ? "rejected" : "applied") + '">' + esc(v.status === "rolled_back" ? "롤백" : "승격") + '</span>' +
+      '<span class="rsi-b step">' + esc((d.icon || "") + " " + d.label) + '</span>' +
+      (v.actor ? '<span class="rsi-b">' + esc(actorLbl) + '</span>' : "") +
+      '<span class="tiny muted">' + esc(fmtTime(v.at)) + '</span>' +
+      (v.verify && v.verify.by ? '<span class="tiny muted">검증: ' + esc(v.verify.by) + '</span>' : "") +
+      '</div>' +
+      '<div class="vt">' + esc(v.title || "") + '</div>' +
+      '<div class="v3"><div><b>① 개선 전</b>' + esc((before || "—").slice(0, 180)) + '</div><div><b>② 실행한 조치</b>' + esc((action || "—").slice(0, 180)) + '</div><div><b>③ 개선 후 실측</b>' + esc((after || "—").slice(0, 180)) + '</div></div>' +
+      '<div class="vm">' + (v.proposal_id ? '<span><b>RSI</b> ' + esc(v.proposal_id) + '</span>' : "") + ((v.mistake_ids || []).length ? '<span><b>실수 노트</b> ' + esc(v.mistake_ids.length) + '건</span>' : "") + (v.rollback_reason ? '<span><b>롤백 사유</b> ' + esc(v.rollback_reason) + '</span>' : "") +
+      (v.status === "promoted" ? '<button class="btn btn-ghost btn-sm" type="button" data-rsi-rollback="' + esc(v.version) + '">↩ 롤백</button>' : "") + '</div>' +
+      '</div>';
+  }
+  function renderRsiNotebook() {
+    const r = state.rsi;
+    const s = r.summary || {};
+    const nb = s.notebook || {};
+    const nm = nb.mistakes || {}; const nv = nb.versions || {};
+    const mistakes = (r.mistakes && r.mistakes.items) || [];
+    const versions = (r.versions && r.versions.items) || [];
+    const sett = (sel, t) => { const e = $(sel); if (e) e.textContent = t; };
+    sett("#rsiNbMistakeTotal", String(nm.total ?? mistakes.length));
+    sett("#rsiNbMistakeSub", "오늘 " + (nm.today ?? 0) + " · 미해결 " + (nm.open ?? 0) + " · 해결·검증 " + (nm.verified ?? 0) + " · 롤백 " + (nm.rolled_back ?? 0));
+    sett("#rsiNbMistakeOpen", String(nm.open ?? 0));
+    sett("#rsiNbMistakeOpenSub", "직원(명함) " + (nm.employees_with_mistakes ?? 0) + "명 · 워커 " + (nm.workers_with_mistakes ?? 0) + "명");
+    sett("#rsiNbVersionTotal", String(nv.total ?? versions.length));
+    sett("#rsiNbVersionSub", "최신 " + (nv.latest_version || "—") + " · 오늘 " + (nv.today ?? 0) + "건");
+    sett("#rsiNbRollback", String(nv.rolled_back ?? 0));
+    const note = $("#rsiNbNote");
+    if (note) note.textContent = "기준일 " + (nb.today || "—") + " · 실수 " + (nm.total ?? 0) + " · 버전 " + (nv.total ?? 0) + " · GET /v1/dodo/rsi/mistakes · /versions";
+    const empMap = new Map();
+    for (const e of ((s.actors && s.actors.employees) || [])) {
+      const key = String(e.card_id || e.key || e.name || "");
+      if (key) empMap.set(key, { key, name: e.name, role: e.role, score: e.score, total: 0, open: 0, verified: 0, versions: [], latest: null, latest_day: null });
+    }
+    for (const m of mistakes) {
+      if (!m.actor || m.actor.kind !== "employee") continue;
+      const key = String(m.actor.card_id || m.actor.key || m.actor.name || "");
+      if (!empMap.has(key)) empMap.set(key, { key, name: m.actor.name || key, role: m.actor.role || null, score: null, total: 0, open: 0, verified: 0, versions: [], latest: null, latest_day: null });
+      const b = empMap.get(key);
+      b.total += Number(m.occurrences || 1);
+      if (m.status === "open") b.open += 1;
+      if (m.status === "verified") b.verified += 1;
+      if (m.linked_version && !b.versions.includes(m.linked_version)) b.versions.push(m.linked_version);
+      if (!b.latest || String(m.at) > String(b.latest.at || "")) { b.latest = m; b.latest_day = m.day; }
+    }
+    const empList = [...empMap.values()].filter((x) => x.total > 0 || (x.score !== null && x.score < 100)).sort((a, b) => (b.open - a.open) || (b.total - a.total) || ((a.score ?? 100) - (b.score ?? 100)));
+    const empEl = $("#rsiNbEmpList");
+    if (empEl) empEl.innerHTML = empList.length ? empList.map(rsiNbEmployCardHtml).join("") : '<div class="ut-empty">기록된 직원 실수 노트가 없습니다 — 가르미×에듀 시험 스냅샷을 연동하면 표시됩니다.</div>';
+    const wrkList = ((s.actors && s.actors.workers) || []).map((w) => {
+      const ms = mistakes.filter((m) => m.actor && m.actor.kind === "worker" && String(m.actor.key).toLowerCase() === String(w.code).toLowerCase());
+      const latest = ms.reduce((m, x) => (!m || String(x.at) > String(m.at) ? x : m), null);
+      return { ...w, total: ms.reduce((n, m) => n + Number(m.occurrences || 1), 0), open: ms.filter((m) => m.status === "open").length, verified: ms.filter((m) => m.status === "verified").length, latest };
+    });
+    const wrkEl = $("#rsiNbWrkList");
+    if (wrkEl) wrkEl.innerHTML = wrkList.length ? wrkList.map(rsiNbWorkerCardHtml).join("") : '<div class="ut-empty">워커 지표가 없습니다.</div>';
+    const verEl = $("#rsiNbVerList");
+    if (verEl) verEl.innerHTML = versions.length ? versions.map(rsiNbVersionRowHtml).join("") : '<div class="ut-empty"><b>아직 일일 버전 기록이 없습니다</b>검증기(재시험·재순회)를 통과하면 vYYYY.MM.DD-N 으로 승격 기록됩니다.</div>';
+    const nbTab = r.nb || "employees";
+    ["employees", "workers", "versions"].forEach((k) => {
+      const box = $("#rsiNb" + k.charAt(0).toUpperCase() + k.slice(1));
+      if (box) box.classList.toggle("hidden", nbTab !== k);
+    });
+    document.querySelectorAll("#rsiNbTabs [data-rsi-nb]").forEach((b) => b.classList.toggle("on", (b.dataset.rsiNb || "employees") === nbTab));
+    // 🤝 협업 누락·정체 감지 TRACE
+    const cb = r.collab || {};
+    const cbBody = $("#rsiCollabBody");
+    const cbNote = $("#rsiCollabNote");
+    const cbs = cb.summary || {};
+    if (cbNote) cbNote.textContent = cb.ok === false ? "감지 실패" : ("확인한 협의 " + (cbs.consults_checked ?? 0) + "건 · 감지 " + (cbs.total ?? 0) + "건 · 미응답 " + (cbs.unanswered ?? 0) + " · 정체 " + (cbs.stalled ?? 0) + " · 핑퐁 " + (cbs.pingpong ?? 0) + (cb.stale_hours ? " · 정체 기준 " + cb.stale_hours + "h" : ""));
+    if (cbBody) {
+      const issues = cb.issues || [];
+      if (!cb.ok && cb.error) cbBody.innerHTML = '<div class="ut-empty">협업 감지를 불러오지 못했습니다 — ' + esc(cb.error || "") + '</div>';
+      else if (!issues.length) cbBody.innerHTML = '<div class="ut-empty"><b>협조 본부 미응답·장기 정체·핑퐁으로 감지된 협의가 없습니다</b>도도 광장 협의가 멈추거나 협조 본부가 응답하지 않으면 여기에 자동으로 뜹니다.</div>';
+      else cbBody.innerHTML = issues.map((x) => '<div class="rsi-ver-row ' + (x.flags.includes("stalled") ? "rolled" : "") + '">' +
+        '<div class="vh">' + (x.flags || []).map((f) => '<span class="rsi-b ' + (f === "unanswered" ? "hold" : f === "stalled" ? "rejected" : "chair") + '">' + esc(f === "unanswered" ? "🤝 협조 미응답" : f === "stalled" ? "⏳ 장기 정체" : "🔁 핑퐁") + '</span>').join("") +
+          '<span class="rsi-b">🏛️ ' + esc(x.trace_ref || ("TRACE-" + x.root_id)) + '</span>' +
+          '<span class="rsi-b ' + esc(x.status === "consulting" ? "proposed" : "awaiting_chair") + '">' + esc(x.status_label || x.status) + '</span>' +
+          '<span class="tiny muted">' + esc(fmtTime(x.last_at || x.opened_at)) + '</span></div>' +
+        '<div class="vt">' + esc(x.title || "") + '</div>' +
+        '<div class="vm"><span><b>발의</b> ' + esc((x.division_name || x.division_code || "—") + (x.employee_name ? " · " + x.employee_name : "")) + '</span>' +
+          '<span><b>협조 대상</b> ' + esc((x.target_divisions || []).map((d) => d.code + " " + (d.name || "")).join(", ") || "—") + '</span>' +
+          ((x.missing_divisions || []).length ? '<span style="color:#8a3f08"><b>미응답</b> ' + esc(x.missing_divisions.map((d) => d.code + " " + (d.name || "")).join(", ")) + '</span>' : "") +
+          '<span><b>의견</b> ' + esc(x.opinions ?? 0) + '건</span><span><b>경과</b> ' + esc(x.age_hours ?? "—") + 'h · <b>정체</b> ' + esc(x.idle_hours ?? "—") + 'h</span></div>' +
+        '<div class="vm"><button class="btn btn-ghost btn-sm" type="button" data-rsi-nb-actor="' + esc(x.employee_name || "") + '" data-rsi-nb-kind="employee">👤 발의자 실수 노트 보기</button>' +
+          (x.unified_trace_id ? '<button class="btn btn-ghost btn-sm" type="button" data-ut-jump="' + esc(x.unified_trace_id) + '">🧭 통합 TRACE 보기</button>' : "") +
+          '<span class="tiny muted">실수 노트 기록: python3 scripts/rsi_proposal_hook.py --from-collab</span></div>' +
+        '</div>').join("");
+    }
+  }
+  function rsiFocusCardByName(name) {
+    if (!name) return;
+    state.rsi.filters.q = String(name); state.rsi.filters.domain = ""; state.rsi.filters.status = ""; state.rsi.filters.step = "";
+    const q = $("#rsiQ"); if (q) q.value = String(name);
+    const sd = $("#rsiDomain"); if (sd) sd.value = "";
+    state.rsi.page = "approvals";
+    renderRsi();
+    loadRsi(true).then(() => { const list = $("#rsiList"); if (list && list.scrollIntoView) list.scrollIntoView({ behavior: "smooth", block: "start" }); }).catch(() => {});
+  }
+  function rsiFocusCard(id) {
+    const sel = '[data-rsi-item="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]';
+    const card = document.querySelector(sel);
+    if (card && card.scrollIntoView) {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      card.style.outline = "2px solid #2f6fed";
+      card.style.outlineOffset = "-2px";
+      setTimeout(() => { card.style.outline = ""; card.style.outlineOffset = ""; }, 2200);
+      return;
+    }
+    state.rsi.filters.q = ""; state.rsi.filters.domain = ""; state.rsi.filters.status = ""; state.rsi.filters.step = "";
+    const q = $("#rsiQ"); if (q) q.value = "";
+    const sd = $("#rsiDomain"); if (sd) sd.value = "";
+    const ss = $("#rsiStatus"); if (ss) ss.value = "";
+    const sp = $("#rsiStep"); if (sp) sp.value = "";
+    loadRsi(true).then(() => setTimeout(() => {
+      const c2 = document.querySelector(sel);
+      if (c2 && c2.scrollIntoView) { c2.scrollIntoView({ behavior: "smooth", block: "start" }); c2.style.outline = "2px solid #2f6fed"; c2.style.outlineOffset = "-2px"; setTimeout(() => { c2.style.outline = ""; c2.style.outlineOffset = ""; }, 2200); }
+    }, 160)).catch(() => {});
   }
 
   // ── 🧭 AIDODO 5단계 전체 흐름 (overview) ──────────────────────────
@@ -12595,13 +13164,15 @@
       }
       const wfR = $("#wfRefresh");
       if (wfR) wfR.addEventListener("click", () => loadWorklog(true).then(() => toast("도도 광장 기록을 다시 읽었습니다.", "ok")).catch(() => {}));
-      // ♻️ 도도 광장 → RSI 자기개선 루프
+      // ♻️ AIDODO 5대 RSI 자기개선 루프
       const rsiQ = $("#rsiQ");
       if (rsiQ) {
         let rt = null;
         rsiQ.addEventListener("input", () => { clearTimeout(rt); rt = setTimeout(() => { state.rsi.filters.q = rsiQ.value.trim(); loadRsi(true).catch(() => {}); }, 300); });
         rsiQ.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(rt); state.rsi.filters.q = rsiQ.value.trim(); loadRsi(true).catch(() => {}); } });
       }
+      const rsiDom = $("#rsiDomain");
+      if (rsiDom) rsiDom.addEventListener("change", () => { state.rsi.filters.domain = rsiDom.value || ""; loadRsi(true).catch(() => {}); });
       const rsiSt = $("#rsiStatus");
       if (rsiSt) rsiSt.addEventListener("change", () => { state.rsi.filters.status = rsiSt.value || ""; loadRsi(true).catch(() => {}); });
       const rsiSp = $("#rsiStep");
@@ -12609,6 +13180,49 @@
       const rsiT = $("#rsiShowTest");
       if (rsiT) rsiT.addEventListener("change", () => { state.rsi.filters.showTest = rsiT.checked; loadRsi(true).catch(() => {}); });
       if ($("#rsiRefreshBtn")) $("#rsiRefreshBtn").addEventListener("click", () => loadRsiMeta().then(() => loadRsi(true)).then(() => toast("RSI 후보를 다시 읽었습니다.", "ok")).catch(handleErr));
+      if ($("#rsiTopTabs")) $("#rsiTopTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-rsi-page]");
+        if (!tab) return;
+        state.rsi.page = tab.dataset.rsiPage || "approvals";
+        renderRsi();
+      });
+      if ($("#rsiNbTabs")) $("#rsiNbTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-rsi-nb]");
+        if (!tab) return;
+        state.rsi.nb = tab.dataset.rsiNb || "employees";
+        renderRsiNotebook();
+      });
+      if ($("#rsiNbRefreshBtn")) $("#rsiNbRefreshBtn").addEventListener("click", () => loadRsi(true).then(() => toast("실수 노트·버전을 다시 읽었습니다.", "ok")).catch(handleErr));
+      if ($("#rsiNbVerList")) $("#rsiNbVerList").addEventListener("click", async (e) => {
+        const rb = e.target.closest("[data-rsi-rollback]");
+        if (!rb) return;
+        rb.disabled = true;
+        try {
+          const res = await api("/v1/dodo/rsi/versions/" + encodeURIComponent(rb.dataset.rsiRollback) + "/rollback", { method: "POST", body: { reason: "관리자 화면에서 롤백 기록" } });
+          toast("버전 " + rb.dataset.rsiRollback + " → 롤백 기록", "ok");
+          await loadRsi(true);
+        } catch (err) { handleErr(err); } finally { rb.disabled = false; }
+      });
+      if ($("#rsiNbEmpList")) $("#rsiNbEmpList").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-rsi-nb-actor]");
+        if (!card) return;
+        rsiFocusCardByName(card.dataset.rsiNbActor || "");
+      });
+      if ($("#rsiCollabBody")) $("#rsiCollabBody").addEventListener("click", (e) => {
+        const j = e.target.closest("[data-ut-jump]");
+        if (j && j.dataset.utJump) { utJumpTo(j.dataset.utJump); return; }
+        const card = e.target.closest("[data-rsi-nb-actor]");
+        if (card) rsiFocusCardByName(card.dataset.rsiNbActor || "");
+      });
+      if ($("#rsiBackfillBtn")) $("#rsiBackfillBtn").addEventListener("click", async () => {
+        const btn = $("#rsiBackfillBtn");
+        btn.disabled = true; btn.textContent = "백필 중…";
+        try {
+          const res = await api("/v1/admin/rsi/backfill", { method: "POST", body: { force: false } });
+          toast("원문 백필 — 동기화 " + (res.synced ?? 0) + "건 / 건너뜀 " + (res.skipped ?? 0) + "건 / 실패 " + (res.failed ?? 0) + "건", "ok");
+          await loadRsi(true);
+        } catch (err) { handleErr(err); } finally { btn.disabled = false; btn.textContent = "원문 백필"; }
+      });
       if ($("#rsiScanBtn")) $("#rsiScanBtn").addEventListener("click", async () => {
         const btn = $("#rsiScanBtn");
         btn.disabled = true; btn.textContent = "스캔 중…";
@@ -12618,9 +13232,52 @@
           await Promise.all([loadRsi(true), loadWorklog(true)]);
         } catch (err) { handleErr(err); } finally { btn.disabled = false; btn.textContent = "지금 스캔"; }
       });
+      if ($("#rsiBoardTabs")) $("#rsiBoardTabs").addEventListener("click", (e) => {
+        const tab = e.target.closest("[data-rsi-board]");
+        if (!tab) return;
+        state.rsi.board = tab.dataset.rsiBoard || "domains";
+        renderRsi();
+      });
+      if ($("#rsiDomains")) $("#rsiDomains").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-rsi-domain]");
+        if (!card) return;
+        const code = card.dataset.rsiDomain || "";
+        state.rsi.filters.domain = state.rsi.filters.domain === code ? "" : code;
+        const sd = $("#rsiDomain"); if (sd) sd.value = state.rsi.filters.domain;
+        loadRsi(true).catch(() => {});
+        const list = $("#rsiList"); if (list && list.scrollIntoView) list.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      if ($("#rsiEmployees")) $("#rsiEmployees").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-rsi-actor-name]");
+        if (!card) return;
+        const nm = card.dataset.rsiActorName || "";
+        state.rsi.filters.q = nm; state.rsi.filters.domain = "";
+        const q = $("#rsiQ"); if (q) q.value = nm;
+        const sd = $("#rsiDomain"); if (sd) sd.value = "";
+        loadRsi(true).catch(() => {});
+        const list = $("#rsiList"); if (list && list.scrollIntoView) list.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      if ($("#rsiRecentBody")) $("#rsiRecentBody").addEventListener("click", (e) => {
+        const rec = e.target.closest("[data-rsi-focus]");
+        if (!rec) return;
+        const id = rec.dataset.rsiFocus;
+        rsiFocusCard(id);
+      });
       if ($("#rsiList")) $("#rsiList").addEventListener("click", async (e) => {
         const j = e.target.closest("[data-ut-jump]");
         if (j && j.dataset.utJump) { utJumpTo(j.dataset.utJump); return; }
+        const ed = e.target.closest("[data-rsi-edit]");
+        if (ed) { rsiEditModal(ed.dataset.rsiEdit); return; }
+        const sy = e.target.closest("[data-rsi-sync]");
+        if (sy) {
+          sy.disabled = true;
+          try {
+            const res = await api("/v1/admin/rsi/proposals/" + encodeURIComponent(sy.dataset.rsiSync) + "/sync-source", { method: "POST", body: { force: false } });
+            toast("원문 동기화 — " + (res.synced ? (res.changes || []).join(", ") + " 채움" : "새로 채울 내용 없음"), "ok");
+            await loadRsi(true);
+          } catch (err) { handleErr(err); } finally { sy.disabled = false; }
+          return;
+        }
         const dec = e.target.closest("[data-rsi-decide]");
         if (dec) {
           dec.disabled = true;
@@ -12649,7 +13306,7 @@
       });
       if ($("#wfRsiBody")) $("#wfRsiBody").addEventListener("click", (e) => {
         const item = e.target.closest("[data-rsi-jump]");
-        if (item) location.hash = "#rsi";
+        if (item) { location.hash = "#rsi"; }
       });
       // overview 5단계 → trace 필터 점프
       const gc = $("#ovfGoCollab");
