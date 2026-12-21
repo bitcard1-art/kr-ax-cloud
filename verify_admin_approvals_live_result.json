@@ -1,0 +1,286 @@
+{
+  "checks": [
+    {
+      "name": "테스트 안건 생성(API)",
+      "ok": true,
+      "detail": "201 {'ok': True, 'apiVersion': '1.0.0', 'time': '2026-12-21T04:24:32.826Z', 'created': True, 'duplicate': False, 'item': {'decision_key': 'test-approval-ui-1797827072', 'kind': 'dev', 'kind_label': '개발·기능"
+    },
+    {
+      "name": "반려 테스트 안건 생성(API)",
+      "ok": true,
+      "detail": "201"
+    },
+    {
+      "name": "[1440] #approvals 열림 · 운영 안건 13건 카드",
+      "ok": true,
+      "detail": "{\"view\": true, \"cards\": 13, \"pending\": \"13\", \"approved\": \"0\", \"rejected\": \"0\", \"total\": \"13\", \"nav\": \"13\", \"note\": \"보이는 안건 13건 · 전체 13건 · 승인 대기 13건\", \"chips\": [\"전체 13\", \"승인 대기 13\", \"승인 완료 0\", \"반려 0\"], \"pendingButtons\": 13, \"hasG1\": true, \"hasG5\": true, \"hasOutreach\": true, \"testVisible\": false, \"ove"
+    },
+    {
+      "name": "[1440] 쉬운 제목 카드 확인(24시간 첫 답장 · 버튼 한 번 담당자 · 39건)",
+      "ok": true,
+      "detail": "{\"view\": true, \"cards\": 13, \"pending\": \"13\", \"approved\": \"0\", \"rejected\": \"0\", \"total\": \"13\", \"nav\": \"13\", \"note\": \"보이는 안건 13건 · 전체 13건 · 승인 대기 13건\", \"chips\": [\"전체 13\", \"승인 대기 13\", \"승인 완료 0\", \"반려 0\"],"
+    },
+    {
+      "name": "[1440] 테스트 안건 기본 숨김",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "[1440] 승인/반려 버튼 13쌍",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[1440] 네비 배지 = 승인 대기 13",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[1440] 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[1440] 종류 필터(서비스 방향·가격 제안)",
+      "ok": true,
+      "detail": "{\"n\": 10, \"kinds\": [\"📌 서비스 방향·가격 제안\"]}"
+    },
+    {
+      "name": "[1440] 담당 본부 필터(KAMF)",
+      "ok": true,
+      "detail": "{\"n\": 2, \"cards\": [[\"👥 D5 GEO\", \"👥 D4 KAMF\"], [\"👥 D4 KAMF\"]]}"
+    },
+    {
+      "name": "[1440] 승인 버튼 → 카드가 승인 완료로 바뀜 · 버튼 사라짐",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item approved\", \"text\": \"✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트[테스트] 승인 버튼 자동 기록 확인 — 실제 운영 안건 아님무엇을 정하나요승인 버튼을 누르면 TRACE·도도 광장·실행 일감 배정까지 자동으로 이어지는지 확인하는 테스트 안건입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.의장 승인 완료 · 12.21.오전 11:24메모: 테스트 승인 — 자동 기록 확인🏛️ 도도 광장 TRACE"
+    },
+    {
+      "name": "[1440] 카드에 도도 광장 TRACE · 통합 TRACE · 실행 일감 배정 표시",
+      "ok": true,
+      "detail": "✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트[테스트] 승인 버튼 자동 기록 확인 — 실제 운영 안건 아님무엇을 정하나요승인 버튼을 누르면 TRACE·도도 광장·실행 일감 배정까지 자동으로 이어지는지 확인하는 테스트 안건입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.의장 승인 완료 · 12.21.오전 11:24메모: 테스트 승인 — 자동 기록 확인🏛️ 도도 광장 TRACE-500 · 🧭 통합 TRACE utr_20261221042445_"
+    },
+    {
+      "name": "[1440] 의장 메모가 결정 기록에 남음",
+      "ok": true,
+      "detail": "의장 승인 완료 · 12.21.오전 11:24메모: 테스트 승인 — 자동 기록 확인🏛️ 도도 광장 TRACE-500 · 🧭 통합 TRACE utr_20261221042445_8eea1b실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-501 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-502"
+    },
+    {
+      "name": "[1440] 반려 버튼 → 반려 카드 · 실행 일감 배정 없음",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item rejected\", \"text\": \"↩ 반려⚠️ 예외 허용👥 D4 KAMF테스트[테스트] 반려 버튼 자동 기록 확인 — 실제 운영 안건 아님무엇을 정하나요반려 버튼을 누르면 도도 광장에 [의장 반려]만 남고 실행 일감은 배정되지 않는지 확인합니다.왜 올렸나요—승인하면 바뀌는 것승인 시 테스트 기록. 검증 후 정리.의장 반려 · 12.21.오전 11:24메모: 테스트 반려 — 다음 방향 메모🏛️ 도도 광장 TRACE-503 · 🧭 통합 TRACE utr_20261221042448_f282ef실행 일감은 "
+    },
+    {
+      "name": "[1440] 콘솔·페이지 에러 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[390] #approvals 열림 · 운영 안건 13건 카드",
+      "ok": true,
+      "detail": "{\"view\": true, \"cards\": 13, \"pending\": \"13\", \"approved\": \"0\", \"rejected\": \"0\", \"total\": \"13\", \"nav\": \"13\", \"note\": \"보이는 안건 13건 · 전체 13건 · 승인 대기 13건\", \"chips\": [\"전체 13\", \"승인 대기 13\", \"승인 완료 0\", \"반려 0\"], \"pendingButtons\": 13, \"hasG1\": true, \"hasG5\": true, \"hasOutreach\": true, \"testVisible\": false, \"ove"
+    },
+    {
+      "name": "[390] 쉬운 제목 카드 확인(24시간 첫 답장 · 버튼 한 번 담당자 · 39건)",
+      "ok": true,
+      "detail": "{\"view\": true, \"cards\": 13, \"pending\": \"13\", \"approved\": \"0\", \"rejected\": \"0\", \"total\": \"13\", \"nav\": \"13\", \"note\": \"보이는 안건 13건 · 전체 13건 · 승인 대기 13건\", \"chips\": [\"전체 13\", \"승인 대기 13\", \"승인 완료 0\", \"반려 0\"],"
+    },
+    {
+      "name": "[390] 테스트 안건 기본 숨김",
+      "ok": true,
+      "detail": "False"
+    },
+    {
+      "name": "[390] 승인/반려 버튼 13쌍",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[390] 네비 배지 = 승인 대기 13",
+      "ok": true,
+      "detail": "13"
+    },
+    {
+      "name": "[390] 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[390] 종류 필터(서비스 방향·가격 제안)",
+      "ok": true,
+      "detail": "{\"n\": 10, \"kinds\": [\"📌 서비스 방향·가격 제안\"]}"
+    },
+    {
+      "name": "[390] 담당 본부 필터(KAMF)",
+      "ok": true,
+      "detail": "{\"n\": 2, \"cards\": [[\"👥 D5 GEO\", \"👥 D4 KAMF\"], [\"👥 D4 KAMF\"]]}"
+    },
+    {
+      "name": "[390] 콘솔·페이지 에러 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API: 테스트 승인 건 status=approved · trace_ref · unified_trace_id",
+      "ok": true,
+      "detail": "{\"status\": \"approved\", \"trace_ref\": \"TRACE-500\", \"unified_trace_id\": \"utr_20261221042445_8eea1b\", \"assignments\": [{\"division_code\": \"d1\", \"division_name\": \"AI 아웃소싱·콜센터\", \"employee_id\": \"d1:고도희\", \"employee_name\": \"고도희\", \"role\": \"총괄\", \"trace_log_id\": 501, \"trace_ref\": \"TRACE-501\", \"title\": \"[실행 총괄·의장 "
+    },
+    {
+      "name": "API: 실행 일감 배정 d1(고도희 총괄) + d12(Job 윤지호)",
+      "ok": true,
+      "detail": "[[\"d1\", \"고도희\", \"TRACE-501\"], [\"d12\", \"윤지호\", \"TRACE-502\"]]"
+    },
+    {
+      "name": "API: 테스트 반려 건 status=rejected · 션 없음",
+      "ok": true,
+      "detail": "rejected"
+    },
+    {
+      "name": "도도 광장(worklog): [의장 승인 완료] 테스트 기록 표시",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "도도 광장(worklog): [의장 반려] 테스트 기록 표시",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "도도 광장(worklog): d1·d12 실행 일감 배정 기록 표시",
+      "ok": true,
+      "detail": "4"
+    },
+    {
+      "name": "도도 광장(worklog): 테스트 행은 기본 목록에서 숨김",
+      "ok": true,
+      "detail": "include_test 없이 is_test 0건"
+    },
+    {
+      "name": "통합 TRACE: 승인 사건 status=closed · outcome=approved · area=chair_approval",
+      "ok": true,
+      "detail": "{\"status\": \"closed\", \"outcome\": \"approved\", \"area\": \"chair_approval\", \"trace_id\": \"utr_20261221042445_8eea1b\"}"
+    },
+    {
+      "name": "통합 TRACE: 반려 사건 status=closed · outcome=rejected",
+      "ok": true,
+      "detail": "{\"status\": \"closed\", \"outcome\": \"rejected\"}"
+    },
+    {
+      "name": "정리: 테스트 안건 삭제 test-approval-ui-1797827072",
+      "ok": true,
+      "detail": "200 {'ok': True, 'removed': True, 'decision_key': 'test-approval-ui-1797827072', 'removed_by': 'key'}"
+    },
+    {
+      "name": "정리: 테스트 안건 삭제 test-approval-reject-1797827072",
+      "ok": true,
+      "detail": "200 {'ok': True, 'removed': True, 'decision_key': 'test-approval-reject-1797827072', 'removed_by': 'key'}"
+    },
+    {
+      "name": "최종: 승인 대기 13 · 승인 0 · 반려 0 (운영 안건은 pending 유지)",
+      "ok": true,
+      "detail": "{\"ok\": true, \"apiVersion\": \"1.0.0\", \"time\": \"2026-12-21T04:25:07.392Z\", \"count\": 13, \"pending\": 13, \"approved\": 0, \"rejected\": 0, \"total\": 13, \"by_status\": {\"pending\": 13, \"approved\": 0, \"rejected\": 0"
+    }
+  ],
+  "errors": [],
+  "view_1440": {
+    "view": true,
+    "cards": 13,
+    "pending": "13",
+    "approved": "0",
+    "rejected": "0",
+    "total": "13",
+    "nav": "13",
+    "note": "보이는 안건 13건 · 전체 13건 · 승인 대기 13건",
+    "chips": [
+      "전체 13",
+      "승인 대기 13",
+      "승인 완료 0",
+      "반려 0"
+    ],
+    "pendingButtons": 13,
+    "hasG1": true,
+    "hasG5": true,
+    "hasOutreach": true,
+    "testVisible": false,
+    "overflow": 0,
+    "kindOptions": [
+      "전체 종류",
+      "📌 서비스 방향·가격 제안",
+      "🛠️ 개발·기능",
+      "📨 영업·메시지 발송",
+      "⚠️ 예외 허용",
+      "🏗️ 서버·비용"
+    ],
+    "divOptions": 14
+  },
+  "after_approve": {
+    "cls": "ap-item approved",
+    "text": "✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트[테스트] 승인 버튼 자동 기록 확인 — 실제 운영 안건 아님무엇을 정하나요승인 버튼을 누르면 TRACE·도도 광장·실행 일감 배정까지 자동으로 이어지는지 확인하는 테스트 안건입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.의장 승인 완료 · 12.21.오전 11:24메모: 테스트 승인 — 자동 기록 확인🏛️ 도도 광장 TRACE-500 · 🧭 통합 TRACE utr_20261221042445_8eea1b실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-501 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-502올린 날 12.21.오전 11:24안건 번호 test-approval-ui-1797827072",
+    "hasApproveBtn": false,
+    "decision": "의장 승인 완료 · 12.21.오전 11:24메모: 테스트 승인 — 자동 기록 확인🏛️ 도도 광장 TRACE-500 · 🧭 통합 TRACE utr_20261221042445_8eea1b실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-501 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-502"
+  },
+  "after_reject": {
+    "cls": "ap-item rejected",
+    "text": "↩ 반려⚠️ 예외 허용👥 D4 KAMF테스트[테스트] 반려 버튼 자동 기록 확인 — 실제 운영 안건 아님무엇을 정하나요반려 버튼을 누르면 도도 광장에 [의장 반려]만 남고 실행 일감은 배정되지 않는지 확인합니다.왜 올렸나요—승인하면 바뀌는 것승인 시 테스트 기록. 검증 후 정리.의장 반려 · 12.21.오전 11:24메모: 테스트 반려 — 다음 방향 메모🏛️ 도도 광장 TRACE-503 · 🧭 통합 TRACE utr_20261221042448_f282ef실행 일감은 배정하지 않았습니다.올린 날 12.21.오전 11:24안건 번호 test-approval-reject-1797827072"
+  },
+  "view_390": {
+    "view": true,
+    "cards": 13,
+    "pending": "13",
+    "approved": "0",
+    "rejected": "0",
+    "total": "13",
+    "nav": "13",
+    "note": "보이는 안건 13건 · 전체 13건 · 승인 대기 13건",
+    "chips": [
+      "전체 13",
+      "승인 대기 13",
+      "승인 완료 0",
+      "반려 0"
+    ],
+    "pendingButtons": 13,
+    "hasG1": true,
+    "hasG5": true,
+    "hasOutreach": true,
+    "testVisible": false,
+    "overflow": 0,
+    "kindOptions": [
+      "전체 종류",
+      "📌 서비스 방향·가격 제안",
+      "🛠️ 개발·기능",
+      "📨 영업·메시지 발송",
+      "⚠️ 예외 허용",
+      "🏗️ 서버·비용"
+    ],
+    "divOptions": 14
+  },
+  "cleanup": {
+    "trace_log_ids": [
+      500,
+      501,
+      502,
+      503
+    ],
+    "removed_ut": [
+      [
+        "utr_20261221042445_8eea1b",
+        200
+      ],
+      [
+        "utr_20261221042448_f282ef",
+        200
+      ]
+    ]
+  },
+  "trace_log_ids_for_cleanup": [
+    500,
+    501,
+    502,
+    503
+  ],
+  "summary": {
+    "checks": 36,
+    "pass": 36,
+    "fail": 0
+  }
+}
