@@ -1576,8 +1576,28 @@
   .ap-guide{margin:0;padding-left:18px;font-size:12.4px;line-height:1.7;color:#33415c}
   .ap-guide li + li{margin-top:4px}
   .ap-guide code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#f1f4f9;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  /* ↩ 반려 건 수정 지시해 다시 올리기(재상정) */
+  .ap-b.rev{background:#e8f1ff;color:#1a4f9c;border-color:#bcd4fa}
+  .ap-revision{border:1px solid #bcd4fa;background:#f3f8ff;border-radius:10px;padding:10px 12px;margin-top:9px;font-size:12.4px;line-height:1.6;color:#17325c;overflow-wrap:anywhere}
+  .ap-revision-h{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-bottom:4px}
+  .ap-revision-h b{color:#1a4f9c;font-size:12.4px}
+  .ap-revision-v{white-space:pre-wrap;overflow-wrap:anywhere}
+  .ap-hist{margin-top:8px;font-size:12px;color:#5f6f88;overflow-wrap:anywhere}
+  .ap-hist summary{cursor:pointer;font-weight:750;color:#33415c}
+  .ap-hist ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+  .ap-hist li + li{margin-top:3px}
+  .ap-revise{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .ap-revise-form{margin-top:8px;border:1px solid #c7dbff;background:#f7faff;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .ap-revise-form[hidden]{display:none}
+  .ap-rv-l{display:flex;flex-direction:column;gap:4px;font-size:12.2px;font-weight:750;color:#33415c;min-width:0}
+  .ap-rv-l small{font-weight:600;color:#7a88a0}
+  .ap-rv-l em{color:#b42318;font-style:normal}
+  .ap-rv-l input,.ap-rv-l textarea{width:100%;box-sizing:border-box;border:1px solid #cfd8e6;border-radius:8px;padding:8px 10px;font-size:12.6px;font-family:inherit;color:#14203a;background:#fff;min-width:0;resize:vertical}
+  .ap-rv-l textarea{line-height:1.5;min-height:64px}
+  .ap-revise-btns{display:flex;flex-wrap:wrap;gap:6px}
+  .ap-rv-hint{margin-top:0;line-height:1.55;color:#5f6f88}
   @media (max-width:900px){ .ap-q{grid-template-columns:1fr} }
-  @media (max-width:640px){ .ap-item{padding:12px} .ap-act input{flex:1 1 100%} .ap-act .btn{flex:1 1 auto} }
+  @media (max-width:640px){ .ap-item{padding:12px} .ap-act input{flex:1 1 100%} .ap-act .btn{flex:1 1 auto} .ap-revise-form{padding:9px} .ap-revise-btns .btn{flex:1 1 auto} }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
@@ -2021,6 +2041,7 @@
               <li><b>올리는 곳</b> — 기획미·조사미·본부장·빅토리아p 모두 <code>POST /v1/admin/approvals</code> 또는 <code>node scripts/chair-approval-submit.mjs approval.json</code> 으로 같은 길로 올립니다. 같은 안건은 <code>decision_key</code> 로 한 번만 쌓입니다.</li>
               <li><b>승인</b> — TRACE 원장에 <b>[의장 승인 완료]</b> 기록 → 도도 광장에 즉시 표시 → 통합 TRACE 6단계 사건이 승인으로 닫힘 → 고도희 총괄과 담당 본부에 실행 일감이 배정됩니다.</li>
               <li><b>반려</b> — 도도 광장에 <b>[의장 반려]</b> 기록만 남기고 실행 일감은 배정하지 않습니다. 메모에 다음 방향을 한 줄 적어 주시면 함께 기록됩니다.</li>
+              <li><b>수정 지시해 다시 올리기</b> — 반려된 안건 카드 밑 <b>✏️ 수정 지시해 다시 올리기</b>로 수정 지시(와 새 제목·요약)를 적어 제출하면, 도도 광장에 <b>[수정 지시·재상정]</b> 기록과 고도희 총괄·담당 본부 배정이 남고 안건이 <b>승인 대기</b>로 돌아옵니다. 이전 반려·수정 이력은 그대로 보존됩니다.</li>
               <li><b>밖에서 대기 건수 보기</b> — <code>GET /v1/admin/approvals/summary</code> 의 <code>count</code> 가 승인 대기 건수입니다.</li>
             </ul>
           </div>
@@ -13651,6 +13672,8 @@
     if (it.priority === "high") badges.push('<span class="rsi-b ap-b pri">먼저 볼 안건</span>');
     if (it.requested_by || it.source) badges.push('<span class="rsi-b ap-b source">' + esc([it.requested_by, it.source].filter(Boolean).join(" · ").slice(0, 80)) + '</span>');
     if (it.is_test) badges.push('<span class="rsi-b demo">테스트</span>');
+    const revNo = Number(it.revision) || 1;
+    if (revNo > 1) badges.push('<span class="rsi-b ap-b rev">🔁 재상정 ' + esc(revNo) + '차</span>');
     const opts = (it.options || []).length
       ? '<div class="ap-opts">' + it.options.map((o, i) => '<div class="ap-opt">' + esc(String(i + 1) + ". ") + (o.detail ? "<b>" + esc(o.label) + "</b> — " + esc(o.detail) : esc(o.label)) + '</div>').join("") + '</div>'
       : "";
@@ -13659,6 +13682,19 @@
       '<div><span class="k">왜 올렸나요</span><div class="v">' + esc(it.why || "—") + '</div></div>' +
       '<div class="box-effect"><span class="k">승인하면 바뀌는 것</span><div class="v">' + esc(it.effect || "—") + '</div></div>' +
       '</div>' + opts;
+    const revList = Array.isArray(it.revise_history) ? it.revise_history : [];
+    const lastRev = revList.length ? revList[revList.length - 1] : null;
+    const fieldKo = { title: "제목", summary: "요약", why: "왜 올렸나요", effect: "승인하면 바뀌는 것" };
+    let revisionBox = "";
+    if (lastRev) {
+      revisionBox = '<div class="ap-revision">' +
+        '<div class="ap-revision-h"><b>✏️ 의장 수정 지시 · 재상정 ' + esc(lastRev.revision || revNo) + '차</b>' +
+          '<span class="tiny muted">' + esc(fmtTime(lastRev.at)) + (lastRev.trace_ref ? " · 🏛️ 도도 광장 " + esc(lastRev.trace_ref) : "") + '</span></div>' +
+        '<div class="ap-revision-v">' + esc(lastRev.instruction || "") + '</div>' +
+        (lastRev.updated_fields && lastRev.updated_fields.length ? '<div class="tiny muted">바뀐 내용: ' + esc(lastRev.updated_fields.map(function (f) { return fieldKo[f] || f; }).join(", ")) + '</div>' : "") +
+        (lastRev.assignments && lastRev.assignments.length ? '<div class="tiny muted">수정 지시 배정: ' + lastRev.assignments.map(function (x) { return esc((x.division_code || "").toUpperCase() + " " + (x.division_name || "") + "(" + (x.employee_name || "") + ")" + (x.trace_ref ? " " + x.trace_ref : "")); }).join(" · ") + '</div>' : "") +
+        '</div>';
+    }
     let decision = "";
     if (st !== "pending") {
       const lines = [];
@@ -13680,6 +13716,32 @@
       }
       decision = '<div class="ap-decision ' + esc(st) + '">' + lines.join("<br>") + '</div>';
     }
+    const hist = Array.isArray(it.history) ? it.history : [];
+    let historyBox = "";
+    if (hist.length > 1) {
+      const rowsH = hist.map(function (h) {
+        if (h.type === "revise") return '<li><b>✏️ 수정 지시·재상정 ' + esc(h.revision || "") + '차</b>' + (h.at ? " · " + esc(fmtTime(h.at)) : "") + " — " + esc(h.instruction || "") + '</li>';
+        return '<li><b>' + esc(h.decision === "approve" ? "✅ 승인" : "↩ 반려") + '</b>' + (h.decided_at ? " · " + esc(fmtTime(h.decided_at)) : "") + (h.decision_note ? " — " + esc(h.decision_note) : "") + (h.trace_ref ? " (도도 광장 " + esc(h.trace_ref) + ")" : "") + '</li>';
+      }).join("");
+      historyBox = '<details class="ap-hist"><summary>이력 ' + esc(hist.length) + '건 보기 (반려·수정 지시·재결정)</summary><ul>' + rowsH + '</ul></details>';
+    }
+    let revise = "";
+    if (st === "rejected") {
+      const dk = esc(it.decision_key);
+      revise = '<div class="ap-revise">' +
+        '<button class="btn btn-dark btn-sm" type="button" data-ap-revise-open="' + dk + '">✏️ 수정 지시해 다시 올리기</button>' +
+        '<form class="ap-revise-form" data-ap-revise-form="' + dk + '" hidden>' +
+          '<label class="ap-rv-l"><span>✏️ 수정 지시 <em>*</em></span><textarea data-ap-revise-instruction required rows="3" maxlength="1200" placeholder="예: 제목을 더 쉽게 바꾸고, 대상 본부를 넓혀서 다시 올려"></textarea></label>' +
+          '<label class="ap-rv-l"><span>새 제목 <small>(선택 · 비워 두면 그대로)</small></span><input type="text" data-ap-revise-title maxlength="200" placeholder="현재: ' + esc(String(it.title || "").slice(0, 60)) + '"></label>' +
+          '<label class="ap-rv-l"><span>새 요약 <small>(선택 · 비워 두면 그대로)</small></span><textarea data-ap-revise-summary rows="2" maxlength="1200"></textarea></label>' +
+          '<div class="ap-revise-btns">' +
+            '<button class="btn btn-primary btn-sm" type="submit">↩ 다시 올리기</button>' +
+            '<button class="btn btn-ghost btn-sm" type="button" data-ap-revise-cancel="' + dk + '">취소</button>' +
+          '</div>' +
+          '<div class="tiny muted ap-rv-hint">다시 올리면 승인 대기로 돌아가고, 도도 광장에 <b>[수정 지시·재상정]</b> 기록이 남으며 고도희 총괄과 담당 본부에 수정 지시가 배정됩니다.</div>' +
+        '</form>' +
+        '</div>';
+    }
     const act = st === "pending"
       ? '<div class="ap-act">' +
           '<input type="text" data-ap-note="' + esc(it.decision_key) + '" placeholder="한 줄 메모 (선택) — 예: 좋다 진행해 / 조금 더 검토" maxlength="600" aria-label="의장 메모">' +
@@ -13690,7 +13752,7 @@
     return '<div class="ap-item ' + esc(st) + '" data-ap-item="' + esc(it.decision_key) + '">' +
       '<div class="rsi-badges">' + badges.join("") + '</div>' +
       '<div class="rsi-t">' + esc(it.title || "(제목 없음)") + '</div>' +
-      q + decision + act +
+      q + revisionBox + decision + revise + historyBox + act +
       '<div class="rsi-meta">' + (it.source_ref ? '<span>근거: ' + esc(String(it.source_ref).slice(0, 120)) + '</span>' : "") + '<span>올린 날 ' + esc(fmtTime(it.created_at)) + '</span><span>안건 번호 ' + esc(it.decision_key) + '</span></div>' +
       '</div>';
   }
@@ -13754,6 +13816,41 @@
     }
   }
 
+  async function apRevise(key) {
+    const item = ((state.approvals.data && state.approvals.data.items) || []).find((x) => x.decision_key === key);
+    const sel = (window.CSS && CSS.escape ? CSS.escape(key) : String(key).replace(/"/g, '\\"'));
+    const form = document.querySelector('[data-ap-revise-form="' + sel + '"]');
+    if (!form) return;
+    const insEl = form.querySelector("[data-ap-revise-instruction]");
+    const titleEl = form.querySelector("[data-ap-revise-title]");
+    const sumEl = form.querySelector("[data-ap-revise-summary]");
+    const instruction = insEl ? insEl.value.trim() : "";
+    if (!instruction) {
+      toast("수정 지시 내용을 적어 주세요.", "warn");
+      if (insEl) insEl.focus();
+      return;
+    }
+    const newTitle = titleEl ? titleEl.value.trim() : "";
+    const newSummary = sumEl ? sumEl.value.trim() : "";
+    const title = item ? item.title : key;
+    if (!window.confirm("「" + title + "」\n\n수정 지시와 함께 승인 대기로 다시 올립니다.\n도도 광장에 [수정 지시·재상정]이 기록되고 고도희 총괄과 담당 본부에 수정 지시가 배정됩니다.\n\n다시 올릴까요?")) return;
+    const btns = form.querySelectorAll("button");
+    btns.forEach((b) => { b.disabled = true; });
+    try {
+      const res = await api("/v1/admin/approvals/" + encodeURIComponent(key) + "/revise", {
+        method: "POST",
+        body: { instruction, title: newTitle || undefined, summary: newSummary || undefined },
+      });
+      toast(res.note || "수정 지시와 함께 승인 대기로 다시 올렸습니다.", res.partial ? "warn" : "ok");
+      state.approvals.filters.status = "pending";
+      const stSel = $("#apStatus"); if (stSel) stSel.value = "pending";
+      await loadApprovals(true);
+    } catch (err) {
+      handleErr(err);
+      await loadApprovals(true).catch(() => {});
+    }
+  }
+
   function bindApprovals() {
     if (!$("#view-approvals")) return;
     const rf = $("#apRefresh");
@@ -13776,11 +13873,42 @@
       loadApprovals(true).catch(handleErr);
     });
     const list = $("#apList");
-    if (list) list.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-ap-decide]");
-      if (!btn) return;
-      apDecide(btn.getAttribute("data-ap-key"), btn.getAttribute("data-ap-decide")).catch(handleErr);
-    });
+    if (list) {
+      list.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ap-decide]");
+        if (btn) { apDecide(btn.getAttribute("data-ap-key"), btn.getAttribute("data-ap-decide")).catch(handleErr); return; }
+        const open = e.target.closest("[data-ap-revise-open]");
+        if (open) {
+          const key = open.getAttribute("data-ap-revise-open");
+          const sel = (window.CSS && CSS.escape ? CSS.escape(key) : String(key).replace(/"/g, '\\"'));
+          const form = document.querySelector('[data-ap-revise-form="' + sel + '"]');
+          if (form) {
+            form.hidden = !form.hidden;
+            open.textContent = form.hidden ? "✏️ 수정 지시해 다시 올리기" : "✏️ 수정 지시 접기";
+            if (!form.hidden) { const f = form.querySelector("[data-ap-revise-instruction]"); if (f) f.focus(); }
+          }
+          return;
+        }
+        const cancel = e.target.closest("[data-ap-revise-cancel]");
+        if (cancel) {
+          const key = cancel.getAttribute("data-ap-revise-cancel");
+          const sel = (window.CSS && CSS.escape ? CSS.escape(key) : String(key).replace(/"/g, '\\"'));
+          const form = document.querySelector('[data-ap-revise-form="' + sel + '"]');
+          if (form) {
+            form.reset();
+            form.hidden = true;
+            const op = form.parentElement && form.parentElement.querySelector("[data-ap-revise-open]");
+            if (op) op.textContent = "✏️ 수정 지시해 다시 올리기";
+          }
+        }
+      });
+      list.addEventListener("submit", (e) => {
+        const form = e.target.closest("[data-ap-revise-form]");
+        if (!form) return;
+        e.preventDefault();
+        apRevise(form.getAttribute("data-ap-revise-form")).catch(handleErr);
+      });
+    }
   }
 
   function switchView(v) {
