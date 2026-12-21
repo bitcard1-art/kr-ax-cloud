@@ -3880,7 +3880,7 @@
     memberOptions: null,
     busy: false,
     // 실시간 자동 갱신 바 — 20초 폴링, 지난 스냅샷과의 증감을 함께 보인다.
-    live: { stats: null, snap: null, lastAt: null, delta: null, busy: false, qa: null, qaAt: 0 },
+    live: { stats: null, snap: null, lastAt: null, delta: null, busy: false, qa: null, qaAt: 0, fetchedAt: 0 },
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -4076,13 +4076,13 @@
   async function login(key) {
     $("#loginBtn").disabled = true;
     try {
-      await api("/v1/platform/overview", { key });
+      const ov = await api("/v1/platform/overview", { key });
       state.key = key;
       state.mode = "key";
       state.adminEmail = "";
       sessionStorage.setItem(SS.key, key);
       $("#keyInput").value = "";
-      await enterApp();
+      await enterApp(ov);
     } catch (err) {
       if (err.status === 401) showLogin("관리자 키가 올바르지 않습니다.");
       else if (err.status === 503) showLogin("플랫폼 API가 아직 구성되지 않았습니다 (platform_store_not_configured).");
@@ -4195,11 +4195,11 @@
     const btn = $("#ssoEnter");
     btn.disabled = true;
     try {
-      await api("/v1/platform/overview");
+      const ov = await api("/v1/platform/overview");
       state.key = "";
       state.mode = "sso";
       state.adminEmail = $("#ssoWho").textContent || "";
-      await enterApp();
+      await enterApp(ov);
     } catch (err) {
       if (err.status === 401) {
         showLoginGo("관리자 권한이 있는 통합 로그인 계정이 아닙니다. 관리자 계정으로 다시 로그인하거나 관리자 키로 접속하세요.", "관리자 계정으로 로그인 →");
@@ -4228,7 +4228,21 @@
     refreshSsoBox();
   }
 
-  async function enterApp() {
+  // 첫 화면을 그린 뒤에 나눠서 실행 — 부트 때 API를 한꺼번에 부르지 않게 setTimeout 으로 순서를 엇갈리게 한다.
+  // (requestIdleCallback 은 브라우저가 쉬는 순간 대기 중인 콜백을 한꺼번에 실행해 폭주를 막지 못한다.)
+  function later(fn, ms = 200) {
+    return setTimeout(() => { try { fn(); } catch (e) {} }, ms);
+  }
+
+  // 개요 보드·발굴 현황·흐름 상황판은 첫 화면(또는 지금 하는 작업)을 막지 않도록 뒤에 나눠 읽는다.
+  function queueOverviewExtras(delayMs = 900) {
+    later(() => { loadKamfCollect().catch(() => {}); loadOverviewBoard().catch(() => {}); }, delayMs);
+    // 흐름 상황판(통합 TRACE 500건·worklog 200건 — 응답 1MB대)은 보드보다 한 박자 뒤에.
+    later(() => { ensureFlowData().catch(() => {}); }, delayMs + 900);
+    return undefined;
+  }
+
+  async function enterApp(prefetchedOverview) {
     $("#login").classList.add("hidden");
     $("#app").classList.remove("hidden");
     $("#topApi").textContent = state.api.replace(/^https?:\/\//, "");
@@ -4241,15 +4255,18 @@
       who.textContent = viaSso ? (state.adminEmail || "SSO 관리자") : "";
     }
     alertBox("");
-    await loadOverview();
-    // 문의·TRACE 는 개요와 따로 — 하나가 느리거나 실패해도 다른 화면을 막지 않는다.
-    await Promise.allSettled([loadInquiries(), loadTrace()]);
-    loadApprovals(true).catch(() => {});
+    // 로그인 확인 때 받아 둔 /v1/platform/overview 를 그대로 써서 첫 화면을 곧바로 그린다(중복 호출 제거).
+    await loadOverview(prefetchedOverview, { skipExtras: true });
+    // ── 지금 보고 있는 탭에 필요한 데이터만 먼저 읽는다 — 해시 탭이면 그 탭 로더 1~2개만 즉시 ──
     // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
-    if (state.view === "overview") {
-      // #cs · #geo · #settlement · #trace-pay 같은 해시는 그 화면으로 바로 연다.
-      switchView(viewFromHash() || "overview");
-    }
+    const initialView = state.view === "overview" ? (viewFromHash() || "overview") : state.view;
+    if (state.view === "overview") switchView(initialView);
+    // ── 나머지 탭·승인 배지·실시간 바·개요 보드 데이터는 첫 화면이 그려진 뒤에 조금씩 백그라운드로 ──
+    queueOverviewExtras(initialView === "overview" ? 150 : 900);
+    if (initialView !== "inquiries") later(() => { loadInquiries().catch(() => {}); }, 1100);
+    later(() => { loadTrace().catch(() => {}); }, 1300);
+    if (initialView !== "approvals") later(() => { if (!state.approvals.at) loadApprovals(true).catch(() => {}); }, 1400);
+    later(() => { refreshLiveStats().catch(() => {}); if (initialView !== "overview") loadLiveQa().catch(() => {}); }, 1600);
     startAutoPolling();
   }
 
@@ -4265,8 +4282,8 @@
   }
 
   // ── 데이터 ──────────────────────────────────────
-  async function loadOverview() {
-    const d = await api("/v1/platform/overview");
+  async function loadOverview(prefetched, opts = {}) {
+    const d = prefetched || await api("/v1/platform/overview");
     state.overview = d;
     state.tenants = (d.tenants && d.tenants.items) || [];
     renderOverview();
@@ -4276,9 +4293,8 @@
     if (Array.isArray(d.warnings) && d.warnings.length) {
       alertBox("일부 섹션을 읽지 못했습니다: " + d.warnings.map((w) => w.section + " (" + w.error + ")").join(", "), "warn");
     }
-    loadKamfCollect().catch(() => {});
-    loadOverviewBoard().catch(() => {});
-    ensureFlowData().catch(() => {});
+    // 개요 보드·발굴·흐름은 첫 화면을 그린 뒤에 (호출한 화면을 막지 않게).
+    if (!opts.skipExtras) queueOverviewExtras(80);
   }
 
   async function loadInquiries() {
@@ -4919,29 +4935,58 @@
     el.textContent = text;
     if (warn !== undefined && el.classList) el.classList.toggle("warn", Boolean(warn));
   }
+  // 개요 보드 — 12개 API를 한꺼번에 부르며 전부 끝날 때까지 기다리지 않는다(멈칫거림 제거).
+  //   1순위(큰 숫자 2개: 통합 DB·실시간 통계)만 먼저 읽어 바로 그리고,
+  //   나머지 카드는 유휴 시간에 4·3·3개씩 작은 묶음으로 나눠 읽으며 도착하는 대로 다시 그린다.
   async function loadOverviewBoard() {
     if (!$("#ovBoard") || state.ovb.loading) return;
     state.ovb.loading = true;
+    let paintTimer = null;
+    const paint = () => {
+      if (paintTimer) return;
+      paintTimer = setTimeout(() => {
+        paintTimer = null;
+        try {
+          renderOverviewBoard();
+          renderOverviewFive();
+          renderOverviewFlow();
+          if (typeof renderLiveBar === "function") renderLiveBar();
+        } catch (e) { /* 부분 데이터로 그리다 실패해도 다음 묶음에서 다시 그린다 */ }
+      }, 120);
+    };
     try {
+      // 1순위 — 개요 첫 화면의 큰 숫자(통합 DB 자산 · 실시간 합산)
       await Promise.all([
         dbLoadStats().catch(() => null),
         pubLoadStats(true).catch(() => null),
-        loadCs().catch(() => null),
-        loadMiningDaily().catch(() => null),
-        api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
-        api("/v1/admin/divisions/status").then((d) => { state.ovb.divisions = d; }).catch(() => null),
-        api("/v1/dodo/rsi/actors").then((d) => { state.ovb.rsiActors = d; }).catch(() => null),
-        api("/v1/platform/sales/pipeline?tenant=aidodo").then((d) => { state.ovb.pipeline = d; }).catch(() => null),
-        api("/v1/dodo/approvals").then((d) => { state.ovb.approvals = d; }).catch(() => null),
-        api("/v1/platform/trace/pay/summary").then((d) => { state.ovb.tracePay = d; }).catch(() => null),
-        api("/v1/dodo/rsi/summary").then((d) => { state.ovb.rsiSummary = d; }).catch(() => null),
-        refreshLiveStats().catch(() => null),
       ]);
+      paint();
+      // 2순위 — 나머지 보드 카드는 유휴 시간에 작은 묶음으로
+      const groups = [
+        [
+          () => loadCs().catch(() => null),
+          () => loadMiningDaily().catch(() => null),
+          () => api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
+          () => api("/v1/admin/divisions/status").then((d) => { state.ovb.divisions = d; }).catch(() => null),
+        ],
+        [
+          () => api("/v1/dodo/rsi/actors").then((d) => { state.ovb.rsiActors = d; state.live.qa = d; state.live.qaAt = Date.now(); }).catch(() => null),
+          () => api("/v1/platform/sales/pipeline?tenant=aidodo").then((d) => { state.ovb.pipeline = d; }).catch(() => null),
+          () => api("/v1/dodo/approvals").then((d) => { state.ovb.approvals = d; }).catch(() => null),
+        ],
+        [
+          () => api("/v1/platform/trace/pay/summary").then((d) => { state.ovb.tracePay = d; }).catch(() => null),
+          () => api("/v1/dodo/rsi/summary").then((d) => { state.ovb.rsiSummary = d; }).catch(() => null),
+          () => refreshLiveStats().catch(() => null),
+        ],
+      ];
+      for (const group of groups) {
+        await new Promise((res) => later(res, 150));
+        await Promise.all(group.map((fn) => fn()));
+        paint();
+      }
       await loadG2bData().catch(() => null);
-      renderOverviewBoard();
-      renderOverviewFive();
-      renderOverviewFlow();
-      if (typeof renderLiveBar === "function") renderLiveBar();
+      paint();
     } finally {
       state.ovb.loading = false;
     }
@@ -10604,9 +10649,12 @@
   // 단일 정본 공개 실시간 통계 — /v1/public/stats (aidodo.kr·kamf·job 과 같은 60초 캐시 원본)
   async function pubLoadStats(force = false) {
     if (state.pub.stats && !force) return state.pub.stats;
-    const p = await api("/v1/public/stats");
-    state.pub.stats = p;
-    return p;
+    // 같은 순간 여러 곳(보드 1순위 · dbLoadStats)이 함께 불러도 요청은 한 번만.
+    if (state.pub.loading) return state.pub.loading;
+    state.pub.loading = api("/v1/public/stats")
+      .then((p) => { state.pub.stats = p; return p; })
+      .finally(() => { state.pub.loading = null; });
+    return state.pub.loading;
   }
 
   async function dbLoadStats(force = false) {
@@ -13971,8 +14019,9 @@
       return (d || new Date()).toLocaleTimeString(en ? "en-US" : "ko-KR", { hour12: false });
     } catch (e) { return "—"; }
   }
-  async function refreshLiveStats() {
+  async function refreshLiveStats(force) {
     if (state.live.busy) return;
+    if (!force && state.live.fetchedAt && Date.now() - state.live.fetchedAt < 5000) return;
     state.live.busy = true;
     try {
       const r = await fetch(state.api.replace(/\/$/, "") + "/v1/public/stats", { cache: "no-store" });
@@ -13992,6 +14041,7 @@
         : { mined: null, stores: null };
       state.live.snap = snap;
       state.live.stats = s;
+      state.live.fetchedAt = Date.now();
       if (!state.live.lastAt) state.live.lastAt = new Date();
       renderLiveBar();
     } catch (e) { /* 조용히 — 다음 주기에 다시 시도 */ }
@@ -14129,8 +14179,7 @@
       loadLiveQa().catch(() => {});
       autoRefreshView().catch(() => {});
     }, AUTO_POLL_MS);
-    refreshLiveStats().catch(() => {});
-    loadLiveQa().catch(() => {});
+    // 첫 실시간 통계·QA 값은 enterApp 이 첫 화면 뒤에 later() 로 읽는다 — 여기서 곧바로 부르지 않는다.
   }
 
   // ── 이벤트 ──────────────────────────────────────
@@ -14744,8 +14793,8 @@
       state.key = saved;
       state.mode = "key";
       try {
-        await api("/v1/platform/overview");
-        await enterApp();
+        const ov = await api("/v1/platform/overview");
+        await enterApp(ov);
         return;
       } catch (err) {
         sessionStorage.removeItem(SS.key);
