@@ -959,3 +959,19 @@ html[lang="en"] .pn3-l b{white-space:normal;line-height:1.4;}
   .ax-rail,.rail-veil,.rail-toggle,.pickle-btn,.pk-modal{display:none;}
   body.has-rail{padding-left:0;}
 }
+
+/* ============================================================
+   2026-12-21 전문 영업 AI 명함 2명 (AX 경영진단·클라우드 본부)
+   ============================================================ */
+.sales-block{margin-top:16px;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.04);}
+.sales-block h3{margin:0 0 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#C8B08A;}
+.sales-block p{margin:0 0 10px;font-size:12.6px;line-height:1.65;color:#A9B7C9;}
+.sales-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.sales-card{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;text-decoration:none;color:#fff;background:rgba(255,255,255,.03);transition:border-color .18s ease;}
+.sales-card:hover,.sales-card:focus-visible{border-color:var(--gold);outline:none;}
+.sales-card b{font-size:13.4px;font-weight:750;color:#fff;}
+.sales-card small{font-size:11.2px;line-height:1.45;color:#A9B7C9;}
+.sales-card .go{margin-top:4px;font-size:10.6px;font-weight:650;color:var(--gold-2);}
+.sales-dir{margin:10px 0 0 !important;font-size:11.4px;line-height:1.55;color:#8C9BB0;}
+.sales-dir a{color:var(--gold-2);text-decoration:underline;}
+@media (max-width:620px){.sales-grid{grid-template-columns:1fr;}}

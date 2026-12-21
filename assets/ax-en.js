@@ -602,4 +602,12 @@ window.AX_EN = {
   pnpPickleW: "Link",
   pnpPickleB: "Delegation token dt_… · MCP api.aidodo.kr/mcp",
   pnpNote: "<b>The plain web form still works.</b> Apply through the <a href=\"#inquiry\">inquiry form</a> or email <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a> without Pickle or PANC — it lands in the same intake. All three routes answer within 24 hours on business days.",
+  salesH: "Specialist sales · AX Diagnostic & Cloud Division",
+  salesLead: "Front-line specialist sales added 2026-12-21. They find enterprise customers by industry, make the first proposal and connect the meeting; diagnostic briefs, cloud build, quotes and contracts stay with the division head → Dohee Go, General Director → the chair's PPR approval line.",
+  salesN1: "Han Dogyeong",
+  salesR1: "Manufacturing · Factory AX · Cloud Sales Lead",
+  salesN2: "Yu Jihun",
+  salesR2: "Retail · Logistics · E-commerce AX Sales Lead",
+  salesGo: "Open the PANC card ↗",
+  salesDir: "AIDODO PANC AI name cards — 100 cards (chair + 99 AI staff incl. 39 specialist sales) — <a href=\"https://panc.krsys.net\" target=\"_blank\" rel=\"noopener\">panc.krsys.net full directory ↗</a>"
 };
