@@ -3873,7 +3873,7 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
-    ovb: { loading: false, outreach: null, divisions: null, rsiActors: null, pipeline: null, approvals: null, tracePay: null, rsiSummary: null },
+    ovb: { loading: false, at: 0, outreach: null, divisions: null, rsiActors: null, pipeline: null, approvals: null, tracePay: null, rsiSummary: null },
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null, pipeline: null, cs: null, tracePay: null, approvals: null, rsiSummary: null, rsiActors: null, stats: null },
     pay: { data: null, welfare: null, pg: null, ledger: null, loading: false },
     job: { health: null, roadmap: null, reviews: null, cases: null, interview: null, loading: false, q: "", sort: "recent" },
@@ -4238,7 +4238,7 @@
   function queueOverviewExtras(delayMs = 900) {
     later(() => { loadKamfCollect().catch(() => {}); loadOverviewBoard().catch(() => {}); }, delayMs);
     // 흐름 상황판(통합 TRACE 500건·worklog 200건 — 응답 1MB대)은 보드보다 한 박자 뒤에.
-    later(() => { ensureFlowData().catch(() => {}); }, delayMs + 900);
+    later(() => { ensureFlowData().catch(() => {}); }, delayMs + 1400);
     return undefined;
   }
 
@@ -4263,10 +4263,10 @@
     if (state.view === "overview") switchView(initialView);
     // ── 나머지 탭·승인 배지·실시간 바·개요 보드 데이터는 첫 화면이 그려진 뒤에 조금씩 백그라운드로 ──
     queueOverviewExtras(initialView === "overview" ? 150 : 900);
-    if (initialView !== "inquiries") later(() => { loadInquiries().catch(() => {}); }, 1100);
-    later(() => { loadTrace().catch(() => {}); }, 1300);
-    if (initialView !== "approvals") later(() => { if (!state.approvals.at) loadApprovals(true).catch(() => {}); }, 1400);
-    later(() => { refreshLiveStats().catch(() => {}); if (initialView !== "overview") loadLiveQa().catch(() => {}); }, 1600);
+    if (initialView !== "inquiries") later(() => { loadInquiries().catch(() => {}); }, 1300);
+    later(() => { loadTrace().catch(() => {}); }, 1600);
+    if (initialView !== "approvals") later(() => { if (!state.approvals.at) loadApprovals(true).catch(() => {}); }, 1800);
+    later(() => { refreshLiveStats().catch(() => {}); if (initialView !== "overview") loadLiveQa().catch(() => {}); }, 2100);
     startAutoPolling();
   }
 
@@ -4981,7 +4981,7 @@
         ],
       ];
       for (const group of groups) {
-        await new Promise((res) => later(res, 150));
+        await new Promise((res) => later(res, 220));
         await Promise.all(group.map((fn) => fn()));
         paint();
       }
@@ -4989,6 +4989,7 @@
       paint();
     } finally {
       state.ovb.loading = false;
+      state.ovb.at = Date.now();
     }
   }
   // ── 🧭 AIDODO 영업 5축 — overview 한눈에 보는 요약 1줄 + 핵심 수치 ─────────────
@@ -14147,7 +14148,11 @@
     if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
     if (state.busy) return;
     try {
-      if (v === "overview") await loadOverview();
+      if (v === "overview") {
+        // 20초 자동 갱신은 가벼운 개요만 다시 읽는다 — 무거운 보드·흐름(15개 API)은 60초마다만.
+        await loadOverview(null, { skipExtras: true });
+        if (!state.ovb.at || Date.now() - state.ovb.at > 55000) queueOverviewExtras(80);
+      }
       else if (v === "approvals") await loadApprovals(true);
       else if (v === "db") await dbAutoRefresh();
       else if (v === "mining") await loadMining();
