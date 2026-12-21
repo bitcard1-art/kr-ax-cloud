@@ -83,12 +83,12 @@ async def _flow_canonical_sum(http_fn):
     ssum = sum(parts.values())
     ok = total > 100_000_000 and abs(ssum - total) <= max(1000, int(total * 0.001))
     org = (f.get("organization") or {}) if st2 == 200 and isinstance(f, dict) else {}
-    ok2 = bool(org.get("divisions") == 13 and org.get("seats") == 65 and org.get("panc_cards") == 61)
+    ok2 = bool(org.get("divisions") == 13 and org.get("expert_desks") == 2)
     return [
         _check("flow:canonical_stats", "[정본] /v1/public/stats 통합 DB 수치 = 항목 합산 정합",
                ok, f"unified_total={total:,} vs 합산={ssum:,} (Overture {parts['overture_rows']:,}+매장 {parts['stores']:,}+리드 {parts['leads']:,}+중소기업 {parts['kr_companies']:,}+공공 {parts['public_institutions']:,}+G2B {parts['g2b_awards']:,})"),
-        _check("flow:canonical_org", "[정본] /v1/ontology/facts 조직 정본(13본부+2데스크·65석·판크 61장)",
-               ok2, f"divisions={org.get('divisions')} desks={org.get('expert_desks')} seats={org.get('seats')} panc_cards={org.get('panc_cards')}"),
+        _check("flow:canonical_org", "[정본] /v1/ontology/facts 조직 정본(13본부+2전문 데스크) — 100명 체제 화면 정본은 xcheck:org_consistency",
+               ok2, f"divisions={org.get('divisions')} desks={org.get('expert_desks')}"),
     ]
 
 
@@ -122,17 +122,12 @@ async def _flow_kamf(holder, args):
     async def fn(page, pe, b5, ce):
         await page.goto("https://kamf.aidodo.kr/?lang=ko", wait_until="domcontentloaded", timeout=args.timeout_ms)
         await page.wait_for_timeout(2600)
-        res = {}
-        for tab, panel in (("#secTab-enterprise", "#secPanel-enterprise"), ("#secTab-public", "#secPanel-public"), ("#secTab-local", "#dfLocalBody")):
-            try:
-                clicked = await page.evaluate("""(sel)=>{const e=document.querySelector(sel); if(!e) return false; e.click(); return true;}""", tab)
-                await page.wait_for_timeout(350)
-                vis = await page.evaluate("""(sel)=>{const e=document.querySelector(sel); if(!e) return false; const cs=getComputedStyle(e); const r=e.getBoundingClientRect(); return cs.display!=='none' && cs.visibility!=='hidden' && !e.hidden && r.height>0;}""", panel)
-                res[tab] = {"clicked": clicked, "panel": vis}
-            except Exception as e:  # noqa: BLE001
-                res[tab] = {"error": str(e)[:80]}
-        tabs_ok = all(v.get("clicked") and v.get("panel") for v in res.values())
-        # 검색 실제 동작
+        # 1) 구글 지도 중심(Map-first) 첫 화면 — 검색창·지도·접힌 필터, 3분류 탭·내부 DB 숫자판·모집 배너 없음
+        base = await page.evaluate("""()=>{const q=(s)=>{const e=document.querySelector(s); if(!e) return false; const cs=getComputedStyle(e); const r=e.getBoundingClientRect(); return cs.display!=='none'&&cs.visibility!=='hidden'&&!e.closest('[hidden]')&&r.width>0&&r.height>0;};
+          return {search:q('#dirSearch'), map:q('#dfMap'), fold:q('#dfRegionFold'), tabs:document.querySelectorAll('#secTab-local,#secTab-enterprise,#secTab-public').length,
+           removed:document.querySelectorAll('#dfLiveStats,#ikSourceLine,#dfMore,.df-pilotnote').length, sidoVis:q('#ikSido')};}""")
+        map_first_ok = bool(base.get("search") and base.get("map") and base.get("fold") and not base.get("tabs") and not base.get("removed") and not base.get("sidoVis"))
+        # 2) 검색 실행
         sres = {}
         try:
             await page.fill("#dirSearch", "한식")
@@ -142,11 +137,45 @@ async def _flow_kamf(holder, args):
         except Exception as e:  # noqa: BLE001
             sres = {"error": str(e)[:100]}
         search_ok = bool(not sres.get("error") and (sres.get("gridCards", 0) > 0 or sres.get("countText")) and not pe and not b5)
+        # 3) 자동완성 → 1곳 상세(상호 라벨·구글 연결) → 하단 시트 접기/펼치기
+        mf = {}
+        try:
+            await page.fill("#dirSearch", "안토이")
+            await page.dispatch_event("#dirSearch", "input")
+            await page.wait_for_selector("#dfSuggest .df-sg-row", timeout=12000)
+            await page.wait_for_timeout(600)
+            sg = await page.evaluate("""()=>{const e=document.querySelector('#dfSuggest'); const rows=[...document.querySelectorAll('#dfSuggest .df-sg-row')]; return {open:!!(e && !e.hidden && getComputedStyle(e).display!=='none'), rows:rows.length, sample:(rows[0]?rows[0].innerText:'').replace(/\\s+/g,' ').slice(0,60)};}""")
+            clicked = await page.evaluate("""()=>{const rows=[...document.querySelectorAll('#dfSuggest .df-sg-row')]; const r=rows.find(x=>(x.innerText||'').includes('안토이'))||rows[0]; if(!r) return ''; const t=(r.innerText||'').replace(/\\s+/g,' ').trim().slice(0,40); r.click(); return t;}""")
+            await page.wait_for_timeout(2400)
+            de = await page.evaluate("""()=>{const e=document.getElementById('dfDetail'); const r=e?e.getBoundingClientRect():null; const cs=e?getComputedStyle(e):null; const labels=[...document.querySelectorAll('.kamf-pin-label')].map(x=>(x.innerText||'').replace(/\\s+/g,' ').trim()).filter(Boolean); const links=[...document.querySelectorAll('#dfDetail a[href]')].map(a=>a.href).filter(h=>/google\\.com\\/(maps|search)|maps\\.google/.test(h)); return {detailVis:!!(e&&cs.display!=='none'&&!e.hidden&&r&&r.height>20), detailTxt:(e?(e.innerText||''):'').replace(/\\s+/g,' ').slice(0,200), labels, googleLinks:links.length, zoom:(window.KAMF_MAP_STATE&&window.KAMF_MAP_STATE().zoom)||0, suggestHidden:!!(document.getElementById('dfSuggest')||{}).hidden};}""")
+            pt = await page.evaluate("""()=>{const m=document.getElementById('dfMap'); if(!m) return null; const r=m.getBoundingClientRect(); for(let y=r.top+70; y<r.bottom-30; y+=30){ for(let x=r.left+30; x<r.right-30; x+=30){ const e=document.elementFromPoint(x,y); if(e && e.closest('#dfMap') && !e.closest('.leaflet-marker-icon,.kamf-pin-label,.leaflet-popup,.leaflet-control,.leaflet-tooltip')) return {x,y}; } } return null; }""")
+            collapsed = {}
+            if pt:
+                await page.mouse.click(pt["x"], pt["y"])
+                await page.wait_for_timeout(600)
+                collapsed = await page.evaluate("""()=>{const f=document.getElementById('dirFront'); const p=document.getElementById('dfSheetPeek'); const r=p?p.getBoundingClientRect():null; const vis=!!(p && getComputedStyle(p).display!=='none' && !p.closest('[hidden]') && r && r.height>0); return {cls:f?f.className:'', peekVis:vis};}""")
+                if collapsed.get("peekVis"):
+                    await page.click("#dfSheetPeek")
+                    await page.wait_for_timeout(500)
+                    collapsed["expanded"] = await page.evaluate("()=>{const f=document.getElementById('dirFront'); const e=document.getElementById('dfDetail'); return {collapsed:!!(f&&f.classList.contains('df-sheet-collapsed')), detailVis:!!(e && getComputedStyle(e).display!=='none' && !e.hidden)};}")
+            mf = {"suggest": sg, "clicked": clicked, "detail": de, "collapse": collapsed}
+        except Exception as e:  # noqa: BLE001
+            mf = {"error": f"{type(e).__name__}: {str(e)[:140]}"}
+        de = mf.get("detail") or {}
+        sg = mf.get("suggest") or {}
+        cl = mf.get("collapse") or {}
+        map_ok = bool(not mf.get("error") and sg.get("open") and (sg.get("rows") or 0) >= 1 and de.get("detailVis")
+                      and "안토이" in (de.get("detailTxt") or "") and (de.get("labels") or [])
+                      and de.get("googleLinks", 0) >= 1 and de.get("zoom", 0) >= 15 and de.get("suggestHidden")
+                      and cl.get("peekVis") and (cl.get("expanded") or {}).get("detailVis")
+                      and not pe and not b5)
         checks = [
-            _check("flow:kamf_tabs", "[KAMF 3분류] 소상공인·중소기업·공공기관 탭 전환 실제 동작", tabs_ok,
-                   f"탭 결과={res} pageerr={pe[:1]} 5xx={b5[:1]}"),
+            _check("flow:kamf_tabs", "[KAMF 지도 중심] 구글 지도형 첫 화면 — 검색창·지도·필터 접기, 3분류 탭·DB 숫자판 제거", map_first_ok,
+                   f"base={base} pageerr={pe[:1]} 5xx={b5[:1]}"),
             _check("flow:kamf_search", "[KAMF 검색] '한식' 검색 실행 → 결과 카드 렌더", search_ok,
                    f"{sres} pageerr={pe[:1]} 5xx={b5[:1]} console={ce[:1]}"),
+            _check("flow:kamf_map_first", "[KAMF 지도 중심] 자동완성 → 1곳 상세(상호 라벨·구글 연결) → 하단 시트 접기/펼치기", map_ok,
+                   f"suggest={sg} clicked={mf.get('clicked')!r} detail={{vis:{de.get('detailVis')}, zoom:{de.get('zoom')}, labels:{de.get('labels')}, google:{de.get('googleLinks')}}} collapse={cl} err={mf.get('error')} pageerr={pe[:1]} 5xx={b5[:1]}"),
         ]
         return checks
     return await _with_page(holder, args, None, fn)

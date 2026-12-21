@@ -138,8 +138,8 @@ def build():
           states=["guest"], tokens=["지식센터"]),
         R("org_section", "조직도", "spec", "selector", "허브 — 조직도(#organization·#org-workers·13본부)",
           states=["guest"], selectors=["#organization", "#org-workers", "#org-d1", "#org-d13"], min_count=1),
-        R("org_numbers", "조직도", "integration", "text", "허브 — 조직 정본 수치(13개 본부·65석·전문 데스크)",
-          states=["guest"], tokens=["{divisions}개 본부", "{seats}석", "전문 데스크"]),
+        R("org_numbers", "조직도", "integration", "text", "허브 — 조직 정본 수치(100명 체제·AI 직원 99·전문 영업 39·13+2 본부/데스크)",
+          states=["guest"], tokens=["100명", "AI 직원 99", "13+2", "전문 영업 39", "전문 데스크"]),
         R("stats_canonical", "정본 수치", "integration", "text", "허브 — 통합 DB 정본 수치 표시",
           states=["guest"], tokens=["{total_short}", "통합 DB"]),
         R("goal_search", "목적 검색", "functional", "selector", "허브 — 목적 검색 폼(#goalForm·#goalInput·#chips)",
@@ -166,30 +166,34 @@ def build():
     ]
     specs["aidodo"] = {"slug": "aidodo", **s, "version": VERSION, "updated": UPDATED,
         "source_docs": [s["doc"], "memory/topics/aidodo-platforms/docs/dodo-office.md", "memory/topics/aidodo-platforms/docs/edu-self-education.md"],
-        "role_matrix": {"guest": "허브 공개(11대 플랫폼·13도메인·조직도·정본·목적검색) + 통합 로그인 진입", "worker": "위젯 손님 배지·세션 승계", "owner": "위젯 사장님 배지·세션 승계"},
+        "role_matrix": {"guest": "허브 공개(11대 플랫폼·13도메인·조직도 100명·정본·목적검색) + 통합 로그인 진입", "worker": "위젯 손님 배지·세션 승계", "owner": "위젯 사장님 배지·세션 승계"},
         "rules": rules, "api_rules": api}
 
     # ───────────────────────────── kamf ─────────────────────────────
     s = SITES["kamf"]
     rules = common_rules("kamf", s) + [
-        R("search_3tabs", "3분류 통합검색", "spec", "selector", "KAMF — 소상공인·중소기업·공공기관 3분류 탭",
-          states=["guest"], selectors=["#secTab-local", "#secTab-enterprise", "#secTab-public"]),
-        R("search_3tabs_text", "3분류 통합검색", "spec", "text", "KAMF — 3분류 탭 라벨",
-          states=["guest"], tokens=["동네 매장", "기업", "지자체·공공"]),
-        R("search_bar", "3분류 통합검색", "functional", "selector", "KAMF — 검색 입력·지역/업종 필터",
-          states=["guest"], selectors=["#dirSearch", "#ikSido", "#ikCat"]),
+        R("search_3tabs", "지도 중심 검색", "functional", "selector", "KAMF — 구글 지도 중심(Map-first) 첫 화면(검색창·지도·지역/업종 접기)",
+          states=["guest"], selectors=["#dirSearch", "#dfMap", "#dfMapWrap", "#dfRegionFold"]),
+        R("search_3tabs_text", "지도 중심 검색", "spec", "text", "KAMF — 지도 중심 첫 화면 문구(동네 매장 찾기·누구랑 어떤 분위기·지역/업종 접기)",
+          states=["guest"], tokens=["동네 매장 찾기", "누구랑, 어떤 분위기?", "지역·업종 직접 고르기"]),
+        R("search_bar", "지도 중심 검색", "functional", "selector", "KAMF — 검색 입력·지역/업종 필터 DOM 존재(필터는 '지역·업종 직접 고르기' 접힘 상세 안)",
+          states=["guest"], selectors=["#dirSearch", "#ikSido", "#ikCat"], exist_only=True, visible=False),
         R("map_panel", "지도·매장 디렉토리", "functional", "selector", "KAMF — 지도 패널·매장 카드",
           states=["guest"], selectors=["#dfMapWrap", "#dirGrid"], min_count=1),
         R("infinite_scroll", "지도·매장 디렉토리", "spec", "selector_absent", "KAMF — 더보기 버튼 제거(순수 무한 스크롤·센티널만)",
           states=["guest"], selectors=["button#ikMore", "#ikMore button", "#ikMore a", "button#ikGpMore", "#ikGpMore button"]),
-        R("db_counts", "정본 DB 수치", "integration", "text", "KAMF — 국내 중소기업·공공기관 정본 수치",
-          states=["guest"], tokens=["국내 중소기업", "{kr_companies}", "공공기관", "{public_institutions}"]),
+        R("db_counts", "내부 DB 숫자판 제거", "spec", "selector_absent", "KAMF — 손님 첫 화면 내부 DB 숫자판·출처줄·모집 배너·기술 설명 제거",
+          states=["guest"], selectors=["#dfLiveStats", "#ikSourceLine", "#dfMore", ".df-pilotnote", ".sec-infra", "#plHandoffBtn"], exist_only=True),
+        R("map_first_ui", "지도 중심 검색", "functional", "selector", "KAMF — 자동완성·1곳 상세 시트·하단 시트 접기 UI 존재",
+          states=["guest"], selectors=["#dfSuggest", "#dfDetail", "#dfSheetPeek", ".df-sheet-grab"], exist_only=True, visible=False),
+        R("map_first_no_internal_text", "내부 DB 숫자판 제거", "spec", "forbidden", "KAMF — 내부 DB 숫자·기술 용어·모집 문구 첫 화면 노출 0",
+          states=["guest"], patterns=[r"Overture", r"S3\s*실시간", r"통합\s*DB", r"모집\s*중", r"출처:\s*AIDODO", r"지자체\s*[·・]?\s*공공", r"1\.16\s*억"]),
         R("plan_text", "요금·무료", "spec", "text", "KAMF — 첫 3개월 무료·월 29,000원 표기",
           states=["guest"], tokens=["첫 3개월 무료", "29,000"]),
         R("flywheel_dom", "5단계 플라이휠", "spec", "selector", "KAMF — QR·CRM·쿠폰(플라이휠) UI 존재",
           states=["guest"], selectors=["#qrModal", "#view-crm", "#qrBody", "#crmBody"], exist_only=True, visible=False),
-        R("flywheel_coupon", "5단계 플라이휠", "spec", "text", "KAMF — 쿠폰 지갑 문구",
-          states=["guest"], tokens=["쿠폰"]),
+        R("flywheel_coupon", "4단 드롭다운 접기", "spec", "selector_absent", "KAMF — 첫 화면 4단 드롭다운(시도/시군구/업종/동)은 '지역·업종 직접 고르기' 안으로 접힘",
+          states=["guest"], selectors=["#ikSido", "#ikSigungu", "#ikCat", "#ikDong"]),
         R("owner_login_entry", "사장님 로그인", "spec", "selector", "KAMF — 사장님 로그인 버튼",
           states=["guest"], selector="#ownerLoginBtn", visible=True),
         R("owner_view_hidden_guest", "역할 분리", "spec", "selector_absent", "KAMF 비로그인 — 사장님 화면 비노출",
@@ -206,7 +210,7 @@ def build():
     ]
     api = api_common("kamf", "kamf.aidodo.kr")
     specs["kamf"] = {"slug": "kamf", **s, "version": VERSION, "updated": UPDATED, "source_docs": [s["doc"]],
-        "role_matrix": {"guest": "3분류 검색·지도만, ?mode=owner → 통합로그인 유도, 사장님 화면 비노출", "worker": "일반회원 — 사장님 화면·CRM·QR 비노출", "owner": "?mode=owner 사장님 모드(계산대 QR·자동 CRM 토글)·/my/ 사장님 MY"},
+        "role_matrix": {"guest": "구글 지도 중심(Map-first) 검색·지도만(내부 DB 숫자판·4단 드롭다운·모집 배너 없음), ?mode=owner → 통합로그인 유도, 사장님 화면 비노출", "worker": "일반회원 — 사장님 화면·CRM·QR 비노출", "owner": "?mode=owner 사장님 모드(계산대 QR·자동 CRM 토글)·/my/ 사장님 MY"},
         "rules": rules, "api_rules": api}
 
     # ───────────────────────────── job ─────────────────────────────
@@ -221,8 +225,8 @@ def build():
           states=["guest"], tokens=["54개", "채용관"]),
         R("career_dom", "채용관", "spec", "selector", "Job — 채용관 목록(#careers·#careerList)",
           states=["guest"], selectors=["#careers", "#careerList"]),
-        R("cases_27", "국가별 사례", "spec", "text", "Job — 국가별 사례 27건",
-          states=["guest"], tokens=["27건", "국가별 사례"]),
+        R("cases_27", "국가별 사례", "spec", "text", "Job — 국가별 사례 44건",
+          states=["guest"], tokens=["44건", "국가별 사례"]),
         R("official_channels", "공식 채널", "spec", "selector", "Job — 공식 채널 목록(#channelList)",
           states=["guest"], selector="#channelList", visible=True),
         R("settle_guide", "정착 가이드", "functional", "selector", "Job — 도시별 방값·의료·정착 가이드",
@@ -243,9 +247,9 @@ def build():
           states=["guest"], selector="#principleList", visible=True),
         R("api_job_health", "API", "integration", "api", "Job — GET /v1/job/health",
           states=ALL, method="GET", path="/v1/job/health", auth="guest", expect_status=[200], json_has=["ok"]),
-        R("api_job_cases", "API", "integration", "api", "Job — GET /v1/job/cases 국가별 사례 27건",
+        R("api_job_cases", "API", "integration", "api", "Job — GET /v1/job/cases 국가별 사례 44건",
           states=ALL, method="GET", path="/v1/job/cases?limit=1", auth="guest", expect_status=[200],
-          json_equals={"ok": True, "total": 27}),
+          json_equals={"ok": True, "total": 44}),
         R("api_job_connect_lock", "2단계 잠금 API", "integration", "api", "Job — POST /v1/job/connect 2단계 잠금(403)",
           states=ALL, method="POST", path="/v1/job/connect", auth="guest", body={}, expect_status=[403],
           json_equals={"ok": False, "error": "stage2_locked"}),
@@ -255,7 +259,7 @@ def build():
     ]
     api = api_common("job", "job.aidodo.kr")
     specs["job"] = {"slug": "job", "version": VERSION, "updated": UPDATED, **s, "source_docs": [s["doc"]],
-        "role_matrix": {"guest": "1단계 공개(사례27·채용관54·정착가이드·AI모의면접) + 리뷰 게이트·POST 401", "worker": "리뷰 작성 폼 열림", "owner": "리뷰 작성 폼 열림 · 2단계 잠금 유지"},
+        "role_matrix": {"guest": "1단계 공개(사례44·채용관54·정착가이드·AI모의면접) + 리뷰 게이트·POST 401", "worker": "리뷰 작성 폼 열림", "owner": "리뷰 작성 폼 열림 · 2단계 잠금 유지"},
         "rules": rules, "api_rules": api}
 
     # ───────────────────────────── pay ─────────────────────────────

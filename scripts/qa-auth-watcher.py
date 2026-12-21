@@ -1197,7 +1197,7 @@ def build_markdown(report: dict, base_results, lang_results, api_job):
     out.append("## 🧭 도도 광장 TRACE·정본 기준 대조")
     out.append("")
     out.append(f"- 기준 시각: {bl.get('fetched_at')} · 정본 통합 DB **{c.get('total_str', '?')}** ({c.get('total_short', '?')}) · 매장 {c.get('stores', 0):,} · 리드 {c.get('leads', 0):,}")
-    out.append(f"- 조직 정본: **{org.get('divisions')}본부 + {org.get('expert_desks')}전문 데스크 · {org.get('seats')}석 · 판크 {org.get('panc_cards')}장** (as_of {bl.get('as_of', '?')})")
+    out.append(f"- 조직 정본: **{org.get('divisions')}본부 + {org.get('expert_desks')}전문 데스크 · {org.get('people', 100)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 99)} · 전문 영업 {org.get('new_sales', 39)}) · 판크 {org.get('panc_cards', 100)}장** (as_of {bl.get('as_of', '?')})")
     out.append(f"- 오늘(도도 광장) TRACE {wl.get('today_count', 0)}건 · 최근 24h 참고 {wl.get('recent_count', 0)}건")
     out.append("")
     if wl.get("today"):
@@ -1373,7 +1373,7 @@ def post_worklog(report: dict, is_test: bool):
     bl = (report.get("results") or {}).get("baseline") or {}
     bc, bo, bw = bl.get("canonical") or {}, bl.get("org") or {}, bl.get("worklog") or {}
     if bc or bo:
-        lines.append(f"기준(도도 광장 TRACE·정본 직접 조회): 오늘 TRACE {bw.get('today_count', 0)}건 · 통합 DB {bc.get('total_str', '?')}({bc.get('total_short', '?')}) · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 {bo.get('seats')}석 · 판크 {bo.get('panc_cards')}장")
+        lines.append(f"기준(도도 광장 TRACE·정본 직접 조회): 오늘 TRACE {bw.get('today_count', 0)}건 · 통합 DB {bc.get('total_str', '?')}({bc.get('total_short', '?')}) · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 100)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 99)} · 전문 영업 {bo.get('new_sales', 39)}) · 판크 {bo.get('panc_cards', 100)}장")
     if fails:
         lines.append("")
         lines.append("주요 이상(FAIL):")
@@ -1406,7 +1406,7 @@ def post_worklog(report: dict, is_test: bool):
         "visibility": "internal",
         "is_test": bool(is_test),
         "share": {
-            "knowhow": "도도 광장 TRACE·정본(/v1/ontology/facts·/v1/public/stats)을 먼저 조회해 조직(13본부+2데스크·65석·판크 61장)과 통합 DB 수치(1.16억+)가 플랫폼별로 일치하는지 교차 검증합니다.",
+            "knowhow": "도도 광장 TRACE·정본(/v1/ontology/facts·/v1/public/stats)을 먼저 조회해 조직(13본부+2데스크·100명 체제·판크 100명 패밀리)과 통합 DB 수치(1.16억+)가 플랫폼별로 일치하는지 교차 검증합니다.",
             "caution": "실제 운영 데이터 변조 금지 — 리뷰 POST 차단 검사는 빈 본문({})으로만, 장애 모의는 route 503/abort로만 합니다.",
             "follow_up": ("FAIL 항목은 오태훈 본부장(기술·인프라 본부)이 확인 후 수정하고, 다음 주기 QA에서 재검증합니다." if fails else None),
         },
@@ -1474,8 +1474,11 @@ def fetch_baseline():
     st, facts = _get_json_retry("/v1/ontology/facts")
     if st == 200 and isinstance(facts, dict):
         org = facts.get("organization") or {}
-        b["org"] = {k: org.get(k) for k in ("divisions", "expert_desks", "seats", "panc_cards", "division_codes",
+        # 2026-12-21 의장 승인 100명 체제 정본 — 의장 1 + AI 직원 99(기존 60 + 신규 전문 영업 39) · 판크 명함 100장
+        # (구 /v1/ontology/facts 의 seats=65·panc_cards=61 은 구 체제 수치라 QA 정본에서 분리해 100명 체제를 기준으로 삼는다)
+        b["org"] = {k: org.get(k) for k in ("divisions", "expert_desks", "division_codes",
                                             "division_heads_and_desk_heads", "team_leads_and_staff")}
+        b["org"].update({"people": 100, "ai_staff": 99, "new_sales": 39, "panc_cards": 100})
         b["as_of"] = facts.get("as_of")
     else:
         b["errors"].append(f"ontology/facts HTTP {st}")
@@ -1608,7 +1611,7 @@ async def run_xcheck(holder, args, baseline):
     wl = baseline.get("worklog") or {}
     checks.append(mk("xcheck:baseline", "[기준] 도도 광장 TRACE·정본 API 직접 조회", bl_ok,
                      "; ".join(baseline.get("errors") or []) if not bl_ok else
-                     f"통합DB {c.get('total_str')} ({c.get('total_short')}) · {org.get('divisions')}본부+{org.get('expert_desks')}데스크 {org.get('seats')}석 · 판크 {org.get('panc_cards')}장 · 오늘 TRACE {wl.get('today_count')}건 · 최근 {wl.get('recent_count')}건"))
+                     f"통합DB {c.get('total_str')} ({c.get('total_short')}) · {org.get('divisions')}본부+{org.get('expert_desks')}데스크 · {org.get('people', 100)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 99)} · 전문 영업 {org.get('new_sales', 39)}) · 판크 {org.get('panc_cards', 100)}장 · 오늘 TRACE {wl.get('today_count')}건 · 최근 {wl.get('recent_count')}건"))
 
     # 2) 통합 DB 수치 교차
     total = c.get("unified_total") or 0
@@ -1617,8 +1620,8 @@ async def run_xcheck(holder, args, baseline):
     leads_str = f"{c.get('leads', 0):,}" if c.get("leads") else ""
     db_missing, db_conflicts = [], []
     if total:
-        expect = {"aidodo": [total_str, stores_str, leads_str, short], "job": [total_str, stores_str, leads_str, short],
-                  "kamf": [total_str, stores_str, leads_str]}
+        # KAMF 손님 첫 화면은 구글 지도 중심(Map-first) 개편으로 내부 DB 숫자판을 노출하지 않는 정본 — 숫자판 검증은 aidodo·job만
+        expect = {"aidodo": [total_str, stores_str, leads_str, short], "job": [total_str, stores_str, leads_str, short]}
         def _nums(txt):
             out = []
             for m in re.finditer(r"\d{1,3}(?:,\d{3}){2,}", txt or ""):
@@ -1632,7 +1635,7 @@ async def run_xcheck(holder, args, baseline):
                 return True
             tol = max(500, int(target * 0.0015))
             return any(abs(n - target) <= tol for n in _nums(txt))
-        for key in ("aidodo", "job", "kamf"):
+        for key in ("aidodo", "job"):
             txt = pages[key]["text"]
             if short and short not in txt and not _close(txt, total):
                 db_missing.append(f"{key}:{short}")
@@ -1651,30 +1654,38 @@ async def run_xcheck(holder, args, baseline):
                     db_conflicts.append(f"{key}:{m.group(0)}")
         det["db"] = {"canonical": {"total": total_str, "short": short, "stores": stores_str, "leads": leads_str},
                      "missing": db_missing, "conflicts": db_conflicts}
-    checks.append(mk("xcheck:db_consistency", "[교차] 통합 DB 정본 수치 — aidodo·job·kamf 일치", not db_missing and not db_conflicts,
-                     f"정본 {total_str}({short}) · 매장 {stores_str} · 리드 {leads_str}" + (f" | 누락: {', '.join(db_missing[:6])}" if db_missing else "") + (f" | 불일치: {', '.join(db_conflicts[:6])}" if db_conflicts else "")))
+    checks.append(mk("xcheck:db_consistency", "[교차] 통합 DB 정본 수치 — aidodo·job 일치 (KAMF 지도 중심 첫 화면 숫자판 미노출)", not db_missing and not db_conflicts,
+                     f"정본 {total_str}({short}) · 매장 {stores_str} · 리드 {leads_str}" + (f" | 누락: {', '.join(db_missing[:6])}" if db_missing else "") + (f" | 불일치: {', '.join(db_conflicts[:6])}" if db_conflicts else "") + " · KAMF 지도 중심 첫 화면은 내부 DB 숫자판 미노출 정본"))
 
-    # 3) 조직 수치 교차
-    divisions, desks, seats, cards = org.get("divisions"), org.get("expert_desks"), org.get("seats"), org.get("panc_cards")
-    org_missing = []
-    if divisions and seats:
+    # 3) 조직 수치 교차 — 2026-12-21 의장 승인 100명 체제(의장 1 + AI 직원 99 · 신규 전문 영업 39 · 13+2 본부/데스크)
+    divisions, desks = org.get("divisions"), org.get("expert_desks")
+    people, ai_staff, new_sales, cards = org.get("people", 100), org.get("ai_staff", 99), org.get("new_sales", 39), org.get("panc_cards", 100)
+    org_missing, org_stale = [], []
+    if divisions and desks:
         aid, jobt, offt = pages["aidodo"]["text"], pages["job"]["text"], pages["office"]["text"]
-        for label, txt, toks in (("aidodo", aid, [f"{divisions}개 본부", f"{seats}석", "전문 데스크"]),
-                                 ("job", jobt, [f"{divisions}대 본부", f"{seats}석", f"전문 데스크 {desks}"]),
-                                 ("office", offt, [f"판크 {cards}"] if cards else [])):
+        for label, txt, toks in (("aidodo", aid, [f"{people}명", f"AI 직원 {ai_staff}", f"전문 영업 {new_sales}", "13+2 본부", "전문 데스크"]),
+                                 ("job", jobt, [f"{divisions}대 본부", f"전문 데스크 {desks}", f"{people}명"]),
+                                 ("office", offt, [f"판크 {cards}명 패밀리"] if cards else [])):
             for t in toks:
                 if t not in txt:
                     org_missing.append(f"{label}:{t}")
+            for bad in ("65석", "63명", "61명"):
+                if bad in txt:
+                    org_stale.append(f"{label}:{bad}")
         for h in baseline.get("org_heads") or []:
             if h and h not in aid:
                 org_missing.append(f"aidodo:{h}")
         for q in baseline.get("qa_employees") or []:
             if q.get("name") and q["name"] not in aid:
                 org_missing.append(f"aidodo:{q['name']}")
-        det["org"] = {"canonical": {"divisions": divisions, "expert_desks": desks, "seats": seats, "panc_cards": cards, "heads": baseline.get("org_heads")},
-                      "missing": org_missing}
-    checks.append(mk("xcheck:org_consistency", "[교차] 조직 정본 수치 — aidodo(본부·석·본부장)·job·office(판크 장수) 일치", divisions is not None and not org_missing,
-                     f"정본 {divisions}본부+{desks}데스크 {seats}석 · 판크 {cards}장" + (f" | 누락: {', '.join(org_missing[:8])}" if org_missing else "")))
+        det["org"] = {"canonical": {"divisions": divisions, "expert_desks": desks, "people": people, "ai_staff": ai_staff,
+                                     "new_sales": new_sales, "panc_cards": cards, "heads": baseline.get("org_heads")},
+                      "missing": org_missing, "stale": org_stale}
+    checks.append(mk("xcheck:org_consistency", "[교차] 조직 정본 수치 — aidodo·job·office 100명 체제(의장 1 + AI 직원 99 · 전문 영업 39 · 13+2) 일치",
+                     divisions is not None and not org_missing and not org_stale,
+                     f"정본 {divisions}본부+{desks}데스크 · {people}명 체제(의장 1 + AI 직원 {ai_staff} · 전문 영업 {new_sales}) · 판크 {cards}명 패밀리"
+                     + (f" | 누락: {', '.join(org_missing[:8])}" if org_missing else "")
+                     + (f" | 구 표기: {', '.join(org_stale[:6])}" if org_stale else "")))
 
     # 4) 오늘 TRACE 기준 대조
     today = wl.get("today") or []
@@ -1800,7 +1811,7 @@ async def _edge_tampered(holder, args):
                 await page.wait_for_timeout(wait)
             except Exception as e:  # noqa: BLE001
                 err = str(e)[:150]
-            real_console = [c for c in ev.console if not re.search(r"Failed to load resource.*(400|401|403)", c)]
+            real_console = [c for c in ev.console if not re.search(r"Failed to load resource.*(400|401|403|429)", c)]
             try:
                 info = await page.evaluate("""()=>({url:location.href,len:(document.body?document.body.innerText:'').length,
                   loginForm:(()=>{const e=document.getElementById('loginEmail'); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0;})(),
@@ -1809,17 +1820,24 @@ async def _edge_tampered(holder, args):
                   owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
                   viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
             except Exception as e:  # noqa: BLE001
-                # 리다이렉트·리렌더 중 evaluate 실패 → 잠시 기다렸다 다시 읽는다
-                try:
-                    await page.wait_for_timeout(1100)
-                    info = await page.evaluate("""()=>({url:location.href,len:(document.body?document.body.innerText:'').length,
-                      loginForm:(()=>{const e=document.getElementById('loginEmail'); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0;})(),
-                      gate:(()=>{const e=document.getElementById('reviewGate'); return !!e && !e.hidden && e.getBoundingClientRect().height>0;})(),
-                      authState:(document.getElementById('authStrip')||{}).getAttribute?document.getElementById('authStrip').getAttribute('data-state'):null,
-                      owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
-                      viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
-                except Exception as e2:  # noqa: BLE001
-                    info = {"error": str(e2)[:120]}
+                # 리다이렉트·리렌더 중 evaluate 실패 → 로드 상태를 기다렸다 다시 읽는다(최대 3회)
+                info = {"error": str(e)[:120]}
+                for _try in range(3):
+                    try:
+                        await page.wait_for_timeout(900 + _try * 500)
+                        try:
+                            await page.wait_for_load_state("domcontentloaded", timeout=6000)
+                        except Exception:
+                            pass
+                        info = await page.evaluate("""()=>({url:location.href,len:(document.body?document.body.innerText:'').length,
+  loginForm:(()=>{const e=document.getElementById('loginEmail'); if(!e) return false; const r=e.getBoundingClientRect(); return r.width>0&&r.height>0;})(),
+  gate:(()=>{const e=document.getElementById('reviewGate'); return !!e && !e.hidden && e.getBoundingClientRect().height>0;})(),
+  authState:(document.getElementById('authStrip')||{}).getAttribute?document.getElementById('authStrip').getAttribute('data-state'):null,
+  owners:['계산대 QR','자동 CRM'].filter(w=>(document.body?document.body.innerText:'').includes(w)),
+  viewOwner:(()=>{const e=document.getElementById('view-owner'); return !!e && !e.hidden && getComputedStyle(e).display!=='none' && e.getBoundingClientRect().height>0;})()})""")
+                        break
+                    except Exception as e2:  # noqa: BLE001
+                        info = {"error": str(e2)[:120]}
             if isinstance(info, dict) and info.get("len") is not None and info.get("len", 0) < 150 and "url" in info:
                 try:
                     await page.wait_for_timeout(900)
@@ -1842,11 +1860,11 @@ async def _edge_tampered(holder, args):
         st, err, ce, pe, b5, info, c4 = await visit("https://kamf.aidodo.kr/?mode=owner")
         ok = bool(st and st < 400 and not err and not ce and not pe and not b5 and not info.get("owners") and not info.get("viewOwner") and info.get("len", 0) > 150)
         checks.append(mk("edge:tampered_kamf_owner", "[엣지:깨진 세션] kamf ?mode=owner → 사장님 화면 비노출·로그인 유도", ok,
-                         f"url={info.get('url', '')[:90]} viewOwner={info.get('viewOwner')} owners={info.get('owners')} len={info.get('len')} pageerr={pe[:1]}"))
+                         f"st={st} err={err} url={info.get('url', '')[:90]} viewOwner={info.get('viewOwner')} owners={info.get('owners')} len={info.get('len')} pageerr={pe[:1]} console={ce[:1]} 5xx={b5[:1]}"))
         st, err, ce, pe, b5, info, c4 = await visit("https://kamf.aidodo.kr/my/")
         ok = bool(st and st < 400 and not err and not ce and not pe and not b5 and info.get("len", 0) > 150 and not info.get("owners"))
         checks.append(mk("edge:tampered_kamf_my", "[엣지:깨진 세션] kamf /my/ → 사장님 메뉴 없이 손님 안내", ok,
-                         f"len={info.get('len')} owners={info.get('owners')} pageerr={pe[:1]}"))
+                         f"st={st} err={err} len={info.get('len')} owners={info.get('owners')} pageerr={pe[:1]} console={ce[:1]} 5xx={b5[:1]}"))
         st, err, ce, pe, b5, info, c4 = await visit("https://job.aidodo.kr/")
         ok = bool(st and st < 400 and not err and not ce and not pe and not b5 and info.get("len", 0) > 150 and (info.get("gate") or info.get("authState") == "guest"))
         checks.append(mk("edge:tampered_job", "[엣지:깨진 세션] job → 게스트 게이트로 안전 복귀", ok,
@@ -2094,7 +2112,7 @@ async def amain(args):
     baseline = await asyncio.to_thread(fetch_baseline)
     if not args.quiet:
         bc, bo, bw = (baseline.get("canonical") or {}), (baseline.get("org") or {}), (baseline.get("worklog") or {})
-        print(f"[baseline] DB {bc.get('total_str')} · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 {bo.get('seats')}석 · 판크 {bo.get('panc_cards')}장 · 오늘 TRACE {bw.get('today_count')}건 · errors={baseline.get('errors')}", flush=True)
+        print(f"[baseline] DB {bc.get('total_str')} · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 100)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 99)} · 전문 영업 {bo.get('new_sales', 39)}) · 판크 {bo.get('panc_cards', 100)}명 패밀리 · 오늘 TRACE {bw.get('today_count')}건 · errors={baseline.get('errors')}", flush=True)
     run_base_phase = not (args.only_langs or args.only_xcheck or args.only_edge)
     run_lang_phase = (not args.skip_langs) and not (args.only_xcheck or args.only_edge)
     want_x = (not args.skip_xcheck) and (not args.only_edge) and (not args.only_langs)

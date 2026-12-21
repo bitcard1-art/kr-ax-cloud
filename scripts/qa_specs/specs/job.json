@@ -10,7 +10,7 @@
   "memory/topics/aidodo-platforms/TOPIC.md"
  ],
  "role_matrix": {
-  "guest": "1단계 공개(사례27·채용관54·정착가이드·AI모의면접) + 리뷰 게이트·POST 401",
+  "guest": "1단계 공개(사례44·채용관54·정착가이드·AI모의면접) + 리뷰 게이트·POST 401",
   "worker": "리뷰 작성 폼 열림",
   "owner": "리뷰 작성 폼 열림 · 2단계 잠금 유지"
  },
@@ -318,12 +318,12 @@
    "feature": "국가별 사례",
    "layer": "spec",
    "kind": "text",
-   "label": "Job — 국가별 사례 27건",
+   "label": "Job — 국가별 사례 44건",
    "states": [
     "guest"
    ],
    "tokens": [
-    "27건",
+    "44건",
     "국가별 사례"
    ]
   },
@@ -495,7 +495,7 @@
    "id": "api_job_cases",
    "feature": "API",
    "layer": "integration",
-   "label": "Job — GET /v1/job/cases 국가별 사례 27건",
+   "label": "Job — GET /v1/job/cases 국가별 사례 44건",
    "method": "GET",
    "path": "/v1/job/cases?limit=1",
    "auth": "guest",
@@ -504,7 +504,7 @@
    ],
    "json_equals": {
     "ok": true,
-    "total": 27
+    "total": 44
    }
   },
   {

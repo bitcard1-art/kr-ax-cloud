@@ -1,12 +1,12 @@
 {
  "version": "2.0.0",
- "generated_at": "2026-12-21 05:23:12 +0700",
+ "generated_at": "2026-12-21 19:31:38 +0700",
  "run_version": "2.0.0",
- "run_started_local": "2026-12-21 05:20 +0700",
+ "run_started_local": "2026-12-21 19:28 +0700",
  "summary": {
   "total": 9,
-  "A_auto_fixable": 6,
-  "B_approval_required": 3,
+  "A_auto_fixable": 9,
+  "B_approval_required": 0,
   "fail": 0,
   "warn": 9
  },
@@ -16,9 +16,101 @@
  },
  "items": [
   {
+   "key": "aidodo:guest:1440:lang:en",
+   "status": "open",
+   "first_seen": "2026-12-21 19:31:38 +0700",
+   "site": "aidodo",
+   "state": "guest",
+   "viewport": "1440",
+   "check": "lang:en",
+   "label": "en 언어 전환·한글 잔존",
+   "detail": "한글 잔존 4자(경미): 에이아이×1",
+   "severity": "WARN",
+   "grade": "A",
+   "category": "i18n-번역누락",
+   "auto_fix_allowed": true,
+   "repo": "work/aidodo-deploy",
+   "files_guess": [
+    "work/aidodo-deploy/index.html"
+   ],
+   "selector": "",
+   "evidence_shots": [],
+   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
+   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites aidodo --states guest --viewports 1440"
+  },
+  {
+   "key": "aidodo:guest:1440:lang:ja",
+   "status": "open",
+   "first_seen": "2026-12-21 19:31:38 +0700",
+   "site": "aidodo",
+   "state": "guest",
+   "viewport": "1440",
+   "check": "lang:ja",
+   "label": "ja 언어 전환·한글 잔존",
+   "detail": "한글 잔존 4자(경미): 에이아이×1",
+   "severity": "WARN",
+   "grade": "A",
+   "category": "i18n-번역누락",
+   "auto_fix_allowed": true,
+   "repo": "work/aidodo-deploy",
+   "files_guess": [
+    "work/aidodo-deploy/index.html"
+   ],
+   "selector": "",
+   "evidence_shots": [],
+   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
+   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites aidodo --states guest --viewports 1440"
+  },
+  {
+   "key": "aidodo:guest:1440:lang:vi",
+   "status": "open",
+   "first_seen": "2026-12-21 19:31:38 +0700",
+   "site": "aidodo",
+   "state": "guest",
+   "viewport": "1440",
+   "check": "lang:vi",
+   "label": "vi 언어 전환·한글 잔존",
+   "detail": "한글 잔존 4자(경미): 에이아이×1",
+   "severity": "WARN",
+   "grade": "A",
+   "category": "i18n-번역누락",
+   "auto_fix_allowed": true,
+   "repo": "work/aidodo-deploy",
+   "files_guess": [
+    "work/aidodo-deploy/index.html"
+   ],
+   "selector": "",
+   "evidence_shots": [],
+   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
+   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites aidodo --states guest --viewports 1440"
+  },
+  {
+   "key": "aidodo:guest:1440:lang:zh",
+   "status": "open",
+   "first_seen": "2026-12-21 19:31:38 +0700",
+   "site": "aidodo",
+   "state": "guest",
+   "viewport": "1440",
+   "check": "lang:zh",
+   "label": "zh 언어 전환·한글 잔존",
+   "detail": "한글 잔존 4자(경미): 에이아이×1",
+   "severity": "WARN",
+   "grade": "A",
+   "category": "i18n-번역누락",
+   "auto_fix_allowed": true,
+   "repo": "work/aidodo-deploy",
+   "files_guess": [
+    "work/aidodo-deploy/index.html"
+   ],
+   "selector": "",
+   "evidence_shots": [],
+   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
+   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites aidodo --states guest --viewports 1440"
+  },
+  {
    "key": "axc:guest:1440:lang:en",
    "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
+   "first_seen": "2026-12-21 19:31:38 +0700",
    "site": "axc",
    "state": "guest",
    "viewport": "1440",
@@ -39,33 +131,9 @@
    "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites axc --states guest --viewports 1440"
   },
   {
-   "key": "kamf:guest:1440:lang:zh",
-   "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
-   "site": "kamf",
-   "state": "guest",
-   "viewport": "1440",
-   "check": "lang:zh",
-   "label": "zh 언어 전환·한글 잔존",
-   "detail": "한글 잔존 6자(경미): 오피스×1, 퍼블릭×1",
-   "severity": "WARN",
-   "grade": "A",
-   "category": "i18n-번역누락",
-   "auto_fix_allowed": true,
-   "repo": "work/kamf-aidodo",
-   "files_guess": [
-    "work/kamf-aidodo/index.html",
-    "work/kamf-aidodo/my/index.html"
-   ],
-   "selector": "",
-   "evidence_shots": [],
-   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
-   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites kamf --states guest --viewports 1440"
-  },
-  {
    "key": "showcase:guest:1440:lang:en",
    "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
+   "first_seen": "2026-12-21 19:31:38 +0700",
    "site": "showcase",
    "state": "guest",
    "viewport": "1440",
@@ -88,7 +156,7 @@
   {
    "key": "showcase:guest:1440:lang:ja",
    "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
+   "first_seen": "2026-12-21 19:31:38 +0700",
    "site": "showcase",
    "state": "guest",
    "viewport": "1440",
@@ -111,7 +179,7 @@
   {
    "key": "showcase:guest:1440:lang:vi",
    "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
+   "first_seen": "2026-12-21 19:31:38 +0700",
    "site": "showcase",
    "state": "guest",
    "viewport": "1440",
@@ -134,7 +202,7 @@
   {
    "key": "showcase:guest:1440:lang:zh",
    "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
+   "first_seen": "2026-12-21 19:31:38 +0700",
    "site": "showcase",
    "state": "guest",
    "viewport": "1440",
@@ -153,75 +221,6 @@
    "evidence_shots": [],
    "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
    "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites showcase --states guest --viewports 1440"
-  },
-  {
-   "key": "cs:owner:1440:cs:spec#widget_gap",
-   "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
-   "site": "cs",
-   "state": "owner",
-   "viewport": "1440",
-   "check": "cs:spec#widget_gap",
-   "label": "CS 도리 고객센터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
-   "detail": "누락/비노출: #aidodoAccount(dom=0)",
-   "severity": "WARN",
-   "grade": "B",
-   "category": "기능·연동·권한",
-   "auto_fix_allowed": false,
-   "repo": "work/cs-aidodo",
-   "files_guess": [
-    "work/cs-aidodo/index.html"
-   ],
-   "selector": "#aidodoAccount",
-   "evidence_shots": [],
-   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
-   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites cs --states owner --viewports 1440"
-  },
-  {
-   "key": "trade:guest:1440:trade:spec#cs_widget",
-   "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
-   "site": "trade",
-   "state": "guest",
-   "viewport": "1440",
-   "check": "trade:spec#cs_widget",
-   "label": "Trade 글로벌 AI 무역장터 CS 상담 AI 위젯(cs.aidodo.kr/widget.js) 탑재",
-   "detail": "cs 위젯 host=False script=False",
-   "severity": "WARN",
-   "grade": "B",
-   "category": "기능·연동·권한",
-   "auto_fix_allowed": false,
-   "repo": "work/trade-aidodo",
-   "files_guess": [
-    "work/trade-aidodo/index.html"
-   ],
-   "selector": "",
-   "evidence_shots": [],
-   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
-   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites trade --states guest --viewports 1440"
-  },
-  {
-   "key": "trade:owner:1440:trade:spec#widget_gap",
-   "status": "open",
-   "first_seen": "2026-12-21 05:23:12 +0700",
-   "site": "trade",
-   "state": "owner",
-   "viewport": "1440",
-   "check": "trade:spec#widget_gap",
-   "label": "Trade 글로벌 AI 무역장터 통합회원 위젯(#aidodoAccount) 미탑재 — 정적 링크·API 세션만(주의)",
-   "detail": "누락/비노출: #aidodoAccount(dom=0)",
-   "severity": "WARN",
-   "grade": "B",
-   "category": "기능·연동·권한",
-   "auto_fix_allowed": false,
-   "repo": "work/trade-aidodo",
-   "files_guess": [
-    "work/trade-aidodo/index.html"
-   ],
-   "selector": "#aidodoAccount",
-   "evidence_shots": [],
-   "fix_hint": "정적 UI/CSS/i18n 수정 후 qa-auth-watcher 재실행으로 PASS 확인",
-   "verify_cmd": "python3 work/kr-ax-cloud/scripts/qa-auth-watcher.py --sites trade --states owner --viewports 1440"
   }
  ]
 }

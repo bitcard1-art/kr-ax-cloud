@@ -10,7 +10,7 @@
   "memory/topics/aidodo-platforms/docs/kamf-store-directory.md"
  ],
  "role_matrix": {
-  "guest": "3분류 검색·지도만, ?mode=owner → 통합로그인 유도, 사장님 화면 비노출",
+  "guest": "구글 지도 중심(Map-first) 검색·지도만(내부 DB 숫자판·4단 드롭다운·모집 배너 없음), ?mode=owner → 통합로그인 유도, 사장님 화면 비노출",
   "worker": "일반회원 — 사장님 화면·CRM·QR 비노출",
   "owner": "?mode=owner 사장님 모드(계산대 QR·자동 CRM 토글)·/my/ 사장님 MY"
  },
@@ -245,40 +245,41 @@
   },
   {
    "id": "search_3tabs",
-   "feature": "3분류 통합검색",
-   "layer": "spec",
+   "feature": "지도 중심 검색",
+   "layer": "functional",
    "kind": "selector",
-   "label": "KAMF — 소상공인·중소기업·공공기관 3분류 탭",
+   "label": "KAMF — 구글 지도 중심(Map-first) 첫 화면(검색창·지도·지역/업종 접기)",
    "states": [
     "guest"
    ],
    "selectors": [
-    "#secTab-local",
-    "#secTab-enterprise",
-    "#secTab-public"
+    "#dirSearch",
+    "#dfMap",
+    "#dfMapWrap",
+    "#dfRegionFold"
    ]
   },
   {
    "id": "search_3tabs_text",
-   "feature": "3분류 통합검색",
+   "feature": "지도 중심 검색",
    "layer": "spec",
    "kind": "text",
-   "label": "KAMF — 3분류 탭 라벨",
+   "label": "KAMF — 지도 중심 첫 화면 문구(동네 매장 찾기·누구랑 어떤 분위기·지역/업종 접기)",
    "states": [
     "guest"
    ],
    "tokens": [
-    "동네 매장",
-    "기업",
-    "지자체·공공"
+    "동네 매장 찾기",
+    "누구랑, 어떤 분위기?",
+    "지역·업종 직접 고르기"
    ]
   },
   {
    "id": "search_bar",
-   "feature": "3분류 통합검색",
+   "feature": "지도 중심 검색",
    "layer": "functional",
    "kind": "selector",
-   "label": "KAMF — 검색 입력·지역/업종 필터",
+   "label": "KAMF — 검색 입력·지역/업종 필터 DOM 존재(필터는 '지역·업종 직접 고르기' 접힘 상세 안)",
    "states": [
     "guest"
    ],
@@ -286,7 +287,9 @@
     "#dirSearch",
     "#ikSido",
     "#ikCat"
-   ]
+   ],
+   "exist_only": true,
+   "visible": false
   },
   {
    "id": "map_panel",
@@ -322,18 +325,58 @@
   },
   {
    "id": "db_counts",
-   "feature": "정본 DB 수치",
-   "layer": "integration",
-   "kind": "text",
-   "label": "KAMF — 국내 중소기업·공공기관 정본 수치",
+   "feature": "내부 DB 숫자판 제거",
+   "layer": "spec",
+   "kind": "selector_absent",
+   "label": "KAMF — 손님 첫 화면 내부 DB 숫자판·출처줄·모집 배너·기술 설명 제거",
    "states": [
     "guest"
    ],
-   "tokens": [
-    "국내 중소기업",
-    "{kr_companies}",
-    "공공기관",
-    "{public_institutions}"
+   "selectors": [
+    "#dfLiveStats",
+    "#ikSourceLine",
+    "#dfMore",
+    ".df-pilotnote",
+    ".sec-infra",
+    "#plHandoffBtn"
+   ],
+   "exist_only": true
+  },
+  {
+   "id": "map_first_ui",
+   "feature": "지도 중심 검색",
+   "layer": "functional",
+   "kind": "selector",
+   "label": "KAMF — 자동완성·1곳 상세 시트·하단 시트 접기 UI 존재",
+   "states": [
+    "guest"
+   ],
+   "selectors": [
+    "#dfSuggest",
+    "#dfDetail",
+    "#dfSheetPeek",
+    ".df-sheet-grab"
+   ],
+   "exist_only": true,
+   "visible": false
+  },
+  {
+   "id": "map_first_no_internal_text",
+   "feature": "내부 DB 숫자판 제거",
+   "layer": "spec",
+   "kind": "forbidden",
+   "label": "KAMF — 내부 DB 숫자·기술 용어·모집 문구 첫 화면 노출 0",
+   "states": [
+    "guest"
+   ],
+   "patterns": [
+    "Overture",
+    "S3\\s*실시간",
+    "통합\\s*DB",
+    "모집\\s*중",
+    "출처:\\s*AIDODO",
+    "지자체\\s*[·・]?\\s*공공",
+    "1\\.16\\s*억"
    ]
   },
   {
@@ -370,15 +413,18 @@
   },
   {
    "id": "flywheel_coupon",
-   "feature": "5단계 플라이휠",
+   "feature": "4단 드롭다운 접기",
    "layer": "spec",
-   "kind": "text",
-   "label": "KAMF — 쿠폰 지갑 문구",
+   "kind": "selector_absent",
+   "label": "KAMF — 첫 화면 4단 드롭다운(시도/시군구/업종/동)은 '지역·업종 직접 고르기' 안으로 접힘",
    "states": [
     "guest"
    ],
-   "tokens": [
-    "쿠폰"
+   "selectors": [
+    "#ikSido",
+    "#ikSigungu",
+    "#ikCat",
+    "#ikDong"
    ]
   },
   {
