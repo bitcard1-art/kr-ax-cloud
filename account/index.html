@@ -1721,7 +1721,7 @@
   const SITE_FALLBACK = {
     b2b: ["supplier", "buyer"], cloud: ["client"], bpo: ["client"], pay: ["client", "customer"],
     kamf: ["owner", "customer"], pro: ["expert", "customer"], showcase: ["customer"], geo: ["customer"], aidodo: ["customer"],
-    trade: ["supplier", "buyer"], admin: ["customer"],
+    trade: ["supplier", "buyer"], admin: ["customer"], job: ["customer"],
   };
   const SITE_INTENT = {
     b2b: { supplier: { ko: "한국 공급사로 입점", en: "List as a Korean supplier" }, buyer: { ko: "해외 바이어로 소싱", en: "Source as an overseas buyer" } },
@@ -1733,6 +1733,7 @@
     showcase: { customer: { ko: "내 쇼케이스를 시작", en: "Start my showcase" } },
     geo: { customer: { ko: "AI 검색 최적화 진단 받기", en: "Get an AI search optimisation audit" } },
     aidodo: { customer: { ko: "손님으로 시작", en: "Start as a guest" } },
+    job: { customer: { ko: "글로벌 고용·체류 정보 보기", en: "Explore global employment & stay info" } },
     trade: { supplier: { ko: "Trade 공급사(제조사)로 입점", en: "List as a Trade supplier" }, buyer: { ko: "Trade 바이어로 소싱", en: "Source as a Trade buyer" } },
     admin: { customer: { ko: "통합 계정으로 시작", en: "Start with an AIDODO account" } },
   };
@@ -1740,6 +1741,7 @@
     "b2b.aidodo.kr": "b2b", "kamf.aidodo.kr": "kamf", "pro.aidodo.kr": "pro", "bpo.aidodo.kr": "bpo",
     "pay.aidodo.kr": "pay", "showcase.aidodo.kr": "showcase", "geo.aidodo.kr": "geo", "trade.aidodo.kr": "trade",
     "axc.aidodo.kr": "cloud", "cloud.aidodo.kr": "cloud", "aidodo.kr": "aidodo", "www.aidodo.kr": "aidodo",
+    "job.aidodo.kr": "job",
   };
 
   const state = {
@@ -2920,6 +2922,9 @@
     axc: { ico: "AX", href: "https://axc.aidodo.kr/",
       title: { ko: "AIDODO AXC · AX 경영진단", en: "AIDODO AXC · AX diagnosis" },
       sub: { ko: "axc.aidodo.kr — 자가진단·$149 진단서·특강", en: "axc.aidodo.kr — self-check · $149 report · lecture" } },
+    job: { ico: "J", href: "https://job.aidodo.kr/",
+      title: { ko: "AIDODO Job · 글로벌 고용·체류 MY", en: "AIDODO Job · global employment MY" },
+      sub: { ko: "job.aidodo.kr — 국가별 사례·공식 채널·채용관·정착 가이드·AI 모의면접", en: "job.aidodo.kr — country cases · official channels · careers · settlement guide · AI mock interview" } },
     admin: { ico: "AD", href: "https://cloud.aidodo.kr/admin/",
       title: { ko: "통합 관리자 콘솔", en: "Admin console" },
       sub: { ko: "cloud.aidodo.kr/admin/ — 문의·회원·고객사·영업·PPR·TRACE", en: "cloud.aidodo.kr/admin/ — inquiries · members · clients · approvals · TRACE" } },
