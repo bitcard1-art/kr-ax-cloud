@@ -46,6 +46,9 @@ SWEEP_COLLECT_JS = r"""(opts) => {
     if (r.right <= 0 || r.left >= vw || r.bottom <= 0 || r.top >= vh) continue;
     const text = norm(e.innerText || e.getAttribute('aria-label') || e.getAttribute('title') || e.value || '').slice(0, 60);
     const tag = e.tagName.toLowerCase();
+    // [data-view] 는 탭·버튼에도 쓰이지만 <section class="view" data-view="…"> 같은 뷰 컨테이너에도 쓰인다(PRO 등).
+    // 상호작용 요소가 아닌 컨테이너를 버튼으로 오인해 클릭·무반응 판정하지 않도록 제외한다.
+    if (!e.matches('button, a, summary, input, select, textarea, label, [role], [aria-expanded], [onclick], .tab, [data-tab], [tabindex]')) continue;
     if (!text && !e.id && !(e.getAttribute('aria-label'))) {
       if (tag !== 'button') continue;
     }
