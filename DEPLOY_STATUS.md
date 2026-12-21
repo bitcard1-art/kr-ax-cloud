@@ -1,3 +1,13 @@
+## 2026-12-21 (3) — 🔑 카카오 로그인 KOE205 해결 — Supabase Custom OAuth Provider(`custom:kakao`) 우회
+
+- **요청**: AIDODO 통합회원 카카오 로그인 `KOE205`(account_email 동의항목 없음 — 비즈 앱 전환 전)를 사업자등록증 없이 지금 당장 로그인 가능하도록.
+- **실측 원인**: Supabase 내장 Kakao 제공자는 authorize URL 에 `account_email` 을 하드코딩(`supabase/auth#2574`). Supabase "Allow users without an email" ON 저장 후에도 `kauth.kakao.com/oauth/authorize?...&scope=account_email+profile_image+profile_nickname` 그대로. `scopes` 옵션은 기본 scope 에 **추가**만 됨(제거 불가).
+- **우회**: Supabase **Custom OAuth Provider**(OAuth2 · 수동 설정) `custom:kakao` 생성 — authorization `https://kauth.kakao.com/oauth/authorize`, token `https://kauth.kakao.com/oauth/token`, userinfo `https://api.aidodo.kr/v1/account/oauth/kakao/userinfo`, scopes `profile_nickname,profile_image`, Allow users without email ON, PKCE(S256) 기본.
+- **API(`b2b-aidodo-api` `d99c156` → 서울 Lightsail 배포)**: `GET /v1/account/oauth/kakao/userinfo` 추가 — Bearer 카카오 access token → `kapi.kakao.com/v2/user/me` → GoTrue 표준 클레임(`sub`=카카오 ID, `name`/`nickname`, `picture`, `email`=`kakao-<id>@kakao-oauth.aidodo.kr` 자리표시자, `email_verified:true`). `GET /v1/account/config` 에 `oauth.kakaoProvider="custom:kakao"` 공개(account api 1.3.0). test 5건 PASS.
+- **프론트(`account/index.html` `5c40466`)**: `/v1/account/config.oauth.kakaoProvider` 가 있으면 카카오 버튼(signInWithOAuth·authorize 대체 경로)과 연결된 로그인 수단 linkIdentity 를 그 프로바이더로 연다 · identities 의 `custom:kakao` 신원은 '카카오'로 표시 · Google·이메일·redirectTo 유지.
+- **라이브 검증**: `cloud.aidodo.kr/account/` 에서 「카카오로 계속하기」 → `kauth.kakao.com/oauth/authorize?...&scope=profile_nickname+profile_image&code_challenge=…S256` (account_email 없음) → `accounts.kakao.com/login` 정상 도달. `api.aidodo.kr/v1/account/oauth/kakao/userinfo` 무토큰·가짜 토큰 401 확인.
+- **미검증**: 실제 카카오 동의→콜백→세션 생성 끝단은 원격 브라우저 로그인 시 카카오 CAPTCHA 로 막혀 영도 님 폰에서의 1회 실로그인 확인이 필요.
+
 ## 2026-12-20 (2) — ♻️ RSI 자기개선 뷰(`#rsi`) · `#trace` 도도 광장→RSI 연결 현황
 
 - **요청**: 사용자 "도도광장에 모인 의견이나 합리적인 판단으로 rsi가 되어야함" — 도도 광장 의견·합의·통합 TRACE 판단/피드백을 RSI(재귀적 자기 개선 1~9단계) 루프로 자동 연결.
