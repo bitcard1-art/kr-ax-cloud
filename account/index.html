@@ -7788,7 +7788,9 @@
       state.providersLoaded = true;
     } catch { state.providersLoaded = false; /* 설정을 못 읽으면 미연결로 둔다 — 누르면 안내가 뜬다 */ }
     state.providers.google = Boolean(ext && ext.google === true);
-    state.providers.kakao = Boolean(ext && ext.kakao === true);
+    // 카카오 — Supabase 내장 제공자는 account_email 동의항목을 강제해 비즈 앱 전환 전 KOE205(supabase/auth#2574)가 난다.
+    // 서버(/v1/account/config.oauth.kakaoProvider)가 Custom OAuth Provider(custom:kakao)를 알려 주면 그것을 연다.
+    state.providers.kakao = Boolean(kakaoAuthProvider() || (ext && ext.kakao === true));
     state.providers.naver = Boolean((ext && ext.naver === true) || (state.cfg.oauth && state.cfg.oauth.naver === true) || state.cfg.naverOAuth === true);
     renderProviders();
   }
@@ -7835,6 +7837,14 @@
     u.search = keep.toString();
     u.hash = "";
     return u.toString();
+  }
+
+  // 카카오 Custom OAuth Provider — /v1/account/config.oauth.kakaoProvider (예: "custom:kakao").
+  // 내장 'kakao' 프로바이더는 authorize URL 에 account_email 을 하드코딩해 scopes 옵션으로도 뺄 수 없고,
+  // 비즈 앱 전환 전에는 KOE205 로 막힌다. 서버가 알려 준 프로바이더는 profile_nickname·profile_image 만 요청한다.
+  function kakaoAuthProvider() {
+    const p = state.cfg && state.cfg.oauth && state.cfg.oauth.kakaoProvider;
+    return typeof p === "string" ? p.trim() : "";
   }
 
   // supabase-js 의 signInWithOAuth 와 같은 주소(브라우저를 직접 옮기는 경로). SDK 를 못 불러왔을 때 쓰는 대체 경로.
@@ -7893,6 +7903,8 @@
     if (label) label.textContent = t("socialOpening");
     try {
       if (provider === "naver") { location.assign(naverOAuthUrl()); return; }
+      // 카카오는 서버가 알려 준 Custom OAuth Provider(custom:kakao)로 연다 — account_email 을 요청하지 않는다.
+      const authProvider = (provider === "kakao" && kakaoAuthProvider()) || provider;
       const redirectTo = socialRedirectUrl();
       let moved = false;
       try {
@@ -7901,7 +7913,7 @@
           const client = lib.createClient(state.cfg.supabaseUrl, state.cfg.anonKey, {
             auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, flowType: "implicit" },
           });
-          const { data, error } = await client.auth.signInWithOAuth({ provider, options: { redirectTo } });
+          const { data, error } = await client.auth.signInWithOAuth({ provider: authProvider, options: { redirectTo } });
           if (error) throw error;
           if (data && data.url) { location.assign(data.url); moved = true; }
         }
@@ -7914,7 +7926,7 @@
         console.info("[account] supabase-js OAuth unavailable — authorize 주소로 이어 간다:", err && err.message);
       }
       if (moved) return;
-      location.assign(oauthAuthorizeUrl(provider, redirectTo));
+      location.assign(oauthAuthorizeUrl(authProvider, redirectTo));
     } catch (err) {
       if (isProviderOff(err)) {
         state.providers[provider] = false; renderProviders();
@@ -7979,8 +7991,10 @@
     const out = [];
     raw.forEach((it) => {
       if (!it) return;
-      const provider = String(it.provider || "").toLowerCase();
+      let provider = String(it.provider || "").toLowerCase();
       if (!provider) return;
+      // Custom OAuth Provider(custom:kakao) 신원은 화면에서 '카카오'로 보여 준다.
+      if (kakaoAuthProvider() && provider === kakaoAuthProvider().toLowerCase()) provider = "kakao";
       const data = it.identity_data && typeof it.identity_data === "object" ? it.identity_data : {};
       out.push({
         id: String(it.identity_id || it.id || ""),
@@ -8185,7 +8199,9 @@
     let moved = false;
     try {
       const redirectTo = linkRedirectUrl();
-      const url = `${state.cfg.supabaseUrl}/auth/v1/user/identities/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}&skip_http_redirect=true`;
+      // 카카오 연결도 서버가 알려 준 Custom OAuth Provider 로 연다(내장 kakao 는 KOE205).
+      const linkProvider = (provider === "kakao" && kakaoAuthProvider()) || provider;
+      const url = `${state.cfg.supabaseUrl}/auth/v1/user/identities/authorize?provider=${encodeURIComponent(linkProvider)}&redirect_to=${encodeURIComponent(redirectTo)}&skip_http_redirect=true`;
       const res = await fetch(url, { headers: sbHeaders({ Authorization: `Bearer ${token}`, Accept: "application/json" }), cache: "no-store" });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
