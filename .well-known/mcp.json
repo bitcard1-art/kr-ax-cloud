@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "AX Cloud — 기업용 AI 클라우드 SaaS (공용 서버 도도 · Dodo)",
-  "description": "AX Cloud (cloud.aidodo.kr) is KRSYS Inc.'s cloud AX SaaS for Korean and global SMEs — PANC engine, PPR approval line and TRACE audit log, with a dedicated tenant per customer. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services (target cloud: Starter, Pro, Enterprise, 4-week PoC), aidodo_get_requirements (target cloud), aidodo_submit_request (platform cloud) and aidodo_check_status. 44 tools in total. Submission is an inquiry — price and scope are confirmed by a human reply. Not a general-purpose AI chatbot.",
-  "description_ko": "cloud.aidodo.kr은 케이알시스의 중소기업용 클라우드 AX SaaS(AX Cloud)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request(target/platform: cloud)·aidodo_check_status로 도입 패키지 조회·문의 접수를 합니다. 전체 44개 도구. 범용 AI 챗봇이 아닙니다.",
-  "version": "1.9.1",
+  "description": "AX Cloud (cloud.aidodo.kr) is KRSYS Inc.'s cloud AX SaaS for Korean and global SMEs — PANC engine, PPR approval line and TRACE audit log, with a dedicated tenant per customer. It uses the single AIDODO MCP server at https://api.aidodo.kr/mcp: aidodo_list_services (target cloud: Starter, Pro, Enterprise, 4-week PoC), aidodo_get_requirements (target cloud), aidodo_submit_request (platform cloud) and aidodo_check_status. 46 tools in total. Submission is an inquiry — price and scope are confirmed by a human reply. Not a general-purpose AI chatbot.",
+  "description_ko": "cloud.aidodo.kr은 케이알시스의 중소기업용 클라우드 AX SaaS(AX Cloud)입니다. 공용 MCP 서버 https://api.aidodo.kr/mcp(도도)의 aidodo_list_services·aidodo_get_requirements·aidodo_submit_request(target/platform: cloud)·aidodo_check_status로 도입 패키지 조회·문의 접수를 합니다. 전체 46개 도구. 범용 AI 챗봇이 아닙니다.",
+  "version": "1.9.3",
   "protocolVersion": "2026-07-28",
   "supportedProtocolVersions": [
     "2026-07-28",
@@ -66,8 +66,8 @@
     "role_en": "AX Cloud — enterprise AI workforce SaaS with an approval line (PPR); package lookup and introduction-inquiry intake."
   },
   "tools": {
-    "count": 44,
-    "countVerifiedAt": "2026-12-21",
+    "count": 46,
+    "countVerifiedAt": "2026-12-22",
     "site_relevant": [
       "aidodo_list_services",
       "aidodo_get_requirements",
@@ -120,10 +120,12 @@
       "axc_get_packages",
       "cloud_get_plans",
       "bpo_list_services",
-      "cs_list_agents"
+      "cs_list_agents",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
-    "readOnly": 29,
-    "write": 15,
+    "readOnly": 30,
+    "write": 16,
     "categories": {
       "platform_catalog": 2,
       "intake_status": 2,
@@ -141,7 +143,8 @@
       "pay": 3,
       "axc": 1,
       "cloud": 1,
-      "cs": 1
+      "cs": 1,
+      "dodo_office": 2
     }
   },
   "authentication": {
@@ -200,7 +203,9 @@
       "kamf_store_upsert",
       "sales_pipeline_summary",
       "sales_draft_opportunity",
-      "company_sales_talk"
+      "company_sales_talk",
+      "dodo_worklog_write",
+      "dodo_worklog_read"
     ],
     "admin_token_tools": [
       "admin_overview"
@@ -251,13 +256,13 @@
   "registry": {
     "id": "kr.aidodo/aidodo-mcp",
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
-    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
+    "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.3 with 46 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 12 delegation-token incl. dodo_worklog_write and dodo_worklog_read, 1 admin).",
     "status": "active",
     "latestPublishedVersion": "1.9.1",
     "latestPublishedAt": "2026-12-21",
-    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
+    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 46 tools - GEO, trade, KAMF, PANC, Job, Pay."
   },
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://cloud.aidodo.kr/.well-known/ard.json"
 }
