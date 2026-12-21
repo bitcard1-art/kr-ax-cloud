@@ -1,0 +1,364 @@
+{
+  "checks": [
+    {
+      "name": "기준: 운영 반려 안건 4건 · 테스트 안건 0건",
+      "ok": true,
+      "detail": "{\"rejected\": [\"ir-deck-b2-book-title\", \"ir-deck-b3-founder-career-start\", \"job-review-permission\", \"outreach-39-drafts-send\"], \"summary\": {\"ok\": true, \"apiVersion\": \"1.1.0\", \"time\": \"2026-12-21T06:23:45.352Z\", \"count\": 0, \"pending\": 0, \"approved\": 9, \"rejected\": 4, \"total\": 13, \"by_status\": {\"pendin"
+    },
+    {
+      "name": "테스트 안건 생성(1440)",
+      "ok": true,
+      "detail": "201 {'ok': True, 'apiVersion': '1.1.0', 'time': '2026-12-21T06:23:46.232Z', 'created': True, 'duplicate': False, 'item': {'decision_key': 'test-approval-revise-1440-1797834225', 'kind': 'dev', 'kind_label"
+    },
+    {
+      "name": "테스트 안건 생성(390)",
+      "ok": true,
+      "detail": "201 {'ok': True, 'apiVersion': '1.1.0', 'time': '2026-12-21T06:23:46.708Z', 'created': True, 'duplicate': False, 'item': {'decision_key': 'test-approval-revise-390-1797834225', 'kind': 'dev', 'kind_label'"
+    },
+    {
+      "name": "[1440] 운영 반려 카드마다 「✏️ 수정 지시해 다시 올리기」 버튼(4개) · 테스트 숨김 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cards\": 13, \"rejectedCards\": 4, \"reviseButtons\": 4, \"testVisible\": false, \"overflow\": 0}"
+    },
+    {
+      "name": "[1440] 반려 → 반려 카드 밑에 「✏️ 수정 지시해 다시 올리기」 버튼 표시",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item rejected\", \"hasBtn\": true, \"btnText\": \"✏️ 수정 지시해 다시 올리기\", \"reviseForms\": 1}"
+    },
+    {
+      "name": "[1440] 「수정 지시해 다시 올리기」 클릭 → 입력창(수정 지시·새 제목·새 요약) 열림 · 넘침 0",
+      "ok": true,
+      "detail": "{\"hidden\": false, \"hasInstruction\": true, \"hasTitle\": true, \"hasSummary\": true, \"overflow\": 0}"
+    },
+    {
+      "name": "[1440] 다시 올리기 → 승인 대기 카드 · 재상정 2차 · 의장 수정 지시 · 새 제목 · 재승인/재반려 버튼 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item pending\", \"title\": \"쉬운 제목으로 다시 올린 테스트 안건\", \"badges\": [\"승인 대기\", \"🛠️ 개발·기능\", \"👥 D12 Job\", \"검증 스크립트\", \"테스트\", \"🔁 재상정 2차\"], \"revision\": \"제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\", \"revisionHtml\": \"✏️ 의장 수정 지시 · 재상정 2차\\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-561\\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\\n바뀐 내용: 제목, 요약\\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희)"
+    },
+    {
+      "name": "[1440] 재승인 → 승인 완료 카드(TRACE·D1·D12) · 이력 3건(반려·수정 지시·승인) 보존 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item approved\", \"text\": \"✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트🔁 재상정 2차쉬운 제목으로 다시 올린 테스트 안건무엇을 정하나요수정 지시를 반영해 한 문장으로 줄인 테스트 요약입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것수정 지시로 다시 올린 뒤 재승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.✏️ 의장 수정 지시 · 재상정 2차12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-561제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려바뀐 내용: 제목, 요약수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-562 · D12 글로벌 고용·체류 (J"
+    },
+    {
+      "name": "[1440] 콘솔·페이지 에러 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[390] 운영 반려 카드마다 「✏️ 수정 지시해 다시 올리기」 버튼(4개) · 테스트 숨김 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cards\": 13, \"rejectedCards\": 4, \"reviseButtons\": 4, \"testVisible\": false, \"overflow\": 0}"
+    },
+    {
+      "name": "[390] 반려 → 반려 카드 밑에 「✏️ 수정 지시해 다시 올리기」 버튼 표시",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item rejected\", \"hasBtn\": true, \"btnText\": \"✏️ 수정 지시해 다시 올리기\", \"reviseForms\": 1}"
+    },
+    {
+      "name": "[390] 「수정 지시해 다시 올리기」 클릭 → 입력창(수정 지시·새 제목·새 요약) 열림 · 넘침 0",
+      "ok": true,
+      "detail": "{\"hidden\": false, \"hasInstruction\": true, \"hasTitle\": true, \"hasSummary\": true, \"overflow\": 0}"
+    },
+    {
+      "name": "[390] 다시 올리기 → 승인 대기 카드 · 재상정 2차 · 의장 수정 지시 · 새 제목 · 재승인/재반려 버튼 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item pending\", \"title\": \"쉬운 제목으로 다시 올린 테스트 안건\", \"badges\": [\"승인 대기\", \"🛠️ 개발·기능\", \"👥 D12 Job\", \"검증 스크립트\", \"테스트\", \"🔁 재상정 2차\"], \"revision\": \"제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\", \"revisionHtml\": \"✏️ 의장 수정 지시 · 재상정 2차\\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-568\\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\\n바뀐 내용: 제목, 요약\\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희)"
+    },
+    {
+      "name": "[390] 재승인 → 승인 완료 카드(TRACE·D1·D12) · 이력 3건(반려·수정 지시·승인) 보존 · 넘침 0",
+      "ok": true,
+      "detail": "{\"cls\": \"ap-item approved\", \"text\": \"✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트🔁 재상정 2차쉬운 제목으로 다시 올린 테스트 안건무엇을 정하나요수정 지시를 반영해 한 문장으로 줄인 테스트 요약입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것수정 지시로 다시 올린 뒤 재승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.✏️ 의장 수정 지시 · 재상정 2차12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-568제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려바뀐 내용: 제목, 요약수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-569 · D12 글로벌 고용·체류 (J"
+    },
+    {
+      "name": "[390] 콘솔·페이지 에러 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API(1440): status=approved · revision=2 · revise_history 1 · history [반려, 수정 지시, 승인] 보존",
+      "ok": true,
+      "detail": "{\"status\": \"approved\", \"rev\": 2, \"revh\": 1, \"hist\": [\"decision\", \"revise\", \"decision\"], \"decision\": \"reject\"}"
+    },
+    {
+      "name": "API(1440): 재승인 실행 배정 d1 + d12",
+      "ok": true,
+      "detail": "[('d1', 'TRACE-565'), ('d12', 'TRACE-566')]"
+    },
+    {
+      "name": "API(1440): 수정 지시 재상정 배정 d1 + d12 ([수정 지시·재상정] TRACE 포함)",
+      "ok": true,
+      "detail": "[('d1', '[수정 지시·총괄 배정] 쉬운 제목으로 다시 올린 테스트 안건', 'TRACE-562'), ('d12', '[수정 지시·본부 배정] 쉬운 제목으로 다시 올린 테스트 안건', 'TRACE-563')]"
+    },
+    {
+      "name": "API(390): status=approved · revision=2 · revise_history 1 · history [반려, 수정 지시, 승인] 보존",
+      "ok": true,
+      "detail": "{\"status\": \"approved\", \"rev\": 2, \"revh\": 1, \"hist\": [\"decision\", \"revise\", \"decision\"], \"decision\": \"reject\"}"
+    },
+    {
+      "name": "API(390): 재승인 실행 배정 d1 + d12",
+      "ok": true,
+      "detail": "[('d1', 'TRACE-572'), ('d12', 'TRACE-573')]"
+    },
+    {
+      "name": "API(390): 수정 지시 재상정 배정 d1 + d12 ([수정 지시·재상정] TRACE 포함)",
+      "ok": true,
+      "detail": "[('d1', '[수정 지시·총괄 배정] 쉬운 제목으로 다시 올린 테스트 안건', 'TRACE-569'), ('d12', '[수정 지시·본부 배정] 쉬운 제목으로 다시 올린 테스트 안건', 'TRACE-570')]"
+    },
+    {
+      "name": "도도 광장(worklog): [수정 지시·재상정] 의장 기록 · d1 총괄 · d12 본부 배정 테스트 기록 표시",
+      "ok": true,
+      "detail": "chair 2 / d1 2 / d12 2"
+    },
+    {
+      "name": "운영 반려 안건 4건 그대로 rejected (건드리지 않음)",
+      "ok": true,
+      "detail": "{\"before\": [\"ir-deck-b2-book-title\", \"ir-deck-b3-founder-career-start\", \"job-review-permission\", \"outreach-39-drafts-send\"], \"after\": [\"ir-deck-b2-book-title\", \"ir-deck-b3-founder-career-start\", \"job-review-permission\", \"outreach-39-drafts-send\"]}"
+    },
+    {
+      "name": "정리: 승인함 테스트 안건 삭제 test-approval-revise-1440-1797834225",
+      "ok": true,
+      "detail": "200 {'ok': True, 'removed': True, 'decision_key': 'test-approval-revise-1440-1797834225', 'removed_by': 'key'}"
+    },
+    {
+      "name": "정리: 승인함 테스트 안건 삭제 test-approval-revise-390-1797834225",
+      "ok": true,
+      "detail": "200 {'ok': True, 'removed': True, 'decision_key': 'test-approval-revise-390-1797834225', 'removed_by': 'key'}"
+    },
+    {
+      "name": "정리: 테스트 trace_logs 14건 삭제",
+      "ok": true,
+      "detail": "200 [{'id': 560, 'tenant_id': '68ebdd6b-fac8-4ea0-b250-9ccf501aa08f', 'work_item_id': None, 'actor_type': 'human', 'actor_id': 'chair:이영도', 'action': 'worklog.recor"
+    },
+    {
+      "name": "정리 후: 승인함 테스트 안건 잔여 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "정리 후: 도도 광장 수정 지시 테스트 기록 잔여 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "최종 요약 = 작업 전과 동일 (운영 반려 4건 유지 · 테스트 0건)",
+      "ok": true,
+      "detail": "{\"before\": {\"ok\": true, \"apiVersion\": \"1.1.0\", \"time\": \"2026-12-21T06:23:45.352Z\", \"count\": 0, \"pending\": 0, \"approved\": 9, \"rejected\": 4, \"total\": 13, \"by_status\": {\"pending\": 0, \"approved\": 9, \"rejected\": 4}, \"by_kind\": {\"policy\": 10, \"dev\": 0, \"outreach\": 1, \"exception\": 0, \"infra\": 2}}, \"after\":"
+    }
+  ],
+  "errors": [],
+  "baseline": {
+    "summary": {
+      "ok": true,
+      "apiVersion": "1.1.0",
+      "time": "2026-12-21T06:23:45.352Z",
+      "count": 0,
+      "pending": 0,
+      "approved": 9,
+      "rejected": 4,
+      "total": 13,
+      "by_status": {
+        "pending": 0,
+        "approved": 9,
+        "rejected": 4
+      },
+      "by_kind": {
+        "policy": 10,
+        "dev": 0,
+        "outreach": 1,
+        "exception": 0,
+        "infra": 2
+      }
+    },
+    "rejected_keys": [
+      "ir-deck-b2-book-title",
+      "ir-deck-b3-founder-career-start",
+      "job-review-permission",
+      "outreach-39-drafts-send"
+    ]
+  },
+  "base_1440": {
+    "cards": 13,
+    "rejectedCards": 4,
+    "reviseButtons": 4,
+    "testVisible": false,
+    "overflow": 0
+  },
+  "rejected_1440": {
+    "cls": "ap-item rejected",
+    "hasBtn": true,
+    "btnText": "✏️ 수정 지시해 다시 올리기",
+    "reviseForms": 1
+  },
+  "form_open_1440": {
+    "hidden": false,
+    "hasInstruction": true,
+    "hasTitle": true,
+    "hasSummary": true,
+    "overflow": 0
+  },
+  "reopened_1440": {
+    "cls": "ap-item pending",
+    "title": "쉬운 제목으로 다시 올린 테스트 안건",
+    "badges": [
+      "승인 대기",
+      "🛠️ 개발·기능",
+      "👥 D12 Job",
+      "검증 스크립트",
+      "테스트",
+      "🔁 재상정 2차"
+    ],
+    "revision": "제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려",
+    "revisionHtml": "✏️ 의장 수정 지시 · 재상정 2차\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-561\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\n바뀐 내용: 제목, 요약\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-562 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-563",
+    "hasApprove": true,
+    "hasReject": true,
+    "statusFilter": "pending",
+    "activeChip": "승인 대기 2",
+    "overflow": 0
+  },
+  "revision_box_1440": "✏️ 의장 수정 지시 · 재상정 2차\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-561\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\n바뀐 내용: 제목, 요약\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-562 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-563",
+  "reapproved_1440": {
+    "cls": "ap-item approved",
+    "text": "✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트🔁 재상정 2차쉬운 제목으로 다시 올린 테스트 안건무엇을 정하나요수정 지시를 반영해 한 문장으로 줄인 테스트 요약입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것수정 지시로 다시 올린 뒤 재승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.✏️ 의장 수정 지시 · 재상정 2차12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-561제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려바뀐 내용: 제목, 요약수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-562 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-563의장 승인 완료 · 12.21.오후 01:24메모: 수정 지시 반영 확인 — 재승인🏛️ 도도 광장 TRACE-564 · 🧭 통합 TRACE utr_20261221062404_618e8d실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-565 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-566이력 3건 보기 (반려·수정 지시·재결정)↩ 반려 · 12.21.오후 01:23 — 테스트 반려 — 수정 지시로 다시 올릴 건 (도도 광장 TRACE-560)✏️ 수정 지시·재상정 2차 · 12.21.오후 01:24 — 제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려✅ 승인 · 12.21.오후 01:24 — 수정 지시 반영 확인 — 재승인 (도도 광장 TRACE-564)올린 날 12.21.오후 01:23안건 번호 test-approval-revise-1440-1797834225",
+    "decision": "의장 승인 완료 · 12.21.오후 01:24메모: 수정 지시 반영 확인 — 재승인🏛️ 도도 광장 TRACE-564 · 🧭 통합 TRACE utr_20261221062404_618e8d실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-565 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-566",
+    "hasApprove": false,
+    "hasHist": true,
+    "histItems": [
+      "↩ 반려 · 12.21.오후 01:23 — 테스트 반려 — 수정 지시로 다시 올릴 건 (도도 광장 TRACE-560)",
+      "✏️ 수정 지시·재상정 2차 · 12.21.오후 01:24 — 제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려",
+      "✅ 승인 · 12.21.오후 01:24 — 수정 지시 반영 확인 — 재승인 (도도 광장 TRACE-564)"
+    ],
+    "overflow": 0
+  },
+  "base_390": {
+    "cards": 13,
+    "rejectedCards": 4,
+    "reviseButtons": 4,
+    "testVisible": false,
+    "overflow": 0
+  },
+  "rejected_390": {
+    "cls": "ap-item rejected",
+    "hasBtn": true,
+    "btnText": "✏️ 수정 지시해 다시 올리기",
+    "reviseForms": 1
+  },
+  "form_open_390": {
+    "hidden": false,
+    "hasInstruction": true,
+    "hasTitle": true,
+    "hasSummary": true,
+    "overflow": 0
+  },
+  "reopened_390": {
+    "cls": "ap-item pending",
+    "title": "쉬운 제목으로 다시 올린 테스트 안건",
+    "badges": [
+      "승인 대기",
+      "🛠️ 개발·기능",
+      "👥 D12 Job",
+      "검증 스크립트",
+      "테스트",
+      "🔁 재상정 2차"
+    ],
+    "revision": "제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려",
+    "revisionHtml": "✏️ 의장 수정 지시 · 재상정 2차\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-568\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\n바뀐 내용: 제목, 요약\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-569 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-570",
+    "hasApprove": true,
+    "hasReject": true,
+    "statusFilter": "pending",
+    "activeChip": "승인 대기 1",
+    "overflow": 0
+  },
+  "revision_box_390": "✏️ 의장 수정 지시 · 재상정 2차\n12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-568\n제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려\n바뀐 내용: 제목, 요약\n수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-569 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-570",
+  "reapproved_390": {
+    "cls": "ap-item approved",
+    "text": "✅ 승인 완료🛠️ 개발·기능👥 D12 Job검증 스크립트테스트🔁 재상정 2차쉬운 제목으로 다시 올린 테스트 안건무엇을 정하나요수정 지시를 반영해 한 문장으로 줄인 테스트 요약입니다.왜 올렸나요검증용으로만 올린 테스트 안건입니다.승인하면 바뀌는 것수정 지시로 다시 올린 뒤 재승인하면 테스트 기록이 남고, 검증이 끝나면 정리합니다.✏️ 의장 수정 지시 · 재상정 2차12.21.오후 01:24 · 🏛️ 도도 광장 TRACE-568제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려바뀐 내용: 제목, 요약수정 지시 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-569 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-570의장 승인 완료 · 12.21.오후 01:24메모: 수정 지시 반영 확인 — 재승인🏛️ 도도 광장 TRACE-571 · 🧭 통합 TRACE utr_20261221062423_1a67e2실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-572 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-573이력 3건 보기 (반려·수정 지시·재결정)↩ 반려 · 12.21.오후 01:24 — 테스트 반려 — 수정 지시로 다시 올릴 건 (도도 광장 TRACE-567)✏️ 수정 지시·재상정 2차 · 12.21.오후 01:24 — 제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려✅ 승인 · 12.21.오후 01:24 — 수정 지시 반영 확인 — 재승인 (도도 광장 TRACE-571)올린 날 12.21.오후 01:23안건 번호 test-approval-revise-390-1797834225",
+    "decision": "의장 승인 완료 · 12.21.오후 01:24메모: 수정 지시 반영 확인 — 재승인🏛️ 도도 광장 TRACE-571 · 🧭 통합 TRACE utr_20261221062423_1a67e2실행 일감 배정: D1 AI 아웃소싱·콜센터(고도희) TRACE-572 · D12 글로벌 고용·체류 (Job)(윤지호) TRACE-573",
+    "hasApprove": false,
+    "hasHist": true,
+    "histItems": [
+      "↩ 반려 · 12.21.오후 01:24 — 테스트 반려 — 수정 지시로 다시 올릴 건 (도도 광장 TRACE-567)",
+      "✏️ 수정 지시·재상정 2차 · 12.21.오후 01:24 — 제목을 더 쉽게 쓰고, 요약을 한 문장으로 줄여서 다시 올려",
+      "✅ 승인 · 12.21.오후 01:24 — 수정 지시 반영 확인 — 재승인 (도도 광장 TRACE-571)"
+    ],
+    "overflow": 0
+  },
+  "cleanup_ids": {
+    "trace_log_ids": [
+      560,
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572,
+      573
+    ],
+    "unified_trace_ids": [
+      "utr_20261221062357_a65404",
+      "utr_20261221062404_618e8d",
+      "utr_20261221062416_4b4a7f",
+      "utr_20261221062423_1a67e2"
+    ]
+  },
+  "cleanup": {
+    "removed_ut": [
+      {
+        "id": "utr_20261221062357_a65404",
+        "status": 200
+      },
+      {
+        "id": "utr_20261221062404_618e8d",
+        "status": 200
+      },
+      {
+        "id": "utr_20261221062416_4b4a7f",
+        "status": 200
+      },
+      {
+        "id": "utr_20261221062423_1a67e2",
+        "status": 200
+      }
+    ],
+    "removed_trace_logs": [
+      {
+        "deleted": 14,
+        "status": 200,
+        "body": "[{'id': 560, 'tenant_id': '68ebdd6b-fac8-4ea0-b250-9ccf501aa08f', 'work_item_id': None, 'actor_type': 'human', 'actor_id"
+      }
+    ]
+  },
+  "final_summary": {
+    "ok": true,
+    "apiVersion": "1.1.0",
+    "time": "2026-12-21T06:24:38.293Z",
+    "count": 0,
+    "pending": 0,
+    "approved": 9,
+    "rejected": 4,
+    "total": 13,
+    "by_status": {
+      "pending": 0,
+      "approved": 9,
+      "rejected": 4
+    },
+    "by_kind": {
+      "policy": 10,
+      "dev": 0,
+      "outreach": 1,
+      "exception": 0,
+      "infra": 2
+    }
+  },
+  "summary": {
+    "checks": 29,
+    "pass": 29,
+    "fail": 0
+  }
+}
