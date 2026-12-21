@@ -1539,6 +1539,45 @@
     .br-composer-foot .br-actions .btn{flex:1}
   }
 
+  /* ── ⚖️ 의장 통합 승인함 (#approvals) ── */
+  .ap-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  .ap-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:750;color:#33415c;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+  .ap-chip.on{background:#14203a;color:#fff;border-color:#14203a}
+  .ap-chip .n{font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;background:#eef2f9;color:#33415c}
+  .ap-chip.on .n{background:rgba(255,255,255,.2);color:#fff}
+  .ap-item{border-top:1px solid var(--line-2);background:#fff;padding:15px 16px;min-width:0}
+  .ap-item:first-child{border-top:0}
+  .ap-item.pending{background:#fffdf8}
+  .ap-item.approved{border-left:3px solid #0f8a5f}
+  .ap-item.rejected{border-left:3px solid #b42318}
+  .ap-b{border:1px solid transparent}
+  .ap-b.status-pending{background:var(--warn-soft);color:#8a3f08;border-color:#f0d0a6}
+  .ap-b.status-approved{background:var(--ok-soft);color:#0a6a48;border-color:#bfe6d0}
+  .ap-b.status-rejected{background:var(--danger-soft);color:var(--danger);border-color:#f3c9c4}
+  .ap-b.kind{background:var(--accent-soft);color:#1e4ba8;border-color:#c7dbff}
+  .ap-b.div{background:#eef2f9;color:#33415c;border-color:#dde5f0}
+  .ap-b.pri{background:#f1effb;color:#463a8c;border-color:#d9cbf5}
+  .ap-b.source{background:#f6f7fa;color:#5f6f88;border-color:#e6ebf3}
+  .ap-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+  .ap-q > div{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 11px;min-width:0}
+  .ap-q .k{display:block;font-size:11px;font-weight:800;color:#7a88a0;letter-spacing:.02em;margin-bottom:3px}
+  .ap-q .v{font-size:12.6px;line-height:1.6;color:#22304a;overflow-wrap:anywhere;white-space:pre-wrap}
+  .ap-q .box-effect > .k,.ap-q .box-effect .k{color:#0a6a48}
+  .ap-item.approved .ap-q > div{background:#fbfdfc}
+  .ap-opts{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .ap-opt{font-size:12.2px;color:#22304a;line-height:1.5;overflow-wrap:anywhere}
+  .ap-opt b{color:#14203a}
+  .ap-decision{border:1px solid #ded2f5;background:#faf7ff;border-radius:10px;padding:10px 12px;margin-top:9px;font-size:12.4px;line-height:1.6;color:#2a2140;overflow-wrap:anywhere}
+  .ap-decision b{color:#4b2f9e}
+  .ap-decision.approved{border-color:#bfe6d0;background:#f3fbf7;color:#0c4634}
+  .ap-decision.rejected{border-color:#f3c9c4;background:#fef7f6;color:#6b1d16}
+  .ap-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+  .ap-act input{min-height:34px;padding:6px 9px;font-size:12.5px;border:1px solid #cfd8e6;border-radius:8px;min-width:0;flex:1 1 220px}
+  .ap-guide{margin:0;padding-left:18px;font-size:12.4px;line-height:1.7;color:#33415c}
+  .ap-guide li + li{margin-top:4px}
+  .ap-guide code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;background:#f1f4f9;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+  @media (max-width:900px){ .ap-q{grid-template-columns:1fr} }
+  @media (max-width:640px){ .ap-item{padding:12px} .ap-act input{flex:1 1 100%} .ap-act .btn{flex:1 1 auto} }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
@@ -1633,6 +1672,7 @@
         <button class="nav-btn on" data-view="overview" type="button">
           <span>통합 대시보드</span><span class="count zero" id="navAwaiting">0</span>
         </button>
+        <button class="nav-btn" data-view="approvals" type="button"><span>⚖️ 의장 통합 승인함</span><span class="count zero" id="navApprovals">0</span></button>
         <button class="nav-btn" data-view="boardroom" type="button"><span>💬 본부장 회의 단톡방</span><span class="count zero" id="navBoardroom">0</span></button>
         <button class="nav-btn" data-view="agentmap" type="button"><span>🗺️ 에이전트 지도</span><span class="count zero" id="navAgentMap">0</span></button>
       </div>
@@ -1929,6 +1969,61 @@
             <button class="link-btn" data-view="trace" type="button">전체 보기 →</button>
           </div>
           <div class="panel-body tight" id="overviewTrace"></div>
+        </div>
+      </section>
+
+      <!-- ⚖️ 의장 통합 승인함 (#approvals) — 승인/반려 → TRACE·도도 광장·실행 일감 배정 -->
+      <section id="view-approvals" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>⚖️ 의장 통합 승인함</h2>
+            <p>의장님이 매일 확인하고 버튼 한 번으로 정하는 곳입니다. <b>승인</b>을 누르면 그 즉시 <b>TRACE 원장 · 도도 광장(전 직원 공유) · 통합 TRACE</b>에 기록되고, <b>고도희 총괄</b>과 <b>담당 본부</b>에 실행 일감이 바로 배정됩니다. <b>반려</b>는 기록만 남기고 실행하지 않습니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="#trace">🧭 TRACE 상황판 →</a>
+            <button class="btn btn-ghost btn-sm" id="apRefresh" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="stats ap-stats">
+          <div class="stat hot"><div class="k">승인 대기</div><div class="v" id="apStatPending">—</div><div class="s">의장님이 정할 안건</div></div>
+          <div class="stat green"><div class="k">승인 완료</div><div class="v" id="apStatApproved">—</div><div class="s">TRACE · 도도 광장 · 실행 배정됨</div></div>
+          <div class="stat"><div class="k">반려</div><div class="v" id="apStatRejected">—</div><div class="s">기록만 남김 · 실행 안 함</div></div>
+          <div class="stat blue"><div class="k">전체 안건</div><div class="v" id="apStatTotal">—</div><div class="s" id="apStatKinds">—</div></div>
+        </div>
+
+        <div class="panel" id="apPanel">
+          <div class="panel-head">
+            <h3>📋 승인할 안건 — 무엇을 정하는지 · 왜 올렸는지 · 승인하면 바뀌는 것</h3>
+            <span class="tiny muted" id="apNote">—</span>
+          </div>
+          <div class="panel-body">
+            <div class="rsi-flow" aria-hidden="true">
+              <span class="i">📋 안건 올림</span>→<span class="i">⚖️ 의장 승인 / 반려</span>→<span class="i">🧭 TRACE 원장 + 🏛️ 도도 광장에 기록</span>→<span class="i">👥 고도희 총괄 + 담당 본부에 실행 일감 배정</span>
+            </div>
+            <div class="ut-toolbar" id="apFilters">
+              <label class="ut-field ut-q"><span>찾기</span><input class="input" id="apQ" type="search" placeholder="제목·결정 내용·올린 곳 검색" autocomplete="off" aria-label="승인 안건 검색"></label>
+              <label class="ut-field"><span>상태</span><select id="apStatus" class="input" aria-label="상태 필터"><option value="">전체 상태</option></select></label>
+              <label class="ut-field"><span>종류</span><select id="apKind" class="input" aria-label="안건 종류 필터"><option value="">전체 종류</option></select></label>
+              <label class="ut-field"><span>담당 본부</span><select id="apDivision" class="input" aria-label="담당 본부 필터"><option value="">전체 본부</option></select></label>
+              <label class="ut-check"><input type="checkbox" id="apShowTest"><span>테스트 안건 표시</span></label>
+            </div>
+            <div class="ap-chips" id="apStatusChips" role="tablist"></div>
+          </div>
+          <div class="ut-list" id="apList"><div class="ut-empty">불러오는 중…</div></div>
+        </div>
+
+        <div class="panel" id="apGuide">
+          <div class="panel-head"><h3>ℹ️ 이 승인함은 이렇게 돌아갑니다</h3></div>
+          <div class="panel-body">
+            <ul class="ap-guide">
+              <li><b>올리는 곳</b> — 기획미·조사미·본부장·빅토리아p 모두 <code>POST /v1/admin/approvals</code> 또는 <code>node scripts/chair-approval-submit.mjs approval.json</code> 으로 같은 길로 올립니다. 같은 안건은 <code>decision_key</code> 로 한 번만 쌓입니다.</li>
+              <li><b>승인</b> — TRACE 원장에 <b>[의장 승인 완료]</b> 기록 → 도도 광장에 즉시 표시 → 통합 TRACE 6단계 사건이 승인으로 닫힘 → 고도희 총괄과 담당 본부에 실행 일감이 배정됩니다.</li>
+              <li><b>반려</b> — 도도 광장에 <b>[의장 반려]</b> 기록만 남기고 실행 일감은 배정하지 않습니다. 메모에 다음 방향을 한 줄 적어 주시면 함께 기록됩니다.</li>
+              <li><b>밖에서 대기 건수 보기</b> — <code>GET /v1/admin/approvals/summary</code> 의 <code>count</code> 가 승인 대기 건수입니다.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -3734,6 +3829,11 @@
       page: "approvals", nb: "employees",
       filters: { q: "", domain: "", status: "", step: "", showTest: false },
     },
+    // ⚖️ 의장 통합 승인함 — 승인/반려 → TRACE · 도도 광장 · 실행 일감 배정
+    approvals: {
+      meta: null, data: null, summary: null, at: 0, loading: false, error: "",
+      filters: { status: "", kind: "", division: "", q: "", showTest: false },
+    },
     geo: { data: null, lang: "ko", loading: false, error: null },
     cs: { data: null, loading: false, filter: { status: "", site: "" }, busyId: "" },
     br: { meta: null, threads: [], sel: null, detail: null, loading: false, busy: false, creating: false },
@@ -4122,6 +4222,7 @@
     await loadOverview();
     // 문의·TRACE 는 개요와 따로 — 하나가 느리거나 실패해도 다른 화면을 막지 않는다.
     await Promise.allSettled([loadInquiries(), loadTrace()]);
+    loadApprovals(true).catch(() => {});
     // 부팅 중에 사용자가 다른 탭으로 이동했으면 그 화면을 빼앗지 않는다.
     if (state.view === "overview") {
       // #cs · #geo · #settlement · #trace-pay 같은 해시는 그 화면으로 바로 연다.
@@ -13477,6 +13578,211 @@
     });
   })();
 
+  // ── ⚖️ 의장 통합 승인함 (#approvals) ─────────────────────
+  const AP_KIND_ICON = { policy: "📌", dev: "🛠️", outreach: "📨", exception: "⚠️", infra: "🏗️" };
+  const AP_STATUS_CLS = { pending: "status-pending", approved: "status-approved", rejected: "status-rejected" };
+
+  async function loadApprovalsMeta() {
+    if (state.approvals.meta) return;
+    try {
+      const m = await api("/v1/admin/approvals/meta");
+      state.approvals.meta = m;
+      const st = $("#apStatus"), kd = $("#apKind"), dv = $("#apDivision");
+      if (st) st.innerHTML = '<option value="">전체 상태</option>' + (m.statuses || []).map((s) => '<option value="' + esc(s.code) + '">' + esc(s.label) + '</option>').join("");
+      if (kd) kd.innerHTML = '<option value="">전체 종류</option>' + (m.kinds || []).map((k) => '<option value="' + esc(k.code) + '">' + esc((k.icon || "") + " " + k.label) + '</option>').join("");
+      if (dv) dv.innerHTML = '<option value="">전체 본부</option>' + (m.divisions || []).map((d) => '<option value="' + esc(d.code) + '">' + esc(d.code.toUpperCase() + " " + d.name + (d.head ? " · " + d.head : "")) + '</option>').join("");
+    } catch (err) { /* 필터 목록을 못 읽어도 본문은 계속 */ }
+  }
+
+  function apFilterQuery() {
+    const f = state.approvals.filters;
+    const qs = new URLSearchParams();
+    if (f.status) qs.set("status", f.status);
+    if (f.kind) qs.set("kind", f.kind);
+    if (f.division) qs.set("division", f.division);
+    if (f.q) qs.set("q", f.q);
+    if (f.showTest) qs.set("include_test", "1");
+    return qs.toString();
+  }
+
+  function updateApprovalBadge() {
+    const s = state.approvals.summary || (state.approvals.data && state.approvals.data.summary) || null;
+    if (!s) return;
+    const pending = Number(s.pending) || 0;
+    const el = $("#navApprovals");
+    if (el) { el.textContent = String(pending); el.classList.toggle("zero", !pending); }
+  }
+
+  async function loadApprovals(force) {
+    const a = state.approvals;
+    if (a.loading) return;
+    if (!force && a.at && Date.now() - a.at < 10000) return;
+    a.loading = true;
+    try {
+      await loadApprovalsMeta();
+      const qs = apFilterQuery();
+      const d = await api("/v1/admin/approvals" + (qs ? "?" + qs : ""));
+      a.data = d;
+      a.summary = d.summary || null;
+      a.error = "";
+      a.at = Date.now();
+    } catch (err) {
+      a.error = err.message || "승인함을 불러오지 못했습니다";
+      a.at = Date.now();
+    } finally { a.loading = false; }
+    updateApprovalBadge();
+    renderApprovals();
+  }
+
+  function apDivisionLabels(codes) {
+    const divs = ((state.approvals.meta || {}).divisions) || [];
+    return (codes || []).map((c) => {
+      const d = divs.find((x) => x.code === c);
+      return d ? (c === "chair" ? d.name : c.toUpperCase() + " " + (d.short || d.name)) : c.toUpperCase();
+    });
+  }
+
+  function apItemHtml(it) {
+    const st = it.status || "pending";
+    const badges = [];
+    badges.push('<span class="rsi-b ap-b ' + AP_STATUS_CLS[st] + '">' + esc(st === "pending" ? "승인 대기" : st === "approved" ? "✅ 승인 완료" : "↩ 반려") + '</span>');
+    badges.push('<span class="rsi-b ap-b kind">' + esc((AP_KIND_ICON[it.kind] || "") + " " + (it.kind_label || it.kind)) + '</span>');
+    (it.target_divisions || []).forEach((c) => badges.push('<span class="rsi-b ap-b div">👥 ' + esc(apDivisionLabels([c])[0]) + '</span>'));
+    if (it.priority === "high") badges.push('<span class="rsi-b ap-b pri">먼저 볼 안건</span>');
+    if (it.requested_by || it.source) badges.push('<span class="rsi-b ap-b source">' + esc([it.requested_by, it.source].filter(Boolean).join(" · ").slice(0, 80)) + '</span>');
+    if (it.is_test) badges.push('<span class="rsi-b demo">테스트</span>');
+    const opts = (it.options || []).length
+      ? '<div class="ap-opts">' + it.options.map((o, i) => '<div class="ap-opt">' + esc(String(i + 1) + ". ") + (o.detail ? "<b>" + esc(o.label) + "</b> — " + esc(o.detail) : esc(o.label)) + '</div>').join("") + '</div>'
+      : "";
+    const q = '<div class="ap-q">' +
+      '<div><span class="k">무엇을 정하나요</span><div class="v">' + esc(it.summary || "—") + '</div></div>' +
+      '<div><span class="k">왜 올렸나요</span><div class="v">' + esc(it.why || "—") + '</div></div>' +
+      '<div class="box-effect"><span class="k">승인하면 바뀌는 것</span><div class="v">' + esc(it.effect || "—") + '</div></div>' +
+      '</div>' + opts;
+    let decision = "";
+    if (st !== "pending") {
+      const lines = [];
+      lines.push('<b>' + esc(st === "approved" ? "의장 승인 완료" : "의장 반려") + '</b>' + (it.decided_at ? " · " + esc(fmtTime(it.decided_at)) : ""));
+      if (it.decision_note) lines.push("메모: " + esc(it.decision_note));
+      if (it.trace_ref || it.unified_trace_id) {
+        const refs = [];
+        if (it.trace_ref) refs.push("🏛️ 도도 광장 " + it.trace_ref);
+        if (it.unified_trace_id) refs.push("🧭 통합 TRACE " + it.unified_trace_id);
+        lines.push(refs.join(" · "));
+      }
+      const asg = it.assignments || [];
+      if (st === "approved") {
+        lines.push(asg.length
+          ? "실행 일감 배정: " + asg.map((x) => esc((x.division_code || "").toUpperCase() + " " + (x.division_name || "") + "(" + (x.employee_name || "") + ")" + (x.trace_ref ? " " + x.trace_ref : ""))).join(" · ")
+          : "실행 일감 배정 기록 없음");
+      } else {
+        lines.push("실행 일감은 배정하지 않았습니다.");
+      }
+      decision = '<div class="ap-decision ' + esc(st) + '">' + lines.join("<br>") + '</div>';
+    }
+    const act = st === "pending"
+      ? '<div class="ap-act">' +
+          '<input type="text" data-ap-note="' + esc(it.decision_key) + '" placeholder="한 줄 메모 (선택) — 예: 좋다 진행해 / 조금 더 검토" maxlength="600" aria-label="의장 메모">' +
+          '<button class="btn btn-primary btn-sm" type="button" data-ap-decide="approve" data-ap-key="' + esc(it.decision_key) + '">✅ 승인</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-ap-decide="reject" data-ap-key="' + esc(it.decision_key) + '">↩ 반려</button>' +
+        '</div>'
+      : "";
+    return '<div class="ap-item ' + esc(st) + '" data-ap-item="' + esc(it.decision_key) + '">' +
+      '<div class="rsi-badges">' + badges.join("") + '</div>' +
+      '<div class="rsi-t">' + esc(it.title || "(제목 없음)") + '</div>' +
+      q + decision + act +
+      '<div class="rsi-meta">' + (it.source_ref ? '<span>근거: ' + esc(String(it.source_ref).slice(0, 120)) + '</span>' : "") + '<span>올린 날 ' + esc(fmtTime(it.created_at)) + '</span><span>안건 번호 ' + esc(it.decision_key) + '</span></div>' +
+      '</div>';
+  }
+
+  function renderApprovals() {
+    const a = state.approvals;
+    const s = a.summary || {};
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set("#apStatPending", s.pending != null ? num(s.pending) : "—");
+    set("#apStatApproved", s.approved != null ? num(s.approved) : "—");
+    set("#apStatRejected", s.rejected != null ? num(s.rejected) : "—");
+    set("#apStatTotal", s.total != null ? num(s.total) : "—");
+    const byKind = s.by_kind || {};
+    const kinds = ((a.meta && a.meta.kinds) || []);
+    set("#apStatKinds", kinds.length ? kinds.map((k) => (k.icon || "") + " " + k.label + " " + (byKind[k.code] || 0)).join(" · ") : "—");
+    const chips = $("#apStatusChips");
+    if (chips) {
+      const cur = a.filters.status || "";
+      const defs = [{ code: "", label: "전체", n: s.total }, { code: "pending", label: "승인 대기", n: s.pending }, { code: "approved", label: "승인 완료", n: s.approved }, { code: "rejected", label: "반려", n: s.rejected }];
+      chips.innerHTML = defs.map((c) => '<button type="button" class="ap-chip' + (cur === c.code ? " on" : "") + '" data-ap-status="' + esc(c.code) + '" role="tab" aria-selected="' + (cur === c.code ? "true" : "false") + '">' + esc(c.label) + ' <span class="n">' + (c.n != null ? num(c.n) : "—") + '</span></button>').join("");
+    }
+    const stSel = $("#apStatus"), kdSel = $("#apKind"), dvSel = $("#apDivision");
+    if (stSel) stSel.value = a.filters.status || "";
+    if (kdSel) kdSel.value = a.filters.kind || "";
+    if (dvSel) dvSel.value = a.filters.division || "";
+    const list = $("#apList");
+    const note = $("#apNote");
+    if (!list) return;
+    if (a.error) { list.innerHTML = '<div class="ut-empty"><b>승인함을 불러오지 못했습니다</b><span>' + esc(a.error) + '</span></div>'; if (note) note.textContent = "오류"; return; }
+    const d = a.data;
+    if (!d) { list.innerHTML = '<div class="ut-empty">불러오는 중…</div>'; return; }
+    const items = d.items || [];
+    if (note) note.textContent = "보이는 안건 " + num(items.length) + "건 · 전체 " + num(d.all_count != null ? d.all_count : d.total) + "건 · 승인 대기 " + num(d.pending_count != null ? d.pending_count : 0) + "건";
+    if (!items.length) {
+      const filtered = a.filters.status || a.filters.kind || a.filters.division || a.filters.q || a.filters.showTest;
+      list.innerHTML = '<div class="ut-empty"><b>조건에 맞는 안건이 없습니다</b><span>' + (filtered ? "필터를 바꿔 보세요." : "새 안건이 올라오면 여기에 표시됩니다.") + '</span></div>';
+      return;
+    }
+    list.innerHTML = items.map(apItemHtml).join("");
+  }
+
+  async function apDecide(key, decision) {
+    const item = ((state.approvals.data && state.approvals.data.items) || []).find((x) => x.decision_key === key);
+    const sel = (window.CSS && CSS.escape ? CSS.escape(key) : String(key).replace(/"/g, '\\"'));
+    const noteEl = document.querySelector('[data-ap-note="' + sel + '"]');
+    const note = noteEl ? noteEl.value.trim() : "";
+    const title = item ? item.title : key;
+    const msg = decision === "approve"
+      ? "「" + title + "」\n\n승인하면 TRACE 원장과 도도 광장에 [의장 승인 완료]가 기록되고,\n고도희 총괄과 담당 본부에 실행 일감이 바로 배정됩니다.\n\n승인할까요?"
+      : "「" + title + "」\n\n반려하면 도도 광장에 [의장 반려]가 기록되고, 실행 일감은 배정하지 않습니다.\n\n반려할까요?";
+    if (!window.confirm(msg)) return;
+    const btns = document.querySelectorAll('[data-ap-decide][data-ap-key="' + sel + '"]');
+    btns.forEach((b) => { b.disabled = true; });
+    try {
+      const res = await api("/v1/admin/approvals/" + encodeURIComponent(key) + "/decide", { method: "POST", body: { decision, note: note || undefined } });
+      toast(res.note || (decision === "approve" ? "승인했습니다." : "반려했습니다."), res.partial ? "warn" : "ok");
+      await loadApprovals(true);
+    } catch (err) {
+      handleErr(err);
+      await loadApprovals(true).catch(() => {});
+    }
+  }
+
+  function bindApprovals() {
+    if (!$("#view-approvals")) return;
+    const rf = $("#apRefresh");
+    if (rf) rf.addEventListener("click", () => { loadApprovals(true).then(() => toast("승인함을 새로 읽었습니다.", "ok")).catch(handleErr); });
+    const st = $("#apStatus"), kd = $("#apKind"), dv = $("#apDivision"), q = $("#apQ"), t = $("#apShowTest");
+    if (st) st.addEventListener("change", () => { state.approvals.filters.status = st.value; loadApprovals(true).catch(handleErr); });
+    if (kd) kd.addEventListener("change", () => { state.approvals.filters.kind = kd.value; loadApprovals(true).catch(handleErr); });
+    if (dv) dv.addEventListener("change", () => { state.approvals.filters.division = dv.value; loadApprovals(true).catch(handleErr); });
+    if (q) {
+      let tm = null;
+      q.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => { state.approvals.filters.q = q.value.trim(); loadApprovals(true).catch(handleErr); }, 350); });
+    }
+    if (t) t.addEventListener("change", () => { state.approvals.filters.showTest = t.checked; loadApprovals(true).catch(handleErr); });
+    const chips = $("#apStatusChips");
+    if (chips) chips.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ap-status]");
+      if (!b) return;
+      state.approvals.filters.status = b.dataset.apStatus || "";
+      if (st) st.value = state.approvals.filters.status;
+      loadApprovals(true).catch(handleErr);
+    });
+    const list = $("#apList");
+    if (list) list.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ap-decide]");
+      if (!btn) return;
+      apDecide(btn.getAttribute("data-ap-key"), btn.getAttribute("data-ap-decide")).catch(handleErr);
+    });
+  }
+
   function switchView(v) {
     state.view = v;
     if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
@@ -13491,13 +13797,14 @@
       const ab = anchor.getBoundingClientRect();
       side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
-    ["overview", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "pay", "job", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "approvals", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "pay", "job", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
     const langWrap = $("#adminLangWrap");
     if (langWrap) langWrap.hidden = v !== "geo" && v !== "cs" && v !== "overview";
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (v === "approvals") loadApprovals(true).catch(handleErr);
     if (v === "trace") { loadTrace().catch(handleErr); loadTracePay().catch(handleErr); loadTraceCompare().catch(() => {}); loadUnifiedTrace().catch(() => {}); loadDodoQueue().catch(() => {}); loadWorklog().catch(() => {}); loadRsiMeta().catch(() => {}); loadRsi(true).catch(() => {}); }
     if (v === "rsi") { loadRsiMeta().catch(() => {}); loadRsi(true).catch(handleErr); }
     if (v === "boardroom") loadBoardroom().catch(handleErr);
@@ -13528,7 +13835,7 @@
   //   "실시간 돌아가는 상황이 어드민에서 파악할 수 있게" — 열린 탭을 20초마다 조용히 다시 읽고,
   //   입력 중(포커스가 input/select에 있거나 모달이 열려 있거나 탭이 숨겨졌을 때)는 건드리지 않는다.
   const AUTO_POLL_MS = 20000;
-  const AUTO_REFRESH_VIEWS = ["overview", "db", "mining", "outreach", "sales", "pay", "job", "trace", "rsi"];
+  const AUTO_REFRESH_VIEWS = ["overview", "approvals", "db", "mining", "outreach", "sales", "pay", "job", "trace", "rsi"];
   function liveClockText(d) {
     try {
       const en = (document.documentElement.lang || "ko").indexOf("en") === 0;
@@ -13662,6 +13969,7 @@
     if (state.busy) return;
     try {
       if (v === "overview") await loadOverview();
+      else if (v === "approvals") await loadApprovals(true);
       else if (v === "db") await dbAutoRefresh();
       else if (v === "mining") await loadMining();
       else if (v === "outreach") await loadOutreach();
@@ -13699,6 +14007,7 @@
   // ── 이벤트 ──────────────────────────────────────
   function bind() {
     bindSaleAx();    bindDb();
+    bindApprovals();
     bindBoardroom();
     bindMining();
     bindOutreach();
@@ -13798,6 +14107,7 @@
     $("#refreshBtn").addEventListener("click", async () => {
       try {
         await loadOverview(); await loadInquiries(); await loadTrace();
+        if (state.view === "approvals") await loadApprovals(true);
         if (state.tenantSel) await openTenant(state.tenantSel);
         if (state.view === "sales") await loadSales();
         toast("새로고침했습니다.", "ok");
