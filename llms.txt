@@ -125,7 +125,7 @@
 > AX Cloud는 표준 MCP 서버를 공개합니다. 고객사의 AI 비서가 4개 도입 패키지(Starter·Pro·Enterprise·4주 PoC)와 범위를 확인하고, 사람을 대신해 도입 문의를 접수한 뒤 접수번호를 받아 갈 수 있습니다. 접수는 `platform: "cloud"` 로 들어갑니다.
 
 - MCP 주소: **https://api.aidodo.kr/mcp** (Streamable HTTP · JSON-RPC 2.0 · 서버 1.9.1 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
-- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support
+- 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구 · Claude Connectors·ChatGPT 디렉토리) · https://api.aidodo.kr/mcp/playmcp/desk (7도구 · PlayMCP 상담·B2B 데스크) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구 · PlayMCP KAMF 매장 검색) — 전체 서버 https://api.aidodo.kr/mcp(44도구)는 그대로이며 셋 다 로그인·토큰 없이 동작합니다. 고객지원: https://aidodo.kr/support — Registry 설명: AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay.
 - 연결(Claude Code): `claude mcp add --transport http aidodo https://api.aidodo.kr/mcp`
 - 도구:
   - `aidodo_get_requirements` (`target: "cloud"`) — 도입 문의에 필요한 항목(업무 1~2개·연동 시스템·승인 지점·부서/사용자/볼륨), 계약 단계 서류(사업자등록증·NDA·개인정보 처리 위탁 계약·보안 요구사항서), 체크리스트

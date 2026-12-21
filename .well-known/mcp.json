@@ -254,7 +254,8 @@
     "note": "Official MCP Registry latest is 1.9.1 (published 2026-12-21); the live server is 1.9.1 with 44 tools (29 public read-only incl. 5 PANC + 3 Job + 3 Pay + AXC/Cloud/BPO/CS 4, 2 guest, 2 case-key, 10 delegation-token, 1 admin).",
     "status": "active",
     "latestPublishedVersion": "1.9.1",
-    "latestPublishedAt": "2026-12-21"
+    "latestPublishedAt": "2026-12-21",
+    "description": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
   },
   "updatedAt": "2026-12-21",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
