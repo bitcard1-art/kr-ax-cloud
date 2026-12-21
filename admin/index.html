@@ -11434,7 +11434,7 @@
     const list = w.workers || [];
     $("#mgWorkerBadge").textContent = "캐미 " + list.length + "기 동시 가동";
     $("#mgWorkerMeta").textContent = on
-      ? "주기 " + Math.round((w.interval_sec || 0) / 60) + "분 · 워커당 " + num(w.per_worker_batch) + "건 · 오늘 적재 " + num(w.day && w.day.stored)
+      ? "주기 " + Math.round((w.interval_sec || 0) / 60) + "분 · 워커당 " + num(w.per_worker_batch) + "건 · 오늘 적재 " + num(w.day && w.day.stored) + " · 오늘 보강 " + num(w.day && w.day.enriched)
       : "일시중지 상태 — 지금 1회 발굴만 가능";
     if (!$("#mgWorkerCount").matches(":focus")) $("#mgWorkerCount").value = w.worker_count || 16;
     $("#mgWorkers").innerHTML = list.length
