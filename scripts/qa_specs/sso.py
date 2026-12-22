@@ -15,9 +15,12 @@ import urllib.parse
 
 from . import SPEC_EVIDENCE_JS, WIDGET_MENU_OPEN_JS, WIDGET_MENU_READ_JS, _check, load_specs
 
+# 자격증명은 저장소에 하드코딩하지 않는다 — .env(gitignore) 또는 환경변수에서 읽는다.
 ACCOUNTS = {
-    "owner": {"email": "qa-kamf-owner-1219@aidodo.kr", "password": "KamfQA2026!#1219", "badge": "사장님"},
-    "worker": {"email": "qa-kamf-worker-1220@aidodo.kr", "password": "KamfWorker2026!#1220", "badge": "손님"},
+    "owner": {"email": os.environ.get("QA_KAMF_OWNER_EMAIL", "qa-kamf-owner-1219@aidodo.kr"),
+              "password": os.environ.get("QA_KAMF_OWNER_PASSWORD", ""), "badge": "사장님"},
+    "worker": {"email": os.environ.get("QA_KAMF_WORKER_EMAIL", "qa-kamf-worker-1220@aidodo.kr"),
+               "password": os.environ.get("QA_KAMF_WORKER_PASSWORD", ""), "badge": "손님"},
 }
 ADMIN_HITS_RE = re.compile(r"관리자\s*콘솔|역할\s*전환\s*테스트|통합\s*관리자|ADMIN|관리자\s*전용|/admin", re.I)
 ADMIN_TOKENS = ["관리자 콘솔", "역할 전환 테스트", "통합 관리자 콘솔", "ADMIN", "관리자 전용", "/admin"]

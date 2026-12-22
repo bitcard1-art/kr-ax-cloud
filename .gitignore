@@ -3,3 +3,7 @@ screenshots/
 
 # 에이전트 지도 QA fixture (실데이터 — public 저장소에 올리지 않는다)
 qa-fixtures/agentmap/
+
+# 로컬 자격증명 (.env) — 절대 커밋 금지
+.env
+.env.*

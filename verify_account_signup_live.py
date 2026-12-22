@@ -19,7 +19,7 @@ BASE = "https://cloud.aidodo.kr/account/"
 OUT = "/workspace/downloads"
 EXISTING = "bitcard1@gmail.com"
 FRESH = "bitcard1+accountqa%s@gmail.com" % time.strftime("%m%d%H%M", time.gmtime())
-PASSWORD = "QaTest!2345x"
+PASSWORD = os.environ.get("QA_SIGNUP_PASSWORD") or ("QaSignup-" + os.urandom(6).hex() + "!9A")  # 임시 가입 테스트용 — 하드코딩 금지
 
 
 def main():

@@ -27,6 +27,32 @@ SPECS_DIR = os.path.join(HERE, "specs")
 VERSION = "2.0.0"
 ALL_STATES = ["guest", "worker", "owner"]
 
+REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
+
+
+def load_dotenv() -> None:
+    """로컬 .env(QA_ENV_FILE 로 지정 가능)를 os.environ 으로 적재 — 자격증명 하드코딩 금지.
+
+    우선순위: 기존 환경변수 > .env 값. .env 는 .gitignore 에 등록되어 있어 저장소에 올라가지 않는다.
+    """
+    path = os.environ.get("QA_ENV_FILE") or os.path.join(REPO_ROOT, ".env")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for raw in fh:
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip().strip('"').strip("'")
+                if key and val:
+                    os.environ.setdefault(key, val)
+    except OSError:
+        pass
+
+
+load_dotenv()
+
 _SPEC_CACHE: dict | None = None
 
 

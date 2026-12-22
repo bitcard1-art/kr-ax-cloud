@@ -65,15 +65,17 @@ API_BASE = os.environ.get("AIDODO_API", "https://api.aidodo.kr").rstrip("/")
 TZ = timezone(timedelta(hours=7))  # Asia/Ho_Chi_Minh
 
 ACCOUNTS = {
+    # 자격증명은 저장소에 하드코딩하지 않는다 — 로컬 .env(gitignore) 또는 환경변수에서 읽는다.
+    # (scripts/qa_specs/__init__.py 의 load_dotenv() 가 import 시점에 .env → os.environ 적재)
     "owner": {
         "label": "사장님 로그인",
-        "email": "qa-kamf-owner-1219@aidodo.kr",
-        "password": "KamfQA2026!#1219",
+        "email": os.environ.get("QA_KAMF_OWNER_EMAIL", "qa-kamf-owner-1219@aidodo.kr"),
+        "password": os.environ.get("QA_KAMF_OWNER_PASSWORD", ""),
     },
     "worker": {
         "label": "직원·일반 로그인",
-        "email": "qa-kamf-worker-1220@aidodo.kr",
-        "password": "KamfWorker2026!#1220",
+        "email": os.environ.get("QA_KAMF_WORKER_EMAIL", "qa-kamf-worker-1220@aidodo.kr"),
+        "password": os.environ.get("QA_KAMF_WORKER_PASSWORD", ""),
     },
 }
 
@@ -448,6 +450,9 @@ class PageEvents:
 
 async def login_storage(browser, state: str, timeout_ms: int):
     acc = ACCOUNTS[state]
+    if not acc.get("password"):
+        return None, {"ok": False, "email": acc["email"],
+                      "detail": f"QA password env missing: QA_KAMF_{state.upper()}_PASSWORD (.env 확인)"}
     ctx = await browser.new_context(viewport=VIEWPORTS["1440"], locale="ko-KR")
     pg = await ctx.new_page()
     info = {"ok": False, "email": acc["email"], "detail": ""}
