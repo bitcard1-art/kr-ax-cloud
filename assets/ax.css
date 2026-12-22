@@ -148,6 +148,9 @@ h1.hero-h em{font-style:normal;color:var(--gold-2);}
 .hero-lead{margin-top:22px;font-size:16.5px;line-height:1.78;color:#C9D3E1;max-width:620px;}
 .hero-lead strong{color:#fff;font-weight:650;}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;}
+.hero-pilot{margin-top:10px;max-width:680px;font-size:13px;line-height:1.65;color:#D8C7AC;}
+.hero-pilot b{color:#F0E2CC;font-weight:800;}
+@media (max-width:640px){.hero-pilot{font-size:12.4px;}}
 .hero-note{margin-top:16px;font-size:12.5px;color:#93A1B5;line-height:1.6;}
 .hero-note a{color:#C9D3E1;text-underline-offset:2px;}
 .trust-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
