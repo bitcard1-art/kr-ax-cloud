@@ -558,6 +558,7 @@ KAMF_EVAL = r"""() => {
     viewOwner: vis('#view-owner'), ownerApp: vis('#ownerApp'),
     loginBody: txt('#loginBody'),
     kmOwnerLink: vis('#kmOwnerLink'), kmTabs: vis('#kmTabs'), kmRolePill: txt('#kmRolePill'),
+    kmGoCard: vis('#kmGoCard'), kmGoText: txt('#kmGoCard'), kmGoHref: (document.querySelector('#kmGoBtn') || {}).href || '',
   };
 }"""
 
@@ -591,7 +592,8 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
                 raise
         return {"url": page.url if "page" in dir() else "", "words": [], "owFlyHome": False, "owFlyAuto": False, "qrBox": 0, "qrUrl": "",
                 "myStatus": "", "myWorker": False, "myQr": False, "myCrm": False, "viewOwner": False, "ownerApp": False,
-                "loginBody": "", "kmOwnerLink": False, "kmTabs": False, "kmRolePill": "", "error": "eval_retry_exhausted"}
+                "loginBody": "", "kmOwnerLink": False, "kmTabs": False, "kmRolePill": "",
+                "kmGoCard": False, "kmGoText": "", "kmGoHref": "", "error": "eval_retry_exhausted"}
 
     if state == "guest":
         # 1) ?mode=owner → 로그인 페이지로 유도되어야 한다
@@ -646,13 +648,14 @@ async def kamf_role_checks(page, ev: PageEvents, state: str, vp: str, timeout_ms
                       f"statusText={d['myStatus'][:40]!r} myQr={d['myQr']} myCrm={d['myCrm']} qrNodes={d['qrBox']}"))
         st, err = await go("https://cloud.aidodo.kr/account/?site=kamf")
         try:
-            await page.wait_for_function("()=>{const e=document.getElementById('kmRolePill'); return e && e.innerText.trim().length>0 && e.innerText.trim()!=='손님';}", timeout=6000)
+            await page.wait_for_function("()=>{const e=document.getElementById('kmGoCard'); return e && e.getClientRects().length>0;}", timeout=6000)
         except Exception:
             pass
         d = await eval_dom()
-        out.append(mk("kamf:owner_account", "[kamf 사장님] 통합회원 페이지 사장님 역할 표시",
-                      bool(st and st < 400 and not err and "사장님" in d["kmRolePill"] and d["kmOwnerLink"]),
-                      f"pill={d['kmRolePill']!r} ownerLink={d['kmOwnerLink']} tabs={d['kmTabs']}"))
+        out.append(mk("kamf:owner_account", "[kamf 사장님] 통합회원 페이지 — KAMF 안내 카드·사장님 화면 직행 버튼",
+                      bool(st and st < 400 and not err and d["kmGoCard"] and "/kamf.aidodo.kr" in d["kmGoHref"]
+                           and "KAMF" in d["kmGoText"] and not d["kmTabs"]),
+                      f"card={d['kmGoCard']} href={d['kmGoHref'][:60]!r} text={d['kmGoText'][:60]!r} tabs={d['kmTabs']}"))
         return out
 
     if state == "worker":

@@ -541,6 +541,15 @@
   .km-top .lead{max-width:740px;font-size:13.5px;line-height:1.65}
   .km-top-side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .km-pill{background:#fff3e2;color:#8a4e10;border-color:#f0dcc0}
+  /* KAMF(캄프) 안내 1장 카드 — 2026-12-22 옛 KAMF MY 정리: 사장님 관리는 kamf.aidodo.kr 로 일원화 */
+  .km-go-card{background:linear-gradient(180deg,#fffaf4,#fff);border:1px solid #f0c58e;border-radius:16px;box-shadow:var(--shadow);padding:24px 18px 20px;display:grid;justify-items:center;text-align:center;gap:8px}
+  .km-go-card .km-go-ico{width:54px;height:54px;border-radius:16px;background:#fff3e2;border:1px solid #f0dcc0;display:grid;place-items:center;font-size:22px;font-weight:800;color:#8a4e10;line-height:1}
+  .km-go-card h1{font-size:22px;letter-spacing:-.03em;margin:2px 0 0;word-break:keep-all;line-height:1.35}
+  .km-go-card .lead{font-size:13.5px;line-height:1.65;color:#33415c;max-width:560px;margin:0;word-break:keep-all}
+  .km-go-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;max-width:440px;margin:10px 0 0;padding:16px 18px;border-radius:14px;background:#e07a1f;color:#fff !important;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;text-decoration:none;box-shadow:0 8px 18px rgba(224,122,31,.28)}
+  .km-go-btn:hover{background:#c86812;text-decoration:none}
+  .km-go-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media(max-width:480px){.km-go-card h1{font-size:20px}.km-go-btn{font-size:16px;padding:15px 14px}}
   .km-stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
   .km-stat{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px 14px;
     text-align:left;display:grid;gap:3px;min-width:0;cursor:pointer;color:inherit;font:inherit;
@@ -1125,34 +1134,16 @@
       <a class="sc-link" id="siteBannerLink" href="#" target="_blank" rel="noopener">열기 ↗</a>
     </div>
 
-    <!-- ══ KAMF 가입 기업·매장 전용 MY — owner/kamf 역할 · 캄프 유입(?site=kamf·?mode=owner) 일 때만 표시 ══ -->
+    <!-- ══ KAMF(캄프) 안내 — 2026-12-22 정리: 옛 KAMF MY(내 매장 정보·예약·문의·사전 문진·자동 CRM·무료 시작 전 카드)는 캄프(kamf.aidodo.kr)로 일원화.
+         이 화면은 "캄프 사장님 관리는 KAMF 안에서 바로 하세요" 1장 안내 카드 + 큰 주황 버튼만 보여 준다. ══ -->
     <div id="kamfMy" hidden>
-      <div class="km-top">
-        <div class="km-top-main">
-          <span class="km-kicker" id="kmKicker">KAMF MY · 캄프 사장님 MY</span>
-          <h1 id="kmH1">KAMF MY</h1>
-          <p class="lead" id="kmLead"></p>
-        </div>
-        <div class="km-top-side">
-          <span class="pill km-pill" id="kmRolePill">손님</span>
-          <span class="pill neutral" id="kmConsentPill">—</span>
-          <button type="button" class="btn btn-ghost btn-sm" id="kmRefresh">새로고침</button>
-          <a class="btn btn-ghost btn-sm" id="kmOwnerLink" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">사장님 관리 콘솔 열기 ↗</a>
-        </div>
+      <div class="km-go-card" id="kmGoCard">
+        <span class="km-go-ico" aria-hidden="true">K</span>
+        <p class="km-kicker" id="kmGoKicker" style="margin:0">KAMF · 캄프 사장님 관리</p>
+        <h1 id="kmGoTitle">캄프 사장님 관리는 KAMF 안에서 바로 하세요</h1>
+        <p class="lead" id="kmGoSub">매장 정보·메뉴 편집, 손님 응대, 단골 관리는 KAMF 사장님 화면에서 바로 할 수 있어요.</p>
+        <a class="km-go-btn" id="kmGoBtn" href="https://kamf.aidodo.kr/">KAMF 사장님 화면 열기 →</a>
       </div>
-      <div class="km-gate" id="kmOwnerGate" hidden></div>
-      <div class="km-quick" id="kmQuick" aria-label="내 매장 바로가기"></div>
-      <div class="km-stat-row" id="kmSummary"></div>
-      <nav class="km-tabs" role="tablist" aria-label="KAMF 기업·매장 센터" id="kmTabs"></nav>
-      <div class="km-panels" id="kmPanels">
-        <section class="km-panel" data-km-panel="geo" role="tabpanel"></section>
-        <section class="km-panel" data-km-panel="cs" role="tabpanel" hidden></section>
-        <section class="km-panel" data-km-panel="panc" role="tabpanel" hidden></section>
-        <section class="km-panel" data-km-panel="collab" role="tabpanel" hidden></section>
-        <section class="km-panel" data-km-panel="link" role="tabpanel" hidden></section>
-        <section class="km-panel" data-km-panel="billing" role="tabpanel" hidden></section>
-      </div>
-      <p class="km-note" id="kmFootNote"></p>
     </div>
 
     <!-- ══ AIDODO Trade 입점 기업 전용 MY — ?site=trade 일 때만 표시 ══ -->
@@ -2907,8 +2898,8 @@
       title: { ko: "AIDODO Trade · 입점 기업 MY", en: "AIDODO Trade · listing company MY" },
       sub: { ko: "trade.aidodo.kr — 입점·호가(ASK·BID)·AI 협상·PPR 최종 승인", en: "trade.aidodo.kr — listing · quotes · AI negotiation · PPR approval" } },
     kamf: { ico: "K", href: "https://kamf.aidodo.kr/",
-      title: { ko: "KAMF MY · 캄프 사장님 MY", en: "KAMF MY · owner MY" },
-      sub: { ko: "kamf.aidodo.kr — 내 매장 관리·AI 검색 최적화·문의함·AI 비서 명함·요금제", en: "kamf.aidodo.kr — my store · AI search optimisation · inbox · AI assistant card · billing" } },
+      title: { ko: "KAMF · 캄프 사장님 화면", en: "KAMF · owner screen" },
+      sub: { ko: "kamf.aidodo.kr — 매장 정보·메뉴 편집·손님 응대·단골 관리", en: "kamf.aidodo.kr — store info · menu editing · guest replies · regulars" } },
     pro: { ico: "P", href: "https://pro.aidodo.kr/",
       title: { ko: "AIDODO PRO · 전문가·의뢰 MY", en: "AIDODO PRO · expert & client MY" },
       sub: { ko: "pro.aidodo.kr — 상담·일정·정산", en: "pro.aidodo.kr — consultations · schedule · settlement" } },
@@ -4467,6 +4458,10 @@
     ko: {
       kicker: "KAMF MY · 캄프 사장님 MY",
       h1: "{company} · KAMF MY",
+      goKicker: "KAMF · 캄프 사장님 관리",
+      goTitle: "캄프 사장님 관리는 KAMF 안에서 바로 하세요",
+      goSub: "매장 정보·메뉴 편집, 손님 응대, 단골 관리는 KAMF 사장님 화면에서 바로 할 수 있어요.",
+      goBtn: "KAMF 사장님 화면 열기 →",
       lead: "캄프에 로그인해 무료로 시작한 사장님 전용 MY입니다. 내 매장 관리 · AI 검색 최적화 진단 · 문의함 · AI 비서 명함·피클 가이드 · 사전조율 · 캄프 연동 · 요금제·결제를 이 한 곳에서 확인하고 처리합니다.",
       rolePill: "손님",
       roleOwner: "사장님",
@@ -4750,6 +4745,10 @@
     en: {
       kicker: "KAMF MY · Owner MY",
       h1: "{company} — KAMF MY",
+      goKicker: "KAMF · Owner management",
+      goTitle: "Manage your store right inside KAMF",
+      goSub: "Store info, menu editing, guest replies and regulars are all right on the KAMF owner screen.",
+      goBtn: "Open KAMF owner screen →",
       lead: "The dedicated MY for store owners who signed in and started free on KAMF. Check and handle my store, AI search optimisation, the inbox, AI assistant card & Pickle guide, pre-arrangement, KAMF setup and your plan & billing in one place.",
       rolePill: "Guest",
       roleOwner: "Owner",
@@ -5285,43 +5284,23 @@
     }
   }
 
+  /* 2026-12-22 정리 — cloud의 옛 KAMF MY(내 매장 정보·예약·문의·사전 문진·자동 CRM 카드, 무료 시작 전 요약, GEO·CS·판크·연동·요금 탭)는 걷어냈다.
+     이제 KAMF MY 화면은 "캄프 사장님 관리는 KAMF 안에서 바로 하세요" 1장 안내 카드 + kamf.aidodo.kr 직행 버튼만 보여 준다.
+     (매장 정보·메뉴 편집·예약·문의·손님 질문지·단골 관리는 kamf.aidodo.kr 에서 — 다른 서비스 MY·공통 로그인/SSO 는 그대로) */
   function kmRender() {
     const root = $("#kamfMy");
     if (!root || !state.me) return;
-    const owner = kmIsOwner();
-    root.classList.toggle("km-worker", !owner);
-    try { document.title = owner ? "KAMF MY · 캄프 사장님 MY — AIDODO 통합 회원" : "KAMF MY · 직원·손님 — AIDODO 통합 회원"; } catch (e) {}
-    const name = kmCompany() || "—";
-    const h1 = $("#kmH1"); if (h1) h1.textContent = kt("h1", { company: name });
-    const lead = $("#kmLead"); if (lead) lead.textContent = owner ? kt("lead") : kt("leadWorker");
-    const kick = $("#kmKicker"); if (kick) kick.textContent = owner ? kt("kicker") : kt("kickerWorker");
-    const pill = $("#kmRolePill"); if (pill) pill.textContent = owner ? (state.isAdmin && kmIsForced() ? kt("adminPreview") : kt("roleOwner")) : kt("roleWorker");
-    const rf = $("#kmRefresh"); if (rf) rf.textContent = kt("refresh");
-    const ol = $("#kmOwnerLink"); if (ol) { ol.hidden = !owner; ol.textContent = kt("ownerLink"); }
-    const cp = $("#kmConsentPill"); if (cp) cp.hidden = !owner;
-    if (!owner && siteContext() === "kamf") {
-      const bt = $("#siteBannerTitle"); if (bt) bt.textContent = kt("kickerWorker");
-      const bs = $("#siteBannerSub"); if (bs) bs.textContent = kt("bannerWorkerSub");
-    }
-    const fn = $("#kmFootNote"); if (fn) fn.innerHTML = owner ? kt("footNote") : "";
-    kmRenderGate();
-    kmRenderQuick();
-    const tabsNav = $("#kmTabs"); if (tabsNav) tabsNav.hidden = !owner;
-    const sumBox = $("#kmSummary"); if (sumBox) sumBox.hidden = !owner;
-    const panBox = $("#kmPanels"); if (panBox) panBox.hidden = !owner;
-    if (!owner) return;
-    kmRenderTabs();
-    kmRenderSummary();
-    kmRenderGeo();
-    kmRenderCs();
-    kmRenderPanc();
-    kmRenderCollab();
-    kmRenderLink();
-    kmRenderBilling();
-    $$("#kmPanels [data-km-panel]").forEach((p) => { p.hidden = p.getAttribute("data-km-panel") !== KM.tab; });
+    root.classList.remove("km-worker");
+    const kick = $("#kmGoKicker"); if (kick) kick.textContent = kt("goKicker");
+    const h1 = $("#kmGoTitle"); if (h1) h1.textContent = kt("goTitle");
+    const sub = $("#kmGoSub"); if (sub) sub.textContent = kt("goSub");
+    const btn = $("#kmGoBtn"); if (btn) btn.textContent = kt("goBtn");
+    try { document.title = kt("goTitle") + " — AIDODO 통합 회원"; } catch (e) {}
   }
 
   function kmShowTab(tab) {
+    /* 옛 KAMF MY 탭·패널 DOM 은 제거됨 — 안내 카드 모드에서는 탭 이동·GEO 진단 호출을 하지 않는다. */
+    if (!document.querySelector("#kmPanels [data-km-panel]")) return;
     if (!KM_TABS.includes(tab)) tab = "geo";
     KM.tab = tab;
     $$("#kmPanels [data-km-panel]").forEach((p) => { p.hidden = p.getAttribute("data-km-panel") !== tab; });
@@ -5411,14 +5390,11 @@
   }
   function kmEnter() {
     KM.local = null;
-    KM.tab = kmTabFromUrl();
     kmRender();
-    if (kmIsOwner()) {
-      kmLoadMatched();
-      kmShowTab(KM.tab);
-    }
+    /* 2026-12-22 — 옛 KAMF MY 의 매장 매칭 조회·탭 로딩(유료 GEO 진단 포함)은 하지 않는다. 안내 카드만 그린다. */
   }
   async function kmRefreshAll() {
+    if (!document.querySelector("#kmPanels [data-km-panel]")) { kmRender(); return; }
     KM.local = null; KM.geo = null; KM.geoAt = 0; KM.matched = null; KM.matchedChecked = false;
     KM.inv = null; KM.invState = "idle"; KM.actions = null; KM.geoErr = ""; KM.visErr = "";
     try {
