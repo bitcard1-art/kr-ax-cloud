@@ -1197,7 +1197,7 @@ def build_markdown(report: dict, base_results, lang_results, api_job):
     out.append("## 🧭 도도 광장 TRACE·정본 기준 대조")
     out.append("")
     out.append(f"- 기준 시각: {bl.get('fetched_at')} · 정본 통합 DB **{c.get('total_str', '?')}** ({c.get('total_short', '?')}) · 매장 {c.get('stores', 0):,} · 리드 {c.get('leads', 0):,}")
-    out.append(f"- 조직 정본: **{org.get('divisions')}본부 + {org.get('expert_desks')}전문 데스크 · {org.get('people', 100)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 99)} · 전문 영업 {org.get('new_sales', 39)}) · 판크 {org.get('panc_cards', 100)}장** (as_of {bl.get('as_of', '?')})")
+    out.append(f"- 조직 정본: **{org.get('divisions')}본부 + {org.get('expert_desks')}전문 데스크 · {org.get('people', 276)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 275)} · 전문 영업 {org.get('new_sales', 39)}) · {org.get('countries', 50)}개국 · 판크 {org.get('panc_cards', 276)}장(총 {org.get('total_capacity', 300)}·여유 {org.get('reserve', 24)})** (as_of {bl.get('as_of', '?')})")
     out.append(f"- 오늘(도도 광장) TRACE {wl.get('today_count', 0)}건 · 최근 24h 참고 {wl.get('recent_count', 0)}건")
     out.append("")
     if wl.get("today"):
@@ -1373,7 +1373,7 @@ def post_worklog(report: dict, is_test: bool):
     bl = (report.get("results") or {}).get("baseline") or {}
     bc, bo, bw = bl.get("canonical") or {}, bl.get("org") or {}, bl.get("worklog") or {}
     if bc or bo:
-        lines.append(f"기준(도도 광장 TRACE·정본 직접 조회): 오늘 TRACE {bw.get('today_count', 0)}건 · 통합 DB {bc.get('total_str', '?')}({bc.get('total_short', '?')}) · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 100)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 99)} · 전문 영업 {bo.get('new_sales', 39)}) · 판크 {bo.get('panc_cards', 100)}장")
+        lines.append(f"기준(도도 광장 TRACE·정본 직접 조회): 오늘 TRACE {bw.get('today_count', 0)}건 · 통합 DB {bc.get('total_str', '?')}({bc.get('total_short', '?')}) · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 276)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 275)} · 전문 영업 {bo.get('new_sales', 39)}) · {bo.get('countries', 50)}개국 · 판크 {bo.get('panc_cards', 276)}장")
     if fails:
         lines.append("")
         lines.append("주요 이상(FAIL):")
@@ -1406,7 +1406,7 @@ def post_worklog(report: dict, is_test: bool):
         "visibility": "internal",
         "is_test": bool(is_test),
         "share": {
-            "knowhow": "도도 광장 TRACE·정본(/v1/ontology/facts·/v1/public/stats)을 먼저 조회해 조직(13본부+2데스크·100명 체제·판크 100명 패밀리)과 통합 DB 수치(1.16억+)가 플랫폼별로 일치하는지 교차 검증합니다.",
+            "knowhow": "도도 광장 TRACE·정본(/v1/ontology/facts·/v1/public/stats)을 먼저 조회해 조직(13본부+2데스크·276명 체제·50개국·판크 276명 패밀리)과 통합 DB 수치(1.16억+)가 플랫폼별로 일치하는지 교차 검증합니다.",
             "caution": "실제 운영 데이터 변조 금지 — 리뷰 POST 차단 검사는 빈 본문({})으로만, 장애 모의는 route 503/abort로만 합니다.",
             "follow_up": ("FAIL 항목은 오태훈 본부장(기술·인프라 본부)이 확인 후 수정하고, 다음 주기 QA에서 재검증합니다." if fails else None),
         },
@@ -1474,11 +1474,14 @@ def fetch_baseline():
     st, facts = _get_json_retry("/v1/ontology/facts")
     if st == 200 and isinstance(facts, dict):
         org = facts.get("organization") or {}
-        # 2026-12-21 의장 승인 100명 체제 정본 — 의장 1 + AI 직원 99(기존 60 + 신규 전문 영업 39) · 판크 명함 100장
-        # (구 /v1/ontology/facts 의 seats=65·panc_cards=61 은 구 체제 수치라 QA 정본에서 분리해 100명 체제를 기준으로 삼는다)
+        # 2026-12-22 정본 276명 체제 — 의장 1 + AI 직원 275(기존 99 + 매트릭스 144 + 씨앗 32) · 50개국 · 판크 명함 276장(총 300·여유 24)
         b["org"] = {k: org.get(k) for k in ("divisions", "expert_desks", "division_codes",
-                                            "division_heads_and_desk_heads", "team_leads_and_staff")}
-        b["org"].update({"people": 100, "ai_staff": 99, "new_sales": 39, "panc_cards": 100})
+                                            "division_heads_and_desk_heads", "team_leads_and_staff",
+                                            "composition", "existing_staff", "matrix_and_seed")}
+        b["org"].update({"people": org.get("people", 276), "ai_staff": org.get("ai_staff", 275),
+                         "new_sales": org.get("new_sales", 39), "panc_cards": org.get("panc_cards", 276),
+                         "countries": org.get("countries", 50), "reserve": org.get("reserve", 24),
+                         "total_capacity": org.get("total_capacity", 300)})
         b["as_of"] = facts.get("as_of")
     else:
         b["errors"].append(f"ontology/facts HTTP {st}")
@@ -1611,7 +1614,7 @@ async def run_xcheck(holder, args, baseline):
     wl = baseline.get("worklog") or {}
     checks.append(mk("xcheck:baseline", "[기준] 도도 광장 TRACE·정본 API 직접 조회", bl_ok,
                      "; ".join(baseline.get("errors") or []) if not bl_ok else
-                     f"통합DB {c.get('total_str')} ({c.get('total_short')}) · {org.get('divisions')}본부+{org.get('expert_desks')}데스크 · {org.get('people', 100)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 99)} · 전문 영업 {org.get('new_sales', 39)}) · 판크 {org.get('panc_cards', 100)}장 · 오늘 TRACE {wl.get('today_count')}건 · 최근 {wl.get('recent_count')}건"))
+                     f"통합DB {c.get('total_str')} ({c.get('total_short')}) · {org.get('divisions')}본부+{org.get('expert_desks')}데스크 · {org.get('people', 276)}명 체제(의장 1 + AI 직원 {org.get('ai_staff', 275)} · 전문 영업 {org.get('new_sales', 39)}) · {org.get('countries', 50)}개국 · 판크 {org.get('panc_cards', 276)}장 · 오늘 TRACE {wl.get('today_count')}건 · 최근 {wl.get('recent_count')}건"))
 
     # 2) 통합 DB 수치 교차
     total = c.get("unified_total") or 0
@@ -1657,19 +1660,20 @@ async def run_xcheck(holder, args, baseline):
     checks.append(mk("xcheck:db_consistency", "[교차] 통합 DB 정본 수치 — aidodo·job 일치 (KAMF 지도 중심 첫 화면 숫자판 미노출)", not db_missing and not db_conflicts,
                      f"정본 {total_str}({short}) · 매장 {stores_str} · 리드 {leads_str}" + (f" | 누락: {', '.join(db_missing[:6])}" if db_missing else "") + (f" | 불일치: {', '.join(db_conflicts[:6])}" if db_conflicts else "") + " · KAMF 지도 중심 첫 화면은 내부 DB 숫자판 미노출 정본"))
 
-    # 3) 조직 수치 교차 — 2026-12-21 의장 승인 100명 체제(의장 1 + AI 직원 99 · 신규 전문 영업 39 · 13+2 본부/데스크)
+    # 3) 조직 수치 교차 — 2026-12-22 정본 276명 체제(의장 1 + AI 직원 275 · 전문 영업 39 · 50개국 · 13+2 본부/데스크)
     divisions, desks = org.get("divisions"), org.get("expert_desks")
-    people, ai_staff, new_sales, cards = org.get("people", 100), org.get("ai_staff", 99), org.get("new_sales", 39), org.get("panc_cards", 100)
+    people, ai_staff, new_sales, cards = org.get("people", 276), org.get("ai_staff", 275), org.get("new_sales", 39), org.get("panc_cards", 276)
+    countries, reserve, total_cap = org.get("countries", 50), org.get("reserve", 24), org.get("total_capacity", 300)
     org_missing, org_stale = [], []
     if divisions and desks:
         aid, jobt, offt = pages["aidodo"]["text"], pages["job"]["text"], pages["office"]["text"]
-        for label, txt, toks in (("aidodo", aid, [f"{people}명", f"AI 직원 {ai_staff}", f"전문 영업 {new_sales}", "13+2 본부", "전문 데스크"]),
-                                 ("job", jobt, [f"{divisions}대 본부", f"전문 데스크 {desks}", f"{people}명"]),
+        for label, txt, toks in (("aidodo", aid, [f"{people}명", f"AI 직원 {ai_staff}", f"전문 영업 {new_sales}", f"{countries}개국", "13+2 본부", "전문 데스크", f"{cards}/300"]),
+                                 ("job", jobt, [f"{divisions}대 본부", f"전문 데스크 {desks}", f"{people}명", f"{countries}개국"]),
                                  ("office", offt, [f"판크 {cards}명 패밀리"] if cards else [])):
             for t in toks:
                 if t not in txt:
                     org_missing.append(f"{label}:{t}")
-            for bad in ("65석", "63명", "61명"):
+            for bad in ("100명 체제", "AI 직원 99", "65석", "63명", "61명"):
                 if bad in txt:
                     org_stale.append(f"{label}:{bad}")
         for h in baseline.get("org_heads") or []:
@@ -1679,11 +1683,12 @@ async def run_xcheck(holder, args, baseline):
             if q.get("name") and q["name"] not in aid:
                 org_missing.append(f"aidodo:{q['name']}")
         det["org"] = {"canonical": {"divisions": divisions, "expert_desks": desks, "people": people, "ai_staff": ai_staff,
-                                     "new_sales": new_sales, "panc_cards": cards, "heads": baseline.get("org_heads")},
+                                     "new_sales": new_sales, "panc_cards": cards, "countries": countries,
+                                     "reserve": reserve, "total_capacity": total_cap, "heads": baseline.get("org_heads")},
                       "missing": org_missing, "stale": org_stale}
-    checks.append(mk("xcheck:org_consistency", "[교차] 조직 정본 수치 — aidodo·job·office 100명 체제(의장 1 + AI 직원 99 · 전문 영업 39 · 13+2) 일치",
+    checks.append(mk("xcheck:org_consistency", "[교차] 조직 정본 수치 — aidodo·job·office 276명 체제(의장 1 + AI 직원 275 · 전문 영업 39 · 50개국 · 13+2) 일치",
                      divisions is not None and not org_missing and not org_stale,
-                     f"정본 {divisions}본부+{desks}데스크 · {people}명 체제(의장 1 + AI 직원 {ai_staff} · 전문 영업 {new_sales}) · 판크 {cards}명 패밀리"
+                     f"정본 {divisions}본부+{desks}데스크 · {people}명 체제(의장 1 + AI 직원 {ai_staff} · 전문 영업 {new_sales}) · {countries}개국 · 판크 {cards}명 패밀리 · 여유 {reserve}/총 {total_cap}"
                      + (f" | 누락: {', '.join(org_missing[:8])}" if org_missing else "")
                      + (f" | 구 표기: {', '.join(org_stale[:6])}" if org_stale else "")))
 
@@ -2112,7 +2117,7 @@ async def amain(args):
     baseline = await asyncio.to_thread(fetch_baseline)
     if not args.quiet:
         bc, bo, bw = (baseline.get("canonical") or {}), (baseline.get("org") or {}), (baseline.get("worklog") or {})
-        print(f"[baseline] DB {bc.get('total_str')} · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 100)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 99)} · 전문 영업 {bo.get('new_sales', 39)}) · 판크 {bo.get('panc_cards', 100)}명 패밀리 · 오늘 TRACE {bw.get('today_count')}건 · errors={baseline.get('errors')}", flush=True)
+        print(f"[baseline] DB {bc.get('total_str')} · {bo.get('divisions')}본부+{bo.get('expert_desks')}데스크 · {bo.get('people', 276)}명 체제(의장 1 + AI 직원 {bo.get('ai_staff', 275)} · 전문 영업 {bo.get('new_sales', 39)}) · {bo.get('countries', 50)}개국 · 판크 {bo.get('panc_cards', 276)}명 패밀리 · 오늘 TRACE {bw.get('today_count')}건 · errors={baseline.get('errors')}", flush=True)
     run_base_phase = not (args.only_langs or args.only_xcheck or args.only_edge)
     run_lang_phase = (not args.skip_langs) and not (args.only_xcheck or args.only_edge)
     want_x = (not args.skip_xcheck) and (not args.only_edge) and (not args.only_langs)

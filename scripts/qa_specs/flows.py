@@ -87,8 +87,8 @@ async def _flow_canonical_sum(http_fn):
     return [
         _check("flow:canonical_stats", "[정본] /v1/public/stats 통합 DB 수치 = 항목 합산 정합",
                ok, f"unified_total={total:,} vs 합산={ssum:,} (Overture {parts['overture_rows']:,}+매장 {parts['stores']:,}+리드 {parts['leads']:,}+중소기업 {parts['kr_companies']:,}+공공 {parts['public_institutions']:,}+G2B {parts['g2b_awards']:,})"),
-        _check("flow:canonical_org", "[정본] /v1/ontology/facts 조직 정본(13본부+2전문 데스크) — 100명 체제 화면 정본은 xcheck:org_consistency",
-               ok2, f"divisions={org.get('divisions')} desks={org.get('expert_desks')}"),
+        _check("flow:canonical_org", "[정본] /v1/ontology/facts 조직 정본(13본부+2전문 데스크) — 276명 체제 화면 정본은 xcheck:org_consistency",
+               ok2, f"divisions={org.get('divisions')} desks={org.get('expert_desks')} people={org.get('people')} ai_staff={org.get('ai_staff')} countries={org.get('countries')}"),
     ]
 
 
