@@ -1421,6 +1421,7 @@
   var OFF = {"ko": ["<b>운영 법인</b> 주식회사 케이알시스 (KRSYS Inc., <a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>, 2006년 설립) · 대표이사·의장 이영도 (Youngdo Lee, 작가 리노) · 사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 본사 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082) · 대표전화 1544-7668 (02-1544-7668) · 문의 cs@<a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>", "AX Cloud — Starter 세팅비 300만 원 + 월 150만 원 · Pro 세팅비 500만 원 + 월 300만 원 · 4주 파일럿 PoC 500만 원 · Enterprise 기본 구축비 1,500만 원 + 연동 모듈당 300만 원(부가세 별도)."], "en": ["<b>Operator</b> KRSYS Inc. (주식회사 케이알시스, <a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>, founded 2006) · CEO &amp; Chairman Youngdo Lee (Lino) · Business registration no. 214-87-82859 · E-commerce registration No. 2014-Gyeonggi-Gwangmyeong-0064 · HQ: 47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea · Tel 1544-7668 (+82-2-1544-7668) · Contact cs@<a href=\"https://www.krsys.net\" target=\"_blank\" rel=\"noopener\">krsys.net</a>", "AX Cloud — Starter KRW 3M setup + KRW 1.5M/month · Pro KRW 5M setup + KRW 3M/month · 4-week pilot PoC KRW 5M · Enterprise KRW 15M base + KRW 3M per integration module (VAT excluded)."]};
   var LABEL = {"ko": "AIDODO 공식 정보 · 운영 법인", "en": "AIDODO official information · Operator"};
   var HLANG = {"ko": "ko", "en": "en", "ja": "ja", "vi": "vi", "zh": "zh-Hans"};
+  var OGL = {"ko": "AIDODO 전체 276명 조직도 (50개국 · 필터형) →", "en": "AIDODO full 276-agent org chart (50 countries · filterable) →"};
   function langNow() {
     var l = (document.documentElement.getAttribute('lang') || 'ko').toLowerCase();
     if (l.indexOf('zh') === 0) return 'zh';
@@ -1437,6 +1438,8 @@
     var p1 = sec.querySelector('[data-off="org"]'), p2 = sec.querySelector('[data-off="note"]');
     if (p1) p1.innerHTML = OFF[l][0];
     if (p2) p2.innerHTML = OFF[l][1];
+    var p3 = sec.querySelector('[data-org-link] a');
+    if (p3) p3.textContent = OGL[l] || OGL.ko;
     sec.setAttribute('lang', HLANG[l] || l);
     sec.setAttribute('aria-label', LABEL[l] || LABEL.ko);
   }
