@@ -186,7 +186,7 @@
     linkPrivacy: "Privacy",
     bizName: "KRSYS Inc. · CEO Youngdo Lee",
     bizReg: "Business registration 214-87-82859 · Mail-order sales 2014-Gyeonggi-Gwangmyeong-0064",
-    bizAddr: "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea",
+    bizAddr: "47-70, Hanbora 2-ro, Giheung-gu, Yongin-si, Gyeonggi-do 17082, Republic of Korea",
   };
 
   var i18nNodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
