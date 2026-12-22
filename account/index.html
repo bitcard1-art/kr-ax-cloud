@@ -1761,6 +1761,7 @@
     ssoOnly: false,    // SSO 쿠키(aidodo_sid)만으로 로그인된 상태 — localStorage 세션 없이 대시보드 진입
     providers: { google: false, kakao: false, naver: false }, // auth/v1/settings 로 확인한 제공자 상태
     providersLoaded: false,
+    nativeApp: "",     // Android 앱 WebView 에서 연 경우 'kamf'|'pro'|'showcase' — 소셜 로그인을 외부 브라우저에서 받아 앱으로 되돌린다
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -7827,6 +7828,81 @@
     if (box.hidden) hideSocialNote();
   }
 
+  // ── 네이티브 앱(Android WebView) 소셜 로그인 복귀 ─────────────────────────
+  //  · 앱 WebView 안에서 accounts.google.com 을 직접 열면 Google 이 disallowed_useragent 로 막는다.
+  //    (앱에서는 supabase authorize 호스트가 allowNavigation 밖이라 Capacitor 가 외부 브라우저로 연다 → OAuth 는 외부 브라우저에서 진행)
+  //  · 외부 브라우저로 돌아온 콜백(#access_token=…)의 세션은 그 브라우저에만 생기므로,
+  //    앱 스킴(aidodo-<app>://auth-return?to=<콜백 주소>)으로 토큰 주소를 앱에 넘겨
+  //    앱 WebView 안 계정 페이지가 다시 받아 SSO 쿠키(aidodo_sid)를 만들게 한다.
+  const NATIVE_APP_SCHEMES = { "kr.aidodo.kamf": "aidodo-kamf", "kr.aidodo.pro": "aidodo-pro", "kr.aidodo.showcase": "aidodo-showcase" };
+  const NATIVE_APP_KEYS = { "kr.aidodo.kamf": "kamf", "kr.aidodo.pro": "pro", "kr.aidodo.showcase": "showcase" };
+  function isNativeWebView() {
+    try { return !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()); } catch { return false; }
+  }
+  function nativeQueryApp() {
+    try {
+      const v = String(new URLSearchParams(location.search || "").get("native") || "").toLowerCase();
+      return NATIVE_APP_SCHEMES["kr.aidodo." + v] ? v : "";
+    } catch { return ""; }
+  }
+  async function detectNativeApp() {
+    state.nativeApp = nativeQueryApp();
+    if (state.nativeApp || !isNativeWebView()) return;
+    try {
+      const info = await window.Capacitor.Plugins.App.getInfo();
+      const id = info && (info.id || info.appId || "");
+      const key = NATIVE_APP_KEYS[id];
+      if (key) state.nativeApp = key;
+    } catch { /* 플러그인 없음 — 웹과 동일하게 동작 */ }
+  }
+  // 네이티브 WebView 가 이어받을 콜백 주소 — 현재 쿼리(site·next·native …)는 유지하고 토큰은 해시로만 싣는다.
+  function nativeCallbackUrl() {
+    const s = state.session || {};
+    const q = new URLSearchParams(location.search || "");
+    ["code", "access_token", "refresh_token", "expires_in", "expires_at", "token_type", "type", "provider_token", "provider_refresh_token", "error", "error_description", "error_code"].forEach((k) => q.delete(k));
+    const h = new URLSearchParams();
+    if (s.access_token) h.set("access_token", s.access_token);
+    if (s.refresh_token) h.set("refresh_token", s.refresh_token);
+    h.set("expires_in", String(Math.max(60, Math.floor(((s.expires_at || 0) - Date.now()) / 1000) || 3600)));
+    h.set("token_type", "bearer");
+    return location.origin + location.pathname + (q.toString() ? "?" + q.toString() : "") + "#" + h.toString();
+  }
+  function showNativeReturn(appKey, callbackUrl, reason) {
+    try { clearSession(); } catch { /* noop */ }
+    const scheme = NATIVE_APP_SCHEMES["kr.aidodo." + appKey] || "";
+    const deep = scheme ? scheme + "://auth-return?to=" + encodeURIComponent(callbackUrl || location.href) : "";
+    let box = document.getElementById("nativeReturnBox");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "nativeReturnBox";
+      box.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#FBFAF7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:15px/1.6 -apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;color:#0F172A;";
+      box.innerHTML =
+        '<div style="font-size:40px">🔐</div>' +
+        '<div id="nativeReturnTitle" style="font-size:19px;font-weight:800">AIDODO 앱으로 돌아갑니다</div>' +
+        '<div id="nativeReturnSub" style="color:#475569;max-width:340px">Google 로그인이 끝났습니다. 잠시 후 앱이 열립니다. 열리지 않으면 아래 버튼을 눌러 주세요.<br><span style="font-size:13px">Returning to the AIDODO app. If it does not open, tap the button below.</span></div>' +
+        '<a id="nativeReturnBtn" href="#" style="display:inline-block;padding:14px 22px;border-radius:12px;background:#0E5B52;color:#fff;font-weight:800;text-decoration:none">AIDODO 앱으로 돌아가기</a>';
+      document.body.appendChild(box);
+    }
+    if (reason) {
+      const ttl = document.getElementById("nativeReturnTitle"), sub = document.getElementById("nativeReturnSub");
+      if (ttl) ttl.textContent = reason === "access_denied" ? "로그인이 취소되었습니다" : "로그인하지 못했습니다";
+      if (sub) sub.innerHTML = (reason === "access_denied" ? "앱으로 돌아가 다시 시도해 주세요." : "앱으로 돌아가 다시 시도해 주세요. 문제가 계속되면 support@aidodo.kr 로 알려 주세요.") + '<br><span style="font-size:13px">Return to the app and try again.</span>';
+    }
+    const btn = document.getElementById("nativeReturnBtn");
+    if (btn && deep) {
+      btn.setAttribute("href", deep);
+      btn.addEventListener("click", (ev) => { ev.preventDefault(); location.href = deep; });
+    }
+    if (deep && !reason) setTimeout(() => { try { location.href = deep; } catch { /* noop */ } }, 450);
+    return true;
+  }
+  // 외부 브라우저에서 콜백을 받았고, 앱에서 시작한 로그인이면 토큰 주소를 앱으로 넘긴다(앱 WebView 가 재생).
+  function handoffToNativeApp(hasSession) {
+    if (isNativeWebView() || !state.nativeApp) return false;
+    const target = hasSession ? nativeCallbackUrl() : location.href;
+    return showNativeReturn(state.nativeApp, target);
+  }
+
   // OAuth redirectTo — 현재 URL 의 ?site= · ?redirect= (· next · return_to) 를 보존한 계정 페이지 주소.
   function socialRedirectUrl() {
     let u;
@@ -7834,6 +7910,7 @@
     const cur = new URLSearchParams(location.search || "");
     const keep = new URLSearchParams();
     ["site", "redirect", "next", "return_to"].forEach((k) => { const v = cur.get(k); if (v) keep.set(k, v); });
+    if (state.nativeApp) keep.set("native", state.nativeApp);
     u.search = keep.toString();
     u.hash = "";
     return u.toString();
@@ -8152,6 +8229,7 @@
     const site = cur.get("site"); if (site) keep.set("site", site);
     keep.set("all", "1");
     const lang = cur.get("lang"); if (lang) keep.set("lang", lang);
+    if (state.nativeApp) keep.set("native", state.nativeApp);
     u.search = keep.toString();
     u.hash = "";
     return u.toString();
@@ -8641,6 +8719,8 @@
     const linking = readLinkPending();
     if (parsed.error) {
       stripAuthParams();
+      // 앱에서 시작한 소셜 로그인이 외부 브라우저에서 취소·실패로 돌아오면 앱으로 되돌린다.
+      if (handoffToNativeApp(false)) return true;
       if (linking) {
         // 연결 실패·취소 — 로그인 화면으로 내보내지 않고 대시보드에서 안내한다.
         clearLinkPending();
@@ -8665,6 +8745,9 @@
         return true;
       }
     }
+    // 앱에서 시작한 로그인인데 콜백이 외부 브라우저에 떨어졌다 — 토큰 주소를 앱 WebView 로 넘긴다.
+    // (앱 WebView 안 콜백이면 isNativeWebView()=true 라 그대로 below afterAuth 가 SSO 쿠키까지 만든다.)
+    if (handoffToNativeApp(true)) return true;
     stripAuthParams();
     if (parsed.type === "recovery") {
       $("#loginForm").classList.add("hidden");
@@ -9116,6 +9199,7 @@
     state.showAll = siteAllMode();
     applyLang();
     await loadConfig();
+    await detectNativeApp();
     renderSignupRoles();
     refreshLoginNotice();
     // 간편 로그인 제공자 상태(Supabase auth/v1/settings) — 화면을 막지 않도록 기다리지 않고 확인한다.
