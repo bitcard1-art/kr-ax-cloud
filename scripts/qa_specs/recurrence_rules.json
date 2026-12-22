@@ -59,8 +59,68 @@
    "origin": "recurrence",
    "added_at": "2026-12-21 18:53:23 +0700",
    "note": "2026-12-21 18:30 검수미 — ① pro 정적 무반응은 sweep 이 section[data-view] 뷰 컨테이너를 버튼으로 오인한 엔진 오탐 → SWEEP_COLLECT_JS 상호작용 요소만 수집으로 치유 ② job 5개국어 한글 잔존(297자)은 호소처 카드 전화 태그 미번역 → 태그 P() 5개국어화·현지어 낭독문 data-i18n-ignore 처리로 치유(PASS 0)"
+  },
+  {
+   "id": "recur_cs_org_link_i18n_localized",
+   "site": "cs",
+   "feature": "다국어 · 푸터 276명 조직도 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": ".aidodo-official [data-org-link] a",
+   "label": "[재발 방지] cs 푸터 — 276명 조직도 링크 현지화 요소 유지(비한국어 페이지 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-22 18:43:59 +0700",
+   "note": "2026-12-22 18:30 검수미 — 2단계 agent-finder/org 배포로 푸터 [data-org-link] 정적 한글 문구가 en/ja/vi/zh 페이지에 잔존(WARN 11자) → cs·cloud·pay footer apply()에 OGL 5개국어 라벨 주입으로 치유(commits cs 8bb1836 · cloud 9daaafc · pay 6bf2d8b) → --only-langs 재검증 9/9 PASS 0자. pro·showcase는 동시 작업(showcase-pro) 중이어서 미수정."
+  },
+  {
+   "id": "recur_cloud_org_link_i18n_localized",
+   "site": "cloud",
+   "feature": "다국어 · 푸터 276명 조직도 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": ".aidodo-official [data-org-link] a",
+   "label": "[재발 방지] cloud 푸터 — 276명 조직도 링크 현지화 요소 유지(EN 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-22 18:43:59 +0700",
+   "note": "2026-12-22 18:30 검수미 — 2단계 agent-finder/org 배포로 푸터 [data-org-link] 정적 한글 문구가 en/ja/vi/zh 페이지에 잔존(WARN 11자) → cs·cloud·pay footer apply()에 OGL 5개국어 라벨 주입으로 치유(commits cs 8bb1836 · cloud 9daaafc · pay 6bf2d8b) → --only-langs 재검증 9/9 PASS 0자. pro·showcase는 동시 작업(showcase-pro) 중이어서 미수정."
+  },
+  {
+   "id": "recur_pay_org_link_i18n_localized",
+   "site": "pay",
+   "feature": "다국어 · 푸터 276명 조직도 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": ".aidodo-official [data-org-link] a",
+   "label": "[재발 방지] pay 푸터 — 276명 조직도 링크 현지화 요소 유지(비한국어 페이지 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-22 18:43:59 +0700",
+   "note": "2026-12-22 18:30 검수미 — 2단계 agent-finder/org 배포로 푸터 [data-org-link] 정적 한글 문구가 en/ja/vi/zh 페이지에 잔존(WARN 11자) → cs·cloud·pay footer apply()에 OGL 5개국어 라벨 주입으로 치유(commits cs 8bb1836 · cloud 9daaafc · pay 6bf2d8b) → --only-langs 재검증 9/9 PASS 0자. pro·showcase는 동시 작업(showcase-pro) 중이어서 미수정."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-21 18:53:23 +0700"
+ "updated_at": "2026-12-22 18:43:59 +0700"
 }
