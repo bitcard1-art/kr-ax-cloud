@@ -1,0 +1,129 @@
+{
+ "checks": [
+  {
+   "name": "비로그인: 로그인 화면 표시",
+   "ok": true,
+   "detail": "{'loginVisible': True, 'appHidden': True, 'appVisible': False, 'partnersText': False, 'navPartners': 1, 'navVisible': False, 'viewPartnersHidden': True, 'head': 'AX Cloud AIDODO 13개 도메인 · 통합 관리자 관리자 로그인 통합 로그인(cloud.aidodo.kr/account/)에서 관리자 '}"
+  },
+  {
+   "name": "비로그인: 파트너 관리·관리자 메뉴 미노출",
+   "ok": true,
+   "detail": "{'loginVisible': True, 'appHidden': True, 'appVisible': False, 'partnersText': False, 'navPartners': 1, 'navVisible': False, 'viewPartnersHidden': True, 'head': 'AX Cloud AIDODO 13개 도메인 · 통합 관리자 관리자 로그인 통합 로그인(cloud.aidodo.kr/account/)에서 관리자 '}"
+  },
+  {
+   "name": "1440: 관리자 로그인 · 사이드 메뉴 '🤝 글로벌 파트너 관리'",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "1440: #view-partners 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 배지 문구",
+   "ok": true,
+   "detail": "준비 중 · 샘플 미리보기(실제 DB 연결 전)"
+  },
+  {
+   "name": "1440: 파이프라인 6열",
+   "ok": true,
+   "detail": "['received', 'panc', 'video', 'pilot', 'signed', 'sunset']"
+  },
+  {
+   "name": "1440: 카드 10장 · 5개국",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 정산 8행 · 권역 4행",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 카드 다음 단계 이동 미리보기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440: 권역 해제 시뮬레이션 → 기존 고객 보호 유지(1→3)",
+   "ok": true,
+   "detail": "1->3"
+  },
+  {
+   "name": "1440: 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 1440, 'iw': 1440}"
+  },
+  {
+   "name": "1440: 스크린샷 저장",
+   "ok": true,
+   "detail": "/workspace/downloads/admin-partners-manage-live-1440.png"
+  },
+  {
+   "name": "390: 관리자 로그인 · 사이드 메뉴 '🤝 글로벌 파트너 관리'",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "390: #view-partners 표시",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 배지 문구",
+   "ok": true,
+   "detail": "준비 중 · 샘플 미리보기(실제 DB 연결 전)"
+  },
+  {
+   "name": "390: 파이프라인 6열",
+   "ok": true,
+   "detail": "['received', 'panc', 'video', 'pilot', 'signed', 'sunset']"
+  },
+  {
+   "name": "390: 카드 10장 · 5개국",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 정산 8행 · 권역 4행",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 카드 다음 단계 이동 미리보기",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390: 권역 해제 시뮬레이션 → 기존 고객 보호 유지(1→3)",
+   "ok": true,
+   "detail": "1->3"
+  },
+  {
+   "name": "390: 가로 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  },
+  {
+   "name": "390: 스크린샷 저장",
+   "ok": true,
+   "detail": "/workspace/downloads/admin-partners-manage-live-390.png"
+  },
+  {
+   "name": "라이브 미리보기 중 파트너 API(/v1/partner*) 요청 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "관리자 메뉴 격리 CRITICAL 0 — /account/ 비로그인",
+   "ok": true,
+   "detail": "{'hits': [], 'adminLinks': [], 'widget': [], 'menu': ''}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "partner_api_requests": [],
+ "ok": true
+}
