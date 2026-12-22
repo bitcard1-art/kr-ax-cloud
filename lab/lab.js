@@ -529,7 +529,16 @@
     },
   ];
   function solutions() {
-    return (state.catalog && state.catalog.solutions) || FALLBACK_SOLUTIONS;
+    var list = (state.catalog && state.catalog.solutions) || FALLBACK_SOLUTIONS;
+    // 고객 화면 표기 정리: 카탈로그 API의 해요체 용어(오케스트레이션)를 쉬운 말로 바꿔 보여 준다.
+    return (list || []).map(function (s) {
+      if (!s || typeof s !== "object") return s;
+      var o = Object.assign({}, s);
+      ["name", "short", "tagline", "desc"].forEach(function (k) {
+        if (typeof o[k] === "string") o[k] = o[k].replace(/오케스트레이션/g, "자동화");
+      });
+      return o;
+    });
   }
   function solutionOf(id) {
     var list = solutions();
