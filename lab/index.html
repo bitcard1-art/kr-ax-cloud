@@ -92,7 +92,7 @@
 <section class="lab-hero">
   <div class="container lab-hero-grid">
     <div>
-      <span class="lab-eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">AIDODO AI Lab · 기업용 AI 실증관 — 로그인 없이 3단계</span></span>
+      <span class="lab-eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">AIDODO AI Lab · 개발자 실증 화면 — 로그인 없이 3단계</span></span>
       <h1 data-i18n="heroH">우리 회사 데이터로<br><em>실증</em>하고,<br>그대로 가져갑니다</h1>
       <p class="lab-lead" data-i18n="heroLead">AIDODO가 납품하는 AI는 <strong>회사마다 다른 상품·단가·결재선</strong> 위에서 돌아갑니다. 이 실증관에서 우리 회사 설정을 넣으면 <strong>영업 5축 견적서·사업계획서·내부결재서</strong>와 <strong>콜센터 병렬 상담 리포트</strong>를 실제로 만들고, 사내 그룹웨어 연결까지 시험한 뒤 <strong>설정이 들어간 빌드업 패키지</strong>를 내려받습니다. AI가 실행하고, 사람이 승인합니다.</p>
       <div class="lab-hero-actions">
@@ -288,7 +288,7 @@
         <div class="lab-grid">
           <div class="lab-field wide">
             <span class="lab-radio-row">
-              <label class="lab-radio"><input type="radio" name="adapterMode" value="mock" checked> <span data-i18n="modeMock">모의(mock) — 실증관 안에서만 확인</span></label>
+              <label class="lab-radio"><input type="radio" name="adapterMode" value="mock" checked> <span data-i18n="modeMock">시범 모드 — 실증관 안에서만 확인</span></label>
               <label class="lab-radio"><input type="radio" name="adapterMode" value="external_webhook"> <span data-i18n="modeExternal">사내 웹훅(external) — 실제 주소로 연결 테스트</span></label>
             </span>
           </div>
@@ -299,7 +299,7 @@
           <div class="lab-field" id="endpointField" hidden>
             <label for="f_endpoint" data-i18n="fEndpoint">웹훅 엔드포인트 (HTTPS)</label>
             <input id="f_endpoint" type="url" maxlength="300" placeholder="https://groupware.example.com/aidodo/webhook" inputmode="url">
-            <small data-i18n="endpointHelp">3단계에서 Ping·샘플 전송으로 실제 연결을 확인합니다. 사설 IP·메타데이터 대역은 차단됩니다.</small>
+            <small data-i18n="endpointHelp">3단계에서 Ping·샘플 전송으로 실제 연결을 확인합니다. 내부망·메타데이터 주소 대역은 차단됩니다.</small>
           </div>
         </div>
       </div>
@@ -432,7 +432,7 @@
           <div class="lab-field wide">
             <label for="f_hook_url" data-i18n="fHookUrl">테스트할 HTTPS 엔드포인트</label>
             <input id="f_hook_url" type="url" maxlength="300" placeholder="https://groupware.example.com/aidodo/webhook" inputmode="url">
-            <small data-i18n="hookHelp">공개 HTTPS(443)만 허용합니다. 사설 IP·루프백·클라우드 메타데이터 대역은 서버가 차단합니다(SSRF).</small>
+            <small data-i18n="hookHelp">공개 HTTPS(443)만 허용합니다. 내부망·로컬·클라우드 메타데이터 주소 대역은 서버가 차단합니다.</small>
           </div>
           <div class="lab-field">
             <label for="f_sample_type" data-i18n="fSample">보낼 샘플</label>
@@ -463,7 +463,7 @@
         </div>
         <p class="lab-msg" id="pkgMsg" role="status"></p>
         <div class="pkg-list" id="pkgFiles"></div>
-        <p class="lab-note" data-i18n="pkgNote"><b>풀면 바로 돌아갑니다.</b> <code>starter/server.js</code> 는 의존성 0개(Node 20+)이고, <code>schema.sql</code> 은 테넌트 격리(RLS)까지 들어 있습니다. 빌드업 순서는 <code>BUILD_GUIDE.md</code> 에 있습니다.</p>
+        <p class="lab-note" data-i18n="pkgNote"><b>풀면 바로 돌아갑니다.</b> <code>starter/server.js</code> 는 의존성 0개(Node 20+)이고, <code>schema.sql</code> 은 고객사별 데이터 분리(행 수준 접근 제어)까지 들어 있습니다. 빌드업 순서는 <code>BUILD_GUIDE.md</code> 에 있습니다.</p>
       </div>
 
       <div class="lab-block">
@@ -497,11 +497,11 @@
     <div class="lab-solutions">
       <article class="lab-solution">
         <h3 data-i18n="sec1H">테넌트 격리</h3>
-        <p data-i18n="sec1P">테넌트마다 키를 따로 발급하고 해시로만 저장합니다. 다른 키로는 조회·실행·패키지 내려받기가 모두 403 입니다. 상품·단가표는 인메모리에만 두고 24시간 뒤 지웁니다.</p>
+        <p data-i18n="sec1P">고객사마다 키를 따로 발급하고, 키는 원문이 아닌 해시로만 저장합니다. 다른 키로는 조회·실행·패키지 내려받기가 모두 거부됩니다. 상품·단가표는 서버 메모리에만 두고 24시간 뒤 자동으로 지웁니다.</p>
       </article>
       <article class="lab-solution">
         <h3 data-i18n="sec2H">SSRF 차단</h3>
-        <p data-i18n="sec2P">웹훅 테스트는 HTTPS 443·공개 IP만 호출합니다. 사설 IP(10/8·172.16/12·192.168/16), 루프백, 링크로컬·메타데이터(169.254/16), IPv6 사설 대역을 막고, DNS 해석 결과를 검증한 IP로 접속을 고정해 리바인딩을 막습니다. 리다이렉트도 매번 다시 검증합니다.</p>
+        <p data-i18n="sec2P">웹훅 테스트는 공개 HTTPS(443) 주소로만 호출합니다. 내부망·로컬·클라우드 메타데이터 주소 대역은 차단하고, DNS 해석 결과를 검증한 주소로만 접속해 우회 접속을 막습니다. 리다이렉트도 매번 다시 검증합니다.</p>
       </article>
       <article class="lab-solution">
         <h3 data-i18n="sec3H">개인정보 최소화</h3>

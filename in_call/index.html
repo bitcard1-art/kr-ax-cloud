@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="AIDODO AI 인바운드 콜센터 운영 콘솔(cloud.aidodo.kr/in_call) — 수신 즉시 의도를 분류하는 IVR 라우팅, RAG 지식팩 답변·Barge-in, Warm Handoff·PPR 예외 이관, 통화 후 구조화 요약(FCR·감정·긴급도·후속조치)을 실시간 시뮬레이터로 확인합니다. 테넌트 쿼리 ?tenant=krsys 지원."
+      content="AIDODO AI 인바운드 콜센터 운영 콘솔(cloud.aidodo.kr/in_call) — 수신 즉시 의도를 분류하는 상담 안내(IVR), 지식베이스 근거 답변·말 끊김 없는 응대, 상담원 연결·PPR 예외 이관, 통화 후 요약(첫 통화 해결·감정·긴급도·후속조치)을 실시간 시뮬레이터로 확인합니다."
     />
     <meta name="theme-color" content="#0F172A" />
     <link rel="preconnect" href="https://api.aidodo.kr" crossorigin />
@@ -38,7 +38,7 @@
           <a href="#dashboard" class="active" data-nav="dashboard"><span class="dot-ico">◉</span> 인바운드 현황</a>
           <a href="#calls" data-nav="calls"><span class="dot-ico">☰</span> 수신 통화 내역</a>
           <a href="#routing" data-nav="routing"><span class="dot-ico">⇄</span> 의도분류 · IVR 라우팅</a>
-          <a href="#rag" data-nav="rag"><span class="dot-ico">◫</span> 지식팩(RAG) · Barge-in</a>
+          <a href="#rag" data-nav="rag"><span class="dot-ico">◫</span> 지식베이스 근거 답변 · 끼어들기 대응</a>
           <a href="#sim" data-nav="sim"><span class="dot-ico">🎙️</span> AI 음성 통화 · 시뮬레이터</a>
         </nav>
 
@@ -79,16 +79,16 @@
               <p class="eyebrow"><span class="dot"></span>운영 콘솔 · cloud.aidodo.kr/in_call · INBOUND</p>
               <h1 class="hero-h">전화가 걸려오면, <em>AI가 먼저 받고</em><br />의도대로 라우팅합니다</h1>
               <p class="hero-lead">
-                수신 즉시 <b>실시간 의도 분류 · IVR 라우팅</b>으로 전담 AI 에이전트에 연결하고, 지식팩(RAG) 근거로 답합니다.
-                해결하지 못하거나 민원·환불이면 <b>Warm Handoff</b>·<b>PPR 예외 이관</b>으로 사람에게 넘기고, 통화 후 <b>구조화 요약</b>을 자동 기록합니다.
+                수신 즉시 <b>실시간 의도 분류 · IVR 라우팅</b>으로 전담 AI 에이전트에 연결하고, 지식베이스 근거로 답합니다.
+                해결하지 못하거나 민원·환불이면 <b>상담원 연결</b>·<b>PPR 예외 이관</b>으로 사람에게 넘기고, 통화 후 <b>구조화 요약</b>을 자동 기록합니다.
                 <span class="hero-scope">🎙️ <b>실제 마이크로 말하는 웹 AI 음성 통화</b>는 아래 <a href="#sim">AI 음성 통화</a>에서 바로 시작할 수 있습니다. ※ <b>인바운드 수신 전담</b> — 시민·고객·지자체 민원, 장애·AS 접수, 상하수도 ARS. 아웃바운드 발신은 <a href="/out_call/">/out_call/</a>에서 다룹니다.</span>
               </p>
               <div class="pattern-badges" aria-label="참고 오픈소스 인바운드 패턴">
                 <span class="pat"><b>오픈소스 패턴</b></span>
                 <span class="pat">LiveKit Agents · TriageAgent 라우팅 + 공유 CallState</span>
                 <span class="pat">LiveKit WarmTransferTask — 요약 브리핑 후 사람 연결</span>
-                <span class="pat">Pipecat InterruptionFrame — Barge-in(끼어들기) 즉시 중단</span>
-                <span class="pat">LiveKit RAG on_user_turn_completed</span>
+                <span class="pat">고객이 끼어들면 AI 응답 즉시 중단</span>
+                <span class="pat">지식베이스 실시간 검색</span>
                 <a class="pat pat-link" href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents ↗</a>
                 <a class="pat pat-link" href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat ↗</a>
               </div>
@@ -145,7 +145,7 @@
             </div>
 
             <div class="callout">
-              <b>인바운드 표준 4요소</b> — ① 의도 분류·IVR 라우팅 ② 지식팩(RAG)·Barge-in ③ Warm Handoff·자동 티켓/영업 연계 ④ 통화 후 구조화 요약(FCR·감정·긴급도·후속조치).
+              <b>인바운드 표준 4요소</b> — ① 의도 분류·IVR 라우팅 ② 지식베이스·끼어들기 대응 ③ 상담원 연결·자동 티켓/영업 연계 ④ 통화 후 구조화 요약(FCR·감정·긴급도·후속조치).
               아래 「수신 통화 내역」에서 통화별 AI 요약·녹취 스크립트를 보고, 「AI 음성 통화」에서 <b>실제 마이크로 AI 상담원과 통화</b>하거나 「시나리오 시뮬레이터」로 수신 상황을 재생해 볼 수 있습니다.
             </div>
           </section>
@@ -155,7 +155,7 @@
             <div class="sec-head">
               <div>
                 <h2 class="sec-h">수신 통화 내역 · AI 요약 / 녹취(스크립트)</h2>
-                <p class="sec-sub">행을 누르면 AI 요약, 녹취 스크립트, RAG 근거, 구조화 요약(JSON)이 열립니다.</p>
+                <p class="sec-sub">행을 누르면 AI 요약, 녹취 스크립트, 지식베이스 근거, 구조화 요약(JSON)이 열립니다.</p>
               </div>
               <span class="count-chip" id="callCount">–</span>
             </div>
@@ -214,9 +214,9 @@
               <span class="pipe-arrow" aria-hidden="true">→</span>
               <div class="pipe-step"><span class="pipe-no">3</span><b>라우팅</b><small>전담 AI / 사람 / PPR / 티켓</small></div>
               <span class="pipe-arrow" aria-hidden="true">→</span>
-              <div class="pipe-step"><span class="pipe-no">4</span><b>AI 응대</b><small>RAG 지식팩 · Barge-in</small></div>
+              <div class="pipe-step"><span class="pipe-no">4</span><b>AI 응대</b><small>지식베이스 · 끼어들기 대응</small></div>
               <span class="pipe-arrow" aria-hidden="true">→</span>
-              <div class="pipe-step"><span class="pipe-no">5</span><b>판정·기록</b><small>FCR / Warm Handoff / PPR</small></div>
+              <div class="pipe-step"><span class="pipe-no">5</span><b>판정·기록</b><small>FCR / 상담원 연결 / PPR</small></div>
             </div>
 
             <div class="card tbl-card">
@@ -251,11 +251,11 @@
               </div>
               <div class="card">
                 <div class="card-head">
-                  <h3>Warm Handoff · 자동 티켓 / 영업 연계</h3>
+                  <h3>상담원 연결 · 자동 티켓 / 영업 연계</h3>
                   <span class="card-side">사람에게 넘길 때 문맥을 끊지 않습니다</span>
                 </div>
                 <ul class="kv-list">
-                  <li><b>Warm Handoff</b><span>고객을 잠시 보류(hold) → 담당자에게 통화 요약 브리핑 → 연결. 대화 문맥(CallState)을 그대로 넘깁니다.</span></li>
+                  <li><b>상담원 연결</b><span>고객을 잠시 보류(hold) → 담당자에게 통화 요약 브리핑 → 연결. 대화 문맥(CallState)을 그대로 넘깁니다.</span></li>
                   <li><b>PPR 예외 이관</b><span>민원·환불·요금 감면·긴급 출동처럼 승인이 필요한 건은 담당자 승인 대기로 멈춥니다.</span></li>
                   <li><b>CS 티켓 자동</b><span>장애·AS 접수는 요약과 함께 CS 콘솔 티켓(<code>/cs/</code>)으로 생성됩니다.</span></li>
                   <li><b>CS·영업 5축 티켓</b><span>도입·견적 문의는 CS 접수 + 영업 콘솔(<code>/sales/</code>) 견적 초안으로 이어집니다.</span></li>
@@ -264,18 +264,18 @@
             </div>
           </section>
 
-          <!-- ══════════════ 4. 지식팩(RAG) · Barge-in ══════════════ -->
+          <!-- ══════════════ 4. 지식베이스 · 끼어들기 대응 ══════════════ -->
           <section id="rag" class="sec">
             <div class="sec-head">
               <div>
-                <h2 class="sec-h">지식팩(RAG) 실시간 답변 · Barge-in</h2>
+                <h2 class="sec-h">지식베이스 실시간 답변 · 끼어들기 대응</h2>
                 <p class="sec-sub">답하기 전에 지식팩을 조회해 근거를 붙이고, 고객이 끼어들면 AI 발화를 즉시 멈춥니다.</p>
               </div>
             </div>
             <div class="rag-grid" id="ragGrid"></div>
             <div class="card barge-card">
               <div class="card-head">
-                <h3>Barge-in(끼어들기) 처리 규칙</h3>
+                <h3>끼어들기 처리 규칙</h3>
                 <span class="card-side">Pipecat InterruptionFrame · LiveKit adaptive interruption 패턴</span>
               </div>
               <div class="barge-cols">
@@ -307,7 +307,7 @@
               </button>
               <button class="sim-mode" type="button" role="tab" aria-selected="false" data-mode="scenario">
                 <span class="sm-ico" aria-hidden="true">🎬</span>
-                <span class="sm-txt"><b>시나리오 시뮬레이터</b><small>6종 수신 상황 재생 — 라우팅·RAG·판정·요약</small></span>
+                <span class="sm-txt"><b>시나리오 시뮬레이터</b><small>6종 수신 상황 재생 — 라우팅·지식베이스·판정·요약</small></span>
               </button>
             </div>
 
@@ -342,8 +342,8 @@
                   <span>연속 듣기 — AI가 말을 마치면 자동으로 다시 듣기</span>
                 </label>
                 <ul class="kv-list wc-spec">
-                  <li><b>통화 모드</b><span>OpenAI Realtime(WebRTC)이 되면 실시간 양방향, 안 되면 브라우저 한국어 음성인식 + 지식팩 RAG(<code>voice-turn</code>) + 음성합성으로 <b>자동 전환</b>합니다.</span></li>
-                  <li><b>Barge-in</b><span>AI가 말하는 중에 끼어들면 재생을 즉시 멈추고 새 말부터 듣습니다.</span></li>
+                  <li><b>통화 모드</b><span>OpenAI Realtime(WebRTC)이 되면 실시간 양방향, 안 되면 브라우저 한국어 음성인식 + 지식베이스(<code>voice-turn</code>) + 음성합성으로 <b>자동 전환</b>합니다.</span></li>
+                  <li><b>끼어들기 대응</b><span>AI가 말하는 중에 끼어들면 재생을 즉시 멈추고 새 말부터 듣습니다.</span></li>
                   <li><b>통화 후</b><span>구조화 요약 JSON · 통화 내역/KPI 즉시 반영 · 필요하면 CS 콘솔 접수(<code>CS-</code>번호).</span></li>
                 </ul>
                 <p class="sim-note">※ 시연 모드 — 실제 발신·과금 없음. 접수된 티켓에는 <b>[웹 AI 통화 시연]</b> 표기가 붙습니다.</p>
@@ -373,7 +373,7 @@
                   <input id="wcInput" type="text" placeholder="통화를 시작하면 여기에 말하듯 입력할 수 있습니다 (마이크 없이도 테스트)" autocomplete="off" disabled />
                   <button class="btn btn-primary btn-sm" type="button" id="wcSend" disabled>보내기</button>
                 </div>
-                <p class="wc-hint">입력한 말에도 <b>AI가 목소리로 답합니다</b>. AI가 말하는 중에 입력하면 <b>Barge-in</b>으로 즉시 멈춥니다.</p>
+                <p class="wc-hint">입력한 말에도 <b>AI가 목소리로 답합니다</b>. AI가 말하는 중에 입력하면 <b>즉시 멈춥니다</b>.</p>
 
                 <div class="wc-live" id="wcLive" hidden>
                   <span class="wc-chip">의도 <b id="wcIntent">–</b></span>
@@ -431,7 +431,7 @@
                 </label>
                 <label class="check">
                   <input id="simBarge" type="checkbox" checked />
-                  <span>Barge-in(고객 끼어들기) 시뮬레이션 포함</span>
+                  <span>고객 끼어들기 시뮬레이션 포함</span>
                 </label>
                 <div class="sim-actions">
                   <button class="btn btn-primary" type="button" id="simRun">☎ 전화 받기 시뮬레이션</button>
@@ -498,7 +498,7 @@
 
         <footer class="foot">
           <p>© 2026 KRSYS Inc. · AIDODO AI 콜센터 — 인바운드 운영 콘솔 <code>cloud.aidodo.kr/in_call</code></p>
-          <p class="foot-sub">참고 오픈소스 인바운드 패턴: <a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a> (TriageAgent 라우팅·WarmTransferTask·RAG) · <a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a> (Interruptions/Barge-in) · 시연 데이터(가상). 실제 발신·과금 없음.</p>
+          <p class="foot-sub">참고 오픈소스 인바운드 패턴: <a href="https://github.com/livekit/agents" target="_blank" rel="noopener">livekit/agents</a> (라우팅·상담원 연결 패턴) · <a href="https://github.com/pipecat-ai/pipecat" target="_blank" rel="noopener">pipecat-ai/pipecat</a> (끼어들기 처리) · 시연 데이터(가상). 실제 발신·과금 없음.</p>
         </footer>
       </div>
     </div>

@@ -85,7 +85,7 @@
     'KAMF 매장 대표번호',
   ];
 
-  /* ───────────────────────── 지식팩(RAG) ───────────────────────── */
+  /* ───────────────────────── 지식베이스 ───────────────────────── */
   var RAG_PACKS = [
     {
       name: '상하수도 요금·감면 안내',
@@ -148,16 +148,16 @@
     { intent: '환불·클레임', re: /환불|해지|클레임|불만|보상|중복\s*청구|취소\s*(요청|해)/, route: 'PPR 예외 이관 · 담당자 승인 대기', rule: '금액·약관 조건 검토 필요 → PPR 승인 대기' },
     { intent: '도입·견적 문의', re: /견적|도입|구매|납품|가격표|패키지|상담\s*요청|미팅|계약\s*문의/, route: 'CS·영업 5축 티켓 자동 연계', rule: 'CS 접수 + 영업 콘솔(/sales/) 견적 초안 생성' },
     { intent: '담당자 직통', re: /담당자|직통|세금계산서|연결해|사람\s*연결|내선/, route: '부서 직통 라우팅 (경리·총무·기술지원)', rule: '사람 연결 요청 → 부서 직통 + 요약 브리핑' },
-    { intent: '상하수도 요금 문의', re: /요금|상수도|하수도|수돗물|고지서|납부|감면|자동이체|가상계좌|단수/, route: '지자체 ARS AI 에이전트', rule: 'RAG 지식팩 «상하수도 요금·감면 안내»로 자동 해결' },
+    { intent: '상하수도 요금 문의', re: /요금|상수도|하수도|수돗물|고지서|납부|감면|자동이체|가상계좌|단수/, route: '지자체 ARS AI 에이전트', rule: '지식베이스 «상하수도 요금·감면 안내»로 자동 해결' },
     { intent: '지자체 민원 접수', re: /누수|민원|신고|불편|소음|도로|침수|공사|불법|주정차|물이\s*새|새는|계량기/, route: '지자체 민원 AI · 긴급 시 PPR 예외 이관', rule: '긴급도 판정 → 긴급·감면은 PPR 승인 대기' },
     { intent: 'KAMF 매장 문의', re: /매장|예약|영업시간|주차|메뉴|주소|위치/, route: 'KAMF 매장 AI 에이전트', rule: '매장 지식팩으로 예약·이용 안내' },
-    { intent: '장애·AS 접수', re: /장애|고장|오류|에러|안\s*됨|안되|멈춤|영수증|리더기|무인수납기|키오스크|단말|로그인|메일|비밀번호/, route: '장애접수 AI 에이전트 → 실패 시 Warm Handoff', rule: '원격 1차 조치 → 실패 시 기술지원 2선 이관 + AS 티켓' },
+    { intent: '장애·AS 접수', re: /장애|고장|오류|에러|안\s*됨|안되|멈춤|영수증|리더기|무인수납기|키오스크|단말|로그인|메일|비밀번호/, route: '장애접수 AI 에이전트 → 실패 시 상담원 연결', rule: '원격 1차 조치 → 실패 시 기술지원 2선 이관 + AS 티켓' },
   ];
 
   function classifyIntent(text) {
     var t = String(text || '').trim();
     if (!t) {
-      return { intent: '장애·AS 접수', confidence: 0.5, route: '장애접수 AI 에이전트 → 실패 시 Warm Handoff', why: '입력 없음 — 기본 장애·AS 접수 경로' };
+      return { intent: '장애·AS 접수', confidence: 0.5, route: '장애접수 AI 에이전트 → 실패 시 상담원 연결', why: '입력 없음 — 기본 장애·AS 접수 경로' };
     }
     for (var i = 0; i < INTENT_RULES.length; i++) {
       var r = INTENT_RULES[i];
@@ -171,7 +171,7 @@
 
   function renderIntentRoutes() {
     var rows = [
-      { intent: '장애·AS 접수', ex: '“무인수납기에서 카드결제가 계속 오류가 나요 (E-401)”', route: '장애접수 AI 에이전트', rule: 'RAG 매뉴얼로 원격 1차 조치 → 실패 시 Warm Handoff(기술지원 2선) + AS 티켓' },
+      { intent: '장애·AS 접수', ex: '“무인수납기에서 카드결제가 계속 오류가 나요 (E-401)”', route: '장애접수 AI 에이전트', rule: '지식베이스 매뉴얼로 원격 1차 조치 → 실패 시 상담원 연결(기술지원 2선) + AS 티켓' },
       { intent: '상하수도 요금 문의', ex: '“상하수도 요금 자동이체 신청은 어떻게 하나요?”', route: '지자체 ARS AI 에이전트', rule: '요금 조회·납부·감면 안내 → 감면·누수는 PPR 예외 이관' },
       { intent: '지자체 민원 접수', ex: '“계량기 옆에서 물이 새는 것 같아요”', route: '지자체 민원 AI · 수도과', rule: '긴급도 판정 → 긴급 출동·요금 감면은 PPR 승인 대기' },
       { intent: '도입·견적 문의', ex: '“지방세 무인수납기 4대 견적을 받고 싶습니다”', route: 'CS·영업 5축 티켓 자동 연계', rule: 'CS 접수 생성 + 영업 콘솔(/sales/) 견적 초안 → 담당자 콜백 예약' },
@@ -227,9 +227,9 @@
     },
     {
       id: 'IN-20261216-0003', time: '09:28:05', source: '지자체 민원 콜센터', number: '031-***-2210', caller: '오산시청 민원실',
-      intent: '장애·AS 접수', route: '장애접수 AI → Warm Handoff(기술지원 2선)', result: 'TRANSFER', sentiment: '불편', urgency: '높음', duration: 302,
+      intent: '장애·AS 접수', route: '장애접수 AI → 상담원 연결(기술지원 2선)', result: 'TRANSFER', sentiment: '불편', urgency: '높음', duration: 302,
       callerLine: '지방세 무인수납기에서 카드결제가 계속 오류가 나요. 화면에 E-401이 떠요.',
-      summary: '지방세 무인수납기 카드결제 오류(E-401) 접수 → 원격 1차 조치 실패 → 기술지원 2선 Warm Handoff + AS 티켓 생성.',
+      summary: '지방세 무인수납기 카드결제 오류(E-401) 접수 → 원격 1차 조치 실패 → 기술지원 2선 상담원 연결 + AS 티켓 생성.',
       followup: '기술지원 2선 연결 완료 · 기사 방문 예약 12-17 10:00', ticket: 'AS-20261216-004',
       rag: [{ doc: '무인수납기 장애 대응 매뉴얼', section: '§4-2 E-401 카드리더 오류', snippet: '전원 재부팅 → 카드리더 케이블 재장착 → 지속 시 기술지원 2선 이관·기사 방문' }],
       transcript: [
@@ -237,10 +237,10 @@
         { who: 'ai', text: '안녕하세요, AIDODO 장애접수 AI 상담입니다. 어떤 문제로 연락 주셨나요?' },
         { who: 'caller', text: '민원실에 있는 지방세 무인수납기에서 카드결제가 계속 오류가 나요. 화면에 E-401이 떠 있어요.' },
         { who: 'system', text: '의도 분류: 장애·AS 접수 (신뢰도 0.94) → 라우팅: 장애접수 AI 에이전트' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「무인수납기 장애 대응 매뉴얼」 §4-2 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「무인수납기 장애 대응 매뉴얼」 §4-2 — 근거 1건' },
         { who: 'ai', text: 'E-401은 카드리더 통신 오류입니다. 먼저 단말기 전원을 껐다가 10초 후 다시 켜 주시고, 카드리더 케이블이 단단히 꽂혀 있는지 확인해 주시겠어요?' },
         { who: 'caller', text: '재부팅해 봤는데 계속 E-401이에요.' },
-        { who: 'system', text: '원격 1차 조치 실패 — Warm Handoff: 기술지원 2선에 통화 요약 브리핑 후 연결(대기 0:12) · AS 티켓 AS-20261216-004 생성' },
+        { who: 'system', text: '원격 1차 조치 실패 — 상담원 연결: 기술지원 2선에 통화 요약 브리핑 후 연결(대기 0:12) · AS 티켓 AS-20261216-004 생성' },
         { who: 'agent', text: '안녕하세요 기술지원 2선입니다. E-401 카드리더 오류로 접수 확인했습니다. 내일 오전 10시에 기사가 방문할 수 있도록 예약 잡아드리겠습니다.' },
         { who: 'caller', text: '네, 10시 좋습니다. 감사합니다.' },
       ],
@@ -264,7 +264,7 @@
         { who: 'ai', text: '안녕하세요, 케이알시스 고객센터 AI 상담입니다. 무엇을 도와드릴까요?' },
         { who: 'caller', text: 'KR-OFFICE 연간 구독을 해지하고 환불을 받고 싶습니다. 결제한 지 20일 정도 됐어요.' },
         { who: 'system', text: '의도 분류: 환불·클레임 (신뢰도 0.95) → 라우팅: PPR 예외 이관' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「계약·해지·환불 정책」 §2.3 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「계약·해지·환불 정책」 §2.3 — 근거 1건' },
         { who: 'ai', text: '구독 환불은 결제 시점과 사용 기간에 따라 기준이 달라 담당자 확인이 필요합니다. 환불 사유와 결제 일자를 확인해서 담당자에게 넘겨드리겠어요.' },
         { who: 'caller', text: '지난달에 결제했고 거의 안 썼어요. 전액 환불이 안 되나요?' },
         { who: 'system', text: '금액·약관 조건 검토 필요 — PPR 예외 이관: 담당자 승인 대기 · 접수번호 PPR-20261216-011' },
@@ -283,7 +283,7 @@
         { who: 'ai', text: '안녕하세요, 용인시 상하수도 AI 상담입니다. 불편하신 점을 말씀해 주세요.' },
         { who: 'caller', text: '집 수도 계량기 옆에서 물이 새는 것 같아요. 이번 달 요금도 많이 나왔어요.' },
         { who: 'system', text: '의도 분류: 지자체 민원 접수 (신뢰도 0.91) · 긴급도 높음 → 라우팅: 지자체 민원 AI' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「상하수도 요금·감면 안내」 §5.1 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「상하수도 요금·감면 안내」 §5.1 — 근거 1건' },
         { who: 'ai', text: '누수가 의심되시면 먼저 계량기 옆 밸브를 잠가 주세요. 누수로 인한 요금 감면은 신고 확인 후 담당 부서 승인이 필요합니다. 지금 바로 출동 요청을 도와드릴까요?' },
         { who: 'caller', text: '네, 오늘 꼭 좀 와주셨으면 좋겠어요.' },
         { who: 'system', text: '긴급 출동 + 요금 감면 검토 필요 — PPR 예외 이관: 담당자(용인시청 수도과) 승인 대기 · 접수번호 PPR-20261216-012' },
@@ -393,7 +393,7 @@
     },
     {
       id: 'IN-20261216-0020', time: '15:58:22', source: '지자체 민원 콜센터', number: '031-***-5512', caller: '세종특별자치시청 세무과',
-      intent: '장애·AS 접수', route: '장애접수 AI → Warm Handoff(기술지원 2선)', result: 'TRANSFER', sentiment: '불편', urgency: '높음', duration: 244,
+      intent: '장애·AS 접수', route: '장애접수 AI → 상담원 연결(기술지원 2선)', result: 'TRANSFER', sentiment: '불편', urgency: '높음', duration: 244,
       callerLine: '무인수납기 화면이 멈춰서 아무것도 안 돼요.',
       summary: '무인수납기 화면 멈춤 — 원격 재부팅 실패 → 기술지원 2선 이관.',
       followup: '기술지원 2선 이관 · 원격 점검 진행', ticket: 'AS-20261216-005',
@@ -485,11 +485,11 @@
     t.push({ who: 'caller', text: c.callerLine });
     t.push({ who: 'system', text: '의도 분류: ' + c.intent + ' → 라우팅: ' + c.route });
     if (c.rag && c.rag.length) {
-      t.push({ who: 'system', text: 'RAG 검색: 지식팩 「' + c.rag[0].doc + '」 ' + c.rag[0].section + ' — 근거 ' + c.rag.length + '건' });
+      t.push({ who: 'system', text: '지식베이스 검색: 지식팩 「' + c.rag[0].doc + '」 ' + c.rag[0].section + ' — 근거 ' + c.rag.length + '건' });
     }
     t.push({ who: 'ai', text: c.summary });
     if (c.result === 'TRANSFER') {
-      t.push({ who: 'system', text: 'Warm Handoff — 요약 브리핑 후 담당자 연결' + (c.ticket ? ' · 티켓 ' + c.ticket : '') });
+      t.push({ who: 'system', text: '상담원 연결 — 요약 브리핑 후 담당자 연결' + (c.ticket ? ' · 티켓 ' + c.ticket : '') });
       t.push({ who: 'agent', text: '안녕하세요, 담당자입니다. 내용 이어받았습니다. 말씀해 주세요.' });
     } else if (c.result === 'PPR') {
       t.push({ who: 'system', text: 'PPR 예외 이관 — 담당자 승인 대기' + (c.ticket ? ' · ' + c.ticket : '') });
@@ -686,11 +686,11 @@
     }).join('') + '</ul></div>';
 
     if (c.rag && c.rag.length) {
-      html += '<div class="d-block"><h4>RAG 근거 (지식팩 인용)</h4><ul class="d-rag">' + c.rag.map(function (r) {
+      html += '<div class="d-block"><h4>지식베이스 근거 (지식팩 인용)</h4><ul class="d-rag">' + c.rag.map(function (r) {
         return '<li><b>' + esc(r.doc) + ' · ' + esc(r.section) + '</b>' + esc(r.snippet) + '</li>';
       }).join('') + '</ul></div>';
     } else {
-      html += '<div class="d-block"><h4>RAG 근거</h4><p class="d-summary" style="color:var(--muted)">지식팩 조회 없이 라우팅된 통화입니다.</p></div>';
+      html += '<div class="d-block"><h4>지식베이스 근거</h4><p class="d-summary" style="color:var(--muted)">지식팩 조회 없이 라우팅된 통화입니다.</p></div>';
     }
 
     html += '<div class="d-block"><h4>구조화 요약 (Post-call Summary JSON)</h4><pre class="json-card">' + esc(JSON.stringify(structured, null, 2)) + '</pre></div>';
@@ -728,23 +728,23 @@
         { who: 'ai', text: '안녕하세요, 수원시 상하수도 AI 상담입니다. 무엇을 도와드릴까요?' },
         { who: 'caller', text: '상하수도 요금을 카드로 자동납부 신청하려면 어떻게 하나요?' },
         { who: 'system', text: '의도 분류: 상하수도 요금 문의 (신뢰도 0.96) → 라우팅: 지자체 ARS AI 에이전트' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「상하수도 요금·감면 안내」 §3.2 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「상하수도 요금·감면 안내」 §3.2 — 근거 1건' },
         { who: 'ai', text: '수원시 상하수도 요금은 시청 홈페이지의 상하수도 > 요금납부 > 자동이체 신청에서 카드와 계좌 모두 신청하실 수 있습니다. 신청 링크를 문자로 보내드릴까요?' },
         { who: 'caller', text: '네, 문자로 보내주세요.' },
         { who: 'ai', text: '방금 등록하신 번호로 링크를 보내드렸습니다. 추가로 도움이 필요하시면 다시 전화 주세요.' },
       ],
       bargeTurns: [
         { who: 'caller', text: '잠깐만요, 카드만 되는 건가요?' },
-        { who: 'system', text: 'Barge-in: 고객 발화 감지 → AI 발화 즉시 중단(Pipecat InterruptionFrame) · 재생된 문장까지만 문맥에 커밋' },
+        { who: 'system', text: '끼어들기: 고객 발화 감지 → AI 발화 즉시 중단 · 재생된 문장까지만 문맥에 커밋' },
         { who: 'ai', text: '카드와 계좌 모두 가능합니다. 방금 보내드린 링크에서 원하시는 방법을 선택하시면 됩니다.' },
       ],
     },
     {
       key: 'device', label: '② 장애·AS 접수 — 무인수납기 카드결제 오류 (오산시청 민원실)',
       source: '지자체 민원 콜센터', number: '031-***-2210', caller: '오산시청 민원실',
-      intent: '장애·AS 접수', route: '장애접수 AI → Warm Handoff(기술지원 2선)', confidence: 0.94,
+      intent: '장애·AS 접수', route: '장애접수 AI → 상담원 연결(기술지원 2선)', confidence: 0.94,
       result: 'TRANSFER', sentiment: '불편', urgency: '높음', duration: 302,
-      summary: '지방세 무인수납기 카드결제 오류(E-401) 접수 → 원격 1차 조치 실패 → 기술지원 2선 Warm Handoff + AS 티켓 생성.',
+      summary: '지방세 무인수납기 카드결제 오류(E-401) 접수 → 원격 1차 조치 실패 → 기술지원 2선 상담원 연결 + AS 티켓 생성.',
       followup: '기술지원 2선 연결 완료 · 기사 방문 예약 12-17 10:00', ticket: 'AS-20261216-004',
       rag: [{ doc: '무인수납기 장애 대응 매뉴얼', section: '§4-2 E-401 카드리더 오류', snippet: '전원 재부팅 → 카드리더 케이블 재장착 → 지속 시 기술지원 2선 이관·기사 방문' }],
       turns: [
@@ -752,10 +752,10 @@
         { who: 'ai', text: '안녕하세요, AIDODO 장애접수 AI 상담입니다. 어떤 문제로 연락 주셨나요?' },
         { who: 'caller', text: '민원실에 있는 지방세 무인수납기에서 카드결제가 계속 오류가 나요. 화면에 E-401이 떠 있어요.' },
         { who: 'system', text: '의도 분류: 장애·AS 접수 (신뢰도 0.94) → 라우팅: 장애접수 AI 에이전트' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「무인수납기 장애 대응 매뉴얼」 §4-2 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「무인수납기 장애 대응 매뉴얼」 §4-2 — 근거 1건' },
         { who: 'ai', text: 'E-401은 카드리더 통신 오류입니다. 먼저 단말기 전원을 껐다가 10초 후 다시 켜 주시고, 카드리더 케이블이 단단히 꽂혀 있는지 확인해 주시겠어요?' },
         { who: 'caller', text: '재부팅해 봤는데 계속 E-401이에요.' },
-        { who: 'system', text: '원격 1차 조치 실패 — Warm Handoff: 기술지원 2선에 통화 요약 브리핑 후 연결(대기 0:12) · AS 티켓 AS-20261216-004 생성' },
+        { who: 'system', text: '원격 1차 조치 실패 — 상담원 연결: 기술지원 2선에 통화 요약 브리핑 후 연결(대기 0:12) · AS 티켓 AS-20261216-004 생성' },
         { who: 'agent', text: '안녕하세요 기술지원 2선입니다. E-401 카드리더 오류로 접수 확인했습니다. 내일 오전 10시에 기사가 방문할 수 있도록 예약 잡아드리겠습니다.' },
         { who: 'caller', text: '네, 10시 좋습니다. 감사합니다.' },
       ],
@@ -773,7 +773,7 @@
         { who: 'ai', text: '안녕하세요, 용인시 상하수도 AI 상담입니다. 불편하신 점을 말씀해 주세요.' },
         { who: 'caller', text: '집 수도 계량기 옆에서 물이 새는 것 같아요. 이번 달 요금도 많이 나왔어요.' },
         { who: 'system', text: '의도 분류: 지자체 민원 접수 (신뢰도 0.91) · 긴급도 높음 → 라우팅: 지자체 민원 AI' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「상하수도 요금·감면 안내」 §5.1 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「상하수도 요금·감면 안내」 §5.1 — 근거 1건' },
         { who: 'ai', text: '누수가 의심되시면 먼저 계량기 옆 밸브를 잠가 주세요. 누수로 인한 요금 감면은 신고 확인 후 담당 부서 승인이 필요합니다. 지금 바로 출동 요청을 도와드릴까요?' },
         { who: 'caller', text: '네, 오늘 꼭 좀 와주셨으면 좋겠어요.' },
         { who: 'system', text: '긴급 출동 + 요금 감면 검토 필요 — PPR 예외 이관: 담당자(용인시청 수도과) 승인 대기 · 접수번호 PPR-20261216-012' },
@@ -793,7 +793,7 @@
         { who: 'ai', text: '안녕하세요, AIDODO 도입 상담 AI입니다. 어느 기관에서 연락 주셨나요?' },
         { who: 'caller', text: '수원시청 세정과인데요, 지방세 무인수납기 4대 견적을 받고 싶습니다.' },
         { who: 'system', text: '의도 분류: 도입·견적 문의 (신뢰도 0.97) → 라우팅: CS·영업 5축 티켓 자동 연계' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「도입·견적 패키지 가격표」 §1 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「도입·견적 패키지 가격표」 §1 — 근거 1건' },
         { who: 'ai', text: '무인수납기 4대 패키지는 설치와 유지보수가 포함되어 기관 환경에 맞춰 견적을 산출합니다. 회신받으실 담당자 이메일과 통화 가능한 시간을 알려주시겠어요?' },
         { who: 'caller', text: '2시 이후면 통화 가능합니다. 이메일은 담당자 메일로 보내주세요.' },
         { who: 'system', text: 'CS·영업 5축 티켓 자동 생성: CS-20261216-0020 → 영업 콘솔(/sales/) 견적 초안 대기 · 담당자 통화 12-17 10:00 예약' },
@@ -813,7 +813,7 @@
         { who: 'ai', text: '안녕하세요, 케이알시스 고객센터 AI 상담입니다. 무엇을 도와드릴까요?' },
         { who: 'caller', text: 'KR-OFFICE 연간 구독을 해지하고 환불을 받고 싶습니다. 결제한 지 20일 정도 됐어요.' },
         { who: 'system', text: '의도 분류: 환불·클레임 (신뢰도 0.95) → 라우팅: PPR 예외 이관' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「계약·해지·환불 정책」 §2.3 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「계약·해지·환불 정책」 §2.3 — 근거 1건' },
         { who: 'ai', text: '구독 환불은 결제 시점과 사용 기간에 따라 기준이 달라 담당자 확인이 필요합니다. 환불 사유와 결제 일자를 확인해서 담당자에게 넘겨드리겠어요.' },
         { who: 'caller', text: '지난달에 결제했고 거의 안 썼어요. 전액 환불이 안 되나요?' },
         { who: 'system', text: '금액·약관 조건 검토 필요 — PPR 예외 이관: 담당자 승인 대기 · 접수번호 PPR-20261216-013' },
@@ -833,7 +833,7 @@
         { who: 'ai', text: '안녕하세요, 케이알시스 강남본점 AI 안내입니다. 예약이나 매장 이용 문의를 도와드릴게요.' },
         { who: 'caller', text: '오늘 저녁 7시에 두 명 예약 가능한가요?' },
         { who: 'system', text: '의도 분류: KAMF 매장 문의 (신뢰도 0.93) → 라우팅: KAMF 매장 AI 에이전트' },
-        { who: 'system', text: 'RAG 검색: 지식팩 「KAMF 매장·예약 안내」 §1 — 근거 1건' },
+        { who: 'system', text: '지식베이스 검색: 지식팩 「KAMF 매장·예약 안내」 §1 — 근거 1건' },
         { who: 'ai', text: '네, 오늘 19시 스파 2인 예약 가능합니다. 예약자 성함과 연락처를 알려주시겠어요?' },
         { who: 'caller', text: '김은서, 010-****-1849입니다.' },
         { who: 'ai', text: '예약 확정해 드렸습니다. 오늘 19시에 뵙겠습니다. 예약 확인 문자를 보내드렸습니다.' },
@@ -926,7 +926,7 @@
 
   var GENERIC_BARGE = [
     { who: 'caller', text: '잠깐만요, 하나만 더 확인할게요.' },
-    { who: 'system', text: 'Barge-in: 고객 발화 감지 → AI 발화 즉시 중단(Pipecat InterruptionFrame) · 재생된 문장까지만 문맥에 커밋' },
+    { who: 'system', text: '끼어들기: 고객 발화 감지 → AI 발화 즉시 중단 · 재생된 문장까지만 문맥에 커밋' },
     { who: 'ai', text: '네, 말씀하세요. 방금 안내드린 내용에서 어느 부분이 더 궁금하신가요?' },
     { who: 'caller', text: '아, 그 부분은 나중에 다시 확인할게요.' },
   ];
@@ -937,8 +937,8 @@
     var li = document.createElement('li');
     li.className = 'turn ' + turn.who;
     var html = '<span class="who">' + esc(whoLabel(turn.who)) + '</span><span class="txt">';
-    if (turn.who === 'system' && /Barge-in|Warm Handoff|PPR|CS·영업/.test(turn.text)) {
-      html += esc(turn.text).replace('Barge-in', '<b>Barge-in</b>').replace('Warm Handoff', '<b>Warm Handoff</b>').replace('PPR 예외 이관', '<b>PPR 예외 이관</b>').replace('CS·영업 5축 티켓 자동 생성', '<b>CS·영업 5축 티켓 자동 생성</b>');
+    if (turn.who === 'system' && /끼어들기|상담원 연결|PPR|CS·영업/.test(turn.text)) {
+      html += esc(turn.text).replace('끼어들기', '<b>끼어들기</b>').replace('상담원 연결', '<b>상담원 연결</b>').replace('PPR 예외 이관', '<b>PPR 예외 이관</b>').replace('CS·영업 5축 티켓 자동 생성', '<b>CS·영업 5축 티켓 자동 생성</b>');
     } else {
       html += esc(turn.text);
     }
@@ -958,7 +958,7 @@
     var number = ($('simNumber').value || '').trim() || sc.number;
     var bargeOn = $('simBarge').checked;
     var turns = sc.turns.slice();
-    // Barge-in 끼어들기: 마지막 AI 마무리 발화 앞에 삽입
+    // 끼어들기: 마지막 AI 마무리 발화 앞에 삽입
     if (bargeOn) {
       var bt = sc.bargeTurns || GENERIC_BARGE;
       var lastAi = -1;
@@ -1027,7 +1027,7 @@
       next_action: sc.followup,
       ticket: sc.ticket || null,
       handling_sec: sc.duration,
-      deal_with: sc.result === 'FCR' ? 'AI 자동 해결' : sc.result === 'TRANSFER' ? '사람 상담원(Warm Handoff)' : sc.result === 'PPR' ? 'PPR 담당자 승인 대기' : sc.result === 'TICKET' ? 'CS·영업 5축 티켓' : sc.result === 'CALLBACK' ? '콜백 예약' : '부재중 처리',
+      deal_with: sc.result === 'FCR' ? 'AI 자동 해결' : sc.result === 'TRANSFER' ? '사람 상담원 연결' : sc.result === 'PPR' ? 'PPR 담당자 승인 대기' : sc.result === 'TICKET' ? 'CS·영업 5축 티켓' : sc.result === 'CALLBACK' ? '콜백 예약' : '부재중 처리',
       rag_citations: sc.rag.map(function (r) { return r.doc + ' ' + r.section; }),
     };
     $('simJson').textContent = JSON.stringify(structured, null, 2);
@@ -1091,7 +1091,7 @@
   /* ═══════════════════════ 웹 AI 음성 통화 (Web AI Call) ═══════════════════════
    * 마이크로 말하면 AI가 목소리로 답하는 실시간 통화.
    *   ① OpenAI Realtime(WebRTC) — ephemeral 세션이 오면 브라우저가 직접 양방향 음성 연결
-   *   ② 폴백 — 브라우저 Web Speech(ko-KR) 인식 + /v1/in-call/voice-turn(지식팩 RAG) + 음성합성
+   *   ② 폴백 — 브라우저 Web Speech(ko-KR) 인식 + /v1/in-call/voice-turn(지식베이스) + 음성합성
    *   ③ 마이크가 없어도 입력창으로 같은 통화를 한다(같은 API·같은 목소리)
    * 통화를 끝내면 /v1/in-call/complete 로 구조화 요약을 받아 통화 내역·KPI 에 즉시 반영하고,
    * 필요하면 CS 콘솔 접수(CS-번호)까지 보낸다. 실제 발신·과금 없음(시연).
@@ -1211,7 +1211,7 @@
     try { window.speechSynthesis.cancel(); } catch (e) {}
     if (WC.speaking) {
       WC.speaking = false;
-      if (mark && WC.running) wcTurn('system', 'Barge-in — 고객 발화 감지 → AI 발화 즉시 중단(재생된 문장까지만 문맥에 커밋)');
+      if (mark && WC.running) wcTurn('system', '끼어들기 — 고객 발화 감지 → AI 발화 즉시 중단(재생된 문장까지만 문맥에 커밋)');
     }
   }
 
@@ -1228,7 +1228,7 @@
       if (v) u.voice = v;
       u.onstart = function () {
         WC.speaking = true;
-        if (WC.running) wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(Barge-in)');
+        if (WC.running) wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(끼어들기)');
       };
       u.onend = u.onerror = function () {
         if (WC.speakTimer) { clearTimeout(WC.speakTimer); WC.speakTimer = null; }
@@ -1237,7 +1237,7 @@
       };
       window.speechSynthesis.speak(u);
       WC.speaking = true;
-      wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(Barge-in)');
+      wcSet('speaking', '🤖 AI가 말하는 중', '끼어들어 말하거나 입력하면 즉시 멈춥니다(끼어들기)');
       // 음성 목록이 없거나 onend 가 오지 않는 환경(헤드리스 등)에서 상태가 멈추지 않게 안전장치.
       WC.speakTimer = setTimeout(function () {
         WC.speaking = false;
@@ -1352,10 +1352,10 @@
               WC.history.push({ role: 'caller', text: msg.transcript });
             } else if (msg.type === 'input_audio_buffer.speech_started') {
               WC.spokenText = '';
-              wcTurn('system', 'Barge-in — 고객 발화 감지 → AI 응답 즉시 중단');
+              wcTurn('system', '끼어들기 — 고객 발화 감지 → AI 응답 즉시 중단');
             } else if (msg.type === 'response.created') {
               if (e.badge) { e.badge.className = 'badge ok'; e.badge.textContent = 'Realtime WebRTC'; }
-              wcSet('speaking', '🤖 AI가 말하는 중', '끼어들면 즉시 멈춥니다(Barge-in)');
+              wcSet('speaking', '🤖 AI가 말하는 중', '끼어들면 즉시 멈춥니다(끼어들기)');
             } else if (msg.type === 'response.done') {
               wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
             } else if (msg.type === 'error') {
@@ -1391,7 +1391,7 @@
             .then(function () {
               WC.mode = 'realtime';
               if (e.badge) { e.badge.className = 'badge ok'; e.badge.textContent = 'Realtime WebRTC'; }
-              wcTurn('system', 'OpenAI Realtime 세션 연결 — 마이크 음성이 양방향으로 오갑니다(서버 VAD · Barge-in).');
+              wcTurn('system', 'OpenAI Realtime 세션 연결 — 마이크 음성이 양방향으로 오갑니다(서버 VAD · 끼어들기).');
               wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 실시간으로 듣고 있습니다');
               resolve();
             });
@@ -1409,7 +1409,7 @@
       wcTurn('system', '말씀 대기 — 앞 답변이 끝나면 바로 이어서 답합니다');
       return;
     }
-    // AI가 말하는 중에 끼어들면 즉시 멈춘다(Barge-in). 방금 AI가 한 말을 마이크가 되받은 경우는 버린다.
+    // AI가 말하는 중에 끼어들면 즉시 멈춘다(끼어들기). 방금 AI가 한 말을 마이크가 되받은 경우는 버린다.
     if (WC.speaking) {
       if (WC.spokenText && wcSimilar(text, WC.spokenText) > 0.6) return;
       wcStopSpeaking(true);
@@ -1542,11 +1542,11 @@
         WC.session = s || {};
         if (s && s.mode === 'realtime') {
           return wcStartRealtime(s).catch(function (err) {
-            wcTurn('system', 'Realtime 연결 실패(' + (err && err.message) + ') → 브라우저 음성인식 + voice-turn 으로 자동 전환(Barge-in 유지)');
+            wcTurn('system', 'Realtime 연결 실패(' + (err && err.message) + ') → 브라우저 음성인식 + voice-turn 으로 자동 전환(끼어들기 유지)');
             wcStartSpeech();
           });
         }
-        wcTurn('system', 'Realtime 세션 없음(' + ((s && s.reason) || 'fallback') + ') → 브라우저 한국어 음성인식 + 지식팩 RAG(voice-turn) + 음성합성으로 통화합니다.');
+        wcTurn('system', 'Realtime 세션 없음(' + ((s && s.reason) || 'fallback') + ') → 브라우저 한국어 음성인식 + 지식베이스(voice-turn) + 음성합성으로 통화합니다.');
         wcStartSpeech();
       })
       .catch(function (err) {

@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="AIDODO AI 아웃바운드 콜센터 운영 콘솔(cloud.aidodo.kr/out_call) — EDC 결제 단말기 가맹점 재확인(정보 불일치·결제 반려·중복거래) 1호 실전 사례, 캠페인·발신 큐·재시도 정책(30/60/120분), 발신 허용 시간대, DNC, 통화 후 구조화 추출(JSON), PPR 안전 가드레일을 라이브 EDC API와 시뮬레이터로 확인합니다. ?tenant=krsys 지원."
+      content="AIDODO AI 아웃바운드 콜센터 운영 콘솔(cloud.aidodo.kr/out_call) — EDC 결제 단말기 가맹점 재확인(정보 불일치·결제 반려·중복거래) 1호 실전 사례, 캠페인·발신 큐·재시도 정책(30/60/120분), 발신 허용 시간대, DNC, 통화 후 요약(JSON), PPR 안전장치를 실시간 데이터와 시뮬레이터로 확인합니다."
     />
     <meta name="theme-color" content="#0F172A" />
     <link rel="preconnect" href="https://api.aidodo.kr" crossorigin />
@@ -38,7 +38,7 @@
           <a href="#dashboard" class="active" data-nav="dashboard"><span class="dot-ico">◉</span> 캠페인 현황</a>
           <a href="#campaigns" data-nav="campaigns"><span class="dot-ico">☰</span> 캠페인 · 발신 큐</a>
           <a href="#sim" data-nav="sim"><span class="dot-ico">☎</span> 스크립트 · 발신 시뮬레이터</a>
-          <a href="#guard" data-nav="guard"><span class="dot-ico">⚑</span> PPR 안전 가드레일</a>
+          <a href="#guard" data-nav="guard"><span class="dot-ico">⚑</span> PPR 안전장치</a>
           <a href="#patterns" data-nav="patterns"><span class="dot-ico">◫</span> 오픈소스 표준 패턴</a>
         </nav>
 
@@ -81,13 +81,13 @@
               <h1 class="hero-h">먼저 거는 전화도, <em>AI가 기준대로</em> 겁니다</h1>
               <p class="hero-lead">
                 <b>EDC 결제 단말기 가맹점 재확인</b> 아웃바운드(정보 불일치 · 결제 반려 · 중복거래 가맹점 확인 콜)를 1호 실전 사례로,
-                <b>캠페인 · 발신 큐 · 재시도 정책 · 발신 허용 시간대 · DNC · 통화 후 구조화 추출 · PPR 안전 가드레일</b>을 한 화면에서 운영합니다.
+                <b>캠페인 · 발신 큐 · 재시도 정책 · 발신 허용 시간대 · DNC · 통화 후 구조화 추출 · PPR 안전장치</b>을 한 화면에서 운영합니다.
                 EDC 가맹점 발신 큐는 <code>api.aidodo.kr/v1/edc</code> 라이브 데이터와 연결됩니다.
               </p>
               <div class="pattern-badges" aria-label="참고 오픈소스 아웃바운드 패턴">
                 <span class="pat"><b>오픈소스 패턴</b></span>
-                <span class="pat">Bolna 상태머신 queued → initiated → ringing → in-progress → call-disconnected → completed</span>
-                <span class="pat">Bolna retry_config — no-answer/busy → 30·60·120분 widening</span>
+                <span class="pat">통화 상태: 대기 → 발신 중 → 벨 울림 → 통화 중 → 연결 종료 → 완료</span>
+                <span class="pat">재통화 규칙 — 부재중·통화중이면 30·60·120분 간격으로 다시 시도</span>
                 <span class="pat">Calling hours guardrail · DNC</span>
                 <span class="pat">Post-call Extraction (JSON)</span>
                 <a class="pat pat-link" href="https://github.com/bolna-ai/bolna" target="_blank" rel="noopener">bolna-ai/bolna ↗</a>
@@ -145,7 +145,7 @@
             </div>
 
             <div class="callout">
-              <b>발신 표준 4요소</b> — ① 캠페인·발신 큐 &amp; 재시도 정책(간격·최대 시도·발신 허용 시간대·DNC) ② 실전 아웃바운드 시나리오 4종+ (EDC 가맹점 재확인 1호) ③ 통화 후 구조화 추출(통화 결과·요약·다음 액션) ④ PPR 안전 가드레일(대규모 일괄 발신·약정 안내는 담당자 승인 대기).
+              <b>발신 표준 4요소</b> — ① 캠페인·발신 큐 &amp; 재시도 정책(간격·최대 시도·발신 허용 시간대·DNC) ② 실전 아웃바운드 시나리오 4종+ (EDC 가맹점 재확인 1호) ③ 통화 후 구조화 추출(통화 결과·요약·다음 액션) ④ PPR 안전장치(대규모 일괄 발신·약정 안내는 담당자 승인 대기).
             </div>
           </section>
 
@@ -302,11 +302,11 @@
             </div>
           </section>
 
-          <!-- ══════════════ 4. PPR 안전 가드레일 ══════════════ -->
+          <!-- ══════════════ 4. PPR 안전장치 ══════════════ -->
           <section id="guard" class="sec">
             <div class="sec-head">
               <div>
-                <h2 class="sec-h">PPR 안전 가드레일</h2>
+                <h2 class="sec-h">PPR 안전장치</h2>
                 <p class="sec-sub">대규모 일괄 발신 · 약정 안내 · 야간 · DNC — 담당자 승인 전에는 발신되지 않습니다.</p>
               </div>
             </div>
@@ -364,17 +364,17 @@
                   <tbody>
                     <tr style="cursor: default">
                       <td class="td-intent">캠페인 상태머신</td>
-                      <td class="td-src">Bolna call flow — queued → initiated → ringing → in-progress → call-disconnected → completed (post-call processing 후 completed)</td>
+                      <td class="td-src">통화 흐름 — 대기 → 발신 중 → 벨 울림 → 통화 중 → 연결 종료 → 완료 (통화 후 처리 뒤 완료)</td>
                       <td class="td-src">시뮬레이터 상태 칩 7단계 · 종료 후 추출 실행 · 발신 기록 저장</td>
                     </tr>
                     <tr style="cursor: default">
-                      <td class="td-intent">재시도 정책 (retry_config)</td>
-                      <td class="td-src">Bolna retry_config — retry_on_statuses [no-answer, busy, failed], retry_intervals_minutes [30, 60, 120] widening</td>
+                      <td class="td-intent">재통화 규칙</td>
+                      <td class="td-src">재통화 규칙 — 부재중·통화중·실패 시 30·60·120분 간격으로 다시 시도</td>
                       <td class="td-src">부재중 → 시도 1/3 · 다음 재발신 +30분 → +60분 → +120분 · 소진 시 종결. EDC는 3영업일·6회(10:30·15:30)</td>
                     </tr>
                     <tr style="cursor: default">
                       <td class="td-intent">발신 허용 시간대 (calling hours)</td>
-                      <td class="td-src">Bolna calling hours guardrail — 수신자 현지 시각 기준 평가 · 창 밖은 rescheduled</td>
+                      <td class="td-src">발신 허용 시간대 — 수신자 현지 시각 기준 평가 · 시간대 밖은 다시 예약</td>
                       <td class="td-src">공공기관 09:00–18:00 KST · EDC 업종별 창(음식점 09–11/15–20 등) · 야간 21:00–08:00 차단</td>
                     </tr>
                     <tr style="cursor: default">
@@ -384,21 +384,21 @@
                     </tr>
                     <tr style="cursor: default">
                       <td class="td-intent">구조화 추출 (Post-call Extraction)</td>
-                      <td class="td-src">Bolna Extractions — call-disconnected 후 transcript로 JSON 추출 · completed 확인 후 사용</td>
+                      <td class="td-src">통화 요약 추출 — 연결 종료 후 통화 내용으로 결과 정리 · 완료 확인 후 사용</td>
                       <td class="td-src">통화 결과 · 핵심 요약 · 다음 액션 · 재시도/PPR 여부를 JSON 카드와 발신 기록에 자동 기록</td>
                     </tr>
                     <tr style="cursor: default">
                       <td class="td-intent">캠페인 · 워크플로 분리</td>
-                      <td class="td-src">Bolna workflows/campaigns — 게시된 버전 위에서 연락처 배치 실행</td>
+                      <td class="td-src">캠페인 실행 — 게시된 버전으로 연락처 일괄 실행</td>
                       <td class="td-src">캠페인 유형 5종(EDC 재확인 1호 · 유지보수 갱신 · 정기점검 · 해피콜 · KAMF·B2B)과 발신 큐 분리</td>
                     </tr>
                     <tr style="cursor: default">
-                      <td class="td-intent">파이프라인 Barge-in · Function calling</td>
+                      <td class="td-intent">파이프라인 끼어들기 대응 · 기능 호출</td>
                       <td class="td-src">Pipecat Interruptions / Function Calling · LiveKit Agents tools</td>
                       <td class="td-src">AI 고지·가맹점 확인 등 필수 응답 단계, 응답 분기(16분기 EDC 스크립트) 처리</td>
                     </tr>
                     <tr style="cursor: default">
-                      <td class="td-intent">PPR 안전 가드레일</td>
+                      <td class="td-intent">PPR 안전장치</td>
                       <td class="td-src">AIDODO PPR — 사람 승인 경계</td>
                       <td class="td-src">100건 초과 일괄 발신 · 약정 안내 → 담당자 승인 대기(승인 전 발신 0건)</td>
                     </tr>
@@ -420,7 +420,7 @@
               <a class="link-card" href="/in_call/">
                 <span class="lc-k">INBOUND</span>
                 <b>인바운드 콜센터</b>
-                <span>수신 · IVR 라우팅 · RAG · Warm Handoff · PPR</span>
+                <span>수신 · 상담 안내 · 지식베이스 · 상담원 연결 · PPR</span>
               </a>
               <a class="link-card" href="https://bpo.aidodo.kr/edc/" target="_blank" rel="noopener">
                 <span class="lc-k">EDC LIVE</span>

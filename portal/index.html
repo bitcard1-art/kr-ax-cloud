@@ -482,9 +482,9 @@
 
     <div class="card login-card" id="tokenCard">
       <h1 data-i18n="loginTitle">고객 포털 로그인</h1>
-      <p class="lead" data-i18n="loginLead">고객사 담당자는 운영자가 발급한 고객사 포털 토큰(pp_)으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.</p>
+      <p class="lead" data-i18n="loginLead">고객사 담당자는 운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.</p>
       <div class="login-rolebox" role="note">
-        <div class="lr-row"><span class="lr-tag" data-i18n="lrStaffTag">고객사 담당자</span><span data-i18n="lrStaff">운영자가 발급한 <b>포털 토큰(pp_)</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.</span></div>
+        <div class="lr-row"><span class="lr-tag" data-i18n="lrStaffTag">고객사 담당자</span><span data-i18n="lrStaff">운영자가 발급한 <b>포털 토큰</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.</span></div>
         <div class="lr-row"><span class="lr-tag sso" data-i18n="lrOpTag">AIDODO 운영자</span><span data-i18n="lrOp">상단 <b>통합 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.</span></div>
       </div>
       <div id="ssoStateNote" class="login-note" hidden></div>
@@ -493,8 +493,8 @@
         <div class="field">
           <label for="tokenInput" data-i18n="tokenLabel">포털 토큰</label>
           <input id="tokenInput" class="input mono" type="password" spellcheck="false" autocapitalize="off" autocomplete="off"
-                 placeholder="pp_…" aria-describedby="tokenHelp">
-          <div id="tokenHelp" class="tiny muted" style="margin-top:6px" data-i18n="tokenHelp">발급받은 토큰 전체를 붙여넣으세요. (pp_ 로 시작)</div>
+                 placeholder="포털 토큰" aria-describedby="tokenHelp">
+          <div id="tokenHelp" class="tiny muted" style="margin-top:6px" data-i18n="tokenHelp">발급받은 포털 토큰을 붙여넣으세요</div>
         </div>
         <button class="btn btn-primary btn-block" id="loginBtn" type="submit" data-i18n="loginBtn">접속</button>
       </form>
@@ -829,7 +829,7 @@
               <option value="ai" data-i18n="actorAi">AI</option>
               <option value="system" data-i18n="actorSystem">시스템</option>
             </select>
-            <input class="input mono" id="traceWork" style="max-width:280px;padding:7px 10px;font-size:12px" placeholder="work_item_id" data-i18n-ph="traceWorkPh">
+            <input class="input mono" id="traceWork" style="max-width:280px;padding:7px 10px;font-size:12px" placeholder="작업 ID" data-i18n-ph="traceWorkPh">
             <button class="btn btn-dark btn-sm" id="traceApply" type="button" data-i18n="apply">적용</button>
             <div class="spacer" style="flex:1"></div>
             <span class="tiny muted" id="traceCount"></span>
@@ -925,17 +925,17 @@
     ko: {
       brandSub: "고객사 포털 · AIDODO AI BPO",
       loginTitle: "고객 포털 로그인",
-      loginLead: "고객사 담당자는 운영자가 발급한 고객사 포털 토큰(pp_)으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.",
+      loginLead: "고객사 담당자는 운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.",
       ssoLoginLink: "AIDODO 운영자·관리자 계정으로 통합 로그인(SSO) →",
       lrStaffTag: "고객사 담당자",
-      lrStaff: "운영자가 발급한 <b>포털 토큰(pp_)</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.",
+      lrStaff: "운영자가 발급한 <b>포털 토큰</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.",
       lrOpTag: "AIDODO 운영자",
       lrOp: "상단 <b>통합 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.",
-      ssoNoteGuest: "<b>통합 로그인(SSO)은 AIDODO 운영자 확인용입니다.</b> 고객사 담당자는 아래에서 운영자가 발급한 <b>포털 토큰(pp_)</b>으로 접속하세요.",
-      ssoNoteNonAdmin: "지금 이 브라우저는 통합 계정({email})으로 로그인되어 있지만 관리자 권한이 없습니다. 고객사 담당자는 운영자가 발급한 <b>포털 토큰(pp_)</b>으로 접속하세요.",
+      ssoNoteGuest: "<b>통합 로그인(SSO)은 AIDODO 운영자 확인용입니다.</b> 고객사 담당자는 아래에서 운영자가 발급한 <b>포털 토큰</b>으로 접속하세요.",
+      ssoNoteNonAdmin: "지금 이 브라우저는 통합 계정({email})으로 로그인되어 있지만 관리자 권한이 없습니다. 고객사 담당자는 운영자가 발급한 <b>포털 토큰</b>으로 접속하세요.",
       ssoNoteAdmin: "통합 로그인 관리자 계정({email})으로 로그인되어 있습니다. 아래 관리자 미리보기 카드에서 고객사를 골라 들어가세요.",
       tokenLabel: "포털 토큰",
-      tokenHelp: "발급받은 토큰 전체를 붙여넣으세요. (pp_ 로 시작)",
+      tokenHelp: "발급받은 포털 토큰을 붙여넣으세요",
       loginBtn: "접속",
       advSummary: "고급 · API 주소",
       apiLabel: "API 주소",
@@ -1075,17 +1075,17 @@
     en: {
       brandSub: "Customer Portal · AIDODO AI BPO",
       loginTitle: "Customer portal sign-in",
-      loginLead: "Customer staff sign in with the tenant portal token (pp_) issued by the operator. One token per company; this screen shows only your company's data.",
+      loginLead: "Customer staff sign in with the tenant portal token issued by the operator. One token per company; this screen shows only your company's data.",
       ssoLoginLink: "AIDODO operator/admin single sign-on (SSO) →",
       lrStaffTag: "Customer staff",
-      lrStaff: "Sign in below with the <b>portal token (pp_)</b> issued by the operator — only your company's data is shown.",
+      lrStaff: "Sign in below with the <b>portal token</b> issued by the operator — only your company's data is shown.",
       lrOpTag: "AIDODO operator",
       lrOp: "Sign in above with <b>single sign-on (SSO)</b> as an admin account → the <b>admin preview</b> card opens without a token.",
-      ssoNoteGuest: "<b>Single sign-on (SSO) is for AIDODO operator verification.</b> Customer staff sign in below with the <b>portal token (pp_)</b> issued by the operator.",
-      ssoNoteNonAdmin: "This browser is signed in with an AIDODO account ({email}) that has no admin rights. Customer staff sign in with the <b>portal token (pp_)</b> issued by the operator.",
+      ssoNoteGuest: "<b>Single sign-on (SSO) is for AIDODO operator verification.</b> Customer staff sign in below with the <b>portal token</b> issued by the operator.",
+      ssoNoteNonAdmin: "This browser is signed in with an AIDODO account ({email}) that has no admin rights. Customer staff sign in with the <b>portal token</b> issued by the operator.",
       ssoNoteAdmin: "Signed in with the AIDODO admin account ({email}). Pick a customer company in the admin preview card below.",
       tokenLabel: "Portal token",
-      tokenHelp: "Paste the full token you received (starts with pp_).",
+      tokenHelp: "Paste the portal token you received.",
       loginBtn: "Sign in",
       advSummary: "Advanced · API endpoint",
       apiLabel: "API endpoint",

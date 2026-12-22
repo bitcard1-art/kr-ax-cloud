@@ -1287,7 +1287,7 @@
         <div class="rows" id="actKeyRows" data-act-owner="delegation"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
         <div class="space-bar"><strong data-i18n="actActions">최근 AI 비서 실행 로그</strong><span class="spacer"></span><span class="tiny muted" id="actActionCount"></span></div>
         <div class="rows" id="actActionRows" data-act-owner="delegation"><div class="empty"><div class="big">·</div><span data-i18n="loading">불러오는 중…</span></div></div>
-        <p class="space-note" data-i18n="actDelegNote">토큰 원문(dt_)은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.</p>
+        <p class="space-note" data-i18n="actDelegNote">토큰 원문은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.</p>
       </div>
 
       <!-- ④ 내 예약·상담·일기 -->
@@ -2112,7 +2112,7 @@
       actKeysEmptyB: "피클 연동에서 1분이면 발급합니다 — cloud.aidodo.kr/#pickle",
       actActionsEmptyT: "아직 실행 기록이 없습니다",
       actActionsEmptyB: "내 AI 비서가 위임 범위 안에서 실행하면 이곳에 남습니다.",
-      actDelegNote: "토큰 원문(dt_)은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.",
+      actDelegNote: "토큰 원문은 발급할 때 한 번만 보입니다. 폐기하면 즉시 효력이 없어지고, 결제·계약·확정은 위임해도 사람 몫으로 남습니다.",
       actRevoke: "폐기",
       actShowAll: "전체 보기",
       actShowLess: "접기",
@@ -2562,7 +2562,7 @@
       actKeysEmptyB: "Issue one in a minute at cloud.aidodo.kr/#pickle",
       actActionsEmptyT: "No action recorded yet",
       actActionsEmptyB: "Actions your assistant runs inside the delegation scope appear here.",
-      actDelegNote: "The token itself (dt_) is shown once at issue. Revoking stops it immediately; payment, contracts and confirmation stay with a person.",
+      actDelegNote: "The token itself is shown once at issue. Revoking stops it immediately; payment, contracts and confirmation stay with a person.",
       actRevoke: "Revoke",
       actShowAll: "Show all",
       actShowLess: "Show less",
@@ -6362,7 +6362,7 @@
       polMinPrice: "최소 단가 (공급 하한가)", polMaxBudget: "최대 예산 단가 (바이어)", polMinMoq: "최소 MOQ", polMaxLead: "최대 납기 (일)", polMaxDeposit: "최대 선금 (%)",
       polSave: "저장 (이 기기)", polSaved: "저장했습니다 — 새 호가 등록 때 함께 서버에 저장됩니다.", polApplied: "이 기기 저장값 — 새 호가 등록에 적용됩니다", polNone: "아직 설정한 비공개 정책 한도가 없습니다.", polTokenNote: "비공개 정책 한도가 저장되었습니다 — policy_token은 지금 한 번만 표시됩니다:",
       payTitle: "자금거래·결제 조건 조율 & 수수료 내역", payNonCustody: "비수탁 원칙 — AIDODO는 물품 대금·운임·관세를 수탁·보관하지 않으며 에스크로가 아닙니다. 결제는 거래 당사자가 직접 진행합니다.", payFee: "성사 시에만 FOB 2~3% 수수료 · 미성사 0원",
-      payNoDeal: "아직 결제 조건을 조율 중인 협상이 없습니다.", payMethod: "결제 조건", paySchedule: "비율", settlement: "정산 내역", inspection: "선적 전 검품 (예: SGS)", trace: "TRACE · 소개/합의 기록 보기", traceNone: "TRACE 기록 없음", payLink: "pay.aidodo.kr 결제 오케스트레이션 →", traceTitle: "TRACE",
+      payNoDeal: "아직 결제 조건을 조율 중인 협상이 없습니다.", payMethod: "결제 조건", paySchedule: "비율", settlement: "정산 내역", inspection: "선적 전 검품 (예: SGS)", trace: "TRACE · 소개/합의 기록 보기", traceNone: "TRACE 기록 없음", payLink: "pay.aidodo.kr 결제 경로 자동 연결 →", traceTitle: "TRACE",
       feeLine: "FOB {val} 추정 → 성사 시 FOB 2~3% 수수료 {low}~{high} (비수탁 · 당사자 직접 결제)",
       noTerms: "아직 제안 조건이 없습니다", days: "일",
       stage_opened: "접수", stage_ai_terms: "AI 조건 조율·역제안", stage_terms_agreed: "조건 합의", stage_pending_ppr: "양사 대표 PPR 최종 승인 대기", stage_needs_human_review: "대표 승인 대기 (정책 한도 검토)", stage_confirmed: "확정", stage_rejected: "반려", stage_cancelled: "취소",
@@ -6400,7 +6400,7 @@
       polMinPrice: "Min unit price (supplier floor)", polMaxBudget: "Max budget unit price (buyer)", polMinMoq: "Min MOQ", polMaxLead: "Max lead time (days)", polMaxDeposit: "Max deposit (%)",
       polSave: "Save (this device)", polSaved: "Saved — applied when you post a new quote.", polApplied: "Saved on this device — applied to new quotes", polNone: "No private policy limits set yet.", polTokenNote: "Private policy limits saved — the policy_token is shown only once:",
       payTitle: "Payment terms & fee ledger", payNonCustody: "Non-custodial — AIDODO does not hold goods payment, freight or duties and is not an escrow. The parties settle directly.", payFee: "FOB 2–3% fee only on a closed deal · zero otherwise",
-      payNoDeal: "No negotiation with payment terms yet.", payMethod: "Payment terms", paySchedule: "Split", settlement: "Settlement ledger", inspection: "Pre-shipment inspection (e.g. SGS)", trace: "View TRACE · introduction/agreement record", traceNone: "No TRACE record", payLink: "pay.aidodo.kr payment orchestration →", traceTitle: "TRACE",
+      payNoDeal: "No negotiation with payment terms yet.", payMethod: "Payment terms", paySchedule: "Split", settlement: "Settlement ledger", inspection: "Pre-shipment inspection (e.g. SGS)", trace: "View TRACE · introduction/agreement record", traceNone: "No TRACE record", payLink: "pay.aidodo.kr payment routing →", traceTitle: "TRACE",
       feeLine: "Est. FOB {val} → FOB 2–3% fee {low}–{high} on closing (non-custodial · parties pay directly)",
       noTerms: "No proposed terms yet", days: "days",
       stage_opened: "Opened", stage_ai_terms: "AI terms · counter-offer", stage_terms_agreed: "Terms agreed", stage_pending_ppr: "Awaiting both principals' PPR", stage_needs_human_review: "Principal review (policy boundary)", stage_confirmed: "Confirmed", stage_rejected: "Rejected", stage_cancelled: "Cancelled",

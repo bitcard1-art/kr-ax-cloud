@@ -62,7 +62,7 @@
   var CAMP_ORDER = ['cs_callback', 'edc', 'renewal', 'inspection', 'happycall', 'sales'];
   var CAMPAIGNS = {
     cs_callback: {
-      id: 'cs_callback', tag: 'd6 · 통합 AI 고객센터', name: 'CS 민원·판크 회신',
+      id: 'cs_callback', tag: '통합 AI 고객센터', name: 'CS 민원·판크 회신',
       desc: 'cs.aidodo.kr · 판크 명함으로 접수된 민원·개선 요청에 AI가 전화로 회신 — 명함 주인 인계 오프닝 + 최신 처리 결과 안내 후 도도 광장 TRACE 기록',
       retry: '30·60·120분 최대 3회', window: '09:00–18:00 KST', guard: '민원·대표 승인 건은 안내만 · 원본 번호 비노출(마스킹)', live: true,
     },
@@ -186,14 +186,14 @@
   var SCRIPTS = {
     cs_callback: {
       title: 'CS 민원·판크 회신 — 자동 생성 대본(명함 주인 인계 + 최신 처리 결과)',
-      notice: '안녕하세요. {명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터(d6) AI 상담원입니다. — 건별 대본은 cs-queue 응답으로 자동 생성됩니다.',
-      meta: 'd6 통합 AI 고객센터 · cs-queue 자동 대본',
+      notice: '안녕하세요. {명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터 AI 상담원입니다. — 건별 대본은 cs-queue 응답으로 자동 생성됩니다.',
+      meta: '통합 AI 고객센터 · 자동 대본',
       steps: [
-        { t: '오프닝 — 명함 건 인계', d: '“{명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터(d6) AI 상담원입니다” + 접수번호 안내', req: true },
+        { t: '오프닝 — 명함 건 인계', d: '“{명함 주인} 본부장님 명함 건을 넘겨받은 AIDODO 통합 고객센터 AI 상담원입니다” + 접수번호 안내', req: true },
         { t: 'AI 고지', d: '“이 통화는 AI 상담원이 안내하는 전화이며, 통화 내용은 상담 기록으로 남습니다”', req: true },
         { t: '문의 내용 확인', d: '접수된 민원·개선 요청 요약을 그대로 읽어 확인', req: true },
         { t: '최신 처리 현황 안내', d: '티켓 처리 메모·최신 답변·진행 상태(대표 승인 대기 등)를 근거로만 안내', req: true },
-        { t: '마무리 · TRACE 기록', d: '추가 의견 청취 후 통화 결과를 CS 접수 대화와 도도 광장 TRACE(d6)에 기록', req: false },
+        { t: '마무리 · TRACE 기록', d: '추가 의견 청취 후 통화 결과를 CS 접수 대화와 도도 광장 TRACE에 기록', req: false },
       ],
       branches: ['안내 완료 — 최신 처리 결과 전달', '재통화 예약 — 다음 통화 시각 기록', '부재중 — 재발신 대기(30·60·120분)', '수신 거부 — 추가 발신 중단', '대표 승인 대기 — 확정 후 재안내'],
     },
@@ -487,12 +487,12 @@
 
     if (it.csScript) {
       var cst = it.cs && it.cs.callState;
-      html += '<div class="d-block"><h4>CS 회신 큐 연동 (d6 통합 AI 고객센터)</h4><div class="d-kv">' +
+      html += '<div class="d-block"><h4>CS 회신 큐 연동 (통합 AI 고객센터)</h4><div class="d-kv">' +
         '<div><span>접수번호</span><b>' + esc(it.cs.receiptNo) + '</b></div>' +
         '<div><span>연결 상태</span><b>' + esc(csChannelLabel(state.csChannel)) + '</b></div>' +
         '<div><span>원본 번호 보관</span><b>' + (it.cs.phoneAvailable ? '암호문 보관(마스킹만 표시)' : '없음(마스킹 번호만)') + '</b></div>' +
         '<div><span>발신 이력</span><b>' + (cst ? (cst.attemptCount + '회 · ' + (cst.lastStatus || '–')) : '없음') + '</b></div>' +
-        '<div><span>TRACE 기록</span><b>' + (cst && cst.recorded ? 'd6 결과 기록됨' : '미기록') + '</b></div>' +
+        '<div><span>TRACE 기록</span><b>' + (cst && cst.recorded ? '결과 기록됨' : '미기록') + '</b></div>' +
         '</div></div>';
       html += '<div class="d-block"><h4>자동 생성 통화 대본 — ' + esc(it.csScript.holder ? (it.csScript.holder.name + (it.csScript.holder.title ? ' ' + it.csScript.holder.title : '') + ' 명함 건') : (it.csScript.receiptNo || '')) + '</h4>' +
         (it.csScript.lines || []).map(function (l) {
@@ -700,7 +700,7 @@
     if (!list) return;
     var ch = state.csChannel;
     $('csQueueMode').textContent = ch ? csChannelLabel(ch) + (ch.live ? '' : ' — TWILIO_* 키 미설정') : (state.csMode === 'error' ? '연결 안 됨' : (state.csMode === 'snapshot' ? '시연 모드' : '확인 중…'));
-    $('csQueueCount').textContent = state.csMode === 'snapshot' ? '시연 모드' : (state.csItems.length + '건 대기 · d6 통합 AI 고객센터');
+    $('csQueueCount').textContent = state.csMode === 'snapshot' ? '시연 모드' : (state.csItems.length + '건 대기 · 통합 AI 고객센터');
     var msg = $('csQueueMsg');
     if (msg) {
       msg.className = 'cs-queue-msg' + (state.csMessageCls ? ' ' + state.csMessageCls : '');
@@ -973,7 +973,7 @@
         jsonResult = '부재중(NO_ANSWER)';
         summary = '부재중 — ' + interval + '분 후 재발신 예약 (' + attempt + '/' + maxAttempts + ')';
         nextAction = '+ ' + interval + '분 후 재발신 (' + attempt + '/' + maxAttempts + ')';
-        turns.push({ who: 'system', text: '재시도 정책(retry_config): no-answer → ' + interval + '분 간격 widening backoff · 시도 ' + attempt + '/' + maxAttempts + ' → ' + interval + '분 후 재발신 예약' });
+        turns.push({ who: 'system', text: '재통화 규칙: 부재중이면 ' + interval + '분 간격으로 다시 시도 · 시도 ' + attempt + '/' + maxAttempts + ' → ' + interval + '분 후 재발신 예약' });
       }
     } else if (outcome === 'refused') {
       resultLabel = '거부 · DNC';
@@ -992,7 +992,7 @@
       turns.push(stateIntro);
       turns.push({ who: 'ai', text: SCRIPTS[cid].notice + ' ' + name + ' 담당자님 맞으신가요?' });
       turns.push({ who: 'caller', text: '네, 그런데 그 건은 제가 결정할 수 없어서 담당자 확인이 필요해요.' });
-      turns.push({ who: 'system', text: 'PPR 가드레일: 약정·조건 확인 필요 → 담당자 이관 · 승인 대기 큐 상신' });
+      turns.push({ who: 'system', text: 'PPR 안전장치: 약정·조건 확인 필요 → 담당자 이관 · 승인 대기 큐 상신' });
       turns.push({ who: 'ai', text: '네, 담당자님께 통화 요약과 함께 전달드리겠습니다. 감사합니다.' });
     } else {
       // connected outcomes: agreed / reserved / happycall
@@ -1073,9 +1073,9 @@
           resultLabel = '통화 완료 · 재통화 예약'; jsonResult = '재통화 예약(CALLBACK)'; summary = '재통화 예약 — 내일 10:00'; nextAction = '내일 10:00 재통화';
         } else {
           turns.push({ who: 'caller', text: '네, 확인했습니다. 고맙습니다.' });
-          turns.push({ who: 'system', text: '통화 결과 → CS 접수 대화 + 도도 광장 TRACE(d6) 기록' });
+          turns.push({ who: 'system', text: '통화 결과 → CS 접수 대화 + 도도 광장 TRACE 기록' });
           turns.push({ who: 'ai', text: '감사합니다. 통화 내용은 AIDODO 통합 고객센터와 도도 광장 기록에 남기겠습니다.' });
-          resultLabel = '통화 완료 · 안내 전달'; jsonResult = '통화 완료(COMPLETED)'; summary = '통화 완료 — 최신 처리 현황 안내'; nextAction = 'CS 접수 대화·TRACE(d6) 기록';
+          resultLabel = '통화 완료 · 안내 전달'; jsonResult = '통화 완료(COMPLETED)'; summary = '통화 완료 — 최신 처리 현황 안내'; nextAction = 'CS 접수 대화·TRACE 기록';
         }
       } else {
         // sales
