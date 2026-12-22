@@ -1599,6 +1599,50 @@
   .ap-rv-hint{margin-top:0;line-height:1.55;color:#5f6f88}
   @media (max-width:900px){ .ap-q{grid-template-columns:1fr} }
   @media (max-width:640px){ .ap-item{padding:12px} .ap-act input{flex:1 1 100%} .ap-act .btn{flex:1 1 auto} .ap-revise-form{padding:9px} .ap-revise-btns .btn{flex:1 1 auto} }
+
+  /* ── 🤝 글로벌 파트너 관리 — 로컬 샘플 미리보기(실제 DB 연결 전 · 2026-12-23) ── */
+  .ptn-preview-bar{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:1px solid #f2dcc2;background:var(--warn-soft);color:#8a3f08;border-radius:12px;font-size:12.5px;line-height:1.6;margin-bottom:16px}
+  .ptn-preview-bar b{font-weight:800}
+  .ptn-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(178px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px;max-width:100%}
+  .ptn-col{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:9px;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .ptn-col-head{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#2c3a55;padding:2px 2px 4px}
+  .ptn-col-head .n{margin-left:auto;font-size:11px;font-weight:800;color:#5a6d8c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+  .ptn-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+  .ptn-card:hover{border-color:#b9cdf5;background:#fbfdff}
+  .ptn-card.sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(47,111,237,.15)}
+  .ptn-card b{display:block;font-size:12.8px;letter-spacing:-.01em}
+  .ptn-card small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+  .ptn-card .tag{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:750;padding:1px 6px;border-radius:6px;background:#eef2f9;color:#3b4a66}
+  .ptn-detail{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fbfcff}
+  .ptn-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ptn-detail-empty{font-size:12.5px;color:var(--muted)}
+  .ptn-ct-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .ptn-ct{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;min-width:0}
+  .ptn-ct .cc{display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px}
+  .ptn-ct .cc i{font-style:normal;font-size:10.5px;font-weight:800;background:var(--accent-soft);color:#1e4ba8;border-radius:6px;padding:1px 5px}
+  .ptn-ct .hl{font-size:11.5px;font-weight:700;color:#33415c;margin-top:5px}
+  .ptn-ct .hb{font-size:11.5px;color:var(--muted);line-height:1.5;margin:5px 0 0}
+  .ptn-ct .nums{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .ptn-ct .nums span{font-size:10.5px;font-weight:750;background:#f1f5fb;color:#3b4a66;border-radius:999px;padding:2px 7px}
+  .ptn-2col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ptn-sub{font-size:12px;color:var(--muted);line-height:1.55;margin:0 0 9px}
+  .ptn-pill{display:inline-block;font-size:10.5px;font-weight:750;padding:2px 7px;border-radius:999px;background:#eef2f9;color:#3b4a66;white-space:nowrap}
+  .ptn-pill.st-active{background:var(--ok-soft);color:var(--ok)}
+  .ptn-pill.st-released{background:var(--grey-soft);color:#4c5b75}
+  .ptn-pill.st-pilot{background:var(--accent-soft);color:#1e4ba8}
+  .ptn-pill.st-unpaid{background:var(--warn-soft);color:var(--warn)}
+  .ptn-pill.st-scheduled{background:var(--accent-soft);color:#1e4ba8}
+  .ptn-pill.st-paid{background:var(--ok-soft);color:var(--ok)}
+  .ptn-pill.st-protected{background:var(--violet-soft);color:var(--violet)}
+  .ptn-tr.released td{background:#fafbfd}
+  .ptn-keep.hot td{background:#fffaf0}
+  .ptn-log{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.6}
+  .ptn-log li{padding:6px 0;border-bottom:1px dashed var(--line-2)}
+  .ptn-log li:last-child{border-bottom:0}
+  .ptn-log time{font-family:var(--mono);font-size:11px;color:var(--muted);margin-right:6px}
+  .ptn-legal{font-size:11.8px;color:#8a3f08;background:var(--warn-soft);border:1px solid #f2dcc2;border-radius:10px;padding:9px 11px;line-height:1.6;margin-top:10px}
+  @media (max-width:1100px){ .ptn-ct-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:720px){ .ptn-2col{grid-template-columns:1fr} .ptn-ct-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .ptn-board{grid-auto-columns:minmax(160px,78vw)} }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
@@ -1719,6 +1763,7 @@
         <p class="side-h">회원 · 정산 · 마켓 <i>Members &amp; Market</i></p>
         <button class="nav-btn" data-view="members" type="button"><span>회원 · 매출</span><span class="count zero" id="navMembers">0</span></button>
         <button class="nav-btn" data-view="settlements" type="button"><span>정산 · 배분</span><span class="count zero" id="navStl">0</span></button>
+        <button class="nav-btn" data-view="partners" type="button" title="글로벌 파트너 관리 — 준비 중 · 샘플 미리보기(실제 DB 연결 전)"><span>🤝 글로벌 파트너 관리</span><span class="count" id="navPartners">샘플</span></button>
         <button class="nav-btn" data-view="pro" type="button"><span>전문가 마켓</span><span class="count zero" id="navPro">0</span></button>
         <button class="nav-btn" data-view="trade" type="button"><span>🌐 Trade 무역장터</span><span class="count zero" id="navTrade">0</span></button>
         <button class="nav-btn" data-view="pay" type="button"><span>💳 Pay 결제·송금 관제</span><span class="count zero" id="navPay">0</span></button>
@@ -3740,6 +3785,111 @@
               <div class="panel-body" id="brConsensus"><div class="br-empty">고도희 총괄 결론 정리 결과가 여기에 보입니다.</div></div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- 🤝 글로벌 파트너 관리 — 로컬 샘플 미리보기(실제 DB 연결 전 · 2026-12-23) -->
+      <section id="view-partners" class="hidden">
+        <div class="page-head">
+          <div>
+            <h2>🤝 글로벌 파트너 관리 <span class="badge b-screening" id="ptnSampleBadge">준비 중 · 샘플 미리보기(실제 DB 연결 전)</span></h2>
+            <p>접수 → 1차 판크 인터뷰 → 2차 화상 면접 → 30일 파일럿 → 정식 1년 계약 → 휴면/권역 해제까지, 파트너 한 명의 전 과정과 권역·정산을 한 곳에서 봅니다. 의장 어드민이 보는 이 화면과 같은 구조를 파트너 본인 계정(본인 권역·리드·정산만)에도 그대로 엽니다.</p>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/partners/" target="_blank" rel="noopener">aidodo.kr/partners/ ↗</a>
+            <button class="btn btn-ghost btn-sm" id="ptnReset" type="button">샘플 초기화</button>
+          </div>
+        </div>
+
+        <div class="ptn-preview-bar" role="note">
+          <div>
+            <b>🔬 로컬 미리보기 — 아직 실제 DB(백엔드 파트너 테이블)에 연결되지 않았습니다.</b>
+            이 화면의 카드 이동·권역 해제·정산 상태 변경은 <b>이 브라우저 안에서만</b> 동작하며 어디에도 저장·전송되지 않습니다(새로고침하면 초기 샘플로 돌아갑니다). 실제 입금 확인·지급·계약 승인은 일어나지 않습니다.
+            백엔드 설계 초안: <span class="mono">work/agents/shared/partner-system-schema-20261223.md</span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat blue"><div class="k">진행 중 — 접수·면접</div><div class="v" id="ptnStProc">—</div><div class="s">접수됨 · 1차 판크 인터뷰 · 2차 화상 면접</div></div>
+          <div class="stat hot"><div class="k">30일 파일럿</div><div class="v" id="ptnStPilot">—</div><div class="s">지인·매장 3곳 반응 확인 → 비독점 LOI</div></div>
+          <div class="stat green"><div class="k">정식 1년 계약</div><div class="v" id="ptnStSigned">—</div><div class="s">연 1회 갱신 검토 · 비독점</div></div>
+          <div class="stat"><div class="k">휴면 · 권역 해제</div><div class="v" id="ptnStSunset">—</div><div class="s">권역만 해제 — 기존 고객 정산 보호는 유지</div></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>① 단계 파이프라인</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted" id="ptnBoardNote">샘플 카드 — 클릭하면 아래에서 단계를 옮겨 볼 수 있습니다</span>
+          </div>
+          <div class="panel-body">
+            <div class="ptn-board" id="ptnBoard"></div>
+            <div class="ptn-detail" id="ptnDetail"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>② 국가별 현황 — 1차 5개국</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted">2차: 미국(LA·뉴욕/뉴저지 한인 거점)·싱가포르 등 · 3차: 나머지 38개국 (50개국)</span>
+          </div>
+          <div class="panel-body">
+            <div class="ptn-ct-grid" id="ptnCountries"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>③ 권역 우선권(자리) vs 기존 고객 정산 보호(공로)</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted">완전 분리 — 권역이 해제돼도 직접 성사한 기존 고객의 수수료는 유지</span>
+          </div>
+          <div class="panel-body">
+            <p class="ptn-sub"><b>자리</b>는 배정된 권역에서 90일간 활동·실적이 없으면 신규 영업 우선권만 해제되어 다른 파트너에게 넘어갑니다. <b>공로</b>는 본인이 직접 성사한 기존 고객이 거래·구독을 유지하는 동안 계약 만료·권역 이동과 무관하게 약정 수수료를 계속 지급합니다(부정·법 위반 해지 제외).</p>
+            <div class="ptn-2col">
+              <div>
+                <div class="section-label">① 자리 — 신규 권역 우선권</div>
+                <div class="tbl-wrap" id="ptnTerritories"></div>
+              </div>
+              <div>
+                <div class="section-label">② 공로 — 기존 직접 성사 고객 정산 보호</div>
+                <div class="tbl-wrap" id="ptnProtected"></div>
+                <p class="tiny muted" id="ptnProtectNote" style="margin:8px 0 0"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>④ 정산 관리 — 파트너별 · 월별 · 트랙별</h3>
+            <div class="spacer"></div>
+            <div class="chips" id="ptnStlChips"></div>
+          </div>
+          <div class="panel-body">
+            <div class="toolbar" style="margin-bottom:10px">
+              <select class="input select-sm" id="ptnStlPartner" aria-label="파트너"></select>
+              <select class="input select-sm" id="ptnStlMonth" aria-label="정산 월"></select>
+              <select class="input select-sm" id="ptnStlTrack" aria-label="트랙"></select>
+              <span class="spacer"></span>
+              <span class="tiny muted" id="ptnStlSummary">—</span>
+            </div>
+            <div class="tbl-wrap" id="ptnSettlement"></div>
+            <div class="ptn-legal">⚖️ <b>법률 유의</b> — 실제 정식 계약·수수료 지급·Pay 정산 연동은 <b>법인 설립 및 전자금융업·외국환·세무 등 법률 검토 완료 후</b> 단계적으로 시행합니다. 이 미리보기의 금액·요율은 구조 이해용 샘플이며 수익을 보장하지 않습니다. 실제 정산은 입금 확인(고객 결제·입금 완료 시점, 미수·환불 제외) → 정산 예정 → 승인 후 지급 완료 순서를 따릅니다.</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>⑤ 미리보기 활동 로그</h3>
+            <div class="spacer"></div>
+            <span class="tiny muted">로컬 · 저장 안 됨 — TRACE 에 기록되지 않습니다</span>
+          </div>
+          <div class="panel-body">
+            <ul class="ptn-log" id="ptnLog"></ul>
+          </div>
         </div>
       </section>
 
@@ -13961,6 +14111,358 @@
     }
   }
 
+  // ── 🤝 글로벌 파트너 관리 — 로컬 샘플 미리보기 (실제 DB 연결 전 · 저장/전송 없음 · 2026-12-23) ──
+  //   백엔드 테이블(partners · partner_applications · partner_territories · partner_leads ·
+  //   partner_commissions · partner_payouts)이 아직 없으므로 어떤 API 도 호출하지 않는다.
+  //   단계 이동·권역 해제·정산 상태 변경은 이 브라우저 메모리 안에서만 동작하고, 새로고침하면 초기 샘플로 돌아간다.
+  const PTN_STAGES = [
+    { key: "received", label: "접수됨", badge: "b-queued" },
+    { key: "panc", label: "1차 판크 인터뷰", badge: "b-new" },
+    { key: "video", label: "2차 화상 면접", badge: "b-quoted" },
+    { key: "pilot", label: "30일 파일럿", badge: "b-screening" },
+    { key: "signed", label: "정식 1년 계약", badge: "b-won" },
+    { key: "sunset", label: "휴면/권역 해제", badge: "b-closed" },
+  ];
+  const PTN_COUNTRIES = [
+    { code: "KR", name: "한국", hubLabel: "특별시·광역시 거점", hubs: "서울 · 경기/인천 · 부산 · 대구 · 광주 · 대전 · 울산" },
+    { code: "JP", name: "일본", hubLabel: "4대 도시 거점", hubs: "도쿄 · 오사카 · 나고야 · 후쿠오카" },
+    { code: "VN", name: "베트남", hubLabel: "6대 핵심 거점", hubs: "호치민 · 빈즈엉/동나이(산업벨트) · 하노이 · 하이퐁 · 다낭 · 껀터" },
+    { code: "TW", name: "대만", hubLabel: "3대 도시 거점", hubs: "타이베이 · 가오슝 · 타이중" },
+    { code: "ID", name: "인도네시아", hubLabel: "3대 거점 (관광 특화 포함)", hubs: "자카르타 · 수라바야 · 발리(관광 특화)" },
+  ];
+  const PTN_STL_STATUS = [
+    { key: "unpaid", label: "입금 확인 전", cls: "st-unpaid" },
+    { key: "scheduled", label: "정산 예정", cls: "st-scheduled" },
+    { key: "paid", label: "지급 완료", cls: "st-paid" },
+  ];
+  const PTN_TERR_STATUS = {
+    active: { label: "활성", cls: "st-active" },
+    released: { label: "해제됨", cls: "st-released" },
+    pilot: { label: "파일럿 · 정식 배정 전", cls: "st-pilot" },
+  };
+  let ptnState = null;
+  let ptnBound = false;
+  function ptnWon(n) { return "₩" + Number(n || 0).toLocaleString("ko-KR"); }
+  function ptnSeed() {
+    return {
+      sel: "",
+      filters: { status: "", partner: "", month: "", track: "" },
+      log: [],
+      cards: [
+        { id: "P-01", name: "김서울 (샘플)", country: "KR", city: "서울", track: "B2B+Trade", stage: "received", days: 2, level: 1, memo: "무역·제조 영업 경력 18년 · 지인 기업 3곳" },
+        { id: "P-02", name: "佐藤 하루 (샘플)", country: "JP", city: "도쿄", track: "BPO+Cloud", stage: "panc", days: 5, level: 1, memo: "IT·컨설팅 경력 · 판크 1차 인터뷰 진행 중" },
+        { id: "P-03", name: "Nguyễn Văn An (샘플)", country: "VN", city: "호치민", track: "KAMF 캡틴", stage: "video", days: 9, level: 1, memo: "호치민 상권 크루 3명 예정 · 화상 면접 조율 중" },
+        { id: "P-04", name: "Trần Thị Bình (샘플)", country: "VN", city: "하노이", track: "B2B+Trade", stage: "pilot", days: 17, level: 1, memo: "30일 파일럿 — 지인 기업 3곳 반응 확인 중" },
+        { id: "P-05", name: "林원 (샘플)", country: "TW", city: "타이베이", track: "BPO+Cloud", stage: "signed", days: 52, level: 1, memo: "정식 1년 계약 · 온보딩 겸임" },
+        { id: "P-06", name: "Budi Santoso (샘플)", country: "ID", city: "자카르타", track: "KAMF 상권 크루", stage: "pilot", days: 12, level: 1, memo: "30일 테스트 통과제 — 담당 매장 3곳 확인 중" },
+        { id: "P-07", name: "박광역 (샘플)", country: "KR", city: "부산", track: "KAMF 캡틴", stage: "signed", days: 64, level: 2, memo: "정식 1년 계약 · 부산·울산 Level 2" },
+        { id: "P-08", name: "鈴木 켄 (샘플)", country: "JP", city: "오사카", track: "KAMF 상권 크루", stage: "received", days: 1, level: 1, memo: "접수 직후 — 판크 사전 인터뷰 안내 예정" },
+        { id: "P-09", name: "陳위 (샘플)", country: "TW", city: "가오슝", track: "B2B+Trade", stage: "sunset", days: 96, level: 1, memo: "90일 무활동 → 권역 우선권 해제 · 기존 고객 1곳 정산 보호는 유지" },
+        { id: "P-10", name: "Siti Rahma (샘플)", country: "ID", city: "발리", track: "KAMF 상권 크루", stage: "panc", days: 6, level: 1, memo: "관광 특화 거점 지원 · 판크 1차 인터뷰 진행 중" },
+      ],
+      territories: [
+        { id: "T-01", pid: "P-05", country: "TW", area: "타이베이", level: 1, granted: "2026-11-02", lastActive: "2026-12-20", status: "active", releasedAt: "" },
+        { id: "T-02", pid: "P-07", country: "KR", area: "부산·울산", level: 2, granted: "2026-10-20", lastActive: "2026-12-21", status: "active", releasedAt: "" },
+        { id: "T-03", pid: "P-09", country: "TW", area: "가오슝", level: 1, granted: "2026-09-10", lastActive: "2026-09-20", status: "released", releasedAt: "2026-12-22" },
+        { id: "T-04", pid: "P-04", country: "VN", area: "하노이", level: 1, granted: "2026-12-06", lastActive: "2026-12-19", status: "pilot", releasedAt: "" },
+      ],
+      protected: [
+        { id: "C-01", pid: "P-05", client: "Taipei Cloud Works (샘플)", track: "BPO·Cloud", since: "2026-11-05", monthly: 860000 },
+        { id: "C-02", pid: "P-05", client: "Taipei Smart Clinic (샘플)", track: "KAMF·GEO", since: "2026-11-21", monthly: 360000 },
+        { id: "C-03", pid: "P-07", client: "Busan Harbor Clinic (샘플)", track: "KAMF·GEO", since: "2026-10-27", monthly: 540000 },
+        { id: "C-04", pid: "P-07", client: "Busan Port Logistics (샘플)", track: "B2B·Trade", since: "2026-11-30", monthly: 1250000 },
+        { id: "C-05", pid: "P-09", client: "Kaohsiung Tea House (샘플)", track: "KAMF·GEO", since: "2026-09-14", monthly: 310000 },
+      ],
+      settlements: [
+        { id: "S-01", month: "2026-12", pid: "P-05", track: "BPO·Cloud", client: "Taipei Cloud Works (샘플)", paid: 2150000, pct: 40, amount: 860000, status: "scheduled" },
+        { id: "S-02", month: "2026-12", pid: "P-05", track: "BPO·Cloud", client: "Taipei Smart Clinic 온보딩 (샘플)", paid: 1200000, pct: 30, amount: 360000, status: "unpaid" },
+        { id: "S-03", month: "2026-12", pid: "P-07", track: "KAMF·GEO", client: "Busan Harbor Clinic (샘플)", paid: 2160000, pct: 25, amount: 540000, status: "paid" },
+        { id: "S-04", month: "2026-12", pid: "P-07", track: "B2B·Trade", client: "Busan Port Logistics (샘플)", paid: 2500000, pct: 50, amount: 1250000, status: "scheduled" },
+        { id: "S-05", month: "2026-12", pid: "P-09", track: "KAMF·GEO", client: "Kaohsiung Tea House (샘플)", paid: 1240000, pct: 25, amount: 310000, status: "unpaid" },
+        { id: "S-06", month: "2026-11", pid: "P-07", track: "KAMF·GEO", client: "Busan Harbor Clinic (샘플)", paid: 1980000, pct: 25, amount: 495000, status: "paid" },
+        { id: "S-07", month: "2026-11", pid: "P-05", track: "BPO·Cloud", client: "Taipei Cloud Works (샘플)", paid: 2150000, pct: 40, amount: 860000, status: "paid" },
+        { id: "S-08", month: "2026-11", pid: "P-09", track: "KAMF·GEO", client: "Kaohsiung Tea House (샘플)", paid: 1240000, pct: 25, amount: 310000, status: "paid" },
+      ],
+    };
+  }
+  function ptnCard(id) { return ptnState.cards.find((c) => c.id === id) || null; }
+  function ptnStageIndex(key) { const i = PTN_STAGES.findIndex((s) => s.key === key); return i < 0 ? 0 : i; }
+  function ptnPartnerName(pid) { const c = ptnCard(pid); return c ? c.name : pid; }
+  function ptnStlStatusMeta(key) { return PTN_STL_STATUS.find((s) => s.key === key) || PTN_STL_STATUS[0]; }
+  function ptnLogAdd(text) {
+    const d = new Date();
+    const t = [d.getHours(), d.getMinutes(), d.getSeconds()].map((x) => String(x).padStart(2, "0")).join(":");
+    ptnState.log.unshift({ t, text });
+    if (ptnState.log.length > 30) ptnState.log.length = 30;
+  }
+  function ptnRenderStats() {
+    const c = ptnState.cards;
+    const n = (keys) => c.filter((x) => keys.indexOf(x.stage) >= 0).length;
+    if ($("#ptnStProc")) $("#ptnStProc").textContent = String(n(["received", "panc", "video"]));
+    if ($("#ptnStPilot")) $("#ptnStPilot").textContent = String(n(["pilot"]));
+    if ($("#ptnStSigned")) $("#ptnStSigned").textContent = String(n(["signed"]));
+    if ($("#ptnStSunset")) $("#ptnStSunset").textContent = String(n(["sunset"]));
+  }
+  function ptnRenderBoard() {
+    const host = $("#ptnBoard");
+    if (!host) return;
+    host.innerHTML = PTN_STAGES.map((st, i) => {
+      const list = ptnState.cards.filter((c) => c.stage === st.key);
+      const cards = list.length
+        ? list.map((c) => '<button type="button" class="ptn-card' + (ptnState.sel === c.id ? " sel" : "") + '" data-ptn-card="' + esc(c.id) + '">' +
+            "<b>" + esc(c.name) + "</b>" +
+            "<small>" + esc(c.country + " · " + c.city + " · " + c.track) + "</small>" +
+            '<span class="tag">D+' + esc(c.days) + ' · 샘플</span>' +
+          "</button>").join("")
+        : '<div class="tiny muted" style="padding:8px 4px">비어 있음</div>';
+      return '<div class="ptn-col" data-ptn-stage-col="' + esc(st.key) + '">' +
+        '<div class="ptn-col-head"><span>' + (i + 1) + ". " + esc(st.label) + '</span><span class="n">' + list.length + "</span></div>" +
+        cards +
+      "</div>";
+    }).join("");
+    ptnRenderDetail();
+  }
+  function ptnRenderDetail() {
+    const host = $("#ptnDetail");
+    if (!host) return;
+    const c = ptnState.sel ? ptnCard(ptnState.sel) : null;
+    if (!c) {
+      host.innerHTML = '<div class="ptn-detail-empty">카드를 눌러 선택하면 <b>이전 단계 / 다음 단계</b>로 옮겨 보는 미리보기 버튼이 나타납니다. (로컬에서만 동작 · 저장 안 됨)</div>';
+      return;
+    }
+    const idx = ptnStageIndex(c.stage);
+    const st = PTN_STAGES[idx];
+    host.innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font-size:14px">' + esc(c.name) + "</b>" +
+      '<span class="badge ' + st.badge + '">' + esc(st.label) + "</span>" +
+      '<span class="ptn-pill">샘플 데이터</span>' +
+      '<span class="tiny muted" style="margin-left:auto">미리보기 — 어디에도 저장되지 않습니다</span></div>' +
+      '<dl class="kv" style="margin-top:10px">' +
+        "<dt>국가 · 도시</dt><dd>" + esc(c.country + " · " + c.city) + "</dd>" +
+        "<dt>트랙</dt><dd>" + esc(c.track) + "</dd>" +
+        "<dt>단계</dt><dd>" + (idx + 1) + " / " + PTN_STAGES.length + " — " + esc(st.label) + "</dd>" +
+        "<dt>경과</dt><dd>D+" + esc(c.days) + " (샘플)</dd>" +
+        "<dt>권역 레벨</dt><dd>Level " + esc(c.level) + "</dd>" +
+        "<dt>메모</dt><dd>" + esc(c.memo || "—") + "</dd>" +
+      "</dl>" +
+      '<div class="ptn-detail-actions">' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-ptn-move="-1"' + (idx <= 0 ? " disabled" : "") + '>← 이전 단계</button>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-ptn-move="1"' + (idx >= PTN_STAGES.length - 1 ? " disabled" : "") + '>다음 단계 →</button>' +
+      "</div>";
+  }
+  function ptnRenderCountries() {
+    const host = $("#ptnCountries");
+    if (!host) return;
+    host.innerHTML = PTN_COUNTRIES.map((ct) => {
+      const list = ptnState.cards.filter((c) => c.country === ct.code);
+      const n = (keys) => list.filter((x) => keys.indexOf(x.stage) >= 0).length;
+      return '<div class="ptn-ct">' +
+        '<div class="cc">' + esc(ct.name) + " <i>" + esc(ct.code) + "</i></div>" +
+        '<div class="hl">' + esc(ct.hubLabel) + "</div>" +
+        '<p class="hb">' + esc(ct.hubs) + "</p>" +
+        '<div class="nums">' +
+          "<span>진행 " + n(["received", "panc", "video"]) + "</span>" +
+          "<span>파일럿 " + n(["pilot"]) + "</span>" +
+          "<span>정식 " + n(["signed"]) + "</span>" +
+          "<span>해제 " + n(["sunset"]) + "</span>" +
+        "</div>" +
+      "</div>";
+    }).join("");
+  }
+  function ptnRenderTerritories() {
+    const host = $("#ptnTerritories");
+    if (!host) return;
+    const rows = ptnState.territories.map((t) => {
+      const st = PTN_TERR_STATUS[t.status] || PTN_TERR_STATUS.active;
+      let act = "—";
+      if (t.status === "active") act = '<button class="btn btn-ghost btn-sm" type="button" data-ptn-release="' + esc(t.id) + '">권역 해제 시뮬레이션</button>';
+      else if (t.status === "released") act = '<button class="btn btn-ghost btn-sm" type="button" data-ptn-restore="' + esc(t.id) + '">복구(되돌리기)</button>';
+      return '<tr class="ptn-tr' + (t.status === "released" ? " released" : "") + '">' +
+        '<td data-label="파트너"><b>' + esc(ptnPartnerName(t.pid)) + '</b><br><span class="tiny muted">' + esc(t.country + " · " + t.area + " · Level " + t.level) + "</span></td>" +
+        '<td data-label="부여일">' + esc(t.granted) + '<br><span class="tiny muted">최근 활동 ' + esc(t.lastActive) + "</span></td>" +
+        '<td data-label="상태"><span class="ptn-pill ' + st.cls + '">' + esc(st.label) + (t.status === "released" && t.releasedAt ? " · " + esc(t.releasedAt) : "") + "</span></td>" +
+        '<td data-label="미리보기">' + act + "</td>" +
+      "</tr>";
+    }).join("");
+    host.innerHTML = '<table class="tbl stack-sm"><thead><tr><th>파트너 · 권역</th><th>부여일 · 최근 활동</th><th>상태</th><th>미리보기</th></tr></thead><tbody>' + rows + "</tbody></table>";
+  }
+  function ptnReleasedPids() {
+    return ptnState.territories.filter((t) => t.status === "released").map((t) => t.pid);
+  }
+  function ptnRenderProtected() {
+    const host = $("#ptnProtected");
+    if (!host) return;
+    const rel = ptnReleasedPids();
+    const rows = ptnState.protected.map((p) => {
+      const isRel = rel.indexOf(p.pid) >= 0;
+      return '<tr class="ptn-keep' + (isRel ? " hot" : "") + '">' +
+        '<td data-label="고객"><b>' + esc(p.client) + '</b><br><span class="tiny muted">' + esc(p.track + " · 성사 " + p.since) + "</span></td>" +
+        '<td data-label="성사 파트너">' + esc(ptnPartnerName(p.pid)) + "</td>" +
+        '<td data-label="월 보호 수수료" class="num">' + esc(ptnWon(p.monthly)) + '<br><span class="tiny muted">샘플</span></td>' +
+        '<td data-label="상태"><span class="ptn-pill st-protected">보호 중</span>' + (isRel ? ' <span class="ptn-pill st-unpaid">권역 해제 중에도 보호 유지</span>' : "") + "</td>" +
+      "</tr>";
+    }).join("");
+    host.innerHTML = '<table class="tbl stack-sm"><thead><tr><th>고객 (샘플)</th><th>성사 파트너</th><th class="num">월 보호 수수료</th><th>상태</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    const note = $("#ptnProtectNote");
+    if (note) {
+      note.textContent = rel.length
+        ? "권역 해제된 파트너: " + rel.map(ptnPartnerName).join(", ") + " — 위 고객은 거래·구독을 유지하는 동안 계약 만료·권역 이동과 무관하게 약정 수수료를 계속 지급합니다(부정·법 위반 해지 제외)."
+        : "현재 권역이 해제된 파트너는 없습니다(샘플). 권역을 해제 시뮬레이션해 보면 기존 고객 정산 보호가 그대로 유지되는 것을 볼 수 있습니다.";
+    }
+  }
+  function ptnRenderSettlement() {
+    const host = $("#ptnSettlement");
+    if (!host) return;
+    const f = ptnState.filters;
+    const all = ptnState.settlements;
+    const list = all.filter((r) =>
+      (!f.status || r.status === f.status) &&
+      (!f.partner || r.pid === f.partner) &&
+      (!f.month || r.month === f.month) &&
+      (!f.track || r.track === f.track)
+    );
+    const chipsHost = $("#ptnStlChips");
+    if (chipsHost) {
+      const counts = { "": all.length };
+      PTN_STL_STATUS.forEach((s) => { counts[s.key] = all.filter((r) => r.status === s.key).length; });
+      const items = [{ key: "", label: "전체" }].concat(PTN_STL_STATUS);
+      chipsHost.innerHTML = items.map((s) =>
+        '<button class="chip' + (f.status === s.key ? " on" : "") + '" type="button" data-ptn-status="' + esc(s.key) + '">' + esc(s.label) + '<span class="n">' + (counts[s.key] || 0) + "</span></button>"
+      ).join("");
+    }
+    const selP = $("#ptnStlPartner"), selM = $("#ptnStlMonth"), selT = $("#ptnStlTrack");
+    const pids = [], months = [], tracks = [];
+    all.forEach((r) => { if (pids.indexOf(r.pid) < 0) pids.push(r.pid); if (months.indexOf(r.month) < 0) months.push(r.month); if (tracks.indexOf(r.track) < 0) tracks.push(r.track); });
+    if (selP) selP.innerHTML = '<option value="">전체 파트너</option>' + pids.map((p) => '<option value="' + esc(p) + '"' + (f.partner === p ? " selected" : "") + ">" + esc(ptnPartnerName(p)) + "</option>").join("");
+    if (selM) selM.innerHTML = '<option value="">전체 월</option>' + months.map((m) => '<option value="' + esc(m) + '"' + (f.month === m ? " selected" : "") + ">" + esc(m) + "</option>").join("");
+    if (selT) selT.innerHTML = '<option value="">전체 트랙</option>' + tracks.map((t) => '<option value="' + esc(t) + '"' + (f.track === t ? " selected" : "") + ">" + esc(t) + "</option>").join("");
+    const sumBy = (st) => list.filter((r) => r.status === st).reduce((a, r) => a + r.amount, 0);
+    const sm = $("#ptnStlSummary");
+    if (sm) sm.textContent = "표시 " + list.length + "건 · 입금 확인 전 " + ptnWon(sumBy("unpaid")) + " · 정산 예정 " + ptnWon(sumBy("scheduled")) + " · 지급 완료 " + ptnWon(sumBy("paid")) + " (샘플)";
+    if (!list.length) {
+      host.innerHTML = '<div class="empty"><b>조건에 맞는 샘플 정산 행이 없습니다</b><span>필터를 바꿔 보세요.</span></div>';
+      return;
+    }
+    const rows = list.map((r) => {
+      const st = ptnStlStatusMeta(r.status);
+      let act = "";
+      if (r.status === "unpaid") act = '<button class="btn btn-ghost btn-sm" type="button" data-ptn-stl="' + esc(r.id) + '" data-ptn-next="scheduled">입금 확인(미리보기)</button>';
+      else if (r.status === "scheduled") act = '<button class="btn btn-primary btn-sm" type="button" data-ptn-stl="' + esc(r.id) + '" data-ptn-next="paid">지급 완료(미리보기)</button>';
+      else act = '<button class="btn btn-ghost btn-sm" type="button" data-ptn-stl="' + esc(r.id) + '" data-ptn-next="scheduled">지급 되돌리기</button>';
+      const c = ptnCard(r.pid);
+      return "<tr>" +
+        '<td data-label="정산월">' + esc(r.month) + "</td>" +
+        '<td data-label="파트너"><b>' + esc(ptnPartnerName(r.pid)) + '</b><br><span class="tiny muted">' + esc((c ? c.country : "") + " · " + r.track) + "</span></td>" +
+        '<td data-label="고객·딜">' + esc(r.client) + '<br><span class="tiny muted">입금액 ' + esc(ptnWon(r.paid)) + " · 파트너 몫 " + esc(r.pct) + "%</span></td>" +
+        '<td data-label="파트너 정산액" class="num"><b>' + esc(ptnWon(r.amount)) + '</b><br><span class="tiny muted">샘플</span></td>' +
+        '<td data-label="상태"><span class="ptn-pill ' + st.cls + '">' + esc(st.label) + "</span></td>" +
+        '<td data-label="미리보기">' + act + "</td>" +
+      "</tr>";
+    }).join("");
+    host.innerHTML = '<table class="tbl stack-sm"><thead><tr><th>정산월</th><th>파트너 · 트랙</th><th>고객 · 딜 (샘플)</th><th class="num">파트너 정산액</th><th>상태</th><th>미리보기</th></tr></thead><tbody>' + rows + "</tbody></table>";
+  }
+  function ptnRenderLog() {
+    const host = $("#ptnLog");
+    if (!host) return;
+    if (!ptnState.log.length) {
+      host.innerHTML = '<li class="muted">아직 기록이 없습니다 — 카드 이동·권역 해제·정산 상태 변경을 눌러 보세요. (로컬 미리보기 · 저장 안 됨)</li>';
+      return;
+    }
+    host.innerHTML = ptnState.log.map((x) => "<li><time>" + esc(x.t) + "</time>" + esc(x.text) + "</li>").join("");
+  }
+  function ptnRenderAll() {
+    ptnRenderStats();
+    ptnRenderBoard();
+    ptnRenderCountries();
+    ptnRenderTerritories();
+    ptnRenderProtected();
+    ptnRenderSettlement();
+    ptnRenderLog();
+  }
+  function ptnInit() {
+    if (!ptnState) {
+      ptnState = ptnSeed();
+      ptnLogAdd("샘플 데이터 로드 — 로컬 미리보기 시작(저장·전송 없음)");
+    }
+    if (!ptnBound) {
+      ptnBound = true;
+      const root = $("#view-partners");
+      if (root) {
+        root.addEventListener("click", (e) => {
+          const card = e.target.closest("[data-ptn-card]");
+          if (card) { ptnState.sel = card.getAttribute("data-ptn-card"); ptnRenderBoard(); return; }
+          const move = e.target.closest("[data-ptn-move]");
+          if (move) {
+            const c = ptnState.sel ? ptnCard(ptnState.sel) : null;
+            if (!c) return;
+            const cur = ptnStageIndex(c.stage);
+            const ni = Math.max(0, Math.min(PTN_STAGES.length - 1, cur + (Number(move.getAttribute("data-ptn-move")) || 0)));
+            if (ni === cur) return;
+            c.stage = PTN_STAGES[ni].key;
+            ptnLogAdd("[미리보기] " + c.name + " 단계 이동: " + PTN_STAGES[cur].label + " → " + PTN_STAGES[ni].label);
+            ptnRenderStats(); ptnRenderBoard(); ptnRenderCountries(); ptnRenderLog();
+            return;
+          }
+          const rel = e.target.closest("[data-ptn-release]");
+          if (rel) {
+            const t = ptnState.territories.find((x) => x.id === rel.getAttribute("data-ptn-release"));
+            if (!t) return;
+            t.status = "released";
+            t.releasedAt = new Date().toISOString().slice(0, 10);
+            const keep = ptnState.protected.filter((p) => p.pid === t.pid).length;
+            ptnLogAdd("[미리보기] 권역 우선권 해제: " + ptnPartnerName(t.pid) + " · " + t.area + " — 기존 고객 " + keep + "곳 정산 보호는 유지");
+            ptnRenderTerritories(); ptnRenderProtected(); ptnRenderLog();
+            return;
+          }
+          const rest = e.target.closest("[data-ptn-restore]");
+          if (rest) {
+            const t = ptnState.territories.find((x) => x.id === rest.getAttribute("data-ptn-restore"));
+            if (!t) return;
+            t.status = "active";
+            t.releasedAt = "";
+            ptnLogAdd("[미리보기] 권역 우선권 복구: " + ptnPartnerName(t.pid) + " · " + t.area);
+            ptnRenderTerritories(); ptnRenderProtected(); ptnRenderLog();
+            return;
+          }
+          const stl = e.target.closest("[data-ptn-stl]");
+          if (stl) {
+            const r = ptnState.settlements.find((x) => x.id === stl.getAttribute("data-ptn-stl"));
+            if (!r) return;
+            const next = stl.getAttribute("data-ptn-next");
+            if (next === "scheduled" && r.status === "paid") {
+              r.status = "scheduled";
+              ptnLogAdd("[미리보기] 지급 되돌리기: " + r.client + " " + r.month + " " + ptnWon(r.amount) + " → 정산 예정");
+            } else if (next === "scheduled") {
+              r.status = "scheduled";
+              ptnLogAdd("[미리보기] 입금 확인 → 정산 예정: " + r.client + " " + r.month + " " + ptnWon(r.amount));
+            } else if (next === "paid") {
+              r.status = "paid";
+              ptnLogAdd("[미리보기] 지급 완료 표시(실제 송금 없음): " + r.client + " " + r.month + " " + ptnWon(r.amount));
+            }
+            ptnRenderSettlement(); ptnRenderLog();
+            return;
+          }
+          const chip = e.target.closest("[data-ptn-status]");
+          if (chip) { ptnState.filters.status = chip.getAttribute("data-ptn-status") || ""; ptnRenderSettlement(); return; }
+          if (e.target.closest("#ptnReset")) {
+            ptnState = ptnSeed();
+            ptnLogAdd("샘플을 초기 상태로 되돌렸습니다(로컬)");
+            ptnRenderAll();
+          }
+        });
+        root.addEventListener("change", (e) => {
+          if (!e.target) return;
+          if (e.target.id === "ptnStlPartner") ptnState.filters.partner = e.target.value || "";
+          else if (e.target.id === "ptnStlMonth") ptnState.filters.month = e.target.value || "";
+          else if (e.target.id === "ptnStlTrack") ptnState.filters.track = e.target.value || "";
+          else return;
+          ptnRenderSettlement();
+        });
+      }
+    }
+    ptnRenderAll();
+  }
+
   function switchView(v) {
     state.view = v;
     if (v !== "boardroom" && brVoice.on) brVoiceStop({ note: "" });
@@ -13975,7 +14477,7 @@
       const ab = anchor.getBoundingClientRect();
       side.scrollLeft = Math.max(0, side.scrollLeft + (ab.left - sb.left) - 12);
     }
-    ["overview", "approvals", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "pro", "trade", "pay", "job", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
+    ["overview", "approvals", "boardroom", "agentmap", "inquiries", "tenants", "sales", "db", "mining", "outreach", "members", "settlements", "partners", "pro", "trade", "pay", "job", "trace", "rsi", "geo", "cs", "eco", "role"].forEach((k) => {
       const el = $("#view-" + k);
       if (el) el.classList.toggle("hidden", k !== v);
     });
@@ -14007,6 +14509,7 @@
     if (v === "pay") loadPayView().catch(handleErr);
     if (v === "job") loadJobView().catch(handleErr);
     if (v === "role") loadRolePreview().catch(handleErr);
+    if (v === "partners") ptnInit();
   }
 
   // ── 실시간 자동 갱신 바 · 탭 자동 폴링 (20초) ─────────────
