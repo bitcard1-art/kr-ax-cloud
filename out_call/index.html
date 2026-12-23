@@ -17,6 +17,7 @@
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     />
     <link rel="stylesheet" href="./out_call.css?v=20261220a" />
+    <link rel="stylesheet" href="/assets/bpo-live-voice.css?v=20261224a" />
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -37,6 +38,7 @@
         <nav class="nav" id="sideNav">
           <a href="#dashboard" class="active" data-nav="dashboard"><span class="dot-ico">◉</span> 캠페인 현황</a>
           <a href="#campaigns" data-nav="campaigns"><span class="dot-ico">☰</span> 캠페인 · 발신 큐</a>
+          <a href="#live-voice" data-nav="live-voice"><span class="dot-ico">🎙️</span> 실시간 음성 시연</a>
           <a href="#sim" data-nav="sim"><span class="dot-ico">☎</span> 스크립트 · 발신 시뮬레이터</a>
           <a href="#guard" data-nav="guard"><span class="dot-ico">⚑</span> PPR 안전장치</a>
           <a href="#patterns" data-nav="patterns"><span class="dot-ico">◫</span> 오픈소스 표준 패턴</a>
@@ -196,6 +198,17 @@
               </div>
               <p class="empty" id="itemEmpty" hidden>조건에 맞는 발신 대상이 없습니다.</p>
             </div>
+          </section>
+
+          <!-- ══════════════ 2-B. 실시간 음성 시연 (Gemini Live 1 · Aoede) ══════════════ -->
+          <section id="live-voice" class="sec">
+            <div class="sec-head">
+              <div>
+                <h2 class="sec-h">실시간 음성 시연 — <em>Gemini Live 1 · Aoede</em></h2>
+                <p class="sec-sub">BPO 공용 엔진(<code>/v1/bpo/live/ws</code> · workflow=outbound)으로 AI가 먼저 인사하고 안건을 말하는 아웃바운드 통화를 직접 들어 봅니다. 실제 전화망 미연결 웹 시연 · 최대 2분.</p>
+              </div>
+            </div>
+            <div data-bpo-live data-direction="outbound" data-workflow="outbound" data-title="아웃바운드 체험 통화" data-sub="AI가 먼저 인사하고 안건을 말합니다 · 주문 확인 OB 스크립트 기반 · 실제 전화망 미연결" data-tenant="krsys"></div>
           </section>
 
           <!-- ══════════════ 3. 스크립트 · 시뮬레이터 ══════════════ -->
@@ -467,6 +480,7 @@
       <div class="drawer-body" id="drawerBody"></div>
     </aside>
 
+    <script src="/assets/bpo-live-voice.js?v=20261224a"></script>
     <script src="./out_call.js?v=20261222terms1"></script>
   <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 </body>

@@ -1,0 +1,38 @@
+/* BPO 공용 실시간 음성 엔진 위젯 — Gemini Live 1 + Aoede (bpo.aidodo.kr · cloud.aidodo.kr) */
+.blv{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04);max-width:100%;box-sizing:border-box}
+.blv *,.blv *::before,.blv *::after{box-sizing:border-box}
+.blv-head{display:flex;flex-direction:column;gap:4px}
+.blv-ht{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.blv-ht b{font-size:15px;font-weight:800;color:#0F172A;letter-spacing:-.01em}
+.blv-badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:#1D4ED8;background:#DBEAFE;border:1px solid #BFDBFE;border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap}
+.blv-badge.soft{color:#92400E;background:#FEF3C7;border-color:#FDE68A}
+.blv-sub{margin:0;font-size:12px;color:#5B667A;line-height:1.55;word-break:keep-all}
+.blv-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.blv-btn{cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:#fff;background:#2563EB;border:1px solid #2563EB;border-radius:9px;padding:9px 14px;line-height:1.3;transition:background .15s,border-color .15s}
+.blv-btn:hover{background:#1D4ED8;border-color:#1D4ED8}
+.blv-btn:disabled{opacity:.55;cursor:not-allowed}
+.blv-btn.sm{font-size:12px;padding:7px 11px}
+.blv-btn.ghost{color:#334155;background:#fff;border-color:#CBD5E1}
+.blv-btn.ghost:hover{background:#F1F5F9}
+.blv-timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;color:#0F172A;background:#F1F5F9;border-radius:8px;padding:5px 9px;min-width:56px;text-align:center}
+.blv-timer.soon{color:#B91C1C;background:#FEE2E2}
+.blv-state{font-size:12.5px;font-weight:700;color:#334155;line-height:1.45}
+.blv-panel{margin-top:11px;border-top:1px dashed #CBD5E1;padding-top:10px}
+.blv-err{margin:0 0 8px;font-size:12px;font-weight:700;color:#92400E;background:#FEF3C7;border:1px solid #FDE68A;border-radius:9px;padding:8px 10px;line-height:1.5;word-break:keep-all}
+.blv-tx{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:9px}
+.blv-line{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.55;word-break:keep-all}
+.blv-line b{flex:0 0 auto;font-size:11px;font-weight:800;border-radius:6px;padding:2px 6px;margin-top:1px}
+.blv-line.user b{color:#334155;background:#E2E8F0}
+.blv-line.assistant b{color:#1D4ED8;background:#DBEAFE}
+.blv-line span{color:#0F172A}
+.blv-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.blv-in{flex:1 1 180px;min-width:0;font:inherit;font-size:13px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:#0F172A}
+.blv-in:focus{outline:2px solid #93C5FD;outline-offset:1px;border-color:#2563EB}
+.blv-meta{margin:8px 0 0;font-size:11px;color:#64748B;line-height:1.5}
+@media (max-width:520px){
+  .blv{padding:12px}
+  .blv-ht b{font-size:14px}
+  .blv-btn{font-size:12.5px;padding:9px 12px}
+  .blv-line{font-size:12.5px}
+}
+.card .blv{border:0;box-shadow:none;padding:2px;border-radius:0}

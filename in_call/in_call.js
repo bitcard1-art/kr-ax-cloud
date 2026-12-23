@@ -1132,6 +1132,8 @@
     summary: null,
     recordId: null,
     ticket: null,
+    liveEngine: null,
+    liveRemain: 0,
   };
 
   var WC_STATE_TEXT = {
@@ -1404,6 +1406,13 @@
   function wcSendTurn(text, via) {
     text = String(text || '').trim();
     if (!text || !WC.running) return;
+    // 🎙️ Gemini Live 1 + Aoede 세션 중이면 같은 소켓에 텍스트 턴으로 보낸다(마이크 없이도 같은 통화).
+    if (WC.mode === 'gemini-live' && WC.liveEngine) {
+      wcTurn('caller', text);
+      WC.history.push({ role: 'caller', text: text });
+      if (!WC.liveEngine.sendText(text)) wcTurn('system', 'Gemini Live 세션이 아직 준비되지 않았습니다 — 잠시 후 다시 시도해 주세요.');
+      return;
+    }
     if (WC.busy) {
       WC.queue.push(text);
       wcTurn('system', '말씀 대기 — 앞 답변이 끝나면 바로 이어서 답합니다');
@@ -1505,7 +1514,7 @@
     if (btn) { btn.disabled = false; btn.hidden = false; }
   }
 
-  /* ── 통화 시작 ── */
+  /* ── 통화 시작 — ① BPO 공용 Gemini Live 1 + Aoede(우선) ② 기존 OpenAI Realtime/voice-turn 폴백 ── */
   function wcStart() {
     if (WC.running) return;
     wcResetStage();
@@ -1517,6 +1526,7 @@
     WC.summary = null;
     WC.recordId = null;
     WC.ticket = null;
+    WC.liveEngine = null;
     WC.ttsOn = $('wcTts') ? $('wcTts').checked : true;
     WC.autoListen = $('wcAuto') ? $('wcAuto').checked : true;
     WC.callId = 'WC-' + Date.now().toString(36).toUpperCase();
@@ -1529,8 +1539,71 @@
     $('wcInput').disabled = false;
     $('wcSend').disabled = false;
     try { $('wcInput').focus(); } catch (err) {}
-    wcSet('connecting', '☎ 연결 중…', 'AI 상담 세션을 여는 중입니다(OpenAI Realtime 우선, 안 되면 자동 폴백)');
+    wcSet('connecting', '☎ 연결 중…', 'Gemini Live 1 · Aoede 세션을 여는 중입니다(안 되면 기존 웹 AI 음성 통화로 자동 폴백)');
     wcTurn('system', '수신 — 웹 AI 음성 통화 · 발신번호 ' + (number || '미입력') + ' · 통화 ID ' + WC.callId);
+    wcStartGeminiLive().then(function (r) {
+      if (r && r.ok) return;
+      if (!WC.running) return;
+      wcTurn('system', 'Gemini Live 연결 불가(' + ((r && r.reason) || 'unavailable') + ') → 기존 웹 AI 음성 통화 경로(OpenAI Realtime → 지식베이스)로 자동 전환합니다.');
+      wcStartLegacy();
+    });
+  }
+
+  /* ── BPO 공용 Gemini Live 1 + Aoede (/v1/bpo/live/ws · direction=inbound · workflow=inbound) ── */
+  function wcStartGeminiLive() {
+    return new Promise(function (resolve) {
+      if (!window.BpoLiveVoice || !window.BpoLiveVoice.createEngine) { resolve({ ok: false, reason: 'live_widget_missing' }); return; }
+      var settled = false;
+      function settle(v) { if (settled) return; settled = true; resolve(v); }
+      var eng = window.BpoLiveVoice.createEngine({
+        api: WC_API, direction: 'inbound', workflow: 'inbound', lang: 'ko', tenant: tenant,
+        onEvent: function (ev) {
+          var e = wcEls();
+          if (ev.type === 'ready') {
+            WC.mode = 'gemini-live';
+            WC.liveEngine = eng;
+            if (e.badge) { e.badge.className = 'badge ok'; e.badge.textContent = 'Gemini Live 1 · Aoede'; e.badge.title = 'workflow=' + (ev.workflow || 'inbound') + ' · 실제 전화망 미연결 웹 시연'; }
+            if (e.interim) { e.interim.hidden = true; e.interim.textContent = ''; }
+            wcSet('listening', '🎙️ 듣는 중 — 말씀하세요', 'Gemini Live 1 · Aoede (웹 시연 · 실제 전화망 미연결 · 최대 2분)');
+            wcTurn('system', 'Gemini Live 1 · Aoede 세션 연결 — 마이크 음성이 양방향으로 오갑니다(끼어들기 · 최대 2분). 실제 전화망 미연결 웹 시연입니다.' + (ev.rate_remaining !== undefined ? ' 남은 횟수 ' + ev.rate_remaining + '/' + ev.rate_limit_per_hour : ''));
+            settle({ ok: true });
+          } else if (ev.type === 'mic_denied') {
+            wcTurn('system', '마이크를 쓸 수 없어 입력창으로 이어갑니다(' + (ev.code || 'mic') + '). 주소창의 마이크 권한을 허용하면 음성으로 말할 수 있습니다.');
+          } else if (ev.type === 'transcript') {
+            if (ev.role === 'user') { wcTurn('caller', ev.text); WC.history.push({ role: 'caller', text: ev.text }); }
+            else { wcTurn('ai', ev.text); WC.history.push({ role: 'ai', text: ev.text }); }
+            if (WC.running) wcSet(ev.role === 'assistant' ? 'speaking' : 'listening',
+              ev.role === 'assistant' ? '🤖 AI가 말하는 중' : '🎙️ 듣는 중',
+              ev.role === 'assistant' ? 'AI가 말하고 있습니다 — Gemini Live 1 · Aoede' : '말씀하세요 — AI가 듣고 있습니다');
+          } else if (ev.type === 'turn_complete' || ev.type === 'interrupted') {
+            if (WC.running && WC.mode === 'gemini-live') wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
+          } else if (ev.type === 'tick-ui' || ev.type === 'tick') {
+            if (ev.elapsed_seconds !== undefined && $('wcTimer')) $('wcTimer').textContent = fmtDur(ev.elapsed_seconds);
+          } else if (ev.type === 'model_fallback') {
+            wcTurn('system', 'Gemini Live 모델 전환: ' + ev.from + ' → ' + ev.to);
+          } else if (ev.type === 'notice') {
+            wcTurn('system', ev.message || '');
+          } else if (ev.type === 'error') {
+            if (!settled) { settle({ ok: false, reason: (ev.code || 'error') + ' ' + (ev.message || '') }); try { eng.stop(); } catch (err) {} }
+            else wcTurn('system', 'Gemini Live 오류: ' + (ev.message || ev.code || 'unknown'));
+          } else if (ev.type === 'ended') {
+            if (!settled) { settle({ ok: false, reason: ev.reason || 'ended' }); return; }
+            if (WC.running && WC.mode === 'gemini-live') {
+              WC.liveEngine = null;
+              wcTurn('system', ev.reason === 'max_duration' ? '2분 제한 시간이 되어 Gemini Live 세션을 자동 종료했습니다.' : 'Gemini Live 세션이 종료되었습니다(' + (ev.reason || 'ended') + ').');
+              wcEnd();
+            }
+          }
+        }
+      });
+      eng.start();
+      setTimeout(function () { if (!settled) { settle({ ok: false, reason: 'timeout' }); try { eng.stop(); } catch (err) {} } }, 15000);
+    });
+  }
+
+  /* ── 기존 경로(폴백): OpenAI Realtime → Web Speech + voice-turn ── */
+  function wcStartLegacy() {
+    wcSet('connecting', '☎ 연결 중…', 'AI 상담 세션을 여는 중입니다(OpenAI Realtime 우선, 안 되면 자동 폴백)');
 
     fetch(WC_API + '/v1/in-call/realtime-session', {
       method: 'POST',
@@ -1566,6 +1639,7 @@
   function wcEnd() {
     if (!WC.running) return;
     WC.running = false;
+    if (WC.liveEngine) { var _le = WC.liveEngine; WC.liveEngine = null; try { _le.stop(); } catch (e) {} }
     var dur = Math.max(1, Math.round((Date.now() - WC.startMs) / 1000));
     wcTimerStop();
     wcStopSpeaking(false);
