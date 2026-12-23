@@ -238,8 +238,75 @@
    "origin": "recurrence",
    "added_at": "2026-12-23 18:48:51 +0700",
    "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_geo_dev_links_i18n",
+   "site": "geo",
+   "feature": "다국어 · 하단 AI·개발자용 안내 링크(2차 에이전트·조직도)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"foot.agents\"]",
+    "a[data-i18n=\"foot.org\"]"
+   ],
+   "label": "[재발 방지] geo 하단 AI·개발자 안내 링크 — data-i18n(foot.agents·foot.org) 5개국어 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 00:06:14 +0700",
+   "note": "2026-12-23 23:45 검수미 — ① geo 하단 AI·개발자용 안내 접힘 링크(2차 에이전트·276명 조직도)가 비한국어에서 한글 잔존 9자(WARN) → index.html 두 링크에 data-i18n(foot.agents·foot.org)·assets/i18n.js 5개국어 추가(7e08f98) → --only-langs geo en/ja/vi/zh 4/4 PASS·한글 0자. ② trade 1440 검색 버튼(#heroSearchBtn·#marketSearchBtn) 스윕 무반응 — 호가 0건 상태에서 동일 빈 화면을 다시 그려 DOM 변화가 없던 것 → 검수미 스윕이 클릭 후 자사 fetch/xhr 요청·응답을 반응으로 인정하도록 엔진 보정(PageEvents.api_requests/api_calls·sweep api_react) → trade guest/owner/worker 1440 재검증 무반응 0(api_react 2/1/1)."
+  },
+  {
+   "id": "recur_trade_sweep_1440_search_api_react",
+   "site": "trade",
+   "feature": "버튼 전수 스윕",
+   "layer": "functional",
+   "kind": "sweep",
+   "max_dead": 0,
+   "label": "[재발 방지] trade 1440 — 검색 버튼 포함 무반응 0(fetch/xhr 응답도 반응으로 인정)",
+   "states": [
+    "guest",
+    "worker",
+    "owner"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 00:06:14 +0700",
+   "note": "2026-12-23 23:45 검수미 — ① geo 하단 AI·개발자용 안내 접힘 링크(2차 에이전트·276명 조직도)가 비한국어에서 한글 잔존 9자(WARN) → index.html 두 링크에 data-i18n(foot.agents·foot.org)·assets/i18n.js 5개국어 추가(7e08f98) → --only-langs geo en/ja/vi/zh 4/4 PASS·한글 0자. ② trade 1440 검색 버튼(#heroSearchBtn·#marketSearchBtn) 스윕 무반응 — 호가 0건 상태에서 동일 빈 화면을 다시 그려 DOM 변화가 없던 것 → 검수미 스윕이 클릭 후 자사 fetch/xhr 요청·응답을 반응으로 인정하도록 엔진 보정(PageEvents.api_requests/api_calls·sweep api_react) → trade guest/owner/worker 1440 재검증 무반응 0(api_react 2/1/1)."
+  },
+  {
+   "id": "recur_bpo_foot_dev_links_i18n",
+   "site": "bpo",
+   "feature": "다국어 · 푸터 AI·개발자용 안내 링크(276명 조직도·2주 파일럿 공개 기준)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"footOrg276\"]",
+    "a[data-i18n=\"footPilot2\"]"
+   ],
+   "label": "[재발 방지] bpo 푸터 AI·개발자 안내 링크 — data-i18n(footOrg276·footPilot2) 영문 번역 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 00:09:56 +0700",
+   "note": "2026-12-23 23:45 검수미 — bpo UI 단순화(b553d2b)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크(전체 276명 조직도·2주 파일럿 공개 기준)가 영문 페이지에서 한글 잔존 14자(WARN) → index.html 두 링크에 data-i18n(footOrg276·footPilot2)·assets/oss-en.js 영문 키 추가(c5523e6) → --only-langs bpo en PASS·한글 0자."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-23 18:48:51 +0700"
+ "updated_at": "2026-12-24 00:09:56 +0700"
 }

@@ -401,9 +401,12 @@ class PageEvents:
         self.bad5xx = []
         self.netfail = []
         self.responses = []
+        self.api_requests = []   # 클릭 등으로 나간 자사 fetch/xhr 요청 URL (버튼 스윕 반응 판정용)
+        self.api_calls = []      # 자사 fetch/xhr 응답 (status, url) — 응답 도착이 곧 반응
         self.state_tag = state_tag
         page.on("console", self._console)
         page.on("pageerror", self._pageerror)
+        page.on("request", self._request)
         page.on("response", self._response)
         page.on("requestfailed", self._reqfailed)
 
@@ -414,10 +417,19 @@ class PageEvents:
     def _pageerror(self, e):
         self.page_errors.append(str(e)[:200])
 
+    def _request(self, r):
+        try:
+            if is_own_url(r.url) and (getattr(r, "resource_type", "") or "") in ("fetch", "xhr"):
+                self.api_requests.append(r.url[:140])
+        except Exception:
+            pass
+
     def _response(self, r):
         try:
             if r.status >= 500:
                 self.bad5xx.append(f"{r.status} {r.url[:140]}")
+            if is_own_url(r.url) and getattr(getattr(r, "request", None), "resource_type", "") in ("fetch", "xhr"):
+                self.api_calls.append((r.status, r.url[:140]))
         except Exception:
             pass
 
@@ -436,6 +448,7 @@ class PageEvents:
 
     def clear(self):
         self.console.clear(); self.page_errors.clear(); self.bad5xx.clear(); self.netfail.clear(); self.responses.clear()
+        self.api_requests.clear(); self.api_calls.clear()
 
     def snapshot(self):
         return (
@@ -818,7 +831,7 @@ async def eval_base(page, site, state, vp, timeout_ms: int, settle_ms: int, ev: 
         spec_checks = [mk(f"{slug}:spec#eval", f"[{slug}] 스펙 평가", False, f"{type(e).__name__}: {e}"[:180])]
     # 스윕에서 발생한 오류를 sweep_errors 규칙에 반영되도록 evd["sweep"] 를 이미 넣었다.
     result["checks"].extend(spec_checks)
-    result["sweep"] = {k: sweep.get(k) for k in ("visible", "destructive", "candidates", "clicked", "dead", "errors", "navigated", "reactions", "static_issues") if k in sweep}
+    result["sweep"] = {k: sweep.get(k) for k in ("visible", "destructive", "candidates", "clicked", "dead", "errors", "navigated", "reactions", "api_react", "static_issues") if k in sweep}
     result["spec_counts"] = {
         "total": len(spec_checks),
         "pass": sum(1 for c in spec_checks if c["status"] == "PASS"),

@@ -114,7 +114,7 @@ async def run_button_sweep(page, ev, max_click: int = 8, click_enabled: bool = T
         return {"error": col["error"], "visible": 0, "clicked": 0, "dead": [], "errors": [], "destructive": 0}
     out = {"visible": col.get("visible", 0), "destructive": col.get("destructive", 0),
            "candidates": len(col.get("candidates") or []), "clicked": 0, "dead": [], "errors": [],
-           "navigated": None, "static_issues": col.get("staticIssues") or [], "reactions": 0}
+           "navigated": None, "static_issues": col.get("staticIssues") or [], "reactions": 0, "api_react": 0}
     if not click_enabled:
         return out
     for rec in (col.get("clickable") or [])[:max_click]:
@@ -125,6 +125,8 @@ async def run_button_sweep(page, ev, max_click: int = 8, click_enabled: bool = T
         except Exception:
             break
         pe_before, b5_before = len(ev.page_errors), len(ev.bad5xx)
+        api_req_before = len(getattr(ev, "api_requests", []) or [])
+        api_res_before = len(getattr(ev, "api_calls", []) or [])
         try:
             try:
                 await loc.scroll_into_view_if_needed(timeout=500)
@@ -191,7 +193,21 @@ async def run_button_sweep(page, ev, max_click: int = 8, click_enabled: bool = T
             elif rec.get("active"):
                 pass  # 이미 선택된 탭·칩 클릭은 반응이 없는 게 정상
             else:
-                out["dead"].append(f"{rec['desc']} '{rec['text'][:22] or rec.get('id', '')}'")
+                # 클릭이 자사 fetch/xhr 요청을 보내고 응답을 받았으면 반응으로 인정
+                # (예: 검색 버튼이 같은 목록(0건)·같은 빈 상태를 다시 그리는 경우 — 핸들러는 정상 동작)
+                if (len(getattr(ev, "api_requests", []) or []) > api_req_before
+                        or len(getattr(ev, "api_calls", []) or []) > api_res_before):
+                    for _ in range(8):
+                        if len(getattr(ev, "api_calls", []) or []) > api_res_before:
+                            break
+                        await page.wait_for_timeout(150)
+                    if len(getattr(ev, "api_calls", []) or []) > api_res_before:
+                        reacted = True
+                        out["api_react"] = out.get("api_react", 0) + 1
+                if reacted:
+                    out["reactions"] += 1
+                else:
+                    out["dead"].append(f"{rec['desc']} '{rec['text'][:22] or rec.get('id', '')}'")
         # 열린 오버레이·메뉴 닫기(다음 클릭에 간섭하지 않게)
         try:
             await page.keyboard.press("Escape")
