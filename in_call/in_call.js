@@ -1408,6 +1408,7 @@
     if (!text || !WC.running) return;
     // 🎙️ Gemini Live 1 + Aoede 세션 중이면 같은 소켓에 텍스트 턴으로 보낸다(마이크 없이도 같은 통화).
     if (WC.mode === 'gemini-live' && WC.liveEngine) {
+      wcLiveTranscriptClose();
       wcTurn('caller', text);
       WC.history.push({ role: 'caller', text: text });
       if (!WC.liveEngine.sendText(text)) wcTurn('system', 'Gemini Live 세션이 아직 준비되지 않았습니다 — 잠시 후 다시 시도해 주세요.');
@@ -1514,6 +1515,27 @@
     if (btn) { btn.disabled = false; btn.hidden = false; }
   }
 
+  /* ── Gemini Live 자막(증분) — 같은 화자가 이어 말하는 조각은 한 줄로 붙인다 ── */
+  function wcLiveTranscript(who, text) {
+    if (!text) return;
+    var e = wcEls();
+    var last = e.turns ? e.turns.lastElementChild : null;
+    if (last && last.getAttribute('data-live') === 'open' && last.classList.contains(who)) {
+      var tx = last.querySelector('.txt');
+      if (tx) tx.textContent += text;
+      if (e.turns) e.turns.scrollTop = e.turns.scrollHeight;
+    } else {
+      wcTurn(who, text);
+      last = e.turns ? e.turns.lastElementChild : null;
+      if (last) last.setAttribute('data-live', 'open');
+    }
+  }
+  function wcLiveTranscriptClose() {
+    var e = wcEls();
+    var last = e.turns ? e.turns.lastElementChild : null;
+    if (last && last.getAttribute('data-live') === 'open') last.setAttribute('data-live', 'done');
+  }
+
   /* ── 통화 시작 — ① BPO 공용 Gemini Live 1 + Aoede(우선) ② 기존 OpenAI Realtime/voice-turn 폴백 ── */
   function wcStart() {
     if (WC.running) return;
@@ -1570,12 +1592,13 @@
           } else if (ev.type === 'mic_denied') {
             wcTurn('system', '마이크를 쓸 수 없어 입력창으로 이어갑니다(' + (ev.code || 'mic') + '). 주소창의 마이크 권한을 허용하면 음성으로 말할 수 있습니다.');
           } else if (ev.type === 'transcript') {
-            if (ev.role === 'user') { wcTurn('caller', ev.text); WC.history.push({ role: 'caller', text: ev.text }); }
-            else { wcTurn('ai', ev.text); WC.history.push({ role: 'ai', text: ev.text }); }
+            wcLiveTranscript(ev.role === 'user' ? 'caller' : 'ai', ev.text);
+            WC.history.push({ role: ev.role === 'user' ? 'caller' : 'ai', text: ev.text });
             if (WC.running) wcSet(ev.role === 'assistant' ? 'speaking' : 'listening',
               ev.role === 'assistant' ? '🤖 AI가 말하는 중' : '🎙️ 듣는 중',
               ev.role === 'assistant' ? 'AI가 말하고 있습니다 — Gemini Live 1 · Aoede' : '말씀하세요 — AI가 듣고 있습니다');
           } else if (ev.type === 'turn_complete' || ev.type === 'interrupted') {
+            wcLiveTranscriptClose();
             if (WC.running && WC.mode === 'gemini-live') wcSet('listening', '🎙️ 듣는 중', '말씀하세요 — AI가 듣고 있습니다');
           } else if (ev.type === 'tick-ui' || ev.type === 'tick') {
             if (ev.elapsed_seconds !== undefined && $('wcTimer')) $('wcTimer').textContent = fmtDur(ev.elapsed_seconds);
