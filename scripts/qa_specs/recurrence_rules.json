@@ -119,8 +119,127 @@
    "origin": "recurrence",
    "added_at": "2026-12-22 18:43:59 +0700",
    "note": "2026-12-22 18:30 검수미 — 2단계 agent-finder/org 배포로 푸터 [data-org-link] 정적 한글 문구가 en/ja/vi/zh 페이지에 잔존(WARN 11자) → cs·cloud·pay footer apply()에 OGL 5개국어 라벨 주입으로 치유(commits cs 8bb1836 · cloud 9daaafc · pay 6bf2d8b) → --only-langs 재검증 9/9 PASS 0자. pro·showcase는 동시 작업(showcase-pro) 중이어서 미수정."
+  },
+  {
+   "id": "recur_showcase_org_link_i18n_localized",
+   "site": "showcase",
+   "feature": "다국어 · 푸터 276명 조직도 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": ".aidodo-official [data-org-link] a",
+   "label": "[재발 방지] showcase 푸터 — 276명 조직도 링크 현지화 요소 유지(비한국어 페이지 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_pro_org_link_i18n_localized",
+   "site": "pro",
+   "feature": "다국어 · 푸터 276명 조직도 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": ".aidodo-official [data-org-link] a",
+   "label": "[재발 방지] pro 푸터 — 276명 조직도 링크 현지화 요소 유지(비한국어 페이지 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_geo_free_guide_banner_i18n",
+   "site": "geo",
+   "feature": "다국어 · 무료 GEO 진단 가이드 링크 카드",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "a[data-i18n=\"free.banner\"]",
+   "label": "[재발 방지] geo 무료 가이드 링크 카드 — data-i18n(free.banner) 5개국어 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_bpo_pilot_facts_i18n",
+   "site": "bpo",
+   "feature": "다국어 · 2주 파일럿 공개 기준 안내",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "#pilot-2week-facts[data-i18n=\"pilotFacts\"]",
+   "label": "[재발 방지] bpo 2주 파일럿 공개 기준 — data-i18n(pilotFacts) 영문 번역 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_kamf_foot_owners_i18n",
+   "site": "kamf",
+   "feature": "다국어 · 푸터 사장님 안내 링크",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "a[data-i18n=\"footOwners\"]",
+   "label": "[재발 방지] kamf 푸터 사장님 안내 — data-i18n(footOwners) 4개국어 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
+  },
+  {
+   "id": "recur_aidodo_brand_legal_i18n",
+   "site": "aidodo",
+   "feature": "다국어 · 브랜드 법인명",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "[data-ab-org]",
+   "label": "[재발 방지] aidodo 브랜드 스토리 — 법인명 영역(data-ab-org) 비한국어 현지화 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-23 18:48:51 +0700",
+   "note": "2026-12-23 18:30 검수미 — A등급 i18n 한글 잔존 치유: showcase·pro 푸터 276명 조직도 링크 OGL 5개국어 주입(showcase 1670ace · pro 5e435d7, p6j-1.js) · geo 무료 가이드 링크 카드 data-i18n(free.banner 7c64e3d) · bpo 2주 파일럿 공개 기준 영문 번역(pilotFacts 2a3ecad) · kamf 푸터 사장님 안내 4개국어(footOwners 62907b0) · aidodo 브랜드 법인명 비한국어 현지화(b5c9306) · axc 영문 페이지 한국어 링크 라벨(4323f4a) → --only-langs 재검증 28/28 PASS·한글 0자."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-22 18:43:59 +0700"
+ "updated_at": "2026-12-23 18:48:51 +0700"
 }
