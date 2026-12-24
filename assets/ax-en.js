@@ -656,4 +656,6 @@ window.AX_EN = {
   aiDevSummary: "AI & developer notes",
   famSummary: "AIDODO family sites",
   famQuickH: "Quick links",
+  footMcpServer: "MCP server",
+  footOrgChart: "Full org chart (276 people · 50 countries)",
 };

@@ -82,7 +82,7 @@ ACCOUNTS = {
 # 13개 주요 플랫폼. langs = ko 외에 실제 제공하는 언어(사이트 언어 선택 옵션 기준).
 SITES = [
     {"slug": "aidodo", "host": "aidodo.kr", "name": "AIDODO 대표 허브", "langs": ["en", "vi", "ja", "zh"],
-     "hangul_excl": ["#organization", "#org-workers"]},
+     "hangul_excl": ["#organization", "#org-workers", "#directors .dir-name"]},
     {"slug": "kamf", "host": "kamf.aidodo.kr", "name": "KAMF 소상공인", "langs": ["en", "vi", "ja", "zh"],
      "hangul_excl": [".ik-card", "#ikTools", "#dfLiveStats", "#dfFind"]},
     {"slug": "job", "host": "job.aidodo.kr", "name": "Job 글로벌 고용·체류", "langs": ["en", "vi", "ja", "zh"],
