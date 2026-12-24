@@ -1,0 +1,540 @@
+{
+ "ok": true,
+ "checks": 60,
+ "fails": [],
+ "snapshot_generated_at": "2026-12-24T22:51:30+09:00",
+ "runs": [
+  {
+   "tag": "1440",
+   "w": 1440,
+   "h": 900,
+   "checks": [
+    {
+     "name": "⑤ Global Lake 카드 존재·표시",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "기존 4대 축 카드 4장 + 신규 1장 = 5장",
+     "ok": true,
+     "detail": "['db', 'pipeline', 'cs', 'office', 'lake']"
+    },
+    {
+     "name": "기존 4장 모두 표시",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "카드 제목",
+     "ok": true,
+     "detail": "Global Lake 정제 현황"
+    },
+    {
+     "name": "카드 칩(별도 트랙 · 운영 DB 미합산)",
+     "ok": true,
+     "detail": "별도 트랙 · 운영 DB 미합산"
+    },
+    {
+     "name": "4단계 라벨",
+     "ok": true,
+     "detail": "['1 원시 적재 (bronze)', '2 중복 제거 활성 고유 (silver)', '3 마이닝 큐 (gold)', '4 운영 DB 알짜 적재 (lake_carry)']"
+    },
+    {
+     "name": "원시(bronze) 값 일치",
+     "ok": true,
+     "detail": "497,891,670행 vs 497,891,670행"
+    },
+    {
+     "name": "Silver 활성 고유 값 일치",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "마이닝 큐 값 일치",
+     "ok": true,
+     "detail": "40,028,295건 vs 40,028,295건"
+    },
+    {
+     "name": "운영 DB 알짜 적재(lake_carry) 값 일치",
+     "ok": true,
+     "detail": "526건 vs 526건"
+    },
+    {
+     "name": "원시 서브(파일·용량·UK CH)",
+     "ok": true,
+     "detail": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004"
+    },
+    {
+     "name": "Silver 서브(활성−중복·이메일/SNS)",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978"
+    },
+    {
+     "name": "큐 서브(국가수·TOP3)",
+     "ok": true,
+     "detail": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967"
+    },
+    {
+     "name": "적재 서브(시도·409·이메일/SNS·MB)",
+     "ok": true,
+     "detail": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB"
+    },
+    {
+     "name": "안내 1줄: 'Lake (중복 제거 전 원시 포함, 운영 DB와 별도)'",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "안내: 운영 DB 정본 116,021,195 미합산 명시",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "안내: P4 UK CH 원시만 반영 표기",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "기준 시각·스냅샷 경로 표기",
+     "ok": true,
+     "detail": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json"
+    },
+    {
+     "name": "남은 {placeholder} 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "문서 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "카드 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "단계 박스 가로 넘침 0px · 화면 안",
+     "ok": true,
+     "detail": "[(0, 382), (0, 709), (0, 1037), (0, 1364)]"
+    },
+    {
+     "name": "기존 카드 가로 넘침 0px",
+     "ok": true,
+     "detail": "[0, 0, 0, 0, 0]"
+    },
+    {
+     "name": "그리드 열 수(1440=2열 / 390=1열)",
+     "ok": true,
+     "detail": "2"
+    },
+    {
+     "name": "☰ 서랍 열기",
+     "ok": true,
+     "detail": "(True, True)"
+    },
+    {
+     "name": "☰ 서랍 닫기",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "name": "EN 라벨 전환",
+     "ok": true,
+     "detail": "('Global Lake refinement', 'separate track · not in ops DB')"
+    },
+    {
+     "name": "EN 남은 placeholder 0 · 넘침 0",
+     "ok": true,
+     "detail": "(False, 0)"
+    },
+    {
+     "name": "콘솔 오류 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "페이지 오류 0",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "fail": [],
+   "errors": [],
+   "probe": {
+    "has": true,
+    "visible": true,
+    "cardTop": 1453,
+    "cardBottom": 1693,
+    "cardW": 1320,
+    "cardLeft": 60,
+    "cardRight": 1380,
+    "docW": 1440,
+    "innerW": 1440,
+    "overflow": 0,
+    "bodyOverflow": 0,
+    "cardOverflow": 0,
+    "flowOverflow": 0,
+    "steps": [
+     {
+      "k": "1 원시 적재 (bronze)",
+      "v": "497,891,670행",
+      "s": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
+      "overflow": 0,
+      "left": 76,
+      "right": 382
+     },
+     {
+      "k": "2 중복 제거 활성 고유 (silver)",
+      "v": "193,246,693건",
+      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+      "overflow": 0,
+      "left": 404,
+      "right": 709
+     },
+     {
+      "k": "3 마이닝 큐 (gold)",
+      "v": "40,028,295건",
+      "s": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
+      "overflow": 0,
+      "left": 731,
+      "right": 1037
+     },
+     {
+      "k": "4 운영 DB 알짜 적재 (lake_carry)",
+      "v": "526건",
+      "s": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
+      "overflow": 0,
+      "left": 1059,
+      "right": 1364
+     }
+    ],
+    "raw": "497,891,670행",
+    "silver": "193,246,693건",
+    "queue": "40,028,295건",
+    "op": "526건",
+    "rawSub": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
+    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+    "queueSub": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
+    "opSub": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
+    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
+    "meta": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json",
+    "metaTitle": "스냅샷: work/global-lake/state (lake.duckdb · lake_carry_cursor.json · supabase_load_cursor.json) · 초기 카나리 849건(별도) · generated_at_utc 2026-12-24T13:51:30Z",
+    "title": "Global Lake 정제 현황",
+    "small": "GLOBAL LAKE · RAW → SILVER → QUEUE → OPERATING DB",
+    "chip": "별도 트랙 · 운영 DB 미합산",
+    "gridCols": 2,
+    "cards": [
+     {
+      "axis": "db",
+      "visible": true,
+      "w": 654,
+      "overflow": 0
+     },
+     {
+      "axis": "pipeline",
+      "visible": true,
+      "w": 654,
+      "overflow": 0
+     },
+     {
+      "axis": "cs",
+      "visible": true,
+      "w": 654,
+      "overflow": 0
+     },
+     {
+      "axis": "office",
+      "visible": true,
+      "w": 654,
+      "overflow": 0
+     },
+     {
+      "axis": "lake",
+      "visible": true,
+      "w": 1320,
+      "overflow": 0
+     }
+    ],
+    "placeholderLeft": false,
+    "dataOvPlaceholder": [],
+    "drawerOpen": false,
+    "sideVisible": false
+   },
+   "probeAfterScroll": {
+    "cardTop": 73,
+    "cardBottom": 313,
+    "innerH": 900
+   },
+   "screenshot": "/workspace/downloads/admin-global-lake-card-1440.png",
+   "screenshotElement": "/workspace/downloads/admin-global-lake-card-1440-element.png"
+  },
+  {
+   "tag": "390",
+   "w": 390,
+   "h": 844,
+   "checks": [
+    {
+     "name": "⑤ Global Lake 카드 존재·표시",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "기존 4대 축 카드 4장 + 신규 1장 = 5장",
+     "ok": true,
+     "detail": "['db', 'pipeline', 'cs', 'office', 'lake']"
+    },
+    {
+     "name": "기존 4장 모두 표시",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "카드 제목",
+     "ok": true,
+     "detail": "Global Lake 정제 현황"
+    },
+    {
+     "name": "카드 칩(별도 트랙 · 운영 DB 미합산)",
+     "ok": true,
+     "detail": "별도 트랙 · 운영 DB 미합산"
+    },
+    {
+     "name": "4단계 라벨",
+     "ok": true,
+     "detail": "['1 원시 적재 (bronze)', '2 중복 제거 활성 고유 (silver)', '3 마이닝 큐 (gold)', '4 운영 DB 알짜 적재 (lake_carry)']"
+    },
+    {
+     "name": "원시(bronze) 값 일치",
+     "ok": true,
+     "detail": "497,891,670행 vs 497,891,670행"
+    },
+    {
+     "name": "Silver 활성 고유 값 일치",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "마이닝 큐 값 일치",
+     "ok": true,
+     "detail": "40,028,295건 vs 40,028,295건"
+    },
+    {
+     "name": "운영 DB 알짜 적재(lake_carry) 값 일치",
+     "ok": true,
+     "detail": "526건 vs 526건"
+    },
+    {
+     "name": "원시 서브(파일·용량·UK CH)",
+     "ok": true,
+     "detail": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004"
+    },
+    {
+     "name": "Silver 서브(활성−중복·이메일/SNS)",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978"
+    },
+    {
+     "name": "큐 서브(국가수·TOP3)",
+     "ok": true,
+     "detail": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967"
+    },
+    {
+     "name": "적재 서브(시도·409·이메일/SNS·MB)",
+     "ok": true,
+     "detail": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB"
+    },
+    {
+     "name": "안내 1줄: 'Lake (중복 제거 전 원시 포함, 운영 DB와 별도)'",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "안내: 운영 DB 정본 116,021,195 미합산 명시",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "안내: P4 UK CH 원시만 반영 표기",
+     "ok": true,
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+    },
+    {
+     "name": "기준 시각·스냅샷 경로 표기",
+     "ok": true,
+     "detail": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json"
+    },
+    {
+     "name": "남은 {placeholder} 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "문서 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "카드 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "단계 박스 가로 넘침 0px · 화면 안",
+     "ok": true,
+     "detail": "[(0, 363), (0, 363), (0, 363), (0, 363)]"
+    },
+    {
+     "name": "기존 카드 가로 넘침 0px",
+     "ok": true,
+     "detail": "[0, 0, 0, 0, 0]"
+    },
+    {
+     "name": "그리드 열 수(1440=2열 / 390=1열)",
+     "ok": true,
+     "detail": "1"
+    },
+    {
+     "name": "☰ 서랍 열기",
+     "ok": true,
+     "detail": "(True, True)"
+    },
+    {
+     "name": "☰ 서랍 닫기",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "name": "EN 라벨 전환",
+     "ok": true,
+     "detail": "('Global Lake refinement', 'separate track · not in ops DB')"
+    },
+    {
+     "name": "EN 남은 placeholder 0 · 넘침 0",
+     "ok": true,
+     "detail": "(False, 0)"
+    },
+    {
+     "name": "콘솔 오류 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "페이지 오류 0",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "fail": [],
+   "errors": [],
+   "probe": {
+    "has": true,
+    "visible": true,
+    "cardTop": 3933,
+    "cardBottom": 4584,
+    "cardW": 362,
+    "cardLeft": 14,
+    "cardRight": 376,
+    "docW": 390,
+    "innerW": 390,
+    "overflow": 0,
+    "bodyOverflow": 0,
+    "cardOverflow": 0,
+    "flowOverflow": 0,
+    "steps": [
+     {
+      "k": "1 원시 적재 (bronze)",
+      "v": "497,891,670행",
+      "s": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
+      "overflow": 0,
+      "left": 27,
+      "right": 363
+     },
+     {
+      "k": "2 중복 제거 활성 고유 (silver)",
+      "v": "193,246,693건",
+      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+      "overflow": 0,
+      "left": 27,
+      "right": 363
+     },
+     {
+      "k": "3 마이닝 큐 (gold)",
+      "v": "40,028,295건",
+      "s": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
+      "overflow": 0,
+      "left": 27,
+      "right": 363
+     },
+     {
+      "k": "4 운영 DB 알짜 적재 (lake_carry)",
+      "v": "526건",
+      "s": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
+      "overflow": 0,
+      "left": 27,
+      "right": 363
+     }
+    ],
+    "raw": "497,891,670행",
+    "silver": "193,246,693건",
+    "queue": "40,028,295건",
+    "op": "526건",
+    "rawSub": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
+    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+    "queueSub": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
+    "opSub": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
+    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
+    "meta": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json",
+    "metaTitle": "스냅샷: work/global-lake/state (lake.duckdb · lake_carry_cursor.json · supabase_load_cursor.json) · 초기 카나리 849건(별도) · generated_at_utc 2026-12-24T13:51:30Z",
+    "title": "Global Lake 정제 현황",
+    "small": "GLOBAL LAKE · RAW → SILVER → QUEUE → OPERATING DB",
+    "chip": "별도 트랙 · 운영 DB 미합산",
+    "gridCols": 1,
+    "cards": [
+     {
+      "axis": "db",
+      "visible": true,
+      "w": 362,
+      "overflow": 0
+     },
+     {
+      "axis": "pipeline",
+      "visible": true,
+      "w": 362,
+      "overflow": 0
+     },
+     {
+      "axis": "cs",
+      "visible": true,
+      "w": 362,
+      "overflow": 0
+     },
+     {
+      "axis": "office",
+      "visible": true,
+      "w": 362,
+      "overflow": 0
+     },
+     {
+      "axis": "lake",
+      "visible": true,
+      "w": 362,
+      "overflow": 0
+     }
+    ],
+    "placeholderLeft": false,
+    "dataOvPlaceholder": [],
+    "drawerOpen": false,
+    "sideVisible": false
+   },
+   "probeAfterScroll": {
+    "cardTop": 107,
+    "cardBottom": 758,
+    "innerH": 844
+   },
+   "screenshot": "/workspace/downloads/admin-global-lake-card-390.png",
+   "screenshotElement": "/workspace/downloads/admin-global-lake-card-390-element.png"
+  }
+ ]
+}

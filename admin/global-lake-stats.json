@@ -1,0 +1,83 @@
+{
+  "schema": "admin-global-lake-stats/v1",
+  "generated_at": "2026-12-24T22:51:30+09:00",
+  "generated_at_utc": "2026-12-24T13:51:30Z",
+  "source": "work/global-lake/state (lake.duckdb · lake_carry_cursor.json · supabase_load_cursor.json)",
+  "bronze": {
+    "rows": 497891670,
+    "files": 451,
+    "bytes": 23601999615,
+    "sources": 13,
+    "rows_p1_p3": 492190666,
+    "rows_p4_uk_ch": 5701004,
+    "latest_loaded_at": "2026-12-24T01:59:01.322714Z",
+    "note": "P1~P3 + P4(UK Companies House 5,701,004행)"
+  },
+  "silver": {
+    "entities": 309773371,
+    "active": 216430429,
+    "closed": 82964966,
+    "unknown": 10377976,
+    "active_dup_removed": 23183736,
+    "active_unique": 193246693,
+    "email": 80644238,
+    "email_usable": 53695505,
+    "phone": 157108129,
+    "website": 62985553,
+    "sns": 43584978,
+    "geo": 190997443,
+    "countries": 254,
+    "scope_note": "P1~P3(492,190,666행) 기준 · P4 UK CH 5,701,004행은 silver 미반영"
+  },
+  "queue": {
+    "rows": 40028295,
+    "countries": 242,
+    "bytes": 3560257551,
+    "parts": 258,
+    "top": [
+      {
+        "cc": "US",
+        "rows": 16050432
+      },
+      {
+        "cc": "GB",
+        "rows": 4129378
+      },
+      {
+        "cc": "DE",
+        "rows": 4052967
+      }
+    ],
+    "path": "gold/mining_queue_v1/queue_web_no_email"
+  },
+  "operating": {
+    "lake_carry": {
+      "updated_at": "2026-12-24T13:51:12.414Z",
+      "attempted": 3887,
+      "crawl_ok": 1877,
+      "crawl_failed": 2010,
+      "email_found": 409,
+      "sns_found": 500,
+      "contact_found": 689,
+      "phone_only": 93,
+      "no_contact": 3105,
+      "inserted": 526,
+      "insert_bytes": 913172,
+      "dup409": 163,
+      "insert_failed": 0,
+      "countries": [
+        "ID",
+        "JP",
+        "KR",
+        "TW",
+        "VN"
+      ],
+      "path": "work/email-sns-enricher/lake_carry.py → mined_leads"
+    },
+    "canary_load": {
+      "inserted": 849,
+      "updated_at": "2026-12-24T02:48:54.462Z",
+      "note": "load_lake_to_supabase.py 초기 카나리(별도 · 위 lake_carry 누적에 미포함)"
+    }
+  }
+}

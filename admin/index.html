@@ -591,6 +591,30 @@
     .ovb-m .v,.ovb-metrics.c4 .v{font-size:18px}
     .ovb-chip{font-size:10px}
   }
+  /* 🗺️⑤ Global Lake 정제 현황 — 원시(bronze) → Silver 활성 고유 → 마이닝 큐 → 운영 DB 알짜 적재 (운영 DB 정본과 별도) */
+  .ovb-card.lake{grid-column:1/-1;border-top-color:#0b7285}
+  .ovb-card.lake .ovb-no{background:#e3f6f9;color:#0b6b7a}
+  .ovb-card.lake .ovb-title{flex:1 1 200px}
+  .ovb-card.lake .ovb-chip{background:#e3f6f9;color:#0b6b7a}
+  .ovb-lake-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);column-gap:6px;row-gap:9px;align-items:stretch;margin-top:11px;min-width:0}
+  .ovb-lake-step{position:relative;min-width:0;padding:9px 11px 10px;border:1px solid var(--line-2);border-radius:10px;background:#f8fafd}
+  .ovb-lake-step .k{display:flex;align-items:center;gap:6px;min-width:0;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+  .ovb-lake-step .k .n{flex:none;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;background:#e3f6f9;color:#0b6b7a}
+  .ovb-lake-step .k b{font-weight:700;min-width:0;overflow-wrap:anywhere}
+  .ovb-lake-step .v{font-size:19px;font-weight:750;letter-spacing:-.02em;margin-top:2px;line-height:1.25;font-variant-numeric:tabular-nums;color:#14203a;overflow-wrap:anywhere}
+  .ovb-lake-step .s{font-size:10.8px;color:#6b7a94;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  .ovb-lake-arrow{align-self:center;flex:none;font-size:12px;font-weight:800;color:#9fb0c6;line-height:1;user-select:none}
+  .ovb-lake-note{margin-top:9px;padding:7px 10px;border-radius:9px;background:#f2f9fb;border:1px solid #d6ecf2;font-size:11.3px;line-height:1.5;color:#35566a;overflow-wrap:anywhere}
+  .ovb-lake-meta{font-size:10.8px;color:#7a88a0;overflow-wrap:anywhere}
+  @media (max-width:1180px){
+    .ovb-lake-flow{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+    .ovb-lake-arrow{display:none}
+  }
+  @media (max-width:640px){
+    .ovb-lake-flow{grid-template-columns:1fr}
+    .ovb-lake-step{padding:8px 10px 9px}
+    .ovb-lake-step .v{font-size:18px}
+  }
 
 
   /* ── 🧭 통합 TRACE 6단계 상황판 · 🏛️ 도도 광장 (어드민 #trace · 2026-12-20) ── */
@@ -2004,6 +2028,43 @@
               <div class="ovb-card-foot">
                 <a class="btn btn-ghost btn-sm" href="https://aidodo.kr/office/" target="_blank" rel="noopener noreferrer" data-ov="a4BtnOffice">도도 오피스 ↗</a>
                 <a class="btn btn-ghost btn-sm" href="/sales/" target="_blank" rel="noopener noreferrer" data-ov="a4BtnSales">영업 콘솔 ↗</a>
+              </div>
+            </section>
+            <!-- ⑤ Global Lake 정제 현황 — 원시(bronze) → 중복 제거 활성 고유(silver) → 마이닝 큐(gold) → 운영 DB 알짜 적재(lake_carry). 운영 DB 정본과 별도 트랙 -->
+            <section class="ovb-card lake" data-axis="lake" id="ovbLake">
+              <div class="ovb-card-head">
+                <span class="ovb-no" aria-hidden="true">⑤</span>
+                <div class="ovb-title"><b data-ov="a5Title">Global Lake 정제 현황</b><small>GLOBAL LAKE · RAW → SILVER → QUEUE → OPERATING DB</small></div>
+                <span class="ovb-chip" data-ov="a5Chip">별도 트랙 · 운영 DB 미합산</span>
+              </div>
+              <div class="ovb-lake-flow">
+                <div class="ovb-lake-step">
+                  <div class="k"><span class="n" aria-hidden="true">1</span><b data-ov="a5RawK">원시 적재 (bronze)</b></div>
+                  <div class="v" id="ovbLakeRaw">—</div>
+                  <div class="s" id="ovbLakeRawSub">—</div>
+                </div>
+                <div class="ovb-lake-arrow" aria-hidden="true">→</div>
+                <div class="ovb-lake-step">
+                  <div class="k"><span class="n" aria-hidden="true">2</span><b data-ov="a5SilverK">중복 제거 활성 고유 (silver)</b></div>
+                  <div class="v" id="ovbLakeSilver">—</div>
+                  <div class="s" id="ovbLakeSilverSub">—</div>
+                </div>
+                <div class="ovb-lake-arrow" aria-hidden="true">→</div>
+                <div class="ovb-lake-step">
+                  <div class="k"><span class="n" aria-hidden="true">3</span><b data-ov="a5QueueK">마이닝 큐 (gold)</b></div>
+                  <div class="v" id="ovbLakeQueue">—</div>
+                  <div class="s" id="ovbLakeQueueSub">—</div>
+                </div>
+                <div class="ovb-lake-arrow" aria-hidden="true">→</div>
+                <div class="ovb-lake-step">
+                  <div class="k"><span class="n" aria-hidden="true">4</span><b data-ov="a5OpK">운영 DB 알짜 적재 (lake_carry)</b></div>
+                  <div class="v" id="ovbLakeOp">—</div>
+                  <div class="s" id="ovbLakeOpSub">—</div>
+                </div>
+              </div>
+              <div class="ovb-lake-note" id="ovbLakeNote">—</div>
+              <div class="ovb-card-foot">
+                <span class="ovb-lake-meta" id="ovbLakeMeta">—</span>
               </div>
             </section>
           </div>
@@ -4023,7 +4084,7 @@
       leads: { rows: [], total: 0, limit: 25, offset: 0, entityType: "", country: "", hasEmail: false, hasSns: false, q: "" },
     },
     kf: { data: null, loading: false },
-    ovb: { loading: false, at: 0, outreach: null, divisions: null, rsiActors: null, pipeline: null, approvals: null, tracePay: null, rsiSummary: null },
+    ovb: { loading: false, at: 0, outreach: null, divisions: null, rsiActors: null, pipeline: null, approvals: null, tracePay: null, rsiSummary: null, lake: null, lakeErr: false, lakeLoading: null },
     outreach: { statusData: null, rows: [], total: 0, limit: 20, offset: 0, status: "", channel: "", q: "", busy: false, snsRows: [], snsTotal: 0, snsSummary: null, miningSummary: null, pipeline: null, cs: null, tracePay: null, approvals: null, rsiSummary: null, rsiActors: null, stats: null },
     pay: { data: null, welfare: null, pg: null, ledger: null, loading: false },
     job: { health: null, roadmap: null, reviews: null, cases: null, interview: null, loading: false, q: "", sort: "recent" },
@@ -5025,6 +5086,16 @@
       a4TenantsSub: "운영 {a} · 중지 {p} · 해지 {c}",
       a4AwaitingSub: "고객사 전사 합계",
       a4ExecSub: "실행 {e}건 · 차단 {r}건",
+      a5Title: "Global Lake 정제 현황",
+      a5Chip: "별도 트랙 · 운영 DB 미합산",
+      a5RawK: "원시 적재 (bronze)", a5SilverK: "중복 제거 활성 고유 (silver)", a5QueueK: "마이닝 큐 (gold)", a5OpK: "운영 DB 알짜 적재 (lake_carry)",
+      a5RawSub: "{files}파일 · {gb}GB<br>P1~P3 {base} + UK CH {uk}",
+      a5SilverSub: "활성 {active} − 교차중복 {dup}<br>이메일 {email} · SNS {sns}",
+      a5QueueSub: "{countries}개국 · {gb}GB<br>US {us} · GB {gbc} · DE {de}",
+      a5OpSub: "시도 {attempted} · 409중복 {dup}<br>이메일 {email} · SNS {sns} · {mb}MB",
+      a5Note: "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본({uni})과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3({base}행) 기준이며 P4 UK CH {uk}행은 원시에만 반영.",
+      a5Meta: "기준 {t} · lake_carry {c} · 스냅샷 admin/global-lake-stats.json",
+      a5Empty: "스냅샷을 불러오지 못했습니다 (admin/global-lake-stats.json)",
     },
     en: {
       boardTitle: "🗺️ AIDODO Situation Board",
@@ -5058,12 +5129,28 @@
       a4TenantsSub: "active {a} · paused {p} · churned {c}",
       a4AwaitingSub: "all tenants",
       a4ExecSub: "executed {e} · blocked {r}",
+      a5Title: "Global Lake refinement",
+      a5Chip: "separate track · not in ops DB",
+      a5RawK: "Raw ingested (bronze)", a5SilverK: "Active unique after dedupe (silver)", a5QueueK: "Mining queue (gold)", a5OpK: "Qualified loads to ops DB (lake_carry)",
+      a5RawSub: "{files} files · {gb}GB<br>P1~P3 {base} + UK CH {uk}",
+      a5SilverSub: "active {active} − cross-dup {dup}<br>email {email} · SNS {sns}",
+      a5QueueSub: "{countries} countries · {gb}GB<br>US {us} · GB {gbc} · DE {de}",
+      a5OpSub: "attempts {attempted} · 409 dup {dup}<br>email {email} · SNS {sns} · {mb}MB",
+      a5Note: "Lake (includes raw before dedupe, separate from the operating DB) — not added to the operational DB canonical total ({uni}). Silver/queue are based on P1~P3 ({base} rows); P4 UK CH {uk} rows are reflected in raw only.",
+      a5Meta: "As of {t} · lake_carry {c} · snapshot admin/global-lake-stats.json",
+      a5Empty: "Could not load snapshot (admin/global-lake-stats.json)",
     },
   };
   function ovl(key, vars) {
     const dict = OV_L[state.geo.lang] || OV_L.ko;
     let s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (OV_L.ko[key] || key);
     if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? "—" : String(vars[k])));
+    return s;
+  }
+  function ovlHtml(key, vars) {
+    const dict = OV_L[state.geo.lang] || OV_L.ko;
+    let s = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (OV_L.ko[key] || key);
+    if (vars) s = String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] === undefined || vars[k] === null ? "—" : esc(String(vars[k]))));
     return s;
   }
   function ovShort(v) {
@@ -5084,6 +5171,58 @@
     if (!el) return;
     el.textContent = text;
     if (warn !== undefined && el.classList) el.classList.toggle("warn", Boolean(warn));
+  }
+  // 🗺️⑤ Global Lake 정제 현황 — admin/global-lake-stats.json 스냅샷(정적 파일 · 운영 DB 정본과 별도 트랙)
+  async function loadGlobalLakeStats(force = false) {
+    if (state.ovb.lake && !force) return state.ovb.lake;
+    if (state.ovb.lakeLoading) return state.ovb.lakeLoading;
+    state.ovb.lakeLoading = fetch("global-lake-stats.json", { cache: "no-store" })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then((d) => { state.ovb.lake = d; state.ovb.lakeErr = false; return d; })
+      .catch(() => { state.ovb.lakeErr = true; return null; })
+      .finally(() => { state.ovb.lakeLoading = null; });
+    return state.ovb.lakeLoading;
+  }
+  function renderGlobalLake() {
+    if (!document.getElementById("ovbLake")) return;
+    const L = state.ovb.lake;
+    const uni = (state.pub.stats && state.pub.stats.unified_total != null) ? state.pub.stats.unified_total
+      : (state.db.stats && state.db.stats.totals && state.db.stats.totals.records_all != null ? state.db.stats.totals.records_all : null);
+    const en = state.geo.lang === "en";
+    if (!L) {
+      ["ovbLakeRaw", "ovbLakeSilver", "ovbLakeQueue", "ovbLakeOp"].forEach((id) => ovSet(id, "—"));
+      ["ovbLakeRawSub", "ovbLakeSilverSub", "ovbLakeQueueSub", "ovbLakeOpSub"].forEach((id) => ovSet(id, state.ovb.lakeErr ? ovl("a5Empty") : "…"));
+      ovSet("ovbLakeNote", ovl("a5Note", { uni: uni != null ? num(uni) : "/v1/public/stats", base: "—", uk: "—" }));
+      ovSet("ovbLakeMeta", "—");
+      return;
+    }
+    const b = L.bronze || {}, s = L.silver || {}, q = L.queue || {};
+    const op = (L.operating && L.operating.lake_carry) || {};
+    const cap = (L.operating && L.operating.canary_load) || {};
+    const gb = (bytes) => (Number(bytes || 0) / 1e9).toFixed(2);
+    const mb = (bytes) => (Number(bytes || 0) / (1024 * 1024)).toFixed(2);
+    const unitRow = en ? "" : "행", unitCnt = en ? "" : "건";
+    ovSet("ovbLakeRaw", num(b.rows) + unitRow);
+    const rawSub = document.getElementById("ovbLakeRawSub");
+    if (rawSub) rawSub.innerHTML = ovlHtml("a5RawSub", { files: num(b.files), gb: gb(b.bytes), base: num(b.rows_p1_p3), uk: num(b.rows_p4_uk_ch), sources: num(b.sources) });
+    ovSet("ovbLakeSilver", num(s.active_unique) + unitCnt);
+    const silverSub = document.getElementById("ovbLakeSilverSub");
+    if (silverSub) silverSub.innerHTML = ovlHtml("a5SilverSub", { active: num(s.active), dup: num(s.active_dup_removed), email: num(s.email), sns: num(s.sns), entities: num(s.entities), countries: num(s.countries) });
+    ovSet("ovbLakeQueue", num(q.rows) + unitCnt);
+    const t = q.top || [];
+    const queueSub = document.getElementById("ovbLakeQueueSub");
+    if (queueSub) queueSub.innerHTML = ovlHtml("a5QueueSub", { countries: num(q.countries), gb: gb(q.bytes), us: num(t[0] && t[0].rows), gbc: num(t[1] && t[1].rows), de: num(t[2] && t[2].rows) });
+    ovSet("ovbLakeOp", num(op.inserted) + unitCnt);
+    const opSub = document.getElementById("ovbLakeOpSub");
+    if (opSub) opSub.innerHTML = ovlHtml("a5OpSub", { attempted: num(op.attempted), dup: num(op.dup409), email: num(op.email_found), sns: num(op.sns_found), mb: mb(op.insert_bytes), contact: num(op.contact_found) });
+    ovSet("ovbLakeNote", ovl("a5Note", { uni: uni != null ? num(uni) + (en ? "" : "건") : "/v1/public/stats", base: num(b.rows_p1_p3), uk: num(b.rows_p4_uk_ch) }));
+    const metaEl = document.getElementById("ovbLakeMeta");
+    if (metaEl) {
+      metaEl.textContent = ovl("a5Meta", { t: fmtTime(L.generated_at), c: fmtTime(op.updated_at) });
+      metaEl.title = (en ? "Snapshot: " : "스냅샷: ") + (L.source || "work/global-lake/state") +
+        (cap.inserted ? (en ? " · canary " : " · 초기 카나리 ") + num(cap.inserted) + (en ? " rows (separate)" : "건(별도)") : "") +
+        " · generated_at_utc " + (L.generated_at_utc || "—");
+    }
   }
   // 개요 보드 — 12개 API를 한꺼번에 부르며 전부 끝날 때까지 기다리지 않는다(멈칫거림 제거).
   //   1순위(큰 숫자 2개: 통합 DB·실시간 통계)만 먼저 읽어 바로 그리고,
@@ -5115,6 +5254,7 @@
       const groups = [
         [
           () => loadCs().catch(() => null),
+          () => loadGlobalLakeStats().catch(() => null),
           () => loadMiningDaily().catch(() => null),
           () => api("/v1/platform/outreach/status").then((d) => { state.ovb.outreach = d; }).catch(() => null),
           () => api("/v1/admin/divisions/status").then((d) => { state.ovb.divisions = d; }).catch(() => null),
@@ -5355,6 +5495,7 @@
     } else {
       ["ovbTenants", "ovbAwaiting", "ovbExec", "ovbTenantsSub", "ovbAwaitingSub", "ovbExecSub"].forEach((id) => ovSet(id, "—", false));
     }
+    renderGlobalLake();
   }
 
   // ── 2. 문의 ─────────────────────────────────────
