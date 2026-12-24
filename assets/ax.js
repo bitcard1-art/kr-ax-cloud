@@ -364,4 +364,45 @@
 
   renderCalc();
   renderCeo();
+
+  /* ---------- 접힘(details) 안 앵커로 이동하면 먼저 펼치고 스크롤 (2026-12-24) ----------
+     #why·#arch·#data·#use·#proof·#trust·#lineup·#models·#ceo·#overseas·#enterprise 등은
+     하단 「AI·개발자용 안내 보기」 안으로 옮겨졌다. 레일·푸터·딥링크로 들어와도 열리게 한다. */
+  function openDetailsFor(el) {
+    if (!el) return false;
+    var opened = false;
+    var p = el.parentElement;
+    while (p) {
+      if (p.tagName === "DETAILS" && !p.open) { p.open = true; opened = true; }
+      p = p.parentElement;
+    }
+    return opened;
+  }
+  function openHashTarget(hash, scroll) {
+    var id = String(hash || location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var opened = openDetailsFor(el);
+    if (scroll && opened) {
+      var go = function () { try { el.scrollIntoView(); } catch (e) {} };
+      setTimeout(go, 30);
+      setTimeout(go, 650);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.length < 2) return;
+    var el = document.getElementById(href.slice(1));
+    if (!el) return;
+    if (openDetailsFor(el)) {
+      setTimeout(function () { try { el.scrollIntoView(); } catch (err) {} }, 30);
+      setTimeout(function () { try { el.scrollIntoView(); } catch (err) {} }, 650);
+    }
+  });
+  window.addEventListener("hashchange", function () { openHashTarget(location.hash, true); });
+  if (location.hash) setTimeout(function () { openHashTarget(location.hash, true); }, 80);
 })();
