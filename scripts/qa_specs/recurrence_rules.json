@@ -305,8 +305,125 @@
    "origin": "recurrence",
    "added_at": "2026-12-24 00:09:56 +0700",
    "note": "2026-12-23 23:45 검수미 — bpo UI 단순화(b553d2b)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크(전체 276명 조직도·2주 파일럿 공개 기준)가 영문 페이지에서 한글 잔존 14자(WARN) → index.html 두 링크에 data-i18n(footOrg276·footPilot2)·assets/oss-en.js 영문 키 추가(c5523e6) → --only-langs bpo en PASS·한글 0자."
+  },
+  {
+   "id": "recur_cloud_foot_dev_links_i18n",
+   "site": "cloud",
+   "feature": "다국어 · 푸터 AI·개발자 안내 링크(MCP 서버·전체 조직도)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"footMcpServer\"]",
+    "a[data-i18n=\"footOrgChart\"]"
+   ],
+   "visible": false,
+   "label": "[재발 방지] cloud 푸터 AI·개발자 안내 — MCP 서버·전체 조직도 링크 data-i18n 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 18:50:35 +0700",
+   "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
+  },
+  {
+   "id": "recur_cs_foot_dev_links_i18n",
+   "site": "cs",
+   "feature": "다국어 · 푸터 AI·개발자 안내 링크(MCP 서버·전체 조직도)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"footMcpServer\"]",
+    "a[data-i18n=\"footOrgChart\"]"
+   ],
+   "visible": false,
+   "label": "[재발 방지] cs 푸터 AI·개발자 안내 — MCP 서버·전체 조직도 링크 data-i18n 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 18:50:35 +0700",
+   "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
+  },
+  {
+   "id": "recur_job_foot_dev_links_i18n",
+   "site": "job",
+   "feature": "다국어 · 푸터 AI·개발자 안내 링크(MCP 서버·전체 조직도)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"footMcpServer\"]",
+    "a[data-i18n=\"footOrgChart\"]"
+   ],
+   "visible": false,
+   "label": "[재발 방지] job 푸터 AI·개발자 안내 — MCP 서버·전체 조직도 링크 data-i18n 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 18:50:35 +0700",
+   "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
+  },
+  {
+   "id": "recur_pay_foot_dev_links_i18n",
+   "site": "pay",
+   "feature": "다국어 · 푸터 AI·개발자 안내 링크(MCP 서버·전체 조직도)",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    "a[data-i18n=\"footMcpServer\"]",
+    "a[data-i18n=\"footOrgChart\"]"
+   ],
+   "visible": false,
+   "label": "[재발 방지] pay 푸터 AI·개발자 안내 — MCP 서버·전체 조직도 링크 data-i18n 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 18:50:35 +0700",
+   "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
+  },
+  {
+   "id": "recur_aidodo_foot_dev_mcp_i18n",
+   "site": "aidodo",
+   "feature": "다국어 · 푸터 AI·개발자 안내 링크(MCP 서버)",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "a[data-i18n=\"foot.mcpServer\"]",
+   "visible": false,
+   "label": "[재발 방지] aidodo 푸터 AI·개발자 안내 — MCP 서버 링크 data-i18n 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-24 18:50:35 +0700",
+   "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-24 00:09:56 +0700"
+ "updated_at": "2026-12-24 18:50:35 +0700"
 }
