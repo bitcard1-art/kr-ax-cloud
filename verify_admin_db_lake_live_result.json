@@ -1,0 +1,326 @@
+{
+ "ok": true,
+ "checks": [],
+ "fails": [],
+ "snapshot_generated_at": "2026-12-24T22:51:30+09:00",
+ "unified_total_before": 116023230,
+ "unified_total_after": 116023230,
+ "runs": [
+  {
+   "tag": "1440",
+   "w": 1440,
+   "h": 900,
+   "checks": [
+    {
+     "name": "① 통합 DB 자산 카드 제목",
+     "ok": true,
+     "detail": "통합 DB 자산"
+    },
+    {
+     "name": "① Global Lake 요약 박스 존재",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "① 운영 DB 정본 숫자 = 실 API unified_total",
+     "ok": true,
+     "detail": "116,023,230 vs 116023230/116023230"
+    },
+    {
+     "name": "① Lake 정제(Silver 고유) = 스냅샷 active_unique",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "① 즉시사용 이메일 = 스냅샷 email_usable",
+     "ok": true,
+     "detail": "53,695,505건 vs 53,695,505건"
+    },
+    {
+     "name": "① 단순 합산 참고치 ≈ 3.1억 표시",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도 | exp ≈ 3.09억"
+    },
+    {
+     "name": "① 정직한 라벨(교차 중복 미제거 · 운영 DB 정본과 별도)",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 산식 툴팁 정확",
+     "ok": true,
+     "detail": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)"
+    },
+    {
+     "name": "⑤ Global Lake 카드 제목",
+     "ok": true,
+     "detail": "Global Lake 정제 현황"
+    },
+    {
+     "name": "⑤ Silver 값 = 스냅샷 active_unique",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "⑤ Silver 서브라인에 즉시사용 표시",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "①·⑤ Silver 값 일치",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "문서 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "카드 ①·⑤ · 박스 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0 / 0"
+    },
+    {
+     "name": "① 박스 셀 · ⑤ 단계 박스 화면 안",
+     "ok": true,
+     "detail": "([{'overflow': 0, 'left': 88, 'right': 383}, {'overflow': 0, 'left': 391, 'right': 686}], [{'overflow': 0, 'right': 382}, {'overflow': 0, 'right': 709}, {'overflow': 0, 'right': 1037}, {'overflow': 0, 'right': 1364}])"
+    },
+    {
+     "name": "남은 {placeholder} 0",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "name": "EN 전환: ① 라벨·참고치 · ⑤ 즉시사용",
+     "ok": true,
+     "detail": "('Simple-sum reference ≈ 309.27M · cross-duplicates not removed · separate from ops DB canonical', 'active 216,430,429 − cross-dup 23,183,736 email 80,644,238 · SNS 43,584,978 usable now 53,695,505', 0)"
+    },
+    {
+     "name": "콘솔 오류 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "페이지 오류 0",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "fail": [],
+   "errors": [],
+   "probe": {
+    "dbStores": "116,023,230",
+    "dbLakeSilver": "193,246,693건",
+    "dbLakeUsable": "53,695,505건",
+    "dbLakeNote": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteTitle": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)",
+    "dbLakeUsableTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "card1Title": "통합 DB 자산",
+    "card1Html": "① 통합 DB 자산 DB ASSETS 전사 DB · 캄프·B2B·KOTRA·국내기업·조달청 전체 통합 DB 116,023,230 Overture 9,902만+ + DB·실시간 1,669만+ + G2B 30만+ 실시간 적재(매장·B2B) 12,873,753 캄프 759만+ · B2B 527만+ 오늘 신규 +15 매장 +— · B2B +15 조달 낙찰 (G2B) 304,456건 낙찰업체 105,269 · 수요기관 24,226 Global Lake 정제 (Silver 고유) 193,246,693건 즉시사용 이메일 53,695,505건 단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도 통합 DB 보기",
+    "boxExists": true,
+    "boxOverflow": 0,
+    "card1Overflow": 0,
+    "lakeSilver": "193,246,693건",
+    "lakeSilverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
+    "silverSubTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "card5Title": "Global Lake 정제 현황",
+    "card5Overflow": 0,
+    "overflow": 0,
+    "bodyOverflow": 0,
+    "innerW": 1440,
+    "cells": [
+     {
+      "overflow": 0,
+      "left": 88,
+      "right": 383
+     },
+     {
+      "overflow": 0,
+      "left": 391,
+      "right": 686
+     }
+    ],
+    "steps": [
+     {
+      "overflow": 0,
+      "right": 382
+     },
+     {
+      "overflow": 0,
+      "right": 709
+     },
+     {
+      "overflow": 0,
+      "right": 1037
+     },
+     {
+      "overflow": 0,
+      "right": 1364
+     }
+    ],
+    "placeholderLeft": false
+   },
+   "screenshotCard1": "/workspace/downloads/admin-db-card1-live-1440.png",
+   "screenshotCard5": "/workspace/downloads/admin-db-card5-live-1440.png"
+  },
+  {
+   "tag": "390",
+   "w": 390,
+   "h": 844,
+   "checks": [
+    {
+     "name": "① 통합 DB 자산 카드 제목",
+     "ok": true,
+     "detail": "통합 DB 자산"
+    },
+    {
+     "name": "① Global Lake 요약 박스 존재",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "① 운영 DB 정본 숫자 = 실 API unified_total",
+     "ok": true,
+     "detail": "116,023,230 vs 116023230/116023230"
+    },
+    {
+     "name": "① Lake 정제(Silver 고유) = 스냅샷 active_unique",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "① 즉시사용 이메일 = 스냅샷 email_usable",
+     "ok": true,
+     "detail": "53,695,505건 vs 53,695,505건"
+    },
+    {
+     "name": "① 단순 합산 참고치 ≈ 3.1억 표시",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도 | exp ≈ 3.09억"
+    },
+    {
+     "name": "① 정직한 라벨(교차 중복 미제거 · 운영 DB 정본과 별도)",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 산식 툴팁 정확",
+     "ok": true,
+     "detail": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)"
+    },
+    {
+     "name": "⑤ Global Lake 카드 제목",
+     "ok": true,
+     "detail": "Global Lake 정제 현황"
+    },
+    {
+     "name": "⑤ Silver 값 = 스냅샷 active_unique",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "⑤ Silver 서브라인에 즉시사용 표시",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "①·⑤ Silver 값 일치",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "문서 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0"
+    },
+    {
+     "name": "카드 ①·⑤ · 박스 가로 넘침 0px",
+     "ok": true,
+     "detail": "0 / 0 / 0"
+    },
+    {
+     "name": "① 박스 셀 · ⑤ 단계 박스 화면 안",
+     "ok": true,
+     "detail": "([{'overflow': 0, 'left': 37, 'right': 191}, {'overflow': 0, 'left': 199, 'right': 353}], [{'overflow': 0, 'right': 363}, {'overflow': 0, 'right': 363}, {'overflow': 0, 'right': 363}, {'overflow': 0, 'right': 363}])"
+    },
+    {
+     "name": "남은 {placeholder} 0",
+     "ok": true,
+     "detail": "False"
+    },
+    {
+     "name": "EN 전환: ① 라벨·참고치 · ⑤ 즉시사용",
+     "ok": true,
+     "detail": "('Simple-sum reference ≈ 309.27M · cross-duplicates not removed · separate from ops DB canonical', 'active 216,430,429 − cross-dup 23,183,736 email 80,644,238 · SNS 43,584,978 usable now 53,695,505', 0)"
+    },
+    {
+     "name": "콘솔 오류 0",
+     "ok": true,
+     "detail": "[]"
+    },
+    {
+     "name": "페이지 오류 0",
+     "ok": true,
+     "detail": "[]"
+    }
+   ],
+   "fail": [],
+   "errors": [],
+   "probe": {
+    "dbStores": "116,023,230",
+    "dbLakeSilver": "193,246,693건",
+    "dbLakeUsable": "53,695,505건",
+    "dbLakeNote": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteTitle": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)",
+    "dbLakeUsableTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "card1Title": "통합 DB 자산",
+    "card1Html": "① 통합 DB 자산 DB ASSETS 전사 DB · 캄프·B2B·KOTRA·국내기업·조달청 전체 통합 DB 116,023,230 Overture 9,902만+ + DB·실시간 1,669만+ + G2B 30만+ 실시간 적재(매장·B2B) 12,873,753 캄프 759만+ · B2B 527만+ 오늘 신규 +15 매장 +— · B2B +15 조달 낙찰 (G2B) 304,456건 낙찰업체 105,269 · 수요기관 24,226 Global Lake 정제 (Silver 고유) 193,246,693건 즉시사용 이메일 53,695,505건 단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도 통합 DB 보기",
+    "boxExists": true,
+    "boxOverflow": 0,
+    "card1Overflow": 0,
+    "lakeSilver": "193,246,693건",
+    "lakeSilverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
+    "silverSubTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "card5Title": "Global Lake 정제 현황",
+    "card5Overflow": 0,
+    "overflow": 0,
+    "bodyOverflow": 0,
+    "innerW": 390,
+    "cells": [
+     {
+      "overflow": 0,
+      "left": 37,
+      "right": 191
+     },
+     {
+      "overflow": 0,
+      "left": 199,
+      "right": 353
+     }
+    ],
+    "steps": [
+     {
+      "overflow": 0,
+      "right": 363
+     },
+     {
+      "overflow": 0,
+      "right": 363
+     },
+     {
+      "overflow": 0,
+      "right": 363
+     },
+     {
+      "overflow": 0,
+      "right": 363
+     }
+    ],
+    "placeholderLeft": false
+   },
+   "screenshotCard1": "/workspace/downloads/admin-db-card1-live-390.png",
+   "screenshotCard5": "/workspace/downloads/admin-db-card5-live-390.png"
+  }
+ ]
+}
