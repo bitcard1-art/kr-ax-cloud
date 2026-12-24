@@ -51,23 +51,23 @@ ROUTES = {
 
 PUBLIC_STATS = {
     "ok": True,
-    "time": "2026-12-24T13:50:00Z",
-    "unified_total": 116021195,
+    "time": "2026-12-24T15:05:00Z",
+    "unified_total": 116023230,
     "unified": {
-        "total": 116021195,
+        "total": 116023230,
         "breakdown": {
             "overture_rows": 99022406,
-            "stores": 7594988,
-            "leads": 5276740,
+            "stores": 7595070,
+            "leads": 5278683,
             "kr_companies": 3822435,
             "public_institutions": 180,
             "g2b_awards": 304456,
         },
-        "live": {"combined_total": 12876728},
-        "carry": {"email": 21902, "sns": 21412},
+        "live": {"combined_total": 12873753},
+        "carry": {"email": 29158, "sns": 32927},
     },
-    "mining": {"total": 5276740, "today": 1234, "with_email": 21902, "with_sns": 21412, "countries": 147},
-    "stores": {"total": 7594988},
+    "mining": {"total": 5278683, "today": 1234, "with_email": 29158, "with_sns": 32927, "countries": 147},
+    "stores": {"total": 7595070},
     "agents": {
         "store": {"active": 4, "total": 4, "idle": 0, "cycling": True},
         "region": {"active": 1, "total": 1, "idle": 0},
@@ -188,6 +188,15 @@ PROBE = """() => {
     queueSub: txt('ovbLakeQueueSub'), opSub: txt('ovbLakeOpSub'),
     note: txt('ovbLakeNote'), meta: txt('ovbLakeMeta'),
     metaTitle: (document.getElementById('ovbLakeMeta') || {}).title || '',
+    dbStores: txt('ovbDbStores'),
+    dbLakeBox: !!document.getElementById('ovbDbLake'),
+    dbLakeSilver: txt('ovbDbLakeSilver'), dbLakeUsable: txt('ovbDbLakeUsable'), dbLakeNote: txt('ovbDbLakeNote'),
+    dbLakeNoteHtml: (document.getElementById('ovbDbLakeNote') || {}).innerHTML || '',
+    dbLakeNoteTitle: (document.getElementById('ovbDbLakeNote') || {}).title || '',
+    dbLakeSilverTitle: (document.getElementById('ovbDbLakeSilver') || {}).title || '',
+    silverSubTitle: (document.getElementById('ovbLakeSilverSub') || {}).title || '',
+    dbLakeOverflow: (() => { const e = document.getElementById('ovbDbLake'); return e ? e.scrollWidth - e.clientWidth : null; })(),
+    dbLakeCells: [...document.querySelectorAll('#ovbDbLake .ovb-db-lake-cell')].map(e => { const b = e.getBoundingClientRect(); return { w: Math.round(b.width), left: Math.round(b.left), right: Math.round(b.right), overflow: e.scrollWidth - e.clientWidth }; }),
     title: (card.querySelector('.ovb-title b') || {}).textContent,
     small: (card.querySelector('.ovb-title small') || {}).textContent,
     chip: (card.querySelector('.ovb-chip') || {}).textContent,
@@ -263,12 +272,24 @@ async def run(width, height, tag, snap):
 
         check("원시 서브(파일·용량·UK CH)", fnum(b["files"]) + "파일" in (probe.get("rawSub") or "") and "P1~P3 " + fnum(b["rows_p1_p3"]) in (probe.get("rawSub") or "") and "UK CH " + fnum(b["rows_p4_uk_ch"]) in (probe.get("rawSub") or ""), probe.get("rawSub"))
         check("Silver 서브(활성−중복·이메일/SNS)", f"활성 {fnum(s['active'])}" in (probe.get("silverSub") or "") and f"교차중복 {fnum(s['active_dup_removed'])}" in (probe.get("silverSub") or "") and f"이메일 {fnum(s['email'])}" in (probe.get("silverSub") or ""), probe.get("silverSub"))
+        check("⑤ Silver 서브에 즉시사용(email_usable) 표시", f"즉시사용 {fnum(s['email_usable'])}" in (probe.get("silverSub") or ""), probe.get("silverSub"))
+        # ① 통합 DB 자산 카드 안 Global Lake 요약 박스 — ⑤ 카드와 같은 스냅샷 값
+        check("① 카드 안 Global Lake 요약 박스 존재", probe.get("dbLakeBox") is True, probe.get("dbLakeBox"))
+        check("① 운영 DB 정본 숫자 유지(116,023,230)", probe.get("dbStores") == fnum(PUBLIC_STATS["unified_total"]), probe.get("dbStores"))
+        check("① Lake 정제(Silver 고유) 값 = ⑤ 값", probe.get("dbLakeSilver") == exp_silver, f"{probe.get('dbLakeSilver')} vs {exp_silver}")
+        check("① 즉시사용 이메일 값 = 스냅샷 email_usable", probe.get("dbLakeUsable") == fnum(s["email_usable"]) + "건", probe.get("dbLakeUsable"))
+        exp_sum = PUBLIC_STATS["unified_total"] + s["active_unique"]
+        exp_sum_txt = "≈ " + f"{exp_sum / 1e8:.2f}" + "억"
+        check("① 단순 합산 참고치(≈ 3.09억) 표시", exp_sum_txt in (probe.get("dbLakeNote") or "") and "단순 합산 참고치" in (probe.get("dbLakeNote") or ""), probe.get("dbLakeNote"))
+        check("① 정직한 라벨(교차 중복 미제거 · 운영 DB 정본과 별도)", "교차 중복 미제거" in (probe.get("dbLakeNote") or "") and "운영 DB 정본과 별도" in (probe.get("dbLakeNote") or ""), probe.get("dbLakeNote"))
+        check("① 합산 참고치 툴팁에 정확한 산식", all(x in (probe.get("dbLakeNoteTitle") or "") for x in (fnum(PUBLIC_STATS["unified_total"]), fnum(s["active_unique"]), fnum(exp_sum), "교차 중복 미제거", "정본 아님")) and "+ " in (probe.get("dbLakeNoteTitle") or ""), probe.get("dbLakeNoteTitle"))
+        check("① 박스 가로 넘침 0px · 셀 화면 안", (probe.get("dbLakeOverflow") or 0) <= 0 and all(c["overflow"] <= 0 and c["right"] <= probe["innerW"] and c["left"] >= 0 for c in probe.get("dbLakeCells", [])), (probe.get("dbLakeOverflow"), probe.get("dbLakeCells")))
         check("큐 서브(국가수·TOP3)", f"{q['countries']}개국" in (probe.get("queueSub") or "") and f"US {fnum(q['top'][0]['rows'])}" in (probe.get("queueSub") or ""), probe.get("queueSub"))
         check("적재 서브(시도·409·이메일/SNS·MB)", f"시도 {fnum(op['attempted'])}" in (probe.get("opSub") or "") and f"409중복 {fnum(op['dup409'])}" in (probe.get("opSub") or "") and f"이메일 {fnum(op['email_found'])}" in (probe.get("opSub") or "") and exp_mb in (probe.get("opSub") or ""), probe.get("opSub"))
 
         note = probe.get("note") or ""
         check("안내 1줄: 'Lake (중복 제거 전 원시 포함, 운영 DB와 별도)'", "Lake (중복 제거 전 원시 포함, 운영 DB와 별도)" in note, note)
-        check("안내: 운영 DB 정본 116,021,195 미합산 명시", "116,021,195" in note and "합산하지 않" in note, note)
+        check("안내: 운영 DB 정본 116,023,230 미합산 명시", "116,023,230" in note and "합산하지 않" in note, note)
         check("안내: P4 UK CH 원시만 반영 표기", "UK CH " + fnum(b["rows_p4_uk_ch"]) in note and "원시에만" in note, note)
         check("기준 시각·스냅샷 경로 표기", "기준 " in (probe.get("meta") or "") and "admin/global-lake-stats.json" in (probe.get("meta") or "") and "lake_carry" in (probe.get("meta") or ""), probe.get("meta"))
         check("남은 {placeholder} 0", not probe.get("placeholderLeft") and not probe.get("dataOvPlaceholder"), probe.get("dataOvPlaceholder"))
@@ -302,12 +323,26 @@ async def run(width, height, tag, snap):
             elshot = os.path.join(SHOTS, f"admin-global-lake-card-{tag}-element.png")
             await el.screenshot(path=elshot)
             result["screenshotElement"] = elshot
+        # ① 통합 DB 자산 카드 캡처(로컬 검증)
+        await pg.evaluate("() => { const el = document.querySelector('#ovBoard .ovb-card.a1'); const h = document.querySelector('header.top'); const hh = h ? h.getBoundingClientRect().height : 0; const top = el.getBoundingClientRect().top + window.scrollY; window.scrollTo(0, Math.max(0, top - hh - 12)); }")
+        await pg.wait_for_timeout(350)
+        el1 = await pg.query_selector("#ovBoard .ovb-card.a1")
+        if el1:
+            shot1 = os.path.join(SHOTS, f"admin-db-card1-local-{tag}.png")
+            await el1.screenshot(path=shot1)
+            result["screenshotCard1"] = shot1
+            shot5 = os.path.join(SHOTS, f"admin-db-card5-local-{tag}.png")
+            el5 = await pg.query_selector("#ovbLake")
+            if el5:
+                await el5.screenshot(path=shot5)
+                result["screenshotCard5"] = shot5
 
         # EN 전환 확인 (라벨 치환 · 남은 placeholder 0) 후 KO 복귀
         await pg.select_option("#adminLang", "en")
         await pg.wait_for_timeout(500)
         pen = await pg.evaluate(PROBE)
         check("EN 라벨 전환", pen.get("title") == "Global Lake refinement" and pen.get("chip") == "separate track · not in ops DB" and "Raw ingested (bronze)" in " ".join(st["k"] for st in pen.get("steps", [])), (pen.get("title"), pen.get("chip")))
+        check("EN ① Lake 요약 라벨 · 즉시사용 라벨 치환", pen.get("dbLakeSilver") == fnum(s["active_unique"]) and "Simple-sum reference" in (pen.get("dbLakeNote") or "") and "cross-duplicates not removed" in (pen.get("dbLakeNote") or "") and ("usable now " + fnum(s["email_usable"])) in (pen.get("silverSub") or ""), (pen.get("dbLakeNote"), pen.get("silverSub")))
         check("EN 남은 placeholder 0 · 넘침 0", not pen.get("placeholderLeft") and pen.get("overflow") == 0, (pen.get("placeholderLeft"), pen.get("overflow")))
         await pg.select_option("#adminLang", "ko")
         await pg.wait_for_timeout(300)

@@ -1,6 +1,6 @@
 {
  "ok": true,
- "checks": 60,
+ "checks": 80,
  "fails": [],
  "snapshot_generated_at": "2026-12-24T22:51:30+09:00",
  "runs": [
@@ -67,7 +67,52 @@
     {
      "name": "Silver 서브(활성−중복·이메일/SNS)",
      "ok": true,
-     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978"
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "⑤ Silver 서브에 즉시사용(email_usable) 표시",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "① 카드 안 Global Lake 요약 박스 존재",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "① 운영 DB 정본 숫자 유지(116,023,230)",
+     "ok": true,
+     "detail": "116,023,230"
+    },
+    {
+     "name": "① Lake 정제(Silver 고유) 값 = ⑤ 값",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "① 즉시사용 이메일 값 = 스냅샷 email_usable",
+     "ok": true,
+     "detail": "53,695,505건"
+    },
+    {
+     "name": "① 단순 합산 참고치(≈ 3.09억) 표시",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 정직한 라벨(교차 중복 미제거 · 운영 DB 정본과 별도)",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 합산 참고치 툴팁에 정확한 산식",
+     "ok": true,
+     "detail": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)"
+    },
+    {
+     "name": "① 박스 가로 넘침 0px · 셀 화면 안",
+     "ok": true,
+     "detail": "(0, [{'w': 295, 'left': 88, 'right': 383, 'overflow': 0}, {'w': 295, 'left': 391, 'right': 686, 'overflow': 0}])"
     },
     {
      "name": "큐 서브(국가수·TOP3)",
@@ -82,17 +127,17 @@
     {
      "name": "안내 1줄: 'Lake (중복 제거 전 원시 포함, 운영 DB와 별도)'",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
-     "name": "안내: 운영 DB 정본 116,021,195 미합산 명시",
+     "name": "안내: 운영 DB 정본 116,023,230 미합산 명시",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
      "name": "안내: P4 UK CH 원시만 반영 표기",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
      "name": "기준 시각·스냅샷 경로 표기",
@@ -145,6 +190,11 @@
      "detail": "('Global Lake refinement', 'separate track · not in ops DB')"
     },
     {
+     "name": "EN ① Lake 요약 라벨 · 즉시사용 라벨 치환",
+     "ok": true,
+     "detail": "('Simple-sum reference ≈ 309.27M · cross-duplicates not removed · separate from ops DB canonical', 'active 216,430,429 − cross-dup 23,183,736 email 80,644,238 · SNS 43,584,978 usable now 53,695,505')"
+    },
+    {
      "name": "EN 남은 placeholder 0 · 넘침 0",
      "ok": true,
      "detail": "(False, 0)"
@@ -165,8 +215,8 @@
    "probe": {
     "has": true,
     "visible": true,
-    "cardTop": 1453,
-    "cardBottom": 1693,
+    "cardTop": 1457,
+    "cardBottom": 1713,
     "cardW": 1320,
     "cardLeft": 60,
     "cardRight": 1380,
@@ -188,7 +238,7 @@
      {
       "k": "2 중복 제거 활성 고유 (silver)",
       "v": "193,246,693건",
-      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
       "overflow": 0,
       "left": 404,
       "right": 709
@@ -215,12 +265,36 @@
     "queue": "40,028,295건",
     "op": "526건",
     "rawSub": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
-    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
     "queueSub": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
     "opSub": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
-    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
+    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
     "meta": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json",
     "metaTitle": "스냅샷: work/global-lake/state (lake.duckdb · lake_carry_cursor.json · supabase_load_cursor.json) · 초기 카나리 849건(별도) · generated_at_utc 2026-12-24T13:51:30Z",
+    "dbStores": "116,023,230",
+    "dbLakeBox": true,
+    "dbLakeSilver": "193,246,693건",
+    "dbLakeUsable": "53,695,505건",
+    "dbLakeNote": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteHtml": "단순 합산 참고치 <b>≈ 3.09억</b> · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteTitle": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)",
+    "dbLakeSilverTitle": "",
+    "silverSubTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "dbLakeOverflow": 0,
+    "dbLakeCells": [
+     {
+      "w": 295,
+      "left": 88,
+      "right": 383,
+      "overflow": 0
+     },
+     {
+      "w": 295,
+      "left": 391,
+      "right": 686,
+      "overflow": 0
+     }
+    ],
     "title": "Global Lake 정제 현황",
     "small": "GLOBAL LAKE · RAW → SILVER → QUEUE → OPERATING DB",
     "chip": "별도 트랙 · 운영 DB 미합산",
@@ -264,11 +338,13 @@
    },
    "probeAfterScroll": {
     "cardTop": 73,
-    "cardBottom": 313,
+    "cardBottom": 329,
     "innerH": 900
    },
    "screenshot": "/workspace/downloads/admin-global-lake-card-1440.png",
-   "screenshotElement": "/workspace/downloads/admin-global-lake-card-1440-element.png"
+   "screenshotElement": "/workspace/downloads/admin-global-lake-card-1440-element.png",
+   "screenshotCard1": "/workspace/downloads/admin-db-card1-local-1440.png",
+   "screenshotCard5": "/workspace/downloads/admin-db-card5-local-1440.png"
   },
   {
    "tag": "390",
@@ -333,7 +409,52 @@
     {
      "name": "Silver 서브(활성−중복·이메일/SNS)",
      "ok": true,
-     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978"
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "⑤ Silver 서브에 즉시사용(email_usable) 표시",
+     "ok": true,
+     "detail": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505"
+    },
+    {
+     "name": "① 카드 안 Global Lake 요약 박스 존재",
+     "ok": true,
+     "detail": "True"
+    },
+    {
+     "name": "① 운영 DB 정본 숫자 유지(116,023,230)",
+     "ok": true,
+     "detail": "116,023,230"
+    },
+    {
+     "name": "① Lake 정제(Silver 고유) 값 = ⑤ 값",
+     "ok": true,
+     "detail": "193,246,693건 vs 193,246,693건"
+    },
+    {
+     "name": "① 즉시사용 이메일 값 = 스냅샷 email_usable",
+     "ok": true,
+     "detail": "53,695,505건"
+    },
+    {
+     "name": "① 단순 합산 참고치(≈ 3.09억) 표시",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 정직한 라벨(교차 중복 미제거 · 운영 DB 정본과 별도)",
+     "ok": true,
+     "detail": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도"
+    },
+    {
+     "name": "① 합산 참고치 툴팁에 정확한 산식",
+     "ok": true,
+     "detail": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)"
+    },
+    {
+     "name": "① 박스 가로 넘침 0px · 셀 화면 안",
+     "ok": true,
+     "detail": "(0, [{'w': 154, 'left': 37, 'right': 191, 'overflow': 0}, {'w': 154, 'left': 199, 'right': 353, 'overflow': 0}])"
     },
     {
      "name": "큐 서브(국가수·TOP3)",
@@ -348,17 +469,17 @@
     {
      "name": "안내 1줄: 'Lake (중복 제거 전 원시 포함, 운영 DB와 별도)'",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
-     "name": "안내: 운영 DB 정본 116,021,195 미합산 명시",
+     "name": "안내: 운영 DB 정본 116,023,230 미합산 명시",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
      "name": "안내: P4 UK CH 원시만 반영 표기",
      "ok": true,
-     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
+     "detail": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영."
     },
     {
      "name": "기준 시각·스냅샷 경로 표기",
@@ -411,6 +532,11 @@
      "detail": "('Global Lake refinement', 'separate track · not in ops DB')"
     },
     {
+     "name": "EN ① Lake 요약 라벨 · 즉시사용 라벨 치환",
+     "ok": true,
+     "detail": "('Simple-sum reference ≈ 309.27M · cross-duplicates not removed · separate from ops DB canonical', 'active 216,430,429 − cross-dup 23,183,736 email 80,644,238 · SNS 43,584,978 usable now 53,695,505')"
+    },
+    {
      "name": "EN 남은 placeholder 0 · 넘침 0",
      "ok": true,
      "detail": "(False, 0)"
@@ -431,8 +557,8 @@
    "probe": {
     "has": true,
     "visible": true,
-    "cardTop": 3933,
-    "cardBottom": 4584,
+    "cardTop": 4043,
+    "cardBottom": 4710,
     "cardW": 362,
     "cardLeft": 14,
     "cardRight": 376,
@@ -454,7 +580,7 @@
      {
       "k": "2 중복 제거 활성 고유 (silver)",
       "v": "193,246,693건",
-      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+      "s": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
       "overflow": 0,
       "left": 27,
       "right": 363
@@ -481,12 +607,36 @@
     "queue": "40,028,295건",
     "op": "526건",
     "rawSub": "451파일 · 23.60GB P1~P3 492,190,666 + UK CH 5,701,004",
-    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978",
+    "silverSub": "활성 216,430,429 − 교차중복 23,183,736 이메일 80,644,238 · SNS 43,584,978 즉시사용 53,695,505",
     "queueSub": "242개국 · 3.56GB US 16,050,432 · GB 4,129,378 · DE 4,052,967",
     "opSub": "시도 3,887 · 409중복 163 이메일 409 · SNS 500 · 0.87MB",
-    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,021,195건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
+    "note": "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본(116,023,230건)과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3(492,190,666행) 기준이며 P4 UK CH 5,701,004행은 원시에만 반영.",
     "meta": "기준 12.24.오후 08:51 · lake_carry 12.24.오후 08:51 · 스냅샷 admin/global-lake-stats.json",
     "metaTitle": "스냅샷: work/global-lake/state (lake.duckdb · lake_carry_cursor.json · supabase_load_cursor.json) · 초기 카나리 849건(별도) · generated_at_utc 2026-12-24T13:51:30Z",
+    "dbStores": "116,023,230",
+    "dbLakeBox": true,
+    "dbLakeSilver": "193,246,693건",
+    "dbLakeUsable": "53,695,505건",
+    "dbLakeNote": "단순 합산 참고치 ≈ 3.09억 · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteHtml": "단순 합산 참고치 <b>≈ 3.09억</b> · 교차 중복 미제거 · 운영 DB 정본과 별도",
+    "dbLakeNoteTitle": "단순 합산 참고치 = 운영 DB 정본 116,023,230 + Silver 고유 193,246,693 = 309,269,923 (교차 중복 미제거 · 정본 아님)",
+    "dbLakeSilverTitle": "",
+    "silverSubTitle": "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
+    "dbLakeOverflow": 0,
+    "dbLakeCells": [
+     {
+      "w": 154,
+      "left": 37,
+      "right": 191,
+      "overflow": 0
+     },
+     {
+      "w": 154,
+      "left": 199,
+      "right": 353,
+      "overflow": 0
+     }
+    ],
     "title": "Global Lake 정제 현황",
     "small": "GLOBAL LAKE · RAW → SILVER → QUEUE → OPERATING DB",
     "chip": "별도 트랙 · 운영 DB 미합산",
@@ -530,11 +680,13 @@
    },
    "probeAfterScroll": {
     "cardTop": 107,
-    "cardBottom": 758,
+    "cardBottom": 774,
     "innerH": 844
    },
    "screenshot": "/workspace/downloads/admin-global-lake-card-390.png",
-   "screenshotElement": "/workspace/downloads/admin-global-lake-card-390-element.png"
+   "screenshotElement": "/workspace/downloads/admin-global-lake-card-390-element.png",
+   "screenshotCard1": "/workspace/downloads/admin-db-card1-local-390.png",
+   "screenshotCard5": "/workspace/downloads/admin-db-card5-local-390.png"
   }
  ]
 }

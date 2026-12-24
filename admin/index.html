@@ -580,6 +580,19 @@
   .ovb-m .s.warn{color:var(--warn);font-weight:700}
   .ovb-card-foot{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:12px}
   .ovb-card-foot .btn{text-decoration:none}
+  /* ① 통합 DB 자산 안 — Global Lake 정제 요약 박스(⑤ 카드와 같은 스냅샷 · 운영 DB 정본과 별도 트랙 · 합산은 참고치) */
+  .ovb-db-lake{margin-top:10px;padding:9px 11px 10px;border:1px solid #cfe9ef;border-radius:10px;background:#f3fafc;min-width:0}
+  .ovb-db-lake-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+  .ovb-db-lake-cell{min-width:0}
+  .ovb-db-lake-cell .k{font-size:10.8px;font-weight:700;color:#0b6b7a;letter-spacing:.01em;line-height:1.35;overflow-wrap:anywhere}
+  .ovb-db-lake-cell .v{font-size:17px;font-weight:750;letter-spacing:-.02em;margin-top:1px;line-height:1.25;font-variant-numeric:tabular-nums;color:#0b4d5a;overflow-wrap:anywhere}
+  .ovb-db-lake-sub{margin-top:7px;padding-top:6px;border-top:1px dashed #cfe0e8;font-size:10.8px;line-height:1.45;color:#4f6c7c;overflow-wrap:anywhere}
+  .ovb-db-lake-sub b{font-weight:800;color:#0b5b6a}
+  .ovb-lake-step .s b{font-weight:800;color:#0b6b7a}
+  @media (max-width:640px){
+    .ovb-db-lake{padding:8px 9px 9px}
+    .ovb-db-lake-cell .v{font-size:16px}
+  }
   @media (max-width:1180px){ .ovb-metrics.c4{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:900px){ .ovb-grid{grid-template-columns:1fr} }
   @media (max-width:640px){
@@ -1969,6 +1982,14 @@
                 <div class="ovb-m"><div class="k" data-ov="a1Leads">B2B 리드</div><div class="v" id="ovbDbLeads">—</div><div class="s" id="ovbDbLeadsSub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a1Today">오늘 신규</div><div class="v" id="ovbDbToday">—</div><div class="s" id="ovbDbTodaySub">—</div></div>
                 <div class="ovb-m"><div class="k" data-ov="a1G2b">조달 낙찰 (G2B)</div><div class="v" id="ovbG2b">—</div><div class="s" id="ovbG2bSub">—</div></div>
+              </div>
+              <!-- ①-b Global Lake 정제 요약 — ⑤ 카드와 같은 admin/global-lake-stats.json 스냅샷 · 운영 DB 정본(위 숫자)은 그대로 두고 별도 트랙으로 표시 -->
+              <div class="ovb-db-lake" id="ovbDbLake">
+                <div class="ovb-db-lake-grid">
+                  <div class="ovb-db-lake-cell"><div class="k" data-ov="a1LakeK">Global Lake 정제 (Silver 고유)</div><div class="v" id="ovbDbLakeSilver">—</div></div>
+                  <div class="ovb-db-lake-cell"><div class="k" data-ov="a1LakeUsableK">즉시사용 이메일</div><div class="v" id="ovbDbLakeUsable">—</div></div>
+                </div>
+                <div class="ovb-db-lake-sub" id="ovbDbLakeNote">—</div>
               </div>
               <div class="ovb-card-foot">
                 <button class="btn btn-ghost btn-sm" data-view="db" type="button" data-ov="a1Btn">통합 DB 보기</button>
@@ -5063,6 +5084,10 @@
       a1LeadsSub: "캄프 {stores} · B2B {leads}",
       a1TodaySub: "매장 +{stores} · B2B +{leads}",
       a1G2bSub: "낙찰업체 {winners} · 수요기관 {orgs}",
+      a1LakeK: "Global Lake 정제 (Silver 고유)", a1LakeUsableK: "즉시사용 이메일",
+      a1LakeSub: "단순 합산 참고치 <b>{sum}</b> · 교차 중복 미제거 · 운영 DB 정본과 별도",
+      a1LakeEmpty: "스냅샷을 불러오지 못했습니다 (admin/global-lake-stats.json)",
+      a1LakeUsableTitle: "즉시사용 = silver.email_usable (활성 고유 중 이메일 발송 즉시 사용 가능)",
       a2Title: "발굴 · 보강 · 발송 · 상시 QA", a2Store: "캐미-매장", a2Region: "캐미-권역", a2Carry: "캐리 누적", a2Send: "영실이·보내미",
       a2Qa: "검수미 · 상시 QA", a2Edu: "가르미 × 에듀", a2Geo: "비추미 · GEO 진단", a2Match: "이어미 · 셈이",
       a2BtnMining: "⛏️ 데이터 발굴 상세", a2BtnOutreach: "🧭 AIDODO 영업 5축 · 실행", a2BtnWorkers: "🛰️ 워커 보드 보기",
@@ -5090,7 +5115,7 @@
       a5Chip: "별도 트랙 · 운영 DB 미합산",
       a5RawK: "원시 적재 (bronze)", a5SilverK: "중복 제거 활성 고유 (silver)", a5QueueK: "마이닝 큐 (gold)", a5OpK: "운영 DB 알짜 적재 (lake_carry)",
       a5RawSub: "{files}파일 · {gb}GB<br>P1~P3 {base} + UK CH {uk}",
-      a5SilverSub: "활성 {active} − 교차중복 {dup}<br>이메일 {email} · SNS {sns}",
+      a5SilverSub: "활성 {active} − 교차중복 {dup}<br>이메일 {email} · SNS {sns}<br>즉시사용 <b>{usable}</b>",
       a5QueueSub: "{countries}개국 · {gb}GB<br>US {us} · GB {gbc} · DE {de}",
       a5OpSub: "시도 {attempted} · 409중복 {dup}<br>이메일 {email} · SNS {sns} · {mb}MB",
       a5Note: "Lake (중복 제거 전 원시 포함, 운영 DB와 별도) — 운영 DB 정본({uni})과 합산하지 않는 별도 트랙입니다. ※ Silver·큐는 P1~P3({base}행) 기준이며 P4 UK CH {uk}행은 원시에만 반영.",
@@ -5106,6 +5131,10 @@
       a1LeadsSub: "KAMF {stores} · B2B {leads}",
       a1TodaySub: "stores +{stores} · B2B +{leads}",
       a1G2bSub: "winners {winners} · buyers {orgs}",
+      a1LakeK: "Global Lake refined (Silver unique)", a1LakeUsableK: "Usable emails",
+      a1LakeSub: "Simple-sum reference <b>{sum}</b> · cross-duplicates not removed · separate from ops DB canonical",
+      a1LakeEmpty: "Could not load snapshot (admin/global-lake-stats.json)",
+      a1LakeUsableTitle: "Usable now = silver.email_usable (active unique with a usable email for immediate outreach)",
       a2Title: "Mining · Enrich · Outreach · QA", a2Store: "CAMI-Store", a2Region: "CAMI-Region", a2Carry: "CARRY total", a2Send: "YOUNGSIL·BONAEMI",
       a2Qa: "Geomsumi · Always-on QA", a2Edu: "Gareumi × Edu", a2Geo: "Bichumi · GEO audit", a2Match: "Ieomi · Semi",
       a2BtnMining: "⛏️ Mining detail", a2BtnOutreach: "🧭 AIDODO Sales 5 Axes", a2BtnWorkers: "🛰️ Worker board",
@@ -5133,7 +5162,7 @@
       a5Chip: "separate track · not in ops DB",
       a5RawK: "Raw ingested (bronze)", a5SilverK: "Active unique after dedupe (silver)", a5QueueK: "Mining queue (gold)", a5OpK: "Qualified loads to ops DB (lake_carry)",
       a5RawSub: "{files} files · {gb}GB<br>P1~P3 {base} + UK CH {uk}",
-      a5SilverSub: "active {active} − cross-dup {dup}<br>email {email} · SNS {sns}",
+      a5SilverSub: "active {active} − cross-dup {dup}<br>email {email} · SNS {sns}<br>usable now <b>{usable}</b>",
       a5QueueSub: "{countries} countries · {gb}GB<br>US {us} · GB {gbc} · DE {de}",
       a5OpSub: "attempts {attempted} · 409 dup {dup}<br>email {email} · SNS {sns} · {mb}MB",
       a5Note: "Lake (includes raw before dedupe, separate from the operating DB) — not added to the operational DB canonical total ({uni}). Silver/queue are based on P1~P3 ({base} rows); P4 UK CH {uk} rows are reflected in raw only.",
@@ -5186,14 +5215,20 @@
   function renderGlobalLake() {
     if (!document.getElementById("ovbLake")) return;
     const L = state.ovb.lake;
-    const uni = (state.pub.stats && state.pub.stats.unified_total != null) ? state.pub.stats.unified_total
-      : (state.db.stats && state.db.stats.totals && state.db.stats.totals.records_all != null ? state.db.stats.totals.records_all : null);
+    const pubSt = state.pub.stats || {};
+    const uni = pubSt.unified_total != null ? pubSt.unified_total
+      : (pubSt.unified && pubSt.unified.total != null ? pubSt.unified.total
+        : (state.db.stats && state.db.stats.totals && state.db.stats.totals.records_all != null ? state.db.stats.totals.records_all : null));
     const en = state.geo.lang === "en";
     if (!L) {
       ["ovbLakeRaw", "ovbLakeSilver", "ovbLakeQueue", "ovbLakeOp"].forEach((id) => ovSet(id, "—"));
       ["ovbLakeRawSub", "ovbLakeSilverSub", "ovbLakeQueueSub", "ovbLakeOpSub"].forEach((id) => ovSet(id, state.ovb.lakeErr ? ovl("a5Empty") : "…"));
       ovSet("ovbLakeNote", ovl("a5Note", { uni: uni != null ? num(uni) : "/v1/public/stats", base: "—", uk: "—" }));
       ovSet("ovbLakeMeta", "—");
+      // ① 통합 DB 자산 안 Global Lake 요약 박스도 같은 스냅샷을 쓴다
+      ovSet("ovbDbLakeSilver", "—");
+      ovSet("ovbDbLakeUsable", "—");
+      ovSet("ovbDbLakeNote", state.ovb.lakeErr ? ovl("a1LakeEmpty") : "…");
       return;
     }
     const b = L.bronze || {}, s = L.silver || {}, q = L.queue || {};
@@ -5207,7 +5242,10 @@
     if (rawSub) rawSub.innerHTML = ovlHtml("a5RawSub", { files: num(b.files), gb: gb(b.bytes), base: num(b.rows_p1_p3), uk: num(b.rows_p4_uk_ch), sources: num(b.sources) });
     ovSet("ovbLakeSilver", num(s.active_unique) + unitCnt);
     const silverSub = document.getElementById("ovbLakeSilverSub");
-    if (silverSub) silverSub.innerHTML = ovlHtml("a5SilverSub", { active: num(s.active), dup: num(s.active_dup_removed), email: num(s.email), sns: num(s.sns), entities: num(s.entities), countries: num(s.countries) });
+    if (silverSub) {
+      silverSub.innerHTML = ovlHtml("a5SilverSub", { active: num(s.active), dup: num(s.active_dup_removed), email: num(s.email), sns: num(s.sns), usable: num(s.email_usable), entities: num(s.entities), countries: num(s.countries) });
+      silverSub.title = ovl("a1LakeUsableTitle");
+    }
     ovSet("ovbLakeQueue", num(q.rows) + unitCnt);
     const t = q.top || [];
     const queueSub = document.getElementById("ovbLakeQueueSub");
@@ -5222,6 +5260,27 @@
       metaEl.title = (en ? "Snapshot: " : "스냅샷: ") + (L.source || "work/global-lake/state") +
         (cap.inserted ? (en ? " · canary " : " · 초기 카나리 ") + num(cap.inserted) + (en ? " rows (separate)" : "건(별도)") : "") +
         " · generated_at_utc " + (L.generated_at_utc || "—");
+    }
+    // ① 통합 DB 자산 카드 안 Global Lake 요약 박스 — ⑤ 카드와 같은 스냅샷 값 · 정본(uni)은 덮어쓰지 않고 단순 합산 참고치만 정직하게 표시
+    ovSet("ovbDbLakeSilver", num(s.active_unique) + unitCnt);
+    const usableEl = document.getElementById("ovbDbLakeUsable");
+    ovSet("ovbDbLakeUsable", num(s.email_usable) + unitCnt);
+    if (usableEl) usableEl.title = ovl("a1LakeUsableTitle");
+    const dbNote = document.getElementById("ovbDbLakeNote");
+    if (dbNote) {
+      const uniNum = uni != null && Number.isFinite(Number(uni)) ? Number(uni) : null;
+      const silverNum = Number(s.active_unique);
+      let sumTxt = "—", sumExact = null;
+      if (uniNum != null && Number.isFinite(silverNum)) {
+        sumExact = uniNum + silverNum;
+        sumTxt = en ? "≈ " + (sumExact / 1e6).toFixed(2) + "M" : "≈ " + (sumExact / 1e8).toFixed(2) + "억";
+      }
+      dbNote.innerHTML = ovlHtml("a1LakeSub", { sum: sumTxt });
+      dbNote.title = (uniNum != null && sumExact != null)
+        ? (en ? "Simple-sum reference = ops DB canonical " : "단순 합산 참고치 = 운영 DB 정본 ") + num(uniNum) +
+          " + " + (en ? "Silver unique " : "Silver 고유 ") + num(silverNum) + " = " + num(sumExact) +
+          (en ? " (cross-duplicates not removed · not canonical)" : " (교차 중복 미제거 · 정본 아님)")
+        : "";
     }
   }
   // 개요 보드 — 12개 API를 한꺼번에 부르며 전부 끝날 때까지 기다리지 않는다(멈칫거림 제거).
