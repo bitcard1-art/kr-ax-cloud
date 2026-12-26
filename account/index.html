@@ -86,6 +86,16 @@
     background:#fff;color:#3b4a66;display:inline-flex;align-items:center;gap:6px}
   .pchip i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
 
+  /* ── KAMF 전용 히어로 — ?site=kamf 일 때만. 나머지 사이트는 위 .auth-hero(11대 플랫폼) 그대로 ── */
+  .kamf-hero{padding:10px 0}
+  .kamf-hero[hidden]{display:none !important}
+  .kamf-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.06em;
+    color:#8a4e10;background:#fff3e2;border:1px solid #f0dcc0;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+  .kamf-hero h1{font-size:28px;line-height:1.32;letter-spacing:-.03em;margin:0 0 6px;word-break:keep-all}
+  .kamf-hero .lead{font-size:14.5px;line-height:1.7;max-width:520px;margin:0;word-break:keep-all}
+  .kamf-hero .hero-points{margin-top:20px}
+  .kamf-hero .hero-points .tick{background:#fff3e2;color:#c86812}
+
   .auth-card{padding:22px 22px 24px}
   .trade-notice{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:11px 13px;border-radius:11px;
     background:#eaf2ff;border:1px solid #c7dbff;color:#12356e;font-size:13px;line-height:1.55;font-weight:600}
@@ -124,6 +134,9 @@
   /* ── 간편 로그인(Google · Kakao · Naver) ───────────── */
   .social-auth{margin-top:18px}
   .social-auth[hidden]{display:none !important}
+  /* 회원가입 탭에서는 간편 시작 버튼을 폼 위로 올린다(setTab → placeSocialAuth) */
+  .social-auth.at-top{margin:2px 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+  .social-auth.at-top .social-div{margin-top:0}
   .social-div{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:var(--muted);font-size:12px;font-weight:650;line-height:1.4}
   .social-div::before,.social-div::after{content:"";flex:1 1 12px;min-width:12px;height:1px;background:var(--line)}
   .social-div span{flex:0 1 auto;min-width:0;text-align:center;overflow-wrap:anywhere}
@@ -485,6 +498,8 @@
     #authView{grid-template-columns:1fr;gap:22px}
     .auth-hero{padding:0}
     .auth-hero h1{font-size:23px}
+    .kamf-hero{padding:0}
+    .kamf-hero h1{font-size:23px}
     .grid{grid-template-columns:1fr}
     .wgrid{grid-template-columns:1fr;gap:12px}
     .wallet-head{align-items:flex-start}
@@ -868,6 +883,13 @@
     .auth-hero .lead{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .hero-points{display:none}
     .platform-row{display:none}
+    .kamf-hero{padding:2px 0 0}
+    .kamf-hero h1{font-size:19px;line-height:1.3;margin-bottom:4px}
+    .kamf-hero .lead{font-size:12px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .kamf-hero .hero-points{display:grid;gap:5px;margin-top:9px}
+    .kamf-hero .hero-points li{font-size:12px;line-height:1.45}
+    .kamf-hero .hero-points .tick{width:17px;height:17px;font-size:10px}
+    .kamf-badge{font-size:10px;padding:3px 8px;margin-bottom:8px}
     .auth-card{padding:15px 14px 17px}
     .tabs{margin-bottom:11px}
     .auth-card .trade-notice{padding:9px 10px;margin-bottom:11px}
@@ -982,7 +1004,7 @@
 
   <!-- ── 로그인 / 가입 / 재설정 ─────────────────────── -->
   <section id="authView">
-    <div class="auth-hero">
+    <div class="auth-hero" id="authHeroGeneric">
       <h1 data-i18n="heroTitle">AIDODO 통합 회원 — 한 번 가입으로 11대 플랫폼</h1>
       <p class="lead" data-i18n="heroLead">aidodo.kr · axc.aidodo.kr · cloud.aidodo.kr · b2b.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr · geo.aidodo.kr · trade.aidodo.kr — 11대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.</p>
       <ul class="hero-points">
@@ -1004,6 +1026,18 @@
         <span class="pchip"><i></i>AIDODO Trade</span>
         <span class="pchip"><i></i>AIDODO GEO</span>
       </div>
+    </div>
+
+    <!-- ?site=kamf — 왼쪽 소개를 KAMF 전용 3줄로 단순화(11대 플랫폼 소개는 숨김). 다른 사이트·파라미터 없음은 위 #authHeroGeneric 그대로. -->
+    <div class="kamf-hero" id="kamfHero" hidden>
+      <span class="kamf-badge">KAMF</span>
+      <h1 data-i18n="kamfHeroTitle">KAMF — 동네 매장 무료 AI 매니저</h1>
+      <p class="lead" data-i18n="kamfHeroLead">복잡한 기능 없이, 손님의 예약·견적 요청을 사장님이 한 화면에서 확인합니다.</p>
+      <ul class="hero-points kamf-points">
+        <li><span class="tick">✓</span><span data-i18n="kamfPoint1">첫 3개월 무료 — 카드 등록 없이 바로 시작</span></li>
+        <li><span class="tick">✓</span><span data-i18n="kamfPoint2">Google · 카카오 계정으로 3초 만에 시작</span></li>
+        <li><span class="tick">✓</span><span data-i18n="kamfPoint3">손님 예약·견적 요청을 사장님이 직접 확인</span></li>
+      </ul>
     </div>
 
     <div class="card auth-card">
@@ -1765,6 +1799,12 @@
       logout: "로그아웃",
       heroTitle: "AIDODO 통합 회원 — 한 번 가입으로 11대 플랫폼",
       heroLead: "aidodo.kr · axc.aidodo.kr · cloud.aidodo.kr · b2b.aidodo.kr · bpo.aidodo.kr · pay.aidodo.kr · kamf.aidodo.kr · pro.aidodo.kr · showcase.aidodo.kr · geo.aidodo.kr · trade.aidodo.kr — 11대 플랫폼에서 접수한 내 문의와 진행 상태를 한 화면에서 확인하고, 프로필 한 번만 고치면 전 사이트에 반영됩니다.",
+      kamfHeroTitle: "KAMF — 동네 매장 무료 AI 매니저",
+      kamfHeroLead: "복잡한 기능 없이, 손님의 예약·견적 요청을 사장님이 한 화면에서 확인합니다.",
+      kamfPoint1: "첫 3개월 무료 — 카드 등록 없이 바로 시작",
+      kamfPoint2: "Google · 카카오 계정으로 3초 만에 시작",
+      kamfPoint3: "손님 예약·견적 요청을 사장님이 직접 확인",
+      socialOrSignup: "Google · 카카오로 간편 시작",
       point1: "11대 플랫폼 접수 내역을 한 곳에 — 플랫폼·업종·접수일·상태",
       point2: "이름·회사·국가·연락처를 한 번만 수정해 전 사이트 공통 적용",
       point3: "계약 고객사는 AX Cloud 포털로 바로 이동",
@@ -2215,6 +2255,12 @@
       logout: "Sign out",
       heroTitle: "AIDODO unified account — one sign-up, eleven platforms",
       heroLead: "See every inquiry you filed on aidodo.kr, axc.aidodo.kr, cloud.aidodo.kr, b2b.aidodo.kr, bpo.aidodo.kr, pay.aidodo.kr, kamf.aidodo.kr, pro.aidodo.kr, showcase.aidodo.kr, geo.aidodo.kr and trade.aidodo.kr in one place, and update your profile once for all of them.",
+      kamfHeroTitle: "KAMF — a free AI manager for local stores",
+      kamfHeroLead: "No complicated setup — see your customers' booking and quote requests on one screen.",
+      kamfPoint1: "First 3 months free — start without a card",
+      kamfPoint2: "Start in 3 seconds with Google or Kakao",
+      kamfPoint3: "Store owners confirm guest bookings and quote requests",
+      socialOrSignup: "Start quickly with Google or Kakao",
       point1: "All eleven platforms in one list — platform, category, date, status",
       point2: "Edit name, company, country and phone once for every site",
       point3: "Contract customers go straight to the AX Cloud portal",
@@ -2663,6 +2709,12 @@
     // ja·zh·vi — 간편 로그인 문구는 번역한다. 나머지 키는 없으면 en → ko 순서로 넘어간다(t() 참고).
     ja: {
       socialOr: "またはソーシャルログイン",
+      socialOrSignup: "Google・Kakao ですぐに開始",
+      kamfHeroTitle: "KAMF — 町の店のための無料AIマネージャー",
+      kamfHeroLead: "複雑な設定なし。お客様の予約・見積もり依頼を1つの画面で確認できます。",
+      kamfPoint1: "最初の3か月無料 — カード登録不要ですぐに開始",
+      kamfPoint2: "Google・Kakao アカウントで3秒で開始",
+      kamfPoint3: "お客様の予約・見積もり依頼を店舗オーナーが確認",
       socialGroupAria: "ソーシャルログイン",
       socialGoogle: "Google で続ける",
       loginBoot: "ログイン後、自分の役割専用画面へ自動で移動します（顧客ポータル・B2Bデスク・オーナー画面など）。この画面に留まるにはチェックを外してください。",
@@ -2710,6 +2762,12 @@
     },
     vi: {
       socialOr: "Hoặc tiếp tục với",
+      socialOrSignup: "Bắt đầu nhanh với Google hoặc Kakao",
+      kamfHeroTitle: "KAMF — Trợ lý AI miễn phí cho cửa hàng địa phương",
+      kamfHeroLead: "Không cần thiết lập phức tạp — xem yêu cầu đặt chỗ và báo giá của khách trên một màn hình.",
+      kamfPoint1: "Miễn phí 3 tháng đầu — bắt đầu không cần thẻ",
+      kamfPoint2: "Bắt đầu trong 3 giây với Google hoặc Kakao",
+      kamfPoint3: "Chủ cửa hàng xác nhận yêu cầu đặt chỗ và báo giá của khách",
       socialGroupAria: "Đăng nhập nhanh",
       socialGoogle: "Tiếp tục với Google",
       loginBoot: "Sau khi đăng nhập, tự động chuyển đến màn hình dành riêng cho vai trò của bạn (cổng khách hàng · bàn B2B · màn hình chủ cửa hàng…). Bỏ chọn để ở lại trang này.",
@@ -2757,6 +2815,12 @@
     },
     zh: {
       socialOr: "或使用快捷登录",
+      socialOrSignup: "使用 Google 或 Kakao 快捷开始",
+      kamfHeroTitle: "KAMF — 社区门店的免费 AI 管家",
+      kamfHeroLead: "无需复杂设置 — 在一屏查看顾客的预约与报价请求。",
+      kamfPoint1: "前 3 个月免费 — 无需绑卡，立即开始",
+      kamfPoint2: "用 Google 或 Kakao 账号 3 秒开始",
+      kamfPoint3: "店主直接确认顾客的预约与报价请求",
       socialGroupAria: "快捷登录",
       socialGoogle: "使用 Google 继续",
       loginBoot: "登录后自动前往我的角色专用页面（客户门户·B2B 工作台·老板画面等）。想留在本页面请取消勾选。",
@@ -2823,6 +2887,7 @@
     const langSelectEl = $("#langSelect");
     if (langSelectEl) langSelectEl.value = state.lang;
     refreshLoginNotice();
+    applySiteHero();
     renderSignupRoles();
     renderSideNav();
     renderProviders();
@@ -2995,6 +3060,19 @@
       } catch { /* noop */ }
     }
     return SITE_HOST[String(location.hostname || "").toLowerCase()] || "cloud";
+  }
+
+  // ?site=kamf — 왼쪽 소개를 KAMF 전용 3줄 히어로로 바꾼다. 나머지 사이트(또는 파라미터 없음)는 기존 11대 플랫폼 소개 그대로.
+  function isKamfEntry() {
+    return siteParam() === "kamf" || state.site === "kamf";
+  }
+  function applySiteHero() {
+    const on = isKamfEntry();
+    const generic = $("#authHeroGeneric");
+    const kamf = $("#kamfHero");
+    if (generic) { generic.hidden = on; generic.setAttribute("aria-hidden", on ? "true" : "false"); }
+    if (kamf) { kamf.hidden = !on; kamf.setAttribute("aria-hidden", on ? "false" : "true"); }
+    try { document.documentElement.setAttribute("data-auth-site", on ? "kamf" : "all"); } catch { /* noop */ }
   }
 
   const ROLE_EASY = {
@@ -3359,6 +3437,7 @@
     if (tab === "signup") renderSignupRoles();
     hideAlert();
     syncSocialAuth(tab);
+    placeSocialAuth(tab);
     hideSocialNote();
   }
 
@@ -7804,6 +7883,27 @@
     if (box.hidden) hideSocialNote();
   }
 
+  // 회원가입 탭에서는 Google·카카오 간편 시작을 폼 위로 올린다(로그인 탭은 원래 자리인 로그인 폼 아래 그대로).
+  // 같은 노드를 옮기므로 renderProviders·클릭 위임·네이버 미연동 안내 로직이 그대로 따라온다.
+  function placeSocialAuth(tab) {
+    const box = $("#socialAuth");
+    if (!box) return;
+    const atTop = tab === "signup";
+    const alert = $("#alertBox");
+    const reset = $("#resetForm");
+    if (atTop && alert && box.previousElementSibling !== alert) {
+      alert.insertAdjacentElement("afterend", box);
+    } else if (!atTop && reset && box.previousElementSibling !== reset) {
+      reset.insertAdjacentElement("afterend", box);
+    }
+    box.classList.toggle("at-top", atTop);
+    const divEl = box.querySelector(".social-div [data-i18n]");
+    if (divEl) {
+      const key = atTop ? "socialOrSignup" : "socialOr";
+      if (divEl.dataset.i18n !== key) { divEl.dataset.i18n = key; divEl.innerHTML = t(key); }
+    }
+  }
+
   // ── 네이티브 앱(Android WebView) 소셜 로그인 복귀 ─────────────────────────
   //  · 앱 WebView 안에서 accounts.google.com 을 직접 열면 Google 이 disallowed_useragent 로 막는다.
   //    (앱에서는 supabase authorize 호스트가 allowNavigation 밖이라 Capacitor 가 외부 브라우저로 연다 → OAuth 는 외부 브라우저에서 진행)
@@ -9175,6 +9275,7 @@
     state.showAll = siteAllMode();
     applyLang();
     await loadConfig();
+    applySiteHero();
     await detectNativeApp();
     renderSignupRoles();
     refreshLoginNotice();
