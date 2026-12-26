@@ -88,13 +88,11 @@
   //    2) 서비스 MY(5)  : B2B 통합 MY (공급+바이어) · BPO MY · Trade MY ·
   //                       KAMF 내 기업·매장 센터 · 고객사 포털  (중복 없이 1번씩)
   //    3) 관리자 전용   : 통합 관리자 콘솔 · KAMF 사장님 관리 · 역할 전환 테스트
-  //                       → bitcard1@gmail.com (서버 isAdmin)일 때만 DOM 에 렌더링한다.
+  //                       → 서버가 isAdmin 으로 확인한 세션일 때만 DOM 에 렌더링한다.
   //  /account/ 페이지는 이 파일을 <script src="/assets/account-widget.js"> 로 불러
   //  window.AIDODO_ACCOUNT_MENU 만 읽는다(호스트 [data-aidodo-account] 가 없으면 위젯은 그리지 않는다).
-  var ADMIN_ACCOUNT_EMAIL = "bitcard1@gmail.com";
   var ACCOUNT_MENU = {
     version: "20261221",
-    adminEmail: ADMIN_ACCOUNT_EMAIL,
     groups: [
       { id: "basic", labelKey: "grpBasic", items: [
         { id: "inquiries", href: ACCOUNT_URL + "?tab=inquiries&stay=1", key: "spaceInq" },
@@ -157,11 +155,9 @@
       var l = normLang(lang) || "ko";
       return (this.labels[l] && this.labels[l][key]) || this.labels.en[key] || this.labels.ko[key] || key;
     },
-    // 관리자 전용 메뉴는 대표 계정(bitcard1@gmail.com)이면서 서버가 isAdmin 으로 확인한 세션에만 허용한다.
+    // 관리자 전용 메뉴는 서버가 isAdmin 으로 확인한 세션(또는 role·roles=admin)에만 허용한다.
     isAdmin: function (session) {
       var u = (session && session.user) || {};
-      var email = String(u.email || "").trim().toLowerCase();
-      if (email !== ADMIN_ACCOUNT_EMAIL) return false;
       if (u.isAdmin === true) return true;
       return String(u.role || "").toLowerCase() === "admin" &&
         Array.isArray(session && session.roles) && session.roles.indexOf("admin") >= 0;
@@ -652,7 +648,7 @@
   function buildMenu() {
     var s = state.session || {};
     var user = s.user || {};
-    var admin = ACCOUNT_MENU.isAdmin(s);   // bitcard1@gmail.com + 서버 isAdmin 만 true
+    var admin = ACCOUNT_MENU.isAdmin(s);   // 서버 isAdmin 세션만 true
     var frag = document.createDocumentFragment();
 
     var id = el("div", "aw-id");

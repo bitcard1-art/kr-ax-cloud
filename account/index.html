@@ -259,7 +259,7 @@
     .admin-band .ab-title{white-space:normal}
   }
   /* 통합회원 메뉴 밴드 — 위젯 드롭다운과 같은 단일 정본(window.AIDODO_ACCOUNT_MENU)을 그대로 그린다.
-     기본(내 문의·계정 설정) · 서비스 MY 5종 · 관리자 전용(bitcard1@gmail.com 만 DOM 에 삽입) */
+     기본(내 문의·계정 설정) · 서비스 MY 5종 · 관리자 전용(서버가 관리자로 확인한 계정에만 DOM 에 삽입) */
   .acct-band{display:grid;gap:13px;padding:16px 18px;border:1px solid #d7dfe9;border-radius:16px;margin:0 0 20px;
     background:linear-gradient(180deg,#f7faff,#fff);box-shadow:0 8px 22px rgba(15,28,46,.06)}
   .acct-band[hidden]{display:none !important}
@@ -4169,17 +4169,11 @@
     return role === "admin" || roles.includes("admin");
   }
 
-  const ADMIN_ACCOUNT_EMAIL = "bitcard1@gmail.com";
-  function isAdminAccountEmail(email) {
-    return String(email || "").trim().toLowerCase() === ADMIN_ACCOUNT_EMAIL;
-  }
-
+  // 관리자 전용 UI 는 이메일 하드코딩 없이 app_metadata(role·roles=admin)만으로 연다.
+  // app_metadata 는 Supabase Auth 의 실제 원본이며 서버 API 도 같은 값으로 관리자 권한을 확인한다.
   async function resolveAdmin(me) {
-    // 관리자 전용 UI 는 대표 계정(bitcard1@gmail.com)이면서 app_metadata 가 admin 일 때만 연다.
-    const meEmail = String(me?.user?.email || "").trim().toLowerCase();
-    if (!isAdminAccountEmail(meEmail)) return false;
     const apiMeta = me?.user?.app_metadata;
-    if (apiMeta && typeof apiMeta === "object" && (apiMeta.role || apiMeta.roles)) return metaIsAdmin(apiMeta) && isAdminAccountEmail(meEmail);
+    if (apiMeta && typeof apiMeta === "object" && (apiMeta.role || apiMeta.roles)) return metaIsAdmin(apiMeta);
     const token = await accessToken();
     if (!token) return false;
     try {
@@ -4191,7 +4185,7 @@
       state.authMeta = user?.app_metadata || null;
       // 같은 응답의 identities 를 연결된 로그인 수단 목록에 그대로 쓴다 — /auth/v1/user 를 두 번 부르지 않게.
       applyAuthUser(user);
-      return metaIsAdmin(state.authMeta) && isAdminAccountEmail(user?.email || meEmail);
+      return metaIsAdmin(state.authMeta);
     } catch {
       return false;
     }
@@ -4199,7 +4193,7 @@
 
   // ── 통합회원 메뉴 단일 정본 — /assets/account-widget.js 의 window.AIDODO_ACCOUNT_MENU ──
   //  위젯 드롭다운과 이 페이지(☰ 서랍 · 상단 메뉴 밴드)가 같은 목록·라벨·순서를 그린다.
-  //  1) 기본(내 문의·계정 설정)  2) 서비스 MY 5종  3) 관리자 전용(bitcard1@gmail.com 만 DOM 에 삽입)
+  //  1) 기본(내 문의·계정 설정)  2) 서비스 MY 5종  3) 관리자 전용(서버가 관리자로 확인한 계정에만 DOM 에 삽입)
   const ACCT_MENU_ICON = { inquiries: "✉", settings: "⚙", b2b: "B", bpo: "V", trade: "T", kamf: "K", portal: "PP", adminConsole: "AD", kamfOwner: "KM", roleTest: "RT", logout: "↩" };
   function acctMenuSpec() {
     try { return (window.AIDODO_ACCOUNT_MENU && Array.isArray(window.AIDODO_ACCOUNT_MENU.groups)) ? window.AIDODO_ACCOUNT_MENU : null; } catch { return null; }
@@ -8000,9 +7994,18 @@
     return typeof p === "string" ? p.trim() : "";
   }
 
+  // 계정 선택 강제 — Google·카카오(내장 kakao · 서버 Custom Provider custom:kakao)는 OAuth 승인 화면에서
+  // 항상 "어느 계정으로 들어갈까요?" 선택 창을 먼저 띄운다(prompt=select_account). 브라우저에 남은 다른 계정으로
+  // 곧바로 로그인되는 일을 막는다. Naver 는 제외.
+  function needsAccountSelect(provider) {
+    const p = String(provider || "").trim().toLowerCase();
+    return p === "google" || p === "kakao" || p === "custom:kakao" || p.endsWith(":kakao");
+  }
+
   // supabase-js 의 signInWithOAuth 와 같은 주소(브라우저를 직접 옮기는 경로). SDK 를 못 불러왔을 때 쓰는 대체 경로.
   function oauthAuthorizeUrl(provider, redirectTo) {
-    return `${state.cfg.supabaseUrl}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
+    const select = needsAccountSelect(provider) ? "&prompt=select_account" : "";
+    return `${state.cfg.supabaseUrl}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}${select}`;
   }
 
   function naverOAuthUrl() {
@@ -8066,7 +8069,13 @@
           const client = lib.createClient(state.cfg.supabaseUrl, state.cfg.anonKey, {
             auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, flowType: "implicit" },
           });
-          const { data, error } = await client.auth.signInWithOAuth({ provider: authProvider, options: { redirectTo } });
+          const { data, error } = await client.auth.signInWithOAuth({
+            provider: authProvider,
+            options: {
+              redirectTo,
+              ...(needsAccountSelect(authProvider) ? { queryParams: { prompt: "select_account" } } : {}),
+            },
+          });
           if (error) throw error;
           if (data && data.url) { location.assign(data.url); moved = true; }
         }
@@ -8095,20 +8104,15 @@
     }
   }
 
-  // ?provider=google 등으로 진입하면 이메일 폼을 거치지 않고 곧바로 해당 OAuth 를 시작한다.
-  // 제공자가 아직 꺼져 있으면 안내 문구와 함께 소셜 버튼으로 포커스를 옮긴다.
-  async function maybeAutoProviderOAuth() {
+  // ?provider=google 등으로 열어도 자동으로 OAuth 를 시작하지 않는다 — 사용자가 소셜 버튼을 직접 눌러야 이동한다.
+  // (2026-12-26: 링크만 열어도 브라우저에 남은 계정으로 곧바로 로그인되는 자동 리다이렉트를 제거)
+  // 해당 제공자 버튼으로 포커스만 옮긴다.
+  function focusProviderButtonFromQuery() {
     let want = "";
     try { want = String(new URLSearchParams(location.search).get("provider") || "").trim().toLowerCase(); } catch { want = ""; }
     if (!want || !["google", "kakao", "naver"].includes(want)) return;
-    if (!state.providersLoaded) await loadAuthSettings();
     const btn = document.querySelector(`#socialAuth button[data-provider="${want}"]`);
-    if (state.providers[want]) {
-      await startSocial(want, btn);
-    } else {
-      if (btn) { try { btn.scrollIntoView({ block: "center" }); } catch { /* noop */ } btn.focus({ preventScroll: true }); }
-      showSocialNote("info", "socialNotReady");
-    }
+    if (btn) { try { btn.scrollIntoView({ block: "center" }); } catch { /* noop */ } btn.focus({ preventScroll: true }); }
   }
 
   // ── 연결된 로그인 수단(Supabase Auth identities) ──────
@@ -8355,7 +8359,8 @@
       const redirectTo = linkRedirectUrl();
       // 카카오 연결도 서버가 알려 준 Custom OAuth Provider 로 연다(내장 kakao 는 KOE205).
       const linkProvider = (provider === "kakao" && kakaoAuthProvider()) || provider;
-      const url = `${state.cfg.supabaseUrl}/auth/v1/user/identities/authorize?provider=${encodeURIComponent(linkProvider)}&redirect_to=${encodeURIComponent(redirectTo)}&skip_http_redirect=true`;
+      const select = needsAccountSelect(linkProvider) ? "&prompt=select_account" : "";
+      const url = `${state.cfg.supabaseUrl}/auth/v1/user/identities/authorize?provider=${encodeURIComponent(linkProvider)}&redirect_to=${encodeURIComponent(redirectTo)}&skip_http_redirect=true${select}`;
       const res = await fetch(url, { headers: sbHeaders({ Authorization: `Bearer ${token}`, Accept: "application/json" }), cache: "no-store" });
       const data = await res.json().catch(() => null);
       if (!res.ok) {
@@ -9314,7 +9319,7 @@
         await enterDash();
       } else {
         showAuth("login");
-        maybeAutoProviderOAuth();
+        focusProviderButtonFromQuery();
       }
     }
   })();

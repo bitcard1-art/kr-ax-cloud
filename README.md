@@ -88,7 +88,7 @@ English: **AIDODO (https://aidodo.kr/)** is a global AI business platform operat
 - `POST https://b2b-aidodo-api.onrender.com/api/rfq`
 - `vertical: "AX Cloud SaaS"` (고정) · `role: "SMB"` · `source: location.href` · `lang: ko|en`
 - 필수: `company`, `email` / 허니팟: `company_url` (채워지면 서버가 조용히 버림)
-- 201 + `id` → 접수번호 표시. 429/400/네트워크 오류는 안내 문구 + `bitcard1@gmail.com` 대체 경로
+- 201 + `id` → 접수번호 표시. 429/400/네트워크 오류는 안내 문구 + `godori@aidodo.kr` 대체 경로
 
 **CORS**: API는 `ALLOWED_ORIGINS`에 있는 오리진만 허용합니다.
 `https://cloud.aidodo.kr`가 Render 환경변수에 등록되어 있어야 브라우저 폼 전송이 동작합니다

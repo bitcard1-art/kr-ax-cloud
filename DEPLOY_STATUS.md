@@ -459,7 +459,7 @@
 
 ## 관리자 SSO 진입 — 통합 로그인으로 /admin/ · /portal/ 바로 들어가기 (2026-12-12 22:15–23:40 ICT)
 
-- **문제**: `/admin/`은 `PLATFORM_ADMIN_KEY` 입력만 받았고, `/portal/`은 고객사 토큰만 받았다. `bitcard1@gmail.com`(role=admin)으로 통합 로그인해도 두 화면에 들어가려면 키·토큰을 다시 찾아야 했다.
+- **문제**: `/admin/`은 `PLATFORM_ADMIN_KEY` 입력만 받았고, `/portal/`은 고객사 토큰만 받았다. 대표 관리자 계정(role=admin)으로 통합 로그인해도 두 화면에 들어가려면 키·토큰을 다시 찾아야 했다.
 - **계정(`/account/`)**: 관리자(`isAdmin`)일 때 대시보드 제목 바로 아래에 **관리자 전용 밴드**(네이비, 2장 카드) — **[통합 관리자 콘솔 열기 →](/admin/)** · **[고객사 포털 열기 →](/portal/)**. 일반 회원에게는 DOM 자체가 없다(밴드 `hidden`·내용 0, 하단 바로가기에도 관리자 카드 0). 하단 바로가기의 `통합 관리자 콘솔`·`고객사 포털` 링크와 위젯 드롭다운의 `관리자 콘솔`·`고객사 포털` 링크 href 를 함께 확인.
 - **관리자 콘솔(`/admin/`)**: 열면 통합 로그인 세션을 먼저 확인해 **관리자면 키 없이 바로 진입**(좌측 하단 `SSO 관리자 세션`, 상단에 계정 이메일). 키 입력은 예비 경로로 남기고, 세션이 없거나 관리자가 아니면 기존처럼 키 로그인 화면. 세션 만료 시 다시 로그인 화면 + SSO 재확인. 기본 API를 `api.aidodo.kr`(쿠키가 전달되는 주소)로 바꾸고, 무응답이면 `b2b-aidodo-api.onrender.com`으로 폴백(이때는 키 입력 경로만).
 - **회원 · 매출 탭 신설**: 통합 회원 목록·검색(`/v1/platform/members`), 인보이스 전체 보기(`/v1/account/invoices?all=1`) 청구·수수료·지급 합계, KAMF·쇼케이스 연동 상태(`/v1/kamf/health`·`/v1/showcase/health`).
@@ -473,7 +473,7 @@
   4) 비로그인: `/admin/` 키 로그인, `/portal/` 토큰 로그인, API 401
   5) 로그아웃 후 `/admin/` 다시 차단(API 401)
   6) 1440·390px: 문서 가로 넘침 0(`scrollWidth = innerWidth`), 콘솔 에러 0 — 스크린샷 `work/kr-ax-cloud/screenshots/admin-sso/`(01–15, `final_report.json`)
-- **정리**: 테스트 계정 2개(관리자·회원)는 Supabase Auth·`member_profiles`·`member_sessions` 에서 삭제(현재 회원 2명: bitcard1@gmail.com·dd523@naver.com). 검증 스크립트 `verify_admin_sso.py`·`verify_admin_sso_final.py`.
+- **정리**: 테스트 계정 2개(관리자·회원)는 Supabase Auth·`member_profiles`·`member_sessions` 에서 삭제(현재 회원 2명: 대표 계정·dd523@naver.com). 검증 스크립트 `verify_admin_sso.py`·`verify_admin_sso_final.py`.
 - **배포**: kr-ax-cloud `addc4fd` → `b662765`(계정 링크 SSO) → `826d065`(포털 카드 다듬기) → `5d982e6`; b2b-aidodo-api `1cce9ec`(v1.10.0, Render 자동배포 완료).
 
 ## 통합 회원 「내 공간」 6탭 실 API 연동 (2026-12-12 21:xx ICT)
@@ -668,7 +668,7 @@ Pages 설정의 커스텀 도메인 배지는 `DNS check is in progress`로 남�
 - **24시간 AI 백오피스 · 현지 업무시간 발송 게이트**: 영업 탭 상단에 14개국 현지 시각·상태 칩(지금 발송 / 다음 09:00). 수주건 상세에 `대상 국가` 선택과 게이트 배지·현지 시각·다음 창. 접수·점수·초안은 24시간, 외부 발송만 현지 평일 09:00–18:00.
 - **AI 사업성·견적 초안 모달**: 상품 체크 → [AI 사업성·견적 초안 생성] → 점수(0~100)·Go/No-Go·5개 근거·위험·다음 행동·품목·경고·승인선을 즉시 표시, [초안 저장]으로 사업성 반영 + 견적 초안 생성. Gemini 402 상태에서도 동작(규칙 기반).
 - **승인선 2단계**: 견적 행과 승인 모달에 `판크 명함 AI 1차 승인` / `진짜 이영도 최종 승인 필수` 배지, 매핑된 판크 명함 링크, 사유 태그. 법적·금전 건은 **대표 최종 승인 체크 없이는 발행 버튼이 막힌다**(토스트: 「법적·금전 사유가 있는 건입니다 — 대표 최종 승인 체크가 필요합니다.」).
-- **검증(라이브, Playwright)**: `verify_sales8_e2e.py` — 카탈로그 32행·그룹 2개·게이트 칩 14개, UI로 수주건 등록(VN)·초안 저장(76점 Go·300만 원)·판크 승인(approved, owner_by null), 독점·NDA 건 409 잠금 → 대표 승인(owner_required, admin:bitcard1@gmail.com). 1440·390 콘솔 에러 0 · 가로 넘침 0px. 검증 데이터 전부 삭제(수주건 0행). 스크린샷 `screenshots/sales8/`.
+- **검증(라이브, Playwright)**: `verify_sales8_e2e.py` — 카탈로그 32행·그룹 2개·게이트 칩 14개, UI로 수주건 등록(VN)·초안 저장(76점 Go·300만 원)·판크 승인(approved, owner_by null), 독점·NDA 건 409 잠금 → 대표 승인(owner_required, admin:대표 계정). 1440·390 콘솔 에러 0 · 가로 넘침 0px. 검증 데이터 전부 삭제(수주건 0행). 스크린샷 `screenshots/sales8/`.
 - **배포**: kr-ax-cloud `769fa2f` · b2b-aidodo-api v1.16.0.
 
 ## 2026-12-13 — 요금·인건비 계산기 · CEO 관제 미리보기 · 엔터프라이즈 10대 업무 영역 · 파일럿 차액 명시
