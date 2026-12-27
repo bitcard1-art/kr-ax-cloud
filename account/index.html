@@ -131,7 +131,7 @@
   .alert.ok{background:var(--ok-soft);color:#0a6a48;border:1px solid #c8e9d9}
   .alert a{font-weight:700}
   .auth-foot{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
-  /* ── 간편 로그인(Google · Kakao · Naver) ───────────── */
+  /* ── 간편 로그인(Google · Kakao) ───────────── */
   .social-auth{margin-top:18px}
   .social-auth[hidden]{display:none !important}
   /* 회원가입 탭에서는 간편 시작 버튼을 폼 위로 올린다(setTab → placeSocialAuth) */
@@ -155,8 +155,6 @@
   .sbtn-google:hover:not(:disabled){background:#f8fafd;border-color:#a9b7cc}
   .sbtn-kakao{background:#fee500;border-color:#fee500;color:#191600}
   .sbtn-kakao:hover:not(:disabled){background:#f4dc00;border-color:#f4dc00}
-  .sbtn-naver{background:#03c75a;border-color:#03c75a;color:#fff}
-  .sbtn-naver:hover:not(:disabled){background:#02b351;border-color:#02b351}
   .social-note{margin-top:10px;padding:9px 11px;border-radius:9px;font-size:12.5px;line-height:1.55;
     background:#fff7e6;border:1px solid #f3dca8;color:#7a4b00;overflow-wrap:anywhere}
   .social-note[hidden]{display:none !important}
@@ -175,7 +173,6 @@
   .linked-ico svg{width:18px;height:18px;display:block}
   .linked-ico.email{background:#eef2f8}
   .linked-ico.kakao{background:#fee500;border-color:#fee500}
-  .linked-ico.naver{background:#03c75a;border-color:#03c75a;color:#fff}
   .linked-body{flex:1;min-width:0;display:grid;gap:2px}
   .linked-name{font-size:13.5px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
   .linked-mail{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -1118,10 +1115,6 @@
             <span class="sbtn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#191600" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.7 1.8 5.1 4.5 6.5l-1.1 4.1c-.1.4.3.7.6.5l4.8-3.2c.4.1.8.1 1.2.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3z"/></svg></span>
             <span class="sbtn-label" data-i18n="socialKakao">카카오로 계속하기</span>
           </button>
-          <button type="button" class="sbtn sbtn-naver" data-provider="naver" data-ready="0">
-            <span class="sbtn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="#fff" d="M4 4h6.3l6.2 9.2V4H20v16h-6.3l-6.2-9.2V20H4z"/></svg></span>
-            <span class="sbtn-label" data-i18n="socialNaver">네이버로 계속하기</span>
-          </button>
         </div>
         <div class="social-note" id="socialNote" role="status" aria-live="polite" hidden></div>
       </div>
@@ -1422,7 +1415,7 @@
           </div>
         </div>
 
-        <!-- 연결된 로그인 수단 — 내 계정에 묶인 로그인 방법(이메일·Google·카카오·네이버).
+        <!-- 연결된 로그인 수단 — 내 계정에 묶인 로그인 방법(이메일·Google·카카오).
              Supabase Auth identities(GET /auth/v1/user)로 표시하고, 추가 연결은 linkIdentity
              (GET /auth/v1/user/identities/authorize), 해제는 unlinkIdentity(DELETE /auth/v1/user/identities/{id})로 처리한다.
              마지막 1개 남은 로그인 수단은 해제 버튼을 내주지 않는다. -->
@@ -1722,8 +1715,6 @@
   const LS = { session: "aidodo.sso.session", lang: "aidodo.sso.lang", boot: "aidodo.login.boot", activeRole: "aidodo.active.role" };
   // 지원 언어 — 간편 로그인 등 5개국어 문구를 갖춘 키는 각 언어로, 나머지는 en → ko 순서로 넘어간다.
   const LANGS = ["ko", "en", "ja", "vi", "zh"];
-  // 네이버 OAuth — Supabase 기본 제공자가 아니다. 서버(/v1/account/config 의 oauth.naver 플래그)가 켜지면 이 주소로 보낸다.
-  const NAVER_OAUTH_START = "https://api.aidodo.kr/v1/account/oauth/naver/start";
 
   // 6역할 + 관리자 — /v1/account/config 가 오기 전에도 화면이 멈추지 않게 하는 기본값.
   // (정본은 API 의 src/roles.js 이고, config 응답이 오면 그 값으로 덮어쓴다.)
@@ -1784,7 +1775,7 @@
     busy: false,
     showAll: false,    // ?all=1 — 사이트 전용 MY 대신 통합 MY(11대 플랫폼 문의·정산·프로필) 보기
     ssoOnly: false,    // SSO 쿠키(aidodo_sid)만으로 로그인된 상태 — localStorage 세션 없이 대시보드 진입
-    providers: { google: false, kakao: false, naver: false }, // auth/v1/settings 로 확인한 제공자 상태
+    providers: { google: false, kakao: false }, // auth/v1/settings 로 확인한 제공자 상태
     providersLoaded: false,
     nativeApp: "",     // Android 앱 WebView 에서 연 경우 'kamf'|'pro'|'showcase' — 소셜 로그인을 외부 브라우저에서 받아 앱으로 되돌린다
   };
@@ -2207,7 +2198,6 @@
       socialGroupAria: "간편 로그인",
       socialGoogle: "Google로 계속하기",
       socialKakao: "카카오로 계속하기",
-      socialNaver: "네이버로 계속하기",
       socialNotReady: "아직 연동 설정 중입니다. 이메일로 로그인하거나 잠시 후 다시 시도해 주세요.",
       socialOpening: "연결 중…",
       socialError: "소셜 로그인을 시작하지 못했습니다. 다시 시도하거나 이메일로 로그인해 주세요.",
@@ -2238,7 +2228,6 @@
       providerEmail: "이메일",
       linkedProvGoogle: "Google",
       linkedProvKakao: "카카오",
-      linkedProvNaver: "네이버",
       linkedErrDisabled: "계정 연결 기능이 아직 준비 중입니다. 잠시 후 다시 시도해 주세요.",
       linkedErrSession: "로그인 세션이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.",
       linkedErrExists: "이 {provider} 계정은 이미 다른 AIDODO 계정에 연결되어 있습니다. 다른 {provider} 계정으로 시도하거나, 그 계정으로 로그인해 주세요.",
@@ -2663,7 +2652,6 @@
       socialGroupAria: "Quick sign-in",
       socialGoogle: "Continue with Google",
       socialKakao: "Continue with Kakao",
-      socialNaver: "Continue with Naver",
       socialNotReady: "This sign-in option is still being set up. Please sign in with your email or try again in a moment.",
       socialOpening: "Connecting…",
       socialError: "Could not start social sign-in. Please try again or sign in with your email.",
@@ -2694,7 +2682,6 @@
       providerEmail: "Email",
       linkedProvGoogle: "Google",
       linkedProvKakao: "Kakao",
-      linkedProvNaver: "Naver",
       linkedErrDisabled: "Account linking is still being set up. Please try again in a moment.",
       linkedErrSession: "Your session has expired. Sign in again and retry.",
       linkedErrExists: "This {provider} account is already linked to another AIDODO account. Try a different {provider} account, or sign in with that account.",
@@ -2719,7 +2706,6 @@
       socialGoogle: "Google で続ける",
       loginBoot: "ログイン後、自分の役割専用画面へ自動で移動します（顧客ポータル・B2Bデスク・オーナー画面など）。この画面に留まるにはチェックを外してください。",
       socialKakao: "Kakao で続ける",
-      socialNaver: "Naver で続ける",
       socialNotReady: "まだ連携を設定中です。メールでログインするか、しばらくしてからもう一度お試しください。",
       socialOpening: "接続中…",
       socialError: "ソーシャルログインを開始できませんでした。もう一度お試しいただくか、メールでログインしてください。",
@@ -2748,7 +2734,6 @@
       providerEmail: "メール",
       linkedProvGoogle: "Google",
       linkedProvKakao: "Kakao",
-      linkedProvNaver: "Naver",
       linkedErrDisabled: "アカウント連携機能はまだ準備中です。しばらくしてからもう一度お試しください。",
       linkedErrSession: "ログインセッションの有効期限が切れました。再度ログインしてからお試しください。",
       linkedErrExists: "この {provider} アカウントはすでに別の AIDODO アカウントに連携されています。別の {provider} アカウントで試すか、そのアカウントでログインしてください。",
@@ -2772,7 +2757,6 @@
       socialGoogle: "Tiếp tục với Google",
       loginBoot: "Sau khi đăng nhập, tự động chuyển đến màn hình dành riêng cho vai trò của bạn (cổng khách hàng · bàn B2B · màn hình chủ cửa hàng…). Bỏ chọn để ở lại trang này.",
       socialKakao: "Tiếp tục với Kakao",
-      socialNaver: "Tiếp tục với Naver",
       socialNotReady: "Tính năng đăng nhập này đang được thiết lập. Vui lòng đăng nhập bằng email hoặc thử lại sau giây lát.",
       socialOpening: "Đang kết nối…",
       socialError: "Không thể bắt đầu đăng nhập bằng mạng xã hội. Vui lòng thử lại hoặc đăng nhập bằng email.",
@@ -2801,7 +2785,6 @@
       providerEmail: "Email",
       linkedProvGoogle: "Google",
       linkedProvKakao: "Kakao",
-      linkedProvNaver: "Naver",
       linkedErrDisabled: "Tính năng liên kết tài khoản đang được thiết lập. Vui lòng thử lại sau giây lát.",
       linkedErrSession: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại rồi thử lại.",
       linkedErrExists: "Tài khoản {provider} này đã được liên kết với một tài khoản AIDODO khác. Hãy thử tài khoản {provider} khác hoặc đăng nhập bằng tài khoản đó.",
@@ -2825,7 +2808,6 @@
       socialGoogle: "使用 Google 继续",
       loginBoot: "登录后自动前往我的角色专用页面（客户门户·B2B 工作台·老板画面等）。想留在本页面请取消勾选。",
       socialKakao: "使用 Kakao 继续",
-      socialNaver: "使用 Naver 继续",
       socialNotReady: "此登录方式仍在配置中。请先使用邮箱登录，或稍后再试。",
       socialOpening: "正在连接…",
       socialError: "无法启动社交账号登录。请重试或使用邮箱登录。",
@@ -2854,7 +2836,6 @@
       providerEmail: "邮箱",
       linkedProvGoogle: "Google",
       linkedProvKakao: "Kakao",
-      linkedProvNaver: "Naver",
       linkedErrDisabled: "账号关联功能仍在配置中，请稍后再试。",
       linkedErrSession: "登录会话已过期，请重新登录后再试。",
       linkedErrExists: "此 {provider} 账号已关联到另一个 AIDODO 账号。请换用其他 {provider} 账号，或用该账号登录。",
@@ -3157,9 +3138,8 @@
         if (cfg.supabaseUrl) state.cfg.supabaseUrl = String(cfg.supabaseUrl).replace(/\/+$/, "");
         if (cfg.supabaseAnonKey) state.cfg.anonKey = cfg.supabaseAnonKey;
         if (cfg.siteUrl) state.cfg.siteUrl = cfg.siteUrl;
-        // 간편 로그인 — 네이버처럼 Supabase 기본 제공자가 아닌 서버 OAuth 플래그·시작 주소를 그대로 받는다.
+        // 간편 로그인 — 서버가 알려 주는 OAuth 설정(카카오 Custom Provider 등)을 그대로 받는다.
         if (cfg.oauth && typeof cfg.oauth === "object") state.cfg.oauth = cfg.oauth;
-        if (cfg.naverOAuth !== undefined) state.cfg.naverOAuth = cfg.naverOAuth === true;
         if (Array.isArray(cfg.roles)) state.cfg.roles = cfg.roles;
         if (Array.isArray(cfg.roleOptions)) {
           state.cfg.roleOptions = cfg.roleOptions;
@@ -7819,10 +7799,9 @@
   // ── 간편 로그인(소셜 OAuth) ─────────────────────────
   // · Google · Kakao — Supabase Auth 제공자. 페이지 로드 때 auth/v1/settings 의 external.<provider> 를 보고
   //   true 가 되는 순간 코드 수정 없이 바로 OAuth 로 넘어간다. 꺼져 있으면 깨진 OAuth 화면 대신 안내만 보여 준다.
-  // · Naver — Supabase 기본 제공자가 아니다. 서버(/v1/account/config 의 oauth.naver 플래그)가 켜지면
-  //   https://api.aidodo.kr/v1/account/oauth/naver/start 로 보낸다(그 전에는 클릭 시 안내).
+  // · 네이버 등 다른 제공자는 쓰지 않는다 — 화면에는 Google · 카카오 버튼 2개만 둔다.
   const SUPAJS_SRC = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
-  const PROVIDER_LABEL = { google: "socialGoogle", kakao: "socialKakao", naver: "socialNaver" };
+  const PROVIDER_LABEL = { google: "socialGoogle", kakao: "socialKakao" };
   const socialNote = { kind: "", key: "" };
 
   async function loadAuthSettings() {
@@ -7841,7 +7820,6 @@
     // 카카오 — Supabase 내장 제공자는 account_email 동의항목을 강제해 비즈 앱 전환 전 KOE205(supabase/auth#2574)가 난다.
     // 서버(/v1/account/config.oauth.kakaoProvider)가 Custom OAuth Provider(custom:kakao)를 알려 주면 그것을 연다.
     state.providers.kakao = Boolean(kakaoAuthProvider() || (ext && ext.kakao === true));
-    state.providers.naver = Boolean((ext && ext.naver === true) || (state.cfg.oauth && state.cfg.oauth.naver === true) || state.cfg.naverOAuth === true);
     renderProviders();
   }
 
@@ -7878,7 +7856,7 @@
   }
 
   // 회원가입 탭에서는 Google·카카오 간편 시작을 폼 위로 올린다(로그인 탭은 원래 자리인 로그인 폼 아래 그대로).
-  // 같은 노드를 옮기므로 renderProviders·클릭 위임·네이버 미연동 안내 로직이 그대로 따라온다.
+  // 같은 노드를 옮기므로 renderProviders·클릭 위임·미연동 안내 로직이 그대로 따라온다.
   function placeSocialAuth(tab) {
     const box = $("#socialAuth");
     if (!box) return;
@@ -7996,7 +7974,7 @@
 
   // 계정 선택 강제 — Google·카카오(내장 kakao · 서버 Custom Provider custom:kakao)는 OAuth 승인 화면에서
   // 항상 "어느 계정으로 들어갈까요?" 선택 창을 먼저 띄운다(prompt=select_account). 브라우저에 남은 다른 계정으로
-  // 곧바로 로그인되는 일을 막는다. Naver 는 제외.
+  // 곧바로 로그인되는 일을 막는다.
   function needsAccountSelect(provider) {
     const p = String(provider || "").trim().toLowerCase();
     return p === "google" || p === "kakao" || p === "custom:kakao" || p.endsWith(":kakao");
@@ -8006,18 +7984,6 @@
   function oauthAuthorizeUrl(provider, redirectTo) {
     const select = needsAccountSelect(provider) ? "&prompt=select_account" : "";
     return `${state.cfg.supabaseUrl}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}${select}`;
-  }
-
-  function naverOAuthUrl() {
-    let u;
-    try { u = new URL((state.cfg.oauth && state.cfg.oauth.naverStartUrl) || NAVER_OAUTH_START); } catch { u = new URL(NAVER_OAUTH_START); }
-    const cur = new URLSearchParams(location.search || "");
-    u.searchParams.set("redirect_to", socialRedirectUrl());
-    const site = cur.get("site") || state.site || "";
-    if (site) u.searchParams.set("site", site);
-    const redir = cur.get("redirect") || cur.get("next") || cur.get("return_to") || "";
-    if (redir) u.searchParams.set("redirect", redir);
-    return u.toString();
   }
 
   // supabase-js(UMD)는 버튼을 누를 때만 불러온다 — 평소 로그인 화면에 외부 스크립트 비용을 더하지 않는다.
@@ -8058,7 +8024,6 @@
     if (btn) { btn.disabled = true; btn.classList.add("is-pending"); }
     if (label) label.textContent = t("socialOpening");
     try {
-      if (provider === "naver") { location.assign(naverOAuthUrl()); return; }
       // 카카오는 서버가 알려 준 Custom OAuth Provider(custom:kakao)로 연다 — account_email 을 요청하지 않는다.
       const authProvider = (provider === "kakao" && kakaoAuthProvider()) || provider;
       const redirectTo = socialRedirectUrl();
@@ -8110,22 +8075,22 @@
   function focusProviderButtonFromQuery() {
     let want = "";
     try { want = String(new URLSearchParams(location.search).get("provider") || "").trim().toLowerCase(); } catch { want = ""; }
-    if (!want || !["google", "kakao", "naver"].includes(want)) return;
+    if (!want || !["google", "kakao"].includes(want)) return;
     const btn = document.querySelector(`#socialAuth button[data-provider="${want}"]`);
     if (btn) { try { btn.scrollIntoView({ block: "center" }); } catch { /* noop */ } btn.focus({ preventScroll: true }); }
   }
 
   // ── 연결된 로그인 수단(Supabase Auth identities) ──────
-  // · 목록: GET /auth/v1/user 의 identities (email · google · kakao · naver …)
+  // · 목록: GET /auth/v1/user 의 identities (email · google · kakao …)
   // · 추가 연결(linkIdentity): GET /auth/v1/user/identities/authorize?provider=…&redirect_to=…&skip_http_redirect=true
   //   (Authorization: Bearer <내 access_token>) → { url } 를 받아 그 주소(Google 동의 화면)로 이동한다.
   //   콜백은 로그인과 같은 #access_token=… 암시적 흐름으로 돌아오며, 시작할 때 sessionStorage 에 남긴 표시로 구분한다.
   // · 연결 해제(unlinkIdentity): DELETE /auth/v1/user/identities/{identity_id}
   //   로그인 수단이 2개 이상일 때만 허용하고, 마지막 1개는 화면에서 버튼을 내주지 않는다.
   const LINK_PENDING_KEY = "aidodo.sso.link";
-  const LINKABLE_PROVIDERS = ["google", "kakao"]; // Supabase 기본 제공자 — Manual Linking 으로 연결 가능(Naver 는 서버 OAuth 라 별도)
-  const IDENT_ORDER = ["email", "google", "kakao", "naver"];
-  const IDENT_LABEL = { email: "providerEmail", google: "linkedProvGoogle", kakao: "linkedProvKakao", naver: "linkedProvNaver" };
+  const LINKABLE_PROVIDERS = ["google", "kakao"]; // Supabase 기본 제공자 — Manual Linking 으로 연결 가능
+  const IDENT_ORDER = ["email", "google", "kakao"];
+  const IDENT_LABEL = { email: "providerEmail", google: "linkedProvGoogle", kakao: "linkedProvKakao" };
   const IDENT = { loaded: false, loading: null, error: "", items: [], email: "" };
   const linkNotice = { kind: "", key: "", vars: null };
 
@@ -8133,7 +8098,6 @@
     email: '<span aria-hidden="true">@</span>',
     google: '<svg viewBox="0 0 48 48" focusable="false" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.2 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.7-6c-2.1 1.4-4.8 2.3-7.5 2.3-6.3 0-11.6-3.7-13.5-9.1l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>',
     kakao: '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#191600" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.7 1.8 5.1 4.5 6.5l-1.1 4.1c-.1.4.3.7.6.5l4.8-3.2c.4.1.8.1 1.2.1 5.5 0 10-3.5 10-7.8S17.5 3 12 3z"/></svg>',
-    naver: '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path fill="#fff" d="M4 4h6.3l6.2 9.2V4H20v16h-6.3l-6.2-9.2V20H4z"/></svg>',
   };
 
   function providerName(p) {
@@ -8198,7 +8162,7 @@
     return IDENT.loading;
   }
 
-  // 연결(linkIdentity)은 Supabase 기본 제공자(Google·Kakao)만 — Naver 는 서버 OAuth 라 linkIdentity 대상이 아니다.
+  // 연결(linkIdentity)은 Supabase 기본 제공자(Google·Kakao)만 대상이다.
   function providerLinkable(p) {
     if (!LINKABLE_PROVIDERS.includes(p)) return false;
     return !!state.providers[p];
