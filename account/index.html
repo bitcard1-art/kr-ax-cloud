@@ -7799,7 +7799,7 @@
   // ── 간편 로그인(소셜 OAuth) ─────────────────────────
   // · Google · Kakao — Supabase Auth 제공자. 페이지 로드 때 auth/v1/settings 의 external.<provider> 를 보고
   //   true 가 되는 순간 코드 수정 없이 바로 OAuth 로 넘어간다. 꺼져 있으면 깨진 OAuth 화면 대신 안내만 보여 준다.
-  // · 네이버 등 다른 제공자는 쓰지 않는다 — 화면에는 Google · 카카오 버튼 2개만 둔다.
+  // · 소셜 제공자는 Google · 카카오 2개만 둔다 — 다른 제공자 버튼·분기는 두지 않는다.
   const SUPAJS_SRC = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
   const PROVIDER_LABEL = { google: "socialGoogle", kakao: "socialKakao" };
   const socialNote = { kind: "", key: "" };
