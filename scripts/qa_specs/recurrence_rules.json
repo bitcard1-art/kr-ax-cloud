@@ -422,8 +422,36 @@
    "origin": "recurrence",
    "added_at": "2026-12-24 18:50:35 +0700",
    "note": "2026-12-24 18:30 검수미 — 오전 UI 단순화(cloud 508e0e5·cs 360cc50·job 4d7acfe·pay ce0d730)로 새로 생긴 푸터 AI·개발자용 안내 접힘 링크 'MCP 서버'·'전체 조직도 (276명 · 50개국)'가 비한국어 페이지에서 한글 잔존 10자(WARN) + aidodo 본부장급 16명 카드 이름(.dir-name) 한글 잔존 38자(FAIL) → 5개 사이트에 data-i18n(footMcpServer/footOrgChart · aidodo foot.mcpServer) 5개국어 키 추가(aidodo 1533923·efc3344, cs 1e939bf, job 0cc83ec, pay b0da7b9, cloud c26f45b), aidodo는 hangul_excl에 '#directors .dir-name'(사람 이름) 예외 추가(c26f45b) → --only-langs 재검증 17/17 PASS·한글 0자."
+  },
+  {
+   "id": "recur_kamf_agent_finder_head_card_i18n",
+   "site": "kamf",
+   "feature": "다국어 · 하단 담당 찾기 본부장 카드",
+   "layer": "functional",
+   "kind": "selector",
+   "selectors": [
+    ".agent-finder [data-i18n=\"afCardKicker\"]",
+    ".agent-finder [data-i18n=\"afCardTitle\"]",
+    ".agent-finder [data-i18n=\"afCardBadge\"]",
+    ".agent-finder [data-i18n=\"afCardName\"]",
+    ".agent-finder [data-i18n=\"afCardRole\"]",
+    ".agent-finder [data-i18n=\"afCardGo\"]",
+    ".agent-finder [data-i18n=\"afCardNote\"]"
+   ],
+   "label": "[재발 방지] kamf 하단 담당 찾기 본부장 카드 — 문구 data-i18n 7요소 유지(비한국어 한글 잔존 0)",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2026-12-27 16:52:57 +0700",
+   "note": "2026-12-27 18:39 검수미 — 7c5d97d 정적 본부장 카드가 한국어만 노출(한글 잔존 49자, en/ja/vi/zh FAIL) → index.html에 data-i18n 7요소·i18n.js에 4개국어 32키 추가(kamf 2d20bea, SW v225) → --sites kamf --states guest --viewports 1440 재검증 en/vi/ja/zh PASS·한글 0자."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-24 18:50:35 +0700"
+ "updated_at": "2026-12-27 16:52:57 +0700"
 }
