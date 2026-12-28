@@ -1,0 +1,158 @@
+{
+ "checks": [
+  {
+   "name": "L1 360 viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "L1 360 넘침 0 (scrollWidth==innerWidth)",
+   "ok": true,
+   "detail": "{'sw': 360, 'vw': 360, 'bad': []}"
+  },
+  {
+   "name": "L1 360 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 346, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 315, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "L1 360 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "L1 360 가로 팬 잠금(overflow-x clip · touch-action pan-y)",
+   "ok": true,
+   "detail": "{'ox': 'clip', 'ta': 'pan-y'}"
+  },
+  {
+   "name": "L1 360 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "L1 390 viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "L1 390 넘침 0 (scrollWidth==innerWidth)",
+   "ok": true,
+   "detail": "{'sw': 390, 'vw': 390, 'bad': []}"
+  },
+  {
+   "name": "L1 390 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 376, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 345, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "L1 390 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "L1 390 가로 팬 잠금(overflow-x clip · touch-action pan-y)",
+   "ok": true,
+   "detail": "{'ox': 'clip', 'ta': 'pan-y'}"
+  },
+  {
+   "name": "L1 390 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "L1 412 viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "L1 412 넘침 0 (scrollWidth==innerWidth)",
+   "ok": true,
+   "detail": "{'sw': 412, 'vw': 412, 'bad': []}"
+  },
+  {
+   "name": "L1 412 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 398, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 367, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "L1 412 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "L1 412 가로 팬 잠금(overflow-x clip · touch-action pan-y)",
+   "ok": true,
+   "detail": "{'ox': 'clip', 'ta': 'pan-y'}"
+  },
+  {
+   "name": "L1 412 콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "L2 시작: /admin/ 게스트 SSO 버튼 표시",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/admin/"
+  },
+  {
+   "name": "L2 게스트 클릭 → 라이브 통합 로그인 화면 이동",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=admin&next=https%3A%2F%2Fcloud.aidodo.kr%2Fadmin%2F&lang=ko"
+  },
+  {
+   "name": "L2 URL 파라미터 site=admin · next=/admin/ · lang=ko",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=admin&next=https%3A%2F%2Fcloud.aidodo.kr%2Fadmin%2F&lang=ko"
+  },
+  {
+   "name": "L3 라이브 /account/ 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'vw': 390, 'bad': []}"
+  },
+  {
+   "name": "L3 라이브 /account/ viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "L3 라이브 /account/ 카드 잘림 0 · 입력창 16px",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 376, 'clippedRight': 0, 'clippedLeft': 0}, 'font': '16px'}"
+  },
+  {
+   "name": "L4 로그인 후 /admin/ 으로 복귀(location.replace next)",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/admin/"
+  },
+  {
+   "name": "L4 establishSso POST /v1/auth/session 호출됨",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "L5 aidodo_sid 쿠키가 cloud.aidodo.kr 요청에 적용(domain aidodo.kr · path / · httpOnly · secure · Lax)",
+   "ok": true,
+   "detail": "{'name': 'aidodo_sid', 'value': 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.qasignature', 'domain': '.aidodo.kr', 'path': '/', 'expires': 1801052841.834933, 'httpOnly': True, 'secure': True, 'sameSite': 'Lax'}"
+  },
+  {
+   "name": "L4 /admin/ 재진입 → api /v1/account/session 에 쿠키 실제 전송",
+   "ok": true,
+   "detail": "{'calls': {'n': 1}, 'reqs': [{'url': 'https://api.aidodo.kr/v1/account/session?probe=1', 'cookie_has_sid': False}, {'url': 'https://api.aidodo.kr/v1/account/session?probe=1', 'cookie_has_sid': False}, {'url': 'https://api.aidodo.kr/v1/account/session?probe=1', 'cookie_has_sid': True}]}"
+  },
+  {
+   "name": "L4 관리자 세션(쿠키)으로 키 없이 자동 진입",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/admin/"
+  },
+  {
+   "name": "L4 /admin/ 진입 후 390 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}
