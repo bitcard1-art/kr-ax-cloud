@@ -1,0 +1,133 @@
+{
+ "checks": [
+  {
+   "name": "M1 360 viewport 메타 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "M1 360 문서 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 360, 'vw': 360, 'bad': []}"
+  },
+  {
+   "name": "M2 360 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 346, 'w': 332, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 315, 'w': 270, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "M3 360 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "M1 390 viewport 메타 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "M1 390 문서 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'vw': 390, 'bad': []}"
+  },
+  {
+   "name": "M2 390 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 376, 'w': 362, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 345, 'w': 300, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "M3 390 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "M4 게스트 클릭 → 통합 로그인 화면 이동",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=admin&next=http%3A%2F%2F127.0.0.1%3A8137%2Fadmin%2F&lang=ko"
+  },
+  {
+   "name": "M1 412 viewport 메타 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "M1 412 문서 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 412, 'vw': 412, 'bad': []}"
+  },
+  {
+   "name": "M2 412 SSO 버튼·카드 잘림 0",
+   "ok": true,
+   "detail": "{'card': {'left': 14, 'right': 398, 'w': 384, 'clippedRight': 0, 'clippedLeft': 0}, 'ssoEnter': {'left': 45, 'right': 367, 'w': 322, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "M3 412 입력창 16px",
+   "ok": true,
+   "detail": "16px"
+  },
+  {
+   "name": "M5 비관리자 링크 → 통합 로그인 화면(next=/admin/)",
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/account/?site=admin&next=http%3A%2F%2F127.0.0.1%3A8137%2Fadmin%2F&lang=ko"
+  },
+  {
+   "name": "M5 비관리자 390 넘침 0 · 링크 잘림 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'bad': [], 'ssoLogin': {'left': 45, 'right': 345, 'w': 300, 'clippedRight': 0, 'clippedLeft': 0}}"
+  },
+  {
+   "name": "M6 관리자 SSO → 키 없이 자동 진입",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A1 360 account viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "A1 360 account 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 360, 'vw': 360, 'bad': []}"
+  },
+  {
+   "name": "A1 360 account 카드 잘림 0",
+   "ok": true,
+   "detail": "{'left': 14, 'right': 346, 'w': 332, 'clippedRight': 0, 'clippedLeft': 0}"
+  },
+  {
+   "name": "A1 390 account viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "A1 390 account 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 390, 'vw': 390, 'bad': []}"
+  },
+  {
+   "name": "A1 390 account 카드 잘림 0",
+   "ok": true,
+   "detail": "{'left': 14, 'right': 376, 'w': 362, 'clippedRight': 0, 'clippedLeft': 0}"
+  },
+  {
+   "name": "A1 412 account viewport 잠금",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "A1 412 account 넘침 0",
+   "ok": true,
+   "detail": "{'sw': 412, 'vw': 412, 'bad': []}"
+  },
+  {
+   "name": "A1 412 account 카드 잘림 0",
+   "ok": true,
+   "detail": "{'left': 14, 'right': 398, 'w': 384, 'clippedRight': 0, 'clippedLeft': 0}"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

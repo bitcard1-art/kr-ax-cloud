@@ -78,6 +78,10 @@ def main():
             page.route("**/v1/billing/**", lambda r, q=None: fulfill(r, {"ok": True, "items": []}))
             page.route("**/v1/db/**", lambda r, q=None: fulfill(r, {"ok": True, "stats": {}}))
             page.route("**/v1/cs/**", lambda r, q=None: fulfill(r, {"ok": True, "items": []}))
+            page.route("**/v1/dodo/**", lambda r, q=None: fulfill(r, {"ok": True, "items": [], "summary": {}}))
+            page.route("**/v1/g2b/**", lambda r, q=None: fulfill(r, {"ok": True, "items": []}))
+            # 게스트 클릭 → 통합 로그인 화면으로 곧장 이동(2026-12-28). 실제 라이브 대신 빈 문서로 가로채 URL 만 확인한다.
+            page.route("https://cloud.aidodo.kr/account/**", lambda r, q=None: r.fulfill(status=200, content_type="text/html", body="<!doctype html><title>account-stub</title>ok"))
             # guest: no session at all; nonadmin/admin: localStorage SSO session also present
             if kind != "guest":
                 page.add_init_script("localStorage.setItem('aidodo.sso.session', JSON.stringify({access_token:'qa-token', refresh_token:'qa-refresh', user:{email:'%s'}}));" % ("staff@example.com" if kind == "admin" else "user@example.com"))
@@ -91,16 +95,15 @@ def main():
         check("A1 게스트 → SSO 박스 표시", box.is_visible())
         check("A2 게스트 → 'SSO로 바로 들어가기' 버튼", page.locator("#ssoEnter").is_visible() and "SSO로 바로 들어가기" in page.locator("#ssoEnter").inner_text(), page.locator("#ssoEnter").inner_text())
         check("A3 게스트 → 자동 오류 없음", not page.locator("#loginAlert").is_visible() or "관리자 계정이 아닙니다" not in page.locator("#loginAlert").inner_text())
-        page.locator("#ssoEnter").click()
-        page.wait_for_timeout(400)
-        alert = page.locator("#loginAlert").inner_text()
-        check("A4 게스트 클릭 → '관리자 계정이 아닙니다' 오류 아님", "권한이 없습니다" not in alert and "관리자 권한" not in alert and "통합 로그인" in alert, alert)
-        go = page.locator("#loginGo")
-        href = go.get_attribute("href") if go.count() else ""
-        check("A5 게스트 → 로그인 화면으로 바로 보내는 버튼", go.count() == 1 and href.startswith("https://cloud.aidodo.kr/account/?site=admin&next=") and "lang=" in href, href)
         cur = page.url.split("?")[0]
+        page.locator("#ssoEnter").click()
+        page.wait_for_timeout(700)
         import urllib.parse as _up
-        check("A6 next 는 현재 admin URL 인코딩", _up.quote(cur, safe="") in href, (cur, href))
+        _u = _up.urlparse(page.url)
+        _q = _up.parse_qs(_u.query)
+        check("A4 게스트 클릭 → 통합 로그인 화면으로 곧장 이동", _u.scheme == "https" and _u.netloc == "cloud.aidodo.kr" and _u.path == "/account/" and _q.get("site") == ["admin"] and _q.get("lang") == ["ko"], page.url)
+        check("A5 게스트 클릭 URL 에 next=/admin/ 포함", _q.get("next") == [cur], (cur, page.url))
+        check("A6 게스트 클릭 → 오류 배너 없음", page.locator("#loginAlert").count() == 0 or not page.locator("#loginAlert").is_visible())
         sw = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: innerWidth})")
         check("A7 1440 넘침 0", sw["sw"] <= sw["iw"], sw)
         page.screenshot(path=os.path.join(OUT, "admin-guest-1440.png"), full_page=True)
@@ -130,12 +133,13 @@ def main():
         ctx, page = new_page("guest", {"width": 390, "height": 844})
         page.goto(f"http://127.0.0.1:{PORT}/admin/", wait_until="domcontentloaded", timeout=60000)
         page.wait_for_timeout(1500)
-        page.locator("#ssoEnter").click()
-        page.wait_for_timeout(300)
         sw = page.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: innerWidth})")
         check("D1 390 넘침 0", sw["sw"] <= sw["iw"], sw)
-        check("D2 390 게스트 버튼 링크 표시", page.locator("#loginGo").is_visible() and page.locator("#loginGo").get_attribute("href").startswith("https://cloud.aidodo.kr/account/?site=admin&next="))
-        page.screenshot(path=os.path.join(OUT, "admin-guest-390.png"), full_page=True)
+        page.locator("#ssoEnter").click()
+        page.wait_for_timeout(700)
+        _u = _up.urlparse(page.url)
+        check("D2 390 게스트 버튼 → 통합 로그인 화면 이동(site=admin · next=/admin/)", _u.netloc == "cloud.aidodo.kr" and _u.path == "/account/" and "site=admin" in _u.query and "next=" in _u.query, page.url)
+        page.screenshot(path=os.path.join(OUT, "admin-guest-390.png"), full_page=False)
         ctx.close()
 
         browser.close()

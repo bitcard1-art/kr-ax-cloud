@@ -3,7 +3,7 @@
 <head>
 <link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>AIDODO 통합 회원 · 마이페이지</title>
 <meta name="description" content="AIDODO 통합 회원 — 한 번 가입으로 aidodo.kr · axc · cloud · b2b · bpo · pay · kamf · pro · showcase · geo · trade 11대 플랫폼의 내 접수 내역과 프로필을 한 곳에서 관리하고, 쇼케이스·KAMF 활동 포인트를 계좌 정산 또는 생태계 크레딧으로 바꿉니다.">
@@ -950,6 +950,24 @@
     .top-inner .brand-name small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .top-right{gap:6px}
     .who{max-width:92px}
+  }
+
+  /* ================= 2026-12-28 · 모바일 화면 고정 (통합 로그인 화면 확대·좌우 밀림 차단 · 삼성 인터넷 제보) ================= */
+  html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;}
+  html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;}
+  body{position:relative;min-width:0;}
+  main.wrap,#authView{min-width:0;max-width:100%;}
+  #authView>*{min-width:0;}
+  .card,.auth-card{min-width:0;max-width:100%;}
+  .auth-card{overflow-wrap:anywhere;}
+  .auth-card .btn,.auth-card .tabs button,.sbtn{white-space:normal;max-width:100%;}
+  .km-tabs,.km-code,.km-scroll{touch-action:pan-x pan-y;overscroll-behavior-x:contain;}
+  @media (max-width:560px){
+    main.wrap{padding:18px 14px 44px;}
+    .auth-card{padding:18px 14px 20px;}
+    .btn{white-space:normal;max-width:100%;}
+    /* 모바일 입력창 16px — 포커스 시 브라우저 자동 확대(삼성 인터넷·iOS) 차단 */
+    .input,select.input,textarea.input{font-size:16px;}
   }
 </style>
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
@@ -9290,5 +9308,26 @@
 })();
 </script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
+<script>
+/* 2026-12-28 · cloud.aidodo.kr/account 통합 로그인 화면 고정 — 핀치·더블탭·gesture 확대 차단 + 기억된 확대 배율 1로 복귀 */
+(function(){
+  try{
+    document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable){ e.preventDefault(); } }, {passive:false});
+    document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+    var VP = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    function lockViewport(){
+      var m = document.querySelector('meta[name=viewport]');
+      if(!m) return;
+      if(m.getAttribute('content') !== VP){ m.setAttribute('content', VP); }
+      try{ if(window.scrollX) window.scrollTo(0, window.scrollY); }catch(_e){}
+    }
+    lockViewport();
+    window.addEventListener('pageshow', lockViewport);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) lockViewport(); });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
