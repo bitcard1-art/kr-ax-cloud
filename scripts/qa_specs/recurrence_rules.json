@@ -450,8 +450,28 @@
    "origin": "recurrence",
    "added_at": "2026-12-27 16:52:57 +0700",
    "note": "2026-12-27 18:39 검수미 — 7c5d97d 정적 본부장 카드가 한국어만 노출(한글 잔존 49자, en/ja/vi/zh FAIL) → index.html에 data-i18n 7요소·i18n.js에 4개국어 32키 추가(kamf 2d20bea, SW v225) → --sites kamf --states guest --viewports 1440 재검증 en/vi/ja/zh PASS·한글 0자."
+  },
+  {
+   "id": "recur_kamf_foot_stores_i18n",
+   "site": "kamf",
+   "feature": "다국어 · 푸터 사장님 확인 매장 바로가기",
+   "layer": "functional",
+   "kind": "selector",
+   "selector": "p#footStores[data-i18n-html=\"footStores\"]",
+   "label": "[재발 방지] kamf 푸터 사장님 확인 매장 바로가기 — data-i18n-html(footStores) 4개국어 유지",
+   "states": [
+    "guest"
+   ],
+   "viewports": [
+    "1440",
+    "390"
+   ],
+   "level": "FAIL",
+   "origin": "recurrence",
+   "added_at": "2027-01-02 04:06:16 +0700",
+   "note": "2027-01-02 03:55 검수미 — v298 신규 .foot-stores 블록 i18n 누락(en/vi/ja/zh 한글 잔존 22자, A등급 4건) → index.html data-i18n-html(footStores)·assets/i18n.js 4개국어 추가(kamf 18d2fac, SW v301) → --sites kamf --states guest --viewports 1440 재검증 en/vi/ja/zh PASS·한글 0자."
   }
  ],
  "version": "2.0.0",
- "updated_at": "2026-12-27 16:52:57 +0700"
+ "updated_at": "2027-01-02 04:06:16 +0700"
 }
