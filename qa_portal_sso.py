@@ -64,7 +64,7 @@ def main():
         page.wait_for_timeout(1600)
         check("A1 게스트 → 로그인 화면", page.locator("#login").is_visible() and page.locator("#tokenCard").is_visible())
         rb = page.locator(".login-rolebox").inner_text()
-        check("A2 역할 안내(고객사 담당자=pp_ 토큰 / AIDODO 운영자=SSO)", "고객사 담당자" in rb and "포털 토큰(pp_)" in rb and "AIDODO 운영자" in rb and "통합 로그인(SSO)" in rb, rb[:200])
+        check("A2 역할 안내(고객사 담당자=pp_ 토큰 / AIDODO 운영자=SSO)", "고객사 담당자" in rb and "포털 토큰(pp_)" in rb and "AIDODO 운영자" in rb and "AIDODO 계정 로그인(SSO)" in rb, rb[:200])
         note = page.locator("#ssoStateNote").inner_text()
         check("A3 게스트 안내 — SSO는 운영자 확인용 · 담당자는 pp_ 토큰", "운영자 확인용" in note and "포털 토큰" in note, note)
         href = page.locator("#ssoLoginLink").get_attribute("href")

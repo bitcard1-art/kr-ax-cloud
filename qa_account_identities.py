@@ -449,7 +449,7 @@ def main():
         page.wait_for_selector("#linkedList [data-linked-empty]", timeout=15000)
         page.wait_for_timeout(300)
         txt = page.locator("#linkedList").inner_text()
-        check("7 ssoOnly: 연결 관리 안내", "통합 로그인 상태라 연결된 로그인 수단을 직접 바꿀 수 없습니다" in txt, txt[:120])
+        check("7 ssoOnly: 연결 관리 안내", "AIDODO 계정 로그인 상태라 연결된 로그인 수단을 직접 바꿀 수 없습니다" in txt, txt[:120])
         check("7 ssoOnly: 링크/해제 버튼 없음", page.locator("[data-ident-link]").count() == 0 and page.locator("[data-ident-unlink]").count() == 0)
         ctx.close()
 

@@ -255,8 +255,8 @@
         } else if (r.status === 401 || r.status === 403) {
           state.sessState = "guest";
           state.sess = null;
-          state.err = T("로그인이 풀렸습니다 (HTTP " + r.status + "). 통합 로그인 후 다시 발급해 주세요.",
-                        "Your session ended (HTTP " + r.status + "). Sign in again, then issue the key.");
+          state.err = T("로그인이 풀렸습니다 (HTTP " + r.status + "). AIDODO 계정 로그인 후 다시 발급해 주세요.",
+                        "Your session ended (HTTP " + r.status + "). Sign in to AIDODO again, then issue the key.");
         } else {
           var tail = String((d && (d.message || d.error)) || "").slice(0, 90);
           state.err = T("발급에 실패했습니다 (HTTP " + r.status + ")", "Issue failed (HTTP " + r.status + ")") +

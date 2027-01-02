@@ -70,7 +70,7 @@
   .login-note b{color:#33415c}
   .api-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);margin-top:8px}
 
-  /* 관리자 SSO 진입 — 키를 다시 묻지 않고 통합 로그인 관리자 세션으로 들어간다 */
+  /* 관리자 SSO 진입 — 키를 다시 묻지 않고 AIDODO 계정 로그인 관리자 세션으로 들어간다 */
   .sso-box{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #c3d4f2;border-radius:11px;
     background:linear-gradient(180deg,#f5f9ff,#fff);margin:0 0 14px}
   .sso-box .sso-ico{flex:none;width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
@@ -1731,11 +1731,11 @@
     </div>
     <div class="card login-card">
       <h1>관리자 로그인</h1>
-      <p class="lead">통합 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터)의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE·GEO 경영관리·RSI 자기개선·도도 광장을 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
+      <p class="lead">AIDODO 계정 로그인(cloud.aidodo.kr/account/)에서 <b>관리자 계정</b>으로 로그인했다면 키 없이 바로 들어갑니다. 다른 계정·긴급 접속은 플랫폼 관리자 키(<b>PLATFORM_ADMIN_KEY</b>)로 합니다. 이 화면은 대표님 전용이며, AIDODO 13개 도메인(11대 핵심 플랫폼 + 대표 허브 + 통합 고객센터)의 문의 원장·고객사·영업 5축(카탈로그 32종·사업성·견적·승인선)·TRACE·GEO 경영관리·RSI 자기개선·도도 광장을 한 곳에서 다룹니다. 케이알시스 엔터프라이즈 6종은 영업 구분에 [별도 운영]으로 남아 있습니다.</p>
       <div id="loginAlert" class="alert err" role="alert"></div>
       <div class="sso-box" id="ssoBox" hidden>
         <span class="sso-ico" aria-hidden="true">SSO</span>
-        <span class="sso-body"><b id="ssoWho">—</b><small id="ssoMsg">통합 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.</small></span>
+        <span class="sso-body"><b id="ssoWho">—</b><small id="ssoMsg">AIDODO 계정 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.</small></span>
         <button class="btn btn-primary btn-sm" id="ssoEnter" type="button">바로 들어가기</button>
         <a class="btn btn-primary btn-sm" id="ssoLogin" href="#" hidden>SSO 로그인 화면으로 이동 →</a>
       </div>
@@ -3768,7 +3768,7 @@
           <a class="eco-card" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">cloud.aidodo.kr <span class="badge b-awaiting_approval">사내 AX</span></div>
             <div class="u">https://cloud.aidodo.kr/</div>
-            <div class="d">AX Cloud · 사내 AI 운영(승인선 PPR + TRACE) 도입 패키지 · 통합 로그인 /account/</div>
+            <div class="d">AX Cloud · 사내 AI 운영(승인선 PPR + TRACE) 도입 패키지 · AIDODO 계정 로그인 /account/</div>
           </a>
           <a class="eco-card" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">
             <div class="t">bpo.aidodo.kr <span class="badge b-quoted">BPO</span></div>
@@ -4261,7 +4261,7 @@
   }
 
   // ── API ─────────────────────────────────────────
-  // 인증은 두 갈래: ① 입력한 관리자 키 ② 통합 로그인(SSO) 관리자 쿠키(credentials:'include').
+  // 인증은 두 갈래: ① 입력한 관리자 키 ② AIDODO 계정 로그인(SSO) 관리자 쿠키(credentials:'include').
   async function api(path, { method = "GET", body, key } = {}) {
     const headers = { Accept: "application/json" };
     const k = key !== undefined ? key : state.key;
@@ -4300,7 +4300,7 @@
       if (state.mode === "sso") {
         state.mode = "";
         state.adminEmail = "";
-        showLogin("관리자 세션이 끝났습니다. 통합 로그인으로 다시 들어오거나 관리자 키를 넣으세요.");
+        showLogin("관리자 세션이 끝났습니다. AIDODO 계정 로그인으로 다시 들어오거나 관리자 키를 넣으세요.");
         probeApi();
         refreshSsoBox();
         return;
@@ -4358,7 +4358,7 @@
     }
   }
 
-  // ── 통합 로그인(SSO) 관리자 진입 — 쿠키 또는 같은 출처 localStorage(aidodo.sso.session) ──
+  // ── AIDODO 계정 로그인(SSO) 관리자 진입 — 쿠키 또는 같은 출처 localStorage(aidodo.sso.session) ──
   function readLocalSsoSession() {
     try {
       const raw = localStorage.getItem("aidodo.sso.session");
@@ -4368,8 +4368,8 @@
     } catch { return null; }
   }
 
-  // 통합 로그인(SSO) 상태 — 세 갈래를 분리한다:
-  //   admin   : 통합 로그인 관리자 세션 있음 → 키 없이 바로 들어가기
+  // AIDODO 계정 로그인(SSO) 상태 — 세 갈래를 분리한다:
+  //   admin   : AIDODO 계정 로그인 관리자 세션 있음 → 키 없이 바로 들어가기
   //   nonadmin: 실제 로그인은 했지만 관리자 권한 없음 → "관리자 계정이 아닙니다" + 관리자 계정으로 로그인 버튼
   //   guest   : 로그인 자체를 하지 않음 → 오류가 아니라 로그인 화면으로 보내는 버튼
   function adminLoginUrl() {
@@ -4382,7 +4382,7 @@
     const a = $("#loginAlert");
     if (!a) return;
     a.className = "alert show err";
-    a.innerHTML = esc(msg) + ' <a class="btn btn-primary btn-sm" id="loginGo" href="' + esc(adminLoginUrl()) + '">' + esc(label || "통합 로그인 화면으로 이동 →") + "</a>";
+    a.innerHTML = esc(msg) + ' <a class="btn btn-primary btn-sm" id="loginGo" href="' + esc(adminLoginUrl()) + '">' + esc(label || "AIDODO 계정 로그인 화면으로 이동 →") + "</a>";
   }
   async function ssoSessionState() {
     const base = state.api.replace(/\/$/, "");
@@ -4429,19 +4429,19 @@
     box.hidden = false;
     box.classList.remove("guest", "nonadmin");
     if (st.kind === "admin") {
-      who.textContent = st.user.email || "통합 로그인 관리자";
-      msg.textContent = "통합 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.";
+      who.textContent = st.user.email || "AIDODO 계정 로그인 관리자";
+      msg.textContent = "AIDODO 계정 로그인 관리자 계정으로 들어갑니다. 키를 다시 넣지 않아도 됩니다.";
       if (enter) { enter.hidden = false; enter.textContent = "바로 들어가기"; }
       if (login) login.hidden = true;
     } else if (st.kind === "nonadmin") {
       box.classList.add("nonadmin");
-      who.textContent = st.user.email || "통합 로그인 계정";
+      who.textContent = st.user.email || "AIDODO 계정 로그인 계정";
       msg.textContent = "로그인은 되어 있지만 관리자 권한이 없는 계정입니다. 관리자 계정으로 다시 로그인하거나 관리자 키를 입력하세요.";
       if (enter) enter.hidden = true;
       if (login) { login.hidden = false; login.textContent = "관리자 계정으로 로그인 →"; login.href = adminLoginUrl(); }
     } else {
       box.classList.add("guest");
-      who.textContent = "통합 로그인(SSO)";
+      who.textContent = "AIDODO 계정 로그인(SSO)";
       msg.textContent = "아직 로그인하지 않았습니다. 관리자 계정으로 로그인하면 키 없이 바로 들어갑니다.";
       if (enter) { enter.hidden = false; enter.textContent = "SSO로 바로 들어가기 →"; }
       if (login) login.hidden = true;
@@ -4451,7 +4451,7 @@
 
   async function ssoEnter() {
     if (state.ssoKind === "guest") {
-      // 로그인 전 — 'SSO로 바로 들어가기'를 누르면 중간 배너 없이 통합 로그인 화면으로 곧장 간다(로그인 후 ?next= 로 이 화면에 돌아온다).
+      // 로그인 전 — 'SSO로 바로 들어가기'를 누르면 중간 배너 없이 AIDODO 계정 로그인 화면으로 곧장 간다(로그인 후 ?next= 로 이 화면에 돌아온다).
       location.href = adminLoginUrl();
       return;
     }
@@ -4469,7 +4469,7 @@
       await enterApp(ov);
     } catch (err) {
       if (err.status === 401) {
-        showLoginGo("관리자 권한이 있는 통합 로그인 계정이 아닙니다. 관리자 계정으로 다시 로그인하거나 관리자 키로 접속하세요.", "관리자 계정으로 로그인 →");
+        showLoginGo("관리자 권한이 있는 AIDODO 계정 로그인 계정이 아닙니다. 관리자 계정으로 다시 로그인하거나 관리자 키로 접속하세요.", "관리자 계정으로 로그인 →");
         refreshSsoBox();
       } else if (err.status === 503) {
         showLogin("플랫폼 API가 아직 구성되지 않았습니다 (platform_store_not_configured).");
@@ -4628,7 +4628,7 @@
     // 관리자 키 모드에는 회원 쿠키 세션이 없어 이 API 가 401 이 된다 — 요청 자체를 보내지 않고 안내만 남긴다.
     if (state.mode === "key") {
       $("#stInvoices").textContent = "—";
-      $("#invList").innerHTML = '<div class="empty"><b>인보이스는 통합 로그인(SSO) 관리자 전용입니다</b>통합 로그인 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
+      $("#invList").innerHTML = '<div class="empty"><b>인보이스는 AIDODO 계정 로그인(SSO) 관리자 전용입니다</b>AIDODO 계정 로그인 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
       return;
     }
     let d = null;
@@ -4636,10 +4636,10 @@
       d = await api("/v1/account/invoices?all=1&limit=50");
     } catch (err) {
       // 관리자 키로 들어온 경우 회원 인보이스 API 는 쿠키 세션이 없어 401 이다 —
-      // 이때 로그아웃시키지 않고 안내만 남긴다(통합 로그인 관리자는 200).
+      // 이때 로그아웃시키지 않고 안내만 남긴다(AIDODO 계정 로그인 관리자는 200).
       if (err.status === 403 || err.status === 401) {
         $("#stInvoices").textContent = "—";
-        $("#invList").innerHTML = '<div class="empty"><b>인보이스를 볼 수 없습니다</b>통합 로그인(SSO) 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
+        $("#invList").innerHTML = '<div class="empty"><b>인보이스를 볼 수 없습니다</b>AIDODO 계정 로그인(SSO) 관리자 계정으로 들어오면 전체 인보이스가 보입니다. 관리자 키 모드에서는 정산 · 배분 메뉴를 사용하세요.</div>';
         return;
       }
       throw err;
@@ -10928,7 +10928,7 @@
     const mine = Array.isArray(session?.roles) ? session.roles : [];
     const current = (session && (session.activeRole || session.user?.role)) || "";
     const who = $("#roleWho");
-    if (who) who.textContent = session?.user?.email ? `${session.user.email} · ${mine.join(" · ")}` : "통합 로그인 세션이 없습니다";
+    if (who) who.textContent = session?.user?.email ? `${session.user.email} · ${mine.join(" · ")}` : "AIDODO 계정 로그인 세션이 없습니다";
 
     grid.innerHTML = ROLE_ORDER_ALL.map((code) => {
       const r = info[code];
@@ -14954,7 +14954,7 @@
     });
     $("#logoutBtn").addEventListener("click", () => logout(
       state.mode === "sso"
-        ? "관리자 화면에서 나왔습니다. 통합 로그인 세션은 위젯에서 로그아웃할 때 끝납니다."
+        ? "관리자 화면에서 나왔습니다. AIDODO 계정 로그인 세션은 위젯에서 로그아웃할 때 끝납니다."
         : "로그아웃했습니다. 키는 세션에서 삭제되었습니다.",
     ));
     if ($("#ssoEnter")) $("#ssoEnter").addEventListener("click", () => ssoEnter());
@@ -15547,7 +15547,7 @@
       }
     }
 
-    // 키가 없으면: 통합 로그인 관리자 세션이 있는지 보고, 있으면 키를 다시 받지 않고 그대로 들어간다.
+    // 키가 없으면: AIDODO 계정 로그인 관리자 세션이 있는지 보고, 있으면 키를 다시 받지 않고 그대로 들어간다.
     showLogin("");
     await refreshSsoBox();
     if (state.ssoKind === "admin") {

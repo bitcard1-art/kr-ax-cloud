@@ -465,7 +465,7 @@
     </div>
     <div class="card login-card admin-preview" id="adminCard" hidden>
       <h1><span class="pv-tag">ADMIN</span><span data-i18n="adminTitle">관리자 미리보기</span></h1>
-      <p class="lead" data-i18n="adminLead">통합 로그인 관리자 계정으로 들어왔습니다. 포털 토큰 없이 고객사를 골라 승인함·PPR·TRACE 를 그대로 볼 수 있습니다.</p>
+      <p class="lead" data-i18n="adminLead">AIDODO 계정 로그인 관리자 계정으로 들어왔습니다. 포털 토큰 없이 고객사를 골라 승인함·PPR·TRACE 를 그대로 볼 수 있습니다.</p>
       <div id="adminCardAlert" class="alert err" role="alert"></div>
       <div class="field">
         <label for="adminTenantSelect" data-i18n="adminTenantLabel">고객사</label>
@@ -485,7 +485,7 @@
       <p class="lead" data-i18n="loginLead">고객사 담당자는 운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.</p>
       <div class="login-rolebox" role="note">
         <div class="lr-row"><span class="lr-tag" data-i18n="lrStaffTag">고객사 담당자</span><span data-i18n="lrStaff">운영자가 발급한 <b>포털 토큰</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.</span></div>
-        <div class="lr-row"><span class="lr-tag sso" data-i18n="lrOpTag">AIDODO 운영자</span><span data-i18n="lrOp">상단 <b>통합 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.</span></div>
+        <div class="lr-row"><span class="lr-tag sso" data-i18n="lrOpTag">AIDODO 운영자</span><span data-i18n="lrOp">상단 <b>AIDODO 계정 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.</span></div>
       </div>
       <div id="ssoStateNote" class="login-note" hidden></div>
       <div id="loginAlert" class="alert err" role="alert"></div>
@@ -505,7 +505,7 @@
           <input id="apiInput" class="input mono" type="url" spellcheck="false">
         </div>
       </details>
-      <a class="login-sso-link" id="ssoLoginLink" href="https://cloud.aidodo.kr/account/?site=cloud&amp;next=https%3A%2F%2Fcloud.aidodo.kr%2Fportal%2F" data-i18n="ssoLoginLink">AIDODO 운영자·관리자 계정으로 통합 로그인(SSO) →</a>
+      <a class="login-sso-link" id="ssoLoginLink" href="https://cloud.aidodo.kr/account/?site=cloud&amp;next=https%3A%2F%2Fcloud.aidodo.kr%2Fportal%2F" data-i18n="ssoLoginLink">AIDODO 운영자·관리자 계정으로 AIDODO 계정 로그인(SSO) →</a>
       <div class="api-status"><span id="apiDot" class="dot"></span><span id="apiText">API 연결 확인 중…</span></div>
       <div class="login-note">
         <b data-i18n="loginNoteTitle">운영자 발급 토큰으로 접속</b> —
@@ -926,14 +926,14 @@
       brandSub: "고객사 포털 · AIDODO AI BPO",
       loginTitle: "고객 포털 로그인",
       loginLead: "고객사 담당자는 운영자가 발급한 고객사 포털 토큰으로 접속합니다. 토큰은 회사별로 하나이며, 이 화면에는 우리 회사 데이터만 표시됩니다.",
-      ssoLoginLink: "AIDODO 운영자·관리자 계정으로 통합 로그인(SSO) →",
+      ssoLoginLink: "AIDODO 운영자·관리자 계정으로 AIDODO 계정 로그인(SSO) →",
       lrStaffTag: "고객사 담당자",
       lrStaff: "운영자가 발급한 <b>포털 토큰</b>으로 아래에서 접속 — 우리 회사 데이터만 표시됩니다.",
       lrOpTag: "AIDODO 운영자",
-      lrOp: "상단 <b>통합 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.",
-      ssoNoteGuest: "<b>통합 로그인(SSO)은 AIDODO 운영자 확인용입니다.</b> 고객사 담당자는 아래에서 운영자가 발급한 <b>포털 토큰</b>으로 접속하세요.",
+      lrOp: "상단 <b>AIDODO 계정 로그인(SSO)</b>으로 관리자 계정 로그인 → 토큰 없이 <b>관리자 미리보기</b> 카드가 열립니다.",
+      ssoNoteGuest: "<b>AIDODO 계정 로그인(SSO)은 AIDODO 운영자 확인용입니다.</b> 고객사 담당자는 아래에서 운영자가 발급한 <b>포털 토큰</b>으로 접속하세요.",
       ssoNoteNonAdmin: "지금 이 브라우저는 통합 계정({email})으로 로그인되어 있지만 관리자 권한이 없습니다. 고객사 담당자는 운영자가 발급한 <b>포털 토큰</b>으로 접속하세요.",
-      ssoNoteAdmin: "통합 로그인 관리자 계정({email})으로 로그인되어 있습니다. 아래 관리자 미리보기 카드에서 고객사를 골라 들어가세요.",
+      ssoNoteAdmin: "AIDODO 계정 로그인 관리자 계정({email})으로 로그인되어 있습니다. 아래 관리자 미리보기 카드에서 고객사를 골라 들어가세요.",
       tokenLabel: "포털 토큰",
       tokenHelp: "발급받은 포털 토큰을 붙여넣으세요",
       loginBtn: "접속",
@@ -997,7 +997,7 @@
       detailLoadFail: "작업 상세를 불러오지 못했습니다.",
       loginExpired: "로그인이 만료되었습니다. 다시 로그인하세요.",
       adminTitle: "관리자 미리보기",
-      adminLead: "통합 로그인 관리자 계정으로 들어왔습니다. 포털 토큰 없이 고객사를 골라 승인함·PPR·TRACE 를 그대로 볼 수 있습니다.",
+      adminLead: "AIDODO 계정 로그인 관리자 계정으로 들어왔습니다. 포털 토큰 없이 고객사를 골라 승인함·PPR·TRACE 를 그대로 볼 수 있습니다.",
       adminTenantLabel: "고객사",
       adminTenantHint: "실제 DB 의 고객사만 나옵니다. 데이터는 고객사 담당자가 보는 것과 같은 화면입니다.",
       adminOpen: "포털 미리보기 열기",
@@ -1076,12 +1076,12 @@
       brandSub: "Customer Portal · AIDODO AI BPO",
       loginTitle: "Customer portal sign-in",
       loginLead: "Customer staff sign in with the tenant portal token issued by the operator. One token per company; this screen shows only your company's data.",
-      ssoLoginLink: "AIDODO operator/admin single sign-on (SSO) →",
+      ssoLoginLink: "Sign in with an AIDODO operator/admin account (SSO) →",
       lrStaffTag: "Customer staff",
       lrStaff: "Sign in below with the <b>portal token</b> issued by the operator — only your company's data is shown.",
       lrOpTag: "AIDODO operator",
-      lrOp: "Sign in above with <b>single sign-on (SSO)</b> as an admin account → the <b>admin preview</b> card opens without a token.",
-      ssoNoteGuest: "<b>Single sign-on (SSO) is for AIDODO operator verification.</b> Customer staff sign in below with the <b>portal token</b> issued by the operator.",
+      lrOp: "Sign in above with the <b>AIDODO account sign-in</b> as an admin account → the <b>admin preview</b> card opens without a token.",
+      ssoNoteGuest: "<b>AIDODO account sign-in is for operator verification.</b> Customer staff sign in below with the <b>portal token</b> issued by the operator.",
       ssoNoteNonAdmin: "This browser is signed in with an AIDODO account ({email}) that has no admin rights. Customer staff sign in with the <b>portal token</b> issued by the operator.",
       ssoNoteAdmin: "Signed in with the AIDODO admin account ({email}). Pick a customer company in the admin preview card below.",
       tokenLabel: "Portal token",
@@ -1289,7 +1289,7 @@
   }
 
   // ── 관리자(SSO) 감지 · 미리보기 ───────────────────
-  // 통합 로그인 쿠키만으로 관리자인지 확인한다(토큰·입력 없음).
+  // AIDODO 계정 로그인 쿠키만으로 관리자인지 확인한다(토큰·입력 없음).
   async function probeSession() {
     try {
       const res = await fetch(`${state.api}/v1/account/session?probe=1`, { credentials: "include", cache: "no-store" });
@@ -2803,7 +2803,7 @@
     const saved = sessionStorage.getItem(LS.token);
     if (saved) { doLogin(saved); return; }
 
-    // 토큰이 없으면: 통합 로그인 관리자면 미리보기 카드를 먼저 보여 준다.
+    // 토큰이 없으면: AIDODO 계정 로그인 관리자면 미리보기 카드를 먼저 보여 준다.
     await refreshAdminCard();
     // 기다리는 동안 사용자가 이미 토큰으로 로그인했으면 화면을 되돌리지 않는다.
     if (state.me || !$("#app").classList.contains("hidden")) return;

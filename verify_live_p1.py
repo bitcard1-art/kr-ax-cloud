@@ -215,7 +215,7 @@ def main():
         page.wait_for_timeout(500)
         alert = page.locator("#loginAlert").inner_text()
         href = page.locator("#loginGo").get_attribute("href") if page.locator("#loginGo").count() else ""
-        check("V16 admin 게스트 클릭 → '관리자 계정이 아닙니다' 대신 로그인 화면 버튼", "권한" not in alert and "통합 로그인" in alert and href.startswith("https://cloud.aidodo.kr/account/?site=admin&next=") and "lang=" in href, (alert[:80], href[:120]))
+        check("V16 admin 게스트 클릭 → '관리자 계정이 아닙니다' 대신 로그인 화면 버튼", "권한" not in alert and "AIDODO 계정 로그인" in alert and href.startswith("https://cloud.aidodo.kr/account/?site=admin&next=") and "lang=" in href, (alert[:80], href[:120]))
         shot(page, "live-admin-guest-1440.png")
         ctx.close()
 
